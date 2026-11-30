@@ -18,7 +18,7 @@ You already have **Clip 1** (push-in) and **Clip 2** (talking medium shot). Gene
 | 0:10 | Clip 4: sunglasses → orbit | "…and Vibe Editor finishes the reel." *(Clip 2 audio)* |
 | 0:13 | Clip 3 close-up | "It cuts my pauses, adds captions, finds the B-roll…" |
 | 0:19 | Clip 4: wide | (cutaway inside Clip 3 audio) |
-| 0:21 | Clip 3 close-up | "…and my footage never leaves this laptop. Comment VIBE, and I'll send it to you." |
+| 0:21 | Clip 3 close-up | "…and my footage never leaves this laptop. Comment VIBE, and I'll send you all the details in your DMs." |
 | 0:31 | Clip 1 reversed (pull-back) | end card in the sky; loops to the start |
 
 ---
@@ -37,14 +37,14 @@ VOICE: Male, late 20s, warm, relaxed, confident, slightly amused, clear neutral 
 
 TIMELINE:
 0.0–1.5s: The camera pushes in to the close-up. He looks up from the laptop straight into the camera with a relaxed half-smile.
-1.5–5.5s: Counting on his fingers near his chin, at a steady pace, he says: "It cuts my pauses, adds captions, finds the B-roll."
-5.5–5.8s: Short natural pause.
-5.8–8.6s: He pats the top edge of the laptop once and says sincerely: "And my footage never leaves this laptop."
-8.6–8.9s: Short natural pause.
-8.9–11.8s: He points his index finger down toward the bottom edge of the frame, smiles, and says clearly: "Comment VIBE, and I'll send it to you." He pronounces "VIBE" with slight emphasis, rhyming with "tribe".
+1.5–5.0s: Counting on his fingers near his chin, at a steady pace, he says: "It cuts my pauses, adds captions, finds the B-roll."
+5.0–5.2s: Short natural pause.
+5.2–7.8s: He pats the top edge of the laptop once and says sincerely: "And my footage never leaves this laptop."
+7.8–8.0s: Short natural pause.
+8.0–11.8s: He points his index finger down toward the bottom edge of the frame, smiles, and says clearly and warmly: "Comment VIBE, and I'll send you all the details in your DMs." He pronounces "VIBE" with slight emphasis, rhyming with "tribe", and says "DMs" as "dee-ems".
 11.8–15.0s: He lowers his hand, leans back slightly with a calm, satisfied smile, and holds still looking into the camera until the end. He does not speak.
 
-AUDIO: His voice, one soft pat on the laptop at 6.0s, light wind, rustling grass, distant birdsong. No music.
+AUDIO: His voice, one soft pat on the laptop at 5.4s, light wind, rustling grass, distant birdsong. No music.
 
 DO NOT: no repeating any line, no removing the sunglasses, no closing the laptop, no logos anywhere, no on-screen text, no captions, no subtitles, no watermark, no extra people, no changes to his face, beard, outfit, headphones, armchair or the location, no extra fingers or distorted hands, no lighting change, no cuts, no talking after 11.8s, no extra words.
 ```
