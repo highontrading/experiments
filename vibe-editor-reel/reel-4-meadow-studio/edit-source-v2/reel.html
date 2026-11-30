@@ -1,0 +1,246 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Pop;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:Pop;src:url(fonts/Poppins-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:Pop;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Int;src:url(fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:Int;src:url(fonts/Inter-ExtraBold.otf);font-weight:800}
+@font-face{font-family:Mono;src:url(fonts/IBMPlexMono-Medium.ttf);font-weight:500}
+@font-face{font-family:Mono;src:url(fonts/IBMPlexMono-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:Int}
+#foot{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:445px 760px}
+.card{position:absolute;color:#fff;will-change:transform,filter,opacity}
+.glass{background:rgba(18,18,20,.62);backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);border:1.5px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.sel{position:absolute;border:2.5px dashed;border-radius:6px}
+.handle{position:absolute;width:13px;height:13px;background:#fff;border:2.5px solid;border-radius:2px}
+.tagsm{position:absolute;font:700 21px Mono;padding:3px 10px;border-radius:6px;color:#fff;white-space:nowrap}
+.readout{position:absolute;font:700 21px Mono;padding:3px 10px;border-radius:6px;background:#111;color:#fff;white-space:nowrap}
+.cursor{position:absolute;left:0;top:0;will-change:transform,filter,opacity}
+.pill{position:absolute;left:30px;top:38px;display:flex;align-items:center;gap:8px;padding:9px 18px 9px 14px;border-radius:999px;font:700 27px Int;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dot{position:absolute;left:24px;top:34px;width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.ripple{position:absolute;border-radius:50%;border:2.5px solid}
+#caps{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font:700 58px/1.15 Pop;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.65),0 1px 4px rgba(0,0,0,.6);letter-spacing:-.5px}
+#caps span{display:inline-block;margin:0 7px}
+.track{position:absolute;height:30px;border-radius:7px}
+.frow{display:flex;align-items:center;height:80px;margin:0 14px;padding:0 26px;border-radius:20px;font:700 36px Int}
+.frow i{margin-left:auto;width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<div id="stage">
+  <img id="foot">
+
+  <!-- HOOK -->
+  <div id="hook" class="card" style="left:110px;top:200px;width:860px;height:216px;background:#000;border-radius:38px;text-align:center">
+    <div style="margin-top:38px;font:800 60px/1 Pop;letter-spacing:-1.8px;white-space:nowrap;text-shadow:0 0 22px rgba(255,255,255,.45)">Claude is editing this reel.</div>
+    <div style="margin-top:22px;font:600 37px Pop">from a hill, right now. <span id="livedot" style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#FF3B30;margin:0 6px 4px 8px;vertical-align:middle"></span>Live</div>
+  </div>
+  <div id="hooksel">
+    <div class="sel" style="left:100px;top:190px;width:880px;height:236px;border-color:#B07CFF"></div>
+    <div class="handle" style="left:93px;top:183px;border-color:#B07CFF"></div><div class="handle" style="left:967px;top:183px;border-color:#B07CFF"></div>
+    <div class="handle" style="left:93px;top:413px;border-color:#B07CFF"></div><div class="handle" style="left:967px;top:413px;border-color:#B07CFF"></div>
+    <div class="tagsm" style="left:100px;top:154px;background:#8B5CF6">hook</div>
+    <div class="readout" style="left:470px;top:438px">860 × 216</div>
+  </div>
+
+  <!-- STUDIO SELECTION -->
+  <div id="studio">
+    <div id="stbox" class="sel" style="border-color:#F5A800;border-width:3px"></div>
+    <div id="sttag" class="tagsm" style="background:#F5A800;color:#1a1200">studio</div>
+    <div id="stro" class="readout">∞ × ∞</div>
+  </div>
+
+  <!-- TIMELINE (crossed out) -->
+  <div id="tl" class="card glass" style="left:140px;top:240px;width:800px;height:230px;border-radius:30px;overflow:hidden">
+    <div style="position:absolute;left:30px;top:20px;font:700 22px Mono;color:rgba(255,255,255,.6)">timeline · project_final_v7.prproj</div>
+    <div style="position:absolute;left:30px;right:30px;top:66px;height:2px;background:rgba(255,255,255,.12)"></div>
+    <div class="track" style="left:30px;top:84px;width:300px;background:#5B8DEF"></div><div class="track" style="left:340px;top:84px;width:180px;background:#5B8DEF"></div><div class="track" style="left:530px;top:84px;width:240px;background:#5B8DEF"></div>
+    <div class="track" style="left:80px;top:124px;width:220px;background:#B07CFF"></div><div class="track" style="left:420px;top:124px;width:150px;background:#B07CFF"></div>
+    <div class="track" style="left:30px;top:164px;width:740px;background:#2FBF71;opacity:.8"></div>
+    <div id="playhead" style="position:absolute;top:74px;width:3px;height:130px;background:#FF5A3C"></div>
+    <div id="strike" style="position:absolute;left:20px;top:112px;height:6px;border-radius:3px;background:#FF5A3C;box-shadow:0 0 12px rgba(255,90,60,.6)"></div>
+  </div>
+  <div id="tlchip" class="card" style="left:380px;top:488px;padding:10px 22px;border-radius:999px;background:#FF5A3C;font:800 28px Int;white-space:nowrap">not needed</div>
+
+  <!-- PROMPT -->
+  <div id="prompt" class="card" style="left:90px;top:230px;width:900px;height:250px;background:#2A2A28;border:1.5px solid rgba(255,255,255,.1);border-radius:30px;box-shadow:0 24px 60px rgba(0,0,0,.3)">
+    <div id="ptxt" style="position:absolute;left:36px;top:32px;right:36px;font:700 40px/1.3 Int"></div>
+    <div style="position:absolute;left:36px;bottom:26px;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.25);color:rgba(255,255,255,.6);font:400 34px/38px Int;text-align:center">+</div>
+    <div id="psend" style="position:absolute;right:26px;bottom:22px;width:58px;height:58px;border-radius:16px;background:#D97757;display:flex;align-items:center;justify-content:center">
+      <svg width="30" height="30" viewBox="0 0 24 24"><path id="psendico" d="M12 19V5M5 12l7-7 7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div id="ptag" class="card" style="left:96px;top:182px;padding:7px 16px;border-radius:999px;background:#D97757;font:700 24px Int;display:flex;gap:8px;align-items:center;white-space:nowrap"><svg width="22" height="22" viewBox="-12 -12 24 24" class="spark"></svg>Vibe Editor · in Claude</div>
+
+  <!-- STATUS -->
+  <div id="status" class="card glass" style="left:190px;top:280px;width:700px;height:150px;border-radius:30px;padding:28px 36px">
+    <div style="display:flex;align-items:center;gap:16px;font:800 36px Int"><span style="width:44px;height:44px;border-radius:12px;background:#D97757;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="-12 -12 24 24" class="spark"></svg></span>Vibe Editor<span id="stt" class="" style="margin-left:auto;font:700 28px Mono;color:rgba(255,255,255,.75)"></span></div>
+    <div style="margin-top:24px;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden"><div id="sbar" style="height:100%;width:0;background:#D9F99D"></div></div>
+  </div>
+
+
+  <!-- FEATURE CHECKLIST -->
+  <div id="fl" class="card glass" style="left:140px;top:90px;width:800px;height:340px;border-radius:30px;padding:26px 0">
+    <div style="display:flex;align-items:center;padding:0 40px;height:44px;font:700 24px Mono;color:rgba(255,255,255,.6)">vibe editor · this reel<span style="margin-left:auto;color:#FF6B5E">● live</span></div>
+    <div id="fr0" class="frow"><span>Pauses &amp; retakes cut</span><i id="fk0"></i></div>
+    <div id="fr1" class="frow"><span>Captions, word by word</span><i id="fk1"></i></div>
+    <div id="fr2" class="frow"><span>B-roll matched</span><i id="fk2"></i></div>
+  </div>
+  <!-- LOCK -->
+  <div id="lock" class="card glass" style="left:170px;top:250px;width:740px;height:140px;border-radius:999px;display:flex;align-items:center;gap:26px;padding:0 40px">
+    <div style="width:80px;height:80px;border-radius:50%;background:#D9F99D;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="#14280a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#14280a" stroke-width="2.6" fill="none"/></svg></div>
+    <div><div style="font:800 36px Int">Footage stays on this laptop</div><div style="font:700 26px Mono;color:rgba(255,255,255,.65);margin-top:6px">0 uploads · edits run locally</div></div>
+  </div>
+  <!-- DM NOTIFICATION -->
+  <div id="notif" class="card glass" style="left:40px;top:60px;width:1000px;height:150px;border-radius:38px;display:flex;align-items:center;padding:0 30px;gap:24px">
+    <div style="width:90px;height:90px;border-radius:24px;background:linear-gradient(135deg,#FEDA75,#FA7E1E,#D62976,#962FBF);display:flex;align-items:center;justify-content:center"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+    <div style="flex:1"><div style="display:flex;font:800 32px Int">ideabro.studio<span style="margin-left:auto;font:700 24px Int;color:rgba(255,255,255,.5)">now</span></div>
+    <div style="font:700 30px Int;color:rgba(255,255,255,.88);margin-top:6px">Here are the details 👇 Vibe Editor</div></div>
+  </div>
+  <!-- COMMENTS -->
+  <div id="cm" class="card" style="left:110px;top:110px;width:860px;height:350px;background:#262626;border-radius:36px;border:1.5px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.35)">
+    <div style="width:70px;height:7px;border-radius:4px;background:rgba(255,255,255,.3);margin:16px auto 0"></div>
+    <div style="text-align:center;font:800 30px Int;margin-top:16px">Comments</div>
+    <div id="cmempty" style="position:absolute;top:130px;width:100%;text-align:center;font:700 26px Int;color:rgba(255,255,255,.5)">Start the conversation.</div>
+    <div id="cmrow" style="position:absolute;top:110px;left:40px;display:flex;align-items:center;gap:20px">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FEDA75,#FA7E1E,#D62976,#962FBF)"></div>
+      <div><div style="font:700 22px Int;color:rgba(255,255,255,.6)">you · now</div><div style="font:800 34px Int;margin-top:2px">VIBE</div></div>
+    </div>
+    <div style="position:absolute;left:30px;right:30px;bottom:28px;height:82px;display:flex;align-items:center;gap:20px">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FEDA75,#FA7E1E,#D62976,#962FBF)"></div>
+      <div style="flex:1;height:72px;border-radius:999px;border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;padding:0 28px">
+        <span id="cmfield" style="font:700 30px Int;color:rgba(255,255,255,.45)">Add a comment…</span><span id="cmpost" style="margin-left:auto;font:800 28px Int;color:rgba(0,149,246,.45)">Post</span></div>
+    </div>
+  </div>
+
+  <!-- END CARD -->
+  <div id="endc" class="card" style="left:90px;top:190px;width:900px;height:330px;background:#000;border-radius:40px;text-align:center">
+    <div style="margin-top:40px;font:800 84px/1 Pop;letter-spacing:-2.5px;text-shadow:0 0 24px rgba(255,255,255,.4)">Vibe Editor</div>
+    <div style="margin-top:18px;font:600 36px Pop;color:rgba(255,255,255,.88)">Edit videos just by talking to Claude.</div>
+    <div style="margin-top:30px;display:flex;justify-content:center;gap:18px;align-items:center">
+      <div style="font:700 32px Int;padding:14px 26px;border:2px solid rgba(255,255,255,.3);border-radius:999px">₹1,499 · one-time</div>
+      <div id="endcta" style="font:800 32px Int;color:#14280a;background:#D9F99D;padding:16px 30px;border-radius:999px">Comment VIBE → DM</div>
+    </div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="cursors"></div>
+  <div id="ripples"></div>
+</div>
+<script>
+const WORDS=__WORDS__;
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eout=p=>1-Math.pow(1-p,3);
+const eback=p=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const SPARK=(()=>{let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?7:10;s+=`<line x1="0" y1="0" x2="${(Math.cos(a)*r).toFixed(2)}" y2="${(Math.sin(a)*r).toFixed(2)}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`}return s})();
+document.querySelectorAll('svg.spark').forEach(s=>{s.innerHTML=SPARK;s.style.color='#fff'});
+
+function vis(el,t,a,b,o={}){
+  const din=(o.din??.3)*1.45,dout=(o.dout??.3)*1.35,blur=(o.blur??20)*.85,s0=1-(1-(o.s0??.95))*.6,dy=o.dy??0;
+  const pin=a===null?1:eout(prog(t,a,a+din)),pout=b===null?0:eio(prog(t,b-dout,b));
+  const v=Math.min(pin,1-pout);
+  if(v<=.001){el.style.display='none';return 0}
+  el.style.display='';el.style.opacity=v;el.style.filter=v<.999?`blur(${(1-v)*blur}px)`:'none';
+  const sc=pin<1?lerp(s0,1,o.back?eback(prog(t,a,a+din)):pin):lerp(1,.97,pout);
+  el.style.transform=`translateY(${(1-pin)*dy}px) scale(${sc})`;
+  return v;
+}
+// ---- cursors ----
+const CUR={R:{c:'#F0513A',tc:'#fff'},P:{c:'#8B5CF6',tc:'#fff'},G:{c:'#19B35C',tc:'#fff'},B:{c:'#2D7FF9',tc:'#fff'},Y:{c:'#F5A800',tc:'#1a1200'}};
+const KF={
+ Y:[[0,800,560],[3.8,800,560],[4.05,50,100],[4.15,50,100],[5.2,1030,1330],[5.6,1030,1330],[6.0,820,600],[99,820,600]],
+ R:[[0,920,560],[6.3,980,640],[7.05,935,455],[7.6,935,455],[8.0,980,640],[12.3,960,560],[12.66,880,200],[13.2,880,200],[13.6,960,560],[99,960,560]],
+ B:[[0,110,640],[7.7,110,640],[9.15,935,430],[9.5,935,430],[9.9,110,640],[14.6,110,640],[14.98,880,360],[15.5,880,360],[16,110,640],[18.9,110,640],[19.2,420,392],[19.7,420,392],[19.85,868,392],[20.1,868,392],[20.4,110,640],[99,110,640]],
+ P:[[0,150,1180],[13.4,150,1180],[13.76,880,280],[14.3,880,280],[14.7,150,1180],[99,150,1180]],
+ G:[[0,960,1180],[10.9,960,1180],[11.22,800,350],[11.7,800,350],[12.1,960,1180],[99,960,1180]]
+};
+const LBL={Y:[[0,'Claude'],[4.0,'Camera']],R:[[0,'Claude'],[6.35,'Cuts']],B:[[0,'Claude'],[7.75,'Prompt'],[14.65,'B-roll'],[18.95,'Reply']],P:[[0,'Claude'],[13.45,'Captions']],G:[[0,'Claude'],[10.95,'Export']]};
+const DONE={Y:25.0,R:25.1,B:25.2,P:25.3,G:25.4};
+const POPIN={Y:.25,B:.4,R:.55,P:.7,G:.85};
+const CLICKS=[['R',7.15],['B',9.3],['G',11.3],['R',12.76],['P',13.86],['B',15.08],['B',19.86],['Y',27.6],['B',28.0]];
+const SHOW={Y:[[0.2,3.4],[3.8,6.0],[24.7,99]],R:[[0.35,3.4],[6.3,8.0],[12.3,13.6],[24.8,99]],B:[[0.5,3.4],[7.7,9.9],[14.6,16.0],[18.9,20.4],[24.9,99]],P:[[0.65,3.4],[13.4,14.7],[25.0,99]],G:[[0.8,3.4],[10.9,12.1],[25.1,99]]};
+function showV(k,t){let v=0;for(const [a,b] of SHOW[k]){v=Math.max(v,Math.min(eout(prog(t,a,a+.4)),1-eio(prog(t,b-.4,b))))}return v}
+const curEls={};
+for(const k in CUR){const d=document.createElement('div');d.className='cursor';
+ d.innerHTML=`<svg width="40" height="48" viewBox="0 0 20 24" style="position:absolute;left:-4px;top:-3px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))"><path d="M2 1.5l15 9.2-6.6 1.7-3.6 6.2z" fill="${CUR[k].c}" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>
+ <div class="dot" style="background:${CUR[k].c}"></div><div class="pill" style="background:${CUR[k].c};color:${CUR[k].tc}"><span class="ico" style="display:flex;width:24px;height:24px;align-items:center;justify-content:center"></span><span class="txt"></span></div>`;
+ $('cursors').appendChild(d);curEls[k]=d}
+function curPos(k,t){const kf=KF[k];let i=0;while(i<kf.length-1&&kf[i+1][0]<=t)i++;let x,y;
+ if(i>=kf.length-1){x=kf[i][1];y=kf[i][2]}else{const [t0,x0,y0]=kf[i],[t1,x1,y1]=kf[i+1];const p=eio(prog(t,t0,t1));x=lerp(x0,x1,p);y=lerp(y0,y1,p)}
+ const ph={R:0,P:1.3,G:2.1,B:3.7,Y:5.2}[k];x+=6*Math.sin(t*1.15+ph)+2.5*Math.sin(t*2.7+ph*2);y+=5*Math.sin(t*1.42+ph*1.7)+2*Math.sin(t*3.1+ph);return [x,y]}
+function label(k,t){let s='Claude',ct=-9;for(const [tt,tx] of LBL[k]){if(t>=tt){s=tx;ct=tt}}return [s,ct]}
+function drawCursors(t){
+ for(const k in CUR){const el=curEls[k];const sv=showV(k,t);if(sv<=.001){el.style.display='none';continue}el.style.display='';
+  const [x,y]=curPos(k,t),[x2,y2]=curPos(k,t-1/30);const v=Math.hypot(x-x2,y-y2)*30;
+  el.style.opacity=sv;el.style.transform=`translate(${x}px,${y+(1-sv)*10}px)`;
+  const fb=(v>500?Math.min((v-500)/700,3.2):0)+(1-sv)*8;el.style.filter=fb>.01?`blur(${fb}px)`:'none';
+  const pill=el.querySelector('.pill'),dot=el.querySelector('.dot');const pp=prog(t,POPIN[k],POPIN[k]+.32);
+  dot.style.opacity=1-clamp(pp*3);pill.style.opacity=clamp(pp*2.2);
+  const [txt,ct]=label(k,t);const done=t>=DONE[k];
+  let sc=pp<1?lerp(.4,1,eback(pp)):1,bl=0;const d1=t-ct;if(d1>=0&&d1<.3)sc*=1+.12*Math.sin(Math.PI*d1/.3);if(d1>-.08&&d1<.08)bl=4*(1-Math.abs(d1)/.08);
+  const dd=t-DONE[k];if(dd>=0&&dd<.3)sc*=1+.12*Math.sin(Math.PI*dd/.3);if(dd>-.07&&dd<.07)bl=Math.max(bl,4*(1-Math.abs(dd)/.07));
+  pill.style.transform=`scale(${sc})`;pill.style.transformOrigin='0 50%';pill.style.filter=bl?`blur(${bl}px)`:'none';
+  pill.querySelector('.txt').textContent=txt;
+  pill.querySelector('.ico').innerHTML=done?`<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6" stroke="currentColor" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg width="22" height="22" viewBox="-12 -12 24 24">${SPARK}</svg>`}
+ let h='';for(const [k,ct] of CLICKS){const dt=t-ct;if(dt>=0&&dt<.42){const [x,y]=curPos(k,ct);const p=eout(dt/.42);const r=lerp(6,34,p);h+=`<div class="ripple" style="left:${x+2-r}px;top:${y+2-r}px;width:${2*r}px;height:${2*r}px;border-color:${CUR[k].c};opacity:${1-p}"></div>`}}
+ $('ripples').innerHTML=h}
+// ---- captions ----
+const GROUPS=[[0,5],[6,9],[10,16],[17,24],[25,28],[29,30],[31,33],[34,40],[41,42],[43,52]];
+function clean(w,cta){let s=w.replace(/["“”]/g,'').replace(/,$/,'');if(cta)s=s.replace(/vibe/i,'VIBE');return s}
+function drawCaps(t){let g=null;
+ for(let i=0;i<GROUPS.length;i++){const [a,b]=GROUPS[i];const s=WORDS[a].s-.12;const nx=i+1<GROUPS.length?WORDS[GROUPS[i+1][0]].s-.12:99;const e=Math.min(WORDS[b].e+.5,nx);if(t>=s&&t<e){g=[a,b,s,e];break}}
+ const el=$('caps');if(!g){el.innerHTML='';return}const [a,b,s,e]=g;let h='';
+ for(let j=a;j<=b;j++){const w=WORDS[j];const p=prog(t,w.s-.05,w.s+.12);const isV=/vibe/i.test(w.w)&&j>=41;
+  h+=`<span style="color:${isV?'#D9F99D':'#fff'};opacity:${lerp(.42,1,p)};transform:translateY(${(1-eout(p))*6}px)">${clean(w.w,j>=41)}</span>`}
+ el.innerHTML=h;const pin=eout(prog(t,s,s+.22)),pout=eio(prog(t,e-.2,e));const v=Math.min(pin,1-pout);el.style.opacity=v;el.style.filter=v<1?`blur(${(1-v)*10}px)`:'none'}
+function typed(t,segs){let o='';for(const [tx,a,b] of segs){if(t<a)break;const n=Math.round(tx.length*clamp((t-a)/(b-a)));o+=tx.slice(0,n);if(n<tx.length)break}return o}
+
+async function render(t,url){
+ const f=$('foot');if(f.getAttribute('src')!==url){f.src=url;await f.decode().catch(()=>{})}
+ f.style.transform='none';
+ vis($('hook'),t,null,3.5,{dout:.3,blur:26});
+ vis($('hooksel'),t,null,1.8,{dout:.35,blur:6});
+ $('livedot').style.opacity=.35+.65*(.5+.5*Math.cos(t*5));
+ const sv=vis($('studio'),t,4.12,6.0,{din:.12,dout:.3,blur:6,s0:1});
+ if(sv>0){const [yx,yy]=curPos('Y',Math.min(t,5.3));const x0=50,y0=102,x1=Math.max(x0+40,yx),y1=Math.max(y0+40,yy);
+  const b=$('stbox');b.style.left=x0+'px';b.style.top=y0+'px';b.style.width=(x1-x0)+'px';b.style.height=(y1-y0)+'px';
+  $('sttag').style.left=x0+'px';$('sttag').style.top=(y0-36)+'px';
+  const ro=$('stro');ro.style.left=(x0+(x1-x0)/2-50)+'px';ro.style.top=Math.min(y1+12,1800)+'px';ro.style.display=t>4.7?'':'none'}
+ vis($('tl'),t,5.9,8.0,{din:.3,dout:.3,blur:20,dy:10});
+ $('playhead').style.left=(30+740*prog(t,5.9,7.15))+'px';
+ $('strike').style.width=(760*eio(prog(t,7.15,7.4)))+'px';
+ vis($('tlchip'),t,7.28,8.0,{din:.22,dout:.28,blur:10,back:true,s0:.6});
+ vis($('prompt'),t,7.75,9.6,{din:.3,dout:.3,blur:22,dy:10});
+ vis($('ptag'),t,7.85,9.55,{din:.26,dout:.25,blur:10,back:true,s0:.6});
+ const px=typed(t,[["Cut the pauses, add captions ",7.95,8.6],["and finish the reel.",8.65,9.15]]);
+ $('ptxt').innerHTML=px?px+`<span style="display:inline-block;width:3px;height:44px;background:#D97757;vertical-align:-6px;margin-left:2px;opacity:${(Math.floor(t*3)%2)?1:.15}"></span>`:`<span style="color:rgba(255,255,255,.4)">Describe your edit…</span>`;
+ const spp=prog(t,9.28,9.45);$('psend').style.transform=`scale(${1-.12*Math.sin(Math.PI*spp)})`;
+ $('psend').style.background=t>=9.33?'#2E7D4F':'#D97757';$('psendico').setAttribute('d',t>=9.33?'M5 12.5l4.5 4.5L19 7':'M12 19V5M5 12l7-7 7 7');
+ vis($('status'),t,9.55,11.62,{din:.3,dout:.3,blur:22,dy:10});
+ let st='cutting pauses…';if(t>=10.03)st='adding captions…';if(t>=10.77)st='finishing…';if(t>=11.3)st='✓ reel ready';
+ $('stt').textContent=st;$('stt').style.color=t>=11.3?'#D9F99D':'rgba(255,255,255,.75)';
+ $('sbar').style.width=(100*eio(prog(t,9.7,11.3)))+'%';
+ vis($('fl'),t,11.75,15.9,{din:.3,dout:.3,blur:22,dy:10});
+ [12.76,13.86,15.08].forEach((a,i)=>{const r=$('fr'+i),k=$('fk'+i);const p=eout(prog(t,11.85+i*.12,12.15+i*.12));r.style.opacity=lerp(.25,1,t>=a?1:p*.45);
+  const on=t>=a;k.style.background=on?'#D9F99D':'transparent';k.style.borderColor=on?'#D9F99D':'rgba(255,255,255,.35)';
+  const pp=prog(t,a,a+.25);k.style.transform=`scale(${on?1+.25*Math.sin(Math.PI*pp):1})`;
+  k.innerHTML=on?'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6" stroke="#14280a" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
+  r.style.background=on?`rgba(255,255,255,${.12*Math.max(0,1-(t-a)/.8)})`:'transparent'});
+ vis($('lock'),t,16.4,18.4,{din:.3,dout:.3,blur:20,dy:10,back:true,s0:.8});
+ vis($('cm'),t,18.5,20.85,{din:.3,dout:.3,blur:22,dy:12});
+ const ty=typed(t,[["VIBE",19.28,19.62]]);const fe=$('cmfield');
+ if(t<19.9){if(ty){fe.textContent=ty;fe.style.color='#fff'}else if(t>=19.2){fe.innerHTML=`<span style="display:inline-block;width:3px;height:34px;background:#fff;vertical-align:-6px"></span>`}else{fe.textContent='Add a comment…';fe.style.color='rgba(255,255,255,.45)'}}else{fe.textContent='Add a comment…';fe.style.color='rgba(255,255,255,.45)'}
+ $('cmpost').style.color=(t>=19.35&&t<19.9)?'#0095F6':'rgba(0,149,246,.45)';
+ const rp=eout(prog(t,19.9,20.12));$('cmrow').style.opacity=rp;$('cmrow').style.transform=`translateY(${(1-rp)*16}px)`;$('cmempty').style.opacity=1-clamp(prog(t,19.86,19.94));
+ const nin=eback(prog(t,20.9,21.3)),nout=eio(prog(t,23.9,24.3));const ne=$('notif');const nv=clamp(prog(t,20.9,21.1))*(1-nout);
+ ne.style.display=nv>0?'':'none';ne.style.opacity=nv;ne.style.transform=`translateY(${lerp(-190,0,clamp(nin,0,1.2))-nout*210}px)`;ne.style.filter=nv<1?`blur(${(1-nv)*10}px)`:'none';
+ vis($('endc'),t,24.6,null,{din:.36,blur:26,dy:16});
+ $('endcta').style.transform=`scale(${t>25.4?1+.035*Math.sin((t-25.4)*5.5):1})`;
+ drawCaps(t);drawCursors(t);
+}
+window.render=render;
+</script></body></html>
