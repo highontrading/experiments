@@ -1,0 +1,138 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Ser;src:url(fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:SerI;src:url(fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Int;src:url(fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:Int;src:url(fonts/Inter-ExtraBold.otf);font-weight:800}
+@font-face{font-family:Mono;src:url(fonts/IBMPlexMono-Medium.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden}
+#foot{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.el{position:absolute;will-change:transform,filter,opacity}
+#title{left:0;right:0;top:250px;text-align:center;color:#1c1916}
+#title .a{font:118px/1 Ser;letter-spacing:-2px}
+#title .b{font:118px/1 SerI;color:#9E1B1B;letter-spacing:-2px}
+#title .k{font:24px Mono;letter-spacing:6px;color:rgba(28,25,22,.55);margin-bottom:22px;text-transform:uppercase}
+.pill{display:flex;align-items:center;gap:14px;padding:16px 28px;border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(60,30,20,.10);font:700 32px Int;color:#1c1916;white-space:nowrap}
+.pill i{width:12px;height:12px;border-radius:50%;background:#9E1B1B;display:inline-block}
+#caps{left:70px;right:70px;top:1580px;text-align:center;font:64px/1.12 Ser;color:#1c1916;letter-spacing:-.5px}
+#caps span{display:inline-block;margin:0 9px}
+#chip{left:50%;top:300px}
+#chipin{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:22px 34px 20px;border-radius:30px;background:rgba(255,255,255,.66);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 40px rgba(60,30,20,.12);min-width:560px}
+#chiprow{display:flex;align-items:center;gap:16px;font:700 34px Int;color:#1c1916;white-space:nowrap}
+#chipico{width:40px;height:40px;border-radius:12px;background:#9E1B1B;display:flex;align-items:center;justify-content:center;color:#fff}
+#chipst{font:30px Mono;color:rgba(28,25,22,.7);margin-left:auto;padding-left:26px}
+#bar{height:4px;border-radius:2px;background:rgba(28,25,22,.1);overflow:hidden}
+#barf{height:100%;background:#9E1B1B;width:0}
+#endc{left:0;right:0;top:210px;text-align:center;color:#1c1916}
+#endc .n{font:150px/1 Ser;letter-spacing:-3px}
+#endc .n em{font-family:SerI;font-style:normal;color:#9E1B1B}
+#endc .s{font:700 34px Int;color:rgba(28,25,22,.7);margin-top:22px}
+#endc .r{display:flex;justify-content:center;gap:18px;margin-top:40px}
+#endc .p1{font:700 32px Int;padding:16px 30px;border-radius:999px;border:2px solid rgba(28,25,22,.25)}
+#endc .p2{font:800 32px Int;padding:18px 34px;border-radius:999px;background:#9E1B1B;color:#fff}
+</style></head><body>
+<div id="stage">
+  <img id="foot">
+  <div id="title" class="el"><div class="k">a film by vibe editor</div><div><span class="a">Still in </span><span class="b">the rush.</span></div></div>
+  <div id="pills"></div>
+  <div id="chip" class="el"><div id="chipin">
+    <div id="chiprow"><div id="chipico"><svg width="24" height="24" viewBox="-12 -12 24 24" id="spk"></svg></div>Vibe Editor<span id="chipst"></span></div>
+    <div id="bar"><div id="barf"></div></div></div></div>
+  <div id="endc" class="el"><div class="n">Vibe <em>Editor</em></div><div class="s">Edit videos just by talking to Claude.</div>
+    <div class="r"><div class="p1">₹1,499 · one-time</div><div class="p2">Comment VIBE</div></div></div>
+  <div id="caps" class="el"></div>
+</div>
+<script>
+const WORDS=__WORDS__;
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eout=p=>1-Math.pow(1-p,3);
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+let sp='';for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?6.5:9.5;sp+=`<line x1="0" y1="0" x2="${(Math.cos(a)*r).toFixed(2)}" y2="${(Math.sin(a)*r).toFixed(2)}" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>`}
+$('spk').innerHTML=sp;
+
+// soft blur in/out (slow, premium)
+function vis(el,t,a,b,o={}){
+  const din=o.din??.6,dout=o.dout??.5,blur=o.blur??16,dy=o.dy??10;
+  const pin=a===null?1:eout(prog(t,a,a+din)),pout=b===null?0:eio(prog(t,b-dout,b));
+  const v=Math.min(pin,1-pout);
+  if(v<=.001){el.style.display='none';return 0}
+  el.style.display='';el.style.opacity=v;
+  el.style.filter=v<.999?`blur(${(1-v)*blur}px)`:'none';
+  const base=o.base||'';
+  el.style.transform=`${base} translateY(${(1-pin)*dy-pout*dy*.6}px) scale(${lerp(.985,1,pin)})`;
+  return v;
+}
+
+// rushing task pills: drift horizontally like the walkers, with a soft motion trail
+const PILLS=[
+ {t:'cutting pauses',a:3.15,b:5.6,y:350,dir:1},
+ {t:'captions · 2 a.m.',a:4.85,b:7.6,y:470,dir:-1},
+ {t:'finding b-roll',a:7.5,b:9.9,y:330,dir:1},
+ {t:'deadline: today',a:9.4,b:12.3,y:450,dir:-1}
+];
+const pillEls=PILLS.map(p=>{const d=document.createElement('div');d.className='el';d.innerHTML=`<div class="pill"><i></i>${p.t}</div>`;$('pills').appendChild(d);return d});
+function drawPills(t){
+  PILLS.forEach((p,i)=>{
+    const el=pillEls[i];
+    if(t<p.a-.05||t>p.b+.05){el.style.display='none';return}
+    el.style.display='';
+    const pr=prog(t,p.a,p.b);
+    // ease: glide in fast, slow in the middle, glide out
+    const e=pr<.5? .5*eout(pr*2) : .5+.5*Math.pow((pr-.5)*2,2.2);
+    const w=el.firstChild.offsetWidth||380;
+    const x0=p.dir>0?-w-40:1120, x1=p.dir>0?1120:-w-40;
+    const x=lerp(x0,x1,e);
+    const v=Math.abs(1/(p.b-p.a))*(pr<.5?(1-pr*2):((pr-.5)*2))*1.6;
+    el.style.left=x+'px';el.style.top=p.y+'px';
+    const fade=Math.min(eout(prog(t,p.a,p.a+.35)),1-eio(prog(t,p.b-.35,p.b)));
+    el.style.opacity=fade;
+    el.style.filter=`blur(${Math.min(v*5,6)+(1-fade)*6}px)`;
+  });
+}
+
+// captions
+const GROUPS=[[0,3],[4,5],[6,10],[11,13],[14,16],[17,22],[23,28],[29,32],[33,36],[37,38],[39,44]];
+const EMPH=/^(rushing|deadline|talk|vibe|reel)$/i;
+function disp(w,first,cta){let s=w.replace(/["“”]/g,'').replace(/2:00/,'2').replace(/^editor$/,'Editor');if(cta&&/^vibe$/i.test(s.replace(/[.,]/g,'')))s=s.replace(/vibe/i,'VIBE');if(first)s=s.charAt(0).toUpperCase()+s.slice(1);return s}
+function drawCaps(t){
+  let g=null;
+  for(let i=0;i<GROUPS.length;i++){const [a,b]=GROUPS[i];const s=WORDS[a].s-.15;const nx=i+1<GROUPS.length?WORDS[GROUPS[i+1][0]].s-.15:99;const e=Math.min(WORDS[b].e+.7,nx);if(t>=s&&t<e){g=[a,b,s,e];break}}
+  const el=$('caps');if(!g){el.style.display='none';return}
+  const [a,b,s,e]=g;let h='';
+  for(let j=a;j<=b;j++){const w=WORDS[j];const p=eout(prog(t,w.s-.06,w.s+.22));const raw=w.w.replace(/["“”.,]/g,'');const cta=w.line==='l9';const em=EMPH.test(raw)&&!(/vibe/i.test(raw)&&!cta);
+    h+=`<span style="opacity:${lerp(.22,1,p)};filter:blur(${(1-p)*3}px);${em?'font-family:SerI;color:#9E1B1B;':''}">${disp(w.w,j===a,cta)}</span>`}
+  el.innerHTML=h;el.style.display='';
+  const pin=eout(prog(t,s,s+.35)),pout=eio(prog(t,e-.3,e));const v=Math.min(pin,1-pout);
+  el.style.opacity=v;el.style.filter=v<1?`blur(${(1-v)*8}px)`:'none';
+}
+
+async function render(t,url){
+  const f=$('foot');if(f.getAttribute('src')!==url){f.src=url;await f.decode().catch(()=>{})}
+  // title (opening)
+  vis($('title'),t,0.15,3.0,{din:.8,dout:.6,blur:18});
+  drawPills(t);
+  // status chip
+  const chip=$('chip');
+  const cv=vis(chip,t,17.95,23.7,{din:.55,dout:.55,blur:14,base:'translateX(-50%)'});
+  if(cv>0){
+    let st='cutting pauses…';
+    if(t>=19.46)st='adding captions…';
+    if(t>=20.28)st='finishing…';
+    if(t>=21.05)st='✓ reel ready';
+    if(t>=22.05)st='✓ on your laptop';
+    $('chipst').textContent=st;
+    $('chipst').style.color=t>=21.05?'#9E1B1B':'rgba(28,25,22,.7)';
+    $('barf').style.width=(100*eio(prog(t,18.2,21.05)))+'%';
+  }
+  // end card
+  vis($('endc'),t,24.3,null,{din:.9,blur:20,dy:14});
+  drawCaps(t);
+}
+window.render=render;
+</script></body></html>
