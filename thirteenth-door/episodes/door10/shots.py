@@ -70,11 +70,13 @@ def kids_back_to_back(t, x, floor, s, ej="scared", ep="scared", look=0.0, hug=0.
 @shot(0.0, A["s02"], fx="replay")
 def s01_recap_saw(t):
     o = [BG(L.cellar_recap_static())]
-    o.append(g(P.candle(t, 1), 160, 1300, 0, 0.9))
-    o.append(L.saw_in_dark(t, 640, 840, 1.0))
+    o.append(L.saw_in_dark(t, 330, 760, 0.9))
+    o.append(person("june", {"arm_f": -60, "fore_f": -70, "arm_b": -20, "head": -10 + 4 * min(1, t)}, "scared",
+                    820, 1500, 0.95, flip=True, t=t))
+    o.append(g(L.oil_lamp(t, 0, 2), 640, 1290, 0, 1.0))
     o.append(previously(t))
-    o.append(FX(P.darkness([candle_light(t, 160, 1120, 420), (640, 840, 260)], op=(0.6, 0.38))))
-    return "".join(o), cam(t, A["s02"], 1.0, 1.12, (540, 1000), (600, 900))
+    o.append(FX(P.darkness([candle_light(t, 640, 1120, 560), (330, 760, 300)], op=(0.52, 0.34))))
+    return "".join(o), cam(t, A["s02"], 0.92, 1.02, (560, 1050), (520, 1000))
 
 
 # ============================================================ S02  the countdown begins: the clock, 11:58
@@ -156,22 +158,42 @@ def s07_rule_three(t):
 
 
 # ============================================================ the countdown cards
-def card_shot(t, dur, hh, mm, big, small, red=False, stopped=False, blows=(), mm_to=None):
+def card_shot(t, dur, hh, mm, big, small, red=False, stopped=False, blows=(), mm_to=None, frame="mid", still_t=None):
+    """THE DEVICE. frame: 'wide' (the whole kitchen wall, the kids tiny under the clock), 'low' (low angle on
+    the pendulum), 'hands' (extreme close-up of the dial), 'push' (slow push on the face as it goes still).
+    The typed time card is pinned to the screen top like a title card."""
     m = mm if mm_to is None else lerp(mm, mm_to, ease(min(1, t / max(dur * 0.8, 0.1))))
-    o = [BG(L.kitchen_wall())]
     shake = sum(np.exp(-max(0, t - b) * 14) * (t > b) for b in blows)
+    o = [BG(L.kitchen_wall() + D.floor(1980, 3000, 540, seed=23))]
     o.append(g(L.regulator(t, hh, m, stopped, shake), 540 + shake * 5 * np.sin(t * 61), 960, shake * 1.5, 1.0))
-    o.append(g(L.time_card(t, big, small, red), 540, 330, 0, 0.9))
     for k, b in enumerate(blows):
         o.append(P.dust_fall(t, b, 300 + k * 240, 160, 9, 13200 + k))
-    o.append(g(L.oil_lamp(t, shake * 0.6, 3), 120, 1640, 0, 0.9))
-    o.append(FX(P.darkness([(540, 900, 520), candle_light(t, 120, 1480, 330)], op=(0.5, 0.32))))
-    return "".join(o), cam(t, dur, 1.02, 1.12, (540, 900), (540, 820))
+    pools = [(540, 900, 520), candle_light(t, 120, 1480, 330)]
+    if frame == "wide":
+        sp = [(60, 2080, 1.0), (1020, 2080, 1.0)]
+        o.append(kids_back_to_back(t, 540, 2120, 0.8, look=0.6))
+        o.append(lamps(t, sp, shake))
+        pools = [(540, 900, 520)] + lamp_pools(t, sp, 380, shake)
+        z, cx, cy = cam(t, dur, 0.6, 0.66, (540, 1420), (540, 1400))
+    else:
+        o.append(g(L.oil_lamp(t, shake * 0.6, 3), 120, 1640, 0, 0.9))
+        if frame == "low":
+            z, cx, cy = cam(t, dur, 1.5, 1.62, (540, 1420), (540, 1380))
+            pools = [(540, 1300, 420)] + pools
+        elif frame == "hands":
+            z, cx, cy = cam(t, dur, 2.6, 2.9, (540, 1000), (550, 975))
+        else:
+            z, cx, cy = cam(t, dur, 1.05, 1.9, (540, 1000), (540, 960), drift=0.2)
+    z *= 1 + 0.012 * shake
+    # the card, pinned to the screen (world position derived from the camera)
+    o.append(g(L.time_card(t, big, small, red), cx, cy + (330 - 960) / z, 0, 0.9 / z))
+    o.append(FX(P.darkness(pools, op=(0.5, 0.32))))
+    return "".join(o), (z, cx, cy)
 
 
 @shot(A["s08"], A["s09"])
 def s08_card_midnight(t):
-    return card_shot(t, A["s09"] - A["s08"], 12, 0, "12:00", "MIDNIGHT", blows=(0.9,))
+    return card_shot(t, A["s09"] - A["s08"], 12, 0, "12:00", "MIDNIGHT", blows=(0.9,), frame="wide")
 
 
 # ============================================================ S09  the hammering began upstairs
@@ -181,20 +203,24 @@ def s09_ceiling(t):
     blows = [0.3, 1.3]
     o = [BG(kitchen(t))]
     # the ceiling over the kitchen: beams, a hanging lamp swinging on its chain
-    o.append(D.rect(-900, -400, 1980, 240, "#2A2018"))
+    o.append(L.ceiling_plaster())
     for k in range(6):
         x = -300 + k * 300
         o.append(shape([(x, -400), (x + 70, -400), (x + 70, 240), (x, 240)], D.WOOD, seed=13300 + k, w=4, shade=0.2,
                        hi=0.1, smooth=False))
+    for k, (b, (bx, by)) in enumerate(zip(blows, ((420, 60), (760, -40)))):   # the plaster bulges and cracks
+        if t > b:
+            o.append(g(P.bulge(90, True, 13340 + k), bx, by, 0, 0.6 + 0.4 * pop(t, b, 14, 24)))
     shake = sum(np.exp(-max(0, t - b) * 9) * (t > b) for b in blows)
     sw = 10 * np.sin(t * 2.4) * (0.3 + shake)
     o.append(g(D.thin([(0, 0), (0, 420)], 4, OCHRE, 13310) + g(L.oil_lamp(t, shake * 0.5, 4), 0, 720, 0, 1.2),
                540, 0, sw))
     for k, b in enumerate(blows):
-        o.append(P.dust_fall(t, b, 260 + k * 420, 250, 14, 13320 + k))
-        o.append(P.dust_fall(t, b + 0.05, 700 - k * 300, 250, 10, 13330 + k))
-    o.append(FX(P.darkness([candle_light(t, 540 + sw * 12, 600, 460)], op=(0.5, 0.32))))
-    z, cx, cy = cam(t, dur, 1.0, 1.08, (540, 600), (540, 640))
+        bx, by = ((420, 60), (760, -40))[k]
+        o.append(P.dust_fall(t, b, bx, by + 60, 16, 13320 + k))
+        o.append(P.dust_fall(t, b + 0.05, bx + 80, by + 80, 10, 13330 + k))
+    o.append(FX(P.darkness([candle_light(t, 540 + sw * 12, 600, 560)], op=(0.48, 0.3))))
+    z, cx, cy = cam(t, dur, 1.0, 1.08, (540, 560), (540, 600))
     return "".join(o), (z * (1 + 0.012 * shake), cx, cy)
 
 
@@ -217,7 +243,7 @@ def s10_look_up(t):
 
 @shot(A["s11"], A["s12"])
 def s11_card_one(t):
-    return card_shot(t, A["s12"] - A["s11"], 1, 0, "1:00", "ONE IN THE MORNING", blows=(0.2, 0.9), mm_to=0)
+    return card_shot(t, A["s12"] - A["s11"], 1, 0, "1:00", "ONE IN THE MORNING", blows=(0.2, 0.9), mm_to=0, frame="low")
 
 
 # ============================================================ S12  it came down the stairs
@@ -234,7 +260,7 @@ def s12_stairs(t):
 
 @shot(A["s13"], A["s14"])
 def s13_card_two(t):
-    return card_shot(t, A["s14"] - A["s13"], 2, 0, "2:00", "TWO IN THE MORNING", blows=(0.1, 0.55, 1.0))
+    return card_shot(t, A["s14"] - A["s13"], 2, 0, "2:00", "TWO IN THE MORNING", blows=(0.1, 0.55, 1.0), frame="hands")
 
 
 # ============================================================ S14  right outside the kitchen
@@ -312,8 +338,7 @@ def s18_card_247(t):
     stop_t = dur - 0.15
     blows = (0.2, 0.75, 1.3, 1.85)
     o, (z, cx, cy) = card_shot(t, dur, 2, 44, "2:47", "THE HAMMERING STOPS", red=True, stopped=t > stop_t,
-                               blows=blows, mm_to=47)
-    z, cx, cy = cam(t, dur, 1.0, 1.35, (540, 900), (540, 960))
+                               blows=blows, mm_to=47, frame="push")
     return o, (z, cx, cy)
 
 
@@ -376,7 +401,7 @@ PZ = -690          # camera centre y that puts the strip of light low on screen,
 
 
 def pantry_dark(t, lit=1.0):
-    o = L.pantry_door_inside_static()
+    o = L.pantry_door_inside_static() + L.floor_clutter()
     if lit < 1:
         o += D.poly([(-520, -14), (630, -14), (760, 120), (-640, 120)], "#0E0B08", 1 - lit)
     return o
@@ -398,10 +423,10 @@ def s22_dark(t):
     dur = A["s23"] - A["s22"]
     o = [BG(pantry_dark(t))]
     br = 0.025 * np.sin(t * 7)
-    o.append(crouch("june", -430, 260, 2.0, "scared", t, flip=True, pose={"head": -6}))
-    o.append(crouch("pip", 620, 230, 2.1, "scared", t, sq=(1 + br, 1 - br), extra=g(K.teddy(), 50, -90, -10, 1.0)))
-    o.append(FX(P.darkness(strip_pools(t, extra=[(600, -420, 260), (-430, -440, 200)]), op=(0.62, 0.42))))
-    return "".join(o), cam(t, dur, 1.0, 1.08, (160, PZ + 170), (300, PZ + 150))
+    o.append(crouch("june", -430, -40, 2.0, "scared", t, flip=True, pose={"head": -6}))
+    o.append(crouch("pip", 620, -60, 2.1, "scared", t, sq=(1 + br, 1 - br), extra=g(K.teddy(), 50, -90, -10, 1.0)))
+    o.append(FX(P.darkness(strip_pools(t, extra=[(600, -700, 280), (-430, -720, 220)]), op=(0.62, 0.42))))
+    return "".join(o), cam(t, dur, 1.0, 1.08, (160, PZ), (300, PZ - 20))
 
 
 @shot(A["s23"], A["s24"])
@@ -409,8 +434,8 @@ def s23_heart(t):
     dur = A["s24"] - A["s23"]
     o = [BG(pantry_dark(t))]
     beat = max(0, np.sin(t * 2 * np.pi * 1.6)) ** 6
-    o.append(crouch("june", 360, 420, 2.9, "scared", t, pose={"arm_f": -30, "fore_f": -120, "head": 4}))
-    o.append(FX(P.darkness(strip_pools(t, extra=[(380, -520, 360 * (1 + 0.06 * beat))]), op=(0.6, 0.4))))
+    o.append(crouch("june", 360, -40, 2.9, "scared", t, pose={"arm_f": -30, "fore_f": -120, "head": 4}))
+    o.append(FX(P.darkness(strip_pools(t, extra=[(380, -900, 380 * (1 + 0.06 * beat))]), op=(0.6, 0.4))))
     z, cx, cy = cam(t, dur, 1.0, 1.08, (420, PZ - 60), (400, PZ - 90))
     return "".join(o), (z * (1 + 0.02 * beat), cx, cy)
 
@@ -421,19 +446,19 @@ def s24_strip(t):
     o = [BG(pantry_dark(t))]
     o.append(D.dust_motes(t, -400, -40, 500, 90, 26, 13950, col="#FFF3CF"))
     o.append(FX(P.darkness(strip_pools(t), op=(0.6, 0.42))))
-    return "".join(o), cam(t, dur, 1.5, 1.75, (60, -300), (60, -260))
+    return "".join(o), cam(t, dur, 1.2, 1.4, (60, -60), (60, -30))
 
 
 @shot(A["s25"], A["s26"])
 def s25_footsteps(t):
     dur = A["s26"] - A["s25"]
     o = [BG(pantry_dark(t))]
-    step = min(3, int(t / 0.95))
-    o.append(L.feet_shadows(t, -760 + step * 260))
+    step = min(3, int(t / 0.85))
+    o.append(L.feet_shadows(t, -500 + step * 180))
     o.append(D.dust_motes(t, -400, -40, 500, 90, 20, 13951, col="#FFF3CF"))
     o.append(FX(P.darkness(strip_pools(t), op=(0.6, 0.42))))
-    z, cx, cy = cam(t, dur, 1.4, 1.55, (0, -300), (40, -280))
-    bump = sum(np.exp(-max(0, t - k * 0.95) * 12) * (t > k * 0.95) for k in range(4))
+    z, cx, cy = cam(t, dur, 1.15, 1.3, (0, -60), (40, -40))
+    bump = sum(np.exp(-max(0, t - k * 0.85) * 12) * (t > k * 0.85) for k in range(4))
     return "".join(o), (z * (1 + 0.012 * bump), cx, cy)
 
 
@@ -442,9 +467,9 @@ def s26_stop(t):
     dur = A["s27"] - A["s26"]
     o = [BG(pantry_dark(t))]
     o.append(L.feet_shadows(t, 40))
-    o.append(crouch("june", -440, 260, 2.0, "shock", t, flip=True, pose={"head": 10}))
-    o.append(crouch("pip", 640, 230, 2.1, "shock", t, extra=g(K.teddy(), 50, -90, -10, 1.0)))
-    o.append(FX(P.darkness(strip_pools(t, extra=[(620, -420, 240), (-440, -440, 200)]), op=(0.62, 0.42))))
+    o.append(crouch("june", -440, -40, 2.0, "shock", t, flip=True, pose={"head": 10}))
+    o.append(crouch("pip", 640, -60, 2.1, "shock", t, extra=g(K.teddy(), 50, -90, -10, 1.0)))
+    o.append(FX(P.darkness(strip_pools(t, extra=[(620, -700, 260), (-440, -720, 220)]), op=(0.62, 0.42))))
     return "".join(o), cam(t, dur, 0.95, 1.05, (100, PZ), (60, PZ + 20))
 
 
@@ -452,8 +477,8 @@ def s26_stop(t):
 def s27_breath(t):
     dur = A["s28"] - A["s27"]
     o = [BG(pantry_dark(t))]
-    o.append(crouch("june", 420, 420, 3.0, "shock", t, pose={"arm_f": -150, "fore_f": -110, "head": 2}))
-    o.append(FX(P.darkness(strip_pools(t, extra=[(430, -560, 330)]), op=(0.62, 0.42))))
+    o.append(crouch("june", 420, -40, 3.0, "shock", t, pose={"arm_f": -150, "fore_f": -110, "head": 2}))
+    o.append(FX(P.darkness(strip_pools(t, extra=[(430, -930, 360)]), op=(0.62, 0.42))))
     return "".join(o), cam(t, dur, 1.0, 1.12, (430, PZ - 80), (430, PZ - 110), drift=0.3)
 
 
@@ -496,8 +521,8 @@ def s29_dragged(t):
     dy = -480 * pull
     o.append(g(pip_leg() + hand_from_gap(1.0, 220, 1.0, "gapclip2"), 0, dy))
     o.append(person("pip", {"arm_f": -170, "fore_f": -20, "arm_b": -160, "fore_b": -10, "head": 10}, "shock",
-                    720, 780 + dy, 1.9, t=t, rot=-35))
-    o.append(FX(P.darkness([(260, 20 + dy * 0.3, 380 * lit + 60), (650, 200 + dy, 300)], op=(0.64, 0.46))))
+                    720, 600 + dy, 1.9, t=t, rot=-35))
+    o.append(FX(P.darkness([(260, 20 + dy * 0.3, 380 * lit + 60), (650, 60 + dy, 320)], op=(0.64, 0.46))))
     return "".join(o), cam(t, dur, 1.2, 1.0, (420, 150), (300, 60))
 
 
@@ -508,9 +533,9 @@ def s30_hold(t):
     o.append(D.thin([(520, 420), (300, 160), (120, 6)], 16, "#14100C", 13900, op=0.7))       # drag marks
     o.append(D.thin([(640, 440), (400, 180), (230, 6)], 10, "#14100C", 13901, op=0.6))
     o.append(g(K.teddy(), 330, 40, -60, 2.0))
-    o.append(crouch("june", -380, 330, 2.4, "shock", t, flip=True,
+    o.append(crouch("june", -230, -60, 2.4, "shock", t, flip=True,
                     pose={"arm_f": -70, "fore_f": -10, "head": 8}))
-    o.append(FX(P.darkness([(330, -20, 260), (-380, -520, 260)], op=(0.64, 0.46)) +
+    o.append(FX(P.darkness([(330, -20, 260), (-230, -800, 280)], op=(0.64, 0.46)) +
                 P.glow(330, 0, 200, "#EDB65C", 0.10)))
     return "".join(o), cam(t, dur, 1.0, 1.12, (0, PZ + 120), (60, PZ + 140), drift=0.4)
 

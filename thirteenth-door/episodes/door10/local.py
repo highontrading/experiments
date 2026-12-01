@@ -592,3 +592,33 @@ def pantry_door_leaf(w=320, h=760):
                    shade=0.2, hi=0.2, smooth=False))
     o.append(T("PANTRY", w / 2, -h + 200, 30, PAPER, spacing=6).replace('fill="', 'fill-opacity="0.7" fill="'))
     return "".join(o)
+
+
+@lru_cache(None)
+def ceiling_plaster():
+    """the kitchen ceiling seen from below: cracked, water-stained plaster between the beams"""
+    o = [D.rect(-900, -500, 1980, 240, "#C9BD9C")]
+    o.append(D.age_wall(-900, -500, 1980, 640, seed=14))
+    o.append(D.rect(-900, 200, 1980, 240, "#8C7F60"))
+    o.append(D.thin([(-900, 240), (1980, 240)], 4, D.GRAIN, 14001))
+    return "".join(o)
+
+
+@lru_cache(None)
+def floor_clutter():
+    """sacks, a crate and jars on the pantry floor either side of the door, near the strip of light"""
+    o = []
+    o.append(shape([(-500, 60), (-470, -150), (-400, -200), (-330, -160), (-300, 70)], "#C9BD9C", seed=14010, w=4,
+                   shade=0.22, hi=0.1, tex="dots", tex_n=14))                                  # flour sack
+    o.append(T("FLOUR", -400, -40, 30, "#6B5030", spacing=3))
+    o.append(shape([(360, 70), (620, 70), (620, -160), (360, -160)], D.WOOD2, seed=14011, w=4, shade=0.2, hi=0.15,
+                   hi_col=D.WOOD_HI, smooth=False))                                           # crate
+    for k in range(3):
+        o.append(D.thin([(370, -100 + k * 60), (610, -100 + k * 60)], 3, D.GRAIN, 14012 + k))
+    for k, (x, col) in enumerate(((-250, TEAL), (-190, OCHRE), (420, PAPER), (500, BRICK), (570, TEAL))):
+        y = 60 if x < 0 else -160
+        o.append(shape([(x - 26, y), (x + 26, y), (x + 24, y - 90), (x - 24, y - 90)], col, seed=14020 + k, w=3,
+                       shade=0.22, hi=0.3, hi_col="#F7EFDC"))
+        o.append(shape([(x - 28, y - 90), (x + 28, y - 90), (x + 24, y - 104), (x - 24, y - 104)], PAPER, seed=14030 + k,
+                       w=2, shade=0.2, hi=0, smooth=False))
+    return "".join(o)

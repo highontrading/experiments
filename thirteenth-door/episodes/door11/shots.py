@@ -78,6 +78,7 @@ def sawdust(t, n=60, seed=0):
 def door_shot(t, dur, n, room, open_t=0.35, z1=2.2, light=(540, 1100, 380), base=1500, focus=(540, 1300), rs=0.62):
     """focus = the point of the room that should sit in the middle of the doorway; rs = room scale"""
     room = g(g(room, -focus[0], -focus[1]), 540, base - 330, 0, rs)
+    FACES[:] = [(540 + rs * (x - focus[0]), base - 330 + rs * (y - focus[1]), rs * r) for x, y, r in FACES]
     """THE DEVICE: corridor wall, number plate, the door swings in, the camera pushes through the frame"""
     o = [BG(L.corridor_wall(540, base, 1.0, n))]
     o.append(L.doorway(t, n, room, open_t, 0.6, 540, base, 1.0))
@@ -337,7 +338,7 @@ def s21_grandmother(t):
     svg, _ = stand("clara", {"arm_f": -30, "fore_f": -20, "head": 6}, "ghost", 560, 2900, 2.2, flip=True, t=t, seed=7)
     o.append(X.ghost(svg, 0.6 + 0.05 * np.sin(t * 3)))
     o.append(FX(P.darkness([(560, 1000, 520)], op=(0.5, 0.32)) + P.glow(560, 900, 380, "#71906A", 0.14)))
-    return "".join(o), cam(t, dur, 1.0, 1.06, (560, 1500), (560, 1480))
+    return "".join(o), cam(t, dur, 1.0, 1.06, (560, 1680), (560, 1660))
 
 
 # ============================================================ but I couldn't find Pip
