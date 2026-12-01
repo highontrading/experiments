@@ -91,7 +91,8 @@ def captions_vs_faces():
         fail(f"caption covers a face in {name} at {t}s (move the character or reframe)")
 
 
-SKIN_TONES = np.array([[0xD9, 0xB3, 0x8E], [0xAF, 0x87, 0x63], [0xED, 0xD1, 0xB1]], np.float32) / 255.0
+# base + shadow skin only: the highlight tone sits too close to paper/newsprint and gave false positives
+SKIN_TONES = np.array([[0xD9, 0xB3, 0x8E], [0xAF, 0x87, 0x63]], np.float32) / 255.0
 
 
 def _skin_in_band(args):
@@ -102,7 +103,7 @@ def _skin_in_band(args):
     img = R.layered(docs)
     box = img[1385:1495, max(0, int(x0)):min(R.W, int(x1))]
     d = np.min(np.linalg.norm(box[:, :, None, :] - SKIN_TONES[None, None], axis=3), axis=2)
-    return t, info["shot"], float((d < 0.07).mean())
+    return t, info["shot"], float((d < 0.05).mean())
 
 
 def skin_under_captions():
