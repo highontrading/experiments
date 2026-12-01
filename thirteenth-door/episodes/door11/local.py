@@ -13,7 +13,7 @@ import detail as D
 import props as P
 import sets2 as S2
 
-WATER = "#0E0B08"
+WATER = "#1E2A20"
 WATER_HI = "#2B3A30"
 WATER_LINE = "#5E6B57"
 
@@ -315,6 +315,10 @@ def black_water(t, level, x0=-900, x1=1980, depth=900, seed=0, wade=None):
     for k in range(6):
         x = rng.uniform(x0 + 300, x1 - 300) + 20 * np.sin(t * 1.3 + k)
         o.append(D.thin([(x - 30, level + 6), (x + 30, level + 6)], 2, "#C9D2C0", 12850 + k, op=0.35))
+    for k in range(5):        # the lamp's reflection broken up on the surface
+        y = level + 30 + k * 34
+        x = 440 + 14 * np.sin(t * 2 + k)
+        o.append(D.thin([(x - 70 + k * 8, y), (x + 70 - k * 8, y + 2)], 5 - k * 0.6, "#EDB65C", 12870 + k, op=0.5 - k * 0.08))
     if wade:
         wx, wt0 = wade
         for k in range(3):

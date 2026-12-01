@@ -12,14 +12,7 @@ at, end = epi.at, epi.end
 
 import cast_extra as X
 X.register()
-try:
-    import sets_shared as SS
-except Exception:
-    SS = None
-
-
-def _has(name):
-    return SS is not None and hasattr(SS, name)
+import sets_shared as SS
 
 
 _spec = _iu.spec_from_file_location("door10_local", os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -38,36 +31,21 @@ A = dict(
 A["s29"] = A["scare"] + 2.5
 
 
-# ------------------------------------------------------------------ shared sets (stand-ins until they land)
+# ------------------------------------------------------------------ shared sets
 def corridor(t):
-    if _has("corridor"):
-        return SS.corridor(t)
-    o = [D.rect(-900, -400, 1980, 2400, "#1A1410")]
-    vx, vy = 540, 820
-    for k in range(9, -1, -1):        # receding door pairs
-        s = 0.18 + 0.9 * (k / 9) ** 1.6
-        for sx in (-1, 1):
-            x = vx + sx * 560 * s
-            o.append(g(L.door_leaf(k + 1), x - 180 * s, vy + 760 * s, 0, s * 0.9, s))
-    o.append(D.floor(vy + 760 * 0.18 + 40, 2400, vx, seed=111))
-    return "".join(o)
+    return SS.corridor(t)
 
 
-def workshop(t):
-    if _has("workshop"):
-        return SS.workshop(t)
-    o = [D.wallpaper(-900, 0, 1980, 1150, seed=121), D.wainscot(1150, 350, seed=12), D.floor(1500, 2400, 540, seed=121)]
-    for k in range(8):
-        o.append(shape([(-300 + k * 210, 300), (-280 + k * 210, 300), (-280 + k * 210, 700), (-300 + k * 210, 700)],
-                       D.WOOD2, seed=14000 + k, w=3, shade=0.2, hi=0.1, smooth=False))
-    return "".join(o)
+def workshop(t, name="JUNE"):
+    return SS.workshop(t, name=name)
 
 
 def kitchen(t):
-    if _has("kitchen"):
-        return SS.kitchen(t)
-    return D.cornice(240) + D.wallpaper(-900, 240, 1980, 1100, seed=21) + D.wainscot(1100, 350, seed=5) + \
-        D.floor(1450, 2400, 540, seed=22)
+    return SS.kitchen(t, night=True)
+
+
+def KD(t, pools, op=(0.5, 0.32)):
+    return P.darkness(SS.kitchen_lights(t, True) + list(pools), op=op)
 
 
 def sawdust(t, n=60, seed=0):
@@ -120,7 +98,7 @@ def s02_break_rules(t):
         fall = max(0, t - k) ** 2 * 500
         o.append(g(L10.rules_sheet(), 540 + side * (60 + 300 * rip), 900 + fall, side * 25 * rip, 0.3 * (1 if rip < 1 else 0.98)))
     o.append(g(L10.oil_lamp(t, 0, 1), 140, 1800, 0, 1.1))
-    o.append(FX(P.darkness([candle_light(t, 140, 1600, 420), (540, 1000, 420)], op=(0.5, 0.32))))
+    o.append(FX(KD(t, [candle_light(t, 140, 1600, 420), (540, 1000, 420)], op=(0.5, 0.32))))
     return "".join(o), cam(t, dur, 1.0, 1.1, (540, 1150), (540, 1100))
 
 
@@ -179,7 +157,7 @@ def drowned(t, level=1560, wade=None):
 
 @shot(A["d3"], A["s09"])
 def s08_door_three(t):
-    room = kitchen(t) + L.black_water(t, 1250) + L.floating_things(t, 1250)
+    room = kitchen(t) + L.black_water(t, 1480) + L.floating_things(t, 1480)
     return door_shot(t, A["s09"] - A["d3"], 3, room, light=(540, 1100, 360), focus=(540, 1150))
 
 
@@ -194,8 +172,8 @@ def s09_water(t):
     o.append(svg)
     o.append(L.black_water(t, level, wade=(540, 0)))
     o.append(L.floating_things(t, level))
-    o.append(FX(P.darkness([(540, 1300, 520)], op=(0.5, 0.32)) + P.glow(540, level, 420, "#71906A", 0.12)))
-    return "".join(o), cam(t, dur, 1.0, 1.08, (540, 1300), (540, 1340))
+    o.append(FX(KD(t, [(540, 1450, 520), (540, level + 80, 420)], op=(0.5, 0.32)) + P.glow(540, level, 420, "#71906A", 0.12)))
+    return "".join(o), cam(t, dur, 1.0, 1.08, (540, 1560), (540, 1600))
 
 
 # ============================================================ the corridor
@@ -203,49 +181,49 @@ def s09_water(t):
 def s10_corridor(t):
     dur = A["s11"] - A["s10"]
     o = [BG(corridor(t))]
-    svg, _ = stand("june", {"arm_f": -20, "arm_b": 10, "head": -8}, "awe", 540, 1900, 0.9, t=t)
+    x, feet_y, sc = SS.corridor_place(300 - 200 * t / dur, 0)
+    svg, _ = stand("june", walk(t * 6, 12, {"arm_f": -20, "arm_b": 10, "head": -8}), "awe", x, feet_y, sc, t=t)
     o.append(svg)
-    o.append(FX(P.darkness([(540, 1200, 460), (540, 820, 160)], op=(0.55, 0.36)) + P.glow(540, 800, 200, "#71906A", 0.2)))
-    return "".join(o), cam(t, dur, 0.95, 1.05, (540, 1250), (540, 1200))
+    o.append(FX(SS.corridor_fx(t)))
+    return "".join(o), cam(t, dur, 0.95, 1.05, (540, 1150), (540, 1120))
 
 
 @shot(A["s11"], A["s12"])
 def s11_doors(t):
     dur = A["s12"] - A["s11"]
     o = [BG(corridor(t))]
-    o.append(FX(P.darkness([(540, 900, 420)], op=(0.52, 0.34)) + P.glow(540, 800, 200, "#71906A", 0.2)))
-    return "".join(o), cam(t, dur, 1.2, 1.35, (300, 1000), (360, 980))
+    o.append(FX(SS.corridor_fx(t)))
+    return "".join(o), cam(t, dur, 1.2, 1.35, (300, 1050), (360, 1030))
 
 
 @shot(A["s12"], A["s13"])
 def s12_forever(t):
     dur = A["s13"] - A["s12"]
     o = [BG(corridor(t))]
-    o.append(FX(P.darkness([(540, 840, 260)], op=(0.55, 0.38)) + P.glow(540, 820, 160, "#71906A", 0.24)))
-    return "".join(o), cam(t, dur, 1.3, 2.4, (540, 900), (540, 840))
+    o.append(FX(SS.corridor_fx(t)))
+    return "".join(o), cam(t, dur, 1.3, 2.6, (540, 1050), (540, 1012))
 
 
 # ============================================================ the families
-def family(t, x0=0, setting=0.0, op=0.55):
-    """the Whitlocks (1882): mother laying plates, father seated, as lost souls"""
-    o = []
+def family(t, x0=0, op=0.55, fid="fam"):
+    """the Whitlocks (1882): mother laying plates, father seated - lost souls. Returns FX-layer svg (after darkness)."""
     pm = {"arm_f": -60 - 20 * np.sin(t * 1.4), "fore_f": -50, "arm_b": -40, "fore_b": -40, "head": 8}
     svg, _ = stand("whitlock_mother", pm, "ghost", 330 + x0, 1640, 0.85, t=t, seed=3)
-    o.append(X.ghost(svg + g(shape(ellipse_pts(0, 0, 60, 14, n=12), "#EDE3CC", seed=14200, w=2.4, shade=0.2, hi=0.2),
-                             470 + x0, 1200 - 10 * np.sin(t * 1.4)), op))
+    plate = g(shape(ellipse_pts(0, 0, 60, 14, n=12), "#EDE3CC", seed=14200, w=2.4, shade=0.2, hi=0.2),
+              470 + x0, 1200 - 10 * np.sin(t * 1.4))
+    o = X.ghost(svg + plate, op, fid=fid + "m")
     svg = person("whitlock_father", {"leg_f": -84, "leg_b": -80, "arm_f": -70, "fore_f": -40, "head": 2}, "haunted",
                  820 + x0, 1470, 0.85, flip=True, t=t, seed=4)
-    o.append(X.ghost(g(L.chair(), 860 + x0, 1640, 0, -0.9, 0.9) + svg, op))
-    return "".join(o)
+    o += X.ghost(g(L.chair(), 860 + x0, 1640, 0, -0.9, 0.9) + svg, op, fid=fid + "f")
+    return o
 
 
 @shot(A["s13"], A["s14"])
 def s13_families(t):
     dur = A["s14"] - A["s13"]
     o = [BG(L.dining_static())]
-    o.append(family(t))
     o.append(FX(P.darkness([(180, 700, 300), (900, 700, 300), (540, 1300, 520)], op=(0.52, 0.34)) +
-                P.glow(540, 1200, 480, "#71906A", 0.12)))
+                P.glow(540, 1200, 480, "#71906A", 0.12) + family(t)))
     return "".join(o), cam(t, dur, 0.92, 1.02, (540, 1150), (540, 1120))
 
 
@@ -253,8 +231,8 @@ def s13_families(t):
 def s14_old_clothes(t):
     dur = A["s15"] - A["s14"]
     o = [BG(L.dining_static())]
-    o.append(family(t, -40, op=0.6))
-    o.append(FX(P.darkness([(300, 1000, 420), (820, 1050, 380)], op=(0.52, 0.34)) + P.glow(540, 1100, 420, "#71906A", 0.12)))
+    o.append(FX(P.darkness([(300, 1000, 420), (820, 1050, 380)], op=(0.52, 0.34)) + P.glow(540, 1100, 420, "#71906A", 0.12)
+                + family(t, -40, op=0.6)))
     return "".join(o), cam(t, dur, 1.25, 1.35, (560, 1060), (520, 1040))
 
 
@@ -262,8 +240,8 @@ def s14_old_clothes(t):
 def s15_suppers(t):
     dur = A["d6"] - A["s15"]
     o = [BG(L.dining_static())]
-    o.append(family(t, 0, op=0.5))
-    o.append(FX(P.darkness([(540, 1290, 380)], op=(0.55, 0.36)) + P.glow(540, 1280, 360, "#71906A", 0.14)))
+    o.append(FX(P.darkness([(540, 1290, 380)], op=(0.55, 0.36)) + P.glow(540, 1280, 360, "#71906A", 0.14) +
+                family(t, 0, op=0.5)))
     return "".join(o), cam(t, dur, 1.4, 1.65, (440, 1250), (560, 1250))
 
 
@@ -295,13 +273,14 @@ def s17_dad(t):
 
 
 # ============================================================ room eight: Mom and Clara
-def mom_clara(t, op=0.58):
-    o = []
+def clara_ghost(t, op=0.58, fid="clara"):
     svg, _ = stand("clara", {"arm_f": -30, "fore_f": -20, "head": 6}, "ghost", 700, 1760, 0.9, flip=True, t=t, seed=7)
-    o.append(X.ghost(svg, op))
+    return X.ghost(svg, op, fid=fid)
+
+
+def mom_clara(t, op=0.58, ghost_in=True):
     svg, _ = stand("mom", {"arm_f": -30, "fore_f": -20, "head": -4}, "sad", 400, 1760, 0.9, t=t, seed=8, extra=K.shawl())
-    o.append(svg)
-    return "".join(o)
+    return (clara_ghost(t, op) if ghost_in else "") + svg
 
 
 def room_eight(t):
@@ -317,8 +296,8 @@ def s18_door_eight(t):
 def s19_mom_clara(t):
     dur = A["s20"] - A["s19"]
     o = [BG(L.nursery_static())]
-    o.append(mom_clara(t))
-    o.append(FX(P.darkness([(550, 1150, 520)], op=(0.5, 0.32)) + P.glow(700, 1100, 320, "#71906A", 0.14)))
+    o.append(mom_clara(t, ghost_in=False))
+    o.append(FX(P.darkness([(550, 1150, 520)], op=(0.5, 0.32)) + P.glow(700, 1100, 320, "#71906A", 0.14) + clara_ghost(t)))
     return "".join(o), cam(t, dur, 1.0, 1.1, (550, 1200), (550, 1160))
 
 
@@ -326,8 +305,8 @@ def s19_mom_clara(t):
 def s20_same_eyes(t):
     dur = A["s21"] - A["s20"]
     o = [BG(L.nursery_static())]
-    o.append(mom_clara(t, 0.7))
-    o.append(FX(P.darkness([(550, 1000, 440)], op=(0.5, 0.32))))
+    o.append(mom_clara(t, ghost_in=False))
+    o.append(FX(P.darkness([(550, 1000, 440)], op=(0.5, 0.32)) + clara_ghost(t, 0.7)))
     return "".join(o), cam(t, dur, 2.0, 2.3, (550, 1200), (550, 1190))
 
 
@@ -336,8 +315,8 @@ def s21_grandmother(t):
     dur = A["s22"] - A["s21"]
     o = [BG(L.nursery_static())]
     svg, _ = stand("clara", {"arm_f": -30, "fore_f": -20, "head": 6}, "ghost", 560, 2900, 2.2, flip=True, t=t, seed=7)
-    o.append(X.ghost(svg, 0.6 + 0.05 * np.sin(t * 3)))
-    o.append(FX(P.darkness([(560, 1000, 520)], op=(0.5, 0.32)) + P.glow(560, 900, 380, "#71906A", 0.14)))
+    o.append(FX(P.darkness([(560, 1000, 520)], op=(0.5, 0.32)) + P.glow(560, 900, 380, "#71906A", 0.14) +
+                X.ghost(svg, 0.6 + 0.05 * np.sin(t * 3), fid="gran")))
     return "".join(o), cam(t, dur, 1.0, 1.06, (560, 1680), (560, 1660))
 
 
@@ -346,87 +325,89 @@ def s21_grandmother(t):
 def s22_no_pip(t):
     dur = A["d12"] - A["s22"]
     o = [BG(corridor(t))]
-    svg, _ = stand("june", {"arm_f": -60, "fore_f": -80, "arm_b": -50, "fore_b": -70, "head": 10}, "scared", 540,
-                   1760, 0.75, t=t)
+    x, feet_y, sc = SS.corridor_place(-150, 60)
+    svg, _ = stand("june", {"arm_f": -60, "fore_f": -80, "arm_b": -50, "fore_b": -70, "head": 10}, "scared", x,
+                   feet_y, sc, t=t)
     o.append(svg)
-    o.append(FX(P.darkness([(540, 1400, 360)], op=(0.6, 0.42))))
-    return "".join(o), cam(t, dur, 1.0, 0.82, (540, 1300), (540, 1200))
+    o.append(FX(SS.corridor_fx(t)))
+    return "".join(o), cam(t, dur, 1.0, 0.85, (560, 1250), (540, 1150))
 
 
 # ============================================================ door twelve: the workshop
-def workshop_room(t, carved=1.0, lift=0.0):
-    o = [workshop(t)]
-    o.append(g(L.carved_door("JUNE", carved), 620, 1560, -4, 1.0))
-    o.append(g(X.silas_back(lift), 380, 1720, 0, 1.0))
+def workshop_room(t, name="JUNE", lift=0.0, silas=True):
+    o = [workshop(t, name)]
+    if silas:
+        o.append(g(X.silas_back(lift), 470, 1720, 0, 0.88))
     o.append(sawdust(t, 50))
     return "".join(o)
 
 
+def WFX(t, extra=()):
+    return SS.workshop_fx(t) if not extra else P.darkness(SS.workshop_lights(t) + list(extra), op=(0.56, 0.36))
+
+
 @shot(A["d12"], A["s24"])
 def s23_door_twelve(t):
-    return door_shot(t, A["s24"] - A["d12"], 12, workshop_room(t), z1=1.8, light=(540, 1100, 420), focus=(520, 1300))
+    return door_shot(t, A["s24"] - A["d12"], 12, workshop_room(t), z1=1.8, light=(540, 1100, 420), focus=(540, 1200))
 
 
 @shot(A["s24"], A["s25"])
 def s24_sawdust(t):
     dur = A["s25"] - A["s24"]
-    o = [BG(workshop(t))]
+    o = [BG(workshop(t, None))]
     o.append(sawdust(t, 120, 1))
-    o.append(FX(P.darkness([(540, 900, 520)], op=(0.5, 0.32)) + P.glow(540, 800, 400, "#EDB65C", 0.1)))
-    return "".join(o), cam(t, dur, 1.1, 1.2, (540, 900), (540, 860))
+    o.append(FX(WFX(t)))
+    return "".join(o), cam(t, dur, 1.2, 1.3, (540, 760), (540, 720))
 
 
 @shot(A["s25"], A["s26"])
 def s25_silas_back(t):
     dur = A["s26"] - A["s25"]
-    o = [BG(workshop(t))]
-    o.append(g(L.carved_door("JUNE", 0.0), 760, 1560, -4, 1.0))
-    o.append(g(X.silas_back(max(0, np.sin(t * 4))), 420, 1740, 0, 1.15))
+    o = [BG(workshop(t, None))]
+    o.append(g(X.silas_back(max(0, np.sin(t * 4))), 470, 1720, 0, 0.88))
     o.append(sawdust(t, 60, 2))
-    o.append(FX(P.darkness([(500, 900, 560)], op=(0.52, 0.34))))
+    o.append(FX(WFX(t)))
     return "".join(o), cam(t, dur, 0.85, 0.95, (540, 1150), (520, 1100))
 
 
 @shot(A["s26"], A["s27"])
 def s26_finishing(t):
     dur = A["s27"] - A["s26"]
-    o = [BG(workshop(t))]
-    o.append(g(L.carved_door("JUNE", 0.0), 760, 1560, -4, 1.0))
-    o.append(g(X.silas_back(max(0, np.sin(t * 6))), 420, 1740, 0, 1.15))
+    o = [BG(workshop(t, None))]
+    o.append(g(X.silas_back(max(0, np.sin(t * 6))), 470, 1720, 0, 0.88))
     o.append(sawdust(t, 60, 3))
-    o.append(FX(P.darkness([(600, 1000, 480)], op=(0.52, 0.34))))
-    return "".join(o), cam(t, dur, 1.3, 1.4, (640, 1050), (660, 1000))
+    o.append(FX(WFX(t)))
+    return "".join(o), cam(t, dur, 1.35, 1.5, (600, 1200), (620, 1180))
 
 
 @shot(A["s27"], A["scare"])
 def s27_carved(t):
+    """creep along the flat door on the bench toward its top rail; the letters stay just out of frame"""
     dur = A["scare"] - A["s27"]
-    o = [BG(workshop(t))]
-    o.append(g(L.carved_door("JUNE", 0.5), 600, 1700, 0, 1.6))
+    o = [BG(workshop(t, "JUNE"))]
     o.append(sawdust(t, 50, 4))
-    o.append(FX(P.darkness([(500, 1000, 520)], op=(0.52, 0.34))))
-    return "".join(o), cam(t, dur, 1.0, 1.2, (380, 1100), (420, 1180))
+    o.append(FX(WFX(t)))
+    return "".join(o), cam(t, dur, 2.6, 3.0, (760, 1300), (590, 1280), drift=0.4)
 
 
 @shot(A["scare"], A["s29"], trans="zoom")
 def s28_june(t):
     dur = A["s29"] - A["scare"]
-    o = [BG(workshop(t))]
-    o.append(g(L.carved_door("JUNE", 1.0), 540, 1700, 0, 1.6))
+    o = [BG(workshop(t, "JUNE"))]
     o.append(sawdust(t, 50, 5))
-    o.append(FX(P.darkness([(540, 1150, 560)], op=(0.5, 0.32))))
-    return "".join(o), cam(t, dur, 1.6, 1.4, (540, 1170), (540, 1180))
+    o.append(FX(WFX(t)))
+    return "".join(o), cam(t, dur, 4.6, 4.2, (432, 1262), (432, 1268), drift=0.2)
 
 
 @shot(A["s29"], A["title"])
 def s29_hold(t):
+    """the cliffhanger: Silas at the bench, JUNE carved in the door before him, June small in the doorway behind us"""
     dur = A["title"] - A["s29"]
-    o = [BG(workshop(t))]
-    o.append(g(L.carved_door("JUNE", 1.0), 640, 1560, -4, 1.0))
-    o.append(g(X.silas_back(0.0), 380, 1740, 0, 1.15))
+    o = [BG(workshop(t, "JUNE"))]
+    o.append(g(X.silas_back(0.0), 700, 1720, 0, 0.88))
     o.append(sawdust(t, 50, 6))
-    o.append(FX(P.darkness([(540, 1050, 520)], op=(0.52, 0.34))))
-    return "".join(o), cam(t, dur, 0.95, 1.05, (540, 1100), (560, 1080))
+    o.append(FX(WFX(t)))
+    return "".join(o), cam(t, dur, 1.25, 1.4, (520, 1200), (500, 1230))
 
 
 @shot(A["title"], epi.DUR)
