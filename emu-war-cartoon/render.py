@@ -1,0 +1,283 @@
+"""Python -> SVG -> rsvg-convert -> Pillow/NumPy -> FFmpeg.
+
+    python3 render.py stills            # contact sheet, one still per shot
+    python3 render.py frames [a b]      # render video frames a..b to build/picture.mp4
+"""
+import sys, os, io, subprocess, time
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from multiprocessing import Pool
+
+import timeline as TL
+from shots import SHOTS
+from svgout import doc
+from palette import PAPER, INK, CAPTION
+
+W, H = 1080, 1920
+TR = 0.20          # whip transition half-length (s)
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT = os.path.join(HERE, "fonts/Fredoka-Bold.ttf")
+
+
+# ------------------------------------------------------------------ composition
+def shot_at(t):
+    for i, s in enumerate(SHOTS):
+        if s["start"] <= t < s["end"]:
+            return i
+    return len(SHOTS) - 1
+
+
+def compose(t):
+    i = shot_at(t)
+    s = SHOTS[i]
+    lt = t - s["start"]
+    svg, (z, cx, cy) = s["draw"](lt)
+    blur = 0.0
+    kind = None
+    # outgoing whip
+    if i + 1 < len(SHOTS) and s["end"] - t < TR:
+        p = 1 - (s["end"] - t) / TR
+        kind = SHOTS[i + 1]["trans"]
+        if kind == "zoom":
+            z *= 1 + 3.5 * p * p
+        else:
+            cx += 1500 * p * p * (1 if SHOTS[i + 1]["name"].endswith("back") else -1)
+        blur = p
+    # incoming whip
+    elif i > 0 and lt < TR:
+        p = 1 - lt / TR
+        kind = s["trans"]
+        if kind == "zoom":
+            z *= 1 + 3.5 * p * p
+        else:
+            cx -= 1500 * p * p * (1 if s["name"].endswith("back") else -1)
+        blur = p
+    tr = f"translate({W / 2},{H / 2}) scale({z:.4f}) translate({-cx:.1f},{-cy:.1f})"
+    return doc(f'<g transform="{tr}">{svg}</g>'), dict(blur=blur, kind=kind, fx=s["fx"], shot=i, lt=lt)
+
+
+def rasterize(svg):
+    p = subprocess.run(["rsvg-convert", "-f", "png"], input=svg.encode(), capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError(p.stderr.decode()[:500])
+    return np.asarray(Image.open(io.BytesIO(p.stdout)).convert("RGB"), dtype=np.float32) / 255.0
+
+
+# ------------------------------------------------------------------ finishing
+_cache = {}
+
+
+def vignette():
+    if "vig" not in _cache:
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = np.sqrt(((x - W / 2) / (W * 0.62)) ** 2 + ((y - H / 2) / (H * 0.6)) ** 2)
+        _cache["vig"] = np.clip(1.0 - 0.42 * np.clip(d - 0.45, 0, None) ** 1.6, 0.45, 1)[..., None]
+    return _cache["vig"]
+
+
+def paper_tex():
+    if "paper" not in _cache:
+        rng = np.random.default_rng(42)
+        n = rng.normal(0, 1, (H // 4, W // 4)).astype(np.float32)
+        im = Image.fromarray(((n * 30) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
+        im = im.filter(ImageFilter.GaussianBlur(1.5))
+        fib = np.asarray(im, np.float32) / 255.0 - 0.5
+        # a few long fibres
+        fimg = Image.new("L", (W, H), 128)
+        d = ImageDraw.Draw(fimg)
+        for _ in range(140):
+            x, y = rng.uniform(0, W), rng.uniform(0, H)
+            a = rng.uniform(0, np.pi)
+            L = rng.uniform(20, 70)
+            d.line([(x, y), (x + np.cos(a) * L, y + np.sin(a) * L)], fill=int(rng.choice([100, 150])), width=1)
+        fb = np.asarray(fimg.filter(ImageFilter.GaussianBlur(0.8)), np.float32) / 255.0 - 0.5
+        _cache["paper"] = (1 + 0.05 * fib + 0.06 * fb)[..., None]
+    return _cache["paper"]
+
+
+def blur(img, r):
+    im = Image.fromarray((img * 255).clip(0, 255).astype(np.uint8))
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(r)), np.float32) / 255.0
+
+
+def zoom_blur(img, amt):
+    if amt < 0.02:
+        return img
+    acc = img.copy()
+    n = 6
+    im = Image.fromarray((img * 255).astype(np.uint8))
+    for k in range(1, n + 1):
+        s = 1 + amt * 0.22 * k / n
+        w2, h2 = int(W * s), int(H * s)
+        big = im.resize((w2, h2), Image.BILINEAR)
+        x0, y0 = (w2 - W) // 2, (h2 - H) // 2
+        acc += np.asarray(big.crop((x0, y0, x0 + W, y0 + H)), np.float32) / 255.0
+    return acc / (n + 1)
+
+
+def pan_blur(img, amt):
+    if amt < 0.02:
+        return img
+    r = int(4 + amt * 70)
+    k = np.cumsum(np.pad(img, ((0, 0), (r, r), (0, 0)), mode="edge"), axis=1)
+    return (k[:, 2 * r:] - k[:, :-2 * r])[:, :W] / (2 * r)
+
+
+def finish(img, info, fi):
+    rng = np.random.default_rng(fi * 7919 + 13)
+    # soft ink bleed: lines spread a touch into the paper
+    soft = blur(img, 1.6)
+    img = img * 0.72 + np.minimum(img, soft) * 0.28
+    # whip blur
+    if info["blur"] > 0:
+        img = zoom_blur(img, info["blur"]) if info["kind"] == "zoom" else pan_blur(img, info["blur"])
+    # light bloom (warm)
+    lum = img.mean(2, keepdims=True)
+    hi = np.clip(lum - 0.78, 0, None) * np.array([1.0, 0.86, 0.6], np.float32)
+    small = Image.fromarray((hi * 255 * 3).clip(0, 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR)
+    small = small.filter(ImageFilter.GaussianBlur(10)).resize((W, H), Image.BILINEAR)
+    img = img + np.asarray(small, np.float32) / 255.0 * 0.32
+    # replay flashback: sepia + scratches
+    if info["fx"] == "replay":
+        l = img.mean(2, keepdims=True)
+        sep = np.concatenate([l * 1.08, l * 0.92, l * 0.7], 2)
+        img = img * 0.35 + sep * 0.65
+        for _ in range(3):
+            x = int(rng.uniform(0, W))
+            img[:, max(0, x - 1):x + 1] *= 0.6
+    # paper, vignette, flicker
+    img = img * paper_tex() * vignette()
+    img *= 1 + rng.normal(0, 0.012)
+    # grain (luma, slightly clumped)
+    gsmall = rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32)
+    gr = np.asarray(Image.fromarray(((gsmall * 40) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR),
+                    np.float32) / 255.0 - 0.5
+    img = img + gr[..., None] * 0.07
+    # dust specks
+    for _ in range(int(rng.integers(0, 4))):
+        x, y = int(rng.uniform(20, W - 20)), int(rng.uniform(20, H - 20))
+        r = int(rng.uniform(1, 3))
+        img[y - r:y + r, x - r:x + r] *= 0.55
+    # gate weave
+    dx, dy = int(rng.integers(-1, 2)), int(rng.integers(-1, 2))
+    img = np.roll(img, (dy, dx), (0, 1))
+    return np.clip(img, 0, 1)
+
+
+def iris(img, t):
+    t0 = TL.DUR - 0.75
+    if t < t0:
+        return img
+    p = (t - t0) / 0.6
+    r = max(0, (1 - p) ** 1.5) * 1400
+    if "iris_grid" not in _cache:
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        _cache["iris_grid"] = (x, y)
+    x, y = _cache["iris_grid"]
+    cx, cy = 700, 820
+    m = np.clip((r - np.sqrt((x - cx) ** 2 + (y - cy) ** 2)) / 4, 0, 1)[..., None]
+    return img * m + np.array([0.09, 0.06, 0.04], np.float32) * (1 - m)
+
+
+# ------------------------------------------------------------------ captions (burned last)
+CAPS = TL.captions()
+
+
+def caption_layer(img, t):
+    cur = [c for c in CAPS if c["s"] <= t < c["e"]]
+    if not cur:
+        return img
+    c = cur[0]
+    age = t - c["s"]
+    from rig import spring
+    sc = 0.62 + 0.38 * spring(age, 13, 22)
+    size = int(104 * sc)
+    font = ImageFont.truetype(FONT, size)
+    im = Image.fromarray((img * 255).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    text = c["text"]
+    bbox = d.textbbox((0, 0), text, font=font, stroke_width=int(10 * sc))
+    tw = bbox[2] - bbox[0]
+    if tw > 960:
+        size = int(size * 960 / tw)
+        font = ImageFont.truetype(FONT, size)
+        bbox = d.textbbox((0, 0), text, font=font, stroke_width=int(10 * sc))
+        tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    x = W / 2 - tw / 2 - bbox[0]
+    y = 1440 - th / 2 - bbox[1]
+    sw = max(4, int(11 * sc))
+    # soft drop shadow then yellow fill with rounded sepia outline
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((x + 6, y + 9), text, font=font, fill=(30, 18, 10, 150), stroke_width=sw,
+                            stroke_fill=(30, 18, 10, 150))
+    sh = sh.filter(ImageFilter.GaussianBlur(4))
+    im = Image.alpha_composite(im.convert("RGBA"), sh)
+    d = ImageDraw.Draw(im)
+    d.text((x, y), text, font=font, fill=CAPTION, stroke_width=sw, stroke_fill=INK)
+    return np.asarray(im.convert("RGB"), np.float32) / 255.0
+
+
+# ------------------------------------------------------------------ pipeline
+def render_frame(fi):
+    t = fi / TL.FPS
+    svg, info = compose(t)
+    img = rasterize(svg)
+    img = finish(img, info, fi)
+    img = iris(img, t)
+    img = caption_layer(img, t)
+    return (img * 255).astype(np.uint8)
+
+
+def frames(a, b, out):
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(TL.FPS),
+           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", out]
+    ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    t0 = time.time()
+    with Pool(4) as pool:
+        for k, fr in enumerate(pool.imap(render_frame, range(a, b), chunksize=2)):
+            ff.stdin.write(fr.tobytes())
+            if k % 60 == 0:
+                el = time.time() - t0
+                print(f"frame {a + k}/{b}  {el:.0f}s  ({el / (k + 1):.2f}s/f)", flush=True)
+    ff.stdin.close()
+    ff.wait()
+    print("done", out, f"{time.time() - t0:.0f}s")
+
+
+def stills():
+    """Contact sheet: one still per shot (at its key action), with shot labels."""
+    times = []
+    for s in SHOTS:
+        mid = s["start"] + (s["end"] - s["start"]) * 0.62
+        times.append((s["name"], mid))
+    with Pool(4) as pool:
+        imgs = pool.map(render_frame, [int(t * TL.FPS) for _, t in times])
+    cols = 7
+    tw, th = 270, 480
+    rows = (len(imgs) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * tw + (cols + 1) * 12, rows * (th + 40) + 12), (24, 16, 10))
+    d = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype(FONT, 22)
+    for k, (im, (name, t)) in enumerate(zip(imgs, times)):
+        r, c = divmod(k, cols)
+        x, y = 12 + c * (tw + 12), 12 + r * (th + 40)
+        sheet.paste(Image.fromarray(im).resize((tw, th), Image.LANCZOS), (x, y))
+        d.text((x, y + th + 6), f"{k + 1:02d} {name[4:]}  {t:.1f}s", font=font, fill=(240, 220, 180))
+        Image.fromarray(im).save(os.path.join(HERE, f"build/still_{k + 1:02d}.jpg"), quality=88)
+    sheet.save(os.path.join(HERE, "build/contact_sheet.jpg"), quality=90)
+    print("contact sheet ->", "build/contact_sheet.jpg")
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "stills"
+    if mode == "stills":
+        stills()
+    elif mode == "frames":
+        a = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+        b = int(sys.argv[3]) if len(sys.argv) > 3 else int(TL.DUR * TL.FPS)
+        out = sys.argv[4] if len(sys.argv) > 4 else os.path.join(HERE, "build/picture.mp4")
+        frames(a, b, out)
+    elif mode == "one":
+        t = float(sys.argv[2])
+        Image.fromarray(render_frame(int(t * TL.FPS))).save(os.path.join(HERE, "build/one.jpg"), quality=92)
