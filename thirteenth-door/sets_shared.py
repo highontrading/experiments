@@ -19,7 +19,7 @@ from palette import INK, PAPER, OCHRE, BRICK, TEAL, UMBER, SKIN, tone
 import detail as D
 import props as P
 import sets as S1
-from cast_extra import toned, _reg, LEATHER, DARK, WOOL, COAL, GREY, OLIVE, SAGE, KHAKI
+from cast_extra import toned, plain, _reg, LEATHER, DARK, WOOL, COAL, GREY, OLIVE, SAGE, KHAKI
 
 X0, X1 = -900, 1980
 FLOOR = {"kitchen": 1450, "pantry": 1450, "cellar": 1460, "workshop": 1440, "corridor": 1620}
@@ -179,9 +179,9 @@ def oil_lamp_body(lit=True):
          shape(ellipse_pts(0, -60, 40, 38, n=14), GLASS if not lit else OCHRE, seed=7921, w=3, shade=0.2, hi=0.35,
                hi_col=FLAME if lit else "#C9D2C0"),
          box(-24, -94, 24, -104, OCHRE, 7922, w=2.4),
-         shape([(-16, -104), (16, -104), (24, -150), (14, -230), (-14, -230), (-24, -150)], "#E8DCC0", seed=7923, w=2.8,
-               shade=0.12, hi=0.3, hi_col="#FFFFFF")]
-    o.append(flat([(-10, -110), (-4, -110), (-4, -220), (-8, -220)], "#FFFFFF", 7924, op=0.7))
+         _op(shape([(-16, -104), (16, -104), (26, -146), (14, -206), (-14, -206), (-26, -146)], "#C9D2C0", seed=7923, w=2.8,
+                   shade=0.12, hi=0.3, hi_col="#FFFFFF"), "#C9D2C0", 0.55)]
+    o.append(flat([(-10, -112), (-5, -112), (-5, -196), (-8, -196)], "#FFFFFF", 7924, op=0.7))
     o.append(ink([(-30, -48), (30, -50)], w=1.8, seed=7925, color="#946222"))
     return "".join(o)
 
@@ -374,10 +374,10 @@ def stone_wall(x0, y0, x1, y1, seed=0, damp=True):
     y = y0
     row = 0
     while y < y1:
-        h = rng.uniform(60, 100)
+        h = rng.uniform(44, 70)
         x = x0 - rng.uniform(0, 80)
         while x < x1:
-            w = rng.uniform(90, 190)
+            w = rng.uniform(70, 140)
             pts = ellipse_pts(x + w / 2, y + h / 2, w / 2 - 5, h / 2 - 5, n=10, lump=0.12, seed=int(seed + x + y))
             col = (STONE, STONE2, "#4A3F28", STONE)[int(rng.integers(0, 4))]
             o.append(shape(pts, col, seed=int(seed + x * 3 + y), w=2.4, shade=0.22, hi=0.12, line_color="#14110D"))
@@ -829,13 +829,13 @@ def woodbox():
 @lru_cache(None)
 @toned
 def kitchen_static(night=False):
-    o = [S1.wallpaper(X0, 120, X1, 1010, step=130, seed=4)]
+    o = [plain(S1.wallpaper, X0, 120, X1, 1010, step=130, seed=4)]
     o.append(D.age_wall(X0, 120, X1, 1010, seed=41))
-    o.append(D.cornice(260))
+    o.append(plain(D.cornice, 260))
     o.append(D.cobweb(-900, 260, 180, "tl", 51))
     o.append(D.cobweb(1980, 260, 200, "tr", 52))
     o.append(beadboard(X0, 1010, X1, 1450, SAGE, seed=5))
-    o.append(D.floor(1450, 2100, 540, seed=12))
+    o.append(plain(D.floor, 1450, 2100, 540, seed=12))
     # back wall, left to right: pantry door, window over the sink, shelves + drawings, stove + door three, dresser
     o.append(g(plank_door(300, 760, ajar=0.3, seed=9500), -620, 1450))
     o.append(D.thin([(-460, 1450), (-460, 1300)], 2, "#14110D", 9510))
@@ -859,15 +859,15 @@ def kitchen_static(night=False):
             for j in range(5):
                 o.append(g(cup(9560 + j, ENAMEL if j % 2 else "#C9D2C0"), 220 + j * 90, y + 24))
     # a little wall clock, stopped at three
-    o.append(g(P.clock_face(), 700, 420, 0, 0.17))
+    o.append(g(plain(P.clock_face), 700, 420, 0, 0.17))
     o.append(g(P.clock_hands(90, 0), 700, 420, 0, 0.17))
     # pot rack rail
     o.append(tube_([(690, 690), (920, 690)], 10, IRON, 9570))
     for x in (690, 920):
         o.append(dot(x, 690, 7, IRON2))
     # door three behind the stove
-    o.append(g(P.door_frame(), 1240, 1450, 0, 0.92))
-    o.append(g(P.the_door(stain=False), 1240, 1450, 0, 0.92))
+    o.append(g(plain(P.door_frame), 1240, 1450, 0, 0.92))
+    o.append(g(plain(P.the_door, stain=False), 1240, 1450, 0, 0.92))
     o.append(D.poly([(1080, 1450), (1400, 1450), (1400, 1460), (1080, 1460)], "#000000", 0.5))
     o.append(g(stovepipe(), 1000, 1500))
     o.append(g(dresser(), 1690, 1470))
@@ -975,7 +975,7 @@ def pantry_static(strip=0.35):
         x = bx0 + (bx1 - bx0) * (k + 0.5) / 4
         o.append(D.thin([(x, by0), _pp(x, by0, PNEAR)], 2, "#14100C", 9850 + k))
     # back wall: wallpaper, the door, the loose strip
-    o.append(S1.wallpaper(bx0, by0, bx1, by1, step=110, seed=9))
+    o.append(plain(S1.wallpaper, bx0, by0, bx1, by1, step=110, seed=9))
     o.append(D.age_wall(bx0, by0, bx1, by1, seed=91))
     o.append(g(plank_door(300, 780, 0, seed=9860), 660, by1, 0, 0.82))
     sx0 = 330   # the wallpaper strip left of the door: peeled down from the top, hanging over itself
@@ -1006,13 +1006,13 @@ def pantry_static(strip=0.35):
             o.append(D.poly(top, D.WOOD_HI))
             edge = [a2, b2, (b2[0], b2[1] + 26 * PNEAR), (a2[0], a2[1] + 22)]
             o.append(shape(edge, D.WOOD2, seed=9890 + j + sx * 10, w=3, shade=0.2, hi=0.15, hi_col=D.WOOD_HI, smooth=False))
-            n = 6
+            n = 9
             for k in range(n):   # jars from the back toward the viewer (so near ones overlap far ones)
                 u = 1 + (PNEAR - 1) * ((k + 0.5) / n) ** 1.25
                 px, py = _pp(bx + sx * 30, sy, u)
                 rng = np.random.default_rng(j * 31 + k + (sx > 0) * 7)
                 col = (OCHRE, BRICK, TEAL, PAPER, OCHRE)[int(rng.integers(0, 5))]
-                if k == 3 and j == 2:
+                if k == 5 and j == 2:
                     o.append(g(sack(120, 140, 9900 + j + sx, "SUGAR" if sx < 0 else None), px, py, 0, u * 0.5))
                 else:
                     o.append(g(jar(40, 60 + int(rng.integers(0, 3)) * 12, col, 9910 + j * 9 + k + (sx > 0) * 50,
@@ -1047,7 +1047,7 @@ def pantry(t, strip=0.35):
 
 
 def pantry_lights(t):
-    return [(660, 1470, 260 + 10 * np.sin(t * 3)), (400, 760, 170)]
+    return [(640, 1400, 330 + 10 * np.sin(t * 3))]
 
 
 def pantry_fx(t):
@@ -1182,12 +1182,14 @@ def cellar_static():
     o.append(joists(330))
     o.append(flagstones(1460, 2100, 540, seed=22))
     # door four: a dark door set in a heavy timber frame in the stone wall, on the right
-    o.append(shape([(1090, 1470), (1090, 640), (1420, 620), (1420, 1470), (1380, 1470), (1380, 680), (1130, 690), (1130, 1470)],
-                   D.WOOD, seed=10400, w=4.5, shade=0.2, hi=0.12, hi_col=D.WOOD_HI, smooth=False))
-    o.append(shape([(1060, 640), (1450, 616), (1452, 660), (1062, 684)], D.WOOD2, seed=10401, w=4.5, shade=0.25, hi=0.15,
-                   hi_col=D.WOOD_HI, smooth=False))
-    o.append(g(P.the_door(stain=False), 1255, 1462, 0, 0.7))
-    o.append(D.poly([(1130, 1462), (1380, 1462), (1400, 1500), (1110, 1500)], "#000000", 0.35))
+    dx = -80
+    o.append(shape([(1090 + dx, 1470), (1090 + dx, 640), (1420 + dx, 620), (1420 + dx, 1470), (1380 + dx, 1470), (1380 + dx, 680),
+                    (1130 + dx, 690), (1130 + dx, 1470)], D.WOOD, seed=10400, w=4.5, shade=0.2, hi=0.12, hi_col=D.WOOD_HI,
+                   smooth=False))
+    o.append(shape([(1060 + dx, 640), (1450 + dx, 616), (1452 + dx, 660), (1062 + dx, 684)], D.WOOD2, seed=10401, w=4.5,
+                   shade=0.25, hi=0.15, hi_col=D.WOOD_HI, smooth=False))
+    o.append(g(plain(P.the_door, stain=False), 1255 + dx, 1462, 0, 0.7))
+    o.append(D.poly([(1130 + dx, 1462), (1380 + dx, 1462), (1400 + dx, 1500), (1110 + dx, 1500)], "#000000", 0.35))
     # stairs + the shelf of preserves under them, bench, barrels, coal
     o.append(g(stairs(), 40, 1470))
     for k in range(3):   # shelf of old jars in the dark under the stairs
@@ -1196,15 +1198,15 @@ def cellar_static():
         for j in range(5):
             o.append(g(jar(34, 50 + (j % 2) * 10, (BRICK, OCHRE, TEAL)[(j + k) % 3], 10420 + k * 5 + j), -530 + j * 66, y, 0, 0.9))
     o.append(g(cellar_bench(), 640, 1470))
-    for k, (x, s) in enumerate(((930, 1.0), (1000, 0.86))):
+    for k, (x, s) in enumerate(((1420, 1.0), (1520, 0.86))):
         o.append(g(barrel(10450 + k), x, 1490 + k * 6, 0, s))
-    o.append(shape([(1500, 1480), (1560, 1360), (1680, 1300), (1800, 1380), (1880, 1480)], "#14110D", seed=10460, w=3, shade=0,
+    o.append(shape([(1600, 1480), (1660, 1360), (1760, 1300), (1880, 1380), (1960, 1480)], "#14110D", seed=10460, w=3, shade=0,
                    hi=0.15, hi_col="#3A3220"))   # coal heap
     for k in range(18):
         rng = np.random.default_rng(10461 + k)
-        o.append(dot(rng.uniform(1540, 1860), rng.uniform(1360, 1470), rng.uniform(4, 9), "#2A2A22"))
+        o.append(dot(rng.uniform(1640, 1940), rng.uniform(1360, 1470), rng.uniform(4, 9), "#2A2A22"))
     o.append(g(D.cobweb(X1, 330, 220, "tr", 10470), 0, 0))
-    o.append(D.cobweb(1090, 680, 120, "tl", 10471))
+    o.append(D.cobweb(1010, 680, 120, "tl", 10471))
     # a puddle where the pipe drips
     o.append(flat(ellipse_pts(860, 1700, 120, 18, n=14, lump=0.2, seed=8), "#1F2C27", 10480, op=0.8))
     o.append(D.thin([(780, 1696), (850, 1694)], 1.6, "#9FB0A0", 10481, op=0.6))
@@ -1230,7 +1232,7 @@ def barrel(seed=0):
 
 def cellar(t):
     """The cellar. Floor line y=1460 (flagstones). Stairs come down from the upper left to x~40; workbench at x~640;
-    door four at x~1255 in a timber frame; the lantern hangs from the beam at x~360 and sways; the pipe drips at x~860."""
+    door four at x~1175 in a timber frame; the lantern hangs from the beam at x~360 and sways; the pipe drips at x~860."""
     o = [cellar_static()]
     a = 7 * np.sin(t * 1.25)
     o.append(g(lantern(True) + flame(t, 0, 410, 0.9, 5), CELLAR_LAMP[0], CELLAR_LAMP[1], a))
@@ -1260,7 +1262,7 @@ def _lamp_pos(t):
 
 def cellar_lights(t):
     lx, ly = _lamp_pos(t)
-    return [(lx, ly + 200, 460 * (1 + 0.03 * np.sin(t * 23))), (-560, 380, 220), (1255, 1100, 260)]
+    return [(lx, ly + 200, 460 * (1 + 0.03 * np.sin(t * 23))), (-560, 380, 220), (1175, 1100, 260)]
 
 
 def cellar_fx(t):
@@ -1314,7 +1316,8 @@ def flat_door_on_bench(name=None):
                        smooth=False))
     o.append(shape(ellipse_pts(250, -50, 14, 6, n=8), OCHRE, seed=10610, w=2, shade=0.2, hi=0.3))      # escutcheon
     if name:
-        o.append(P.text(name, 0, -86, 30, "#B9A984", family="Liberation Serif", weight=700, spacing=10))
+        o.append(P.text(name, -108, -38, 44, "#14100C", family="Liberation Serif", weight=700, spacing=8))   # carved
+        o.append(P.text(name, -110, -40, 44, "#D8CCB0", family="Liberation Serif", weight=700, spacing=8))
     return "".join(o)
 
 
@@ -1380,10 +1383,11 @@ def workshop_static(name=None):
         x = 1150 + k * 90
         o.append(shape([(x, 600), (x + 50, 600), (x + 50, 680), (x, 680)], IRON, seed=10850 + k, w=2.4, shade=0.25, hi=0.25,
                        smooth=False) + dot(x + 25, 640, 4, "#5A4F3C"))
-    o.append(D.floor(1440, 2100, 540, seed=33))
+    o.append(plain(D.floor, 1440, 2100, 540, seed=33))
     # half-built doors leaning against the walls, more of them in the dark to the right
-    for k, (x, rot, stage, s) in enumerate(((-760, -4, 0, 1.0), (-560, -6, 1, 1.0), (-330, -3, 2, 0.98), (-60, -5, 0, 1.0),
-                                            (1460, 6, 0, 1.0), (1640, 3, 2, 1.0), (1800, 7, 1, 1.0), (1150, 5, 1, 1.0))):
+    for k, (x, rot, stage, s) in enumerate(((-760, -4, 0, 1.0), (-560, -6, 1, 1.0), (-330, -3, 2, 0.98), (-120, -5, 0, 1.0),
+                                            (1460, 6, 0, 1.0), (1640, 3, 2, 1.0), (1800, 7, 1, 1.0), (1240, 5, 1, 1.0),
+                                            (60, -3, 1, 0.96), (1030, 4, 2, 0.96))):
         o.append(g(half_door(stage, 10860 + k * 20), x, 1460, rot, s))
     # the long bench with the door laid on it
     for x in (200, 880):
@@ -1413,7 +1417,7 @@ def workshop_static(name=None):
 def workshop(t, name=None):
     """Silas's workshop behind door twelve. Floor line y=1440. Long bench x 150..930 (top y~1260) with a dark door laid
     flat on it (name = letters carved into it, e.g. 'JUNE'); tool board x 110..1010 y 470..890; half-built doors
-    leaning left (x -760..-60) and right (x 1150..1800). The lamp hangs over the bench at x~540."""
+    leaning left (x -760..60) and right (x 1030..1800). The lamp hangs over the bench at x~540."""
     o = [workshop_static(name)]
     a = 2.5 * np.sin(t * 0.8)
     o.append(g(lantern(True) + flame(t, 0, 410, 0.9, 7), 540, 236, a, 0.9))
@@ -1423,7 +1427,7 @@ def workshop(t, name=None):
 
 
 def workshop_lights(t):
-    return [(540, 900, 520 * (1 + 0.03 * np.sin(t * 23))), (-410, 530, 200)]
+    return [(540, 900, 560 * (1 + 0.03 * np.sin(t * 23))), (-410, 530, 200)]
 
 
 def workshop_fx(t):
@@ -1482,7 +1486,7 @@ def corridor_static(depth=12):
         pts = [_cp(0, CFL, Z - 50), _cp(70, CFL, Z), _cp(0, CFL, Z + 50), _cp(-70, CFL, Z)]
         o.append(D.poly(pts, OCHRE, 0.8))
     # wallpaper: damask tiles mapped onto each wall plane (affine per tile), via <use>
-    tile = D.damask_tile(6000)
+    tile = plain(D.damask_tile, 6000)
     o.append(f'<defs><g id="cdam">{tile}</g></defs>')
     for sx in (-1, 1):
         for j in range(int((z_far - z_near) / 170) + 1):

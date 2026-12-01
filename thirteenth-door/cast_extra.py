@@ -54,6 +54,16 @@ def toned(fn):
     return wrapped
 
 
+def plain(fn, *a, **k):
+    """call an ENGINE drawing function with the extra tones switched off, so its (often lru-cached) output is exactly
+    what the approved sets get, whichever module calls it first"""
+    saved = {c: _TONES.pop(c) for c in list(_EXTRA) if c in _TONES}
+    try:
+        return fn(*a, **k)
+    finally:
+        _TONES.update(saved)
+
+
 KHAKI = _reg("#B3A687", "#867B60", "#CFC2A0")      # sheriff's shirt
 LEATHER = _reg("#6B5040", "#4A3628", "#8A7058")    # aprons, belts, hat
 DARK = _reg("#2E2018", "#1E140E", "#4A3628")       # dark hair, trousers, stockings
@@ -925,7 +935,7 @@ def old_june_rig():
     return rig
 
 
-OLD_JUNE_POSE = {"head": 6, "torso": 0, "arm_f": -10, "fore_f": -30, "arm_b": 8, "fore_b": -20}   # a gentle stoop
+OLD_JUNE_POSE = {"head": 6, "arm_f": 10, "fore_f": 24, "arm_b": -8, "fore_b": -22}   # a gentle stoop
 
 
 # ============================================================================= THE WHITLOCKS (1882)
