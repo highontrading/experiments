@@ -9,11 +9,7 @@ import local as L
 
 at, end = epi.at, epi.end
 
-try:
-    import sets_shared as SS
-    HAVE_SS = hasattr(SS, "kitchen")
-except Exception:
-    SS, HAVE_SS = None, False
+import sets_shared as SS
 
 # ------------------------------------------------------------------ anchors (final timeline)
 A = dict(
@@ -28,14 +24,13 @@ A["s30"] = A["scare"] + 2.7
 
 
 # ------------------------------------------------------------------ the kitchen (shared set when it lands)
-def kitchen_stub(t):
-    o = [D.cornice(240), D.wallpaper(-900, 240, 1980, 1100, seed=21), D.wainscot(1100, 350, seed=5),
-         D.floor(1450, 2400, 540, seed=22)]
-    return "".join(o)
-
-
 def kitchen(t):
-    return SS.kitchen(t) if HAVE_SS else kitchen_stub(t)
+    return SS.kitchen(t, night=True)
+
+
+def KD(t, pools, op=(0.5, 0.32)):
+    """night darkness for the kitchen: the room's own lights plus this shot's lamps"""
+    return P.darkness(SS.kitchen_lights(t, True) + list(pools), op=op)
 
 
 def lamps(t, spots, jump=0.0):
@@ -101,7 +96,7 @@ def s03_kitchen_wide(t):
     o.append(lamps(t, SP3[2:]))
     o.append(kids_back_to_back(t, 540, 1700, 0.8))
     o.append(lamps(t, SP3[:2]))
-    o.append(FX(P.darkness(lamp_pools(t, SP3) + [(540, 1450, 360)], op=(0.5, 0.32))))
+    o.append(FX(KD(t, lamp_pools(t, SP3) + [(540, 1450, 360)], op=(0.5, 0.32))))
     dur = A["s04"] - A["s03"]
     return "".join(o), cam(t, dur, 0.78, 0.9, (540, 1200), (540, 1300))
 
@@ -114,7 +109,7 @@ def s04_lamps(t):
     o.append(D.rect(-900, 1480, 1980, 1560, D.WOOD2))           # the table edge
     o.append(D.thin([(-900, 1480), (1980, 1480)], 4, D.GRAIN, 13100))
     o.append(lamps(t, row))
-    o.append(FX(P.darkness(lamp_pools(t, row, 300), op=(0.5, 0.32)) + P.glow(470, 1200, 420, "#EDB65C", 0.12)))
+    o.append(FX(KD(t, lamp_pools(t, row, 300), op=(0.5, 0.32)) + P.glow(470, 1200, 420, "#EDB65C", 0.12)))
     dur = A["s05"] - A["s04"]
     return "".join(o), cam(t, dur, 1.0, 1.12, (480, 1200), (520, 1150))
 
@@ -127,7 +122,7 @@ def s05_june_rules(t):
     o.append(person("june", dict(SIT_J, **pose), "brave", 500, 1830, 1.5, t=t))
     o.append(g(L.rules_sheet(), 760, 1500, -20, 0.38))
     o.append(g(L.oil_lamp(t, 0, 2), 900, 1980, 0, 1.3))
-    o.append(FX(P.darkness([candle_light(t, 900, 1760, 480)], op=(0.5, 0.32))))
+    o.append(FX(KD(t, [candle_light(t, 900, 1760, 480)], op=(0.5, 0.32))))
     dur = A["s06"] - A["s05"]
     return "".join(o), cam(t, dur, 1.0, 1.1, (540, 1260), (560, 1200))
 
@@ -219,7 +214,7 @@ def s09_ceiling(t):
         bx, by = ((420, 60), (760, -40))[k]
         o.append(P.dust_fall(t, b, bx, by + 60, 16, 13320 + k))
         o.append(P.dust_fall(t, b + 0.05, bx + 80, by + 80, 10, 13330 + k))
-    o.append(FX(P.darkness([candle_light(t, 540 + sw * 12, 600, 560)], op=(0.48, 0.3))))
+    o.append(FX(KD(t, [candle_light(t, 540 + sw * 12, 600, 560)], op=(0.48, 0.3))))
     z, cx, cy = cam(t, dur, 1.0, 1.08, (540, 560), (540, 600))
     return "".join(o), (z * (1 + 0.012 * shake), cx, cy)
 
@@ -236,7 +231,7 @@ def s10_look_up(t):
     o.append(lamps(t, sp, shake))
     for k, b in enumerate(blows):
         o.append(P.dust_fall(t, b, 400 + k * 300, 900, 10, 13400 + k))
-    o.append(FX(P.darkness(lamp_pools(t, sp, 380, shake) + [(560, 1300, 420)], op=(0.5, 0.32))))
+    o.append(FX(KD(t, lamp_pools(t, sp, 380, shake) + [(560, 1300, 420)], op=(0.5, 0.32))))
     z, cx, cy = cam(t, dur, 1.0, 1.1, (560, 1450), (560, 1420))
     return "".join(o), (z * (1 + 0.01 * shake), cx, cy)
 
@@ -272,20 +267,21 @@ def s14_doorway(t):
     shake = sum(np.exp(-max(0, t - b) * 10) * (t > b) for b in blows)
     o = [BG(kitchen(t))]
     # the doorway into the hall: a black rectangle with a moulded frame
-    o.append(shape([(330, 1460), (330, 560), (750, 560), (750, 1460)], "#0E0B08", seed=13500, w=5, shade=0, hi=0,
-                   smooth=False))
-    o.append(D.poly([(330, 1460), (750, 1460), (980, 1700), (100, 1700)], "#14100C", 0.6))
-    for k, pts in enumerate(([(290, 1460), (290, 520), (330, 520), (330, 1460)], [(750, 1460), (750, 520), (790, 520),
-                                                                                 (790, 1460)],
-                             [(270, 560), (810, 560), (810, 510), (270, 510)])):
+    HX = 1180     # the doorway to the hall, at the right end of the kitchen
+    o.append(shape([(330 + HX, 1460), (330 + HX, 560), (750 + HX, 560), (750 + HX, 1460)], "#0E0B08", seed=13500, w=5,
+                   shade=0, hi=0, smooth=False))
+    o.append(D.poly([(330 + HX, 1460), (750 + HX, 1460), (980 + HX, 1700), (100 + HX, 1700)], "#14100C", 0.6))
+    for k, pts in enumerate(([(290 + HX, 1460), (290 + HX, 520), (330 + HX, 520), (330 + HX, 1460)],
+                             [(750 + HX, 1460), (750 + HX, 520), (790 + HX, 520), (790 + HX, 1460)],
+                             [(270 + HX, 560), (810 + HX, 560), (810 + HX, 510), (270 + HX, 510)])):
         o.append(g(shape(pts, "#5A4230", seed=13510 + k, w=4.5, shade=0.22, hi=0.12, hi_col="#7A5A40", smooth=False),
                    shake * 6 * np.sin(t * 50 + k), 0))
     for k, b in enumerate(blows):
-        o.append(P.dust_fall(t, b, 540, 540, 12, 13520 + k))
-    sp = [(120, 1760, 1.0), (960, 1760, 1.0)]
+        o.append(P.dust_fall(t, b, 540 + HX, 540, 12, 13520 + k))
+    sp = [(120 + HX, 1760, 1.0), (960 + HX, 1760, 1.0)]
     o.append(lamps(t, sp, shake))
-    o.append(FX(P.darkness(lamp_pools(t, sp, 360, shake), op=(0.52, 0.34))))
-    z, cx, cy = cam(t, dur, 0.95, 1.15, (540, 1150), (540, 1020))
+    o.append(FX(KD(t, lamp_pools(t, sp, 360, shake), op=(0.52, 0.34))))
+    z, cx, cy = cam(t, dur, 0.95, 1.15, (540 + HX, 1150), (540 + HX, 1020))
     return "".join(o), (z * (1 + 0.015 * shake), cx, cy)
 
 
@@ -301,7 +297,7 @@ def s15_lamps_jump(t):
     o.append(D.thin([(-900, 1480), (1980, 1480)], 4, D.GRAIN, 13600))
     row = [(160, 1500, 1.25), (540, 1520, 1.6), (900, 1500, 1.25)]
     o.append(lamps(t, row, min(1.0, jump)))
-    o.append(FX(P.darkness(lamp_pools(t, row, 320, min(1, jump)), op=(0.5, 0.32))))
+    o.append(FX(KD(t, lamp_pools(t, row, 320, min(1, jump)), op=(0.5, 0.32))))
     z, cx, cy = cam(t, dur, 1.0, 1.08, (540, 1180), (540, 1140))
     return "".join(o), (z * (1 + 0.02 * shake), cx, cy)
 
@@ -327,7 +323,7 @@ def s17_pip_cries(t):
     H = 150
     o.append(person("pip", pose, "scared", 560, 1700, 2.0, t=t,
                     extra=g(K.teddy(), 50, -70, -10, 1.0) + g(L.tears(t), 0, -H * 0.98)))
-    o.append(FX(P.darkness([(700, 1100, 520)], op=(0.48, 0.32)) + P.glow(820, 1000, 300, "#EDB65C", 0.14)))
+    o.append(FX(KD(t, [(700, 1100, 520)], op=(0.48, 0.32)) + P.glow(820, 1000, 300, "#EDB65C", 0.14)))
     return "".join(o), cam(t, dur, 1.0, 1.06, (560, 1080), (560, 1050))
 
 
@@ -350,7 +346,7 @@ def s19_silence(t):
     o.append(lamps(t, SP3[2:]))
     o.append(kids_back_to_back(t, 540, 1700, 0.8, "shock", "shock", look=0.3))
     o.append(lamps(t, SP3[:2]))
-    o.append(FX(P.darkness(lamp_pools(t, SP3) + [(540, 1450, 360)], op=(0.52, 0.34))))
+    o.append(FX(KD(t, lamp_pools(t, SP3) + [(540, 1450, 360)], op=(0.52, 0.34))))
     return "".join(o), cam(t, dur, 0.9, 1.05, (540, 1300), (540, 1340), drift=0.4)
 
 
@@ -369,7 +365,7 @@ def s20_hide(t):
     o.append(person("pip", dict(SIT_P, head=-10), "scared", 760, 1730, 1.0, t=t, extra=g(K.teddy(), 70, -40, -10, 0.9)))
     sp = [(120, 1900, 1.1)]
     o.append(lamps(t, sp))
-    o.append(FX(P.darkness(lamp_pools(t, sp, 400) + [(620, 1300, 440)], op=(0.5, 0.32))))
+    o.append(FX(KD(t, lamp_pools(t, sp, 400) + [(620, 1300, 440)], op=(0.5, 0.32))))
     return "".join(o), cam(t, dur, 1.0, 1.08, (600, 1260), (600, 1220))
 
 
@@ -378,38 +374,46 @@ def s20_hide(t):
 def s21_pantry(t):
     dur = A["s22"] - A["s21"]
     o = [BG(kitchen(t))]
-    if HAVE_SS and hasattr(SS, "pantry_door"):
-        pass
-    # the pantry door on the right wall, closing
-    close = ease(min(1, max(0, (t - (dur - 1.0)) / 0.7)))
-    o.append(shape([(640, 1460), (640, 700), (960, 700), (960, 1460)], "#0E0B08", seed=13700, w=5, shade=0, hi=0,
+    close = ease(min(1, max(0, (t - (dur - 1.1)) / 0.8)))
+    crawl = min(1, t / (dur - 1.2))
+    o.append(shape([(-770, 1450), (-770, 690), (-470, 690), (-470, 1450)], "#0E0B08", seed=13700, w=4, shade=0, hi=0,
                    smooth=False))
-    crawl = min(1, t / (dur - 1.0))
-    o.append(person("pip", {"leg_f": -60, "leg_b": 30, "arm_f": -80, "arm_b": -60, "head": 30}, "scared",
-                    lerp(560, 820, crawl), 1420, 0.62, t=t, rot=70))
-    o.append(person("june", {"leg_f": -60, "leg_b": 30, "arm_f": -80, "arm_b": -60, "head": 30}, "scared",
-                    lerp(360, 700, crawl), 1440, 0.7, t=t, rot=70))
-    o.append(g(L.pantry_door_leaf(), 960, 1460, 0, -(0.08 + 0.92 * close), 1.0))
-    o.append(g(L.oil_lamp(t, 0, 0), 200, 1640, 0, 1.0))
-    o.append(FX(P.darkness([candle_light(t, 200, 1470, 460), (800, 1200, 300)], op=(0.52, 0.34))))
-    return "".join(o), cam(t, dur, 0.95, 1.05, (620, 1150), (720, 1120))
+    crawl_pose = {"leg_f": -60, "leg_b": 30, "arm_f": -80, "arm_b": -60, "head": 30}
+    if crawl < 0.98:
+        o.append(person("pip", crawl_pose, "scared", lerp(-160, -600, crawl), 1560, 0.6, t=t, rot=-70, flip=True))
+        o.append(person("june", crawl_pose, "scared", lerp(80, -520, crawl), 1600, 0.68, t=t, rot=-70, flip=True))
+    if close > 0:
+        o.append(g(SS.plank_door(300, 760, ajar=1.0 - close, seed=9500), -620, 1450))
+    o.append(g(L.oil_lamp(t, 0, 0), 120, 1700, 0, 1.0))
+    o.append(FX(KD(t, [candle_light(t, 120, 1530, 460), (-560, 1250, 300)], op=(0.52, 0.34))))
+    return "".join(o), cam(t, dur, 1.0, 1.1, (-260, 1180), (-480, 1150))
 
 
-# ============================================================ inside the pantry (camera on the floor, the door ahead)
-# world: the gap under the door is y=0; the kids crouch in the foreground either side of the strip of light.
-PZ = -690          # camera centre y that puts the strip of light low on screen, under the captions
+# ============================================================ inside the pantry (sets_shared.pantry)
+# the crack of light under the door runs x 540..790 at y 1447; the kids crouch either side, near the viewer.
+CRX, CRY = 665, 1447
 
 
 def pantry_dark(t, lit=1.0):
-    o = L.pantry_door_inside_static() + L.floor_clutter()
+    o = SS.pantry(t, strip=0.35)
     if lit < 1:
-        o += D.poly([(-520, -14), (630, -14), (760, 120), (-640, 120)], "#0E0B08", 1 - lit)
+        o += D.poly([(530, 1440), (800, 1440), (900, 1700), (470, 1700)], "#0E0B08", (1 - lit) * 0.95)
     return o
 
 
 def strip_pools(t, lit=1.0, extra=()):
     f = 1 + 0.03 * np.sin(t * 17)
-    return [(60, -20, 330 * f * lit)] + list(extra)
+    return [(CRX, 1420, 260 * f * lit + 1)] + list(extra)
+
+
+def feet(t, x, op=1.0):
+    """two dark shapes standing in the crack of light (heels toward us)"""
+    o = []
+    for dx in (-30, 30):
+        o.append(D.poly([(x + dx - 22, 1441), (x + dx + 22, 1441), (x + dx + 22, 1453), (x + dx - 22, 1453)], "#0E0B08", op))
+        o.append(D.poly([(x + dx - 22, 1453), (x + dx + 22, 1453), (x + dx + 40, 1700), (x + dx - 40, 1700)], "#0E0B08",
+                        0.45 * op))
+    return "".join(o)
 
 
 def crouch(who, x, hip, s, expr, t, flip=False, pose=None, extra="", seed=0, sq=(1, 1)):
@@ -418,15 +422,22 @@ def crouch(who, x, hip, s, expr, t, flip=False, pose=None, extra="", seed=0, sq=
     return person(who, p, expr, x, hip, s, flip=flip, t=t, seed=seed, extra=extra, sq=sq)
 
 
+def two_kids(t, ej, ep, br=0.0):
+    o = crouch("june", 300, 1840, 1.05, ej, t, flip=True, pose={"head": -6})
+    o += crouch("pip", 1010, 1850, 1.1, ep, t, sq=(1 + br, 1 - br), extra=g(K.teddy(), 50, -90, -10, 1.0))
+    return o
+
+
+WIDE_POOLS = [(300, 1450, 220), (1010, 1460, 230)]
+
+
 @shot(A["s22"], A["s23"])
 def s22_dark(t):
     dur = A["s23"] - A["s22"]
     o = [BG(pantry_dark(t))]
-    br = 0.025 * np.sin(t * 7)
-    o.append(crouch("june", -430, -40, 2.0, "scared", t, flip=True, pose={"head": -6}))
-    o.append(crouch("pip", 620, -60, 2.1, "scared", t, sq=(1 + br, 1 - br), extra=g(K.teddy(), 50, -90, -10, 1.0)))
-    o.append(FX(P.darkness(strip_pools(t, extra=[(600, -700, 280), (-430, -720, 220)]), op=(0.62, 0.42))))
-    return "".join(o), cam(t, dur, 1.0, 1.08, (160, PZ), (300, PZ - 20))
+    o.append(two_kids(t, "scared", "scared", 0.025 * np.sin(t * 7)))
+    o.append(FX(P.darkness(strip_pools(t, extra=WIDE_POOLS), op=(0.6, 0.4)) + P.glow(CRX, 1460, 150, "#EDB65C", 0.1)))
+    return "".join(o), cam(t, dur, 1.15, 1.22, (640, 1400), (680, 1380))
 
 
 @shot(A["s23"], A["s24"])
@@ -434,9 +445,9 @@ def s23_heart(t):
     dur = A["s24"] - A["s23"]
     o = [BG(pantry_dark(t))]
     beat = max(0, np.sin(t * 2 * np.pi * 1.6)) ** 6
-    o.append(crouch("june", 360, -40, 2.9, "scared", t, pose={"arm_f": -30, "fore_f": -120, "head": 4}))
-    o.append(FX(P.darkness(strip_pools(t, extra=[(380, -900, 380 * (1 + 0.06 * beat))]), op=(0.6, 0.4))))
-    z, cx, cy = cam(t, dur, 1.0, 1.08, (420, PZ - 60), (400, PZ - 90))
+    o.append(crouch("june", 520, 2000, 2.0, "scared", t, pose={"arm_f": -30, "fore_f": -120, "head": 4}))
+    o.append(FX(P.darkness(strip_pools(t, extra=[(540, 1380, 380 * (1 + 0.06 * beat))]), op=(0.6, 0.4))))
+    z, cx, cy = cam(t, dur, 1.05, 1.12, (560, 1500), (560, 1480))
     return "".join(o), (z * (1 + 0.02 * beat), cx, cy)
 
 
@@ -444,9 +455,9 @@ def s23_heart(t):
 def s24_strip(t):
     dur = A["s25"] - A["s24"]
     o = [BG(pantry_dark(t))]
-    o.append(D.dust_motes(t, -400, -40, 500, 90, 26, 13950, col="#FFF3CF"))
-    o.append(FX(P.darkness(strip_pools(t), op=(0.6, 0.42))))
-    return "".join(o), cam(t, dur, 1.2, 1.4, (60, -60), (60, -30))
+    o.append(D.dust_motes(t, 540, 1300, 790, 1450, 18, 13950, col="#FFF3CF"))
+    o.append(FX(P.darkness(strip_pools(t), op=(0.6, 0.42)) + P.glow(CRX, 1460, 150, "#EDB65C", 0.1)))
+    return "".join(o), cam(t, dur, 1.8, 2.1, (665, 1320), (665, 1360))
 
 
 @shot(A["s25"], A["s26"])
@@ -454,10 +465,10 @@ def s25_footsteps(t):
     dur = A["s26"] - A["s25"]
     o = [BG(pantry_dark(t))]
     step = min(3, int(t / 0.85))
-    o.append(L.feet_shadows(t, -500 + step * 180))
-    o.append(D.dust_motes(t, -400, -40, 500, 90, 20, 13951, col="#FFF3CF"))
-    o.append(FX(P.darkness(strip_pools(t), op=(0.6, 0.42))))
-    z, cx, cy = cam(t, dur, 1.15, 1.3, (0, -60), (40, -40))
+    o.append(feet(t, 470 + step * 65))
+    o.append(D.dust_motes(t, 540, 1300, 790, 1450, 14, 13951, col="#FFF3CF"))
+    o.append(FX(P.darkness(strip_pools(t), op=(0.6, 0.42)) + P.glow(CRX, 1460, 150, "#EDB65C", 0.1)))
+    z, cx, cy = cam(t, dur, 2.1, 2.3, (665, 1380), (665, 1390))
     bump = sum(np.exp(-max(0, t - k * 0.85) * 12) * (t > k * 0.85) for k in range(4))
     return "".join(o), (z * (1 + 0.012 * bump), cx, cy)
 
@@ -466,37 +477,37 @@ def s25_footsteps(t):
 def s26_stop(t):
     dur = A["s27"] - A["s26"]
     o = [BG(pantry_dark(t))]
-    o.append(L.feet_shadows(t, 40))
-    o.append(crouch("june", -440, -40, 2.0, "shock", t, flip=True, pose={"head": 10}))
-    o.append(crouch("pip", 640, -60, 2.1, "shock", t, extra=g(K.teddy(), 50, -90, -10, 1.0)))
-    o.append(FX(P.darkness(strip_pools(t, extra=[(620, -700, 260), (-440, -720, 220)]), op=(0.62, 0.42))))
-    return "".join(o), cam(t, dur, 0.95, 1.05, (100, PZ), (60, PZ + 20))
+    o.append(feet(t, CRX))
+    o.append(two_kids(t, "shock", "shock"))
+    o.append(FX(P.darkness(strip_pools(t, extra=WIDE_POOLS), op=(0.62, 0.42))))
+    return "".join(o), cam(t, dur, 1.12, 1.22, (660, 1400), (665, 1420))
 
 
 @shot(A["s27"], A["s28"])
 def s27_breath(t):
     dur = A["s28"] - A["s27"]
     o = [BG(pantry_dark(t))]
-    o.append(crouch("june", 420, -40, 3.0, "shock", t, pose={"arm_f": -150, "fore_f": -110, "head": 2}))
-    o.append(FX(P.darkness(strip_pools(t, extra=[(430, -930, 360)]), op=(0.62, 0.42))))
-    return "".join(o), cam(t, dur, 1.0, 1.12, (430, PZ - 80), (430, PZ - 110), drift=0.3)
+    o.append(feet(t, CRX))
+    o.append(crouch("june", 520, 2020, 2.1, "shock", t, pose={"arm_f": -150, "fore_f": -110, "head": 2}))
+    o.append(FX(P.darkness(strip_pools(t, extra=[(540, 1380, 360)]), op=(0.62, 0.42))))
+    return "".join(o), cam(t, dur, 1.05, 1.15, (560, 1520), (560, 1500), drift=0.3)
 
 
-def pip_leg(x0=900, y0=520, x1=320, y1=150, seed=13800):
+def pip_leg(x0=1060, y0=1800, x1=760, y1=1560, seed=13800):
     """Pip's striped pyjama leg stretched toward the door, a bare foot in the light"""
-    o = C.tube((x0, y0), (x1, y1), 120, 96, OCHRE, seed)
+    o = C.tube((x0, y0), (x1, y1), 54, 44, OCHRE, seed, wline=3.5)
     for k in range(5):
         u = 0.15 + k * 0.17
         x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
-        o += ink([(x - 30, y - 50), (x + 30, y + 50)], w=8, seed=seed + 1 + k, color="#946222")
-    foot = shape(ellipse_pts(x1 - 60, y1 - 10, 70, 40, n=12, rot=0.5), SKIN, seed=seed + 9, w=4.5, shade=0.2, hi=0.1)
+        o += ink([(x - 14, y - 22), (x + 14, y + 22)], w=4, seed=seed + 1 + k, color="#946222")
+    foot = shape(ellipse_pts(x1 - 26, y1 - 6, 32, 18, n=12, rot=0.6), SKIN, seed=seed + 9, w=3, shade=0.2, hi=0.1)
     return o + foot
 
 
 def hand_from_gap(curl, x, reach, cid="gapclip"):
-    """the long hand slides out from UNDER the door (clipped to below the gap), pointing at the camera"""
-    hand = g(L.long_hand(curl), x, -60 + 260 * reach, 80, 1.25)
-    return (f'<clipPath id="{cid}"><rect x="-2000" y="-6" width="5000" height="3000"/></clipPath>'
+    """the long hand slides out from UNDER the door (clipped to below the crack), toward the camera"""
+    hand = g(L.long_hand(curl), x, 1400 + 170 * reach, 70, 0.42)
+    return (f'<clipPath id="{cid}"><rect x="-2000" y="1451" width="5000" height="3000"/></clipPath>'
             f'<g clip-path="url(#{cid})">{hand}</g>')
 
 
@@ -507,9 +518,9 @@ def s28_hand(t):
     reach = ease(min(1, t / (dur * 0.75)))
     curl = ease(min(1, max(0, (t - dur * 0.78) / 0.3)))
     o.append(pip_leg())
-    o.append(hand_from_gap(curl, 220, reach))
-    o.append(FX(P.darkness(strip_pools(t, extra=[(300, 250, 260)]), op=(0.6, 0.42))))
-    return "".join(o), cam(t, dur, 1.0, 1.3, (220, -120), (260, 40))
+    o.append(hand_from_gap(curl, 690, reach))
+    o.append(FX(P.darkness(strip_pools(t, extra=[(760, 1600, 200)]), op=(0.6, 0.42))))
+    return "".join(o), cam(t, dur, 1.7, 2.1, (720, 1520), (730, 1560))
 
 
 @shot(A["scare"], A["s30"], trans="zoom")
@@ -518,26 +529,25 @@ def s29_dragged(t):
     pull = ease(min(1, t / (dur * 0.95)))
     lit = 1 - 0.85 * min(1, t / 1.6)
     o = [BG(pantry_dark(t, lit))]
-    dy = -480 * pull
-    o.append(g(pip_leg() + hand_from_gap(1.0, 220, 1.0, "gapclip2"), 0, dy))
+    # Pip slides away toward the door on his back, shrinking into the dark; the hand never lets go
+    px, py, ps = lerp(900, 700, pull), lerp(1600, 1440, pull), lerp(1.3, 0.45, pull)
     o.append(person("pip", {"arm_f": -170, "fore_f": -20, "arm_b": -160, "fore_b": -10, "head": 10}, "shock",
-                    720, 600 + dy, 1.9, t=t, rot=-35))
-    o.append(FX(P.darkness([(260, 20 + dy * 0.3, 380 * lit + 60), (650, 60 + dy, 320)], op=(0.64, 0.46))))
-    return "".join(o), cam(t, dur, 1.2, 1.0, (420, 150), (300, 60))
+                    px, py, ps, t=t, rot=-60))
+    o.append(FX(P.darkness([(CRX, 1420, 260 * lit + 40), (px, py - 150 * ps, 220 * ps + 40)], op=(0.64, 0.46))))
+    return "".join(o), cam(t, dur, 1.6, 1.35, (820, 1330), (720, 1330))
 
 
 @shot(A["s30"], A["title"])
 def s30_hold(t):
     dur = A["title"] - A["s30"]
-    o = [BG(pantry_dark(t, 0.15))]
-    o.append(D.thin([(520, 420), (300, 160), (120, 6)], 16, "#14100C", 13900, op=0.7))       # drag marks
-    o.append(D.thin([(640, 440), (400, 180), (230, 6)], 10, "#14100C", 13901, op=0.6))
-    o.append(g(K.teddy(), 330, 40, -60, 2.0))
-    o.append(crouch("june", -230, -60, 2.4, "shock", t, flip=True,
-                    pose={"arm_f": -70, "fore_f": -10, "head": 8}))
-    o.append(FX(P.darkness([(330, -20, 260), (-230, -800, 280)], op=(0.64, 0.46)) +
-                P.glow(330, 0, 200, "#EDB65C", 0.10)))
-    return "".join(o), cam(t, dur, 1.0, 1.12, (0, PZ + 120), (60, PZ + 140), drift=0.4)
+    o = [BG(pantry_dark(t, 0.2))]
+    o.append(D.thin([(760, 1640), (700, 1540), (670, 1452)], 10, "#14100C", 13900, op=0.7))       # drag marks
+    o.append(D.thin([(820, 1650), (740, 1540), (700, 1452)], 7, "#14100C", 13901, op=0.6))
+    o.append(g(K.teddy(), 790, 1620, -60, 0.75))
+    o.append(crouch("june", 300, 1840, 1.05, "shock", t, flip=True, pose={"arm_f": -70, "fore_f": -10, "head": 8}))
+    o.append(FX(P.darkness([(790, 1580, 170), (300, 1450, 220)], op=(0.64, 0.46)) +
+                P.glow(790, 1600, 130, "#EDB65C", 0.10)))
+    return "".join(o), cam(t, dur, 1.15, 1.25, (600, 1420), (620, 1440), drift=0.4)
 
 
 # ============================================================ END CARD
