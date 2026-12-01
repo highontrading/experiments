@@ -65,6 +65,7 @@ def s02_face(t):
     o = [BG(L.table_top())]
     shake = 1.5 * np.sin(t * 19) + np.sin(t * 31)
     o.append(g(SS.photo_1882(t + 2, 1.0), 540, 900, -3 + shake * 0.2, 1.05))
+    add_face(505, 925, 95)                                    # Clara's face in the print
     o.append(g(C.mitten(4321), 200, 1400, 140, 1.4))          # June's trembling thumb on the mount
     o.append(table_light(t, 520, 920, 560))
     return "".join(o), cam(t, 1.9, 2.2, 2.6, (500, 880), (505, 900))
@@ -307,7 +308,7 @@ def s21_by_heart(t):
     june = C.person(K.june_rig(), pose, lips)
     o.append(D.cast_shadow(june, 300, 1250, -1.9, 1.7, 0.25, op=0.48, fid="d4sh21"))
     o.append(place(june, 440, 1700, 1.1))
-    FACES.append((460, 1700 - 1.1 * (K.june_rig().meta["H"] * 0.98 + 110)))
+    add_face(460, 1700 - 1.1 * (K.june_rig().meta["H"] * 0.98 + 110), 135 * 1.1)
     o.append(g(L.rules_sheet(None), 520, 1060, -14 + 3 * np.sin(t * 1.5), 0.36))
     o.append(g(S2.quilt_detailed(0), 520, 1880, 0, 1.1))
     o.append(g(S2.nightstand(), 960, 1820, 0, 0.95))
@@ -362,7 +363,7 @@ def s26_awake(t):
     o.append(g(S2.bed_detailed(0), 560, 1880, 0, 1.1))
     o.append(g(P.pillow(0), 270, 1650, 0, 1.1))
     o.append(place(C.person(K.june_rig(), {"arm_f": -20}, "scared"), 450, 1640, 0.9, rot=-80))
-    FACES.append((260, 1640))
+    add_face(260, 1640, 120)
     o.append(g(S2.quilt_detailed(0), 560, 1880, 0, 1.1))
     o.append(g(S2.nightstand(), 980, 1820, 0, 0.95))
     o.append(g(alarm_clock(1, 58), 960, 1490, 0, 0.18))

@@ -110,6 +110,8 @@ def s05_under(t):
     o.append(L.face_down("mom", "hiding", 400, 1200, 0.8, -look))
     o.append(L.face_down("june", "scared", 680, 1240, 0.9, look))
     o.append(L.face_down("pip", "calm", 920, 1250, 0.85))
+    for x, y, sc in ((130, 1180, 0.85), (400, 1200, 0.8), (680, 1240, 0.9), (920, 1250, 0.85)):
+        add_face(x, y - 120 * sc, 135 * sc)
     o.append(L.under_bed_front())
     dawn = ease(np.clip((t - 1.2) / 2.0, 0, 1))
     o.append(FX(P.darkness([(560, 1050, 520 + 120 * dawn)], op=(0.52 - 0.08 * dawn, 0.34 - 0.06 * dawn)) +
