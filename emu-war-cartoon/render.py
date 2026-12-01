@@ -169,7 +169,7 @@ def iris(img, t):
     if t < t0:
         return img
     p = (t - t0) / 0.6
-    r = max(0, (1 - p) ** 1.5) * 1400
+    r = max(0.0, 1 - p) ** 1.5 * 1400
     if "iris_grid" not in _cache:
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)
         _cache["iris_grid"] = (x, y)
