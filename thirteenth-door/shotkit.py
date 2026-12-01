@@ -29,12 +29,18 @@ import epi
 W, H = 1080, 1920
 BOOT = 32
 SHOTS = []
-FACES = []          # (x, y) world positions of faces drawn in the current frame (for the caption check)
+FACES = []          # (x, y, r) world positions/sizes of faces drawn this frame (for the caption check).
+                    # If you draw a head yourself (close-ups, profiles), call face(...) or add_face(x, y, r) too.
+
+
+def add_face(x, y, r):
+    """register a hand-placed head (centre x, y and radius r in world units)"""
+    FACES.append((x, y, r))
 
 __all__ = ["np", "ink", "shape", "ellipse_pts", "dot", "g", "f1", "INK", "PAPER", "OCHRE", "BRICK", "TEAL", "SKIN",
            "UMBER", "tone", "pose_track", "spring", "ease", "ease_out", "lerp", "place", "C", "K", "P", "D", "S2", "epi",
            "SHOTS", "FACES", "shot", "BG", "FX", "cam", "pop", "antic", "breathe", "stand", "person", "hold",
-           "hand_over", "walk", "candle_light", "face", "previously", "end_card", "RIGS", "W", "H"]
+           "hand_over", "walk", "candle_light", "face", "add_face", "previously", "end_card", "RIGS", "W", "H"]
 
 RIGS = {"june": (K.june_rig, 104), "dad": (K.dad_rig, 190), "mom": (K.mom_rig, 150), "pip": (K.pip_rig, 80)}
 
@@ -89,7 +95,7 @@ def breathe(t, seed=0, amt=0.012):
 
 def face(x, hip, s, H, flip=False):
     """register where a face is (world coords) so the checker can keep captions off it"""
-    FACES.append((x + (-20 if flip else 20) * s, hip - s * (0.98 * H + 110)))
+    FACES.append((x + (-20 if flip else 20) * s, hip - s * (0.98 * H + 110), 135 * s))   # (x, y, head radius)
 
 
 def person(who, pose, expr, x, hip, s, flip=False, t=0, seed=0, sq=(1.0, 1.0), extra="", rot=0.0):
