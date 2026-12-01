@@ -128,7 +128,7 @@ def s08_face(t):
     o = workshop(t)
     o.append(silas_front(t, "calm", 640, 1760, 0.9))
     o.append(lamp_light(t, r=520))
-    return "".join(o), cam(t, 2.3, 1.9, 2.1, (620, 1000), (620, 960))
+    return "".join(o), cam(t, 2.3, 1.9, 2.1, (620, 1200), (620, 1170))
 
 
 # ============================================================ 09 kind, almost. Tired.
@@ -139,7 +139,7 @@ def s09_kind(t):
     o.append(silas_front(t, "grief" if tired else "kind", 640, 1760, 0.9,
                          pose={"arm_f": -20, "fore_f": -30, "arm_b": 10, "head": 8 if tired else -2}))
     o.append(lamp_light(t, r=520))
-    return "".join(o), cam(t, 2.9, 2.1, 2.3, (620, 980), (620, 950))
+    return "".join(o), cam(t, 2.9, 2.1, 2.3, (620, 1180), (620, 1160))
 
 
 # ============================================================ 10 a father who had never stopped grieving
@@ -238,7 +238,7 @@ def s18_understood(t):
     if u > 0:   # the torn Rules sheet rises up in her memory
         o.append(f'<g opacity="{u:.2f}">' + g(L.rules_sheet(False), 560, 1220 - 40 * u, -4, 0.5) + "</g>")
     o.append(lamp_light(t, extra=[(520, 1600, 440), (560, 1200, 360)]))
-    return "".join(o), cam(t, 3.7, 1.6, 1.7, (530, 1440), (540, 1400))
+    return "".join(o), cam(t, 3.7, 1.6, 1.7, (530, 1600), (540, 1570))
 
 
 # ============================================================ 19 the house can only keep the one who opens the last door alone
@@ -263,7 +263,7 @@ def s20_alone(t):
     sv, _ = stand("june", pose, "scared", 540, 1880, 0.7, t=t)
     o.append(sv)
     o.append(g(P.candle(t, 6), 640, 1880, 0, 0.5))
-    o.append(lit([candle_light(t, 640, 1800, 420)], op=(0.6, 0.4)))
+    o.append(lit([candle_light(t, 640, 1800, 520), (540, 1100, 300)], op=(0.55, 0.36)))
     return "".join(o), cam(t, 3.6, 1.0, 1.12, (540, 1250), (540, 1300))
 
 
@@ -284,8 +284,8 @@ def s22_doors(t):
     for k in range(5):   # doors flashing past
         x = 1500 - ((t * 1400 + k * 520) % 2600)
         o.append(g(P.door_frame() + P.the_door(k % 2 == 0), x, 1700, 0, 1.3))
-    s = 0.6 + 0.25 * t
-    sv, _ = stand("june", walk(t * 12, 34, {"arm_f": -30}), "brave", 540, 1500 + 260 * t, s, t=t)
+    s = 0.6 + 0.12 * t
+    sv, _ = stand("june", walk(t * 12, 34, {"arm_f": -30}), "brave", 540, 1560 + 120 * t, s, t=t)
     o.append(sv)
     o.append(lit([(540, 1250, 560)]))
     return "".join(o), cam(t, 2.4, 1.0, 1.06, (540, 1200), (540, 1250))
