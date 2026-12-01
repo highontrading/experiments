@@ -543,10 +543,10 @@ def s30_hold(t):
     o = [BG(pantry_dark(t, 0.2))]
     o.append(D.thin([(760, 1640), (700, 1540), (670, 1452)], 10, "#14100C", 13900, op=0.7))       # drag marks
     o.append(D.thin([(820, 1650), (740, 1540), (700, 1452)], 7, "#14100C", 13901, op=0.6))
-    o.append(g(K.teddy(), 790, 1620, -60, 0.75))
+    o.append(g(K.teddy(), 790, 1620, -60, 0.95))
     o.append(crouch("june", 300, 1840, 1.05, "shock", t, flip=True, pose={"arm_f": -70, "fore_f": -10, "head": 8}))
-    o.append(FX(P.darkness([(790, 1580, 170), (300, 1450, 220)], op=(0.64, 0.46)) +
-                P.glow(790, 1600, 130, "#EDB65C", 0.10)))
+    o.append(FX(P.darkness([(790, 1590, 230), (300, 1430, 260), (CRX, 1440, 120)], op=(0.6, 0.4)) +
+                P.glow(790, 1600, 170, "#EDB65C", 0.16)))
     return "".join(o), cam(t, dur, 1.15, 1.25, (600, 1420), (620, 1440), drift=0.4)
 
 
