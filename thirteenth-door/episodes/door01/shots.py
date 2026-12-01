@@ -142,7 +142,7 @@ def s06_dad_luck(t):
     o.append(svg)
     o.append(S2.foreground_grass(-300, 1400, 2200, 9820))
     o.append(dark([(740, 980, 240), (230, 380, 260), (600, 1500, 700)], op=(0.26, 0.16)))
-    z, cx, cy = cam(t, 1.8, 1.08, 1.16, (600, 1300), (600, 1280))
+    z, cx, cy = cam(t, 1.8, 1.08, 1.16, (600, 1380), (600, 1360))
     return "".join(o), (z, cx, cy)
 
 
@@ -159,7 +159,7 @@ def s07_mom_porch(t):
     o.append(svg)
     o.append(S2.foreground_grass(-300, 1400, 2220, 9830))
     o.append(dark([(740, 980, 240), (230, 380, 260), (640, 1400, 600)], op=(0.3, 0.18)))
-    z, cx, cy = cam(t, 2.0, 1.12, 1.2, (560, 1420), (600, 1400))
+    z, cx, cy = cam(t, 2.0, 1.12, 1.2, (560, 1460), (600, 1440))
     return "".join(o), (z, cx, cy)
 
 
@@ -206,7 +206,7 @@ def s09_wont_go_up(t):
     o.append(svg)
     o.append(hand_over(pose, "f", *ball, s, flip=True))
     o.append(dark([(980, 1100, 420), (820, 1250, 380)], op=(0.5, 0.3)))
-    z, cx, cy = cam(t, 2.4, 1.3, 1.36, (800, 1250), (560, 1060))
+    z, cx, cy = cam(t, 2.4, 1.3, 1.36, (800, 1320), (560, 1130))
     return "".join(o), (z, cx, cy)
 
 
@@ -479,7 +479,7 @@ def s25_promise(t):
     svg, _ = stand("mom", pose, "stern", x, feet, s, t=t, seed=1, extra=K.shawl())
     o.append(svg)
     o.append(hand_over(pose, "f", *sh, s))
-    z, cx, cy = cam(t, 3.5, 1.0, 1.06, (560, 1420), (580, 1410))
+    z, cx, cy = cam(t, 3.5, 1.0, 1.06, (560, 1550), (580, 1540))
     return "".join(o), (z, cx, cy)
 
 
@@ -509,7 +509,7 @@ def s26_candle(t):
     o.append(D.cast_shadow(body, 560 - 260, 1820 - 120, -2.2, 2.0, 0.2, op=0.45, fid="csh"))
     o.append(svg)
     o.append(dark([candle_light(t, cand[0], cand[1] - 60, 560)], op=(0.55, 0.36)))
-    z, cx, cy = cam(t, 2.2, 1.05, 1.14, (560, 1340), (580, 1300))
+    z, cx, cy = cam(t, 2.2, 1.05, 1.14, (560, 1380), (580, 1340))
     return "".join(o), (z, cx, cy)
 
 
@@ -599,7 +599,7 @@ def s32_knocks(t):
     o.append(g(P.candle(t * (1 + abs(shake)), 5), 440, 1900, 0, 0.7))
     flick = 1 - 0.25 * min(1, abs(shake))
     o.append(dark([(440, 1770, 380 * flick), (540, 1050, 230)], op=(0.55, 0.36)))
-    z, cx, cy = cam(t, 2.6, 1.0, 1.08, (480, 1330), (500, 1300))
+    z, cx, cy = cam(t, 2.6, 1.0, 1.08, (480, 1400), (500, 1370))
     return "".join(o), (z * (1 + 0.02 * abs(shake)), cx, cy)
 
 
@@ -617,7 +617,7 @@ def s33_waiting(t):
     pulse = 0.5 + 0.5 * np.sin(t * 2.4)
     o.append(dark([candle_light(t, 440, 1770, 380), (670, 1075, 70 + 20 * pulse)], op=(0.55, 0.36),
                   extra=P.glow(670, 1072, 40 + 10 * pulse, L.GREEN, 0.35)))
-    z, cx, cy = cam(t, 2.6, 1.05, 1.2, (520, 1330), (580, 1300))
+    z, cx, cy = cam(t, 2.6, 1.05, 1.2, (520, 1420), (580, 1390))
     return "".join(o), (z, cx, cy)
 
 
@@ -666,7 +666,7 @@ def s36_door_opens(t):
     o.append(g(P.candle(t, 5), 450, 1920, 0, 0.7))
     o.append(dark([candle_light(t, 450, 1790, 380), (540, 1100, 120 + 300 * ang / 18)], op=(0.58, 0.38),
                   extra=P.glow(540, 1250, 120 + 260 * ang / 18, L.GREEN, 0.3)))
-    z, cx, cy = cam(t, 2.4, 1.0, 1.08, (460, 1330), (480, 1310))
+    z, cx, cy = cam(t, 2.4, 1.0, 1.08, (460, 1400), (480, 1380))
     return "".join(o), (z, cx, cy)
 
 
@@ -687,7 +687,7 @@ def s37_block(t):
     o.append(g(P.candle(t, 5), 450, 1940, 0, 0.7))
     o.append(dark([candle_light(t, 450, 1810, 360), (540, 1150, 460)], op=(0.58, 0.38),
                   extra=P.glow(500, 1400, 520, L.GREEN, 0.3)))
-    z, cx, cy = cam(t, 4.0, 1.0, 1.32, (480, 1320), (380, 1400), drift=0.4)
+    z, cx, cy = cam(t, 4.0, 1.0, 1.32, (480, 1400), (380, 1460), drift=0.4)
     return "".join(o), (z, cx, cy)
 
 
