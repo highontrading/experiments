@@ -1,0 +1,165 @@
+"""Shot toolkit (ENGINE - shared by every episode; do not edit per episode).
+
+Episodes build `shots.py` from these helpers:
+    from shotkit import *
+    @shot(t0, t1)                 # final-timeline seconds; use epi.at("phrase") for anchors
+    def s01_name(t):              # t = seconds since the shot started
+        o = [BG(S2.hall(t))]      # painted backdrop layer (exactly one BG per shot)
+        o.append(person(...))     # characters, props (crisp cel layer)
+        o.append(FX(P.darkness([...])))   # light/darkness layer, composited on top
+        return "".join(o), cam(t, dur, z0, z1, (cx0, cy0), (cx1, cy1))
+
+Rules that keep all 13 episodes consistent:
+  * frame is 1080x1920; captions sit at y~1385-1495 on screen - keep faces out of that band
+    (person()/stand() register faces automatically and the checker flags overlaps)
+  * one BG per shot, darkness/light only through FX(...)
+  * transitions: "dip" (film burn, default) between scenes, "zoom" (whip) only into a close-up/scare
+"""
+import numpy as np
+from ink import ink, shape, ellipse_pts, dot, g, f1
+from palette import INK, PAPER, OCHRE, BRICK, TEAL, SKIN, UMBER, tone
+from rig import pose_track, spring, ease, ease_out, lerp, place
+import chars as C
+import cast as K
+import props as P
+import detail as D
+import sets2 as S2
+import epi
+
+W, H = 1080, 1920
+BOOT = 32
+SHOTS = []
+FACES = []          # (x, y) world positions of faces drawn in the current frame (for the caption check)
+
+__all__ = ["np", "ink", "shape", "ellipse_pts", "dot", "g", "f1", "INK", "PAPER", "OCHRE", "BRICK", "TEAL", "SKIN",
+           "UMBER", "tone", "pose_track", "spring", "ease", "ease_out", "lerp", "place", "C", "K", "P", "D", "S2", "epi",
+           "SHOTS", "FACES", "shot", "BG", "FX", "cam", "pop", "antic", "breathe", "stand", "person", "hold",
+           "hand_over", "walk", "candle_light", "face", "previously", "end_card", "RIGS", "W", "H"]
+
+RIGS = {"june": (K.june_rig, 104), "dad": (K.dad_rig, 190), "mom": (K.mom_rig, 150), "pip": (K.pip_rig, 80)}
+
+
+def shot(start, end, trans="dip", fx=None):
+    def deco(fn):
+        def wrapped(t):
+            FACES.clear()
+            return fn(t)
+        SHOTS.append(dict(start=start, end=end, draw=wrapped, trans=trans, fx=fx, name=fn.__name__))
+        SHOTS.sort(key=lambda s: s["start"])
+        return fn
+    return deco
+
+
+def BG(svg):
+    return "<!--BG-->" + svg + "<!--/BG-->"
+
+
+def FX(svg):
+    return "<!--FX-->" + svg + "<!--/FX-->"
+
+
+def cam(t, dur, z0, z1, c0, c1, drift=1.0):
+    """slow push/drift between two framings over `dur` seconds (horror: keep it slow)"""
+    p = ease(min(1.0, t / max(dur, 1e-3)))
+    z = lerp(z0, z1, p)
+    cx = lerp(c0[0], c1[0], p) + drift * (6 * np.sin(t * 0.7 + 1) + 3 * np.sin(t * 1.9))
+    cy = lerp(c0[1], c1[1], p) + drift * (5 * np.sin(t * 0.9) + 2 * np.sin(t * 2.3 + 2))
+    return z, cx, cy
+
+
+def pop(t, t0, k=11, w=19):
+    return spring(t - t0, k, w) if t >= t0 else 0.0
+
+
+def antic(t, t0, amt=0.09, pre=0.16):
+    """anticipation squash before t0, stretch + settle after -> (sx, sy) multipliers"""
+    if t < t0 - pre:
+        return 1.0, 1.0
+    if t < t0:
+        p = ease((t - (t0 - pre)) / pre)
+        return 1 + amt * 0.55 * p, 1 - amt * p
+    x = t - t0
+    k = np.exp(-x * 9) * np.cos(x * 22)
+    return 1 - amt * 0.45 * k, 1 + amt * 1.3 * k
+
+
+def breathe(t, seed=0, amt=0.012):
+    return 1 + amt * np.sin(t * 2.6 + seed)
+
+
+def face(x, hip, s, H, flip=False):
+    """register where a face is (world coords) so the checker can keep captions off it"""
+    FACES.append((x + (-20 if flip else 20) * s, hip - s * (0.98 * H + 110)))
+
+
+def person(who, pose, expr, x, hip, s, flip=False, t=0, seed=0, sq=(1.0, 1.0), extra="", rot=0.0):
+    """place a cast member by their HIP position. who in RIGS ('june','dad','mom','pip')."""
+    rig = RIGS[who][0]()
+    sy = sq[1] * breathe(t, seed)
+    leg = RIGS[who][1]
+    face(x, hip, s, rig.meta["H"], flip)
+    return place(C.person(rig, pose, expr) + extra, x, hip + (leg + BOOT) * s * (1 - sy), s * sq[0], flip=flip,
+                 sy=s * sy, rot=rot)
+
+
+def stand(who, pose, expr, x, feet, s, flip=False, t=0, seed=0, sq=(1.0, 1.0), extra=""):
+    """place a cast member by where their FEET are. Returns (svg, hip_y)."""
+    leg = RIGS[who][1]
+    hip = feet - (leg + BOOT) * s
+    return person(who, pose, expr, x, hip, s, flip, t, seed, sq, extra), hip
+
+
+def hold(who, mx, my, s, targets, flip=False, bend=1.0):
+    """IK: pose so each hand lands on a world target. targets = {'f': (x, y), 'b': (x, y)}; my = hip y"""
+    rig = RIGS[who][0]()
+    pose = {}
+    for side, (wx, wy) in targets.items():
+        pose.update(C.reach(rig, side, C.world_to_local(wx, wy, mx, my, s, flip), bend))
+    return pose
+
+
+def hand_over(pose, side, wx, wy, s, flip=False, seed=0):
+    """redraw a hand on top of a prop it grips (props are drawn after the body)"""
+    a = pose["arm_" + side] + pose["fore_" + side]
+    return g(g(C.mitten(300 + seed), 0, -10), wx, wy, -a if flip else a, -s if flip else s, s)
+
+
+def walk(phase, amp=20, base=None):
+    p = dict(base or {})
+    p["leg_f"] = amp * np.sin(phase)
+    p["leg_b"] = -amp * np.sin(phase)
+    p["arm_f"] = p.get("arm_f", 0) - amp * 0.6 * np.sin(phase)
+    p["arm_b"] = p.get("arm_b", 0) + amp * 0.6 * np.sin(phase)
+    return p
+
+
+def candle_light(t, x, y, r=360):
+    return (x, y, r * (1 + 0.03 * np.sin(t * 23) + 0.02 * np.sin(t * 41)))
+
+
+# ------------------------------------------------------------------ standard series cards
+def previously(t, label="PREVIOUSLY"):
+    """small 'previously' tag for the recap shot (Doors 2-13 open with a 2-3 s recap of the last cliffhanger,
+    drawn as a sepia flashback: use @shot(..., fx="replay") and put this in the shot)."""
+    a = min(1, t / 0.3)
+    return g(P.text(label, 0, 0, 44, PAPER, family="Liberation Serif", weight=700, spacing=8) +
+             ink([(-170, 18), (170, 16)], w=3, seed=11, color=BRICK), 540, 260, 0, a)
+
+
+def end_card(t, number, title, next_line, question, door_stain=True):
+    """the end card every episode closes on (title, door number, cliffhanger tease, comment question)"""
+    o = ['<rect x="-900" y="-900" width="2880" height="3800" fill="#0B0806"/>']
+    a = min(1, t / 0.5)
+    o.append(g(P.the_door(stain=door_stain), 540, 1050, 0, 0.62 * (0.9 + 0.1 * a)))
+    o.append(P.text("THE THIRTEENTH DOOR", 540, 1270, 70, PAPER, family="Liberation Serif", weight=700, spacing=2))
+    o.append(ink([(200, 1310), (880, 1306)], w=4, seed=7800, color=BRICK))
+    o.append(P.text(f"DOOR {number} OF 13  -  {title.upper()}", 540, 1380, 38, tone(PAPER)[1], family="Liberation Serif",
+                    weight=700, spacing=5))
+    if t > 1.2:
+        o.append(P.text(next_line, 540, 1560, 70, PAPER))
+    if t > 2.0 and number < 13:
+        o.append(P.text(f"DOOR {number + 1} →", 540, 1660, 58, "#C0392B", family="Liberation Serif", weight=700,
+                        spacing=6))
+    if t > 2.6:
+        o.append(P.text(question, 540, 1800, 46, tone(PAPER)[1]))
+    return "".join(o)

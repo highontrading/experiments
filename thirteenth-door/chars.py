@@ -198,7 +198,7 @@ def human(head_parts, body):
         (head, (0, -H * 0.98), False),
         (up_f, (W * 0.86, -H * 0.9), False),
     ])
-    torso.meta = dict(sh_f=(W * 0.86, -H * 0.9), sh_b=(-W * 0.86, -H * 0.9), up=arm, fore=arm * 0.9)
+    torso.meta = dict(sh_f=(W * 0.86, -H * 0.9), sh_b=(-W * 0.86, -H * 0.9), up=arm, fore=arm * 0.9, H=H, leg=leg_len)
     return torso
 
 

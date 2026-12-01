@@ -8,10 +8,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from multiprocessing import Pool
 
-import timeline as TL
-import importlib
-EPISODE = os.environ.get("EPISODE", "shots_ep01")
-SHOTS = importlib.import_module(EPISODE).SHOTS
+import epi as TL
+import shotkit
+import epi
+SHOTS = epi._load("episode_shots", os.path.join(epi.EP_DIR, "shots.py")).SHOTS
+BUILD = os.path.join(epi.EP_DIR, "build")
+os.makedirs(BUILD, exist_ok=True)
 from svgout import doc
 from palette import PAPER, INK, CAPTION, CAPTION_RED
 
@@ -59,6 +61,7 @@ def compose(t):
     if stut:   # scare stutter: drawings hold and jump
         lq = np.floor(lt * 7.5) / 7.5
     svg, _ = s["draw"](lq)
+    faces = list(shotkit.FACES)
     _, (z, cx, cy) = s["draw"](lt)
     if stut:
         r = np.random.default_rng(int(t * 30))
@@ -98,7 +101,8 @@ def compose(t):
     docs = dict(bg=doc(f'<g transform="{tr}">{bg}</g>') if bg else None,
                 fg=doc(f'<g transform="{tr}">{fg}</g>', bg=None if bg else PAPER),
                 fx=doc(f'<g transform="{tr}">{fx}</g>', bg=None) if fx else None)
-    return docs, dict(blur=blur, kind=kind, fx=s["fx"], shot=i, lt=lt, z=z, dip=dip, t=t)
+    faces = [((fx_ - cx) * z + W / 2, (fy_ - cy) * z + H / 2) for fx_, fy_ in faces]
+    return docs, dict(blur=blur, kind=kind, fx=s["fx"], shot=i, lt=lt, z=z, dip=dip, t=t, faces=faces)
 
 
 def rasterize(svg, rgba=False):
@@ -315,7 +319,7 @@ def badge(img, t):
     im = Image.fromarray((img * 255).astype(np.uint8))
     d = ImageDraw.Draw(im)
     font = ImageFont.truetype(FONT, 40)
-    txt = os.environ.get("BADGE", "DOOR 1/13")
+    txt = TL.BADGE
     bb = d.textbbox((0, 0), txt, font=font, stroke_width=5)
     x, y = W - 60 - (bb[2] - bb[0]), 92
     d.rectangle([x - 60, y + 4, x - 30, y + 50], outline=CAPTION, width=4)   # tiny door icon
@@ -407,9 +411,9 @@ def stills():
         x, y = 12 + c * (tw + 12), 12 + r * (th + 40)
         sheet.paste(Image.fromarray(im).resize((tw, th), Image.LANCZOS), (x, y))
         d.text((x, y + th + 6), f"{k + 1:02d} {name[4:]}  {t:.1f}s", font=font, fill=(240, 220, 180))
-        Image.fromarray(im).save(os.path.join(HERE, f"build/still_{k + 1:02d}.jpg"), quality=88)
-    sheet.save(os.path.join(HERE, "build/contact_sheet.jpg"), quality=90)
-    print("contact sheet ->", "build/contact_sheet.jpg")
+        Image.fromarray(im).save(os.path.join(BUILD, f"still_{k + 1:02d}.jpg"), quality=88)
+    sheet.save(os.path.join(BUILD, "contact_sheet.jpg"), quality=90)
+    print("contact sheet ->", os.path.join(BUILD, "contact_sheet.jpg"))
 
 
 if __name__ == "__main__":
@@ -419,8 +423,8 @@ if __name__ == "__main__":
     elif mode == "frames":
         a = int(sys.argv[2]) if len(sys.argv) > 2 else 0
         b = int(sys.argv[3]) if len(sys.argv) > 3 else int(round(TL.DUR * TL.FPS))
-        out = sys.argv[4] if len(sys.argv) > 4 else os.path.join(HERE, "build/picture.mp4")
+        out = sys.argv[4] if len(sys.argv) > 4 else os.path.join(BUILD, "picture.mp4")
         frames(a, b, out)
     elif mode == "one":
         t = float(sys.argv[2])
-        Image.fromarray(render_frame(int(t * TL.FPS))).save(os.path.join(HERE, "build/one.jpg"), quality=92)
+        Image.fromarray(render_frame(int(t * TL.FPS))).save(os.path.join(BUILD, "one.jpg"), quality=92)
