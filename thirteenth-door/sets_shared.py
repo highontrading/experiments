@@ -25,7 +25,7 @@ X0, X1 = -900, 1980
 FLOOR = {"kitchen": 1450, "pantry": 1450, "cellar": 1460, "workshop": 1440, "corridor": 1620}
 STAND = {   # (feet y, scale for an adult like Dad/Silas) - children ~ same feet, scale x 1.0
     "kitchen": (1720, 0.80), "pantry": (1760, 0.86), "cellar": (1740, 0.80), "workshop": (1720, 0.80),
-    "corridor": (1700, 0.72),
+    "corridor": (1560, 0.92),   # or corridor_place(Z, X) for any depth
 }
 
 IRON = _reg("#2A2A22", "#14110D", "#5A4F3C")
@@ -913,9 +913,9 @@ def kitchen(t, night=False, drawings=None):
     u = (t * 0.9) % 1
     o.append(dot(-150 - 12, 884 + u * 60, 3.2, "#C9D2C0") if u < 0.8 else "")
     if night:
-        o.append(g(oil_lamp(t, True), 430, 1344, 0, 0.9))
+        o.append(g(oil_lamp(t, True), 440, 1340, 0, 1.15))
     else:
-        o.append(g(oil_lamp(t, False), 430, 1344, 0, 0.9))
+        o.append(g(oil_lamp(t, False), 440, 1340, 0, 1.15))
         # hard-edged sunbeams from the window, split by the sash bars
         for (xa, xb) in ((-300, -160), (-140, 0)):
             o.append(D.poly([(xa, 530), (xb, 530), (xb + 760, 1820), (xa + 760, 1820)], "#F7EFDC", 0.13))
@@ -926,14 +926,14 @@ def kitchen(t, night=False, drawings=None):
 
 def kitchen_lights(t, night=False):
     if night:
-        return [(430, 1230, 360 * _flicker(t, 1) ** 0.3), (870, 1160, 200 * (0.95 + 0.05 * np.sin(t * 11))),
+        return [(440, 1200, 380 * _flicker(t, 1) ** 0.3), (870, 1160, 200 * (0.95 + 0.05 * np.sin(t * 11))),
                 (-150, 700, 220)]
     return [(-150, 700, 520), (300, 1300, 700), (900, 1200, 520)]
 
 
 def kitchen_fx(t, night=False):
     if night:
-        return (P.darkness(kitchen_lights(t, True), op=(0.62, 0.42)) + P.glow(430, 1200, 260, FLAME, 0.12) +
+        return (P.darkness(kitchen_lights(t, True), op=(0.56, 0.36)) + P.glow(440, 1180, 260, FLAME, 0.12) +
                 P.glow(874, 1160, 120, OCHRE, 0.18))
     return P.darkness(kitchen_lights(t, False), op=(0.22, 0.12)) + P.glow(-150, 720, 300, "#F7EFDC", 0.08)
 
@@ -1047,13 +1047,12 @@ def pantry(t, strip=0.35):
 
 
 def pantry_lights(t):
-    return [(660, 1470, 230 + 10 * np.sin(t * 3))]
+    return [(660, 1470, 260 + 10 * np.sin(t * 3)), (400, 760, 170)]
 
 
 def pantry_fx(t):
-    """very dark; the only light is the crack under the door (drawn again above the darkness)"""
-    return (P.darkness(pantry_lights(t), op=(0.74, 0.5)) + D.rect(540, 1442, 790, 1452, FLAME) +
-            D.poly([(540, 1452), (790, 1452), (880, 1640), (490, 1640)], FLAME, 0.07))
+    """very dark; the light comes from the crack under the door and a little spill on the shelves"""
+    return P.darkness(pantry_lights(t), op=(0.6, 0.4)) + P.glow(660, 1460, 150, FLAME, 0.1)
 
 
 # ============================================================================= CELLAR
@@ -1261,12 +1260,12 @@ def _lamp_pos(t):
 
 def cellar_lights(t):
     lx, ly = _lamp_pos(t)
-    return [(lx, ly + 200, 420 * (1 + 0.03 * np.sin(t * 23))), (40 - 600, 400, 200)]
+    return [(lx, ly + 200, 460 * (1 + 0.03 * np.sin(t * 23))), (-560, 380, 220), (1255, 1100, 260)]
 
 
 def cellar_fx(t):
     lx, ly = _lamp_pos(t)
-    return P.darkness(cellar_lights(t), op=(0.64, 0.44)) + P.glow(lx, ly + 60, 220, FLAME, 0.14)
+    return P.darkness(cellar_lights(t), op=(0.56, 0.38)) + P.glow(lx, ly + 60, 220, FLAME, 0.14)
 
 
 # ============================================================================= WORKSHOP (behind door twelve)
@@ -1383,25 +1382,25 @@ def workshop_static(name=None):
                        smooth=False) + dot(x + 25, 640, 4, "#5A4F3C"))
     o.append(D.floor(1440, 2100, 540, seed=33))
     # half-built doors leaning against the walls, more of them in the dark to the right
-    for k, (x, rot, stage, s) in enumerate(((-760, -4, 0, 1.0), (-560, -6, 1, 1.0), (-390, -3, 2, 0.98),
-                                            (1240, 4, 1, 1.0), (1430, 6, 0, 1.0), (1620, 3, 2, 1.0), (1800, 7, 1, 1.0))):
+    for k, (x, rot, stage, s) in enumerate(((-760, -4, 0, 1.0), (-560, -6, 1, 1.0), (-330, -3, 2, 0.98), (-60, -5, 0, 1.0),
+                                            (1460, 6, 0, 1.0), (1640, 3, 2, 1.0), (1800, 7, 1, 1.0), (1150, 5, 1, 1.0))):
         o.append(g(half_door(stage, 10860 + k * 20), x, 1460, rot, s))
     # the long bench with the door laid on it
-    for x in (100, 980):
+    for x in (200, 880):
         o.append(shape([(x - 22, 1600), (x + 22, 1600), (x + 20, 1290), (x - 20, 1290)], D.WOOD2, seed=11000 + x, w=3.6,
                        shade=0.22, hi=0.15, hi_col=D.WOOD_HI, smooth=False))
-    o.append(shape([(80, 1440), (1000, 1440), (1000, 1470), (80, 1470)], D.WOOD, seed=11002, w=3, smooth=False, shade=0.2, hi=0.1))
-    o.append(shape([(10, 1300), (1070, 1300), (1020, 1220), (60, 1220)], D.WOOD_HI, seed=11003, w=4, shade=0.12, hi=0.08,
+    o.append(shape([(180, 1440), (900, 1440), (900, 1470), (180, 1470)], D.WOOD, seed=11002, w=3, smooth=False, shade=0.2, hi=0.1))
+    o.append(shape([(150, 1300), (930, 1300), (900, 1220), (180, 1220)], D.WOOD_HI, seed=11003, w=4, shade=0.12, hi=0.08,
                    hi_col="#8A7058", smooth=False))
-    o.append(shape([(10, 1300), (1070, 1300), (1070, 1336), (10, 1336)], D.WOOD2, seed=11004, w=4, shade=0.25, hi=0.15,
+    o.append(shape([(150, 1300), (930, 1300), (930, 1336), (150, 1336)], D.WOOD2, seed=11004, w=4, shade=0.25, hi=0.15,
                    hi_col=D.WOOD_HI, smooth=False))
-    for k in range(10):
-        o.append(D.thin([(40 + k * 100, 1310), (90 + k * 100, 1326)], 1.4, D.GRAIN, 11005 + k))
+    for k in range(8):
+        o.append(D.thin([(170 + k * 95, 1310), (220 + k * 95, 1326)], 1.4, D.GRAIN, 11005 + k))
     o.append(g(flat_door_on_bench(name), 540, 1300, 0, 1.0))
-    o.append(g(plane(11020), 900, 1270, 0, 0.8))
-    o.append(g(chisel(140, 11021), 180, 1262, -80, 0.8))
-    o.append(shavings(400, 1250, 14, 1.0, 11030, 260))
-    o.append(box(-12, 1300, 10, 1220, IRON, 11040, w=2.4))
+    o.append(g(plane(11020), 860, 1272, 0, 0.7))
+    o.append(g(chisel(140, 11021), 200, 1270, -80, 0.7))
+    o.append(shavings(420, 1250, 14, 1.0, 11030, 240))
+    o.append(box(130, 1300, 152, 1220, IRON, 11040, w=2.4))
     # shavings and sawdust heaped on the floor
     o.append(sawdust(-500, 300, 1640, 40, 11050))
     o.append(sawdust(600, 1500, 1700, 50, 11051))
@@ -1412,9 +1411,9 @@ def workshop_static(name=None):
 
 
 def workshop(t, name=None):
-    """Silas's workshop behind door twelve. Floor line y=1440. Long bench x 10..1070 (top y~1260) with a dark door laid
+    """Silas's workshop behind door twelve. Floor line y=1440. Long bench x 150..930 (top y~1260) with a dark door laid
     flat on it (name = letters carved into it, e.g. 'JUNE'); tool board x 110..1010 y 470..890; half-built doors
-    leaning left (x -760..-390) and right (x 1240..1800). The lamp hangs over the bench at x~540."""
+    leaning left (x -760..-60) and right (x 1150..1800). The lamp hangs over the bench at x~540."""
     o = [workshop_static(name)]
     a = 2.5 * np.sin(t * 0.8)
     o.append(g(lantern(True) + flame(t, 0, 410, 0.9, 7), 540, 236, a, 0.9))
@@ -1428,7 +1427,7 @@ def workshop_lights(t):
 
 
 def workshop_fx(t):
-    return (P.darkness(workshop_lights(t), op=(0.6, 0.4)) + P.glow(540, 640, 300, FLAME, 0.12) +
+    return (P.darkness(workshop_lights(t), op=(0.56, 0.36)) + P.glow(540, 640, 300, FLAME, 0.12) +
             P.glow(-410, 530, 160, LEAF, 0.16))
 
 
@@ -1574,7 +1573,9 @@ def _corridor_door(sx, Z, j, seed):
     o.append(dot(*_cp(X, CFL - dh * 0.43, kx), max(0.8, 5 * s), "#0A0604"))
     if j % 4 == 1:   # a dried-blood smear, like the first door's
         p = _cp(X, CFL - 160, za + dw * 0.3)
-        o.append(flat(ellipse_pts(p[0], p[1], 30 * s, 50 * s, n=8, lump=0.3, seed=seed), BRICK, seed + 3, op=0.8))
+        o.append(flat([(p[0] - 14 * s, p[1] - 40 * s), (p[0] + 10 * s, p[1] - 46 * s), (p[0] + 8 * s, p[1] + 10 * s),
+                       (p[0] + 2 * s, p[1] + 50 * s), (p[0] - 4 * s, p[1] + 12 * s), (p[0] - 16 * s, p[1])], BRICK, seed + 3,
+                      op=0.7))
     # brass number plate: the doors are numbered
     num = j * 2 + (1 if sx < 0 else 2)
     p = _cp(X, CFL - dh - 32, za + dw / 2)
@@ -1583,14 +1584,21 @@ def _corridor_door(sx, Z, j, seed):
     return "".join(o)
 
 
+def corridor_place(Z, X=0.0):
+    """where to stand someone in the corridor: Z = depth (0 = the first pair of doors, 620 per pair of doors further),
+    X = lateral (-760 left wall .. 760 right wall). Returns (x, feet_y, s): s is the rig scale for an ADULT
+    (Dad/Mom/Silas); use the same s for June (her rig is already child-sized)."""
+    p = _cp(X, CFL, Z)
+    return p[0], p[1], 0.95 * _cs(Z)
+
+
 def corridor(t, depth=12):
     """The endless corridor behind all the doors. One-point perspective, vanishing point (540, 1010); the floor meets
     the near frame at y~1620 and recedes; numbered doors line both walls (depth pairs); one on the left (5) stands
     ajar, leaking mould-green light. A faint green light glows at the far end and slowly pulses."""
     o = [corridor_static(depth)]
     pulse = 0.5 + 0.5 * np.sin(t * 0.9)
-    o.append(P.glow(CVX, CVY + 40, 70 + 10 * pulse, LEAF, 0.35 + 0.2 * pulse))
-    o.append(P.glow(CVX, CVY + 40, 26, "#9FB0A0", 0.5 + 0.3 * pulse))
+    o.append(P.glow(CVX, CVY + 4, 44 + 8 * pulse, LEAF, 0.3 + 0.2 * pulse))
     # the far doorway itself, a slit of green
     o.append(D.rect(CVX - 9, CVY - 26, CVX + 9, CVY + 34, LEAF, round(0.5 + 0.3 * pulse, 2)))
     o.append(D.dust_motes(t, 200, 600, 900, 1700, 40, 71, col="#C9D2C0"))
@@ -1599,12 +1607,12 @@ def corridor(t, depth=12):
 
 def corridor_lights(t):
     pulse = 0.5 + 0.5 * np.sin(t * 0.9)
-    return [(CVX, CVY + 40, 160 + 30 * pulse), (CVX, 1500, 520)]
+    return [(CVX, CVY + 4, 120 + 20 * pulse), (CVX, 1500, 520)]
 
 
 def corridor_fx(t):
     pulse = 0.5 + 0.5 * np.sin(t * 0.9)
-    return (P.darkness(corridor_lights(t), op=(0.5, 0.3), col=INK) + P.glow(CVX, CVY + 40, 140, LEAF, 0.18 + 0.1 * pulse) +
+    return (P.darkness(corridor_lights(t), op=(0.5, 0.3), col=INK) + P.glow(CVX, CVY + 4, 70, LEAF, 0.14 + 0.08 * pulse) +
             D.rect(CVX - 9, CVY - 26, CVX + 9, CVY + 34, LEAF, round(0.5 + 0.3 * pulse, 2)))
 
 
@@ -1668,12 +1676,12 @@ def _photo_scene(faces=("calm", "calm", "calm")):
     mpose = {"leg_f_s": 0.001, "leg_b_s": 0.001, "arm_f": 14, "fore_f": 52, "arm_b": -14, "fore_b": -52}
     hip = 140
     o.append(place(C.person(mrig, mpose, faces[1]), 180, hip, s))
-    o.append(shape([(130, hip - 30), (262, hip - 32), (300, 200), (310, 252), (90, 254), (100, 200)], COAL, seed=11775, w=3,
+    o.append(shape([(115, hip - 30), (247, hip - 32), (285, 200), (295, 252), (75, 254), (85, 200)], COAL, seed=11775, w=3,
                    shade=0.18, hi=0.1))
     for k in range(4):
-        o.append(D.thin([(150 + k * 32, hip), (130 + k * 42, 250)], 1.8, "#1E1A16", 11776 + k))
-    o.append(g(C.mitten(11780), 186, hip + 4, 60, s) + g(C.mitten(11781), 204, hip + 8, -50, s))   # hands in her lap
-    o.append(shape([(140, 248), (180, 244), (186, 260), (136, 262)], UMBER, seed=11782, w=2, shade=0.2, hi=0.1))
+        o.append(D.thin([(135 + k * 32, hip), (115 + k * 42, 250)], 1.8, "#1E1A16", 11776 + k))
+    o.append(g(C.mitten(11780), 171, hip + 4, 60, s) + g(C.mitten(11781), 189, hip + 8, -50, s))   # hands in her lap
+    o.append(shape([(125, 248), (165, 244), (171, 260), (121, 262)], UMBER, seed=11782, w=2, shade=0.2, hi=0.1))
     # father standing (left), hand on Clara's shoulder
     frig = X.whitlock_father_rig()
     fhip = 250 - (184 + 32) * s

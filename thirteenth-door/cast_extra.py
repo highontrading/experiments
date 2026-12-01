@@ -381,17 +381,20 @@ def silas_back(lift=0.0):
         ang = np.degrees(np.arctan2(-u[0], u[1]))
         o.append(g(_hammer(), Hd[0], Hd[1], ang))
     o.append(tube(tuple(E), tuple(Hd), 22, 18, SKIN, 4842))
-    if lift > 0.15:
+    if lift > 0.15:   # a fist wrapped round the handle
         u = (Hd - E) / np.linalg.norm(Hd - E)
-        o.append(g(mitten(4843), Hd[0], Hd[1], np.degrees(np.arctan2(-u[0], u[1])), 1.05))
+        ang = np.degrees(np.arctan2(-u[0], u[1]))
+        fist = (shape(ellipse_pts(0, 6, 22, 26, n=10), SKIN, seed=4843, w=3.2, shade=0.25, hi=0.12) +
+                "".join(_line([(-16, k * 10 - 6), (14, k * 10 - 4)], 1.6, 4844 + k) for k in range(3)))
+        o.append(g(fist, Hd[0], Hd[1], ang))
     # back of the head: lank hair over the collar, ears, the beard showing past the jaw
     for sx in (-1, 1):
         o.append(shape([(sx * 70, -730), (sx * 96, -700), (sx * 92, -650), (sx * 70, -640), (sx * 62, -690)], COAL,
                        seed=4850 + sx, w=3.4, shade=0.2, hi=0.08))
         o.append(shape(ellipse_pts(sx * 86, -760, 16, 28, n=10), SKIN, seed=4852 + sx, w=3.6, shade=0.25, hi=0.05))
     o.append(shape([(-28, -640), (28, -640), (24, -600), (-24, -600)], SKIN, seed=4855, w=3, shade=0.3, hi=0))  # nape
-    hb = [(-86, -700), (-92, -800), (-60, -870), (0, -890), (60, -870), (92, -800), (86, -700), (60, -630), (20, -618),
-          (-20, -620), (-60, -632)]
+    hb = [(-86, -700), (-94, -790), (-70, -862), (0, -892), (70, -862), (94, -790), (86, -700), (78, -648), (60, -664),
+          (46, -622), (24, -650), (4, -612), (-18, -646), (-40, -618), (-58, -660), (-78, -640)]
     o.append(shape(hb, DARK, seed=4856, w=5, shade=0.16, hi=0.1, tex="ticks", tex_n=10))
     for k in range(9):
         x = -70 + k * 17
