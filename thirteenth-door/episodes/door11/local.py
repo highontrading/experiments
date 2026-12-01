@@ -447,3 +447,19 @@ def chair():
     for k in range(3):
         o.append(D.thin([(-92, -330 - k * 70), (-66, -330 - k * 70)], 5, D.WOOD, 13304 + k))
     return "".join(o)
+
+
+def drips(t, level, xs, top=300, period=1.3, seed=0):
+    """water dripping from the ceiling into the black water: falling drops and a ring where each lands"""
+    o = []
+    for k, x in enumerate(xs):
+        ph = ((t + k * 0.47) / period) % 1
+        y = top + (level - top) * ph ** 2
+        if ph < 0.85:
+            o.append(shape(ellipse_pts(x, y, 5, 9, n=8), "#C9D2C0", seed=14500 + k, w=1.4, shade=0, hi=0.4,
+                           hi_col="#F7EFDC"))
+        else:
+            r = 20 + (ph - 0.85) * 600
+            pts = ellipse_pts(x, level + 6, r, r * 0.16, n=18)
+            o.append(D.thin(pts + pts[:2], 2.2, "#C9D2C0", 14510 + k, op=0.6))
+    return "".join(o)
