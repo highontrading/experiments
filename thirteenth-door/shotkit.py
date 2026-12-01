@@ -159,8 +159,10 @@ def end_card(t, number, title, next_line, question, door_stain=True):
     o.append(g(P.the_door(stain=door_stain), 540, 1050, 0, 0.62 * (0.9 + 0.1 * a)))
     o.append(P.text("THE THIRTEENTH DOOR", 540, 1270, 70, PAPER, family="Liberation Serif", weight=700, spacing=2))
     o.append(ink([(200, 1310), (880, 1306)], w=4, seed=7800, color=BRICK))
-    o.append(P.text(f"DOOR {number} OF 13  -  {title.upper()}", 540, 1380, 38, tone(PAPER)[1], family="Liberation Serif",
-                    weight=700, spacing=5))
+    sub = f"DOOR {number} OF 13  -  {title.upper()}"
+    size = 38 if len(sub) <= 30 else max(26, int(38 * 30 / len(sub)))   # long titles shrink to stay in frame
+    o.append(P.text(sub, 540, 1380, size, tone(PAPER)[1], family="Liberation Serif", weight=700,
+                    spacing=5 if size == 38 else 3))
     if t > 1.2:
         o.append(P.text(next_line, 540, 1560, 70, PAPER))
     if t > 2.0 and number < 13:

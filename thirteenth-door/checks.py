@@ -91,6 +91,36 @@ def captions_vs_faces():
         fail(f"caption covers a face in {name} at {t}s (move the character or reframe)")
 
 
+SKIN_TONES = np.array([[0xD9, 0xB3, 0x8E], [0xAF, 0x87, 0x63], [0xED, 0xD1, 0xB1]], np.float32) / 255.0
+
+
+def _skin_in_band(args):
+    """pixel test that does not depend on face registration: how much skin-coloured paint sits
+    inside the caption box (raw frame, before finishing and before captions are burned in)"""
+    t, x0, x1 = args
+    docs, info = R.compose(t)
+    img = R.layered(docs)
+    box = img[1385:1495, max(0, int(x0)):min(R.W, int(x1))]
+    d = np.min(np.linalg.norm(box[:, :, None, :] - SKIN_TONES[None, None], axis=3), axis=2)
+    return t, info["shot"], float((d < 0.07).mean())
+
+
+def skin_under_captions():
+    font = ImageFont.truetype(R.FONT, 104)
+    jobs = []
+    for c in epi.captions():
+        if c["e"] - c["s"] < 0.1:
+            continue
+        w = min(960, font.getlength(c["text"]) + 40)
+        jobs.append((c["s"] + (c["e"] - c["s"]) * 0.5, 540 - w / 2, 540 + w / 2))
+    with Pool(4) as p:
+        res = p.map(_skin_in_band, jobs)
+    for t, si, frac in res:
+        if frac > 0.08:      # hands are small; a face fills a big share of the caption box
+            fail(f"skin under the caption in {R.SHOTS[si]['name']} at {t:.1f}s ({frac:.0%} of the caption box) - "
+                 f"probably a face: reframe")
+
+
 def _lum(t):
     img = R.render_frame(int(t * R.TL.FPS))
     return t, float(img.mean() / 255.0)
@@ -118,6 +148,7 @@ if __name__ == "__main__":
     structure()
     if not any(p.startswith("captions") for p in problems):
         captions_vs_faces()
+        skin_under_captions()
     if "--fast" not in sys.argv:
         brightness()
     for n in notes:
