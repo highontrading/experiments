@@ -132,7 +132,11 @@ def auto_chunks():
             chunks.append(cur)
             cur = []
         elif len(cur) == 3:
-            if _norm(RAW[cur[-1]]["w"]) in FUNC:
+            nxt_ends = k + 1 < len(RAW) and re.search(r"[.,!?;:\u2026\"]+$", RAW[k + 1]["w"])
+            if _norm(RAW[cur[-1]]["w"]) in FUNC and nxt_ends:
+                chunks.append(cur[:1])          # "Dad | called it luck." instead of "Dad called | it luck."
+                cur = cur[1:]
+            elif _norm(RAW[cur[-1]]["w"]) in FUNC:
                 last = cur.pop()
                 chunks.append(cur)
                 cur = [last]
