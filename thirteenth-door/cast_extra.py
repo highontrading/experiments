@@ -1147,6 +1147,12 @@ RIGS = {   # name -> (rig builder, leg length) like shotkit.RIGS
 }
 
 
+# alias: the guides call the 1904 Clara "clara_adult"
+RIGS["clara_adult"] = RIGS["clara"]
+if "clara" in EXPRESSIONS:
+    EXPRESSIONS["clara_adult"] = EXPRESSIONS["clara"]
+
+
 def register(rigs=None):
     """Add the recurring cast to shotkit.RIGS so shotkit.person()/stand()/hold() work with them by name."""
     if rigs is None:
