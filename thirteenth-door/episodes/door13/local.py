@@ -578,3 +578,49 @@ def artefact(kind):
 
 
 ARTEFACTS = ["diary", "blueprint", "clipping", "rules", "crayon", "report", "cylinder", "letter", "woodcut", "clock"]
+
+
+# =========================================================================== the backs of the front seats
+@lru_cache(None)
+def dad_back_head():
+    """Dad seen from the back seat: bald crown, a horseshoe of hair, ears, glasses arms, collar. Origin = nape."""
+    o = [shape([(-120, 60), (-90, -10), (90, -10), (120, 60), (130, 200), (-130, 200)], "#E8DCC0", seed=9701, w=4,
+               shade=0.15, hi=0.06)]
+    for sx in (-1, 1):
+        o.append(shape([(sx * 50 - 10, -10), (sx * 50 + 10, -10), (sx * 46 + 10, 200), (sx * 46 - 10, 200)], UMBER,
+                       seed=9702 + sx, w=3, shade=0.2, hi=0.1, smooth=False))
+        o.append(shape(ellipse_pts(sx * 92, -120, 18, 30, n=10), SKIN, seed=9705 + sx, w=3.5, shade=0.2, hi=0.05))
+        o.append(D.thin([(sx * 80, -136), (sx * 60, -134)], 3, "#946222", 9708 + sx))
+    o.append(shape([(-86, -60), (-96, -170), (-60, -240), (0, -256), (60, -240), (96, -170), (86, -60), (40, -10), (-40, -10)],
+                   SKIN, seed=9710, w=5, shade=0.14, hi=0.08, tex="dots", tex_n=8))
+    o.append(shape([(-90, -150), (-86, -70), (-40, -18), (40, -18), (86, -70), (90, -150), (60, -110), (0, -96), (-60, -110)],
+                   UMBER, seed=9711, w=4, shade=0.2, hi=0.1, tex="ticks", tex_n=8))
+    return "".join(o)
+
+
+@lru_cache(None)
+def mom_back_head():
+    """Mom seen from the back seat: bun with a grey streak, the blood-red shawl. Origin = nape."""
+    o = [shape([(-150, 40), (-60, -10), (60, -10), (150, 40), (170, 220), (-170, 220)], BRICK, seed=9720, w=4.5,
+               shade=0.18, hi=0.08, tex="ticks", tex_n=10)]
+    for k in range(5):
+        o.append(D.thin([(-130 + k * 60, 60), (-120 + k * 62, 200)], 2, tone(BRICK)[1], 9721 + k))
+    o.append(shape([(-84, -40), (-92, -150), (-56, -220), (0, -236), (56, -220), (92, -150), (84, -40), (30, 0), (-30, 0)],
+                   UMBER, seed=9730, w=5, shade=0.16, hi=0.1, tex="ticks", tex_n=10))
+    o.append(shape(ellipse_pts(0, -150, 62, 54, n=14), UMBER, seed=9731, w=4.5, shade=0.2, hi=0.12))   # the bun
+    o.append(ink([(-40, -190), (-10, -150), (30, -110)], w=7, seed=9732, color="#BFAF8E"))             # grey streak
+    o.append(ink([(-60, -60), (-20, -220)], w=2, seed=9733, color="#2E2018"))
+    return "".join(o)
+
+
+@lru_cache(None)
+def seat_back(w=520, seed=0):
+    """the leather back of a front bench seat, seen from behind. Origin = top centre."""
+    o = [shape([(-w / 2, 40), (-w / 2 + 30, 0), (w / 2 - 30, 0), (w / 2, 40), (w / 2 + 10, 700), (-w / 2 - 10, 700)],
+               "#4A3628", seed=9740 + seed, w=5, shade=0.15, hi=0.1, hi_col="#6B5040")]
+    for k in range(4):
+        x = -w / 2 + 60 + k * (w - 120) / 3
+        o.append(D.thin([(x, 30), (x + 4, 680)], 2.4, "#2E2018", 9745 + seed + k))
+    for k in range(6):
+        o.append(dot(-w / 2 + 40 + k * (w - 80) / 5, 60, 4, "#946222"))
+    return "".join(o)
