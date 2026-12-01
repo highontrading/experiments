@@ -246,7 +246,7 @@ def iris(img, t):
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)
         _cache["iris_grid"] = (x, y)
     x, y = _cache["iris_grid"]
-    cx, cy = 700, 820
+    cx, cy = 805, 880          # on the Chief's winking eye
     m = np.clip((r - np.sqrt((x - cx) ** 2 + (y - cy) ** 2)) / 4, 0, 1)[..., None]
     return img * m + np.array([0.09, 0.06, 0.04], np.float32) * (1 - m)
 

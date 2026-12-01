@@ -914,9 +914,10 @@ def s24_tag(t):
     o.append(place(M({"arm_f": 6, "arm_b": -6, "head": 12}, "sad"), 330, 2150, 1.5))
     lean = pop(t, 0.2, 9, 15)
     base = {"n1": -30 * lean, "n2": -10, "n3": -4, "ehead": 6}
-    o.append(emu_at(C.emu_idle(t, 0, base), "wink" if 1.0 < t < 1.6 else "smug", lerp(1500, 860, lean), 1560, 1.15,
+    wink = t > 1.0 and (t < 1.5 or t > 1.8)   # ...and holds the wink as the iris closes
+    o.append(emu_at(C.emu_idle(t, 0, base), "wink" if wink else "smug", lerp(1500, 860, lean), 1560, 1.15,
                     flip=True, seed=0, war=True, hero=True))
-    z, cx, cy = cam(t, 2.3, 1.0, 1.15, (560, 1000), (720, 900))
+    z, cx, cy = cam(t, 2.3, 1.05, 1.3, (600, 1150), (720, 1180), drift=0.5)
     return "".join(o), (z, cx, cy)
 
 

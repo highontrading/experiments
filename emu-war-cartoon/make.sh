@@ -13,7 +13,7 @@ case "${1:-all}" in
     python3 render.py frames
     python3 sound.py
     ffmpeg -v error -y -i build/picture.mp4 -i build/mix.wav -crf 23 \
-      -af "loudnorm=I=-14:TP=-1.0:LRA=11" -c:v libx264 -preset slow -tune grain -pix_fmt yuv420p -c:a aac -b:a 256k -ar 48000 \
+      -af "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.79:level=disabled" -c:v libx264 -preset slow -tune grain -pix_fmt yuv420p -c:a aac -b:a 256k -ar 48000 \
       -movflags +faststart -t 60 out/emu_war.mp4
     echo "-> out/emu_war.mp4"
     ;;
