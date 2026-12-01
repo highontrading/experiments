@@ -118,7 +118,7 @@ def s07_led(t):
     sc, _ = stand("clara", walk(ph + 2, 20), "ghost", x + 470, 1720, 0.52, flip=True, t=t)
     o.append(X.ghost(sc, 0.5, fid="s07g"))
     o.append(lit([(x + 60, 1300, 380), (x + 300, 1200, 360)], glows=P.glow(x + 470, 1200, 220, "#71906A", 0.2)))
-    return "".join(o), cam(t, 3.4, 1.0, 1.05, (560, 1150), (600, 1150))
+    return "".join(o), cam(t, 3.4, 1.0, 1.05, (560, 1420), (600, 1400))
 
 
 # ============================================================ 08 every family this house had ever kept
@@ -153,11 +153,11 @@ def s09_before(t):
         o.append(X.ghost(sv, 0.55, fid=f"s09g{k}"))
     for k, (w, x, s, ex, extra) in enumerate((("dad", 330, 0.66, "stern", ""), ("mom", 760, 0.62, "stern", K.shawl()),
                                              ("june", 540, 0.62, "brave", ""))):
-        sv, _ = stand(w, {"arm_f": -30, "head": -4}, ex, x, 1900 + (k == 2) * 60, s, flip=(x > 540), t=t, seed=k,
+        sv, _ = stand(w, {"arm_f": -30, "head": -4}, ex, x, 1880 + (k == 2) * 20, s, flip=(x > 540), t=t, seed=k,
                       extra=extra)
         o.append(sv)
-    o.append(lit([(540, 1150, 520)], glows=P.glow(540, 1430, 360, "#71906A", 0.25)))
-    return "".join(o), cam(t, 3.0, 0.95, 1.05, (540, 1150), (540, 1100))
+    o.append(lit([(540, 1350, 560)], glows=P.glow(540, 1430, 360, "#71906A", 0.25)))
+    return "".join(o), cam(t, 3.0, 0.95, 1.05, (540, 1360), (540, 1320))
 
 
 # ============================================================ 10 forty hands on one handle
