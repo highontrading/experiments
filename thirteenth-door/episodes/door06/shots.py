@@ -97,11 +97,11 @@ def s02_mom_shadow(t):
     sv, hip = stand("mom", pose, e, 360, 1800, 0.78, t=t, extra=K.shawl())
     o.append(sv)
     o.append(g(P.candle(t, 2), 760, 1830, 0, 0.8))
-    pp, _ = stand("pip", {"arm_f": -40, "fore_f": -70, "head": 8}, "secret", 860, 1840, 0.6, flip=True, t=t, seed=2,
+    pp, _ = stand("pip", {"arm_f": -40, "fore_f": -70, "head": 8}, "secret", 880, 2000, 0.6, flip=True, t=t, seed=2,
                   extra=g(K.teddy(), 60, -60, 0, 0.9))
     o.append(pp)
     o.append(FX(P.darkness([candle_light(t, 760, 1660, 640)], op=(0.52, 0.34)) + P.glow(760, 1660, 330, "#EDB65C", 0.12)))
-    return "".join(o), cam(t, 3.6, 0.95, 1.08, (560, 1300), (480, 1270))
+    return "".join(o), cam(t, 3.6, 1.1, 1.25, (480, 1200), (420, 1160))
 
 
 # ======================================================================== 03 It was Dad
@@ -109,18 +109,18 @@ def s02_mom_shadow(t):
 def s03_dad_lantern(t):
     o = [BG(night_hall(t))]
     o.append(g(P.the_door(), DOOR_X, DOOR_Y, 0, 1.0))
-    x, feet, s = 760, 1790, 0.82
+    x, feet, s = 640, 2050, 1.15
     hip = feet - (190 + 32) * s
-    lx, ly = 900, 1270 + 4 * np.sin(t * 3)
+    lx, ly = 860, 1350 + 4 * np.sin(t * 3)
     pose = hold("dad", x, hip, s, {"f": (lx, ly)}, flip=True)
     pose.update({"arm_b": 20, "fore_b": 70, "head": -6})
     sq = antic(t, 0.35, 0.05)
     o.append(person("dad", pose, "stern", x, hip, s, flip=True, t=t, sq=sq))
-    o.append(g(L.hammer(), 640, 1330, -160, 0.75))
-    o.append(g(L.lantern(t, swing=6 * np.sin(t * 3)), lx, ly, 0, 0.75))
+    o.append(g(L.hammer(), 440, 1420, -160, 1.0))
+    o.append(g(L.lantern(t, swing=6 * np.sin(t * 3)), lx, ly, 0, 1.0))
     o.append(hand_over(pose, "f", lx, ly + 6, s, flip=True, seed=1))
     o.append(FX(P.darkness([candle_light(t, lx, ly + 170, 560)], op=(0.52, 0.34)) + P.glow(lx, ly + 170, 300, "#EDB65C", 0.15)))
-    return "".join(o), cam(t, 1.6, 1.05, 1.15, (640, 1220), (700, 1180))
+    return "".join(o), cam(t, 1.6, 0.92, 0.98, (600, 1150), (620, 1120))
 
 
 # ======================================================================== 04 into door six
@@ -148,21 +148,20 @@ def s04_into_door(t):
 # ======================================================================== 05 a lantern and a hammer of his own
 @shot(A("with a lantern"), A("He said"))
 def s05_lantern_hammer(t):
+    """insert: Dad's fist closing on his own hammer, the lantern flame beside it"""
     o = [BG(night_hall(t))]
     o.append(g(P.the_door(), DOOR_X, DOOR_Y, 0, 1.0))
-    x, hip, s = 560, 1640, 1.25
-    lx, ly = 330, 1120 + 5 * np.sin(t * 2.5)
-    hx = 790
-    hy = 1150 - 60 * pop(t, A("and a hammer") - A("with a lantern"), 12, 16)
-    pose = hold("dad", x, hip, s, {"f": (lx, ly), "b": (hx, hy + 30)}, flip=True)
-    pose["head"] = -4
-    o.append(person("dad", pose, "stern", x, hip, s, flip=True, t=t))
-    o.append(g(L.lantern(t, swing=4 * np.sin(t * 2.5)), lx, ly, 0, 1.0))
-    o.append(hand_over(pose, "f", lx, ly + 8, s, flip=True, seed=1))
-    o.append(g(L.hammer(), hx, hy + 40, 12, 1.05))
-    o.append(hand_over(pose, "b", hx, hy + 40, s, flip=True, seed=2))
-    o.append(FX(P.darkness([candle_light(t, lx, ly + 230, 620)], op=(0.5, 0.32)) + P.glow(lx, ly + 230, 380, "#EDB65C", 0.16)))
-    return "".join(o), cam(t, 2.4, 1.15, 1.28, (560, 1000), (520, 960))
+    sq = pop(t, A("and a hammer") - A("with a lantern"), 12, 16)
+    lx, ly = 330 + 6 * np.sin(t * 2.5), 820
+    o.append(g(L.lantern(t, swing=4 * np.sin(t * 2.5)), lx, ly, 0, 1.25))
+    o.append(C.tube((lx - 40, 200), (lx, ly - 45), 64, 52, PAPER, 6510))
+    o.append(g(C.mitten(6511), lx, ly - 45, 0, 1.5))
+    hx, hy = 740, 1160 - 50 * sq
+    o.append(g(L.hammer(), hx, hy, 8 - 6 * sq, 1.6))
+    o.append(C.tube((1150, 1350), (hx + 60, hy + 10), 70, 58, PAPER, 6512))
+    o.append(g(C.mitten(6513), hx + 60, hy + 10, 90, 1.7))
+    o.append(FX(P.darkness([candle_light(t, lx, ly + 300, 760)], op=(0.5, 0.32)) + P.glow(lx, ly + 300, 420, "#EDB65C", 0.18)))
+    return "".join(o), cam(t, 2.4, 1.0, 1.1, (540, 1000), (560, 980))
 
 
 # ======================================================================== 06 he would end this
@@ -177,28 +176,36 @@ def s06_end_this(t):
     o.append(g(L.lantern(t), x + 120 * s, hip + 40 * s, 0, 0.62))
     o.append(g(L.hammer(), x - 110 * s, hip - 290 * s, 0, 0.7))
     # June watching from the near side (back of her head, foreground)
-    o.append(stand("june", {"arm_f": -40, "fore_f": -60}, "scared", 260, 2260, 1.0, t=t, seed=3)[0])
+    o.append(stand("june", {"arm_f": -40, "fore_f": -60}, "scared", 180, 2520, 1.5, t=t, seed=3)[0])
     o.append(FX(P.darkness([candle_light(t, x + 120 * s, hip + 180 * s, 460), (DOOR_X, 1050, 260)], op=(0.52, 0.34)) +
                 P.glow(DOOR_X, 1080, 260, WHIS, 0.16)))
-    return "".join(o), cam(t, 2.4, 1.0, 1.12, (520, 1150), (560, 1060))
+    return "".join(o), cam(t, 2.4, 1.15, 1.28, (520, 1100), (560, 1040))
 
 
 # ======================================================================== 07 count to a hundred
 @shot(A("He told us"), A("At sixty"))
 def s07_count(t):
+    """insert: June keeping count in chalk tallies on the wainscot; the lamplight line under door six beside it"""
     o = [BG(night_hall(t))]
     o.append(g(P.the_door(), DOOR_X, DOOR_Y, 0, 1.0))
     o.append(L.light_line(DOOR_X, DOOR_Y, 340, 0.9 + 0.1 * np.sin(t * 9)))
-    o.append(stand("mom", {"arm_f": -50, "fore_f": -100, "arm_b": -40, "fore_b": -80, "head": 3}, "worried", 220, 1830,
-                   0.76, t=t, extra=K.shawl())[0])
-    o.append(stand("pip", {"arm_f": -40, "fore_f": -70}, "scared", 120, 1820, 0.58, t=t, seed=4,
-                   extra=g(K.teddy(), 60, -60, 0, 0.9))[0])
-    lips = "calm" if int(t * 3) % 2 else "curious"
-    o.append(stand("june", {"arm_f": -50, "fore_f": -90, "head": -3}, lips, 840, 1880, 0.84, flip=True, t=t, seed=5)[0])
-    o.append(g(P.candle(t, 3), 980, 1890, 0, 0.7))
-    o.append(FX(P.darkness([candle_light(t, 980, 1760, 520), (DOOR_X, 1500, 260)], op=(0.52, 0.34)) +
-                P.glow(DOOR_X, 1500, 220, "#EDB65C", 0.14)))
-    return "".join(o), cam(t, 2.4, 0.94, 1.02, (540, 1300), (540, 1260))
+    n = int(4 + t * 7)
+    x0, y0 = 230, 1200
+    for k in range(n):
+        grp, j = divmod(k, 5)
+        gx = x0 + grp * 62
+        if j < 4:
+            o.append(ink([(gx + j * 11, y0), (gx + j * 11 + 2, y0 + 70)], w=4.5, seed=6600 + k, color=PAPER, opacity=0.9))
+        else:
+            o.append(ink([(gx - 6, y0 + 56), (gx + 44, y0 + 12)], w=4.5, seed=6600 + k, color=PAPER, opacity=0.9))
+    grp, j = divmod(n, 5)
+    hx, hy = x0 + grp * 62 + j * 11, y0 + 70 - 30 * abs(np.sin(t * 22))
+    o.append(C.tube((-200, 1700), (hx - 80, hy + 40), 62, 50, PAPER, 6620))
+    o.append(g(K.pointing_hand(), hx - 80, hy + 40, -40, 1.1))
+    o.append(g(shape([(-6, -40), (6, -40), (6, 10), (-6, 10)], PAPER, seed=6621, w=2, shade=0.2, hi=0, smooth=False),
+               hx, hy, -30))
+    o.append(FX(P.darkness([(DOOR_X, 1480, 300), (300, 1300, 330)], op=(0.5, 0.32)) + P.glow(DOOR_X, 1480, 240, "#EDB65C", 0.16)))
+    return "".join(o), cam(t, 2.4, 1.8, 1.9, (420, 1290), (450, 1300))
 
 
 # ======================================================================== 08 at sixty, the light went out
@@ -242,18 +249,14 @@ def s09_door_gone(t):
 # ======================================================================== 10 just wallpaper (June's hand on it)
 @shot(A("Just wallpaper"), A("as if it had"))
 def s10_wallpaper_hand(t):
+    """insert: June's palm flat on the wallpaper where the door was - smooth, old, nothing there"""
     o = [BG(night_hall(t) + L.wall_patch(300, 590, 780, 1450, 1.0, cid="vp10"))]
-    x, feet, s = 300, 1900, 1.05
-    hip = feet - (104 + 32) * s
-    tx, ty = 600 + 30 * ease(min(1, t / 2.5)), 1040
-    pose = hold("june", x, hip, s, {"f": (tx, ty)})
-    pose["head"] = 8
-    o.append(person("june", pose, "curious", x, hip, s, t=t))
-    o.append(hand_over(pose, "f", tx, ty, s, seed=3))
-    o.append(g(P.candle(t, 5), 140, 1910, 0, 0.85))
-    o.append(D.dust_motes(t, 300, 600, 900, 1500, 18, 61, "#EDB65C"))
-    o.append(FX(P.darkness([candle_light(t, 140, 1760, 700)], op=(0.5, 0.32)) + P.glow(140, 1760, 360, "#EDB65C", 0.12)))
-    return "".join(o), cam(t, 2.9, 1.15, 1.3, (460, 1250), (500, 1150))
+    hx, hy = 470 + 60 * ease(min(1, t / 2.5)), 1000 + 10 * np.sin(t * 2)
+    o.append(C.tube((-100, 1500), (hx - 20, hy + 80), 60, 48, PAPER, 6630))
+    o.append(g(C.mitten(6631, open_=True), hx, hy + 60, 150, 1.6))
+    o.append(D.dust_motes(t, 300, 700, 800, 1300, 14, 61, "#EDB65C"))
+    o.append(FX(P.darkness([candle_light(t, 200, 1300, 640)], op=(0.5, 0.32)) + P.glow(200, 1300, 360, "#EDB65C", 0.14)))
+    return "".join(o), cam(t, 2.9, 1.7, 1.85, (520, 1020), (560, 1000))
 
 
 # ======================================================================== 11 as if it had always been there
@@ -374,12 +377,13 @@ def s16_walk_count(t):
 # ======================================================================== 17 "Five," he said
 @shot(A("Five he said"), A("Five doors you"))
 def s17_five(t):
+    """over the sheriff's shoulder: his big arm pointing down the hall at door five"""
     o = [BG(L.doors_hall(t))]
-    x = L.DOOR_XS[4] - 330
-    pose = {"arm_f": -150 + 10 * pop(t, 0.1), "fore_f": -20, "head": -6}
-    sv, _ = pell(pose, "neutral", x, 1830, 0.84, flip=False, t=t)
+    x = L.DOOR_XS[4] - 640
+    pose = {"arm_f": -110 + 8 * pop(t, 0.1), "fore_f": -10, "head": 10}
+    sv, _ = pell(pose, "neutral", x, 2280, 1.45, flip=False, t=t)
     o.append(sv)
-    return "".join(o), cam(t, 1.8, 1.25, 1.32, (x + 80, 1060), (x + 60, 1040))
+    return "".join(o), cam(t, 1.8, 0.95, 1.0, (L.DOOR_XS[4] - 120, 1150), (L.DOOR_XS[4] - 100, 1140))
 
 
 # ======================================================================== 18 "Five doors you say weren't here before."
@@ -397,44 +401,44 @@ def s18_five_doors(t):
 # ======================================================================== 19 "Six," Mom said
 @shot(A("Six Mom said"), A("There are six"))
 def s19_six(t):
+    """close-up: Mom, quiet and certain"""
     o = [BG(L.doors_hall(t))]
-    o.append(stand("mom", {"arm_f": -40, "fore_f": -90, "arm_b": -30, "fore_b": -80, "head": 4}, "stern", 2020, 1860, 0.9,
-                   flip=True, t=t, extra=K.shawl())[0])
-    return "".join(o), cam(t, 1.8, 1.4, 1.5, (2020, 1190), (2010, 1170))
+    o.append(person("mom", {"head": 4 - 3 * ease(min(1, t / 1.2))}, "stern", 2020, 1760, 1.6, flip=True, t=t,
+                    extra=K.shawl()))
+    return "".join(o), cam(t, 1.8, 1.15, 1.22, (2010, 1300), (2010, 1290))
 
 
 # ======================================================================== 20 "There are six." (she points at bare wallpaper)
 @shot(A("There are six"), A("He looked at her"))
 def s20_there_are_six(t):
+    """the bare wallpaper beside door five; Mom's hand points at nothing. Only we see the faint outline."""
     o = [BG(L.doors_hall(t))]
-    x = 1880
-    hip = 1860 - (150 + 32) * 0.84
-    pt = (L.SIX_X + 40, 1080)
-    pose = hold("mom", x, hip, 0.84, {"f": pt})
-    pose["head"] = 6
-    o.append(person("mom", pose, "stern", x, hip, 0.84, t=t, extra=K.shawl()))
-    # only we can see it: the faint mould-green outline of door six on the wallpaper
-    a = 0.25 + 0.1 * np.sin(t * 3)
+    a = 0.45 + 0.1 * np.sin(t * 3)
     o.append(g(P.door_frame(), L.SIX_X, 1450, 0, 0.92).replace("<path", f'<path fill-opacity="{a:.2f}"'))
-    o.append(P.glow(L.SIX_X, 1100, 230, WHIS, 0.12 + 0.04 * np.sin(t * 3)))
-    return "".join(o), cam(t, 2.2, 0.88, 0.98, (2000, 1200), (2120, 1150))
+    o.append(P.glow(L.SIX_X, 1100, 260, WHIS, 0.2 + 0.05 * np.sin(t * 3)))
+    hx = L.SIX_X + 300 - 120 * ease(min(1, t / 0.6))
+    o.append(C.tube((L.SIX_X + 900, 1300), (hx + 40, 1060), 64, 52, "#4F6B4A", 6640))
+    o.append(g(K.pointing_hand(), hx + 40, 1060, 180, -1.3, 1.3))
+    return "".join(o), cam(t, 2.2, 1.05, 1.15, (L.SIX_X + 120, 1080), (L.SIX_X + 80, 1060))
 
 
 # ======================================================================== 21-22 the look
 @shot(A("He looked at her"), A("look at someone"))
 def s21_pell_look(t):
     o = [BG(L.doors_hall(t))]
-    o.append(pell({"arm_f": 20, "fore_f": 100, "arm_b": -20, "fore_b": -100, "head": 8}, "doubtful", 1560, 1900, 1.0,
-                  flip=True, t=t)[0])
-    return "".join(o), cam(t, 1.6, 1.5, 1.6, (1560, 1090), (1550, 1070))
+    o.append(pell_person({"arm_f": 20, "fore_f": 100, "arm_b": -20, "fore_b": -100, "head": 6 + 2 * np.sin(t)}, "doubtful",
+                         1560, 1780, 1.45, flip=True, t=t))
+    return "".join(o), cam(t, 1.6, 1.05, 1.12, (1560, 1330), (1550, 1320))
 
 
 @shot(A("look at someone"), A("He couldn't see"))
 def s22_mom_hurt(t):
+    """medium: Mom looks down; June slips her hand into Mom's"""
     o = [BG(L.doors_hall(t))]
-    o.append(stand("mom", {"arm_f": -60, "fore_f": -110, "arm_b": -60, "fore_b": -110, "head": -6}, "sad", 1980, 1940,
-                   0.95, flip=True, t=t, extra=K.shawl())[0])
-    return "".join(o), cam(t, 2.2, 1.3, 1.4, (1940, 1250), (1960, 1220))
+    o.append(stand("mom", {"arm_f": -20, "fore_f": -30, "arm_b": -60, "fore_b": -110, "head": -6}, "sad", 1960, 1880,
+                   0.9, flip=True, t=t, extra=K.shawl())[0])
+    o.append(stand("june", {"arm_b": 30, "fore_b": -30, "head": -8}, "scared", 1700, 1770, 0.66, t=t, seed=8)[0])
+    return "".join(o), cam(t, 2.2, 0.95, 1.02, (1860, 1150), (1870, 1130))
 
 
 # ======================================================================== 23 he couldn't see the new ones. Only we could.
@@ -506,7 +510,7 @@ def s26_inside_wall(t):
 @shot(A("Dad was calling"), A("Dad was calling") + 2.9, trans="zoom")
 def s27_scare_face(t):
     o = [BG(night_hall(t) + L.wall_patch(300, 590, 780, 1450, 1.0, cid="vp27"))]
-    x, hip, s = 560, 1780, 2.3
+    x, hip, s = 560, 1640, 2.3
     pose = {"arm_f": -20, "arm_b": 20, "head": 10 - 4 * ease(min(1, t / 0.5))}
     o.append(person("june", pose, "shock", x, hip, s, t=t, sq=antic(t, 0.05, 0.06)))
     # whispers: faint mould-green breath marks seeping out of the wallpaper

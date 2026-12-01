@@ -101,7 +101,7 @@ def compose(t):
     docs = dict(bg=doc(f'<g transform="{tr}">{bg}</g>') if bg else None,
                 fg=doc(f'<g transform="{tr}">{fg}</g>', bg=None if bg else PAPER),
                 fx=doc(f'<g transform="{tr}">{fx}</g>', bg=None) if fx else None)
-    faces = [((fx_ - cx) * z + W / 2, (fy_ - cy) * z + H / 2) for fx_, fy_ in faces]
+    faces = [((f[0] - cx) * z + W / 2, (f[1] - cy) * z + H / 2, (f[2] if len(f) > 2 else 120) * z) for f in faces]
     return docs, dict(blur=blur, kind=kind, fx=s["fx"], shot=i, lt=lt, z=z, dip=dip, t=t, faces=faces)
 
 
