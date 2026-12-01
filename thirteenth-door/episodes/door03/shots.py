@@ -273,7 +273,7 @@ def s19_thirteen(t):
     o.append(L.table_front(540, 1780, clips=True))
     o.append(g(L.bankers_lamp(), *lamp, 0, 1.2))
     o.append(FX(P.darkness([(560, 1250, 520)], op=(0.55, 0.36)) + P.glow(560, 1300, 300, OCHRE, 0.12)))
-    return "".join(o), cam(t, 4.1, 1.25, 1.45, (540, 1170), (540, 1130), drift=0.3)
+    return "".join(o), cam(t, 4.1, 1.2, 1.35, (540, 1290), (540, 1260), drift=0.3)
 
 
 # ============================================================ 20 at the bottom of the box was a photograph
@@ -347,7 +347,7 @@ def s26_window(t):
     o.append(svg)
     o.append(g(g(L.photo_back(), 0, 0), ph[0], ph[1], 0, 0.38))
     o.append(hand_over(pose, "f", ph[0] + 90, ph[1] + 40, s) + hand_over(pose, "b", ph[0] - 90, ph[1] + 40, s, seed=1))
-    return "".join(o), cam(t, 2.1, 0.95, 1.0, (540, 1440), (540, 1420))
+    return "".join(o), cam(t, 2.1, 1.0, 1.06, (540, 1560), (540, 1530))
 
 
 # ============================================================ 27 she had my freckles. my crooked smile.
@@ -362,34 +362,35 @@ def s27_freckles(t):
 
 
 # ============================================================ 28 SHE HAD MY FACE.
-def pairing(t, girl_expr, june_expr, dark=0.0):
-    """June holds the photograph up over her head to the window light: the girl's face above, June's below,
-    nearly the same size - the same face"""
+def pairing(t, faces, june_expr, dark=0.0):
+    """a mirror: the photo girl's face in the top half (photo held up to the window light), June's own face in the
+    bottom of frame, the same size, the caption band between them"""
     ps = 2.6
     fx, fy = L.girl_face_world(0, 0, 0, ps)
     o = [BG(L.window_light())]
-    o.append(g(photo(t, ("calm", "calm", girl_expr), backlit=True), 560 - fx, 420 - fy, 0, ps))
-    add_face(560, 420, 77 * ps)
+    o.append(g(photo(t, faces, backlit=True), 540 - fx, 700 - fy, 0, ps))
+    add_face(540, 700, 77 * ps)
     pose = {"arm_f": -8, "fore_f": -20, "arm_b": 8, "fore_b": 20, "head": -3}
-    o.append(person("june", pose, june_expr, 560, 1150 + 296 * 1.45, 1.45, t=t))
+    o.append(person("june", pose, june_expr, 540, 1720 + 296 * 1.15, 1.15, t=t))
     if dark:
-        o.append(FX(P.darkness([(560, 760, 700)], op=(0.3 * dark, 0.18 * dark))))
+        o.append(FX(P.darkness([(540, 1200, 900)], op=(0.3 * dark, 0.18 * dark))))
     return o
 
 
 @shot(A("She had my face"), A("She had my face") + 2.8, trans="zoom")
 def s28_face(t):
-    o = pairing(t, "calm", "shock")
-    z, cx, cy = cam(t, 2.8, 1.0, 1.04, (540, 960), (540, 960), drift=0.3)
-    return "".join(o), (z * (1 + 0.04 * np.exp(-t * 6)), cx, cy)
+    wrong = 1.5 <= t < 1.5 + 2 / 30      # one subliminal two-frame flash of the wrong copy
+    o = pairing(t, ("haunted", "ghost", "scared") if wrong else ("calm", "calm", "calm"), "shock")
+    z, cx, cy = cam(t, 2.8, 1.0, 1.02, (540, 960), (540, 960), drift=0.2)
+    return "".join(o), (z * (1 + 0.03 * np.exp(-t * 6)), cx, cy)
 
 
 # ============================================================ 29 the cliffhanger hold: the two faces
 @shot(A("She had my face") + 2.8, epi.T_TITLE)
 def s29_hold(t):
     look = ease(min(1, max(0, t - 1.2) / 0.3))
-    o = pairing(t, "curious" if look > 0.5 else "calm", "scared", 1.0)
-    return "".join(o), cam(t, 2.8, 1.04, 1.08, (540, 960), (540, 950), drift=0.2)
+    o = pairing(t, ("calm", "calm", "curious" if look > 0.5 else "calm"), "scared", 1.0)
+    return "".join(o), cam(t, 2.8, 1.02, 1.04, (540, 960), (540, 955), drift=0.15)
 
 
 # ============================================================ end card
