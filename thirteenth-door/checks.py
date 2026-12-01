@@ -83,8 +83,9 @@ def captions_vs_faces():
     for t, faces, si in res:
         for (s0, e0), (x0, x1) in capmap.items():
             if s0 <= t < e0:
-                for fx, fy in faces:
-                    if 1330 < fy < 1550 and x0 - 60 < fx < x1 + 60:
+                for fx, fy, fr in faces:
+                    # the head spans roughly fy-fr (crown) .. fy+0.75fr (chin); caption box is y 1385-1495
+                    if fy - fr < 1495 and fy + 0.75 * fr > 1385 and x0 - fr < fx < x1 + fr:
                         bad.add((R.SHOTS[si]["name"], round(t, 1)))
     for name, t in sorted(bad, key=lambda x: x[1]):
         fail(f"caption covers a face in {name} at {t}s (move the character or reframe)")
