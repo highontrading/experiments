@@ -12,20 +12,25 @@ _spec.loader.exec_module(L4)          # the typed rules + table top from Door 4
 A = epi.at
 E = epi.end
 
-try:
-    import sets_shared as SS
-except Exception:
-    SS = None
-try:
-    import cast_extra as KX
-except Exception:
-    KX = None
+import sets_shared as SS
+import cast_extra as KX
 
 
-def kitchen(t, night=False):
-    if SS is not None and hasattr(SS, "kitchen"):
-        return SS.kitchen(t, night=night)
-    return S2.hall(t, night=night, door=False)
+def kitchen(t, night=False, newest=None, taken=0.0, man=1.0):
+    """the shared kitchen with Pip's drawings pinned under the shelves (its own default sheets left out)"""
+    return SS.kitchen(t, night=night, drawings=[]) + L.kitchen_wall(t, newest=night if newest is None else newest,
+                                                                       taken=taken, man=man)
+
+
+def KFX(t, night=False, extra=""):
+    return FX(SS.kitchen_fx(t, night) + extra)
+
+
+def wall_close(t, kind, dur, z=(6.0, 6.6), dy=(0, -40)):
+    """push in on one pinned drawing on the kitchen wall"""
+    x, y, r = L.slot(kind)
+    o = [BG(kitchen(t))]
+    return "".join(o), cam(t, dur, z[0], z[1], (x, y + 20 + dy[0] * L.KW_S), (x, y + 20 + dy[1] * L.KW_S), drift=0.15)
 
 
 def reveal(svg, p, w=700, h=900):
@@ -127,21 +132,23 @@ def s06_nothing(t):
 @shot(A("But in the"), A("He'd been smiling"))
 def s07_morning(t):
     o = [BG(kitchen(t))]
-    o.append(stand("mom", {"arm_f": -40, "fore_f": -90}, "worried", 200, 1700, 0.74, t=t, extra=K.shawl())[0])
-    o.append(stand("dad", {"arm_f": -60, "fore_f": -110, "head": -8}, "worried", 860, 1740, 0.8, flip=True, t=t)[0])
-    o.append(stand("pip", {"arm_f": -40, "fore_f": -30, "head": 4 * np.sin(t * 2)}, "calm", 520, 1700, 0.82, t=t,
+    o.append(stand("mom", {"arm_f": -40, "fore_f": -90}, "worried", -150, 1720, 0.8, t=t, extra=K.shawl())[0])
+    o.append(stand("dad", {"arm_f": -60, "fore_f": -110, "head": -8}, "worried", 900, 1740, 0.8, flip=True, t=t)[0])
+    o.append(stand("pip", {"arm_f": -40, "fore_f": -30, "head": 4 * np.sin(t * 2)}, "calm", 430, 1760, 0.8, t=t,
                    extra=g(K.teddy(), 60, -60, 0, 0.9))[0])
-    o.append(D.dust_motes(t, 0, 300, 1080, 1700, 30, 51))
-    return "".join(o), cam(t, 3.2, 1.0, 1.1, (540, 1120), (540, 1080))
+    o.append(D.dust_motes(t, -200, 500, 1100, 1700, 30, 51))
+    o.append(KFX(t))
+    return "".join(o), cam(t, 3.2, 0.82, 0.9, (400, 1240), (420, 1240))
 
 
 # ============================================================ 8. He'd been smiling for days.
 @shot(A("He'd been smiling"), A("Pip drew all"))
 def s08_smile(t):
     o = [BG(kitchen(t))]
-    o.append(person("pip", {"arm_f": -40, "fore_f": -30, "head": 3 * np.sin(t * 1.4)}, "secret", 540, 1240, 1.6, t=t,
+    o.append(person("pip", {"arm_f": -40, "fore_f": -30, "head": 3 * np.sin(t * 2)}, "secret", 430, 1640, 0.95, t=t,
                     extra=g(K.teddy(), 60, -60, 0, 0.9)))
-    return "".join(o), cam(t, 2.2, 1.1, 1.25, (540, 900), (540, 860))
+    o.append(KFX(t))
+    return "".join(o), cam(t, 2.2, 1.7, 1.9, (430, 1320), (430, 1300))
 
 
 # ============================================================ 9. Pip drew all the time.
@@ -162,81 +169,84 @@ def s09_drawing(t):
 # ============================================================ 10. pinned all over the kitchen wall
 @shot(A("Crayon pictures"), A("Our house."))
 def s10_wall(t):
-    o = [BG(kitchen(t)), g(L.drawings_wall(0.62, flutter=1.5, t=t), 540, 700)]
-    return "".join(o), cam(t, 3.2, 1.05, 1.15, (540, 980), (540, 900))
-
-
-def drawing_close(t, kind, dur, rot=2, c0=(540, 960), c1=(540, 900), z=(1.1, 1.2)):
-    o = [BG(kitchen(t)), g(L.drawing(kind) + g(L.pin(BRICK, 1), 0, -L.DH / 2 + 26), 540, 900, rot, 1.45)]
-    return "".join(o), cam(t, dur, z[0], z[1], c0, c1)
+    o = [BG(kitchen(t)), KFX(t)]
+    return "".join(o), cam(t, 3.2, 1.3, 2.1, (420, 1050), (395, 880))
 
 
 @shot(A("Our house."), A("Our family."))
 def s11_house(t):
-    return drawing_close(t, "house", 1.2, -3)
+    return wall_close(t, "house", 1.2)
 
 
 @shot(A("Our family."), A("Our doors."))
 def s12_family(t):
-    return drawing_close(t, "family", 1.1, 2)
+    return wall_close(t, "family", 1.1)
 
 
 @shot(A("Our doors."), A("Then I noticed"))
 def s13_doors(t):
-    return drawing_close(t, "doors", 1.5, -2, (540, 1000), (560, 940))
+    return wall_close(t, "doors", 1.5)
 
 
 # ============================================================ 14. then I noticed...
 @shot(A("Then I noticed"), A("Tall."))
 def s14_noticed(t):
-    o = [BG(kitchen(t)), g(L.drawings_wall(0.62), 540, 600)]
+    o = [BG(kitchen(t))]
     expr = "curious" if t < 1.7 else "shock"
-    o.append(stand("june", {"arm_f": -110 if t > 1.7 else -40, "fore_f": -40, "head": -14}, expr, 620, 1680, 0.95,
+    o.append(stand("june", {"arm_f": -110 if t > 1.7 else -40, "fore_f": -40, "head": -14}, expr, 640, 1720, 0.8,
                    flip=True, t=t, sq=antic(t, 1.7))[0])
-    return "".join(o), cam(t, 3.3, 1.0, 1.08, (540, 1000), (560, 960))
+    o.append(KFX(t))
+    return "".join(o), cam(t, 3.3, 1.45, 1.6, (520, 1250), (500, 1240))
 
 
 # ============================================================ 15. Tall. Thin. Wearing an apron.
 @shot(A("Tall."), A("Always standing"))
 def s15_man(t):
-    o = [BG(kitchen(t)), g(L.drawing("family_man") + g(L.pin(TEAL, 2), 0, -L.DH / 2 + 26), 540, 900, -2, 1.45)]
-    # tall... thin... the apron: the camera climbs him on each word
+    o = [BG(kitchen(t)), KFX(t)]
+    x, y, r = L.slot("family_man")
+    # tall... thin... the apron: the camera climbs him word by word
     k = 0 if t < 0.9 else (1 if t < 1.7 else 2)
-    tgt = [(640, 520), (650, 820), (650, 1040)][k]
-    z, cx, cy = cam(t, 3.2, 1.6, 1.8, tgt, tgt)
+    ox, oy = [(60, -230), (60, -60), (60, 90)][k]
+    tgt = (x + ox * L.KW_S, y + oy * L.KW_S)
+    z, cx, cy = cam(t, 3.2, 8.5, 9.3, tgt, tgt, drift=0.1)
     return "".join(o), (z, cx, cy)
 
 
 # ============================================================ 16. always standing just behind one of us
 @shot(A("Always standing"), A("Who's that,"))
 def s16_behind(t):
-    o = [BG(kitchen(t))]
-    for k, (kind, x, r) in enumerate((("man_dad", 130, -4), ("man_mom", 540, 3), ("man_pip", 950, -2))):
-        o.append(g(L.drawing(kind) + g(L.pin((BRICK, TEAL, OCHRE)[k], k), 0, -L.DH / 2 + 26), x, 920, r, 0.66))
-    return "".join(o), cam(t, 3.0, 1.35, 1.35, (180, 960), (900, 960), drift=0.5)
+    o = [BG(kitchen(t)), KFX(t)]
+    xs = [L.slot(k) for k in ("man_dad", "man_pip", "family_man")]
+    k = min(2, int(t / 1.0))
+    p = ease((t - k * 1.0) / 0.4) if k > 0 else 1
+    a, b = xs[max(0, k - 1)], xs[k]
+    cx, cy = lerp(a[0], b[0], p), lerp(a[1], b[1], p) + 10
+    return "".join(o), (6.2 + 0.2 * t / 3, cx, cy)
 
 
 # ============================================================ 17. "Who's that, Pip?"
 @shot(A("Who's that,"), A("The nice man,"))
 def s17_ask(t):
     o = [BG(kitchen(t))]
-    o.append(stand("pip", {"arm_f": -20, "head": 6}, "calm", 780, 1760, 0.85, flip=True, t=t,
+    o.append(stand("pip", {"arm_f": -20, "head": 6}, "calm", 640, 1740, 0.82, flip=True, t=t,
                    extra=g(K.teddy(), 60, -60, 0, 0.9))[0])
-    hip = 1780 - (104 + 32) * 1.0
-    pose = hold("june", 330, hip, 1.0, {"f": (520, 1060)})
-    o.append(person("june", pose, "curious", 330, hip, 1.0, t=t))
-    o.append(g(L.drawing("family_man"), 520, 1060, 6, 0.32))
-    o.append(hand_over(pose, "f", 520, 1180, 1.0))
-    return "".join(o), cam(t, 1.5, 1.08, 1.14, (540, 1120), (560, 1100))
+    hip = 1740 - (104 + 32) * 0.82
+    pose = hold("june", 330, hip, 0.82, {"f": (470, 1300)})
+    o.append(person("june", pose, "curious", 330, hip, 0.82, t=t))
+    o.append(g(L.drawing("family_man"), 480, 1250, 6, 0.16))
+    o.append(hand_over(pose, "f", 470, 1300, 0.82))
+    o.append(KFX(t))
+    return "".join(o), cam(t, 1.5, 1.45, 1.55, (480, 1300), (490, 1300))
 
 
 # ============================================================ 18. "The nice man," he said.
 @shot(A("The nice man,"), A("He lives behind"))
 def s18_nice_man(t):
     o = [BG(kitchen(t))]
-    o.append(person("pip", {"arm_f": -50, "fore_f": -40, "head": 6 + 3 * np.sin(t * 2)}, "secret", 540, 1300, 1.7,
-                    t=t, extra=g(K.teddy(), 60, -60, 0, 0.9)))
-    return "".join(o), cam(t, 1.9, 1.15, 1.28, (540, 900), (520, 870))
+    o.append(person("pip", {"arm_f": -50, "fore_f": -40, "head": 6 + 3 * np.sin(t * 2)}, "secret", 640, 1630, 0.9,
+                    flip=True, t=t, extra=g(K.teddy(), 60, -60, 0, 0.9)))
+    o.append(KFX(t))
+    return "".join(o), cam(t, 1.9, 1.9, 2.1, (640, 1300), (630, 1290))
 
 
 # ============================================================ 19. He lives behind door five.
@@ -250,7 +260,7 @@ def s19_door5(t):
 # ============================================================ 20. He lets me watch him work.
 @shot(A("He lets me"), A("Door five was"))
 def s20_workshop(t):
-    return drawing_close(t, "workshop", 2.1, 2, (600, 900), (520, 940), (1.15, 1.3))
+    return wall_close(t, "workshop", 2.1, (6.0, 6.8), (-100, 40))
 
 
 # ============================================================ 21. Door five was in Pip's room.
@@ -288,35 +298,32 @@ def s23_alone(t):
 # ============================================================ 24. That night, I took down his newest drawing
 @shot(A("That night,"), A("and held it"))
 def s24_take_down(t):
-    o = [BG(kitchen(t, night=True)), g(L.drawings_wall(0.62), 540, 600)]
-    take = ease(np.clip((t - 0.8) / 1.0, 0, 1))
-    dx, dy = 540 + 120 * take, 760 + 260 * take
-    hip = 1850 - (104 + 32) * 1.05
-    pose = hold("june", 420, hip, 1.05, {"f": (dx - 60, dy + 120)})
-    o.append(person("june", pose, "brave", 420, hip, 1.05, t=t))
-    o.append(g(L.drawing("sink", 0.0), dx, dy, -4 + 6 * take, 0.42))
-    o.append(hand_over(pose, "f", dx - 60, dy + 120, 1.05))
-    o.append(g(oil_lamp(t), 960, 1700, 0, 1.0))
-    o.append(FX(P.darkness([candle_light(t, 960, 1520, 720)], op=(0.55, 0.36))))
-    return "".join(o), cam(t, 2.6, 1.0, 1.08, (560, 1080), (600, 1060))
+    take = ease(np.clip((t - 0.9) / 1.2, 0, 1))
+    o = [BG(kitchen(t, night=True, taken=take, man=0.0))]
+    x, y, r = L.slot("sink")
+    # June's hand comes up into the lamplight and pulls the newest drawing off its tack
+    hx, hy = x + 20, y + 40 + 120 * take
+    reach = ease(np.clip(t / 0.8, 0, 1))
+    hy += 300 * (1 - reach)
+    o.append(g(C.tube((0, 260), (0, 30), 52, 46, PAPER, 9410) + g(C.mitten(9411), 0, 24, 180, 1.0), hx, hy, 8, 0.3))
+    o.append(KFX(t, True))
+    return "".join(o), cam(t, 2.6, 4.2, 4.6, (x - 20, y + 30), (x, y + 70), drift=0.2)
 
 
 # ============================================================ 25. and held it to the lamp
 @shot(A("and held it"), A("It was Mom,"))
 def s25_lamp(t):
-    o = [BG(kitchen(t, night=True))]
-    o.append(g(oil_lamp(t), 540, 1700, 0, 1.6))
+    o = [BG(kitchen(t, night=True, newest=False))]
     near = ease(np.clip(t / 1.4, 0, 1))
-    o.append(g(L.drawing("sink", 0.15 * near), 540, 980 - 40 * near, 2, 0.9))
-    for x in (290, 790):
-        o.append(g(C.mitten(9400 + x), x, 680 - 40 * near, 180, 1.5))
-    o.append(FX(P.glow(540, 1260, 420, "#EDB65C", 0.22 + 0.06 * np.sin(t * 20)) +
-                P.darkness([candle_light(t, 540, 1150, 640)], op=(0.55, 0.36))))
-    return "".join(o), cam(t, 1.7, 1.0, 1.1, (540, 1060), (540, 1020))
+    o.append(g(L.drawing("sink", 0.15 * near), 440, 1070 - 20 * near, 2, 0.32))
+    for x in (345, 535):
+        o.append(g(C.mitten(9400 + x), x, 950 - 20 * near, 180, 0.6))
+    o.append(KFX(t, True, P.glow(440, 1180, 220, "#EDB65C", 0.2 + 0.06 * np.sin(t * 20))))
+    return "".join(o), cam(t, 1.7, 2.0, 2.2, (440, 1100), (440, 1080))
 
 
 def lamp_drawing(t, man, z0, z1, c0, c1, dur):
-    o = [BG(kitchen(t, night=True))]
+    o = [BG(kitchen(t, night=True, newest=False))]
     o.append(g(L.drawing("sink", man), 540, 900, 2 + 0.6 * np.sin(t * 2.3), 1.5))
     o.append(FX(P.glow(540, 1100, 620, "#EDB65C", 0.2 + 0.05 * np.sin(t * 19)) +
                 P.darkness([candle_light(t, 540, 1050, 880)], op=(0.5, 0.3))))
@@ -351,19 +358,17 @@ def s29_hammer(t):
 # ============================================================ 30. the hold: the real Mom at the sink, and a tall shadow behind her
 @shot(E("Holding a hammer.") + 0.4, epi.T_TITLE)
 def s30_hold(t):
-    o = [BG(kitchen(t, night=True))]
-    rise = ease(np.clip(t / 2.2, 0, 1))
-    if KX is not None and hasattr(KX, "silas_silhouette"):
-        man = KX.silas_silhouette(op=1.0, fid="d5sil")
-    else:
-        man = C.person(K.dad_rig(), {"arm_f": -150, "fore_f": -20}, "stern") + g(L4.hammer(), 120, -560, 180, 1.0)
-    o.append(D.cast_shadow(man, 700, 1180, 1.1, 1.0 + 0.35 * rise, 0.15, op=0.55, fid="d5sh30"))
-    o.append(stand("mom", {"arm_f": -60, "fore_f": -80, "arm_b": -60, "fore_b": -70, "head": 6}, "hiding", 520, 1760,
-                   0.95, t=t, extra=K.shawl())[0])
-    o.append(g(oil_lamp(t), 140, 1680, 0, 1.0))
-    o.append(FX(P.darkness([candle_light(t, 160, 1500, 640), (700, 900, 520)], op=(0.55, 0.34)) +
-                P.glow(160, 1500, 300, "#EDB65C", 0.12)))
-    return "".join(o), cam(t, 3.4, 1.0, 1.1, (540, 1100), (580, 1060), drift=0.5)
+    """the real Mom at the real sink, smiling at the dark window - and on the wall behind her a tall thin shadow,
+    hammer raised, that nobody is casting"""
+    o = [BG(kitchen(t, night=True, newest=False))]
+    rise = ease(np.clip(t / 2.4, 0, 1))
+    sil = KX.silas_silhouette(pose={"arm_f": -150, "fore_f": -30, "head": -8}, op=0.74, fid="d5sil")
+    o.append(f'<g transform="translate(60,1180) matrix(0.7,0,-0.06,{0.6 + 0.14 * rise:.3f},0,0)">{sil}</g>')
+    o.append(stand("mom", {"arm_f": 6, "fore_f": -20, "arm_b": -10, "fore_b": -30, "head": 6}, "hiding", -170, 1720,
+                   0.8, t=t, extra=K.shawl())[0])
+    o.append(FX(P.darkness([(-150, 760, 240), (60, 1000, 460), (-170, 1400, 300)], op=(0.56, 0.36)) +
+                P.glow(60, 1050, 300, "#EDB65C", 0.1)))
+    return "".join(o), cam(t, 3.4, 1.0, 1.1, (-60, 1120), (-60, 1080), drift=0.4)
 
 
 # ============================================================ end card

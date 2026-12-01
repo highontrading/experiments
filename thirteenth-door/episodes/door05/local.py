@@ -456,3 +456,36 @@ def door_five(open_=0.0, glow=0.0):
 
 def pip_room(t, door_open=0.0, glow=0.0):
     return pip_room_static() + g(door_five(door_open, glow), 600, 1420, 0, 0.92)
+
+
+# ------------------------------------------------------------------ Pip's drawings on the shared kitchen wall
+KW_X, KW_Y, KW_S = 395, 855, 0.18        # under the plate shelves, above the wainscot (sets_shared.kitchen)
+KW_SLOTS = [("house", -930, -400, -4), ("family", -310, -420, 3), ("man_dad", 310, -390, -2), ("doors", 930, -410, 5),
+            ("family_man", -930, 400, 3), ("workshop", -310, 420, -3), ("man_pip", 310, 390, 4), ("sink", 930, 410, -5)]
+
+
+def slot(kind):
+    """world position (x, y, rot) of a drawing pinned on the kitchen wall"""
+    for k, x, y, r in KW_SLOTS:
+        if k == kind:
+            return KW_X + x * KW_S, KW_Y + y * KW_S, r
+    raise KeyError(kind)
+
+
+def kitchen_wall(t=0.0, newest=False, taken=0.0, man=1.0, flutter=0.6):
+    """all of Pip's drawings tacked up. newest: the sink drawing is up (it appears the night Pip pins it);
+    taken 0..1: June is pulling it off its pin."""
+    o = []
+    for k, (kind, x, y, r) in enumerate(KW_SLOTS):
+        if kind == "sink" and not newest:
+            continue
+        wx, wy = KW_X + x * KW_S, KW_Y + y * KW_S
+        rr = r + flutter * np.sin(t * 2.1 + k)
+        if kind == "sink" and taken > 0:
+            o.append(g(pin(BRICK, k), wx, wy - (DH / 2 - 26) * KW_S, 0, KW_S))
+            wy += 120 * taken
+            rr += 14 * taken
+        art = drawing(kind, man) if kind == "sink" else drawing(kind)
+        sheet = art + ("" if kind == "sink" and taken > 0 else g(pin((BRICK, TEAL, OCHRE)[k % 3], k), 0, -DH / 2 + 26))
+        o.append(g(sheet, wx, wy, rr, KW_S))
+    return "".join(o)

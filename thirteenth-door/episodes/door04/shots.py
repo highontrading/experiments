@@ -7,29 +7,8 @@ import local as L
 A = epi.at
 E = epi.end
 
-try:
-    import sets_shared as SS
-except Exception:       # shared sets not merged yet
-    SS = None
-
-
-# ------------------------------------------------------------------ sets (shared kitchen / pantry / cellar)
-def kitchen(t, night=False):
-    if SS is not None and hasattr(SS, "kitchen"):
-        return SS.kitchen(t, night=night)
-    return S2.hall(t, night=night, door=False)
-
-
-def pantry(t):
-    if SS is not None and hasattr(SS, "pantry"):
-        return SS.pantry(t)
-    return S2.hall(t, night=False, door=False)
-
-
-def cellar(t):
-    if SS is not None and hasattr(SS, "cellar"):
-        return SS.cellar(t)
-    return S2.hall(t, night=True, door=False)
+import sets_shared as SS
+DOOR4 = (1175, 1462, 0.7)       # door four in the shared cellar: x, floor, scale of the series door
 
 
 # ------------------------------------------------------------------ helpers
@@ -74,10 +53,10 @@ def alarm_clock(hour, minute, shake=0.0):
 @shot(0.0, A("had my face"), fx="replay")
 def s01_recap_photo(t):
     o = [BG(L.table_top())]
-    o.append(g(L.old_photo(), 540, 900, -3, 1.55))
+    o.append(g(SS.photo_1882(t, 1.0), 540, 900, -3, 1.05))
     o.append(previously(t))
-    o.append(FX(P.darkness([candle_light(t, 560, 920, 640)], op=(0.5, 0.3))))
-    return "".join(o), cam(t, 3.1, 1.0, 1.12, (540, 960), (540, 900))
+    o.append(FX(P.darkness([candle_light(t, 560, 920, 680)], op=(0.5, 0.3))))
+    return "".join(o), cam(t, 3.1, 1.0, 1.12, (540, 960), (530, 920))
 
 
 # ============================================================ 2. had my face
@@ -85,10 +64,10 @@ def s01_recap_photo(t):
 def s02_face(t):
     o = [BG(L.table_top())]
     shake = 1.5 * np.sin(t * 19) + np.sin(t * 31)
-    o.append(g(L.old_photo(), 540, 900, -3 + shake * 0.2, 1.55))
-    o.append(g(C.mitten(4321), 150, 1260, 140, 1.4))          # June's trembling thumb on the mount
-    o.append(table_light(t, 560, 980, 560))
-    return "".join(o), cam(t, 1.9, 2.2, 2.6, (540, 800), (540, 780))
+    o.append(g(SS.photo_1882(t + 2, 1.0), 540, 900, -3 + shake * 0.2, 1.05))
+    o.append(g(C.mitten(4321), 200, 1400, 140, 1.4))          # June's trembling thumb on the mount
+    o.append(table_light(t, 520, 920, 560))
+    return "".join(o), cam(t, 1.9, 2.2, 2.6, (500, 880), (505, 900))
 
 
 # ============================================================ 3. I didn't tell anyone. Not yet.
@@ -106,7 +85,7 @@ def s03_secret(t):
     june = C.person(K.june_rig(), pose, expr)
     o.append(D.cast_shadow(june, 360, 1210, 1.5, 1.4, -0.2, op=0.45, fid="d4sh3"))
     o.append(person("june", pose, expr, mx, hip, s, t=t))
-    o.append(g(L.old_photo(), tx, ty, 10, 0.24))
+    o.append(g(SS.photo_1882(0, 1.0), tx, ty, 10, 0.17))
     o.append(hand_over(pose, "f", tx, ty, s))
     # the red diary, open on the nightstand, swallowing the photo
     o.append(g(shape([(-96, 0), (96, 0), (90, -24), (-90, -24)], BRICK, seed=4801, w=3, shade=0.2, hi=0.15, smooth=False),
@@ -132,73 +111,74 @@ def s04_doors_coming(t):
 # ============================================================ 5. Door three, in the kitchen, behind the stove
 @shot(A("Door three grew"), A("Door four,"))
 def s05_kitchen_door(t):
-    o = [BG(kitchen(t))]
-    grow = ease(min(1, t / 2.4))
-    o.append(g(P.door_frame() + P.the_door(stain=False), 600, 1500, 0, 0.86, 0.86 * (0.55 + 0.45 * grow)))
-    o.append(P.dust_fall(t, 0.2, 600, 900, 14, 4851))
-    o.append(stand("pip", {"arm_f": -60, "fore_f": -40}, "shock", 250, 1620, 0.8, t=t,
+    o = [BG(SS.kitchen(t))]
+    o.append(P.dust_fall(t, 0.2, 1240, 900, 14, 4851))
+    o.append(stand("pip", {"arm_f": -70, "fore_f": -40, "head": 10}, "shock", 820, 1700, 0.8, t=t,
                    extra=g(K.teddy(), 60, -60, 0, 0.9))[0])
-    return "".join(o), cam(t, 3.2, 1.0, 1.12, (540, 1150), (580, 1080))
+    o.append(FX(SS.kitchen_fx(t)))
+    return "".join(o), cam(t, 3.2, 1.0, 1.15, (950, 1200), (1100, 1210))
 
 
 # ============================================================ 6. Door four, in the cellar
 @shot(A("Door four,"), A("Dad stopped nailing"))
 def s06_cellar_door(t):
-    o = [BG(cellar(t))]
-    o.append(g(P.door_frame() + P.the_door(stain=False), 560, 1560, 0, 0.8))
-    o.append(stand("june", {"arm_f": -70, "fore_f": -60}, "scared", 260, 1820, 0.82, t=t)[0])
-    o.append(g(P.candle(t, 5), 330, 1300, 0, 0.7))
-    o.append(FX(P.darkness([candle_light(t, 330, 1260, 520), (560, 1200, 200)], op=(0.56, 0.36)) +
-                P.glow(560, 1200, 260, "#71906A", 0.16)))
-    return "".join(o), cam(t, 2.2, 1.05, 1.16, (500, 1200), (520, 1160))
+    o = [BG(SS.cellar(t))]
+    o.append(stand("june", {"arm_f": -70, "fore_f": -60, "head": 8}, "scared", 760, 1740, 0.8, t=t)[0])
+    o.append(FX(SS.cellar_fx(t) + P.glow(1175, 1200, 240, "#71906A", 0.14)))
+    return "".join(o), cam(t, 2.2, 1.05, 1.18, (900, 1150), (1000, 1120))
 
 
 # ============================================================ 7. Dad stopped nailing them shut
 @shot(A("Dad stopped nailing"), A("By morning,"))
 def s07_dad_nails(t):
-    o = [BG(cellar(t))]
-    o.append(g(L.boarded_door(t, 0.0), 430, 1600, 0, 0.92))
+    o = [BG(SS.cellar(t))]
+    dx, dy, ds = DOOR4
+    o.append(g(L.boarded_door(t, 0.0, door=False), dx, dy, 0, ds))
     hits = [0.25, 0.75, 1.25]
-    swing = max([np.exp(-(t - h) * 9) for h in hits if t >= h] + [0]) if t < 1.6 else 0
-    mx, hip, s = 760, 1360, 0.84
-    hx, hy = 620 - 40 * (1 - swing), 1100 - 120 * (1 - swing) if t < 1.6 else 1300
-    if t >= 1.6:                      # he gives up: the hammer drops to his side
-        hx, hy = 700, 1450
+    swing = max([np.exp(-(t - h) * 9) for h in hits if t >= h] + [0])
+    mx, hip, s = 1540, 1740 - (190 + 32) * 0.8, 0.8
+    if t < 1.6:
+        hx, hy = 1340 + 30 * (1 - swing), 1240 - 110 * (1 - swing)
+    else:                      # he gives up: the hammer drops to his side
+        hx, hy = 1470, 1440
     pose = hold("dad", mx, hip, s, {"f": (hx, hy)}, flip=True)
     pose["arm_b"] = 20
     expr = "stern" if t < 1.6 else "worried"
     dad = C.person(K.dad_rig(), pose, expr)
-    o.append(D.cast_shadow(dad, 900, 1100, -1.5, 1.4, 0.3, op=0.4, fid="d4sh7"))
+    o.append(D.cast_shadow(dad, 1560, 1180, -1.3, 1.25, 0.3, op=0.4, fid="d4sh7"))
     o.append(person("dad", pose, expr, mx, hip, s, flip=True, t=t))
-    o.append(g(L.hammer(), hx, hy, -70 if t < 1.6 else 160, 0.8))
+    o.append(g(L.hammer(), hx, hy, -70 if t < 1.6 else 160, 0.7))
     o.append(hand_over(pose, "f", hx, hy, s, flip=True))
-    o.append(g(P.candle(t, 6), 980, 1720, 0, 0.8))
-    o.append(FX(P.darkness([candle_light(t, 980, 1580, 760)], op=(0.52, 0.32))))
+    o.append(FX(SS.cellar_fx(t)))
     sh = sum(np.exp(-(t - h) * 20) for h in hits if t >= h)
-    z, cx, cy = cam(t, 2.2, 1.0, 1.08, (580, 1200), (600, 1180))
+    z, cx, cy = cam(t, 2.2, 1.05, 1.12, (1200, 1150), (1240, 1130))
     return "".join(o), (z * (1 + 0.01 * sh), cx, cy)
 
 
 # ============================================================ 8. by morning the nails had worked their way back out
 @shot(A("By morning,"), A("Then Pip found"))
 def s08_nails_out(t):
-    o = [BG(cellar(t))]
+    o = [BG(SS.cellar(t))]
+    dx, dy, ds = DOOR4
     pulls = [ease(np.clip((t - 0.3 - k * 0.32) / 1.6, 0, 1)) for k in range(len(L.NAILS))]
-    o.append(g(L.boarded_door(t, pull=pulls), 430, 1600, 0, 0.92))
+    o.append(g(L.boarded_door(t, pull=pulls, door=False), dx, dy, 0, ds))
     # grey morning light down the cellar steps
-    o.append(FX(D.poly([(-200, 300), (200, 300), (900, 1900), (300, 1900)], "#F7EFDC", 0.08) +
-                P.darkness([(420, 1130, 520)], op=(0.42, 0.26))))
-    return "".join(o), cam(t, 4.2, 1.8, 2.15, (420, 1180), (420, 1130))
+    o.append(FX(D.poly([(600, 300), (900, 300), (1500, 1900), (1000, 1900)], "#F7EFDC", 0.08) +
+                P.darkness([(1180, 1170, 360)], op=(0.42, 0.26))))
+    return "".join(o), cam(t, 4.2, 2.2, 2.6, (1175, 1180), (1175, 1150))
 
 
 # ============================================================ 9. Then Pip found something
 @shot(A("Then Pip found"), A("behind loose wallpaper"))
 def s09_pip_found(t):
-    o = [BG(pantry(t))]
-    pose = {"arm_f": -120 - 10 * np.sin(t * 6), "fore_f": -30, "arm_b": -30, "fore_b": -60, "head": -8}
-    o.append(stand("pip", pose, "secret", 520, 1760, 0.95, t=t, extra=g(K.teddy(), -70, -40, 0, 0.9))[0])
-    o.append(g(L.folded_note(0), 700, 1090, -12, 0.5))
-    return "".join(o), cam(t, 2.2, 1.05, 1.18, (560, 1200), (600, 1150))
+    strip = 0.35 + 0.4 * ease(np.clip((t - 0.4) / 1.4, 0, 1))
+    o = [BG(SS.pantry(t, strip))]
+    hip = 1760 - (80 + 32) * 0.86
+    pose = hold("pip", 470, hip, 0.86, {"f": (360, 1420 - 40 * strip)}, flip=True)
+    pose["head"] = 8
+    o.append(person("pip", pose, "secret", 470, hip, 0.86, flip=True, t=t, extra=g(K.teddy(), -70, -40, 0, 0.9)))
+    o.append(FX(SS.pantry_fx(t) + P.glow(400, 1150, 220, "#EDB65C", 0.1)))
+    return "".join(o), cam(t, 2.2, 1.15, 1.3, (520, 1270), (460, 1270))
 
 
 # ============================================================ 10. behind loose wallpaper in the pantry
@@ -213,13 +193,13 @@ def s10_flap(t):
 # ============================================================ 11. folded small and yellow with age
 @shot(A("folded small"), A("A typed list"))
 def s11_note(t):
-    o = [BG(L.pantry_insert(t, 1.0))]
+    o = [BG(L.pantry_insert(t, 1.0, note=False))]
     take = ease(np.clip((t - 1.2) / 1.0, 0, 1))
     nx, ny = 30 + 40 * take, 40 + 260 * take
     o.append(g(L.folded_note(0), nx, ny, -8 + 10 * take, 1.0))
     # Pip's small hand reaching in from below
     hx, hy = 120 - 60 * (1 - min(1, t / 1.1)) + 40 * take, 640 - 560 * min(1, t / 1.1) + 260 * take
-    o.append(g(C.tube((0, 400), (0, 40), 46, 40, OCHRE, 4870) + g(C.mitten(4871), 0, 30, 180, 1.2), hx, hy, 0, 1.0))
+    o.append(g(C.tube((0, 240), (0, 40), 46, 40, OCHRE, 4870) + g(C.mitten(4871), 0, 30, 180, 1.2), hx, hy, 0, 1.0))
     o.append(FX(P.darkness([(40, 100, 480)], op=(0.46, 0.28))))
     return "".join(o), cam(t, 2.7, 1.7, 1.9, (40, 150), (60, 180))
 
@@ -240,18 +220,15 @@ def s12_unfold(t):
 # ============================================================ 13. someone had lived here before us. And they had made rules.
 @shot(A("here before us"), A("One."))
 def s13_readers(t):
-    o = [BG(kitchen(t, night=True))]
-    june = C.person(K.june_rig(), {"arm_f": -70, "fore_f": -60, "arm_b": -70, "fore_b": -60, "head": -10}, "awe")
-    o.append(D.cast_shadow(june, 420, 1100, 1.9, 1.8, -0.25, op=0.42, fid="d4sh13"))
-    o.append(person("june", {"arm_f": -70, "fore_f": -60, "arm_b": -70, "fore_b": -60, "head": -10}, "awe", 430, 1500,
-                    1.0, t=t))
-    o.append(person("pip", {"arm_f": -60, "fore_f": -50, "head": 8}, "calm", 790, 1580, 0.95, flip=True, t=t, seed=3))
-    o.append(shape([(-200, 1640), (1300, 1640), (1300, 2300), (-200, 2300)], D.WOOD2, seed=4890, w=5, shade=0.1,
-                   hi=0.1, hi_col=D.WOOD_HI, smooth=False))
-    o.append(g(L.folded_note(1), 600, 1600, 0, 1.2, 0.45))
-    o.append(g(P.candle(t, 7), 960, 1640, 0, 0.9))
-    o.append(FX(P.darkness([candle_light(t, 900, 1400, 820)], op=(0.52, 0.32))))
-    return "".join(o), cam(t, 3.8, 1.0, 1.1, (580, 1150), (560, 1110))
+    o = [BG(SS.kitchen(t, night=True))]
+    pj = {"arm_f": -70, "fore_f": -60, "arm_b": -70, "fore_b": -60, "head": -10}
+    june = C.person(K.june_rig(), pj, "awe")
+    o.append(D.cast_shadow(june, 260, 1150, 1.7, 1.6, -0.25, op=0.42, fid="d4sh13"))
+    o.append(stand("june", pj, "awe", 300, 1720, 0.95, t=t)[0])
+    o.append(stand("pip", {"arm_f": -60, "fore_f": -50, "head": 8}, "calm", 600, 1720, 0.95, flip=True, t=t, seed=3)[0])
+    o.append(g(L.folded_note(1), 450, 1500, -8, 0.6, 0.6))
+    o.append(FX(SS.kitchen_fx(t, True)))
+    return "".join(o), cam(t, 3.8, 1.15, 1.25, (450, 1200), (440, 1200))
 
 
 # ============================================================ 14-19. the rules, typing on as they are read
@@ -284,14 +261,12 @@ def s16_rule3(t):
 
 @shot(A("hide."), A("Four.", 2), trans="zoom")
 def s17_hide(t):
-    """rule three lands: June looks up from the paper at the dark doorway"""
-    o = [BG(kitchen(t, night=True))]
-    o.append(g(ajar_door(0.35), 860, 1500, 0, 0.9))
+    """rule three lands: June looks up from the paper, over at the dark kitchen and door three"""
+    o = [BG(SS.kitchen(t, night=True))]
     turn = ease(min(1, max(0, (t - 0.3) / 0.4)))
-    o.append(person("june", {"head": -12 + 24 * turn, "arm_f": -70, "fore_f": -60}, "scared", 380, 1520, 1.15, t=t))
-    o.append(g(P.candle(t, 8), 140, 1700, 0, 0.9))
-    o.append(FX(P.darkness([candle_light(t, 160, 1560, 700)], op=(0.55, 0.36))))
-    return "".join(o), cam(t, 2.0, 1.25, 1.35, (480, 1050), (520, 1030))
+    o.append(stand("june", {"head": -12 + 24 * turn, "arm_f": -70, "fore_f": -60}, "scared", 760, 1720, 1.0, t=t)[0])
+    o.append(FX(SS.kitchen_fx(t, True)))
+    return "".join(o), cam(t, 2.0, 1.3, 1.4, (900, 1150), (940, 1130))
 
 
 @shot(A("Four.", 2), A("do not answer."))

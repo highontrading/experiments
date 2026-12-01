@@ -14,19 +14,19 @@ IRON_DK = "#2E2018"
 YELLOW = "#C9BD9C"
 
 # ------------------------------------------------------------------ THE RULES (typed list)
-RULES = [
+RULES = [   # canonical text: thirteen-door/RULES.md
     ("1.", "Count the doors every morning."),
     ("2.", "Never open a new door alone."),
     ("3.", "If the hammering stops before dawn,", "hide."),
     ("4.", "If it calls you by name, do not answer."),
-    ("5.", "Keep a candle lit in every room."),
-    ("6.", "Do not nail the doors shut.", "He only takes the nails back."),
-    ("7.", "Do not trust the nice man."),                       # the hidden clue (Door 5)
-    ("8.", "Never sleep alone after the ninth door."),
-    ("9.", "Knocking inside a wall is not a person."),
-    ("10.", "If a door has your name on it, leave."),
-    ("11.", "Keep the children where you can see them."),
-    ("12.", "Do not go looking for the ones he keeps."),
+    ("5.", "Keep a lamp lit in every room."),
+    ("6.", "Do not nail the doors shut.", "It only makes him angry."),
+    ("7.", "Never sleep with your back to a wall."),
+    ("8.", "If you hear a child laughing in the walls,", "do not laugh back."),
+    ("9.", "Do not go down to the cellar after dark."),
+    ("10.", "Count your family at supper."),
+    ("11.", "If the count is wrong, leave the table."),
+    ("12.", "Never speak to the Carpenter."),
 ]
 SHEET_W, SHEET_H = 940, 1260         # sheet origin = top-left corner
 FS = 29                               # typewriter font size
@@ -168,7 +168,7 @@ def folded_note(open_=0):
 
 
 @lru_cache(None)
-def wall_flap():
+def wall_flap(note=True):
     """close-up insert: pantry wallpaper hanging loose, lath and plaster behind, the folded list tucked in.
     Origin = centre of the hole."""
     o = [shape([(-260, -300), (260, -310), (270, 300), (-270, 310)], "#6B5040", seed=4700, w=5, shade=0.2, hi=0.08)]
@@ -185,7 +185,15 @@ def wall_flap():
         o.append(shape(ellipse_pts(x, y + 46, rng.uniform(14, 26), 10, n=8, lump=0.3, seed=k), D.WALL, seed=4740 + k,
                        w=2, shade=0.3, hi=0.1))
     o.append(D.cobweb(-260, -300, 160, "tl", 4750))
-    o.append(g(folded_note(0), 30, 40, -8, 1.0))
+    # pause-to-find clue: scratched into a lath, initials and thirteen tally marks
+    o.append(P.text("C.W.", -170, -170, 30, tone(PAPER)[1], family="Caveat", rot=-4))
+    for k in range(13):
+        x = -110 + k * 13 + (6 if k >= 10 else 0)
+        o.append(D.thin([(x, -194), (x + 2, -166)], 2, tone(PAPER)[1], 4760 + k, op=0.85))
+    for k in range(2):
+        o.append(D.thin([(-114 + k * 65, -170), (-62 + k * 65, -190)], 2, tone(PAPER)[1], 4780 + k, op=0.85))
+    if note:
+        o.append(g(folded_note(0), 30, 40, -8, 1.0))
     return "".join(o)
 
 
@@ -193,14 +201,14 @@ HOLE = [(-250, -290), (-120, -300), (-60, -276), (60, -296), (180, -282), (250, 
         (262, 290), (100, 302), (-40, 288), (-180, 304), (-262, 300), (-248, 120), (-264, -60)]
 
 
-def pantry_insert(t, lift):
+def pantry_insert(t, lift, note=True):
     """the full insert: wallpaper wall, a ragged hole, the loose flap hanging down, the note tucked inside.
     lift 0..1 = the flap is peeled down from over the hole"""
     from shapely.geometry import Polygon
     from ink import poly_d
     o = [D.wallpaper(-900, -900, 900, 900, seed=12), D.age_wall(-900, -900, 900, 900, seed=13)]
     clip = f'<clipPath id="hole4"><path d="{poly_d(Polygon(HOLE))}"/></clipPath>'
-    o.append(clip + f'<g clip-path="url(#hole4)">{wall_flap()}</g>')
+    o.append(clip + f'<g clip-path="url(#hole4)">{wall_flap(note)}</g>')
     o.append(ink(HOLE + [HOLE[0]], w=6, seed=4790))
     for k, (x, y) in enumerate(HOLE[::2]):         # crumbs of plaster at the torn edge
         o.append(shape(ellipse_pts(x, y, 14, 9, n=7, lump=0.3, seed=k), D.WALL, seed=4791 + k, w=2, shade=0.3, hi=0.1))
@@ -318,9 +326,10 @@ PLANKS = [((-260, -560), (260, -420)), ((-260, -260), (260, -360))]
 NAILS = [(-220, -546), (-180, -536), (200, -438), (230, -430), (-220, -270), (-190, -276), (205, -344), (235, -350)]
 
 
-def boarded_door(t, out=0.0, pull=None):
-    """the new door with two planks nailed across it. out: 0..1 nails backing out (pull = per-nail list)"""
-    o = [P.door_frame(), P.the_door(stain=False)]
+def boarded_door(t, out=0.0, pull=None, door=True):
+    """the new door with two planks nailed across it. out: 0..1 nails backing out (pull = per-nail list).
+    door=False draws only the planks and nails (to lay over a set's own door, e.g. door four in the cellar)"""
+    o = [P.door_frame(), P.the_door(stain=False)] if door else []
     for k, (a, b) in enumerate(PLANKS):
         dx, dy = b[0] - a[0], b[1] - a[1]
         L = np.hypot(dx, dy)
