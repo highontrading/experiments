@@ -218,15 +218,19 @@ def crow(t, seed=0):
 
 def darkness(lights, op=(0.58, 0.42), col=INK, extent=(-1500, -1500, 2600, 3400)):
     """Night: everything dark except hard-edged pools of light. lights = [(x, y, r)].
-    Two hard steps (lit / dim / dark) - two-tone light, no soft gradients."""
+    Two hard steps (lit / dim / dark) - two-tone light, no soft gradients.
+    Overlapping pools are merged (union), so they never cancel each other out."""
+    from shapely.geometry import box, Polygon
+    from shapely.ops import unary_union
     x0, y0, x1, y1 = extent
     o = []
     for layer, (mul, opac) in enumerate(((1.55, op[0]), (1.0, op[1]))):
-        d = f"M{x0},{y0} L{x1},{y0} L{x1},{y1} L{x0},{y1} Z "
-        for (x, y, r) in lights:
-            pts = ellipse_pts(x, y, r * mul, r * mul * 0.92, n=22, lump=0.04, seed=abs(int(x * 7 + y)) % 9973 + layer)
-            d += "M" + " ".join(f"{f1(px)},{f1(py)}" for px, py in pts) + " Z "
-        o.append(f'<path d="{d}" fill="{col}" fill-opacity="{opac}" fill-rule="evenodd"/>')
+        holes = [Polygon(ellipse_pts(x, y, r * mul, r * mul * 0.92, n=22, lump=0.04,
+                                     seed=abs(int(x * 7 + y)) % 9973 + layer)).buffer(0) for (x, y, r) in lights if r > 1]
+        dark = box(x0, y0, x1, y1)
+        if holes:
+            dark = dark.difference(unary_union(holes))
+        o.append(f'<path d="{poly_d(dark)}" fill="{col}" fill-opacity="{opac}" fill-rule="evenodd"/>')
     return "".join(o)
 
 

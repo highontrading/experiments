@@ -447,7 +447,7 @@ def s18b_open(t):
     # a child's wooden block rolls out of the room... with a J on it
     if t > 1.9:
         r = ease(min(1, (t - 1.9) / 1.0))
-        bx, by = lerp(560, 360, r), lerp(1470, 1790, r)
+        bx, by = lerp(560, 330, r), lerp(1470, 1925, r)
         blk = shape([(-40, -40), (40, -40), (40, 40), (-40, 40)], OCHRE, seed=7710, w=4, shade=0.2, hi=0.2,
                     smooth=False) + P.text("J", 0, 22, 64, BRICK, family="Liberation Serif", weight=700)
         o.append(g(blk, bx, by, r * 540, 0.8))
