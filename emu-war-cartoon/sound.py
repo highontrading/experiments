@@ -232,10 +232,12 @@ MELODY = [  # (beat offset in 2-bar phrase, midi, beats)
 ]
 
 # mood sections on the final timeline
-SECTIONS = [(0.0, 2.4, "silent"), (2.4, 8.85, "tense"), (8.85, 27.7, "march"), (27.7, 28.4, "silent"),
-            (28.4, 35.7, "march"), (35.7, 37.95, "chase"), (37.95, 39.75, "march"), (39.75, 41.3, "sad"),
-            (41.3, 42.35, "march"), (42.35, 43.85, "chase"), (43.85, 49.35, "tense"), (49.35, 54.4, "march"),
-            (54.4, 56.26, "silent"), (56.26, 60.0, "fanfare")]
+MEDAL_T = TL.vo_to_final(55.62)   # "won"
+_SEC = [(0.0, 2.4, "silent"), (2.4, 8.85, "tense"), (8.85, 27.7, "march"), (27.7, 28.4, "silent"),
+        (28.4, 35.7, "march"), (35.7, 37.95, "chase"), (37.95, 39.75, "march"), (39.75, 41.3, "sad"),
+        (41.3, 42.35, "march"), (42.35, 43.85, "chase"), (43.85, 49.35, "tense"), (49.35, 54.4, "march"),
+        (54.4, 56.21, "silent"), (56.21, 60.0, "fanfare")]
+SECTIONS = [(TL.remap(a), TL.remap(b), m) for a, b, m in _SEC]
 
 
 def mood(t):
@@ -285,10 +287,10 @@ def music():
                 add(out, clarinet(midi(n), ln * BEAT * 0.92), t, 0.9 if mm != "chase" else 1.1)
     # sad trombone over the retreat
     for k, (m0, d) in enumerate(((58, 0.42), (57, 0.42), (56, 0.42), (55, 1.0))):
-        add(out, brass(midi(m0), midi(m0 - (0.6 if k == 3 else 0.2)), d), 39.85 + k * 0.42, 1.0)
+        add(out, brass(midi(m0), midi(m0 - (0.6 if k == 3 else 0.2)), d), TL.remap(39.85) + k * 0.42, 1.0)
     # victory fanfare
     for k, (n, d) in enumerate(((65, 0.18), (69, 0.18), (72, 0.18), (77, 0.9))):
-        add(out, brass(midi(n), midi(n), d, wah=False), 56.26 + k * 0.18, 1.2)
+        add(out, brass(midi(n), midi(n), d, wah=False), MEDAL_T + k * 0.18, 1.2)
     # end sting: ta-daa
     add(out, brass(midi(72), midi(72), 0.16, wah=False), 59.0, 1.2)
     add(out, brass(midi(77), midi(77), 0.8, wah=False), 59.2, 1.3)
@@ -334,34 +336,48 @@ def sfx():
         add(out, ding(1400 + (k % 2) * 300, 0.12, 0.5), st["s07_phone"] + k * 0.06)
     add(out, slide_whistle(600, 250, 0.3, 0.6), st["s07_phone"] + 2.0)
     # S8 pop in + glint
-    add(out, boing(0.3, 300, 0.7), st["s08_major"] + 0.12)
-    add(out, ding(3000, 0.6, 0.4), st["s08_major"] + 1.0)
+    add(out, boing(0.3, 300, 0.7), st["s08_major"] + 0.1)
+    add(out, whoosh(0.2, True, 0.9), st["s08_major"] + 0.75)
+    add(out, ding(3000, 0.6, 0.4), st["s08_major"] + 0.9)
     # S9 two pops + guns landing
     add(out, boing(0.25, 340, 0.6), st["s09_soldiers"] + 0.05)
     add(out, boing(0.25, 280, 0.6), st["s09_soldiers"] + 0.45)
-    add(out, clank(0.8), st["s09_soldiers"] + 1.35)
-    add(out, clank(0.7), st["s09_soldiers"] + 1.47)
+    add(out, clank(0.8), st["s09_soldiers"] + 1.25)
+    add(out, clank(0.7), st["s09_soldiers"] + 1.37)
     # S10 crate slam + bullets tinkle
-    add(out, thump(50, 0.5, 1.2), st["s10_crate"] + 0.28)
-    add(out, snare(0.25, 1.0), st["s10_crate"] + 0.28)
+    add(out, thump(50, 0.5, 1.2), st["s10_crate"] + 0.26)
+    add(out, snare(0.25, 1.0), st["s10_crate"] + 0.26)
+    for k in range(6):  # pat pat pat
+        add(out, woodblock(420, 0.06), st["s10_crate"] + 0.9 + k * 0.26, 0.5)
     for k in range(7):
         add(out, ding(3000 + k * 220, 0.15, 0.25), st["s10_crate"] + 0.5 + k * 0.07)
     # S11 bushes rustle
-    add(out, rustle(1.2, 0.8), st["s11_ambush"] + 0.3)
+    for k in range(5):  # the Chief strolls up
+        add(out, woodblock(650 + 60 * (k % 2), 0.05), st["s11_ambush"] + k * 0.11, 0.3)
+    add(out, rustle(0.6, 0.9), st["s11_ambush"] + 0.68)
+    for k in range(4):  # CRUNCH
+        add(out, hp(rng.normal(0, 1, int(0.07 * SR)), 900) * env(int(0.07 * SR), 0.002, 0.03) * 0.8,
+            st["s11_ambush"] + 0.72 + k * 0.09)
+    add(out, slide_whistle(500, 1500, 0.3, 0.7), st["s11_ambush"] + 0.82)
     # S12 emus strolling (soft steps)
-    for k in range(14):
+    for k in range(11):
         add(out, woodblock(600 + 80 * (k % 3), 0.05), st["s12_walk_in"] + k * 0.19, 0.25)
+    add(out, clank(0.9), st["s12_walk_in"] + 2.15)   # BONK: the Chief pecks the barrel
+    add(out, boing(0.5, 240, 0.7), st["s12_walk_in"] + 2.18)
     # S13 replay: record scratch, spring boing again
     add(out, slide_whistle(1600, 300, 0.25, 0.5), st["s13_callback"])
     add(out, boing(0.9, 150), st["s13_callback"] + 0.1, 0.8)
     add(out, slide_whistle(700, 400, 0.8, 0.5), st["s13_callback"] + 0.9)
     # S14 scatter
-    add(out, whoosh(0.6, True, 1.2), st["s14_split"] + 1.05)
+    add(out, slide_whistle(300, 220, 0.25, 0.4), st["s14_split"] + 0.75)   # crouch
+    add(out, whoosh(0.6, True, 1.2), st["s14_split"] + 0.95)
     for k in range(30):
-        add(out, woodblock(900 + rng.uniform(0, 900), 0.03), st["s14_split"] + 1.1 + k * 0.045, 0.3)
+        add(out, woodblock(900 + rng.uniform(0, 900), 0.03), st["s14_split"] + 1.0 + k * 0.045, 0.3)
+    add(out, ding(2200, 0.6, 0.3), st["s14_split"] + 2.2)
     # S15 wrench clanks + S16 engine + gunfire
-    for h in (0.3, 0.85, 1.4):
+    for h in (0.25, 0.75, 1.25):
         add(out, clank(0.8), st["s15_bolt"] + h)
+    add(out, ding(2600, 0.5, 0.4), st["s15_bolt"] + 1.75)
     add(out, engine(st["s17_news"] - st["s15_bolt"] - 1.9), st["s15_bolt"] + 1.9, 0.8)
     add(out, gun_burst(2.0, 9), st["s16_chase"] + 0.1, 0.45)
     # S17 paper slap + kazoo laugh
@@ -373,6 +389,7 @@ def sfx():
     add(out, slide_whistle(1500, 300, 0.7, 0.7), st["s18c_again"] + 0.1)
     for k in range(16):
         add(out, woodblock(1000 + (k % 2) * 300, 0.03), st["s18c_again"] + 0.2 + k * 0.07, 0.3)
+    kazoo_laugh(st["s18c_again"] + 0.5, out, 0.5)
     # S19 chalk + clinks
     for k in range(20):
         add(out, chalk_squeak(0.5), st["s19a_board"] + k * 0.06)
@@ -380,33 +397,40 @@ def sfx():
         add(out, ding(2500 + rng.uniform(0, 1500), 0.12, 0.2), st["s19b_pile"] + k * 0.065)
     # S20 ten plinks, rising
     for k in range(10):
-        add(out, ding(midi(72 + k), 0.25, 0.4), st["s20_ten"] + 0.12 + k * 0.1)
+        add(out, ding(midi(72 + k), 0.25, 0.4), st["s20_ten"] + 0.1 + k * 0.09)
     # S21 thought-bubble bloop
     add(out, slide_whistle(300, 900, 0.2, 0.7), st["s21_boast"] + 0.8)
     # S22 globe march
-    for k in range(12):
+    for k in range(11):
         add(out, thump(60, 0.12, 0.3), st["s22_globe"] + k * 0.18)
+    add(out, slide_whistle(1200, 1600, 0.6, 0.3), st["s22_globe"] + 0.6)
     # S23 drumroll, crash, confetti pops
-    add(out, drumroll(56.26 - 54.5, 0.8), 54.5)
-    add(out, cymbal(1.8, 1.0), 56.26)
-    add(out, thump(55, 0.4, 1.0), 56.26)
+    d0 = st["s23a_officially"] + 0.15
+    add(out, drumroll(MEDAL_T - d0, 0.9), d0)
+    add(out, cymbal(1.8, 1.0), MEDAL_T)
+    add(out, thump(55, 0.4, 1.0), MEDAL_T)
     for k in range(6):
-        add(out, woodblock(1500 + k * 150, 0.04), 56.4 + k * 0.08, 0.3)
+        add(out, woodblock(1500 + k * 150, 0.04), MEDAL_T + 0.14 + k * 0.08, 0.3)
     # S24 wink ding
-    add(out, ding(2400, 0.7, 0.5), st["s24_tag"] + 0.92)
+    add(out, ding(2400, 0.7, 0.5), st["s24_tag"] + 1.02)
     return out
 
 
 def load_vo():
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(HERE, "audio/vo_raw.mp3"), "-ac", "1", "-ar",
-                          str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(HERE, "audio/vo_raw.mp3"), "-af",
+                          f"atempo={TL.VO_SPEED}", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
     v = np.frombuffer(raw, np.float32).astype(np.float64)
     out = np.zeros(N)
-    cut = int(TL.PUNCH_RAW * SR)
-    add(out, v[:cut], TL.VO_OFFSET)
-    tail = v[cut:]
-    tail = tail * np.minimum(1, np.arange(len(tail)) / (0.01 * SR))
-    add(out, tail, TL.vo_to_final(TL.PUNCH_RAW))
+    cuts = [0.0] + [p for p, _ in TL.GAPS] + [len(v) / SR * TL.VO_SPEED + 1]
+    fade = int(0.008 * SR)
+    for a_raw, b_raw in zip(cuts[:-1], cuts[1:]):
+        i, j = int(a_raw / TL.VO_SPEED * SR), min(len(v), int(b_raw / TL.VO_SPEED * SR))
+        seg = v[i:j].copy()
+        if len(seg) > 2 * fade:
+            seg[:fade] *= np.linspace(0, 1, fade)
+            seg[-fade:] *= np.linspace(1, 0, fade)
+        add(out, seg, TL.vo_to_final(a_raw + 1e-6))
     return out
 
 

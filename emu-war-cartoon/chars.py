@@ -138,6 +138,7 @@ def human(head_parts, body):
         (head, (0, -H * 0.98), False),
         (up_f, (W * 0.86, -H * 0.9), False),
     ])
+    torso.meta = dict(sh_f=(W * 0.86, -H * 0.9), sh_b=(-W * 0.86, -H * 0.9), up=arm, fore=arm * 0.9)
     return torso
 
 
@@ -381,35 +382,50 @@ def farmer_rig():
 
 
 # =================================================================== THE EMU
+CRESTS = [
+    [(-36, -40), (-60, -56), (-48, -30), (-70, -26), (-40, -10), (-30, 4)],
+    [(-30, -44), (-50, -74), (-40, -40), (-74, -46), (-44, -16), (-30, 2)],
+    [(-38, -36), (-72, -44), (-52, -24), (-78, -14), (-44, -6), (-32, 6)],
+]
+STARE_LID = ("hood", "hood", "narrow", "tiny")   # crowd variety: how heavy-lidded each bird is
+
+
 @lru_cache(None)
-def emu_head(expr, seed=0):
+def emu_head(expr, seed=0, hero=False):
     o = []
-    # back tuft (behind skull)
-    o.append(shape([(-36, -40), (-60, -56), (-48, -30), (-70, -26), (-40, -10), (-30, 4)], UMBER, seed=901 + seed, w=3.5,
-                   shade=0.2, hi=0.1))
+    if hero:  # THE CHIEF: tall lopsided crest that flops forward
+        o.append(shape([(-34, -42), (-40, -98), (-18, -66), (2, -112), (8, -64), (34, -96), (20, -44)], UMBER,
+                       seed=1901, w=4, shade=0.2, hi=0.12, tex="ticks", tex_n=5))
+        o.append(shape(CRESTS[1], UMBER, seed=1902, w=3.5, shade=0.2, hi=0.1))
+    else:
+        o.append(shape(CRESTS[seed % 3], UMBER, seed=901 + seed, w=3.5, shade=0.2, hi=0.1))
     # beak
     if expr in ("laugh", "eat", "shock"):
         o.append(shape([(28, -26), (92, -22), (88, -12), (30, -14)], OCHRE, seed=902, w=4, shade=0.2, hi=0.2))
         o.append(shape([(28, -6), (84, 10), (80, 18), (26, 4)], OCHRE, seed=903, w=4, shade=0.3, hi=0.1))
         o.append(shape([(30, -14), (82, -10), (76, 8), (30, -4)], "#5A1E12", seed=904, w=0, shade=0, hi=0, outline=False))
     else:
-        o.append(shape([(28, -28), (70, -26), (96, -14), (68, -4), (28, -2)], OCHRE, seed=905, w=4, shade=0.22, hi=0.18))
+        if hero:  # chipped beak: a notch out of the top edge
+            o.append(shape([(28, -28), (56, -27), (62, -20), (70, -25), (96, -14), (68, -4), (28, -2)], OCHRE, seed=1905,
+                           w=4, shade=0.22, hi=0.18, smooth=False))
+        else:
+            o.append(shape([(28, -28), (70, -26), (96, -14), (68, -4), (28, -2)], OCHRE, seed=905, w=4, shade=0.22,
+                           hi=0.18))
         smile = -6 if expr == "smug" else 0
         o.append(ink([(32, -14), (60, -14 + smile * 0.3), (92, -14 + smile)], w=2.8, seed=906))
         o.append(dot(78, -21, 2.2))
     # skull
-    o.append(shape(ellipse_pts(4, -16, 40, 31, n=12, lump=0.05, seed=3), "#6E9F94", seed=907, w=5, shade=0.2, hi=0.1,
-                   shade_col="#4E8577", hi_col="#9CC4B5"))
-    # top fuzz (ticks)
+    o.append(shape(ellipse_pts(4, -16, 40, 31, n=12, lump=0.05, seed=3 + seed), "#6E9F94", seed=907 + seed, w=5,
+                   shade=0.2, hi=0.1, shade_col="#4E8577", hi_col="#9CC4B5"))
     for k in range(7):
         x = -24 + k * 8
         o.append(ink([(x, -42), (x - 3 + (k % 3), -58 - (k % 2) * 6)], w=3, seed=908 + k, taper=(0.1, 0.6)))
-    # eye: small, hooded, deadpan
-    ek = {"stare": "hood", "smug": "narrow", "shock": "wide", "laugh": "happy", "wink": "closed", "eat": "hood",
+    stare = "narrow" if hero else STARE_LID[seed % 4]
+    ek = {"stare": stare, "smug": "narrow", "shock": "wide", "laugh": "happy", "wink": "closed", "eat": stare,
           "side": "side", "sad": "sad"}[expr]
-    o.append(eye(10, -22, 0.95, ek, 920, lid="#6E9F94"))
-    if expr == "wink":
-        pass
+    o.append(eye(10, -22, 1.0 if hero else 0.95, ek, 920, lid="#6E9F94"))
+    if hero and ek not in ("closed", "happy", "wide"):  # a scar tick over the eye
+        o.append(ink([(-6, -46), (2, -34)], w=3.2, seed=1906, color="#86301F"))
     return "".join(o)
 
 
@@ -420,20 +436,19 @@ EMU_EXPRS = ("stare", "smug", "shock", "laugh", "wink", "eat", "side", "sad")
 def emu_body(seed=0, war=False):
     rng = np.random.default_rng(seed + 40)
     top = [(-178, 6), (-170, -48), (-120, -104), (-30, -132), (60, -118), (124, -76), (150, -16), (140, 34)]
-    # shaggy bottom fringe
+    sw = 1 + 0.08 * (seed % 3 - 1)
+    top = [(x * sw, y * (2 - sw)) for x, y in top]
     bot = []
     xs = np.linspace(130, -170, 13)
     for i, x in enumerate(xs):
-        y = 56 + 12 * np.sin(i * 0.9) + (rng.uniform(16, 34) if i % 2 else 0)
-        bot.append((x, y))
+        y = 56 + 12 * np.sin(i * 0.9 + seed) + (rng.uniform(16, 34) if i % 2 else 0)
+        bot.append((x * sw, y))
     pts = top + bot
     o = [shape(pts, UMBER, seed=930 + seed, w=6, shade=0.14, hi=0.08, tex="ticks", tex_n=34, smooth=True)]
-    # feather strands
     for k in range(6):
         x = -140 + k * 50 + rng.uniform(-10, 10)
         o.append(ink([(x, -60 + abs(x) * 0.25), (x - 14, -20 + abs(x) * 0.15), (x - 20, 20)], w=3, seed=940 + seed + k,
                      color="#3A281B", taper=(0.2, 0.6)))
-    # tail tuft
     o.append(shape([(-170, -20), (-214, -40), (-200, -10), (-222, 6), (-190, 16), (-170, 24)], UMBER, seed=950 + seed,
                    w=4, shade=0.2, hi=0.1))
     if war:  # medal for the victory shot
@@ -444,12 +459,18 @@ def emu_body(seed=0, war=False):
 
 
 @lru_cache(None)
-def emu_neck(i):
+def emu_neck(i, hero=False):
     w0, w1 = [(54, 44), (44, 38), (38, 34)][i]
     o = [tube((0, 4), (0, -96), w0, w1, "#6E9F94", 970 + i, wline=4.5, shade=0.2)]
     if i == 0:  # feathery ruff at base
         o.append(shape([(-34, 10), (-22, -30), (-6, -10), (4, -40), (14, -12), (30, -34), (36, 12), (0, 30)], UMBER,
                        seed=975, w=4, shade=0.2, hi=0.1))
+        if hero:  # the Chief's red neckerchief, knotted at the front
+            o.append(shape([(-40, -60), (42, -68), (46, -30), (-38, -22)], BRICK, seed=1971, w=4.5, shade=0.2, hi=0.15,
+                           tex="dots", tex_n=6))
+            o.append(shape([(30, -54), (96, -40), (88, 4), (34, -28)], BRICK, seed=1972, w=4.5, shade=0.25, hi=0.1))
+            o.append(shape([(30, -50), (80, -12), (58, 18), (28, -24)], BRICK, seed=1974, w=4, shade=0.3, hi=0.1))
+            o.append(shape(ellipse_pts(34, -44, 15, 14, n=8), BRICK, seed=1973, w=3.5, shade=0.3, hi=0.2))
     return "".join(o)
 
 
@@ -462,7 +483,6 @@ def emu_leg(part):
         for k in range(5):
             s += ink([(-7, 20 + k * 24), (7, 24 + k * 24)], w=2, seed=982 + k)
         return s
-    # foot: three toes forward
     o = []
     for k, (dx, dy) in enumerate(((54, 6), (44, 16), (30, 22))):
         o.append(tube((0, 0), (dx, dy), 14, 9, LEG_GREY, 990 + k, wline=3.5, shade=0.2))
@@ -471,19 +491,19 @@ def emu_leg(part):
 
 
 @lru_cache(None)
-def emu_rig(seed=0, war=False):
-    heads = {e: emu_head(e, seed) for e in EMU_EXPRS}
+def emu_rig(seed=0, war=False, hero=False):
+    heads = {e: emu_head(e, seed, hero) for e in EMU_EXPRS}
     heads["_"] = heads["stare"]
     head = Part("ehead", heads)
     n3 = Part("n3", emu_neck(2), [(head, (0, -88), False)])
     n2 = Part("n2", emu_neck(1), [(n3, (0, -92), False)])
-    n1 = Part("n1", emu_neck(0), [(n2, (0, -92), False)])
+    n1 = Part("n1", emu_neck(0, hero), [(n2, (0, -92), False)])
     feet = [Part("foot_f", emu_leg("foot")), Part("foot_b", emu_leg("foot"))]
     tars_f = Part("tars_f", emu_leg("tars"), [(feet[0], (0, 150), False)])
     tars_b = Part("tars_b", emu_leg("tars"), [(feet[1], (0, 150), False)])
     shin_f = Part("shin_f", emu_leg("shin"), [(tars_f, (0, 150), False)])
     shin_b = Part("shin_b", emu_leg("shin"), [(tars_b, (0, 150), False)])
-    body = Part("ebody", emu_body(seed, war), [
+    body = Part("ebody", emu_body(1 if hero else seed % 3, war), [
         (shin_b, (-10, 50), True),
         (shin_f, (40, 56), True),
         (n1, (112, -70), True),
@@ -492,7 +512,8 @@ def emu_rig(seed=0, war=False):
 
 
 def emu_walk(phase, speed=1.0, base=None):
-    """Pose dict for a walk/run cycle. speed 0 = idle, 1 = walk, 2 = sprint."""
+    """Pose dict for a walk/run cycle. speed 0 = idle, 1 = walk, 2 = sprint.
+    Bird-style head pump: the neck pushes forward on each step while the head stays level."""
     p = dict(base or {})
     a = 26 * min(speed, 2.2)
     for side, off in (("f", 0.0), ("b", np.pi)):
@@ -500,14 +521,17 @@ def emu_walk(phase, speed=1.0, base=None):
         p["shin_" + side] = a * np.sin(ph)
         p["tars_" + side] = -18 - a * 0.9 * max(0, np.sin(ph + 1.3))
         p["foot_" + side] = -p["shin_" + side] - p["tars_" + side] + 8 * np.sin(ph + 0.4)
-    p["ebody_dy"] = -abs(np.sin(phase)) * 10 * speed
+    p["ebody_dy"] = -abs(np.sin(phase)) * 12 * speed
+    p["ebody_rot"] = 3 * np.sin(phase * 2) * min(speed, 1.5)
     lean = min(speed, 2.2)
+    pump = np.sin(phase * 2) * (9 + 3 * lean)
     p.setdefault("n1", 18 + 14 * lean)
-    p["n1"] += 4 * np.sin(phase * 2) * speed
+    p["n1"] += pump
     p.setdefault("n2", -6 + 4 * lean)
     p.setdefault("n3", -12 - 6 * lean)
+    p["n3"] -= pump * 0.4
     p.setdefault("ehead", -10 - 8 * lean)
-    p["ehead"] += 5 * np.sin(phase * 2 + 1) * speed
+    p["ehead"] -= pump * 0.6
     return p
 
 
@@ -535,29 +559,69 @@ def _rot(a, v):
 
 def emu_head_frame(pose):
     """Forward kinematics down the neck chain -> (x, y, angle, scale) of the head
-    in body coordinates, so props (helmets, hats in the beak) sit exactly on it."""
-    a1 = pose.get("n1", 0)
-    a2 = pose.get("n2", 0)
-    a3 = pose.get("n3", 0)
-    a4 = pose.get("ehead", 0)
+    in body coordinates (before ebody_dy), so props sit exactly on it."""
+    a1, a2, a3, a4 = (pose.get(k, 0) for k in ("n1", "n2", "n3", "ehead"))
+    s1 = pose.get("n1_s", 1.0)
     p = np.array([0.0, -88.0])
     p = np.array([0.0, -92.0]) + _rot(a3, p)
     p = np.array([0.0, -92.0]) + _rot(a2, p)
-    p = np.array([112.0, -70.0]) + _rot(a1, p)
-    return p[0], p[1], a1 + a2 + a3 + a4, pose.get("ehead_s", 1.55)
+    p = np.array([112.0, -70.0]) + _rot(a1, p * s1)
+    return p[0], p[1], a1 + a2 + a3 + a4, pose.get("ehead_s", 1.55) * s1
 
 
-def emu(pose, expr="stare", seed=0, war=False, head_extra=None):
+def emu_beak_tip(pose):
+    hx, hy, ha, hs = emu_head_frame(pose)
+    v = _rot(ha, np.array([92.0, -12.0]) * hs)
+    return hx + v[0], hy + v[1] + pose.get("ebody_dy", 0)
+
+
+def emu_vary(pose, seed, hero=False):
+    """Per-bird proportions so a crowd stops looking cloned."""
     pose = dict(pose)
+    if hero:
+        pose.setdefault("n1_s", 1.1)
+        pose.setdefault("ehead_s", 1.62)
+        return pose
+    rv = np.random.default_rng(seed * 7919 + 17)
+    pose.setdefault("n1_s", rv.uniform(0.86, 1.14))
+    pose.setdefault("ehead_s", rv.uniform(1.38, 1.68))
+    ls = rv.uniform(0.9, 1.1)
+    for k in ("shin_f", "shin_b"):
+        pose.setdefault(k + "_s", ls)
+    pose["ebody_dy"] = pose.get("ebody_dy", 0) - 320 * (ls - 1)
+    return pose
+
+
+def emu(pose, expr="stare", seed=0, war=False, head_extra=None, hero=False):
+    pose = emu_vary(pose, seed, hero)
     pose.setdefault("ehead_s", 1.55)
     v = {"ehead": expr}
-    body = emu_rig(seed % 3, war)
+    body = emu_rig(0 if hero else seed % 5, war, hero)
     svg = body.render(pose, v)
     if head_extra:
         hx, hy, ha, hs = emu_head_frame(pose)
         svg += g(head_extra, hx, hy, ha, hs)
-    dy = pose.get("ebody_dy", 0)
-    return g(svg, 0, dy)
+    return g(svg, 0, pose.get("ebody_dy", 0), pose.get("ebody_rot", 0))
+
+
+# =================================================================== IK
+def reach(rig, side, target, bend=1.0):
+    """Two-bone IK: angles for arm_<side>/fore_<side> so the hand lands on `target`
+    (torso-local coords). bend=+1/-1 picks the elbow direction."""
+    m = rig.meta
+    sx, sy = m["sh_" + side]
+    L1, L2 = m["up"], m["fore"] + 20
+    dx, dy = target[0] - sx, target[1] - sy
+    d = float(np.clip(np.hypot(dx, dy), abs(L1 - L2) + 1, L1 + L2 - 1))
+    base = np.degrees(np.arctan2(-dx, dy))
+    A = np.degrees(np.arccos(np.clip((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)))
+    B = 180 - np.degrees(np.arccos(np.clip((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1)))
+    return {"arm_" + side: base + bend * A, "fore_" + side: -bend * B}
+
+
+def world_to_local(wx, wy, x, y, s, flip=False, sy=None):
+    sy = s if sy is None else sy
+    return ((wx - x) / (-s if flip else s), (wy - y) / sy)
 
 
 def person(rig, pose, expr="smug", hand=None):

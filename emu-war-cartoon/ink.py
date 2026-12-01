@@ -15,6 +15,7 @@ from shapely import affinity
 from palette import INK, tone
 
 LIGHT = np.array([-0.62, -0.78])  # light comes from upper-left on every set
+MISREG = (2.2, 1.6)               # paint-to-line offset in drawing units
 
 
 # ----------------------------------------------------------------- utilities
@@ -204,9 +205,11 @@ def shape(pts, fill, seed=0, w=5.0, shade=0.12, hi=0.06, light=LIGHT, smooth=Tru
         out.append(f'<path d="{poly_d(H)}" fill="{li}"/>')
     if tex:
         out.append(texture(P, tex, seed + 11, sh, n=tex_n))
+    # hand-painted cel: the paint sits a touch off the ink line (misregistration)
+    fills = f'<g transform="translate({MISREG[0]},{MISREG[1]})">' + "".join(out) + "</g>"
     if outline and w > 0:
-        out.append(ink_outline(C, w=w, seed=seed, color=line_color, breaks=breaks))
-    return "".join(out)
+        fills += ink_outline(C, w=w, seed=seed, color=line_color, breaks=breaks)
+    return fills
 
 
 def texture(P, kind, seed, color, n=None, region=None):

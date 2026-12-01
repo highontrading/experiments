@@ -4,7 +4,25 @@ A vertical short (1080×1920, 30 fps, 60.0 s). Every frame is drawn in code: no 
 video generators, no stock, no photos. The narration is ElevenLabs (`eleven_v4_turbo`,
 voice "George"). Music and all sound effects are synthesised in NumPy.
 
-**Deliverable:** `out/emu_war.mp4`
+**Deliverable:** `out/emu_war.mp4` (v2)
+
+### v2 ("free pass") changes
+- **Pacing:** narration time-compressed 10% (pitch kept), plus 11 silent gag beats (5.6 s) where the
+  jokes land: the spring boing, the gulp, the barrel peck, the Major spinning alone, the punchline hold.
+- **The Chief:** one recurring rival emu (lopsided crest, chipped beak, scar, red neckerchief) who stares
+  down the Major, eats the farmer's hat, eats the Major's bush disguise, pecks the gun, runs backwards past
+  the truck, wins the medal and winks at the end. The crowd now varies per bird: neck length, head size,
+  leg length, crest, eyelids, body shape.
+- **Acting:** two-bone IK so hands really grip the gun, phone, receiver and wrench. Anticipation squash
+  and overshoot stretch on every big move, smear arcs on the salute, contact/passing walk cycles with lean
+  and bob, bird head-pump on emu walks.
+- **Vintage look:** characters animate on twos (15 drawings/s) under a smooth 30 fps camera. Sets render
+  as a separate painted watercolour layer (softened, pigment granulation, pushed back) under crisp cel
+  characters with a soft contact shadow. Paint fills sit slightly off the ink line like hand-painted cels.
+  Faded grade and a rounded film gate.
+- **Gags:** a new ambush (the Major disguised as a bush, eaten by the Chief), the Chief pecking the barrel,
+  emus chasing the second retreat, a tiny Major fleeing around the globe, and the punchline split into a
+  drumroll close-up and the medal wide shot.
 
 ## Titles (pick one)
 
@@ -63,6 +81,9 @@ has hard-edged two-tone light and something always moving in the background.
 
 ## Shot list (28 shots, ~2.1 s average, whip-zoom between all of them)
 
+Times below are the first cut's. `timeline.remap()` maps them onto the v2 timeline
+(`python3 -c "import shots"` lists the current ones).
+
 | # | time | shot |
 |---|---|---|
 | 01 | 0.00 | Cold open: the Major firing the Lewis gun. It jams, a spring boings out |
@@ -75,8 +96,8 @@ has hard-edged two-tone light and something always moving in the background.
 | 08 | 16.50 | One major pops in and salutes, medals glint |
 | 09 | 18.75 | Two soldiers pop in, two machine guns drop into their arms |
 | 10 | 21.45 | A "10,000 ROUNDS" crate slams down and bullets spill |
-| 11 | 23.45 | The ambush: eyes in the bushes, the hat peeks up |
-| 12 | 24.95 | Gun-barrel POV as emus stroll in, the lead emu stops and stares |
+| 11 | 23.45 | The ambush: the Major disguised as a bush. The Chief strolls up and eats a clump of it |
+| 12 | 25.25 | Gun-barrel POV as emus stroll in. The Chief stops, stares, then pecks the barrel. BONK |
 | 13 | 27.70 | Sepia replay of the jam, the Major droops, an emu winks |
 | 14 | 30.40 | The flock bursts in all directions, the Major left spinning |
 | 15 | 33.05 | Bolting the gun onto a truck: clank, clank, thumbs up |
@@ -88,16 +109,20 @@ has hard-edged two-tone light and something always moving in the background.
 | 20 | 47.10 | One emu with ten bullets popping in around it |
 | 21 | 49.35 | The Major's boast at the lectern, a bubble of emus in helmets |
 | 22 | 52.20 | Helmeted emu army marching around the globe |
-| 23 | 54.40 | Victory podium: drumroll... medal, fanfare, confetti. The Major takes 3rd |
+| 23a | 54.40 | "Officially...": drumroll close-up on the Chief atop the podium, the Major side-eyeing |
+| 23b | 56.21 | "...the emus won": medal, fanfare, confetti. The Major takes 3rd |
 | 24 | 57.95 | Tag: the emu winks, iris out |
 
 ## Pipeline
 
 ```
 script -> ElevenLabs TTS (with timestamps) -> Whisper (faster-whisper small.en) word times
+       -> atempo 1.1 + gag gaps (timeline.py), re-verified with Whisper on the final VO track
 Python -> SVG (ink.py: variable-width filled polygons, never SVG stroke)
-       -> rsvg-convert -> Pillow/NumPy finish (soft ink bleed, whip blur, bloom, paper,
-          vignette, grain, flicker, gate weave, sepia replay, iris) -> captions burned last
+       -> rsvg-convert, two layers: painted backdrop + cel characters (on twos)
+       -> Pillow/NumPy finish (watercolour BG, contact shadow, soft ink bleed, whip blur, bloom,
+          faded grade, paper, vignette, film gate, grain, flicker, gate weave, sepia replay, iris)
+       -> captions burned last
        -> FFmpeg (x264) + sound.py mix (VO + synthesised music/SFX, ducked) -> loudnorm -14 LUFS
 ```
 

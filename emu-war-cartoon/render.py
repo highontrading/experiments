@@ -27,11 +27,25 @@ def shot_at(t):
     return len(SHOTS) - 1
 
 
+TWOS = 15.0       # characters/props animate "on twos" (15 drawings/s); the camera stays smooth at 30
+
+
+def split_layers(svg):
+    """Shots wrap their set in <!--BG-->...<!--/BG--> so it can be painted separately."""
+    a = svg.find("<!--BG-->")
+    if a < 0:
+        return None, svg
+    b = svg.find("<!--/BG-->", a)
+    return svg[a + 9:b], svg[:a] + svg[b + 10:]
+
+
 def compose(t):
     i = shot_at(t)
     s = SHOTS[i]
     lt = t - s["start"]
-    svg, (z, cx, cy) = s["draw"](lt)
+    lq = np.floor(lt * TWOS + 1e-6) / TWOS
+    svg, _ = s["draw"](lq)
+    _, (z, cx, cy) = s["draw"](lt)
     blur = 0.0
     kind = None
     # outgoing whip
@@ -53,14 +67,54 @@ def compose(t):
             cx -= 1500 * p * p * (1 if s["name"].endswith("back") else -1)
         blur = p
     tr = f"translate({W / 2},{H / 2}) scale({z:.4f}) translate({-cx:.1f},{-cy:.1f})"
-    return doc(f'<g transform="{tr}">{svg}</g>'), dict(blur=blur, kind=kind, fx=s["fx"], shot=i, lt=lt)
+    bg, fg = split_layers(svg)
+    docs = dict(bg=doc(f'<g transform="{tr}">{bg}</g>') if bg else None,
+                fg=doc(f'<g transform="{tr}">{fg}</g>', bg=None if bg else PAPER))
+    return docs, dict(blur=blur, kind=kind, fx=s["fx"], shot=i, lt=lt, z=z)
 
 
-def rasterize(svg):
+def rasterize(svg, rgba=False):
     p = subprocess.run(["rsvg-convert", "-f", "png"], input=svg.encode(), capture_output=True)
     if p.returncode != 0:
         raise RuntimeError(p.stderr.decode()[:500])
-    return np.asarray(Image.open(io.BytesIO(p.stdout)).convert("RGB"), dtype=np.float32) / 255.0
+    im = Image.open(io.BytesIO(p.stdout)).convert("RGBA" if rgba else "RGB")
+    return np.asarray(im, dtype=np.float32) / 255.0
+
+
+def granulation():
+    """Static watercolour pigment texture: low-frequency washes + fine granules."""
+    if "gran" not in _cache:
+        rng = np.random.default_rng(7)
+        acc = np.zeros((H, W), np.float32)
+        for div, amp in ((96, 0.05), (24, 0.03), (6, 0.025), (2, 0.02)):
+            n = rng.normal(0, 1, (H // div + 2, W // div + 2)).astype(np.float32)
+            im = Image.fromarray(((n * 40) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
+            acc += (np.asarray(im, np.float32) / 255.0 - 0.5) * 2 * amp
+        _cache["gran"] = (1 + acc)[..., None]
+    return _cache["gran"]
+
+
+def paint_bg(bg):
+    """Make the set read as a painted watercolour backdrop behind crisp cel characters."""
+    bg = blur(bg, 1.4)
+    lum = bg.mean(2, keepdims=True)
+    bg = bg * 0.84 + lum * 0.16          # a touch less saturated
+    bg = bg * 0.93 + 0.055               # lighter, pushed back
+    return np.clip(bg * granulation(), 0, 1)
+
+
+def layered(docs):
+    if docs["bg"] is None:
+        return rasterize(docs["fg"])
+    bg = paint_bg(rasterize(docs["bg"]))
+    fg = rasterize(docs["fg"], rgba=True)
+    a = fg[..., 3:4]
+    # soft contact shadow of the cel layer onto the painted backdrop
+    sh = Image.fromarray((a[..., 0] * 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR)
+    sh = sh.filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR)
+    sh = np.roll(np.asarray(sh, np.float32) / 255.0, (16, 10), (0, 1))[..., None]
+    bg = bg * (1 - 0.26 * sh)
+    return fg[..., :3] * a + bg * (1 - a)
 
 
 # ------------------------------------------------------------------ finishing
@@ -73,6 +127,20 @@ def vignette():
         d = np.sqrt(((x - W / 2) / (W * 0.62)) ** 2 + ((y - H / 2) / (H * 0.6)) ** 2)
         _cache["vig"] = np.clip(1.0 - 0.42 * np.clip(d - 0.45, 0, None) ** 1.6, 0.45, 1)[..., None]
     return _cache["vig"]
+
+
+def gate():
+    """Rounded film-gate edge."""
+    if "gate" not in _cache:
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = 70.0
+        dx = np.maximum(np.maximum(r + 14 - x, x - (W - r - 14)), 0)
+        dy = np.maximum(np.maximum(r + 14 - y, y - (H - r - 14)), 0)
+        d = np.sqrt(dx * dx + dy * dy)
+        m = np.clip((r - d) / 22.0, 0, 1)
+        m = np.minimum(m, np.clip(np.minimum.reduce([x, y, W - 1 - x, H - 1 - y]) / 10.0, 0, 1))
+        _cache["gate"] = (0.12 + 0.88 * m)[..., None]
+    return _cache["gate"]
 
 
 def paper_tex():
@@ -137,6 +205,10 @@ def finish(img, info, fi):
     small = Image.fromarray((hi * 255 * 3).clip(0, 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR)
     small = small.filter(ImageFilter.GaussianBlur(10)).resize((W, H), Image.BILINEAR)
     img = img + np.asarray(small, np.float32) / 255.0 * 0.32
+    # faded vintage grade: slightly desaturated, lifted blacks, warm
+    lum = img.mean(2, keepdims=True)
+    img = img * 0.9 + lum * 0.1
+    img = img * np.array([0.97, 0.94, 0.86], np.float32) + np.array([0.04, 0.03, 0.015], np.float32)
     # replay flashback: sepia + scratches
     if info["fx"] == "replay":
         l = img.mean(2, keepdims=True)
@@ -146,7 +218,7 @@ def finish(img, info, fi):
             x = int(rng.uniform(0, W))
             img[:, max(0, x - 1):x + 1] *= 0.6
     # paper, vignette, flicker
-    img = img * paper_tex() * vignette()
+    img = img * paper_tex() * vignette() * gate()
     img *= 1 + rng.normal(0, 0.012)
     # grain (luma, slightly clumped)
     gsmall = rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32)
@@ -221,8 +293,8 @@ def caption_layer(img, t):
 # ------------------------------------------------------------------ pipeline
 def render_frame(fi):
     t = fi / TL.FPS
-    svg, info = compose(t)
-    img = rasterize(svg)
+    docs, info = compose(t)
+    img = layered(docs)
     img = finish(img, info, fi)
     img = iris(img, t)
     img = caption_layer(img, t)

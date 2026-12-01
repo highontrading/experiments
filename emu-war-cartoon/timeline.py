@@ -5,12 +5,41 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
 DUR = 60.0
 VO_OFFSET = 0.60
-PUNCH_RAW = 54.92        # raw VO time where the punchline beat is inserted ("Officially... | the emus won")
-PUNCH_GAP = 0.70
+VO_SPEED = 1.10          # narration time-compressed 10% (pitch kept) for snappier pacing
+# silent gag beats inserted into the narration: (raw VO time, seconds added)
+GAPS = [(1.62, 0.7),   # after "jammed." - the spring boings out
+        (5.30, 0.5),   # after "staring at him." - the gulp
+        (13.20, 0.4),  # after "in sight."
+        (22.70, 0.3),  # after "bullets."
+        (27.00, 0.7),  # after "walked right in." - the emu pecks the barrel
+        (32.30, 0.5),  # after "split up." - the Major spins alone
+        (37.32, 0.4),  # after "outran the truck."
+        (39.10, 0.4),  # after "laughed." - the paper laughs
+        (43.20, 0.4),  # after "retreated again."
+        (48.60, 0.3),  # after "every emu."
+        (54.92, 1.0)]  # "Officially... | the emus won" - the punchline hold
+# the first cut was laid out on the old timeline (VO at +0.6 s, 0.7 s punch gap at raw 54.92)
+OLD_PUNCH_RAW, OLD_PUNCH_GAP = 54.92, 0.70
 
 
 def vo_to_final(t):
-    return t + VO_OFFSET + (PUNCH_GAP if t >= PUNCH_RAW else 0.0)
+    return VO_OFFSET + t / VO_SPEED + sum(gap for p, gap in GAPS if t >= p)
+
+
+def remap(t_old):
+    """Map a time on the old cut's timeline to the new one."""
+    if t_old <= 0:
+        return 0.0
+    if t_old >= DUR - 1e-6:
+        return DUR
+    r = t_old - VO_OFFSET
+    if r >= OLD_PUNCH_RAW + OLD_PUNCH_GAP:
+        r -= OLD_PUNCH_GAP
+    elif r > OLD_PUNCH_RAW:
+        r = OLD_PUNCH_RAW
+    if r < 0:
+        return t_old
+    return vo_to_final(r)
 
 
 def _norm(w):
