@@ -251,7 +251,7 @@ def bedroom_scene(t, expr, june_rock=0.0, bulges=(), cam_shadow=True):
         o.append(D.cast_shadow(june, 300, 1250, -1.9, 1.7, 0.25, op=0.5, fid="jsh"))
     o.append(g(S2.bed_detailed(0), 520, 1880, 0, 1.1))
     o.append(g(P.pillow(0), 230, 1650, 0, 1.1))
-    FACES.append((440 + 20 * 1.1, 1700 - 1.1 * (0.98 * 190 + 110)))
+    add_face(440 + 20 * 1.1, 1700 - 1.1 * (0.98 * 190 + 110), 135 * 1.1)
     o.append(place(june, 440, 1700, 1.1))
     o.append(g(S2.quilt_detailed(0), 520, 1880, 0, 1.1))
     o.append(g(S2.nightstand(), 960, 1820, 0, 0.95))
@@ -379,7 +379,7 @@ def s19_family_door(t):
     svg, _ = stand("dad", {"arm_f": -35, "fore_f": 90, "arm_b": 35, "fore_b": -90}, "smug", 840, 1740, 0.82, flip=True,
                    t=t, seed=3)
     o.append(svg)
-    svg, _ = stand("june", {"arm_f": -20, "arm_b": 10, "head": -6}, "curious", 430, 2430, 1.08, t=t, seed=4)
+    svg, _ = stand("june", {"arm_f": -20, "arm_b": 10, "head": -6}, "curious", 430, 2560, 1.08, t=t, seed=4)
     o.append(svg)
     z, cx, cy = cam(t, 2.9, 0.96, 1.0, (540, 1340), (540, 1320))
     return "".join(o), (z, cx, cy)
@@ -536,7 +536,7 @@ def s28_kneel(t):
     hx, hy, hs = 430 + 40 * lean, 1220 - 20 * lean, 1.55
     o.append(D.cast_shadow(head, hx - 160, hy - 120, 2.3, 2.3, -0.3, op=0.45, fid="psh"))
     o.append(g(head, hx, hy, 6 * lean, hs))
-    FACES.append((hx + 60, hy - 180))
+    add_face(hx + 40 * hs, hy - 140 * hs, 130 * hs)
     o.append(g(P.candle(t, 3), 300, 1700, 0, 0.9))
     o.append(dark([candle_light(t, 380, 1320, 520), (700, 980, 120)], op=(0.55, 0.36),
                   extra=P.glow(560, 1200, 300, "#EDB65C", 0.14)))
@@ -559,7 +559,7 @@ def s30_hold_breath(t):
     hx, hy, hs = 470, 1200, 1.55
     o.append(D.cast_shadow(head, hx - 160, hy - 120, 2.3, 2.3, -0.3, op=0.5, fid="psh2"))
     o.append(g(head, hx, hy, 6, hs))
-    FACES.append((hx + 60, hy - 180))
+    add_face(hx + 40 * hs, hy - 140 * hs, 130 * hs)
     o.append(g(P.candle(t, 3), 300, 1700, 0, 0.9))
     gutter = 1 - 0.35 * ease(min(1, t / 2.6))
     o.append(dark([candle_light(t, 380, 1320, 520 * gutter), (700, 980, 120)], op=(0.58, 0.4)))
@@ -592,7 +592,7 @@ def s32_knocks(t):
     fall = pop(t, kt[0], 10, 16)
     pose = {"leg_f": -82, "leg_b": -76, "arm_f": 40, "fore_f": 20, "arm_b": 50, "fore_b": 20, "head": -10}
     jx, jy, js = 230 - 50 * fall, 1840, 1.05
-    FACES.append((jx + 20 * js, jy - js * (0.98 * 190 + 110)))
+    add_face(jx + 20 * js, jy - js * (0.98 * 190 + 110), 135 * js)
     june = C.person(K.june_rig(), pose, "shock" if t > kt[0] else "scared")
     o.append(D.cast_shadow(june, jx - 60, jy - 380, 2.4, 2.2, -0.2, op=0.42, fid="ksh"))
     o.append(place(june, jx, jy, js, sy=js * breathe(t, 0, 0.03)))
@@ -609,7 +609,7 @@ def s33_waiting(t):
     o.append(g(P.the_door(), 540, 1450, 0, 1.0))
     pose = {"leg_f": -82, "leg_b": -76, "arm_f": 30, "fore_f": 20, "arm_b": 40, "fore_b": 20, "head": -6}
     jx, jy, js = 180, 1840, 1.05
-    FACES.append((jx + 20 * js, jy - js * (0.98 * 190 + 110)))
+    add_face(jx + 20 * js, jy - js * (0.98 * 190 + 110), 135 * js)
     june = C.person(K.june_rig(), pose, "scared")
     o.append(D.cast_shadow(june, jx - 60, jy - 380, 2.4, 2.2, -0.2, op=0.42, fid="wsh2"))
     o.append(place(june, jx, jy, js, sy=js * breathe(t, 0, 0.03)))
@@ -661,7 +661,7 @@ def s36_door_opens(t):
     o.append(L.opening_door(t, ang))
     pose = {"leg_f": -82, "leg_b": -76, "arm_f": 30, "fore_f": 20, "arm_b": 40, "fore_b": 20, "head": -6}
     jx, jy, js = 200, 1880, 1.1
-    FACES.append((jx + 20 * js, jy - js * (0.98 * 190 + 110)))
+    add_face(jx + 20 * js, jy - js * (0.98 * 190 + 110), 135 * js)
     o.append(place(C.person(K.june_rig(), pose, "awe"), jx, jy, js))
     o.append(g(P.candle(t, 5), 450, 1920, 0, 0.7))
     o.append(dark([candle_light(t, 450, 1790, 380), (540, 1100, 120 + 300 * ang / 18)], op=(0.58, 0.38),
@@ -682,7 +682,7 @@ def s37_block(t):
         o.append(g(L.block("J"), bx, by, r * 360, lerp(0.8, 1.5, r)))
     pose = {"leg_f": -82, "leg_b": -76, "arm_f": 30, "fore_f": 20, "arm_b": 40, "fore_b": 20, "head": -10}
     jx, jy, js = 180, 1900, 1.1
-    FACES.append((jx + 20 * js, jy - js * (0.98 * 190 + 110)))
+    add_face(jx + 20 * js, jy - js * (0.98 * 190 + 110), 135 * js)
     o.append(place(C.person(K.june_rig(), pose, "awe" if t < 2.2 else "scared"), jx, jy, js))
     o.append(g(P.candle(t, 5), 450, 1940, 0, 0.7))
     o.append(dark([candle_light(t, 450, 1810, 360), (540, 1150, 460)], op=(0.58, 0.38),
