@@ -130,7 +130,7 @@ def s04_hardest(t):
     o.append(shape(ellipse_pts(470, 1280 + 60 * ((t * 0.4) % 1), 7, 11, n=8), "#C9D2C0", seed=7120, w=1.5, shade=0.2, hi=0.3))
     o.append(g(P.candle(t, 3), 930, 1550, 0, 0.75))
     o.append(FX(P.darkness([candle_light(t, 930, 1400, 700)], op=(0.48, 0.3))))
-    return "".join(o), cam(t, 3.3, 1.45, 1.7, (440, 1250), (450, 1215))
+    return "".join(o), cam(t, 3.3, 1.45, 1.7, (440, 1330), (450, 1300))
 
 
 # ======================================================================== 05 the attic
@@ -170,7 +170,7 @@ def s06_box(t):
     o.append(g(P.candle(t, 5), 200, 1760, 0, 0.8))
     o.append(FX(P.darkness([candle_light(t, 200, 1600, 600), (540, 620, 300)], op=(0.5, 0.32)) +
                 P.glow(200, 1600, 300, "#EDB65C", 0.12)))
-    return "".join(o), cam(t, 2.9, 1.1, 1.22, (560, 1300), (620, 1250))
+    return "".join(o), cam(t, 2.9, 1.1, 1.22, (560, 1400), (620, 1370))
 
 
 # ======================================================================== 07 set it against the wall
@@ -189,12 +189,17 @@ def s07_set_wall(t):
 def s08_crank(t):
     o = [BG(S2.hall(t, night=True) + L6.wall_patch(300, 590, 780, 1450, 1.0, cid="vp8"))]
     crank = t * 300 if t < 1.6 else 480
-    o.append(g(L.phonograph(t, crank, t * 0.8), 620, 1750, 0, 1.15))
+    o.append(g(L.phonograph(t, crank, t * 0.8), 520, 1750, 0, 1.6))
+    if t < 1.6:   # June's hand on the crank knob
+        a = np.radians(crank)
+        kx, ky = 520 + (236 + np.cos(a) * 70 + 16) * 1.6, 1750 + (-110 + np.sin(a) * 70) * 1.6
+        o.append(C.tube((1300, 2100), (kx + 30, ky + 20), 60, 48, PAPER, 7140))
+        o.append(g(C.mitten(7141), kx + 20, ky + 10, 60, 1.4))
     o.append(g(P.candle(t, 6), 240, 1780, 0, 0.7))
     # clock: the night passing (the hall clock's pendulum keeps time with dust in the candlelight)
     o.append(D.dust_motes(t, 300, 900, 900, 1700, 16, 81, "#EDB65C"))
     o.append(FX(P.darkness([candle_light(t, 240, 1640, 640 - 60 * ease(min(1, t / 3.5))), (620, 1300, 340)], op=(0.52, 0.34))))
-    return "".join(o), cam(t, 3.6, 1.15, 1.0, (720, 1350), (640, 1250))
+    return "".join(o), cam(t, 3.6, 1.7, 1.45, (760, 1520), (680, 1400))
 
 
 # ======================================================================== 09 in the morning, I played it back
@@ -320,17 +325,20 @@ def s18_families(t):
 
 @shot(A("Some of them"), A("The cylinder hissed"))
 def s19_fifty_years(t):
+    """low and close: lost children from another century walk hand in hand past us; far down the hall, Dad's lantern"""
     o = [BG(corridor(t))]
-    # old-fashioned children walking hand in hand, far down; Dad watching them pass with his lantern
-    o.append(ghosts(t, 2.2 - 0.2 * t, 620, True, 40, 4))
-    o.append(ghosts(t, 6.0, 520, True, 50, 3))
-    x, feet, s = 250, 2000, 0.9
-    o.append(stand("dad", {"arm_f": -30, "fore_f": -60, "head": 6}, "worried", x, feet, s, t=t)[0])
-    o.append(g(L6.lantern(t), x + 130, feet - 420, 0, 0.6))
-    o.append(FX(P.darkness([candle_light(t, x + 130, feet - 280, 520), (620, 1250, 320)], op=(0.55, 0.36)) +
-                P.glow(x + 130, feet - 280, 300, "#EDB65C", 0.15) + P.glow(620, 1250, 220, WHIS, 0.14)))
-    return "".join(o), cam(t, 3.2, 0.95, 1.05, (480, 1300), (520, 1250))
-
+    d = 4.0
+    xd, fd = 560, 1000 + 700 / d
+    o.append(stand("dad", {"arm_f": -30, "fore_f": -60}, "worried", xd, fd, 0.9 / d, t=t)[0])
+    o.append(g(L6.lantern(t), xd + 30, fd - 100, 0, 0.15))
+    for k, (who, sc, dx) in enumerate((("june", 1.05, 0), ("pip", 0.9, 230), ("june", 0.95, 470))):
+        x = -260 + dx + 170 * t
+        svg, _ = stand(who, walk(t * 5 + k, 12, {"arm_b": 40 if k else 0, "arm_f": -40 if k < 2 else 0}), "sleep",
+                       x, 2430, sc, t=t, seed=60 + k)
+        o.append(ghost(svg, 0.42, fid=f"g19{k}"))
+    o.append(FX(P.darkness([(xd + 30, fd - 100, 170), (300, 1500, 560)], op=(0.55, 0.36)) +
+                P.glow(xd + 30, fd - 100, 120, "#EDB65C", 0.2) + P.glow(300, 1500, 420, WHIS, 0.12)))
+    return "".join(o), cam(t, 3.2, 1.0, 1.06, (520, 1260), (540, 1240))
 
 # ======================================================================== 20 the cylinder hissed and skipped
 @shot(A("The cylinder hissed"), A("listen to me") - 1.0, trans="zoom")
@@ -353,7 +361,7 @@ def s21_listen(t):
     o = [BG(S2.hall(t, night=False) + L6.wall_patch(300, 590, 780, 1450, 1.0, cid="vp21"))]
     o.append(g(L.phonograph(t, 0, t), 420, 1960, 0, 1.25))
     o.append(stand("june", {"arm_f": -60, "fore_f": -90, "head": -10}, "curious", 800, 2080, 1.2, flip=True, t=t)[0])
-    o.append(stand("pip", {"arm_f": -40, "fore_f": -70}, "scared", 1050, 2050, 0.9, flip=True, t=t, seed=3,
+    o.append(stand("pip", {"arm_f": -40, "fore_f": -70}, "scared", 1050, 2330, 0.9, flip=True, t=t, seed=3,
                    extra=g(K.teddy(), 60, -60, 0, 0.9))[0])
     return "".join(o), cam(t, 2.0, 1.15, 1.25, (660, 1380), (640, 1340))
 
@@ -385,7 +393,7 @@ def s24_quiet(t):
     x, hip, s = 680, 1820, 1.9
     o.append(person("june", {"arm_f": -20, "head": -14}, "curious", x, hip, s, flip=True, t=t))
     o.append(g(L.phonograph(t, 0, t), 120, 2000, 0, 1.5))
-    return "".join(o), cam(t, 3.4, 1.0, 1.18, (560, 1150), (560, 1100))
+    return "".join(o), cam(t, 3.4, 1.0, 1.18, (560, 1210), (560, 1190))
 
 
 # ======================================================================== 25 SCARE: "She's been here before."  Mom's face in shadow
