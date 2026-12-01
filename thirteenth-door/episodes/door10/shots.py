@@ -133,7 +133,7 @@ def s06_rules(t):
     mark = 0 if t < at("Never open") - A["s06"] else 1
     t0 = 0 if mark == 0 else at("Never open") - A["s06"]
     o = [BG(D.rect(-900, -900, 1980, 3000, D.WOOD) + D.floor(-300, 2400, 540, seed=9))]
-    o.append(g(L.rules(t - t0, mark), 540, 900, -3, 1.0))
+    o.append(g(L.rules(t - t0, mark), 540, 860, -3, 0.92))
     o.append(g(L.oil_lamp(t, 0, 1), 940, 1820, 0, 1.0))
     o.append(FX(P.darkness([(620, 900, 640), candle_light(t, 940, 1650, 300)], op=(0.45, 0.3))))
     dur = A["s07"] - A["s06"]
@@ -143,13 +143,13 @@ def s06_rules(t):
 @shot(A["s07"], A["s08"])
 def s07_rule_three(t):
     o = [BG(D.rect(-900, -900, 1980, 3000, D.WOOD) + D.floor(-300, 2400, 540, seed=9))]
-    o.append(g(L.rules(t, 2), 540, 900, -3, 1.0))
+    o.append(g(L.rules(t, 2), 540, 860, -3, 0.92))
     o.append(g(L.oil_lamp(t, 0, 1), 940, 1820, 0, 1.0))
     # the lamp gutters as she reads HIDE
     gut = 1 - 0.25 * max(0, min(1, (t - 2.6) / 0.4))
     o.append(FX(P.darkness([(560, 880, 600 * gut), candle_light(t, 940, 1650, 300)], op=(0.48, 0.32))))
     dur = A["s08"] - A["s07"]
-    return "".join(o), cam(t, dur, 1.1, 1.6, (540, 980), (430, 950))
+    return "".join(o), cam(t, dur, 1.1, 1.7, (540, 900), (480, 660))
 
 
 # ============================================================ the countdown cards

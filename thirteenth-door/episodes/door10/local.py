@@ -188,47 +188,56 @@ def countdown_card(t, hh, mm, big, small, red=False, stopped=False, blows=(), la
 
 # =========================================================================== typed rules
 RULES = ["1. Count the doors every morning.", "2. Never open a new door alone.",
-         "3. If the hammering stops", "   before dawn, HIDE."]
+         "3. If the hammering stops before dawn, hide.", "4. If it calls you by name, do not answer.",
+         "5. Keep a lamp lit in every room.", "6. Do not nail the doors shut. It only makes him angry.",
+         "7. Never sleep with your back to a wall.", "8. If you hear a child laughing in the walls, do not laugh back.",
+         "9. Do not go down to the cellar after dark.", "10. Count your family at supper.",
+         "11. If the count is wrong, leave the table.", "12. Never speak to the Carpenter."]
+RW, RH, RY0, RDY = 480, 560, -560 + 190, 62     # sheet half-size, first rule baseline, line pitch
 
 
 @lru_cache(None)
 def rules_sheet():
-    """the typed list from inside the wall: torn, water-stained, rule 13 ripped away. Origin = centre."""
-    w, h = 420, 520
-    edge = [(-w, -h), (-w * 0.4, -h - 8), (w * 0.3, -h + 6), (w, -h - 4), (w + 6, -h * 0.2), (w - 4, h * 0.5),
-            (w * 0.7, h * 0.62), (w * 0.4, h * 0.7), (w * 0.1, h * 0.64), (-w * 0.2, h * 0.74), (-w * 0.5, h * 0.66),
-            (-w * 0.8, h * 0.76), (-w - 6, h * 0.7), (-w + 4, 0)]
+    """the canonical typed list (RULES.md): yellowed, water-stained, rule 13 in shaky pencil, torn after 'never'.
+    Origin = centre."""
+    w, h = RW, RH
+    edge = [(-w, -h), (-w * 0.4, -h - 8), (w * 0.3, -h + 6), (w, -h - 4), (w + 6, -h * 0.2), (w - 4, h * 0.62),
+            (w * 0.7, h * 0.74), (w * 0.4, h * 0.82), (w * 0.15, h * 0.76), (-w * 0.05, h * 0.9), (-w * 0.3, h * 0.8),
+            (-w * 0.7, h * 0.9), (-w - 6, h * 0.84), (-w + 4, 0)]
     o = [shape(edge, PAPER, seed=10400, w=4.5, shade=0.08, hi=0.04, tex="dots", tex_n=40)]
-    for k, (x, y, r) in enumerate(((-260, -300, 110), (240, 200, 90))):
+    for k, (x, y, r) in enumerate(((-300, -330, 110), (280, 240, 90))):
         pts = ellipse_pts(x, y, r, r * 1.3, n=12, lump=0.25, seed=k)
         o.append(D.poly(pts, "#6B5030", 0.12))
         o.append(D.thin(pts + pts[:1], 1.4, "#6B5030", 10401 + k, op=0.5))
     o.append(D.thin([(-w + 10, -h + 120), (w - 10, -h + 122)], 2, BRICK, 10403, op=0.5))       # margin rule
     o.append(T("THE RULES OF THIS HOUSE", 0, -h + 90, 40, INK, fam="Liberation Mono", spacing=2))
     for k, line in enumerate(RULES):
-        o.append(T(line.replace(" ", " "), -w + 50, -h + 200 + k * 78, 37, "#2A1D14", fam="Liberation Mono",
+        o.append(T(line.replace(" ", "\u00a0"), -w + 34, RY0 + k * RDY, 23, "#2A1D14", fam="Liberation Mono",
                    anchor="start"))
-    o.append(T("13. Whatever you do, never", -w + 50, -h + 200 + 5 * 78, 37, "#2A1D14",
-               fam="Liberation Mono", anchor="start"))
+    # rule 13: shaky pencil, torn away after "never"
+    o.append(T("13.\u00a0Whatever\u00a0you\u00a0do,\u00a0never", -w + 34, RY0 + 12 * RDY + 6, 40, "#5A4F3C",
+               fam="Caveat", weight=600, anchor="start", rot=-1.5))
     # fold creases
     o.append(D.thin([(-w, -40), (w, -30)], 1.6, "#BFAF8E", 10404))
-    o.append(D.thin([(0, -h), (6, h * 0.7)], 1.6, "#BFAF8E", 10405))
+    o.append(D.thin([(0, -h), (6, h * 0.8)], 1.6, "#BFAF8E", 10405))
     return "".join(o)
 
 
 def rules(t, mark):
     """mark = which rule is being said (0..2) gets a hand-inked underline, drawn on over 0.4 s"""
     o = [rules_sheet()]
-    rows = {0: [(0, 560)], 1: [(1, 520)], 2: [(2, 450), (3, 380)]}
-    for k, rl in enumerate(sorted(rows)):
+    lens = (540, 500, 760)
+    for rl in range(3):
         if rl > mark:
             continue
-        for row, L in rows[rl]:
-            p = 1.0 if rl < mark else min(1, max(0, t / 0.4))
-            y = -520 + 214 + row * 78
-            x0 = -370
-            o.append(ink([(x0, y), (x0 + L * p * 0.5, y + 3), (x0 + L * p, y - 1)], w=5, seed=10410 + row,
-                         color=BRICK, taper=(0.05, 0.3)) if p > 0.02 else "")
+        p = 1.0 if rl < mark else min(1, max(0, t / 0.4))
+        if p <= 0.02:
+            continue
+        y = RY0 + rl * RDY + 10
+        x0 = -RW + 30
+        L = lens[rl]
+        o.append(ink([(x0, y), (x0 + L * p * 0.5, y + 3), (x0 + L * p, y - 1)], w=5, seed=10410 + rl, color=BRICK,
+                     taper=(0.05, 0.3)))
     return "".join(o)
 
 
