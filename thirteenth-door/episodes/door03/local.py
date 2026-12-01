@@ -667,12 +667,20 @@ def _to_world(px, py, x, y, rot, s):
     return (x + s * (px * np.cos(a) - py * np.sin(a)), y + s * (px * np.sin(a) + py * np.cos(a)))
 
 
+# landmarks on the shared Whitlock photograph (sets_shared.photo_1882, card-local units)
+PHOTO_PTS = {"father": (-160, -115), "mother": (190, -97), "clara": (0, -18), "ribbon": (41, 79), "braids": (0, 60)}
+
+
+def photo_pt(name, x, y, rot, s):
+    return _to_world(*PHOTO_PTS[name], x, y, rot, s)
+
+
 def ribbon_world(x, y, rot, s):
-    return _to_world(10 + 100 * 0.62, 220 + (-190 * 0.98 + 80) * 0.62, x, y, rot, s)
+    return photo_pt("ribbon", x, y, rot, s)
 
 
 def girl_face_world(x, y, rot, s):
-    return _to_world(20, 220 + (-186 - 110) * 0.62, x, y, rot, s)
+    return photo_pt("clara", x, y, rot, s)
 
 
 @lru_cache(None)

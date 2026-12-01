@@ -9,13 +9,21 @@ _spec = importlib.util.spec_from_file_location("door03_local", os.path.join(_her
 L = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(L)
 L2 = L.L2
-try:
-    import cast_extra as X
-    X.register()
-    AVERY, CLARA = "avery", X.clara_child_rig
-except Exception:      # until the director's shared cast lands
-    X = None
-    AVERY, CLARA = "mom", K.june_rig
+import cast_extra as X
+import sets_shared as SS
+X.register()
+AVERY = "avery"
+
+
+def photo(t, faces=("calm", "calm", "calm"), backlit=False):
+    """the shared Whitlock photograph; held to the window, light comes through the card"""
+    o = SS.photo_1882(t, 1.0, faces)
+    for k, (x, y) in enumerate(((41, 79), (-61, 79))):     # the ribbons, hand-tinted red on the sepia print
+        o += g(shape([(-14, -5), (10, -8), (19, 12), (0, 8), (-16, 15)], BRICK, seed=31000 + k, w=1.8, shade=0.2,
+                     hi=0.2), x, y, 0, 1.0)
+    if backlit:
+        o += D.rect(-350, -500, 350, 500, "#F7EFDC", 0.14)
+    return o
 
 A = epi.at
 E = epi.end
@@ -23,9 +31,7 @@ NIGHT = (0.5, 0.32)
 
 
 def avery_expr(e):
-    if X is not None:
-        return e
-    return {"kind": "worried", "pale": "scared", "stern": "stern", "worried": "worried"}.get(e, "worried")
+    return {"kind": "calm", "stern": "whisper", "worried": "pale"}.get(e, e)
 
 
 def clip_on_table(t, kind, x=540, y=960, rot=-3, s=1.3, slide=0.35, frm=(1.0, 0.2)):
@@ -57,7 +63,7 @@ def s02_mom(t):
     o.append(svg)
     svg, _ = stand("june", {"arm_f": -20, "arm_b": 10, "head": 6}, "curious", 1380, 2000, 0.85, t=t, seed=3, flip=True)
     o.append(svg)
-    return "".join(o), cam(t, 3.0, 0.92, 1.0, (960, 1290), (980, 1270))
+    return "".join(o), cam(t, 3.0, 0.92, 1.0, (960, 1320), (980, 1300))
 
 
 # ============================================================ 03 so I rode my bicycle into town
@@ -106,7 +112,7 @@ def s05_ask(t):
     o.append(g(L.desk(), 560, 1720, 0, 0.9))
     svg, _ = stand("june", {"arm_f": -70, "fore_f": -50, "arm_b": 10, "head": 4}, "curious", 250, 1960, 0.95, t=t)
     o.append(svg)
-    return "".join(o), cam(t, 2.5, 0.92, 1.0, (520, 1180), (520, 1160))
+    return "".join(o), cam(t, 2.5, 0.92, 1.0, (520, 1230), (520, 1215))
 
 
 # ============================================================ 06 ...that had ever mentioned Crowe Lane
@@ -115,7 +121,7 @@ def s06_crowe(t):
     o = [BG(L.library(t + 2))]
     o.append(avery_at_desk(t, "kind" if t < 1.2 else "stern", 620, 1880, 1.3))
     o.append(g(L.desk(), 560, 1900, 0, 1.25))
-    return "".join(o), cam(t, 1.9, 1.3, 1.45, (600, 1020), (610, 990), drift=0.5)
+    return "".join(o), cam(t, 1.9, 1.3, 1.45, (600, 1080), (610, 1050), drift=0.5)
 
 
 # ============================================================ 07 she went pale
@@ -124,7 +130,7 @@ def s07_pale(t):
     o = [BG(L.library(t + 4))]
     o.append(avery_at_desk(t, "pale", 600, 2120, 1.75, pose={"head": -6 * ease(min(1, t / 0.6))}))
     o.append(FX(P.darkness([(600, 1000, 520)], op=(0.3, 0.18))))
-    z, cx, cy = cam(t, 1.6, 1.7, 1.9, (600, 1100), (600, 1080), drift=0.3)
+    z, cx, cy = cam(t, 1.6, 1.7, 1.9, (600, 1185), (600, 1165), drift=0.3)
     return "".join(o), (z, cx, cy)
 
 
@@ -135,14 +141,14 @@ def s08_box(t):
     u = ease(min(1, t / 1.4))
     s, x, feet = 0.95, lerp(900, 640, u), 1760
     hip = feet - (150 + 32) * s
-    bx, by = x - 10, lerp(hip - 60, 1330, u)
-    pose = hold(AVERY, x, hip, s, {"f": (bx - 140, by - 80), "b": (bx + 140, by - 80)}, flip=True)
+    bx, by = x - 230, lerp(hip - 20, 1395, u)
+    pose = hold(AVERY, x, hip, s, {"f": (bx + 40, by - 90), "b": (bx + 140, by - 70)}, flip=True)
     svg, _ = stand(AVERY, pose, avery_expr("pale"), x, feet, s, t=t, seed=5, flip=True)
     o.append(svg)
     o.append(g(L.desk(), 560, 1720, 0, 0.9))
     o.append(g(L.box_of_clippings(), bx, by, 0, 0.6))
-    o.append(hand_over(pose, "f", bx - 140, by - 80, s, flip=True) + hand_over(pose, "b", bx + 140, by - 80, s,
-                                                                                 flip=True, seed=1))
+    o.append(hand_over(pose, "f", bx + 40, by - 90, s, flip=True) + hand_over(pose, "b", bx + 140, by - 70, s,
+                                                                                flip=True, seed=1))
     if t > 1.4:
         o.append(P.dust_fall(t, 1.4, bx, by - 120, 14, 30000))
     svg, _ = stand("june", {"arm_f": -40, "fore_f": -30, "head": 4}, "curious", 230, 1960, 0.95, t=t)
@@ -207,7 +213,7 @@ def s14_june_reads(t):
     o.append(g(L.bankers_lamp(), *lamp, 0, 1.1))
     o.append(FX(P.darkness([(lamp[0] - 100, lamp[1] - 100, 560), (520, 700, 300)], op=(0.42, 0.26)) +
                 P.glow(lamp[0], lamp[1] - 160, 280, OCHRE, 0.12)))
-    return "".join(o), cam(t, 3.1, 1.08, 1.18, (560, 1140), (560, 1110))
+    return "".join(o), cam(t, 3.1, 1.08, 1.18, (560, 1195), (560, 1165))
 
 
 # ============================================================ 15 1904. another family.
@@ -267,7 +273,7 @@ def s19_thirteen(t):
     o.append(L.table_front(540, 1780, clips=True))
     o.append(g(L.bankers_lamp(), *lamp, 0, 1.2))
     o.append(FX(P.darkness([(560, 1250, 520)], op=(0.55, 0.36)) + P.glow(560, 1300, 300, OCHRE, 0.12)))
-    return "".join(o), cam(t, 4.1, 1.25, 1.45, (540, 1050), (540, 1010), drift=0.3)
+    return "".join(o), cam(t, 4.1, 1.25, 1.45, (540, 1170), (540, 1130), drift=0.3)
 
 
 # ============================================================ 20 at the bottom of the box was a photograph
@@ -276,7 +282,7 @@ def s20_find(t):
     o = [BG(L.device_bg(t + 12))]
     o.append(g(L.box_of_clippings(), 540, 1500, 0, 1.6))
     lift = ease(min(1, max(0, t - 0.8) / 1.6))
-    o.append(g(L.photo(CLARA()), 540, lerp(1350, 900, lift), lerp(-8, 2, lift), lerp(0.5, 1.1, lift)))
+    o.append(g(photo(t), 540, lerp(1350, 900, lift), lerp(-8, 2, lift), lerp(0.5, 1.1, lift)))
     return "".join(o), cam(t, 3.0, 1.0, 1.05, (540, 1120), (540, 960))
 
 
@@ -284,47 +290,49 @@ def s20_find(t):
 @shot(A("The Whitlocks"), A("A father"))
 def s21_photo(t):
     o = [BG(L.device_bg(t + 13))]
-    o.append(g(L.photo(CLARA()), 540, 900, 2, 1.2))
+    o.append(g(photo(t), 540, 900, 2, 1.2))
     return "".join(o), cam(t, 4.0, 0.95, 1.05, (540, 900), (540, 880))
 
 
 # ============================================================ 22 a father. a mother.
+PH = (540, 900, 2, 1.25)     # where the photograph lies on the table
+
+
 @shot(A("A father"), A("And a girl"))
 def s22_parents(t):
     o = [BG(L.device_bg(t + 14))]
-    o.append(g(L.photo(CLARA()), 540, 900, 2, 1.2))
+    o.append(g(photo(t), *PH))
+    f, m = L.photo_pt("father", *PH), L.photo_pt("mother", *PH)
     p = ease(min(1, t / 1.8))
-    return "".join(o), (2.0, lerp(370, 720, p), lerp(800, 860, p))
+    return "".join(o), (2.4, lerp(f[0], m[0], p), lerp(f[1], m[1], p) + 60)
 
 
-# ============================================================ 23 and a girl about my age
 @shot(A("And a girl"), A("in a white"))
 def s23_girl(t):
     o = [BG(L.device_bg(t + 15))]
-    o.append(g(L.photo(CLARA()), 540, 900, 2, 1.2))
-    p = ease(min(1, t / 1.8))
-    return "".join(o), (lerp(2.0, 2.3, p), lerp(720, 560, p), lerp(860, 920, p))
+    o.append(g(photo(t), *PH))
+    m, c = L.photo_pt("mother", *PH), L.photo_pt("clara", *PH)
+    p = ease(min(1, t / 1.4))
+    return "".join(o), (lerp(2.4, 2.8, p), lerp(m[0], c[0], p), lerp(m[1] + 60, c[1] + 40, p))
 
 
-# ============================================================ 24 in a white nightgown, with two braids...
 @shot(A("in a white"), A("and a red"))
 def s24_braids(t):
     o = [BG(L.device_bg(t + 16))]
-    o.append(g(L.photo(CLARA()), 540, 900, 2, 1.2))
+    o.append(g(photo(t), *PH))
+    c, b = L.photo_pt("clara", *PH), L.photo_pt("braids", *PH)
     p = ease(min(1, t / 2.9))
-    return "".join(o), (lerp(2.3, 2.7, p), lerp(560, 580, p), lerp(1020, 820, p))
+    return "".join(o), (lerp(2.8, 3.2, p), lerp(c[0], b[0], p), lerp(c[1] + 160, b[1] - 40, p))
 
 
-# ============================================================ 25 ...and a red ribbon
 @shot(A("and a red"), A("I held"), trans="zoom")
 def s25_ribbon(t):
     o = [BG(L.device_bg(t + 17))]
-    o.append(g(L.photo(CLARA()), 540, 900, 2, 1.2))
-    rx, ry = L.ribbon_world(540, 900, 2, 1.2)
-    return "".join(o), (lerp(4.0, 4.4, ease(min(1, t / 1.7))), rx, ry)
+    o.append(g(photo(t), *PH))
+    rx, ry = L.ribbon_world(*PH)
+    return "".join(o), (lerp(4.6, 5.0, ease(min(1, t / 1.7))), rx, ry - 60)
 
 
-# ============================================================ 26 I held it up to the window
 @shot(A("I held"), A("She had my"))
 def s26_window(t):
     o = [BG(L.library(t + 20))]
@@ -346,8 +354,9 @@ def s26_window(t):
 @shot(A("She had my"), A("She had my face"))
 def s27_freckles(t):
     o = [BG(L.window_light())]
-    o.append(g(L.photo(CLARA(), "calm", backlit=True), 540, 900, 0, 1.2))
+    o.append(g(photo(t, backlit=True), 540, 900, 0, 1.2))
     fx, fy = L.girl_face_world(540, 900, 0, 1.2)
+    add_face(fx, fy, 95)
     p = ease(min(1, t / 3.8))
     return "".join(o), (lerp(3.2, 4.4, p), fx + 10, fy + lerp(-10, 30, p))
 
@@ -356,12 +365,13 @@ def s27_freckles(t):
 def pairing(t, girl_expr, june_expr, dark=0.0):
     """June holds the photograph up over her head to the window light: the girl's face above, June's below,
     nearly the same size - the same face"""
-    ps = 1.6
+    ps = 2.6
     fx, fy = L.girl_face_world(0, 0, 0, ps)
     o = [BG(L.window_light())]
-    o.append(g(L.photo(CLARA(), girl_expr, backlit=True), 560 - fx, 280 - fy, 0, ps))
+    o.append(g(photo(t, ("calm", "calm", girl_expr), backlit=True), 560 - fx, 420 - fy, 0, ps))
+    add_face(560, 420, 77 * ps)
     pose = {"arm_f": -8, "fore_f": -20, "arm_b": 8, "fore_b": 20, "head": -3}
-    o.append(person("june", pose, june_expr, 560, 1600, 1.3, t=t))
+    o.append(person("june", pose, june_expr, 560, 1150 + 296 * 1.45, 1.45, t=t))
     if dark:
         o.append(FX(P.darkness([(560, 760, 700)], op=(0.3 * dark, 0.18 * dark))))
     return o
