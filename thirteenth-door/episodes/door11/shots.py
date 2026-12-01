@@ -433,7 +433,7 @@ def s27_carved(t):
     dur = A["scare"] - A["s27"]
     o = [BG(workshop(t, "JUNE"))]
     o.append(sawdust(t, 50, 4))
-    o.append(FX(WFX(t)))
+    o.append(FX(WFX(t, [(680, 1290, 300)]) + P.glow(640, 1280, 220, "#EDB65C", 0.12)))
     return "".join(o), cam(t, dur, 2.6, 3.0, (760, 1300), (590, 1280), drift=0.4)
 
 
