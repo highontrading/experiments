@@ -224,6 +224,7 @@ def s14_taken(t):
                    t=t, sq=antic(t, 0.5, 0.12))[0])
     o.append(g(P.candle(0, 6, lit=False), 700, 1560, 80, 0.5))     # her candle, dropped and out
     gh = C.person(X.clara_adult_rig(), {"arm_f": -20, "arm_b": 20}, "ghost")
+    add_face(576, 969, 110)
     fade = max(0, 1 - t / 2.4)
     o.append(FX(P.darkness([(240, 1300, 380), (540, 1100, 200 * shut)], op=(0.55, 0.36)) +
                 (X.ghost(place(gh, 560, 1260, 0.82), opacity=round(0.55 * fade, 2), fid="cg14") if fade > 0.02 else "")))
@@ -340,6 +341,7 @@ def s22_pip(t):
     o.append(g(S2.bed_detailed(1), 380, 1760, 0, 0.95))
     o.append(g(P.pillow(2), 160, 1620, 0, 0.95))
     o.append(place(C.person(K.pip_rig(), {}, "sleep"), 290, 1700, 0.62, rot=-80))
+    add_face(133, 1672, 84)
     o.append(g(K.teddy(), 140, 1600, -30, 0.7))
     o.append(g(S2.quilt_detailed(1, (TEAL, OCHRE, "#C9BD9C", BRICK)), 380, 1760, 0, 0.95))
     o.append(stand("june", {"arm_f": -60, "fore_f": -50, "head": -10}, "scared", 830, 1980, 0.95, flip=True, t=t)[0])

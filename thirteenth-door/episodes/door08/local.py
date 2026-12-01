@@ -344,7 +344,7 @@ def offer_letter():
              ("barn and forty acres,", -280, -60), ("is yours for", -280, 10)]
     for txt, x, y in lines:
         o.append(P.text(txt, x, y, 30, INK, **typ))
-    o.append(P.text("$100", 0, 120, 110, BRICK, family="Liberation Mono", weight=700))
+    o.append(P.text("$900", 0, 120, 110, BRICK, family="Liberation Mono", weight=700))
     o.append(D.thin([(-120, 140), (120, 136)], 4, BRICK, 8502))
     o.append(P.text("(the owners are anxious", -280, 220, 26, HAND_FADE, **typ))
     o.append(P.text(" to sell. no questions.)", -280, 256, 26, HAND_FADE, **typ))

@@ -26,7 +26,7 @@ L8 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(L8)          # Door 8's sawdust name / tabletop for the recap
 
 BONE = "#E8DCC0"
-OLDPAGE = "#DCCFAE"
+OLDPAGE = "#D6C9A6"
 PENCIL = "#4A3628"
 PW, PH = 860, 900                     # woodcut plate size (origin top-left)
 
@@ -82,7 +82,14 @@ def sky_cuts(x0, y0, x1, y1, seed, rows=14):
 def silas(pose, expr, x, feet, s, flip=False, hammer=False):
     """Silas on-model (cast_extra rig), placed by his feet"""
     hip = feet - (232 + 32) * s
+    _face(x, hip - s * (X.silas_rig().meta["H"] * 0.98 + 110), 135 * s)
     return place(C.person(X.silas_rig(), pose, expr, hand="hammer" if hammer else None), x, hip, s, flip=flip)
+
+
+def _face(x, y, r):
+    """register a head drawn inside a plate (plate coords -> world) for the caption check"""
+    import shotkit
+    shotkit.add_face(PAGE_X + x, PAGE_Y + y, r)
 
 
 def folk_face(r, seed, sad=False, closed=False):
@@ -111,6 +118,7 @@ def wife(x, feet, s, seed=0, baby=False, sad=False, kneel=False):
                    w=5, shade=0, hi=0))
     o.append(gouges(-60, -380 * h, 60, -300 * h, 5, seed + 3, ang=0.5, w=(2, 4), L=(20, 50)))
     o.append(g(folk_face(44, seed + 4, sad=sad), 0, -490 * h))
+    _face(x, feet - 490 * h * s, 50 * s)
     o.append(shape([(-60, -470 * h), (-56, -540 * h), (0, -566 * h), (56, -540 * h), (60, -470 * h), (44, -520 * h),
                     (-44, -520 * h)], INK, seed=seed + 5, w=4, shade=0, hi=0))   # bonnet
     if baby:
@@ -125,6 +133,7 @@ def child(x, feet, s, kind=0, seed=0, closed=False):
                [(-34, 0), (-36, -190), (36, -190), (34, 0)], INK, seed=seed, w=4, shade=0, hi=0, smooth=bool(kind))]
     o.append(gouges(-28, -180, 28, -20, 5, seed + 1, ang=1.5, w=(2, 4), L=(30, 80)))
     o.append(g(folk_face(36, seed + 2, closed=closed), 0, -246))
+    _face(x, feet - 246 * s, 42 * s)
     if kind:
         o.append(ink([(-30, -260), (-44, -200), (-40, -150)], w=14, seed=seed + 3))
     else:
@@ -267,6 +276,7 @@ def plate_ear(t):
         o.append(ink([(x, 0), (x + 2, PH)], w=6, seed=9310 + k, color=BONE))
         o.append(gouges(x + 10, 0, x + 70, PH, 6, 9320 + k, ang=1.57, w=(2, 4), L=(60, 160)))
     o.append(g(X.silas_head("grief"), 260, 560, 8, -1.55, 1.55))
+    _face(260, 400, 200)
     o.append(g(C.mitten(4700), 420, 300, -60, 1.6))
     beat = (t * 1.6) % 1
     for k in range(3):   # the sounds coming through the boards
@@ -288,6 +298,7 @@ def plate_inside(t):
     for k, (x, y, r) in enumerate(((140, 300, 46), (340, 640, 34), (540, 280, 30), (740, 660, 24))):
         bob = 6 * np.sin(t * 1.5 + k)
         o.append(g(folk_face(r, 9360 + k, sad=True), x, y + bob))
+        _face(x, y, r)
         o.append(g(C.mitten(4710 + k), x + r * 1.2, y + r * 1.6 + bob, 180, r / 40))
     return "".join(o)
 
