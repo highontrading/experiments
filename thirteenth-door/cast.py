@@ -77,8 +77,29 @@ def june_head(expr):
     for k in range(4):
         o.append(shape(ellipse_pts(92 + k * 3, -60 + k * 32, 20, 18, n=9), HAIR, seed=3080 + k, w=3.5, shade=0.2, hi=0.1))
     o.append(shape([(80, 70), (112, 66), (124, 92), (98, 86), (76, 96)], BRICK, seed=3090, w=3, shade=0.2, hi=0.15))
-    # nightgown collar ruffle
-    o.append(shape([(-70, 10), (0, 30), (70, 10), (60, 44), (0, 56), (-60, 44)], PAPER, seed=3095, w=4, shade=0.15, hi=0.1))
+    # hair strands
+    for k in range(9):
+        x = -96 + k * 22
+        o.append(ink([(x * 0.6, -228 + abs(x) * 0.1), (x * 0.9, -200), (x * 1.05, -160 + (k % 3) * 8)], w=1.8,
+                     seed=3200 + k, color="#2E2018", taper=(0.3, 0.6)))
+    for k in range(4):   # braid weave
+        for sx, bx in ((-1, -104), (1, 92)):
+            yy = -86 + k * 34 if sx < 0 else -60 + k * 32
+            o.append(ink([(bx - 14, yy - 8), (bx + 2, yy + 6), (bx + 14, yy - 2)], w=1.8, seed=3220 + k * 2 + (sx > 0),
+                         color="#2E2018"))
+    # eyelashes
+    if ek not in ("closed", "happy"):
+        for ex, sc in ((-22, 1.25), (54, 1.12)):
+            for k in range(3):
+                o.append(ink([(ex - 12 * sc + k * 9 * sc, -112 - 12 * sc), (ex - 16 * sc + k * 9 * sc, -112 - 20 * sc)],
+                             w=2, seed=3240 + k + ex, taper=(0.2, 0.8)))
+    # lace collar: scallops and eyelets
+    o.append(shape([(-74, 8), (0, 30), (74, 8), (64, 48), (0, 62), (-64, 48)], PAPER, seed=3095, w=3.5, shade=0.15, hi=0.1))
+    for k in range(9):
+        x = -64 + k * 16
+        o.append(ink([(x - 8, 50 + abs(x) * -0.05), (x, 60 - abs(x) * 0.15), (x + 8, 50 + abs(x) * -0.05)], w=1.6,
+                     seed=3250 + k, color=tone(PAPER)[1]))
+        o.append(dot(x, 40 - abs(x) * 0.2, 2.2, tone(PAPER)[1]))
     return "".join(o)
 
 
@@ -87,7 +108,7 @@ def june_rig():
     heads = {e: june_head(e) for e in JUNE_EXPR}
     heads["_"] = heads["calm"]
     return human(heads, dict(w=74, h=190, belly=6, top=PAPER, seed=3100, leg=104, arm=88, tunic=False, pants=SKIN,
-                             puttee=SKIN, leg_w=30, arm_w=32, skirt=96, skirt_col=PAPER))
+                             puttee=SKIN, leg_w=30, arm_w=32, skirt=96, skirt_col=PAPER, pattern="sprig"))
 
 
 # ----------------------------------------------------------------------------- WALTER (Dad)
@@ -137,7 +158,7 @@ def dad_rig():
     heads = {e: dad_head(e) for e in DAD_EXPR}
     heads["_"] = heads["smug"]
     return human(heads, dict(w=84, h=290, belly=10, top=PAPER, seed=3300, leg=190, arm=118, tunic=False, pants=UMBER,
-                             puttee=UMBER, leg_w=44, arm_w=38, suspenders=True))
+                             puttee=UMBER, leg_w=44, arm_w=38, suspenders=True, pattern="pinstripe"))
 
 
 # ----------------------------------------------------------------------------- EDITH (Mom)
@@ -180,7 +201,7 @@ def mom_rig():
     heads = {e: mom_head(e) for e in MOM_EXPR}
     heads["_"] = heads["worried"]
     r = human(heads, dict(w=92, h=250, belly=8, top=TEAL, seed=3500, leg=150, arm=106, tunic=False, pants=TEAL,
-                          puttee=UMBER, leg_w=42, arm_w=38, skirt=156, skirt_col=TEAL))
+                          puttee=UMBER, leg_w=42, arm_w=38, skirt=156, skirt_col=TEAL, pattern="floral"))
     return r
 
 
@@ -190,7 +211,9 @@ def shawl():
     return shape([(-110, -250), (0, -270), (112, -250), (124, -150), (60, -60), (0, -120), (-60, -60), (-126, -150)],
                  BRICK, seed=3510, w=5, shade=0.18, hi=0.08, tex="ticks", tex_n=10) + \
         "".join(ink([(x, -150 + abs(x) * 0.6), (x + 6, -110 + abs(x) * 0.5)], w=3, seed=3511 + i, color=tone(BRICK)[1])
-                for i, x in enumerate((-90, -50, 50, 90)))
+                for i, x in enumerate((-90, -50, 50, 90))) + \
+        "".join(ink([(x, -56 - abs(x) * 0.75 + (0 if abs(x) > 4 else -64)), (x + 2, -30 - abs(x) * 0.75 + (0 if abs(x) > 4 else -64))],
+                    w=2, seed=3520 + i, color=tone(BRICK)[1]) for i, x in enumerate(range(-120, 124, 12)))
 
 
 # ----------------------------------------------------------------------------- PIP
@@ -221,7 +244,7 @@ def pip_rig():
     heads = {e: pip_head(e) for e in PIP_EXPR}
     heads["_"] = heads["calm"]
     return human(heads, dict(w=64, h=150, belly=8, top=OCHRE, seed=3700, leg=80, arm=70, tunic=False, pants=OCHRE,
-                             puttee=OCHRE, leg_w=30, arm_w=28))
+                             puttee=OCHRE, leg_w=30, arm_w=28, pattern="stripes"))
 
 
 @lru_cache(None)
@@ -290,3 +313,55 @@ def pointing_hand():
 
 def C_tube(a, b, w0, w1, seed):
     return tube(a, b, w0, w1, SKIN, seed, wline=3.5)
+
+
+@lru_cache(None)
+def june_profile(expr="peer"):
+    """June in profile facing right (for the keyhole shots). Origin = base of neck."""
+    o = []
+    # braid hanging down her back
+    for k in range(5):
+        o.append(shape(ellipse_pts(-96 - k * 3, -40 + k * 34, 22, 20, n=9), HAIR, seed=3950 + k, w=3.5, shade=0.2, hi=0.1))
+        o.append(ink([(-110 - k * 3, -48 + k * 34), (-96 - k * 3, -34 + k * 34), (-82 - k * 3, -44 + k * 34)], w=1.8,
+                     seed=3960 + k, color="#2E2018"))
+    o.append(shape([(-112, 120), (-80, 116), (-70, 140), (-96, 136), (-118, 146)], BRICK, seed=3970, w=3, shade=0.2,
+                   hi=0.15))
+    # neck + nightgown shoulder
+    o.append(shape([(-40, -20), (40, -24), (50, 40), (-50, 44)], SKIN, seed=3971, w=4, shade=0.2, hi=0.08))
+    o.append(shape([(-150, 30), (-40, 10), (60, 20), (110, 60), (120, 220), (-160, 230)], PAPER, seed=3972, w=4.5,
+                   shade=0.16, hi=0.06, tex="ticks", tex_n=6))
+    for k in range(7):
+        x = -40 + k * 16
+        o.append(ink([(x - 8, 24 + k * 2), (x, 34 + k * 2), (x + 8, 26 + k * 2)], w=1.6, seed=3975 + k,
+                     color=tone(PAPER)[1]))
+    # head in profile
+    hp = [(-104, -150), (-60, -222), (10, -244), (70, -214), (96, -160), (98, -134), (126, -96), (122, -84), (104, -78),
+          (108, -62), (100, -50), (104, -40), (94, -26), (60, -6), (10, 4), (-40, -6), (-86, -50), (-110, -100)]
+    o.append(shape(hp, SKIN, seed=3980, w=5.5, shade=0.12, hi=0.07, tex="dots", tex_n=8))
+    o.append(shape(ellipse_pts(-22, -112, 22, 30, n=10), SKIN, seed=3981, w=3.5, shade=0.25, hi=0.05))   # ear
+    o.append(ink([(-26, -124), (-16, -110), (-28, -98)], w=2.2, seed=3982))
+    o.append("".join(dot(40 + np.cos(k * 1.7) * 22, -84 + np.sin(k * 2.3) * 9, 2.6, tone(SKIN)[1]) for k in range(7)))
+    o.append("".join(dot(52 + k * 5, -76 + k * 3, 3, "#C9876A") for k in range(4)))
+    # hair cap with fringe and strands
+    o.append(shape([(-112, -96), (-108, -190), (-50, -246), (20, -256), (80, -222), (98, -176), (60, -196), (20, -184),
+                    (-10, -196), (-40, -170), (-80, -150)], HAIR, seed=3985, w=5, shade=0.18, hi=0.12, tex="ticks",
+                   tex_n=8))
+    for k in range(6):
+        o.append(ink([(-90 + k * 22, -230 + k * 4), (-80 + k * 24, -200 + k * 2), (-70 + k * 26, -170 + k * 4)], w=1.8,
+                     seed=3990 + k, color="#2E2018", taper=(0.3, 0.6)))
+    # side-view eye: narrowed, peering right; lashes; brow
+    narrow = expr == "peer"
+    eye_pts = [(54, -132), (68, -142), (84, -136), (88, -128), (70, -122)]
+    o.append(shape(eye_pts, PAPER, seed=3995, w=2.6, shade=0.1, hi=0))
+    o.append(dot(80, -131, 5.5, INK))
+    o.append(dot(78, -133, 1.6, PAPER))
+    o.append(shape([(50, -150), (92, -146), (90, -134 if narrow else -140), (54, -136 if narrow else -142)], SKIN,
+                   seed=3996, w=0, outline=False, shade=0.3, hi=0))
+    o.append(ink([(52, -136 if narrow else -142), (70, -146 if not narrow else -140), (90, -134 if narrow else -140)], w=4,
+                 seed=3997))
+    for k in range(3):
+        o.append(ink([(62 + k * 9, -140), (64 + k * 10, -150)], w=1.8, seed=3998 + k, taper=(0.2, 0.8)))
+    o.append(shape([(46, -166), (70, -176), (94, -168), (90, -160), (68, -166), (48, -158)], HAIR, seed=4001, w=2.6,
+                   shade=0.2, hi=0.1))
+    o.append(ink([(104, -60), (96, -56), (102, -52)], w=2.4, seed=4002))   # lips
+    return "".join(o)

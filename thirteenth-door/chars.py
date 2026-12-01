@@ -37,17 +37,55 @@ def tube(p0, p1, w0, w1, fill, seed, wline=4.5, bend=0.0, shade=0.18, tex=None):
 
 # =================================================================== HUMANS
 def mitten(seed, fill=SKIN, open_=False):
-    pts = [(-16, -6), (0, -14), (18, -10), (26, 4), (22, 22), (6, 30), (-12, 24), (-20, 8)]
-    s = shape(pts, fill, seed=seed, w=4, shade=0.18, hi=0.06)
-    thumb = shape([(-14, -4), (-28, -10), (-30, 2), (-18, 8)], fill, seed=seed + 1, w=3.5, shade=0.15, hi=0)
-    knuck = ink([(4, 4), (14, 8)], w=2.4, seed=seed + 2) + ink([(2, 14), (12, 18)], w=2.2, seed=seed + 3)
-    return thumb + s + knuck
+    """a hand with real fingers (arm hangs along +y; fingers point down)"""
+    palm = [(-17, -8), (0, -13), (17, -8), (19, 12), (14, 24), (-14, 24), (-19, 10)]
+    o = []
+    th = tube((-14, 0), (-28, 18), 11, 8, fill, seed + 1, wline=2.4, shade=0.15)
+    o.append(th)
+    o.append(shape(palm, fill, seed=seed, w=3, shade=0.18, hi=0.08))
+    for k, x in enumerate((-11, -3.5, 4, 11.5)):
+        L = (14, 18, 17, 12)[k]
+        o.append(tube((x, 20), (x + (k - 1.5) * 1.2, 20 + L), 7.2, 6, fill, seed + 2 + k, wline=2.0, shade=0.15))
+    o.append(ink([(-12, 8), (10, 6)], w=1.4, seed=seed + 9, taper=(0.3, 0.3)))
+    return "".join(o)
 
 
 def boot(seed):
     pts = [(-22, -10), (20, -12), (26, 8), (58, 14), (64, 30), (-24, 32)]
     return shape(pts, UMBER, seed=seed, w=4.5, shade=0.2, hi=0.08) + \
         ink([(-22, 30), (64, 30)], w=3, seed=seed + 4)
+
+
+def pattern_in(pts, kind, seed):
+    """fabric pattern clipped to a body shape: pinstripes, small florals or checks"""
+    from shapely.geometry import Polygon, LineString, Point
+    from ink import catmull
+    P = Polygon(catmull(pts, closed=True)).buffer(-4)
+    minx, miny, maxx, maxy = P.bounds
+    o = []
+    rng = np.random.default_rng(seed)
+    if kind == "pinstripe":
+        for x in np.arange(minx, maxx, 22):
+            seg = P.intersection(LineString([(x, miny), (x + 6, maxy)]))
+            for gg in (seg.geoms if hasattr(seg, "geoms") else [seg]):
+                if gg.length > 10:
+                    c = list(gg.coords)
+                    o.append(ink(c, w=1.6, seed=int(seed + x), color="#8C7F66", taper=(0.02, 0.02), wobble=0.3))
+    elif kind in ("floral", "sprig"):
+        for y in np.arange(miny, maxy, 34):
+            for x in np.arange(minx + (17 if int(y / 34) % 2 else 0), maxx, 34):
+                if P.contains(Point(x, y)):
+                    col = "#A8473A" if kind == "floral" else "#71906A"
+                    o.append(dot(x, y, 3.4, col) + dot(x + 5, y - 4, 2.2, col) + dot(x - 5, y - 3, 2.2, col))
+                    o.append(dot(x, y + 6, 1.6, "#34492F"))
+    elif kind == "stripes":
+        for y in np.arange(miny, maxy, 26):
+            seg = P.intersection(LineString([(minx, y), (maxx, y + 4)]))
+            for gg in (seg.geoms if hasattr(seg, "geoms") else [seg]):
+                if gg.length > 10:
+                    o.append(ink(list(gg.coords), w=5, seed=int(seed + y), color="#946222", taper=(0.02, 0.02),
+                                 wobble=0.3))
+    return "".join(o)
 
 
 def human(head_parts, body):
@@ -117,6 +155,11 @@ def human(head_parts, body):
         for k in range(3):
             x = -W * 0.5 + k * W * 0.5
             t.append(ink([(x, H * 0.05), (x * 1.25, sk * 0.9)], w=2.4, seed=seed + 98 + k))
+    if body.get("pattern"):
+        t.insert(1, pattern_in(tp, body["pattern"], seed))
+    for k, (x0, x1) in enumerate(((-0.55, -0.35), (0.3, 0.45), (-0.1, 0.05))):   # fabric folds
+        t.append(ink([(W * x0, -H * 0.92), (W * (x0 + x1) / 2 + 6, -H * 0.55), (W * x1, -H * 0.22)], w=2.2,
+                     seed=seed + 120 + k, taper=(0.4, 0.5), color=tone(top)[1] if top != INK else INK))
     torso_svg = "".join(t)
 
     # legs (pivot at hip joint)

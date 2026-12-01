@@ -14,6 +14,16 @@ from shapely.geometry import Polygon, Point, MultiPolygon, LineString
 from shapely import affinity
 from palette import INK, tone
 
+_default_rng = np.random.default_rng
+
+
+def _safe_rng(seed=None):
+    """seeds are often derived from coordinates; fold negatives so every seed is valid and stable"""
+    return _default_rng(None if seed is None else abs(int(seed)) % (2 ** 32))
+
+
+np.random.default_rng = _safe_rng
+
 LIGHT = np.array([-0.62, -0.78])  # light comes from upper-left on every set
 MISREG = (2.2, 1.6)               # paint-to-line offset in drawing units
 
