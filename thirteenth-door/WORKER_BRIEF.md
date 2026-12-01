@@ -8,7 +8,8 @@ before speed.** The look is approved and locked; do not invent a new style.
 ## 0. Setup (once)
 ```bash
 cd thirteenth-door
-apt-get install -y librsvg2-bin >/dev/null 2>&1 || (apt-get update >/dev/null && apt-get install -y librsvg2-bin)
+apt-get install -y librsvg2-bin >/dev/null 2>&1 || (apt-get update >/dev/null && apt-get install -y librsvg2-bin) \
+  || { cp tools/rsvg-convert /usr/local/bin/ && chmod +x /usr/local/bin/rsvg-convert; }   # mirror down: ctypes stand-in
 pip install -q shapely scipy
 mkdir -p ~/.fonts && cp fonts/*.ttf ../vibe-editing-carousels/assets/fonts/*.ttf ~/.fonts/ && fc-cache -f
 ```
