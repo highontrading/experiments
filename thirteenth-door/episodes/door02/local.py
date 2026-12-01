@@ -918,26 +918,16 @@ def table_front(x, y, t, sheet=0.0):
     return g("".join(o), x, y)
 
 
-# ---------------------------------------------------------------- fallback kitchen (until sets_shared.kitchen exists)
-@lru_cache(None)
-def _kitchen_static():
-    o = [D.cornice(260), D.wallpaper(X0, 260, X1, 1000, seed=21, stains=True), D.wainscot(1000, 380, seed=9)]
-    o.append(D.floor(1380, 2100, 540, seed=17))
-    o.append(g(D.curtained_window(300, 420, night=False, seed=5), 560, 900, 0, 1.0))
-    o.append(shape([(1180, 1500), (1180, 1000), (1460, 1000), (1460, 1500)], IRON, seed=26300, w=5, shade=0.2, hi=0.12,
-                   hi_col="#5A6658", smooth=False))      # the iron stove
-    o.append(shape([(1300, 1000), (1340, 1000), (1340, 300), (1300, 300)], IRON, seed=26301, w=4, shade=0.2, hi=0.1,
-                   smooth=False))
-    o.append(shape([(-120, 600), (240, 600), (240, 624), (-120, 624)], D.WOOD2, seed=26302, w=3, shade=0.25, hi=0.2,
-                   smooth=False))       # shelf of jars
-    for k, (x, c) in enumerate(((-80, OCHRE), (0, TEAL), (80, BRICK), (170, "#C9BD9C"))):
-        o.append(shape([(x - 26, 600), (x + 26, 600), (x + 22, 520), (x - 22, 520)], c, seed=26310 + k, w=2.6, shade=0.2,
-                       hi=0.25))
-    o.append(D.cobweb(X1 - 800, 260, 140, "tr", 26320))
-    return "".join(o)
-
-
-def kitchen_fallback(t):
-    return _kitchen_static() + "".join(
-        D.poly([(x, 700), (x + w, 700), (x + w + 500, 2100), (x + 500, 2100)], "#F7EFDC", 0.14)
-        for x, w in ((420, 120), (580, 110))) + D.dust_motes(t, 300, 700, 1100, 1900, 30, 9)
+def sheet_on_table(u, x, y):
+    """the blueprint lying spread on the kitchen table, seen at a low angle; u = how far it is unrolled"""
+    w = 300 * u
+    o = [shape([(-w, 6), (w, 6), (w * 0.88, -60), (-w * 0.88, -60)], BP, seed=26200, w=2.4, shade=0.1, hi=0.1,
+               hi_col=BP_HI, smooth=False)]
+    if u < 1:   # the rolled part
+        o.append(shape(ellipse_pts(w + 6, -26, 14, 34, n=10), BP_DK, seed=26205, w=2.4, shade=0.2, hi=0.1))
+    for k in range(int(7 * u)):
+        o.append(D.thin([(-w * 0.7 + k * 50, -50), (-w * 0.6 + k * 56, -6)], 1.4, PAPER, 26210 + k, op=0.8))
+    if u > 0.5:
+        o.append(D.thin([(-w * 0.6, -30), (w * 0.6, -32)], 1.4, PAPER, 26220, op=0.8))
+        o.append(D.thin([(w * 0.3, -54), (w * 0.32, -2)], 2.4, PAPER, 26221, op=0.9))
+    return g("".join(o), x, y)

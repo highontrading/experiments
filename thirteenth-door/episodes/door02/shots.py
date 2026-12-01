@@ -4,10 +4,9 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shotkit import *
 import local as L
-try:
-    import sets_shared as SS
-except Exception:       # the shared kitchen arrives from the director
-    SS = None
+import sets_shared as SS
+import cast_extra as X
+X.register()
 
 A = epi.at
 E = epi.end
@@ -15,9 +14,15 @@ NIGHT = (0.5, 0.32)
 
 
 def kitchen(t):
-    if SS is not None and hasattr(SS, "kitchen"):
-        return SS.kitchen(t)
-    return L.kitchen_fallback(t)
+    return SS.kitchen(t)
+
+
+def table_fg(sheet=0.0):
+    """the shared kitchen table redrawn in front of the people sitting behind it, plus the spread blueprint"""
+    o = [g(SS.kitchen_table(), 440, 1730, 0, 1.28)]
+    if sheet > 0:
+        o.append(L.sheet_on_table(sheet, 440, 1300))
+    return "".join(o)
 
 
 def june_candle(t, x, feet, s, expr, extra_pose=None, walk_amp=0, flip=False):
@@ -55,7 +60,7 @@ def s01_recap(t):
     o.append(svg)
     o.append(FX(P.darkness([(540, 1150, 520), (230, 1500, 320)], op=NIGHT) + P.glow(540, 1100, 360, L.GREEN_LIGHT, 0.25)))
     o.append(previously(t))
-    return "".join(o), cam(t, 2.8, 1.0, 1.1, (440, 1260), (480, 1200), drift=0.5)
+    return "".join(o), cam(t, 2.8, 1.0, 1.1, (440, 1300), (480, 1250), drift=0.5)
 
 
 # ============================================================ 02 the room behind the door
@@ -125,7 +130,7 @@ def s07_never(t):
     parts, flame, _ = june_candle(t, 560, 1960, 1.6, "sad" if False else "scared")
     o += parts
     o.append(FX(P.darkness([candle_light(t, *flame, 520)], op=NIGHT) + P.glow(flame[0], flame[1] + 100, 220, OCHRE, 0.12)))
-    return "".join(o), cam(t, 2.6, 1.25, 1.35, (560, 1100), (560, 1060), drift=0.4)
+    return "".join(o), cam(t, 2.6, 1.25, 1.35, (560, 1180), (560, 1140), drift=0.4)
 
 
 # ============================================================ 08 and a wardrobe, standing open
@@ -225,7 +230,7 @@ def s15_tape(t):
     o.append(hand_over(pose, "f", *mark, s, flip=True))
     for k in range(int(min(5, t / 0.4))):   # tick marks on the door frame
         o.append(D.thin([(728, 1080 + k * 40), (760, 1080 + k * 40)], 3, INK, 25200 + k))
-    return "".join(o), cam(t, 2.2, 1.35, 1.45, (740, 1150), (760, 1120))
+    return "".join(o), cam(t, 2.2, 1.35, 1.45, (740, 1220), (760, 1190))
 
 
 # ============================================================ 16 and drew it all. every wall.
@@ -241,51 +246,63 @@ def s16_walls(t):
 
 # ============================================================ 17 every window. every room.
 @shot(A("Every window"), A("At breakfast"))
-def s17_rooms(t):
-    o = [BG(L.device_bg(t))]
-    p = 0.42 + 0.58 * ease(min(1, t / 1.6))
-    lab = max(0, min(1, (t - 1.0) / 1.2))
-    o.append(g(L.bp_sheet() + L.bp_plan(p, lab, 0), 520, 980, -2))
-    tip = L.plan_tip(p) if t < 1.6 else (60 + 100 * lab, -260 + 400 * lab)
-    o.append(g(g(L.pencil(), tip[0], tip[1], -35, 1.3), 520, 980, -2))
-    return "".join(o), cam(t, 2.7, 1.15, 0.98, (500, 880), (520, 960))
+def s17_watch(t):
+    """June watches from the nursery doorway as Dad measures the hall window by window"""
+    o = [BG(S2.hall(t + 6, night=False))]
+    o.append(g(P.the_door(), 540, 1450))
+    s, x, feet = 0.8, 900, 1720
+    hip = feet - (190 + 32) * s
+    a, b = (760, lerp(1020, 1180, ease(min(1, t / 2.0)))), (760, 860)
+    pose = hold("dad", x, hip, s, {"f": a, "b": b}, flip=True)
+    pose.update({"head": 8})
+    svg, _ = stand("dad", pose, "stern", x, feet, s, t=t, flip=True)
+    o.append(svg)
+    o.append(L.tape_strip(b, a))
+    o.append(g(L.tape_measure(0), *b, 0, 0.4))
+    o.append(hand_over(pose, "f", *a, s, flip=True) + hand_over(pose, "b", *b, s, flip=True, seed=1))
+    # June in the foreground, half behind the door jamb, watching
+    o.append(L.jambs().split("</path>")[0] if False else "")
+    svg, _ = stand("june", {"arm_f": -70, "fore_f": -40, "arm_b": 10, "head": 6}, "curious", 180, 1960, 1.35, t=t)
+    o.append(svg)
+    o.append(shape([(-300, -200), (60, -200), (40, 2600), (-300, 2600)], "#1A120C", seed=20800, w=6, shade=0.1, hi=0.06,
+                   smooth=False))
+    return "".join(o), cam(t, 2.7, 1.0, 1.06, (520, 1140), (540, 1120))
 
 
-# ============================================================ 18 at breakfast, he was very quiet
 @shot(A("At breakfast"), A("He spread"))
 def s18_breakfast(t):
     o = [BG(kitchen(t))]
-    svg, _ = stand("mom", {"arm_f": -40, "fore_f": -60, "head": 4}, "worried", 210, 1700, 0.8, t=t, seed=1,
+    svg, _ = stand("mom", {"arm_f": -40, "fore_f": -60, "head": 4}, "worried", 160, 1700, 0.8, t=t, seed=1,
                    extra=K.shawl())
     o.append(svg)
-    svg, _ = stand("dad", {"arm_f": -20, "fore_f": -70, "arm_b": 10, "head": -10}, "worried", 560, 1760, 0.85, t=t,
+    svg, _ = stand("dad", {"arm_f": -20, "fore_f": -70, "arm_b": 10, "head": -10}, "worried", 440, 1690, 0.82, t=t,
                    seed=2)
     o.append(svg)
-    svg, _ = stand("pip", {"arm_f": -50, "fore_f": -60}, "calm", 860, 1700, 0.75, t=t, seed=3,
+    svg, _ = stand("pip", {"arm_f": -50, "fore_f": -60}, "calm", 690, 1660, 0.75, t=t, seed=3,
                    extra=g(K.teddy(), 60, -60, 0, 0.9))
     o.append(svg)
-    o.append(L.table_front(540, 1560, t))
-    return "".join(o), cam(t, 2.7, 0.98, 1.06, (540, 1220), (540, 1200))
+    o.append(table_fg())
+    o.append(FX(SS.kitchen_fx(t)))
+    return "".join(o), cam(t, 2.7, 1.0, 1.08, (440, 1120), (440, 1100))
 
 
-# ============================================================ 19 he spread his drawings across the table
 @shot(A("He spread"), A("and tapped"))
 def s19_spread(t):
     o = [BG(kitchen(t + 2))]
-    s, x, feet = 1.0, 560, 1900
+    s, x, feet = 0.95, 440, 1760
     hip = feet - (190 + 32) * s
     u = ease(min(1, t / 1.4))
-    lh, rh = (560 - 260 * u, 1520), (560 + 260 * u, 1520)
+    lh, rh = (440 - 250 * u - 30, 1290), (440 + 250 * u + 30, 1290)
     pose = hold("dad", x, hip, s, {"f": rh, "b": lh})
     pose.update({"head": 10})
     svg, _ = stand("dad", pose, "worried", x, feet, s, t=t)
     o.append(svg)
-    o.append(L.table_front(540, 1560, t, sheet=u))
+    o.append(table_fg(max(0.15, u)))
     o.append(hand_over(pose, "f", *rh, s) + hand_over(pose, "b", *lh, s, seed=1))
-    return "".join(o), cam(t, 2.3, 1.0, 1.1, (560, 1250), (560, 1230))
+    o.append(FX(SS.kitchen_fx(t)))
+    return "".join(o), cam(t, 2.3, 1.05, 1.12, (440, 1100), (440, 1080))
 
 
-# ============================================================ 20 and tapped the upstairs hall
 def tap_hand(t, x, y, taps=()):
     lift = sum(np.exp(-max(0, t - k) * 10) * (t > k) for k in taps)
     return g(K.pointing_hand(), x - 168, y - 26 * (1 - lift) - 20 * lift + 26, -12, 1.3)
@@ -303,15 +320,21 @@ def s20_tap(t):
 # ============================================================ 21 "here's our wall," he said
 @shot(A("Here's our wall"), A("And here's the"))
 def s21_wall(t):
-    o = [BG(L.device_bg(t + 2))]
-    glow = 0.5 + 0.5 * np.sin(t * 6)
-    o.append(g(L.bp_sheet() + L.bp_plan(1, 1, 1) + L.bp_wall(glow), 520, 980, -2))
-    hy = lerp(980 - 300, 980 + 200, ease(min(1, t / 1.8)))
-    o.append(L.dad_arm(tap_hand(t, 520 + 150, hy), 520 + 150, hy))
-    return "".join(o), cam(t, 2.1, 1.35, 1.35, (600, 980), (620, 1000))
+    """Dad at the table, very quiet, his finger on the plan"""
+    o = [BG(kitchen(t + 3))]
+    s, x, feet = 1.45, 470, 2060
+    hip = feet - (190 + 32) * s
+    tip = (300 + 30 * np.sin(t * 1.5), 1330)
+    pose = hold("dad", x, hip, s, {"f": tip})
+    pose.update({"arm_b": 10, "fore_b": -20, "head": 8})
+    svg, _ = stand("dad", pose, "worried", x, feet, s, t=t)
+    o.append(svg)
+    o.append(table_fg(1.0))
+    o.append(hand_over(pose, "f", *tip, s))
+    o.append(FX(SS.kitchen_fx(t)))
+    return "".join(o), cam(t, 2.1, 1.35, 1.45, (450, 1050), (460, 1030), drift=0.4)
 
 
-# ============================================================ 22 "and here's the field outside it"
 @shot(A("And here's the"), A("There was no"))
 def s22_field(t):
     o = [BG(L.device_bg(t + 3))]
@@ -339,27 +362,36 @@ def s23_nospace(t):
 def s24_inch(t):
     o = [BG(kitchen(t + 4))]
     svg, _ = stand("mom", {"arm_f": -60, "fore_f": -90, "arm_b": -40, "fore_b": -80, "head": -14 * ease(min(1, t / 0.8))},
-                   "hiding" if t > 0.6 else "worried", 330, 1820, 1.05, t=t, seed=1, extra=K.shawl(), flip=True)
+                   "hiding" if t > 0.6 else "worried", 200, 1700, 0.9, t=t, seed=1, extra=K.shawl(), flip=True)
     o.append(svg)
-    svg, _ = stand("june", {"arm_f": -40, "fore_f": -30, "head": -4}, "scared", 800, 1900, 1.15, t=t, seed=4)
+    svg, _ = stand("june", {"arm_f": -40, "fore_f": -30, "head": -4}, "scared", 620, 1640, 0.95, t=t, seed=4)
     o.append(svg)
-    o.append(L.table_front(540, 1760, t, sheet=1.0))
-    return "".join(o), cam(t, 2.6, 1.1, 1.2, (560, 1140), (560, 1110))
+    o.append(table_fg(1.0))
+    o.append(FX(SS.kitchen_fx(t)))
+    return "".join(o), cam(t, 2.6, 1.2, 1.3, (420, 1060), (420, 1040))
 
 
-# ============================================================ 25 by every rule of every blueprint ever drawn
 @shot(A("By every rule"), A("the room behind"))
 def s25_rule(t):
-    o = [BG(L.device_bg(t + 5))]
-    p = ease(min(1, t / 3.0))
-    o.append(g(L.bp_sheet(title="EAST ELEVATION", sheet="2", seed=1) + L.bp_elevation(p, 0, 0, min(1, t / 2)), 540, 960,
-               1.5))
-    tip = L.elev_tip(p)
-    o.append(g(g(L.pencil(), tip[0], tip[1], -35, 1.3), 540, 960, 1.5))
-    return "".join(o), cam(t, 3.5, 1.0, 1.06, (540, 960), (520, 940))
+    """Dad draws it again, side-on this time, June at his elbow"""
+    o = [BG(kitchen(t + 5))]
+    s, x, feet = 0.95, 360, 1760
+    hip = feet - (190 + 32) * s
+    tip = (500 + 60 * np.sin(t * 3), 1300 + 8 * np.sin(t * 7))
+    pose = hold("dad", x, hip, s, {"f": tip})
+    pose.update({"arm_b": 10, "fore_b": -30, "head": 10})
+    svg, _ = stand("dad", pose, "stern", x, feet, s, t=t)
+    o.append(svg)
+    svg, _ = stand("june", {"arm_f": -60, "fore_f": -50, "head": 10}, "curious", 700, 1700, 0.8, t=t, seed=4,
+                   flip=True)
+    o.append(svg)
+    o.append(table_fg(1.0))
+    o.append(g(L.pencil(110), *tip, -60, 0.9))
+    o.append(hand_over(pose, "f", *tip, s))
+    o.append(FX(SS.kitchen_fx(t)))
+    return "".join(o), cam(t, 3.4, 1.12, 1.2, (480, 1100), (490, 1080))
 
 
-# ============================================================ 26 the room behind the door was hanging in the open air
 @shot(A("the room behind"), A("twelve feet"))
 def s26_hanging(t):
     o = [BG(L.device_bg(t + 8))]
@@ -457,6 +489,7 @@ def s32_hammer(t):
     shake = sum(np.exp(-max(0, t - h) * 16) * (t > h) for h in hits)
     o.append(place(C.person(K.june_rig(), {"arm_f": -40, "fore_f": -40, "arm_b": -30, "fore_b": -40,
                                            "head": -6 + 2 * shake}, "shock"), 440, 1700, 1.1))
+    add_face(462, 1374, 132)
     o.append(g(S2.quilt_detailed(0), 520, 1880, 0, 1.1))
     o.append(g(S2.nightstand(), 960, 1820, 0, 0.95))
     o.append(g(P.candle(t, 2), 930, 1550, 0, 0.75))
@@ -468,38 +501,43 @@ def s32_hammer(t):
 # ============================================================ 33 and when the sun came up...
 @shot(A("And when the"), A("there were two"))
 def s33_sunrise(t):
+    """dawn on the boarded door: the planks hold"""
     o = [BG(L.hall_two(t))]
-    p = ease(min(1, t / 2.0))
-    return "".join(o), cam(t, 2.0, 1.3, 1.3, (560, 1120), (620, 1120), drift=0.3)
+    return "".join(o), cam(t, 2.0, 1.25, 1.3, (540, 1100), (600, 1100), drift=0.3)
 
 
-# ============================================================ 34 there were two doors.
-@shot(A("there were two"), E("two doors.") + 0.6)
-def s34_two(t):
-    o = [BG(L.hall_two(t + 2))]
-    p = ease(min(1, t / 2.2))
-    return "".join(o), (lerp(1.3, 0.72, p), lerp(620, 960, p), lerp(1120, 1180, p))
-
-
-# ============================================================ 35 the cliffhanger: the family before two doors
-@shot(E("two doors.") + 0.6, epi.T_TITLE)
-def s35_cliff(t):
-    o = [BG(L.hall_two(t + 5))]
-    svg, _ = stand("dad", {"arm_f": -10, "arm_b": 10, "head": 4}, "shock", 560, 1880, 0.95, t=t, seed=2)
-    o.append(svg)
+def family_two(t):
+    o = []
     svg, _ = stand("mom", {"arm_f": -60, "fore_f": -100, "arm_b": -60, "fore_b": -100}, "scared", 330, 1860, 0.85, t=t,
                    seed=1, extra=K.shawl())
     o.append(svg)
-    svg, _ = stand("june", {"arm_f": -30, "fore_f": -20, "arm_b": 10, "head": -6}, "shock", 1140, 1980, 1.05, t=t, seed=4,
-                   flip=True)
+    svg, _ = stand("dad", {"arm_f": -10, "arm_b": 10, "head": 4}, "shock", 560, 1880, 0.95, t=t, seed=2)
     o.append(svg)
-    svg, _ = stand("pip", {"arm_f": -50, "fore_f": -60}, "scared", 1300, 1960, 0.8, t=t, seed=3,
+    svg, _ = stand("pip", {"arm_f": -50, "fore_f": -60}, "scared", 760, 1900, 0.8, t=t, seed=3,
                    extra=g(K.teddy(), 60, -60, 0, 0.9))
     o.append(svg)
-    return "".join(o), cam(t, 3.0, 0.7, 0.76, (960, 1260), (980, 1230), drift=0.4)
+    svg, _ = stand("june", {"arm_f": -30, "fore_f": -20, "arm_b": 10, "head": 6}, "shock", 980, 1980, 1.0, t=t, seed=4)
+    o.append(svg)
+    return o
 
 
-# ============================================================ end card
+@shot(A("there were two"), E("two doors.") + 0.6)
+def s34_two(t):
+    """both doors at once: the boarded one, and beside the clock a new one, pristine, no handle, a keyhole"""
+    o = [BG(L.hall_two(t + 2))]
+    o += family_two(t)
+    return "".join(o), cam(t, 2.6, 0.66, 0.7, (930, 1240), (940, 1230), drift=0.3)
+
+
+@shot(E("two doors.") + 0.6, epi.T_TITLE)
+def s35_cliff(t):
+    """the slow push from the family to the new door, held"""
+    o = [BG(L.hall_two(t + 5))]
+    o += family_two(t + 2.6)
+    p = ease(min(1, t / 2.4))
+    return "".join(o), (lerp(0.7, 1.0, p), lerp(940, 1330, p) + 3 * np.sin(t), lerp(1230, 1080, p))
+
+
 @shot(epi.T_TITLE, epi.DUR)
 def end_card02(t):
     return end_card(t, epi.NUMBER, epi.cfg.TITLE, epi.cfg.END_NEXT, epi.cfg.END_QUESTION), \
