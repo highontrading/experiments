@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Art Style Reel</title>
+<style>
+  @font-face { font-family: "Archivo Expanded"; font-weight: 600; src: url("../vibe-editing-carousels/assets/fonts/Archivo-Expanded-600.ttf"); }
+  @font-face { font-family: "Archivo Expanded"; font-weight: 800; src: url("../vibe-editing-carousels/assets/fonts/Archivo-Expanded-800.ttf"); }
+  @font-face { font-family: "Caveat"; font-weight: 600; src: url("../vibe-editing-carousels/assets/fonts/Caveat-600.ttf"); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+  // stage.html?style=stained-glass  loads lib/reel.js, then styles/<style>.js
+  const style = new URLSearchParams(location.search).get("style") || "stained-glass";
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("missing " + src)); document.body.appendChild(s); });
+  window.stageReady = load("lib/reel.js").then(() => load(`styles/${style}.js`)).then(() => window.REEL.start());
+</script>
+</body>
+</html>
