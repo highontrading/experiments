@@ -37,14 +37,14 @@ def esc(s):
 # =========================================================================== the nursery
 @lru_cache(None)
 def sampler():
-    """a child's cross-stitch sampler, ABC and initials: 'C.W. 1882' (the hidden clue). Origin = centre."""
+    """a child's cross-stitch sampler, ABC and name: "ELIZA 1871" (Silas Crowe's baby; the hidden clue). Origin = centre."""
     o = [shape([(-110, -90), (110, -90), (110, 90), (-110, 90)], D.WOOD2, seed=20100, w=3.5, shade=0.25, hi=0.15,
                hi_col=D.WOOD_HI, smooth=False),
          shape([(-94, -74), (94, -74), (94, 74), (-94, 74)], "#C9BD9C", seed=20101, w=2, shade=0.12, hi=0,
                smooth=False)]
     o.append(P.text("A B C D E F G", 0, -36, 22, BRICK, family="Liberation Serif", weight=700, spacing=1))
     o.append(P.text("H I J K L M N", 0, -10, 22, TEAL, family="Liberation Serif", weight=700, spacing=1))
-    o.append(P.text("C.W.  1882", 0, 30, 26, BRICK, family="Liberation Serif", weight=700, spacing=2))
+    o.append(P.text("ELIZA  1871", 0, 30, 26, BRICK, family="Liberation Serif", weight=700, spacing=2))
     for k in range(13):
         o.append(dot(-84 + k * 14, -60, 2.6, TEAL) + dot(-84 + k * 14, 60, 2.6, TEAL))
     o.append(D.thin([(0, -90), (-50, -130), (50, -130), (0, -90)], 1.4, INK, 20102))
