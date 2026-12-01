@@ -149,7 +149,7 @@ def s05_attic(t):
     pose = hold("june", x, hip, s, {"f": (x - 60, hip - 30)}, flip=True)
     o.append(person("june", pose, "awe" if lift > 0.5 else "curious", x, hip, s, flip=True, t=t))
     o.append(g(P.candle(t, 4), x - 60, hip - 10, 0, 0.45))
-    o.append(FX(P.darkness([(540, 620, 300), candle_light(t, x - 60, hip - 80, 520)], op=(0.5, 0.32))))
+    o.append(FX(P.darkness([(540, 760, 300), candle_light(t, x - 60, hip - 80, 520)], op=(0.5, 0.32))))
     return "".join(o), cam(t, 2.6, 0.9, 0.98, (540, 1250), (560, 1300))
 
 
@@ -168,7 +168,7 @@ def s06_box(t):
         o.append(g(L.wax_cylinder(t * 0.2, 90, 70, seed=4), hx, hy + 10, 80, 1.0))
         o.append(hand_over(pose, "f", hx, hy, s, flip=True, seed=6))
     o.append(g(P.candle(t, 5), 200, 1760, 0, 0.8))
-    o.append(FX(P.darkness([candle_light(t, 200, 1600, 600), (540, 620, 300)], op=(0.5, 0.32)) +
+    o.append(FX(P.darkness([candle_light(t, 200, 1600, 600), (540, 760, 300)], op=(0.5, 0.32)) +
                 P.glow(200, 1600, 300, "#EDB65C", 0.12)))
     return "".join(o), cam(t, 2.9, 1.1, 1.22, (560, 1400), (620, 1370))
 
@@ -210,7 +210,7 @@ def s09_morning(t):
     o.append(stand("june", {"arm_f": -110, "fore_f": -40, "head": -6}, "curious", 880, 1860, 0.78, flip=True, t=t, seed=1)[0])
     o.append(stand("pip", {"arm_f": -40, "fore_f": -70}, "secret", 1040, 1880, 0.6, flip=True, t=t, seed=2,
                    extra=g(K.teddy(), 60, -60, 0, 0.9))[0])
-    return "".join(o), cam(t, 3.0, 0.95, 1.05, (640, 1300), (640, 1260))
+    return "".join(o), cam(t, 3.0, 0.95, 1.05, (640, 1390), (640, 1360))
 
 
 # ======================================================================== 10-11 DEVICE: static, hammering, a voice
@@ -243,102 +243,106 @@ def s13_its_dad(t):
     o = [L.device(T, amp, t * 0.9 + 0.6)]
     # his face, faint in the brass of the reproducer
     o.append(ghost(C.person(K.dad_rig(), {}, "worried"), 0.25, fid="dface").replace("<g filter", '<g transform="translate(690,560) scale(0.5)"><g filter', 1) + "</g>")
+    add_face(700, 363, 68)
     return "".join(o), cam(t, 2.0, 1.25, 1.35, (620, 800), (630, 760))
 
 
 # ======================================================================== 14 don't answer me. don't open anything.
+def cstand(who, pose, e, Z, Xl, t=0, flip=False, seed=0, mult=1.0, extra=""):
+    """stand someone in the shared corridor at depth Z / lateral Xl"""
+    x, feet, s = SS.corridor_place(Z, Xl)
+    return stand(who, pose, e, x, feet, s * mult, flip=flip, t=t, seed=seed, extra=extra)
+
+
 @shot(A("Don't answer me"), A("The doors don't"))
 def s14_dad_speaks(t):
-    o = [BG(corridor(t))]
-    x, hip, s = 560, 1640, 1.2
-    lx, ly = 330, 1210 + 5 * np.sin(t * 2)
+    o = [BG(SS.corridor(t))]
+    x, feet, s = SS.corridor_place(-380, 40)
+    hip = feet - (190 + 32) * s
+    lx, ly = x - 260, hip - 40 + 5 * np.sin(t * 2)
     pose = hold("dad", x, hip, s, {"f": (lx, ly)}, flip=True)
     pose["head"] = 4 * np.sin(t * 1.3)
     o.append(person("dad", pose, "worried" if t < 1.6 else "stern", x, hip, s, flip=True, t=t))
     o.append(g(L6.lantern(t, swing=4 * np.sin(t * 2)), lx, ly, 0, 0.9))
     o.append(hand_over(pose, "f", lx, ly + 8, s, flip=True, seed=1))
-    o.append(FX(P.darkness([candle_light(t, lx, ly + 220, 700)], op=(0.55, 0.38)) + P.glow(lx, ly + 220, 380, "#EDB65C", 0.16)))
-    return "".join(o), cam(t, 3.1, 1.1, 1.2, (540, 1000), (520, 960))
+    o.append(FX(P.darkness([candle_light(t, lx, ly + 220, 760)] + SS.corridor_lights(t), op=(0.55, 0.36)) +
+                P.glow(lx, ly + 220, 380, "#EDB65C", 0.16)))
+    return "".join(o), cam(t, 3.1, 1.0, 1.08, (540, 1020), (520, 990))
 
 
 # ======================================================================== 15 the doors all open onto the same corridor
 @shot(A("The doors don't"), A("and it goes"))
 def s15_corridor(t):
-    o = [BG(corridor(t))]
-    d = 1.0 + 0.5 * t
-    s = 0.9 / d
-    x, feet = 600, 1000 + 700 / d
+    o = [BG(SS.corridor(t))]
+    Z = 200 + 260 * t
+    x, feet, s = SS.corridor_place(Z, 60)
     o.append(stand("dad", walk(t * 6, 14, {"arm_f": -20, "fore_f": -60}), "worried", x, feet, s, flip=True, t=t)[0])
     lx, ly = x - 120 * s, feet - 380 * s
     o.append(g(L6.lantern(t, swing=6 * np.sin(t * 6)), lx, ly, 0, 0.7 * s))
-    o.append(FX(P.darkness([candle_light(t, lx, ly + 200 * s, 700 * s + 160), (540, 1700, 500)], op=(0.55, 0.36)) +
+    o.append(FX(P.darkness([candle_light(t, lx, ly + 200 * s, 700 * s + 140)] + SS.corridor_lights(t), op=(0.55, 0.36)) +
                 P.glow(lx, ly + 200 * s, 360 * s, "#EDB65C", 0.18)))
-    return "".join(o), cam(t, 4.3, 0.95, 1.1, (540, 1150), (560, 1050))
+    return "".join(o), cam(t, 4.3, 0.95, 1.08, (540, 1150), (550, 1060))
 
 
 # ======================================================================== 16 and it goes on forever
 @shot(A("and it goes"), A("There are other"))
 def s16_forever(t):
-    o = [BG(corridor(t))]
-    d = 4.0 + 0.6 * t
-    s = 0.9 / d
-    x, feet = 560, 1000 + 700 / d
+    o = [BG(SS.corridor(t))]
+    x, feet, s = SS.corridor_place(2600 + 300 * t, 40)
     o.append(stand("dad", walk(t * 6, 14), "worried", x, feet, s, flip=True, t=t)[0])
-    o.append(FX(P.darkness([(x, feet - 200 * s, 260 * s + 60), (540, 1900, 420)], op=(0.6, 0.42)) +
-                P.glow(x, feet - 200 * s, 120, "#EDB65C", 0.22)))
-    return "".join(o), cam(t, 2.2, 1.3, 1.6, (540, 1000), (545, 990))
+    o.append(FX(P.darkness([(x, feet - 200 * s, 260 * s + 50)] + SS.corridor_lights(t), op=(0.6, 0.42)) +
+                P.glow(x, feet - 200 * s, 90, "#EDB65C", 0.22)))
+    return "".join(o), cam(t, 2.2, 1.25, 1.55, (540, 1020), (542, 1010))
 
 
 # ======================================================================== 17-19 other people in here: families, children
-def ghosts(t, d0, gx, flip, seed, n=3, walkers=True):
+def ghosts(t, Z0, X0, flip, seed, n=3, walk_on=True, tint="bone", op=0.5):
+    """a lost family walking the corridor (returns ghosts for the FX layer)"""
     o = []
-    fam = [("dad", 0.95, "worried"), ("mom", 0.85, "sad"), ("june", 0.7, "scared"), ("pip", 0.6, "scared")][:n]
+    fam = [("dad", 1.0, "worried"), ("mom", 1.0, "sad"), ("june", 1.0, "scared"), ("pip", 1.0, "scared")][:n]
     for k, (who, ss, e) in enumerate(fam):
-        d = d0 + 0.05 * k
-        s = ss / d
-        feet = 1000 + 700 / d
-        x = gx + (k - (n - 1) / 2) * 150 / d
-        pose = walk(t * 4 + k, 10) if walkers else {}
-        svg, _ = stand(who, pose, e, x, feet, s, flip=flip, t=t, seed=seed + k,
+        x, feet, s = SS.corridor_place(Z0 + 30 * k, X0 + (k - (n - 1) / 2) * 150)
+        pose = walk(t * 4 + k, 10) if walk_on else {}
+        svg, _ = stand(who, pose, e, x, feet, s * ss, flip=flip, t=t, seed=seed + k,
                        extra=K.shawl() if who == "mom" else "")
-        o.append(ghost(svg, 0.45, fid=f"g{seed}{k}"))
+        o.append(X.ghost(svg, op, fid=f"g{seed}{k}", tint=tint))
     return "".join(o)
 
 
 @shot(A("There are other"), A("Families"))
 def s17_others(t):
-    o = [BG(corridor(t))]
-    o.append(stand("dad", {"arm_f": -40, "fore_f": -80}, "shock", 820, 2000, 0.85, flip=True, t=t)[0])
-    o.append(ghosts(t, 3.0 - 0.3 * t, 470, True, 10, 3))
-    o.append(FX(P.darkness([(500, 1100, 380), (760, 1500, 420)], op=(0.55, 0.36)) + P.glow(470, 1150, 260, WHIS, 0.16)))
-    return "".join(o), cam(t, 1.7, 1.0, 1.08, (600, 1200), (580, 1160))
+    o = [BG(SS.corridor(t))]
+    o.append(cstand("dad", {"arm_f": -40, "fore_f": -80}, "shock", -350, 330, t=t, flip=True)[0])
+    gh = ghosts(t, 1500 - 200 * t, -120, True, 10, 3)
+    o.append(FX(P.darkness([(760, 1300, 420)] + SS.corridor_lights(t), op=(0.55, 0.36)) + gh))
+    return "".join(o), cam(t, 1.7, 1.0, 1.08, (580, 1080), (570, 1060))
 
 
 @shot(A("Families"), A("Some of them"))
 def s18_families(t):
-    o = [BG(corridor(t))]
-    o.append(ghosts(t, 1.6 - 0.15 * t, 540, True, 20, 4))
-    o.append(ghosts(t, 4.0, 380, False, 30, 3))
-    o.append(FX(P.darkness([(540, 1300, 520), (380, 1150, 240)], op=(0.55, 0.36)) + P.glow(540, 1300, 380, WHIS, 0.16)))
-    return "".join(o), cam(t, 2.2, 1.0, 1.1, (540, 1200), (540, 1160))
+    o = [BG(SS.corridor(t))]
+    gh = ghosts(t, 500 - 120 * t, 60, True, 20, 4) + ghosts(t, 2400, -260, False, 30, 3, tint="mould")
+    o.append(FX(P.darkness([(540, 1300, 520)] + SS.corridor_lights(t), op=(0.55, 0.36)) + P.glow(540, 1300, 380, WHIS, 0.12) + gh))
+    return "".join(o), cam(t, 2.2, 1.0, 1.1, (540, 1080), (540, 1050))
 
 
 @shot(A("Some of them"), A("The cylinder hissed"))
 def s19_fifty_years(t):
-    """low and close: lost children from another century walk hand in hand past us; far down the hall, Dad's lantern"""
-    o = [BG(corridor(t))]
-    d = 4.0
-    xd, fd = 560, 1000 + 700 / d
-    o.append(stand("dad", {"arm_f": -30, "fore_f": -60}, "worried", xd, fd, 0.9 / d, t=t)[0])
-    o.append(g(L6.lantern(t), xd + 30, fd - 100, 0, 0.15))
-    for k, (who, sc, dx) in enumerate((("june", 1.05, 0), ("pip", 0.9, 230), ("june", 0.95, 470))):
-        x = -260 + dx + 170 * t
+    """low and close: lost children walk hand in hand past us; far down the hall, Dad's lantern"""
+    o = [BG(SS.corridor(t))]
+    x, feet, s = SS.corridor_place(2200, 0)
+    o.append(stand("dad", {"arm_f": -30, "fore_f": -60}, "worried", x, feet, s, t=t)[0])
+    o.append(g(L6.lantern(t), x + 30, feet - 110 * s * 4, 0, 0.6 * s))
+    gh = []
+    for k, (who, dx) in enumerate((("june", 0), ("pip", 230), ("june", 470))):
+        gx = -260 + dx + 170 * t
         svg, _ = stand(who, walk(t * 5 + k, 12, {"arm_b": 40 if k else 0, "arm_f": -40 if k < 2 else 0}), "sleep",
-                       x, 2430, sc, t=t, seed=60 + k)
-        o.append(ghost(svg, 0.42, fid=f"g19{k}"))
-    o.append(FX(P.darkness([(xd + 30, fd - 100, 170), (300, 1500, 560)], op=(0.55, 0.36)) +
-                P.glow(xd + 30, fd - 100, 120, "#EDB65C", 0.2) + P.glow(300, 1500, 420, WHIS, 0.12)))
-    return "".join(o), cam(t, 3.2, 1.0, 1.06, (520, 1260), (540, 1240))
+                       gx, 2430, 1.0 if who == "june" else 1.1, t=t, seed=60 + k)
+        gh.append(X.ghost(svg, 0.5, fid=f"g19{k}"))
+    o.append(FX(P.darkness([(x, feet - 100 * s, 170)] + SS.corridor_lights(t), op=(0.55, 0.36)) +
+                P.glow(x, feet - 100 * s, 120, "#EDB65C", 0.2) + "".join(gh)))
+    return "".join(o), cam(t, 3.2, 1.0, 1.06, (520, 1160), (540, 1140))
+
 
 # ======================================================================== 20 the cylinder hissed and skipped
 @shot(A("The cylinder hissed"), A("listen to me") - 1.0, trans="zoom")
@@ -376,7 +380,7 @@ def s22_mom_doorway(t):
     o.append(g(P.the_door(), 370, 1450, 0, -0.45, 1.0))
     o.append(g(P.candle(t, 7), 900, 1900, 0, 0.8))
     o.append(FX(P.darkness([(560, 1000, 210), candle_light(t, 900, 1740, 520)], op=(0.5, 0.34))))
-    return "".join(o), cam(t, 3.0, 1.0, 1.18, (600, 1180), (580, 1080))
+    return "".join(o), cam(t, 3.0, 1.0, 1.15, (600, 1300), (580, 1260))
 
 
 # ======================================================================== 23 a long silence (the groove runs empty)

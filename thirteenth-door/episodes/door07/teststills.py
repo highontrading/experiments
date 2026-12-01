@@ -10,7 +10,7 @@ def t_attic():
     o.append(g(L.cylinder_box(), 220, 1760, 0, 0.7))
     o.append(stand("june", {"arm_f": -40, "fore_f": -60}, "curious", 850, 1800, 0.7, t=t)[0])
     o.append(g(P.candle(t, 1), 900, 1820, 0, 0.6))
-    o.append(FX(P.darkness([(540, 620, 320), candle_light(t, 900, 1700, 520)], op=(0.5, 0.32))))
+    o.append(FX(P.darkness([(540, 760, 320), candle_light(t, 900, 1700, 520)], op=(0.5, 0.32))))
     return "".join(o), (0.9, 540, 1200)
 
 

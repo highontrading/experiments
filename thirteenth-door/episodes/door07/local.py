@@ -21,46 +21,51 @@ def attic_static():
     """under the roof: two slopes of rafters meeting at a ridge, a round moonlit gable window, plank floor,
     trunks, a dust sheet over a chair, a dress form, a rocking horse, cobwebs. Floor line at y=1500."""
     o = [D.rect(-900, -600, 1980, 2400, "#2A2218")]
-    # gable end wall (vertical boards) between the slopes
-    gable = [(-200, 1500), (-200, 560), (540, 80), (1280, 560), (1280, 1500)]
+    # gable end wall (vertical boards) under the two roof slopes
+    PX, PY, EY = 540, 330, 1000              # ridge peak, eaves height on the gable
+    gable = [(60, 1500), (60, EY), (PX, PY), (1020, EY), (1020, 1500)]
     o.append(shape(gable, "#4A3526", seed=7700, w=5, shade=0.08, hi=0.05, smooth=False))
-    for k in range(18):
-        x = -200 + k * 82
-        o.append(D.thin([(x, 1500), (x, 80 + abs(x - 540) * 0.65)], 2.6, "#24180F", 7701 + k))
-        if k % 3 == 1:
-            o.append(dot(x + 30, 1300 - k * 9, 3, "#14100C") + dot(x + 30, 700 + k * 11, 3, "#14100C"))
-    # round window with moonlight and crossbars
-    o.append(shape(ellipse_pts(540, 620, 190, 190, n=28), "#1F2C27", seed=7720, w=8, shade=0, hi=0))
-    o.append(shape(ellipse_pts(600, 560, 46, 46, n=14), PAPER, seed=7721, w=3, shade=0.12, hi=0.1))
-    rng = np.random.default_rng(7722)
     for k in range(12):
-        a, r = rng.uniform(0, 2 * np.pi), rng.uniform(20, 170)
-        o.append(dot(540 + np.cos(a) * r, 620 + np.sin(a) * r, rng.uniform(1, 2.2), PAPER))
-    o.append(ink([(380, 700), (470, 640), (560, 650), (700, 560)], w=8, seed=7723, color="#0E0B08", taper=(0, 0.9)))
-    o.append(D.thin([(350, 620), (730, 620)], 8, "#3B2A1E", 7724) + D.thin([(540, 430), (540, 810)], 8, "#3B2A1E", 7725))
-    ring = ellipse_pts(540, 620, 200, 200, n=28)
-    o.append(ink(ring + [ring[0], ring[1]], w=22, seed=7726, color="#3B2A1E", taper=(0.01, 0.01)))
-    # sloping roof planks either side + rafters
+        x = 100 + k * 80
+        o.append(D.thin([(x, 1500), (x, PY + abs(x - PX) * 1.4 + 10)], 2.6, "#24180F", 7701 + k))
+        if k % 3 == 1:
+            o.append(dot(x + 30, 1300 - k * 9, 3, "#14100C") + dot(x + 30, 1000 + k * 11, 3, "#14100C"))
+    # round window with moonlight and crossbars
+    WX, WY, WR = 540, 760, 150
+    o.append(shape(ellipse_pts(WX, WY, WR, WR, n=28), "#1F2C27", seed=7720, w=8, shade=0, hi=0))
+    o.append(shape(ellipse_pts(WX + 50, WY - 50, 38, 38, n=14), PAPER, seed=7721, w=3, shade=0.12, hi=0.1))
+    rng = np.random.default_rng(7722)
+    for k in range(10):
+        a, r = rng.uniform(0, 2 * np.pi), rng.uniform(20, WR - 20)
+        o.append(dot(WX + np.cos(a) * r, WY + np.sin(a) * r, rng.uniform(1, 2.2), PAPER))
+    o.append(ink([(WX - 140, WY + 70), (WX - 60, WY + 20), (WX + 20, WY + 30), (WX + 140, WY - 50)], w=7, seed=7723,
+                 color="#0E0B08", taper=(0, 0.9)))
+    o.append(D.thin([(WX - 150, WY), (WX + 150, WY)], 8, "#3B2A1E", 7724) + D.thin([(WX, WY - 150), (WX, WY + 150)], 8, "#3B2A1E", 7725))
+    ring = ellipse_pts(WX, WY, WR + 10, WR + 10, n=28)
+    o.append(ink(ring + [ring[0], ring[1]], w=20, seed=7726, color="#3B2A1E", taper=(0.01, 0.01)))
+    # the two roof slopes (underside planks), then the big rafters coming at us
+    sl = 1.4
     for side in (-1, 1):
-        x_eave = 540 + side * 1500
-        slope = [(540, 80), (540 + side * 760, 580), (x_eave, 1500), (x_eave, -600), (540, -600)]
+        ex = PX + side * 480
+        slope = [(PX, PY), (ex, EY), (ex, 1500), (PX + side * 1700, 1500), (PX + side * 1700, -700), (PX, -700)]
         o.append(shape(slope, "#3B2A1E", seed=7730 + side, w=5, shade=0.1, hi=0.05, smooth=False))
-        for k in range(12):
-            u = k / 12
-            xa, ya = 540 + side * 60 * k, 80 + 39 * k
-            o.append(D.thin([(xa, ya), (xa + side * 900, ya - 700)], 2, "#24180F", 7740 + k + (side > 0) * 20))
-        for k in range(4):                         # heavy rafters coming at us
-            x0 = 540 + side * (300 + k * 280)
-            y0 = 80 + (300 + k * 280) * 0.66
-            o.append(shape([(x0 - 26, y0 - 10), (x0 + 26, y0 + 10), (x0 + side * 900 + 60, y0 + 1200),
-                            (x0 + side * 900 - 60, y0 + 1170)], "#4A3526", seed=7760 + k + (side > 0) * 9, w=5,
-                           shade=0.25, hi=0.12, hi_col="#6A4E38", tex="ticks", tex_n=8, smooth=False))
-    o.append(shape([(-900, 360), (1980, 360), (1980, 410), (-900, 410)], "#4A3526", seed=7780, w=5, shade=0.25,
+        for k in range(1, 14):                  # plank seams parallel to the eave
+            d = k * 90
+            o.append(D.thin([(PX + side * 0, PY - d * 1.25), (ex + side * d * 1.4, EY - d * 0.2)], 2, "#24180F",
+                            7740 + k + (side > 0) * 20))
+        for k in range(4):                      # rafters
+            off = 140 + k * 260
+            x0, y0 = PX + side * off * 0.35, PY - off
+            x1, y1 = x0 + side * 1300, y0 + 1300 * sl
+            o.append(shape([(x0 - 30, y0), (x0 + 30, y0), (x1 + 30 * side, y1), (x1 - 40 * side, y1 + 40)], "#4A3526",
+                           seed=7760 + k + (side > 0) * 9, w=5, shade=0.25, hi=0.12, hi_col="#6A4E38", tex="ticks",
+                           tex_n=8, smooth=False))
+    o.append(shape([(-900, 470), (1980, 470), (1980, 520), (-900, 520)], "#4A3526", seed=7780, w=5, shade=0.25,
                    hi=0.12, hi_col="#6A4E38", tex="ticks", tex_n=12, smooth=False))     # collar beam
     o.append(D.floor(1500, 2100, 540, seed=77))
-    o.append(D.cobweb(540, 410, 260, "tl", 7790))
-    o.append(D.cobweb(540, 410, 240, "tr", 7791))
-    o.append(D.cobweb(-200, 560, 200, "tr", 7792))
+    o.append(D.cobweb(PX, 520, 260, "tl", 7790))
+    o.append(D.cobweb(PX, 520, 240, "tr", 7791))
+    o.append(D.cobweb(60, EY, 200, "tl", 7792))
     # junk: trunks, a dust-sheeted chair, a dress form, a rocking horse, a stack of hat boxes
     o.append(g(trunk(0), -40, 1600, 0, 1.0))
     o.append(g(trunk(1), 1130, 1560, 0, 0.85))
@@ -127,8 +132,8 @@ def rocking_horse():
 def attic(t):
     o = [attic_static()]
     # moonbeam from the round window, with dust turning in it
-    o.append(D.poly([(400, 640), (680, 600), (980, 2100), (200, 2100)], "#C9D2C0", 0.12))
-    o.append(D.dust_motes(t, 260, 650, 900, 1900, 40, 70, "#F7EFDC"))
+    o.append(D.poly([(420, 780), (660, 740), (980, 2100), (200, 2100)], "#C9D2C0", 0.12))
+    o.append(D.dust_motes(t, 260, 780, 900, 1900, 40, 70, "#F7EFDC"))
     return "".join(o)
 
 
