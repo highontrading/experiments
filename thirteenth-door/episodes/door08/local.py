@@ -455,16 +455,102 @@ def burnt_stub():
 
 
 # =========================================================================== 1904: the doors come
-def doors_corridor(t, n_doors, lit_last=0.0):
-    """the old hall in 1904, doors appearing along it one after another (n_doors may be fractional:
-    the newest one is still pushing out of the wallpaper). Origin-free: a full set."""
+def doors_corridor(t, n_doors):
+    """the hall in 1904 with the new doors arriving one after another along the wall (n_doors may be fractional:
+    the newest one is still pushing out of the wallpaper). Doors sit at x = -520 + 240 k."""
     o = [S2.hall_static(night=True, door=False)]
-    slots = [(-240, 0.42), (-60, 0.42), (120, 0.42), (300, 0.42), (480, 0.42), (660, 0.42), (840, 0.42), (1020, 0.42),
-             (1200, 0.42), (-150, 0.62), (190, 0.62), (870, 0.62), (540, 0.86)]
     for k in range(min(13, int(np.ceil(n_doors)))):
-        x, s = slots[k]
+        x = -520 + 240 * k
         grow = min(1.0, n_doors - k)
-        y = 1060 if s < 0.6 else (1250 if s < 0.8 else 1450)
-        o.append(g(P.the_door(stain=(k == 12)), x, y, 0, s, s * (0.3 + 0.7 * grow)))
-        o.append(P.text(str(k + 1), x, y - 780 * s - 18, 44 * s / 0.42 * 0.8, "#E8DCC0", rot=(k * 37) % 9 - 4))
+        s = 0.5
+        o.append(g(P.the_door(stain=(k == 12)), x, 1110, 0, s * (0.6 + 0.4 * grow), s * grow))
+        if grow > 0.9:
+            o.append(P.text(str(k + 1), x, 690, 44, "#E8DCC0", rot=(k * 37) % 9 - 4))
     return "".join(o)
+
+
+@lru_cache(None)
+def phonograph():
+    """a wax-cylinder phonograph with a brass horn (Door 7's device). Origin = base centre."""
+    o = [shape([(-150, 0), (-150, -120), (150, -120), (150, 0)], D.WOOD2, seed=8900, w=4, shade=0.2, hi=0.12,
+               hi_col=D.WOOD_HI, smooth=False, tex="ticks", tex_n=6),
+         shape([(-120, -120), (120, -120), (120, -180), (-120, -180)], "#2A2A22", seed=8901, w=3, shade=0.2, hi=0.1,
+               smooth=False),
+         shape([(-80, -190), (80, -190), (80, -240), (-80, -240)], "#8A7058", seed=8902, w=3, shade=0.25, hi=0.2,
+               smooth=False),
+         D.thin([(150, -60), (210, -60), (210, -20)], 5, "#2A2A22", 8903),
+         shape([(40, -240), (90, -300), (300, -520), (380, -420), (110, -270)], OCHRE, seed=8904, w=4, shade=0.22, hi=0.25,
+               hi_col="#EDB65C"),
+         shape(ellipse_pts(340, -470, 60, 80, n=14, rot=0.7), "#14100C", seed=8905, w=4, shade=0, hi=0)]
+    for k in range(5):
+        o.append(D.thin([(-70 + k * 35, -236), (-70 + k * 35, -194)], 1.6, "#5A4230", 8906 + k))
+    return "".join(o)
+
+
+# =========================================================================== young Edith (Mom at nine, 1904)
+from chars import human, eye, brow
+from cast import mouth, HAIR
+
+EDITH_EXPR = {   # Mom's eye shapes and brows, a child's mouth
+    "calm": ("hood", (4, -4), 0, "smile"),
+    "worried": ("sad", (-16, 16), -4, "flat"),
+    "scared": ("tiny", (-22, 22), -10, "wobble"),
+    "shock": ("wide", (-14, 14), -10, "o"),
+    "sad": ("sad", (-24, 24), -2, "frown"),
+    "cry": ("closed", (-20, 20), -6, "scream"),
+}
+
+
+@lru_cache(None)
+def edith_head(expr):
+    """little Edith: Mom's nose, brows and hooded eyes on a round child's face; one dark plait, no grey"""
+    ek, (bl, br), lift, mk = EDITH_EXPR[expr]
+    o = []
+    for k in range(5):   # the single plait hanging behind, tied with a bone ribbon
+        o.append(shape(ellipse_pts(-92 - k * 3, -70 + k * 34, 21, 19, n=9), HAIR, seed=8800 + k, w=3.5, shade=0.2, hi=0.1))
+        o.append(ink([(-106 - k * 3, -78 + k * 34), (-92 - k * 3, -64 + k * 34), (-78 - k * 3, -74 + k * 34)], w=1.8,
+                     seed=8806 + k, color="#2E2018"))
+    o.append(shape([(-124, 104), (-94, 96), (-80, 118), (-104, 116), (-126, 128)], PAPER, seed=8812, w=3, shade=0.2,
+                   hi=0.1))
+    o.append(shape(ellipse_pts(-96, -120, 20, 28, n=10), SKIN, seed=8813, w=4, shade=0.2, hi=0.05))   # ear
+    hp = [(-84, -196), (0, -216), (84, -194), (104, -120), (96, -46), (58, 6), (0, 18), (-58, 6), (-96, -46), (-106, -124)]
+    o.append(shape(hp, SKIN, seed=8814, w=5.5, shade=0.13, hi=0.07, tex="dots", tex_n=8))
+    o.append(shape([(-104, -112), (-96, -196), (0, -232), (90, -200), (106, -120), (74, -176), (8, -190), (0, -214),
+                    (-8, -190), (-70, -180)], HAIR, seed=8815, w=4.5, shade=0.18, hi=0.1, tex="ticks", tex_n=5))
+    o.append(ink([(0, -228), (2, -192)], w=2.6, seed=8816, color="#2E2018"))
+    o.append(eye(-18, -116, 1.1, ek, 8820, lid=SKIN))
+    o.append(eye(46, -116, 1.0, ek, 8822, lid=SKIN))
+    o.append(brow(-18, -150 + lift, bl, 8824, 0.55, HAIR))
+    o.append(brow(46, -150 + lift, br, 8825, 0.5, HAIR))
+    o.append(shape([(14, -108), (42, -72), (30, -64), (12, -72)], SKIN, seed=8826, w=3.8, shade=0.25, hi=0.12))  # Mom's nose
+    o.append(mouth(mk, 16, -30, 0.85, 8827))
+    o.append("".join(dot(72 + k * 5, -66 + k * 4, 2.6, "#C9876A") for k in range(4)))
+    o.append(shape([(-60, 6), (0, 26), (60, 6), (54, 40), (0, 50), (-54, 40)], PAPER, seed=8830, w=3.2, shade=0.15, hi=0.08))
+    return "".join(o)
+
+
+@lru_cache(None)
+def edith_rig():
+    heads = {e: edith_head(e) for e in EDITH_EXPR}
+    heads["_"] = heads["calm"]
+    W, H, sk = 72, 186, 104
+    rig = human(heads, dict(w=W, h=H, belly=4, top=TEAL, seed=8840, leg=104, arm=86, tunic=False, pants=UMBER,
+                            puttee=UMBER, leg_w=28, arm_w=30, skirt=sk, skirt_col=TEAL))
+    pin = [shape([(-W * 0.55, -H * 0.86), (W * 0.55, -H * 0.88), (W * 0.62, -H * 0.12), (-W * 0.6, -H * 0.1)], PAPER,
+                 seed=8850, w=3.6, shade=0.15, hi=0.06),
+           shape([(-W * 0.78, -H * 0.12), (W * 0.8, -H * 0.14), (W * 0.98, sk * 0.94), (-W * 0.96, sk * 0.96)], PAPER,
+                 seed=8851, w=4, shade=0.15, hi=0.06, tex="ticks", tex_n=6),
+           shape([(-W * 0.3, sk * 0.2), (W * 0.2, sk * 0.18), (W * 0.2, sk * 0.5), (-W * 0.3, sk * 0.52)], PAPER,
+                 seed=8852, w=2.6, shade=0.2, hi=0)]
+    for sx in (-1, 1):
+        pin.append(ink([(sx * W * 0.5, -H * 0.86), (sx * W * 0.62, -H * 1.0)], w=6, seed=8853 + sx, color=tone(PAPER)[1]))
+    rig.draw["_"] = rig.draw["_"] + "".join(pin)
+    return rig
+
+
+def register_local():
+    import shotkit
+    import cast_extra as X
+    X.register()
+    shotkit.RIGS["edith"] = (edith_rig, 104)
+    shotkit.RIGS.setdefault("clara_adult", X.RIGS["clara"])
