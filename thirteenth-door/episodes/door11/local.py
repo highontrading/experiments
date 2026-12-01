@@ -374,3 +374,72 @@ def carved_door(letters="JUNE", carved=1.0):
         y = rng.uniform(-300, -260)
         o.append(ink([(x, y), (x + 10, y - 8), (x + 16, y + 2), (x + 8, y + 10)], w=2.4, seed=13060 + k, color="#C99A56"))
     return "".join(o)
+
+
+# =========================================================================== the lost families' rooms
+@lru_cache(None)
+def dining_static():
+    """a long-dead dining room: a table laid for a supper that never comes. Floor line y=1500, table top y=1300."""
+    o = [D.cornice(240), D.wallpaper(-900, 240, 1980, 1150, seed=81)]
+    o.append(D.cobweb(-40, 240, 260, "tl", 13100))
+    o.append(D.wainscot(1150, 350, seed=8))
+    o.append(D.floor(1500, 2300, 540, seed=81))
+    o.append(g(D.frame_cluster(), 540, 640, 0, 0.7))
+    o.append(g(D.sconce(lit=True), 180, 760, 0, 1.0))
+    o.append(g(D.sconce(lit=True), 900, 760, 0, -1.0, 1.0))
+    # table with a long cloth
+    o.append(shape([(-200, 1300), (1280, 1300), (1300, 1560), (-220, 1560)], PAPER, seed=13110, w=5, shade=0.15, hi=0.06,
+                   tex="ticks", tex_n=14))
+    for k in range(8):
+        o.append(D.thin([(-150 + k * 200, 1320), (-160 + k * 200, 1550)], 2, "#BFAF8E", 13111 + k))
+    for k in range(5):                    # empty plates, cutlery
+        x = 0 + k * 260
+        o.append(shape(ellipse_pts(x, 1296, 70, 16, n=14), "#EDE3CC", seed=13120 + k, w=2.6, shade=0.2, hi=0.2))
+        o.append(shape(ellipse_pts(x, 1294, 40, 9, n=12), "#C9BD9C", seed=13130 + k, w=1.6, shade=0, hi=0))
+        o.append(D.thin([(x - 90, 1280), (x - 90, 1308)], 3, "#8C8167", 13140 + k))
+        o.append(D.thin([(x + 90, 1280), (x + 90, 1308)], 3, "#8C8167", 13150 + k))
+    # candelabra, unlit, wax run
+    o.append(shape([(500, 1300), (580, 1300), (560, 1270), (520, 1270)], OCHRE, seed=13160, w=3, shade=0.2, hi=0.3))
+    o.append(D.thin([(540, 1270), (540, 1180)], 6, OCHRE, 13161))
+    o.append(D.thin([(480, 1180), (600, 1180)], 6, OCHRE, 13162))
+    for k, x in enumerate((480, 540, 600)):
+        o.append(shape([(x - 10, 1180), (x + 10, 1180), (x + 10, 1110), (x - 10, 1110)], PAPER, seed=13163 + k, w=2.4,
+                       shade=0.2, hi=0.1, smooth=False))
+    return "".join(o)
+
+
+@lru_cache(None)
+def tally_wall():
+    """room six: bare plaster scratched with thousands of tally marks (Dad has been counting)"""
+    o = [D.cornice(200), D.wallpaper(-900, 200, 1980, 1150, seed=91), D.wainscot(1150, 350, seed=9),
+         D.floor(1500, 2300, 540, seed=91)]
+    o.append(D.poly([(-900, 300), (1980, 300), (1980, 1120), (-900, 1120)], "#DED2B2", 0.55))
+    rng = np.random.default_rng(13200)
+    for gx in range(-6, 16):
+        for gy in range(9):
+            x = gx * 110 + rng.uniform(-8, 8)
+            y = 340 + gy * 86
+            for k in range(4):
+                o.append(D.thin([(x + k * 16, y), (x + k * 16 + 3, y + 56)], 2.4, "#2A1D14", 13210 + gx * 50 + gy * 5 + k,
+                                op=0.75))
+            o.append(D.thin([(x - 6, y + 46), (x + 60, y + 10)], 2.4, "#2A1D14", 13900 + gx * 20 + gy, op=0.75))
+    # the clue: one bundle circled in dried red, with a tiny 13 beside it
+    ring = ellipse_pts(822, 812, 70, 50, n=16, lump=0.08, seed=4)
+    o.append(D.thin(ring + ring[:3], 3, BRICK, 13202))
+    o.append(T("13", 912, 790, 30, BRICK, fam="Caveat"))
+    o.append(D.cobweb(1120, 200, 220, "tr", 13201))
+    return "".join(o)
+
+
+@lru_cache(None)
+def chair():
+    """a plain kitchen chair, side-on, facing right. Origin = floor under the seat."""
+    o = [shape([(-70, 0), (-60, -230), (-44, -230), (-54, 0)], D.WOOD2, seed=13300, w=3.5, shade=0.2, hi=0.1, smooth=False),
+         shape([(60, 0), (64, -230), (80, -230), (76, 0)], D.WOOD2, seed=13301, w=3.5, shade=0.2, hi=0.1, smooth=False),
+         shape([(-90, -230), (110, -230), (110, -260), (-90, -260)], D.WOOD, seed=13302, w=3.5, shade=0.25, hi=0.15,
+               smooth=False),
+         shape([(-90, -260), (-60, -260), (-70, -560), (-100, -560)], D.WOOD2, seed=13303, w=3.5, shade=0.2, hi=0.12,
+               smooth=False)]
+    for k in range(3):
+        o.append(D.thin([(-92, -330 - k * 70), (-66, -330 - k * 70)], 5, D.WOOD, 13304 + k))
+    return "".join(o)
