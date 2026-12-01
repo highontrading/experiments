@@ -28,7 +28,7 @@ def plan():
         ("floor_creak", A("I searched") + 1.2, 0.5),
         ("door_creak", A("In the cellar,") - 0.2, 0.7),
         ("footsteps", A("In the cellar,") + 0.3, 0.5),
-        ("lantern", A("there was a workbench."), 0.5),
+        ("candle", A("there was a workbench."), 0.5),
         ("paper_rustle", A("And on it,") + 0.4, 0.5),
         ("page_turn", A("The name inside") - 0.2, 0.6),
         ("hammer_wall", A("He built this") + 0.2, 0.45),
