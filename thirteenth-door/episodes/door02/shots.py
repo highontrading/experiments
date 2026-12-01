@@ -130,7 +130,7 @@ def s07_never(t):
     parts, flame, _ = june_candle(t, 560, 1960, 1.6, "sad" if False else "scared")
     o += parts
     o.append(FX(P.darkness([candle_light(t, *flame, 520)], op=NIGHT) + P.glow(flame[0], flame[1] + 100, 220, OCHRE, 0.12)))
-    return "".join(o), cam(t, 2.6, 1.25, 1.35, (560, 1180), (560, 1140), drift=0.4)
+    return "".join(o), cam(t, 2.6, 1.2, 1.28, (560, 1330), (560, 1300), drift=0.4)
 
 
 # ============================================================ 08 and a wardrobe, standing open
