@@ -306,7 +306,7 @@ def bare_room():
 def _morning_static(horizon=1150):
     o = [D.rect(-900, -900, 1980, horizon, "#C9D2C0")]
     o.append(D.poly([(-900, horizon - 380), (1980, horizon - 420), (1980, horizon), (-900, horizon)], "#DCCFAE"))
-    o.append(D.poly([(-900, horizon - 170), (1980, horizon - 200), (1980, horizon), (-900, horizon)], "#EDD1B1"))
+    o.append(D.poly([(-900, horizon - 170), (1980, horizon - 200), (1980, horizon), (-900, horizon)], "#C9D2C0"))
     o.append(shape(ellipse_pts(1500, horizon - 60, 90, 90, n=16), "#FFE7A8", seed=9700, w=3, shade=0, hi=0))
     o.append(D.poly([(-900, horizon), (1980, horizon - 20), (1980, 2900), (-900, 2900)], "#8C7F60"))
     o.append(D.poly([(-900, horizon + 80), (1980, horizon + 50), (1980, 2900), (-900, 2900)], "#6E654E"))

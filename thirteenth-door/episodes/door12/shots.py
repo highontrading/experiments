@@ -59,7 +59,7 @@ def s01_recap(t):
 def s02_carving(t):
     o = workshop(t, "JUN" if t < 1.2 else "JUNE")
     o.append(g(X.silas_back(max(0, np.sin(t * 7))), 560, 1740, 0, 0.85))
-    o.append(june_front(t, "scared", 80, 2080, 0.8, flip=False))
+    o.append(june_front(t, "scared", 90, 1760, 0.62, flip=False))
     o.append(lamp_light(t, extra=[(80, 1600, 260)]))
     return "".join(o), cam(t, 1.9, 1.0, 1.05, (520, 1300), (540, 1280))
 
@@ -195,7 +195,7 @@ def s14_you(t):
     reach = ease(min(1, t / 0.8))
     o.append(silas_front(t, "stern", 640, 1760, 0.95, pose={"arm_f": -20 - 70 * reach, "fore_f": -10, "head": 4}))
     o.append(lamp_light(t, r=560))
-    return "".join(o), cam(t, 2.3, 1.85, 2.05, (560, 1020), (560, 990))
+    return "".join(o), cam(t, 2.3, 1.85, 2.05, (560, 1105), (560, 1075))
 
 
 # ============================================================ 15 "You have her face."
@@ -206,7 +206,7 @@ def s15_her_face(t):
     o.append(X.ghost(sc, 0.35 * min(1, t / 0.8), fid="s15g"))
     o.append(june_front(t, "awe", 520, 2120, 1.2))
     o.append(lamp_light(t, extra=[(520, 1600, 420)]))
-    return "".join(o), cam(t, 1.6, 2.0, 2.1, (530, 1560), (530, 1550))
+    return "".join(o), cam(t, 1.6, 2.0, 2.1, (530, 1625), (530, 1615))
 
 
 # ============================================================ 16 "And if I don't open it?"
@@ -215,7 +215,7 @@ def s16_if(t):
     o = workshop(t)
     o.append(june_front(t, "brave", 520, 2120, 1.2, pose={"arm_f": -10, "arm_b": 10, "head": -6}))
     o.append(lamp_light(t, extra=[(520, 1600, 420)]))
-    return "".join(o), cam(t, 1.8, 2.3, 2.45, (530, 1570), (530, 1560))
+    return "".join(o), cam(t, 1.8, 2.3, 2.45, (530, 1670), (530, 1660))
 
 
 # ============================================================ 17 "Then the house keeps all of them. Forever."
@@ -245,12 +245,12 @@ def s18_understood(t):
 @shot(A("The house can"), A("Alone."), trans="zoom")
 def s19_rule(t):
     o = [BG(D.rect(-900, -900, 1980, 2900, D.WOOD) + D.floor(-300, 2900, 540, seed=19))]
-    o.append(g(L.rules_sheet(t > 1.0), 540, 760, -3, 1.4))
+    o.append(g(L.rules_sheet(t > 1.0), 540, 760, -2, 1.05))
     slide = ease(min(1, max(0, (t - 0.6) / 1.0)))
-    o.append(g(L.rules_scrap(min(1, max(0, (t - 1.4) / 1.8))), 560 + 500 * (1 - slide), 1270 + 60 * (1 - slide), 2, 1.4))
+    o.append(g(L.rules_scrap(min(1, max(0, (t - 1.4) / 1.8))), 548 + 500 * (1 - slide), 1207 + 60 * (1 - slide), -1, 1.05))
     o.append(g(P.candle(t, 4), 940, 1760, 0, 0.8))
     o.append(lit([candle_light(t, 920, 1580, 900)], op=(0.45, 0.28)))
-    return "".join(o), cam(t, 3.7, 1.0, 1.12, (540, 980), (560, 1060))
+    return "".join(o), cam(t, 3.7, 1.0, 1.08, (540, 900), (545, 930))
 
 
 # ============================================================ 20 Alone.
@@ -264,7 +264,7 @@ def s20_alone(t):
     o.append(sv)
     o.append(g(P.candle(t, 6), 640, 1880, 0, 0.5))
     o.append(lit([candle_light(t, 640, 1800, 520), (540, 1100, 300)], op=(0.55, 0.36)))
-    return "".join(o), cam(t, 3.6, 1.0, 1.12, (540, 1250), (540, 1300))
+    return "".join(o), cam(t, 3.6, 1.0, 1.12, (540, 1400), (540, 1450))
 
 
 # ============================================================ 21 I ran back through the corridor
@@ -274,7 +274,7 @@ def s21_run(t):
     sv, _ = stand("june", walk(t * 12, 34, {"arm_f": -30}), "scared", 200 + t * 300, 1780, 0.8, t=t)
     o.append(sv)
     o.append(lit([(200 + t * 300, 1300, 460), (900, 900, 240)]))
-    return "".join(o), cam(t, 1.9, 1.0, 1.0, (500, 1150), (700, 1150))
+    return "".join(o), cam(t, 1.9, 1.0, 1.0, (500, 1290), (700, 1290))
 
 
 # ============================================================ 22 through every door, all the way home
@@ -288,7 +288,7 @@ def s22_doors(t):
     sv, _ = stand("june", walk(t * 12, 34, {"arm_f": -30}), "brave", 540, 1560 + 120 * t, s, t=t)
     o.append(sv)
     o.append(lit([(540, 1250, 560)]))
-    return "".join(o), cam(t, 2.4, 1.0, 1.06, (540, 1200), (540, 1250))
+    return "".join(o), cam(t, 2.4, 1.0, 1.06, (540, 1270), (540, 1320))
 
 
 # ============================================================ 23 but when I reached my bedroom
@@ -333,7 +333,7 @@ def s26_other_side(t):
     sv = person("june", pose, "scared", 540, 1900, 1.2, t=t)
     o.append(sv)
     o.append(lit([(540, 1250, 520)], glows=P.glow(540, 1480, 380, "#71906A", 0.26)))
-    return "".join(o), cam(t, 1.8, 1.0, 1.08, (540, 1400), (540, 1350))
+    return "".join(o), cam(t, 1.8, 1.0, 1.08, (540, 1510), (540, 1460))
 
 
 KNOCKS = (0.0, 0.45, 0.9)
@@ -369,7 +369,7 @@ def s28_three_times(t):
     o.append(g(P.candle(t, 2), 160, 2140, 0, 0.8))
     o.append(lit([candle_light(t, 160, 2000, 620), (540, 1150, 360)],
                  glows=P.glow(540, 1480, 400, "#71906A", 0.3) + P.glow(685, 1100, 80, "#EDB65C", 0.3)))
-    return "".join(o), cam(t, 4.4, 1.0, 1.08, (540, 1430), (520, 1400))
+    return "".join(o), cam(t, 4.4, 1.0, 1.08, (540, 1490), (520, 1460))
 
 
 # ============================================================ end card

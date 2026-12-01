@@ -45,7 +45,7 @@ def s02_bed_empty(t):
     o.append(sv)
     o.append(g(P.candle(t, 3), 420, 2100, 0, 0.7))
     o.append(lit([candle_light(t, 420, 1960, 640), (-60, 1440, 220)], glows=P.glow(-60, 1440, 260, "#71906A", 0.2)))
-    return "".join(o), cam(t, 2.8, 1.0, 1.06, (480, 1640), (500, 1620))
+    return "".join(o), cam(t, 2.8, 1.0, 1.06, (480, 1675), (500, 1655))
 
 
 # ============================================================ 03 I couldn't open it alone
@@ -59,7 +59,7 @@ def s03_alone(t):
     sv, _ = stand("june", pose, "brave" if t > 1.7 else "scared", 230, 2380, 1.3, flip=False, t=t)
     o.append(sv)
     o.append(lit([(250, 1450, 460), (540, 1440, 260)], glows=P.glow(540, 1460, 300, "#71906A", 0.22)))
-    return "".join(o), cam(t, 2.7, 1.0, 1.06, (480, 1620), (470, 1590))
+    return "".join(o), cam(t, 2.7, 1.0, 1.06, (480, 1720), (470, 1690))
 
 
 # ============================================================ 04 so I went back for all of them
@@ -70,7 +70,7 @@ def s04_went_back(t):
     sv, _ = stand("june", walk(ph, 26, {"arm_f": -60, "fore_f": -40}), "brave", 380 + t * 160, 1720, 0.72, t=t)
     o.append(sv)
     o.append(lit([(380 + t * 160, 1250, 420), (900, 900, 220)]))
-    return "".join(o), cam(t, 2.3, 1.0, 1.06, (520, 1150), (620, 1130))
+    return "".join(o), cam(t, 2.3, 1.0, 1.06, (520, 1240), (620, 1220))
 
 
 # ============================================================ 05 Dad, counting in room six
@@ -137,7 +137,7 @@ def s08_families(t):
                       1820 - depth * 420, s, flip=True, t=t, seed=k)
         o.insert(1, X.ghost(sv, 0.62 - 0.25 * depth, fid=f"s08g{k}", tint="mould" if depth > 0.6 else "bone"))
     o.append(lit([(540, 1300, 520)], op=(0.46, 0.3), glows=P.glow(540, 1100, 520, "#71906A", 0.18)))
-    return "".join(o), cam(t, 3.3, 1.06, 1.0, (540, 1180), (540, 1160))
+    return "".join(o), cam(t, 3.3, 1.06, 1.0, (540, 1250), (540, 1230))
 
 
 # ============================================================ 09 we stood together before the thirteenth door
@@ -157,7 +157,7 @@ def s09_before(t):
                       extra=extra)
         o.append(sv)
     o.append(lit([(540, 1350, 560)], glows=P.glow(540, 1430, 360, "#71906A", 0.25)))
-    return "".join(o), cam(t, 3.0, 0.95, 1.05, (540, 1360), (540, 1320))
+    return "".join(o), cam(t, 3.0, 0.95, 1.05, (540, 1470), (540, 1430))
 
 
 # ============================================================ 10 forty hands on one handle
@@ -210,7 +210,7 @@ def s14_scream(t):
         a = L.ARTEFACTS[(k + j * 3) % len(L.ARTEFACTS)]
         u = (t * 5) % 1.0
         x = 540 + (j - 1) * 330 + (u - 0.5) * 120 * (1 if j % 2 else -1)
-        y = 960 + (j - 1) * 260
+        y = 820 + (j - 1) * 220
         o.append(g(L.artefact(a), x, y, (j - 1) * 14 + u * 10 * (1 if j else -1), 0.62 + 0.22 * (j == 1)))
     o.append(L.wall_split(min(1, t / 2.6), 160, -100, 2200, seed=140, light="#C98A2E"))
     o.append(lit([(540, 960, 760)], op=(0.42, 0.24)))
@@ -263,7 +263,7 @@ def s17_silas_weeps(t):
     lx, ly = L12.lamp_flame(t * 3, 300, -60)
     o.append(g(L12.hanging_lamp(t * 3), 300, -60))
     o.append(lit([(lx, ly, 520), (540, 1100, 380)], glows=P.glow(lx, ly, 380, "#EDB65C", 0.14)))
-    return "".join(o), cam(t, 4.5, 1.0, 1.18, (540, 1150), (560, 1000))
+    return "".join(o), cam(t, 4.5, 1.0, 1.18, (540, 1200), (560, 1045))
 
 
 # ============================================================ 18 we ran out across the fields in our nightclothes
@@ -279,7 +279,7 @@ def s18_run(t):
     o.append(S2.foreground_grass(-400, 1500, 2000, 18))
     o.append(lit([(820, 900, 600), (380 + t * 140, 1450, 520)], op=(0.46, 0.28),
                   glows=P.glow(820, 900, 600, "#C98A2E", 0.14)))
-    return "".join(o), cam(t, 2.7, 1.0, 1.04, (540, 1250), (600, 1250))
+    return "".join(o), cam(t, 2.7, 1.0, 1.04, (540, 1380), (600, 1380))
 
 
 # ============================================================ 19 the farmhouse at the end of Crowe Lane burned to the ground
@@ -309,6 +309,8 @@ def cabin(t, point=None):
     """inside the car: Dad driving, Mom in front, seat backs; point = (x, y) for June's pointing hand"""
     o = [BG(L.car_cabin(t, bump=0.5))]
     o.append(g(L.steering_wheel(), 330, 1060, 6 * np.sin(t * 1.3), 1.0))
+    add_face(330, 1060, 130)
+    add_face(780, 1080, 120)
     o.append(g(L.dad_back_head(), 330, 1180 + 3 * np.sin(t * 17), 0, 1.0))
     o.append(g(L.mom_back_head(), 780, 1200 + 3 * np.sin(t * 17 + 1), 0, 1.0))
     o.append(g(L.seat_back(560, 0), 330, 1330))
@@ -371,6 +373,10 @@ def s23_count34(t):
 
 def mirror_inner(t, fifth=0.0):
     """what the rear-view mirror shows: the back seat - June's eyes, Pip asleep... and someone else"""
+    add_face(478, 368, 50)          # world positions with the mirror at (540, 330)
+    add_face(660, 393, 36)
+    if fifth > 0:
+        add_face(580, 360, 45)
     o = [D.rect(-200, -80, 200, 80, "#C9D2C0"), D.rect(-200, -80, 200, -30, "#DCCFAE")]
     o.append(g(K.june_head("scared" if fifth > 0 else "curious"), -70, 84, 0, 0.42))
     o.append(g(K.pip_head("sleep"), 120, 96, -18, 0.3))
@@ -384,7 +390,7 @@ def mirror_inner(t, fifth=0.0):
 def s24_mirror(t):
     o = cabin(t)
     o.append(g(L.rear_mirror(mirror_inner(t), 0.3), 540, 330, 0, 1.0))
-    return "".join(o), cam(t, 1.7, 1.15, 2.0, (560, 600), (540, 380))
+    return "".join(o), cam(t, 1.7, 1.6, 2.0, (550, 520), (540, 400))
 
 
 # ============================================================ 25 ...and counted five (SCARE)
@@ -393,7 +399,7 @@ def s25_five(t):
     o = [BG(L.car_cabin(t))]
     o.append(g(L.rear_mirror(mirror_inner(t, 1.0), 0.6), 540, 330, 0, 1.0))
     o.append(FX(P.darkness([(540, 330, 260)], op=(0.4, 0.24))))
-    z, cx, cy = cam(t, 3.3, 2.7, 3.1, (580, 330), (600, 320))
+    z, cx, cy = cam(t, 3.3, 2.7, 3.1, (580, 345), (600, 335))
     return "".join(o), (z, cx, cy)
 
 
@@ -468,7 +474,7 @@ def s30_new_door(t):
     o.append(g(P.candle(t, 8), 990, 1800, 0, 0.6))
     o.append(lit([candle_light(t, 990, 1710, 600), (750, 1080, 200 + 60 * p)],
                   glows=P.glow(750, 1080, 120, "#EDB65C", 0.2 * p)))
-    return "".join(o), cam(t, 2.6, 1.0, 1.08, (560, 1250), (600, 1180))
+    return "".join(o), cam(t, 2.6, 1.0, 1.08, (560, 1305), (600, 1235))
 
 
 # ============================================================ end card: THE END?

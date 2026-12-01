@@ -147,48 +147,69 @@ def family_tintype():
 
 
 # ------------------------------------------------------------------ the Rules, torn
-RULES = ["THE RULES OF THIS HOUSE",
-         "1. Count the doors every morning.",
+RULES = ["1. Count the doors every morning.",
          "2. Never open a new door alone.",
-         "3. If the hammering stops before",
-         "   dawn, hide.",
-         "4. Do not answer the knocking.",
-         "  . . .",
-         "12. Do not speak to the Carpenter.",
-         "13. Whatever you do, never"]
+         "3. If the hammering stops before dawn, hide.",
+         "4. If it calls you by name, do not answer.",
+         "5. Keep a lamp lit in every room.",
+         "6. Do not nail the doors shut. It only makes him angry.",
+         "7. Never sleep with your back to a wall.",
+         "8. If you hear a child laughing in the walls, do not laugh back.",
+         "9. Do not go down to the cellar after dark.",
+         "10. Count your family at supper.",
+         "11. If the count is wrong, leave the table.",
+         "12. Never speak to the Carpenter.",
+         "13. Whatever you do, never ..."]   # canonical text: thirteenth-door/RULES.md
+
+
+def _wrap(line, n=40):
+    """wrap a typed rule onto two lines, the second indented under the text"""
+    if len(line) <= n:
+        return [line]
+    cut = line.rfind(" ", 0, n)
+    num = line.split(" ")[0]
+    return [line[:cut], " " * (len(num) + 1) + line[cut + 1:]]
+
+
+TYPED = [ln for r in RULES for ln in _wrap(r)]
+LH = 44                      # typed line height
+TOP = -440                   # first rule's baseline
+TEAR_Y = TOP + LH * (len(TYPED) - 1) + 34
 
 
 @lru_cache(None)
 def rules_sheet(highlight=False):
-    """typed sheet, yellowed, torn off along line 13. Origin = centre of the sheet."""
-    tear = [(-300, 330), (-250, 314), (-210, 340), (-160, 318), (-120, 344), (-70, 316), (-20, 338), (30, 312),
-            (80, 342), (130, 318), (180, 340), (230, 314), (300, 336)]
-    o = [shape([(-300, -420), (300, -424)] + tear[::-1], "#DCCFAE", seed=8000, w=4, shade=0.06, hi=0.03, smooth=False)]
-    o.append(D.poly([(-300, -420), (-180, -420), (-300, -300)], "#BFAF8E", 0.6))                     # foxed corner
+    """typed sheet, yellowed, torn off right after rule 13's 'never ...'. Origin = centre of the sheet."""
+    ty = TEAR_Y
+    tear = [(-320, ty), (-270, ty - 16), (-220, ty + 10), (-170, ty - 12), (-120, ty + 14), (-70, ty - 14), (-20, ty + 8),
+            (30, ty - 18), (80, ty + 12), (130, ty - 12), (180, ty + 10), (230, ty - 16), (320, ty + 6)]
+    o = [shape([(-320, -540), (320, -544)] + tear[::-1], "#DCCFAE", seed=8000, w=4, shade=0.06, hi=0.03, smooth=False)]
+    o.append(D.poly([(-320, -540), (-200, -540), (-320, -420)], "#BFAF8E", 0.6))                     # foxed corner
     for k, (x, y, r) in enumerate(((180, -300, 60), (-150, 120, 80), (60, 220, 50))):                # tea stains
         pts = ellipse_pts(x, y, r, r * 0.8, n=12, lump=0.25, seed=k)
         o.append(D.poly(pts, "#A99B76", 0.25) + D.thin(pts + [pts[0]], 1.2, "#8C7F60", 8010 + k, op=0.5))
-    for k, line in enumerate(RULES):
-        y = -350 + k * 72 if k else -360
-        size = 26 if k else 30
-        col = "#2E2018" if k else "#7E2A20"
-        o.append(P.text(line, -282 if k else 0, y, size, col, family="Liberation Mono", weight=700,
-                        anchor="start" if k else "middle"))
+    o.append(P.text("THE RULES OF THIS HOUSE", 0, -496, 30, "#7E2A20", family="Liberation Mono", weight=700))
+    for k, line in enumerate(TYPED):
+        o.append(f'<text x="-296" y="{TOP + k * LH}" font-family="Liberation Mono" font-weight="700" font-size="24" '
+                 f'fill="#2E2018" xml:space="preserve">{line}</text>')
     if highlight:
-        o.append(D.thin([(-270, 290), (200, 286)], 4, BRICK, 8020, op=0.85))
+        y = TOP + LH * (len(TYPED) - 1) + 8
+        o.append(D.thin([(-296, y), (150, y - 3)], 4, BRICK, 8020, op=0.85))
     for k in range(8):   # typewriter ink specks
-        o.append(dot(-260 + k * 70, -390 + (k % 3) * 300, 1.8, "#2E2018"))
+        o.append(dot(-260 + k * 70, -520 + (k % 3) * 300, 1.8, "#2E2018"))
     return "".join(o)
 
 
 def rules_scrap(reveal=1.0):
-    """the missing strip: '...open the last door alone.' Torn on top to match the sheet. Origin = its centre."""
-    tear = [(-300, -26), (-250, -42), (-210, -16), (-160, -38), (-120, -12), (-70, -40), (-20, -18), (30, -44),
-            (80, -14), (130, -38), (180, -16), (230, -42), (300, -20)]
-    o = [shape(tear + [(300, 60), (-300, 62)], "#DCCFAE", seed=8040, w=4, shade=0.08, hi=0.03, smooth=False)]
-    txt = "    open the last door ALONE."
+    """the missing half of rule 13, in shaky pencil: '... open the last door alone.' Torn on top to match the
+    sheet. Origin = its centre."""
+    tear = [(-320, -26), (-270, -42), (-220, -16), (-170, -38), (-120, -12), (-70, -40), (-20, -18), (30, -44),
+            (80, -14), (130, -38), (180, -16), (230, -42), (320, -20)]
+    o = [shape(tear + [(320, 70), (-320, 72)], "#DCCFAE", seed=8040, w=4, shade=0.08, hi=0.03, smooth=False)]
+    txt = "... open the last door alone."
     n = int(len(txt) * min(1, max(0, reveal)))
-    o.append(P.text(txt[:n], -282, 30, 26, "#2E2018", family="Liberation Mono", weight=700, anchor="start"))
+    if n:
+        o.append(P.text(txt[:n], -280, 40, 52, "#5A4F3C", family="Caveat", weight=600, anchor="start", rot=-2))
     return "".join(o)
 
 
