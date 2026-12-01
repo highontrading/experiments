@@ -188,7 +188,7 @@ def s09_wc_build(t):
 
 @shot(T["s10"], T["s11"])
 def s10_wc_family(t):
-    return plate_shot(t, 2.8, L.plate_family, "w10", "Martha, Eli, Ruth and the baby", 2, "Oct. 1870")
+    return plate_shot(t, 2.8, L.plate_family, "w10", "Martha, Eli, Ruth and little Eliza", 2, "Oct. 1870")
 
 
 @shot(T["s11"], T["s12"])
@@ -198,7 +198,7 @@ def s11_wc_fever(t):
 
 @shot(T["s12"], T["s13"])
 def s12_wc_graves(t):
-    return plate_shot(t, 3.2, L.plate_graves, "w12", "Eli. Ruth. the baby. Martha.", 4, "Feb. 1871",
+    return plate_shot(t, 3.2, L.plate_graves, "w12", "Eli. Ruth. little Eliza. Martha.", 4, "Feb. 1871",
                       z=(1.0, 1.2), c=((550, 790), (500, 860)))
 
 
@@ -219,7 +219,7 @@ def s15_wc_saw(t):
 
 @shot(T["s16"], T["s17"])
 def s16_wc_nursery(t):
-    return plate_shot(t, 1.8, L.plate_nursery, "w16", "The nursery, for the baby", 8, "May 1871")
+    return plate_shot(t, 1.8, L.plate_nursery, "w16", "The nursery, for Eliza", 8, "May 1871")
 
 
 @shot(T["s17"], T["s18"])
