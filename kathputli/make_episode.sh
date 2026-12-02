@@ -17,7 +17,7 @@ import sys,json; t=sys.stdin.read(); d=json.loads(t[t.rindex('{'):t.rindex('}')+
 print(f\"measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}\")")
   ffmpeg -v error -y -i "$B/picture.mp4" -i "$B/mix.wav" -filter_complex \
     "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:$M:linear=true,alimiter=limit=0.79:level=disabled,aresample=48000[au]" \
-    -map 0:v -map "[au]" -c:v libx264 -preset slow -crf 23 -tune grain -pix_fmt yuv420p -c:a aac -b:a 256k \
+    -map 0:v -map "[au]" -c:v libx264 -preset slow -crf 23 -maxrate 10M -bufsize 20M -tune grain -pix_fmt yuv420p -c:a aac -b:a 256k \
     -movflags +faststart "$EPISODE_DIR/out/${EP}_${SLUG}.mp4"
   cp "$B/contact_sheet.jpg" "$EPISODE_DIR/out/${EP}_contact_sheet.jpg" 2>/dev/null || true
   echo "-> $EPISODE_DIR/out/${EP}_${SLUG}.mp4"
