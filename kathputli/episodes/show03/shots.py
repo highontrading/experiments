@@ -116,7 +116,7 @@ def s08_accused(t):
 def s09_face(t):
     dur = A("They burned") - A("Ramkishan.")
     o = [BG(K.clearing(t, "dawn", "closed", villagers=False))]
-    o.append(bust("ramkishan", "calm", 540, 960, 2.2, t=t, pose={"head": 4}))
+    o.append(bust("ramkishan", "calm", 540, 780, 2.2, t=t, pose={"head": 4}))
     return "".join(o), cam(t, dur, 1.0, 1.08, (540, 1000), (540, 980), drift=0.4)
 
 
@@ -162,7 +162,7 @@ def s14_names(t):
     dur = A("Every family") - A("I read")
     p = ease(min(1, t / dur))
     return paper_doc(t, newspaper(0, photo=True, names=True), 540, 1100, -2, 1.1, lamp=(980, 360)), \
-        (1.6, lerp(420, 560, p), lerp(840, 880, p))
+        (1.5, lerp(420, 450, p), lerp(860, 880, p))     # names column (x 120-420) stays fully in frame
 
 
 # ============================================================ 15 every family taken
@@ -187,6 +187,7 @@ def s16_photo(t):
 @shot(A("In the front"), A("Pointing."), trans="zoom", look="paper")
 def s17_girl(t):
     dur = A("Pointing.") - A("In the front")
+    light(560, 900, 1300, 1.1)
     return BG(K.PL(g(photo_girl(0.0), 540, 960, 0, 1.0), 1.0)), cam(t, dur, 1.0, 1.1, (540, 1100), (560, 1060), drift=0.3)
 
 
@@ -194,7 +195,9 @@ def s17_girl(t):
 @shot(A("Pointing."), A("On her nose"), look="paper")
 def s18_point(t):
     dur = A("On her nose") - A("Pointing.")
-    return BG(K.PL(g(photo_girl(0.0), 540, 960, 0, 1.0), 1.0)), cam(t, dur, 1.4, 1.6, (900, 860), (980, 820), drift=0.3)
+    light(760, 900, 1300, 1.1)
+    # her face and the stretched arm together, so "pointing" reads
+    return BG(K.PL(g(photo_girl(0.0), 540, 960, 0, 1.0), 1.0)), cam(t, dur, 1.1, 1.25, (700, 1000), (760, 960), drift=0.3)
 
 
 # ============================================================ 19 on her nose... a silver ring
@@ -204,7 +207,8 @@ def s19_ring(t):
     tr = A("a silver ring.") - A("On her nose")
     gl = ease(min(1, max(0, (t - tr) / 0.5)))
     p = ease(min(1, t / dur))
-    return BG(K.PL(g(photo_girl(gl), 540, 960, 0, 1.0), 1.0)), (lerp(1.6, 4.0, p), lerp(560, 562, p), lerp(1060, 1100, p))
+    light(562, 1080, 900, 1.2)
+    return BG(K.PL(g(photo_girl(gl), 540, 960, 0, 1.0), 1.0)), (lerp(1.6, 3.2, p), lerp(560, 562, p), lerp(1060, 1100, p))
 
 
 # ============================================================ 20 Dadi's ring. (SCARE, match cut to her face)
@@ -213,7 +217,7 @@ def s20_dadi(t):
     dur = epi.T_TITLE - A("Dadi's ring.")
     o = [BG(K.room(t, lamp=True, drawings=1, charpai="dadi"))]
     o.append(bust("dadi", "haunted", 540, 980, 2.6, t=t, pose={"head": 2}))
-    return "".join(o), cam(t, dur, 1.4, 1.9, (600, 980), (640, 990), drift=0.3)
+    return "".join(o), cam(t, dur, 1.3, 1.55, (600, 940), (620, 930), drift=0.3)
 
 
 @shot(epi.T_TITLE, epi.DUR, look="lamp")
