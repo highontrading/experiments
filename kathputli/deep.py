@@ -24,8 +24,10 @@ THATCH, THATCH_SH = "#A88A52", "#76603A"
 LIME = "#E9DFC6"
 
 
-def plane(svg, f=1.0, blur=0.0, haze=0.0):
-    return f'<!--P {f:.3f} {blur:.2f} {haze:.3f}-->{svg}<!--/P-->'
+def plane(svg, f=1.0, blur=0.0, haze=0.0, anim=False):
+    """anim=True for a background plane that changes every frame (smoke, flicker): it is redrawn per frame
+    instead of being cached once per shot"""
+    return f'<!--P {f:.3f} {blur:.2f} {haze:.3f} {int(anim)}-->{svg}<!--/P-->'
 
 
 def split_planes(svg):
@@ -39,9 +41,11 @@ def split_planes(svg):
             break
         rest.append(svg[i:a])
         e = svg.find("-->", a)
-        f, b, h = (float(v) for v in svg[a + 6:e].split())
+        vals = [float(v) for v in svg[a + 6:e].split()]
+        f, b, h = vals[:3]
+        an = len(vals) > 3 and vals[3] > 0
         z = svg.find("<!--/P-->", e)
-        out.append((f, b, h, svg[e + 3:z]))
+        out.append((f, b, h, svg[e + 3:z]) if not an else (f, b, h, svg[e + 3:z], True))
         i = z + 9
     tail = "".join(rest).strip()
     if tail:

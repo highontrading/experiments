@@ -25,7 +25,10 @@ import props as P
 import detail as D
 import sets2 as S2
 import kcast as KC
+import kcast2 as K2
 import epi
+import looks
+import deep as DP
 
 W, H = 1080, 1920
 BOOT = 32
@@ -40,19 +43,24 @@ def add_face(x, y, r):
 
 __all__ = ["np", "ink", "shape", "ellipse_pts", "dot", "g", "f1", "INK", "PAPER", "OCHRE", "BRICK", "TEAL", "SKIN",
            "UMBER", "tone", "pose_track", "spring", "ease", "ease_out", "lerp", "place", "C", "K", "P", "D", "S2", "epi",
-           "KC", "SHOTS", "FACES", "shot", "BG", "FX", "cam", "pop", "antic", "breathe", "stand", "person", "hold",
+           "KC", "K2", "DP", "light", "SHOTS", "FACES", "shot", "BG", "FX", "cam", "pop", "antic", "breathe", "stand", "person", "hold",
            "hand_over", "walk", "candle_light", "face", "add_face", "previously", "end_card", "RIGS", "W", "H"]
 
 RIGS = {"chhoti": (KC.chhoti_rig, 100), "dadi": (KC.dadi_rig, 120), "munna": (KC.munna_rig, 78),
-        "ganga": (KC.ganga_rig, 116), "sutradhar": (KC.sutradhar_rig, 170)}
+        "ganga": (KC.ganga_rig, 116), "sutradhar": (KC.sutradhar_rig, 170),
+        "bapu": (K2.bapu_rig, 150), "thanedar": (K2.thanedar_rig, 150), "vikram": (K2.vikram_rig, 140),
+        "ramkishan": (K2.ramkishan_rig, 146), "charred": (lambda: K2.ramkishan_rig(True), 146),
+        "gauri": (K2.gauri_rig, 98), "potter": (K2.potter_rig, 136)}
 
 
-def shot(start, end, trans="dip", fx=None):
+def shot(start, end, trans="dip", fx=None, look="night"):
+    """look: a preset from looks.LOOKS ("dawn", "day", "night", "dusk", "lamp", "paper", "fire", "sky") or a dict"""
     def deco(fn):
         def wrapped(t):
             FACES.clear()
+            looks.LIGHTS.clear()
             return fn(t)
-        SHOTS.append(dict(start=start, end=end, draw=wrapped, trans=trans, fx=fx, name=fn.__name__))
+        SHOTS.append(dict(start=start, end=end, draw=wrapped, trans=trans, fx=fx, name=fn.__name__, look=look))
         SHOTS.sort(key=lambda s: s["start"])
         return fn
     return deco
@@ -139,6 +147,12 @@ def walk(phase, amp=20, base=None):
     p["arm_f"] = p.get("arm_f", 0) - amp * 0.6 * np.sin(phase)
     p["arm_b"] = p.get("arm_b", 0) + amp * 0.6 * np.sin(phase)
     return p
+
+
+def light(x, y, r, gain=1.0):
+    """register a point light (world coords) for the cinematic renderer"""
+    looks.LIGHTS.append((x, y, r, gain))
+    return ""
 
 
 def candle_light(t, x, y, r=360):

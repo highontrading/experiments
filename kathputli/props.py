@@ -216,7 +216,18 @@ def crow(t, seed=0):
     return "".join(o)
 
 
+CINE = True     # the cinematic renderer computes light itself: darkness() registers lights, glow() is a no-op
+
+
 def darkness(lights, op=(0.58, 0.42), col=INK, extent=(-1500, -1500, 2600, 3400)):
+    if CINE:
+        import looks
+        looks.LIGHTS.extend(tuple(l) for l in lights if l[2] > 1)
+        return ""
+    return _darkness(lights, op, col, extent)
+
+
+def _darkness(lights, op=(0.58, 0.42), col=INK, extent=(-1500, -1500, 2600, 3400)):
     """Night: everything dark except hard-edged pools of light. lights = [(x, y, r)].
     Two hard steps (lit / dim / dark) - two-tone light, no soft gradients.
     Overlapping pools are merged (union), so they never cancel each other out."""
@@ -235,5 +246,7 @@ def darkness(lights, op=(0.58, 0.42), col=INK, extent=(-1500, -1500, 2600, 3400)
 
 
 def glow(x, y, r, col="#4D5C82", op=0.28):
+    if CINE:
+        return ""
     return shape(ellipse_pts(x, y, r, r * 0.9, n=18, lump=0.05, seed=abs(int(x)) % 9973), col, seed=abs(int(y)) % 9973, w=0, outline=False,
                  shade=0, hi=0).replace(f'fill="{col}"', f'fill="{col}" fill-opacity="{op}"', 1)

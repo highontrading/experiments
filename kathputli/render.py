@@ -11,6 +11,9 @@ from multiprocessing import Pool
 import epi as TL
 import shotkit
 import epi
+import looks
+import deep as DP
+import cine
 SHOTS = epi._load("episode_shots", os.path.join(epi.EP_DIR, "shots.py")).SHOTS
 BUILD = os.path.join(epi.EP_DIR, "build")
 os.makedirs(BUILD, exist_ok=True)
@@ -52,9 +55,18 @@ def split_layers(svg):
     return svg[a + 9:b], svg[:a] + svg[b + 10:]
 
 
+def ref_cam(i):
+    """the shot's camera at its first frame: background planes are cached at this framing (parallax origin)"""
+    s = SHOTS[i]
+    if "ref" not in s:
+        s["ref"] = tuple(float(v) for v in s["draw"](0.0)[1])
+    return s["ref"]
+
+
 def compose(t):
     i = shot_at(t)
     s = SHOTS[i]
+    ref = ref_cam(i)
     lt = t - s["start"]
     lq = np.floor(lt * TWOS + 1e-6) / TWOS
     stut = any(a <= t < a + d for a, d in TL.STUTTERS)
@@ -62,7 +74,9 @@ def compose(t):
         lq = np.floor(lt * 7.5) / 7.5
     svg, _ = s["draw"](lq)
     faces = list(shotkit.FACES)
+    lights = list(looks.LIGHTS)
     _, (z, cx, cy) = s["draw"](lt)
+    lights = list(looks.LIGHTS) or lights          # lights follow the smooth clock (flicker)
     if stut:
         r = np.random.default_rng(int(t * 30))
         cx += r.uniform(-28, 28)
@@ -71,8 +85,7 @@ def compose(t):
     blur = 0.0
     kind = None
     dip = 0.0
-    # outgoing whip
-    if i + 1 < len(SHOTS) and s["end"] - t < TR:
+    if i + 1 < len(SHOTS) and s["end"] - t < TR:          # outgoing whip
         p = 1 - (s["end"] - t) / TR
         kind = SHOTS[i + 1]["trans"]
         if kind == "zoom":
@@ -83,8 +96,7 @@ def compose(t):
         else:
             cx += 1500 * p * p * (1 if SHOTS[i + 1]["name"].endswith("back") else -1)
             blur = p
-    # incoming whip
-    elif i > 0 and lt < TR:
+    elif i > 0 and lt < TR:                               # incoming whip
         p = 1 - lt / TR
         kind = s["trans"]
         if kind == "zoom":
@@ -95,14 +107,15 @@ def compose(t):
         else:
             cx -= 1500 * p * p * (1 if s["name"].endswith("back") else -1)
             blur = p
-    tr = f"translate({W / 2},{H / 2}) scale({z:.4f}) translate({-cx:.1f},{-cy:.1f})"
     svg, fx = split_fx(svg)
     bg, fg = split_layers(svg)
-    docs = dict(bg=doc(f'<g transform="{tr}">{bg}</g>') if bg else None,
-                fg=doc(f'<g transform="{tr}">{fg}</g>', bg=None if bg else PAPER),
-                fx=doc(f'<g transform="{tr}">{fx}</g>', bg=None) if fx else None)
+    planes = DP.split_planes(bg) if bg else []
+    lk = s["look"](lt) if callable(s["look"]) else s["look"]
+    look = looks.get(lk, lights)
+    cam = (z, cx, cy)
     faces = [((f[0] - cx) * z + W / 2, (f[1] - cy) * z + H / 2, (f[2] if len(f) > 2 else 120) * z) for f in faces]
-    return docs, dict(blur=blur, kind=kind, fx=s["fx"], shot=i, lt=lt, z=z, dip=dip, t=t, faces=faces)
+    return dict(planes=planes, fg=fg.strip() or None, fx=fx, cam=cam, ref=ref, look=look), \
+        dict(blur=blur, kind=kind, fx=s["fx"], shot=i, lt=lt, z=z, dip=dip, t=t, faces=faces)
 
 
 def rasterize(svg, rgba=False):
@@ -369,11 +382,41 @@ def caption_layer(img, t):
 
 
 # ------------------------------------------------------------------ pipeline
+def finish_cine(img, info, fi):
+    """transitions, scare flash, flashback tint on top of the cinematic frame"""
+    rng = np.random.default_rng(fi * 7919 + 13)
+    if info["blur"] > 0:
+        img = zoom_blur(img, info["blur"]) if info["kind"] == "zoom" else pan_blur(img, info["blur"])
+    if info.get("dip", 0) > 0:
+        p = info["dip"]
+        if "burn" not in _cache:
+            y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+            _cache["burn"] = (x, y)
+        x, y = _cache["burn"]
+        r2 = np.random.default_rng(info["shot"] * 31)
+        bx, by = r2.uniform(0, W), r2.choice([0, H])
+        d = np.sqrt((x - bx) ** 2 + (y - by) ** 2) / (H * (0.25 + 0.9 * p))
+        burn = np.clip(1 - d, 0, 1)[..., None] ** 1.5
+        img = img * (1 - 0.92 * p) + burn * np.array([0.85, 0.42, 0.12], np.float32) * p * 0.9
+    for a0, d0 in TL.FLASHES:
+        if a0 <= info.get("t", -1) < a0 + d0:
+            img = img * 0.35 + np.array([0.62, 0.08, 0.05], np.float32) * 0.65
+    if info["fx"] == "replay":
+        l = img.mean(2, keepdims=True)
+        sep = np.concatenate([l * 1.08, l * 0.92, l * 0.7], 2)
+        img = img * 0.35 + sep * 0.65
+        for _ in range(3):
+            x = int(rng.uniform(0, W))
+            img[:, max(0, x - 1):x + 1] *= 0.6
+    return np.clip(img, 0, 1)
+
+
 def render_frame(fi):
     t = fi / TL.FPS
     docs, info = compose(t)
-    img = layered(docs)
-    img = finish(img, info, fi)
+    img = cine.frame(docs["planes"], docs["fg"], docs["fx"], docs["cam"], docs["look"], ref=docs["ref"], t=t,
+                     seed=fi)
+    img = finish_cine(img, info, fi)
     img = badge(img, t)
     img = caption_layer(img, t)
     return (img * 255).astype(np.uint8)
