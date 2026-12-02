@@ -31,6 +31,13 @@ def rasterize(svg, rgba=True):
 def gblur(a, r):
     if r <= 0.05:
         return a
+    if r >= 6:     # wide blurs: do them on a downsampled copy (same look, a fraction of the time)
+        k = int(min(4, r // 3))
+        h, w = a.shape[:2]
+        sm = cv2.resize(a, (w // k, h // k), interpolation=cv2.INTER_AREA)
+        sm = cv2.GaussianBlur(sm, (0, 0), float(r) / k)
+        out = cv2.resize(sm, (w, h), interpolation=cv2.INTER_LINEAR)
+        return out.reshape(a.shape)
     return cv2.GaussianBlur(a, (0, 0), float(r))
 
 
@@ -241,8 +248,7 @@ def frame(planes, fg_svg, fx_svg, cam, look, ref=None, t=0.0, seed=0):
     # ---- foreground framing (out of focus, in front of everything)
     for (f, blur, haze, svg) in front:
         pc = plane_cam(f, cam, ref)
-        lay = rasterize(doc(f'<g transform="{cam_tr(*pc)}">{svg}</g>', bg=None))
-        pm = gblur(np.concatenate([lay[..., :3] * lay[..., 3:4], lay[..., 3:4]], 2), blur)
+        pm = _warp_canvas(_plane_canvas(svg, ref, blur, 0.0, hz), pc)
         a = pm[..., 3:4]
         rgb = pm[..., :3] / (a + 1e-5) * (amb * 0.6 + kc * fo * 0.15)
         img = rgb * a + img * (1 - a)

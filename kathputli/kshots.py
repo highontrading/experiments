@@ -374,3 +374,23 @@ def mural_static(n_shows=4, fresh_dadi=False):
     if fresh_dadi:
         o.append(g(drawing_dadi(9900), 540, 1900, 0, 1.0))
     return "".join(o)
+
+
+def hands(t, marks=1.0):
+    """Chhoti's two hands, palms up, close; thin red lines rise around the fingers"""
+    o = []
+    for k, sx in enumerate((-1, 1)):
+        cx = 540 + sx * 230
+        o.append(shape(ellipse_pts(cx, 1300, 170, 200, n=18), SKIN, seed=9100 + k, w=5, shade=0.2, hi=0.08))
+        for j in range(4):
+            fx = cx + sx * (-110 + j * 72)
+            o.append(shape([(fx - 30, 1180), (fx + 30, 1180), (fx + 26, 860 + abs(j - 1.5) * 50),
+                            (fx - 26, 860 + abs(j - 1.5) * 50)], SKIN, seed=9110 + k * 5 + j, w=4.5, shade=0.18, hi=0.06))
+            for r in range(3):
+                y = 1120 - r * 90 + abs(j - 1.5) * 20
+                if marks * 3 > r:
+                    o.append(ink([(fx - 28, y), (fx, y - 10), (fx + 28, y)], w=4, seed=9130 + k * 20 + j * 3 + r,
+                                 color="#B0201A", taper=(0, 0), opacity=0.9))
+        o.append(shape(ellipse_pts(cx + sx * 200, 1350, 60, 110, n=12, rot=sx * 0.6), SKIN, seed=9190 + k, w=4.5,
+                       shade=0.18, hi=0.06))
+    return "".join(o)
