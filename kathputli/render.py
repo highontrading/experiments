@@ -108,6 +108,8 @@ def compose(t):
             blur = p
         elif kind == "dip":
             dip = p
+        elif kind == "cut":
+            kind = None
         else:
             cx += 1500 * p * p * (1 if SHOTS[i + 1]["name"].endswith("back") else -1)
             blur = p
@@ -121,6 +123,8 @@ def compose(t):
             blur = p
         elif kind == "dip":
             dip = p
+        elif kind == "cut":
+            kind = None
         else:
             cx -= 1500 * p * p * (1 if s["name"].endswith("back") else -1)
             blur = p

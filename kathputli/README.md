@@ -7,7 +7,7 @@ is drawn in code (engine copied from `../thirteenth-door`, which descends from `
 
 **Tagline:** Every show ends with one less of us.
 
-**Status:** bible approved (English narration). Show 1 "The Puppet Box" is finished: `episodes/show01/out/show01_the-puppet-box.mp4` (64.6 s) and `episodes/show01/out/show01_contact_sheet.jpg`. 3,758 ElevenLabs credits spent so far.
+**Status:** all 13 shows finished (English narration). Final MP4s and contact sheets are in project files under `kathputli/episodes/` (`showNN_<slug>.mp4`, `showNN_contact_sheet.jpg`), each 52-65 s and under 100 MB. 6,526 ElevenLabs credits spent on the series.
 
 ---
 
@@ -77,12 +77,12 @@ Counter on screen: **SHOW n/13**. Each episode is one night's show.
 
 | Show | Device (texture) | What happens | Ends on |
 |---|---|---|---|
-| 1 · *The Booth* | Chhoti's school slate and notebook (chalk on slate, ruled paper) | The booth appears overnight. That night's show: a puppet of Ganga the water-carrier falls into a painted well. In the morning her pots sit by the real well and Ganga is gone. A new puppet with her face hangs in the booth. | Chhoti opens the puppet box. A puppet with her face, eyes still blank. |
+| 1 · *The Puppet Box* | Chhoti's school slate and notebook (chalk on slate, ruled paper) | The booth appears overnight. That night's show: a puppet of Ganga the water-carrier falls into a painted well. In the morning her pots sit by the real well and Ganga is gone. A new puppet with her face hangs in the booth. | Chhoti opens the puppet box. A puppet with her face, eyes still blank. |
 | 2 · *The Patterns* | The carver's pattern sheets (blueprint lines, measured puppet joints) | Hidden in the booth: 13 pattern sheets dated 1912, one per puppet. Twelve have names. The 13th just says "the daughter", with Chhoti's face. Each night one more eye-stroke gets painted. | Dadi sees the signature, *Ramkishan*, and drops her lamp: "He can't be back. I watched him burn." |
 | 3 · *The Desert Mail* | 1912 newspaper clippings (halftone, column rules) | In the old school cupboard: clippings about a puppeteer burned in his booth after the zamindar accused him of theft. His daughter vanished. Every villager taken so far descends from one of the twelve who watched. | The clipping's photo of the crowd: a little girl wearing Dadi's silver nose ring. |
 | 4 · *The Rules* | "Rules for the audience", painted on the back of the curtain (stencil paint, flaking) | Dadi admits she was in the crowd that night, "just a child, I did nothing". The rules: sit before the lamp is lit; never clap for the death scene; never stand behind the booth; ... 13. "The show ends when the daughter comes home." Vikram laughs and walks behind the booth. | Behind the booth there is no one. The strings rise into the night sky. |
 | 5 · *Munna's Wall* | A child's charcoal drawings on the mud wall | Munna has been watching every show. His drawings show a giant figure in the sky holding the strings, and the Sutradhar dangling from strings too. He is a puppet. | Munna's newest drawing: tonight's show, with Dadi's puppet on stage. |
-| 6 · *The FIR* | The Thanedar's police report (typewriter, carbon smudge, official stamp) | Five people missing. The Thanedar arrests the Sutradhar and locks the cell. That night Dadi's puppet falls on stage, yet in the morning she is still at home: the only one ever spared. The cell holds only a wooden puppet. | The last line of the FIR, in someone else's handwriting: "She is not one of the twelve. She is the thirteenth." |
+| 6 · *The Report* | The Thanedar's police report (typewriter, carbon smudge, official stamp) | Five people missing. The Thanedar arrests the Sutradhar and locks the cell. That night Dadi's puppet falls on stage, yet in the morning she is still at home: the only one ever spared. The cell holds only a wooden puppet. | The last line of the FIR, in someone else's handwriting: "She is not one of the twelve. She is the thirteenth." |
 | 7 · *The Record* | A 1912 gramophone record from the haveli (spinning label, sepia, needle crackle) | The zamindar recorded the 1912 show. On it: the crowd, the accusation, a man's voice: "I will come back for my daughter." A girl screams "Baba!" | Listening, Dadi whispers "Baba" in perfect time with the girl on the record. |
 | 8 · *Dadi's Letter* | A letter in a tin box (Devanagari-styled ink on blue paper, folds) | Dadi's letter, written in case she is taken: her real name is Gauri. The zamindar made her point at her own father. She has lit a lamp for him every night for 40 years. | "He doesn't want me any more. He wants a daughter. Chhoti, you have my face." The next morning Dadi is gone; her puppet hangs. |
 | 9 · *The Carver's Journal* | Ramkishan's journal (woodcut prints, carved-line texture) | Found in the booth's false floor. 1912 entries: a kind man, then the fire, then the promise to the strings. The last entry is dated after his death: "The daughter grew old. Her granddaughter will do." Whoever holds the strings becomes the Sutradhar forever. | Chhoti's puppet now has both eyes painted, and red string marks are rising on her own fingers. |
@@ -152,10 +152,23 @@ string-driven poses, while living characters move with normal weight.
 - Narration: one narrator voice for the whole series (adult Chhoti looking back): see below.
 
 ## Episode status
-| Show | Script | Design | Shots | Audio | MP4 |
-|---|---|---|---|---|---|
-| 1 · The Puppet Box | done | done (`out/show01_design_sheet.jpg`) | 27 shots, checks PASS on real timing | done (VO, score, SFX, logo) | done, 64.6 s |
-| 2–13 | — | — | — | — | — |
+| Show | Shots | Audio | MP4 |
+|---|---|---|---|
+| 1 · The Puppet Box | 27 | VO, score, SFX, logo | done, 64.7 s |
+| 2 · The Patterns | 23 | VO, score, SFX, logo | done, 56.5 s |
+| 3 · The Desert Mail | 21 | VO, score, SFX, logo | done, 54.0 s |
+| 4 · The Rules | 17 | VO, score, SFX, logo | done, 54.7 s |
+| 5 · Munna's Wall | 16 | VO, score, SFX, logo | done, 52.2 s |
+| 6 · The Report | 18 | VO, score, SFX, logo | done, 53.7 s |
+| 7 · The Record | 17 | VO, score, SFX, logo | done, 52.3 s |
+| 8 · Dadi's Letter | 15 | VO, score, SFX, logo | done, 55.2 s |
+| 9 · The Carver's Journal | 23 | VO, score, SFX, logo | done, 56.2 s |
+| 10 · Inside the Booth | 21 | VO, score, SFX, logo | done, 54.5 s |
+| 11 · Above the Sky | 20 | VO, score, SFX, logo | done, 53.9 s |
+| 12 · Father and Daughter | 15 | VO, score, SFX, logo | done, 54.7 s |
+| 13 · The Last Show | 23 | VO, score, SFX, logo | done, 57.0 s |
+
+Every show validates (`tools/validate.py`). Renders were split across parallel threads and merged here; rebuild one with `EPISODE_DIR=episodes/showNN ./make_episode.sh showNN all`.
 
 ## Voice, model, credits
 - **Narrator:** "Samayra - Gripping Suspense Narrator" (ElevenLabs Voice Library, Indian English, adult woman),
@@ -174,4 +187,5 @@ string-driven poses, while living characters move with normal weight.
 |---|---|
 | Show 1 narration (620 chars, eleven_v4) | ~263 |
 | Series sound library (29 SFX) + 4 music cues (one-off) | ~3,495 |
-| **Total spent** | **3,758** (account: 16,518 / 40,000 used this cycle after the run) |
+| Shows 2-13 narration and added cues | ~2,768 |
+| **Total spent** | **6,526** (account: 19,286 / 40,000 used this cycle) |
