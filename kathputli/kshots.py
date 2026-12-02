@@ -235,22 +235,42 @@ def photo_girl(glow=1.0):
     return "".join(o)
 
 
-def rules_curtain(n_shown=4, t=99.0):
-    """the back of the curtain: old rules in flaking paint (the last in a child's hand)"""
+RULES = [("SIT BEFORE", "THE LAMP IS LIT"), ("NEVER CLAP", "FOR THE DEATH"), ("NEVER STAND", "BEHIND THE BOOTH")]
+RULE_Y = [560, 800, 1040]          # centre of each rule block (numeral + two lines)
+HAND_Y = 1300
+
+
+def rules_curtain(n_shown=4, t=99.0, focus=None):
+    """the back of the curtain: old rules in flaking paint (the last in a child's hand).
+    Each rule is set on two short lines so a close-up never runs off the frame; `focus` (0-2) lifts the rule
+    being read and dims the others."""
     o = [K.D.rect(-700, -900, 1800, 2900, "#7A2018")]
     for k in range(30):
         x = -700 + k * 90
         o.append(ink([(x, -900), (x + 10, 2900)], w=8, seed=9700 + k, color="#5E1610"))
-    rules = ["SIT BEFORE THE LAMP IS LIT", "NEVER CLAP FOR THE DEATH", "NEVER STAND BEHIND THE BOOTH"]
-    for k, r in enumerate(rules[:n_shown]):
-        o.append(P.text(str(k + 1) + ".  " + r, 540, 700 + k * 150, 50, "#E8D6A8", family="Liberation Serif", weight=700))
+    bands = []
+    for k, (l1, l2) in enumerate(RULES[:n_shown]):
+        cy = RULE_Y[k]
+        op = 0.95 if focus is None or focus == k else 0.32
+        col = "#F0DEB0" if focus == k else "#E8D6A8"
+        o.append(f'<g opacity="{op}">')
+        o.append(P.text("\u2014  " + "I" * (k + 1) + "  \u2014", 540, cy - 62, 30, col, family="Liberation Serif",
+                        weight=700, spacing=6))
+        o.append(P.text(l1, 540, cy + 4, 56, col, family="Liberation Serif", weight=700, spacing=5))
+        o.append(P.text(l2, 540, cy + 70, 56, col, family="Liberation Serif", weight=700, spacing=5))
+        o.append('</g>')
+        bands.append((cy - 100, cy + 90))
     if n_shown > 3:
-        o.append(hand_text(["the show ends when", "the daughter comes home"], 540, 1240, 66, "#F2E4C0", t=t, speed=22,
+        o.append(hand_text(["the show ends when", "the daughter comes home"], 540, HAND_Y, 66, "#F2E4C0", t=t, speed=22,
                            anchor="middle"))
+        bands.append((HAND_Y - 70, HAND_Y + 110))
     rng = np.random.default_rng(97)
-    for k in range(120):         # flaking paint
-        x, y = rng.uniform(80, 1000), rng.uniform(600, 1400)
-        o.append(dot(x, y, rng.uniform(3, 9), "#7A2018"))
+    for k in range(160):         # flaking paint: chips on the cloth, never through a letter
+        x, y = rng.uniform(60, 1020), rng.uniform(380, 1560)
+        r = rng.uniform(3, 9)
+        if any(a - r <= y <= b + r for a, b in bands):
+            continue
+        o.append(dot(x, y, r, "#93302A" if k % 3 else "#5E1610"))
     return "".join(o)
 
 

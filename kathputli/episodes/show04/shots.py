@@ -10,8 +10,14 @@ A = epi.at
 E = epi.end
 
 
-def curtain_doc(t, n, tt=99.0):
-    return BG(K.PL(dark_bg("#3A0E0A"), 0.5) + K.PL(rules_curtain(n, tt), 1.0))
+def curtain_doc(t, n, tt=99.0, focus=None):
+    return BG(K.PL(dark_bg("#3A0E0A"), 0.5) + K.PL(rules_curtain(n, tt, focus), 1.0))
+
+
+def rule_cam(t, dur, k):
+    """slow push on the rule being read; zoom kept low enough that its widest line stays inside the frame"""
+    cy = RULE_Y[k] + 10
+    return cam(t, dur, 1.22, 1.3, (540, cy + 12), (540, cy), drift=0.25)
 
 
 # ============================================================ 01 previously: the girl wore Dadi's ring
@@ -78,20 +84,20 @@ def s07_rules(t):
 
 @shot(A("Sit before"), A("Never clap"), look="lamp")
 def s08_r1(t):
-    light(300, 500, 900, 1.2)
-    return curtain_doc(t, 1), cam(t, A("Never clap") - A("Sit before"), 1.5, 1.6, (540, 700), (560, 700), drift=0.3)
+    light(540, RULE_Y[0], 900, 1.2)
+    return curtain_doc(t, 3, focus=0), rule_cam(t, A("Never clap") - A("Sit before"), 0)
 
 
 @shot(A("Never clap"), A("Never stand"), trans="whip", look="lamp")
 def s09_r2(t):
-    light(300, 650, 900, 1.2)
-    return curtain_doc(t, 2), cam(t, A("Never stand") - A("Never clap"), 1.5, 1.6, (540, 850), (560, 850), drift=0.3)
+    light(540, RULE_Y[1], 900, 1.2)
+    return curtain_doc(t, 3, focus=1), rule_cam(t, A("Never stand") - A("Never clap"), 1)
 
 
 @shot(A("Never stand"), A("And the last"), trans="whip", look="lamp")
 def s10_r3(t):
-    light(300, 800, 900, 1.2)
-    return curtain_doc(t, 3), cam(t, A("And the last") - A("Never stand"), 1.5, 1.6, (540, 1000), (560, 1000), drift=0.3)
+    light(540, RULE_Y[2], 900, 1.2)
+    return curtain_doc(t, 3, focus=2), rule_cam(t, A("And the last") - A("Never stand"), 2)
 
 
 # ============================================================ 11 and the last rule, in a child's hand
@@ -99,9 +105,11 @@ def s10_r3(t):
 def s11_last(t):
     dur = A("Vikram,") - A("And the last")
     tw = A("the show ends") - A("And the last")
-    light(540, 1100, 900, 1.3)
+    light(540, HAND_Y, 900, 1.3)
     p = ease(min(1, t / dur))
-    return curtain_doc(t, 4, max(0, t - tw + 0.3)), (lerp(1.0, 1.4, p), 540, lerp(1050, 1250, p))
+    # printed rules dim once the child's line starts writing; push stops before rule I leaves the top of frame
+    foc = -1 if t > tw - 0.3 else None
+    return curtain_doc(t, 4, max(0, t - tw + 0.3), foc), (lerp(0.95, 1.1, p), 540, lerp(960, HAND_Y - 150, p))
 
 
 # ============================================================ 12 Vikram, the zamindar's grandson, laughed
@@ -137,7 +145,7 @@ def s14_follow(t):
     dur = A("There was nobody") - A("I followed")
     p = t / dur
     o = [BG(K3.booth_back(t, flap=0.0, strings=0.0))]
-    ch, _ = chhoti_lamp(t, lerp(80, 260, p), 2500, 1.0, "wary", walk_amp=14, r=360)
+    ch, _ = chhoti_lamp(t, lerp(80, 300, p), 2500, 1.0, "wary", walk_amp=14, r=360)
     o.append(ch)
     return "".join(o), cam(t, dur, 0.66, 0.72, (420, 1800), (480, 1760))
 
@@ -149,9 +157,10 @@ def s15_nobody(t):
     tn = A("No puppeteer.") - A("There was nobody")
     fl = ease(min(1, t / 0.8))
     o = [BG(K3.booth_back(t, flap=fl, strings=0.0))]
-    ch, _ = chhoti_lamp(t, 230, 2500, 1.0, "shock" if t > tn else "wary", r=360)
+    ch, _ = chhoti_lamp(t, 300, 2500, 1.0, "shock" if t > tn else "wary", r=360)
     o.append(ch)
-    return "".join(o), cam(t, dur, 0.9, 1.2 if t > tn else 1.0, (540, 1500), (540, 1560))
+    # framed so her face sits above the caption band and the dark opening stays in shot; snap-push on the scare
+    return "".join(o), cam(t, dur, 1.0, 1.22 if t > tn else 1.06, (540, 1960), (540, 1900))
 
 
 # ============================================================ 16 just strings... rising into the night sky (cliffhanger)
@@ -159,10 +168,11 @@ def s15_nobody(t):
 def s16_strings(t):
     dur = epi.T_TITLE - A("Just strings")
     o = [BG(K3.booth_back(t, flap=1.0, strings=min(1, t / 0.6)))]
-    ch, _ = chhoti_lamp(t, 230, 2500, 1.0, "terror", r=360, extra={"head": -20})
+    ch, _ = chhoti_lamp(t, 300, 2500, 1.0, "terror", r=360, extra={"head": -20})
     o.append(ch)
     p = ease(min(1, t / dur))
-    return "".join(o), (lerp(0.85, 0.7, p), lerp(560, 560, p), lerp(1600, 600, p))
+    # pull back rather than tilt away: she stays whole (face clear of the caption) as the strings rise behind
+    return "".join(o), (lerp(0.85, 0.68, p), 560, lerp(1750, 1650, p))
 
 
 @shot(epi.T_TITLE, epi.DUR, look="lamp")
