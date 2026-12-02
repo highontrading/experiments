@@ -353,19 +353,8 @@ def sky_climb(t, prog=0.0, past=True):
         y = (rng.uniform(-900, 3000) + t * 220) % 3900 - 900
         st.append(dot(x, y, rng.uniform(2, 5), "#F4ECD8"))
     o.append(PL("".join(st), 0.6, 0, 0, anim=True))
-    if past:   # past shows flickering past as small torn frames
-        sc = []
-        scenes = [g(K.well_struct(True), -540, -1500), KS.slate([("SHOW 1", 150)], 99, None),
-                  g(KS.booth_static(1.0, "well"), 0, 300, 0, 0.8),
-                  g(KC.puppet_head("chhoti", 6100), 0, 60, 0, 2.2)]
-        for k, sv in enumerate(scenes):
-            y = ((k * 900 + t * 520) % 3600) - 900
-            x = (-300, 1300, -200, 1250)[k]
-            vis = 0.55 + 0.4 * np.sin(t * 13 + k * 2)
-            frame = (shape([(-260, -340), (260, -340), (260, 340), (-260, 340)], "#D8C49A", seed=7600 + k, w=6, shade=0,
-                           hi=0) + f'<g opacity="{vis:.2f}">' + g(sv, 0, 0, 0, 0.4) + '</g>')
-            sc.append(g(frame, x, y, (k - 1.5) * 6, 1.0))
-        o.append(PL("".join(sc), 0.8, 0.8, 0.1, anim=True))
+    if past:   # past shows flickering past: real stills from Shows 1-10 in torn paper frames
+        o.append(PL(past_cards(t if past is True else past), 0.8, 0.8, 0.1, anim=True))
     strings = "".join(ink([(x, -900), (x + 6, 3200)], w=3, seed=7650 + j, color=tone(PAPER)[1], taper=(0, 0), wobble=0.2)
                       for j, x in enumerate((300, 455, 625, 780)))
     o.append(PL(strings, 1.0))
@@ -373,6 +362,40 @@ def sky_climb(t, prog=0.0, past=True):
                         for j, x in enumerate((-180, 1260))), 1.5, 8, 0))
     light(540, 200, 1300, 0.6)
     return "".join(o)
+
+
+@lru_cache(None)
+def _past_img(n):
+    import base64, os
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "past", f"show{n:02d}.jpg")
+    return base64.b64encode(open(f, "rb").read()).decode()
+
+
+@lru_cache(None)
+def _past_card(n):
+    """one torn paper frame (520x680) holding a real still from show n, labelled underneath"""
+    k = n - 1
+    o = shape([(-270, -350), (270, -350), (270, 390), (-270, 390)], "#D8C49A", seed=7600 + k, w=6, shade=0, hi=0,
+              smooth=False)
+    o += (f'<image x="-240" y="-320" width="480" height="628" preserveAspectRatio="xMidYMid slice" '
+          f'href="data:image/jpeg;base64,{_past_img(n)}"/>')
+    o += ink([(-240, -320), (240, -320), (240, 308), (-240, 308), (-240, -320)], w=5, seed=7620 + k, color="#3A2A1E",
+             taper=(0, 0))
+    o += P.text(f"SHOW {n}", 0, 362, 46, "#3A2A1E", family="Caveat", weight=700)
+    return o
+
+
+def past_cards(t):
+    """Shows 1..10 stream down past the climber, alternating sides (t: seconds since the stream began)"""
+    sc = []
+    for k in range(10):
+        y = -600 + t * 1750 - k * 640
+        if not -1200 < y < 3400:
+            continue
+        x = (40, 1040)[k % 2] + 30 * np.sin(k * 1.7)
+        vis = 0.86 + 0.14 * np.sin(t * 17 + k * 2.3)      # projector flicker, never fading out
+        sc.append(f'<g opacity="{vis:.2f}">' + g(_past_card(k + 1), x, y, (k % 2 * 2 - 1) * (4 + k % 3 * 2), 0.78) + '</g>')
+    return "".join(sc)
 
 
 # ------------------------------------------------------------------ the workshop above the sky
