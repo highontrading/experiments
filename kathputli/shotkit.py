@@ -164,8 +164,9 @@ def previously(t, label="PREVIOUSLY"):
     """small 'previously' tag for the recap shot (Doors 2-13 open with a 2-3 s recap of the last cliffhanger,
     drawn as a sepia flashback: use @shot(..., fx="replay") and put this in the shot)."""
     a = min(1, t / 0.3)
-    return g(P.text(label, 0, 0, 44, PAPER, family="Liberation Serif", weight=700, spacing=8) +
-             ink([(-170, 18), (170, 16)], w=3, seed=11, color=BRICK), 540, 260, 0, a)
+    # screen-locked: the recap camera pushes in hard, and a world-space tag drifted off the top of frame
+    return "<!--HUD-->" + g(P.text(label, 0, 0, 44, PAPER, family="Liberation Serif", weight=700, spacing=8) +
+                            ink([(-170, 18), (170, 16)], w=3, seed=11, color=BRICK), 540, 260, 0, a) + "<!--/HUD-->"
 
 
 def end_card(t, number, title, next_line, question, door_stain=True):
