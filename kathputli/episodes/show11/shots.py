@@ -26,7 +26,7 @@ def climber(t, x=540, feet=2350, s=1.6, expr="resolve"):
 def climb_shot(t, prog0, prog1, dur, past=False, expr="resolve"):
     p = lerp(prog0, prog1, min(1, t / dur))
     o = [BG(K3.sky_climb(t, p, past=past)), climber(t, expr=expr)]
-    return "".join(o), cam(t, dur, 0.78, 0.84, (540, 1300), (540, 1260), drift=0.4)
+    return "".join(o), cam(t, dur, 0.78, 0.84, (540, 1620), (540, 1580), drift=0.4)   # her face above the captions
 
 
 def carver(t, x, feet, s, expr="calm", flip=False, knife=True, head=None):
@@ -51,7 +51,7 @@ def s01_recap(t):
     mu, hip = stand("munna", {"arm_f": -170, "head": -20}, "shock", 440, 1500 - 300 * t, 0.86, t=t, seed=3)
     o = [BG(K3.hall(t, eyes=1.0, lamp=None, bench=False)), mu]
     o.append(ink([(448, 1500 - 300 * t - 280), (452, -2000)], w=2.6, seed=10010, color="#E8DCC0", taper=(0, 0)))
-    ch, _ = _cl(t, 640, 2300, 1.0, "terror", r=700, gain=1.4)
+    ch, _ = _cl(t, 640, 1980, 1.0, "terror", r=700, gain=1.4)
     o.append(ch)
     o.append(FX(previously(t)))
     return "".join(o), cam(t, dur, 0.66, 0.64, (520, 1300), (520, 1100))
@@ -74,37 +74,37 @@ def s04_banyan(t):
 
 
 @shot(A("Past the stars."), A("Every show"), trans="whip", look="sky")
-def s05_stars(t):
-    return climb_shot(t, 0.55, 0.85, A("Every show") - A("Past the stars."))
+def s05_stars(t):      # the past-show cards start streaming in here and carry on through s06
+    return climb_shot(t, 0.55, 0.85, A("Every show") - A("Past the stars."), past=t + 1e-3)
 
 
 # ============================================================ 06 every show flickered past me
-@shot(A("Every show"), A("The well."), look="sky")
+@shot(A("Every show"), A("The well."), trans="cut", look="sky")
 def s06_flicker(t):
     dur = A("The well.") - A("Every show")
-    o = [BG(K3.sky_climb(t, 0.9, past=True)), climber(t)]
-    return "".join(o), cam(t, dur, 0.62, 0.66, (540, 1200), (540, 1180))
+    o = [BG(K3.sky_climb(t, 0.9, past=t + A("Every show") - A("Past the stars."))), climber(t)]
+    return "".join(o), cam(t, dur, 0.62, 0.66, (540, 1600), (540, 1580))
 
 
-@shot(A("The well."), A("The patterns."), trans="whip", fx="replay", look="dawn")
+@shot(A("The well."), A("The patterns."), trans="cut", fx="replay", look="dawn")
 def s07_well(t):
     return BG(K.well(t, "dawn", pots=True, villagers=False)), cam(t, A("The patterns.") - A("The well."), 0.9, 1.0,
                                                                    (540, 1450), (540, 1430))
 
 
-@shot(A("The patterns."), A("The fire."), trans="whip", fx="replay", look="paper")
+@shot(A("The patterns."), A("The fire."), trans="cut", fx="replay", look="paper")
 def s08_patterns(t):
     return BG(table_set(t, (1000, 400)) + K.PL(g(pattern_sheet("the daughter", "chhoti", seed=12), 540, 1000, -3, 1.2),
                                               1.0)), cam(t, A("The fire.") - A("The patterns."), 1.0, 1.06, (540, 1000),
                                                          (540, 990))
 
 
-@shot(A("The fire."), A("The record."), trans="whip", fx="replay", look="fire")
+@shot(A("The fire."), A("The record."), trans="cut", fx="replay", look="fire")
 def s09_fire(t):
     return BG(K3.fire_night(t, 1.0)), cam(t, A("The record.") - A("The fire."), 0.9, 1.0, (K.BX, 1500), (K.BX, 1460))
 
 
-@shot(A("The record."), A("At the top"), trans="whip", fx="replay", look="lamp")
+@shot(A("The record."), A("At the top"), trans="cut", fx="replay", look="lamp")
 def s10_record(t):
     return BG(K.room(t, lamp=True, drawings=5, charpai="dadi", gramophone=True, record_spin=t)), \
         cam(t, A("At the top") - A("The record."), 1.3, 1.4, (420, 1760), (420, 1740))
@@ -117,7 +117,7 @@ def s11_top(t):
     rise = ease(min(1, t / 1.2))
     o = [BG(K3.workshop(t, hung=HUNG))]
     o.append(carver(t, 900, 2350, 1.05, "side", flip=False, head=0))
-    ch, _ = stand("chhoti", {"head": 8, "arm_f": -40}, "wary", 220, lerp(2800, 2450, rise), 1.0, t=t, seed=2)
+    ch, _ = stand("chhoti", {"head": 8, "arm_f": -40}, "wary", 220, lerp(2700, 2280, rise), 1.0, t=t, seed=2)
     o.append(ch)
     return "".join(o), cam(t, dur, 0.56, 0.62, (560, 1500), (620, 1520))
 
@@ -194,7 +194,7 @@ def s19_home(t):
     dur = epi.T_TITLE - A('"Gauri?"')
     o = [BG(K3.workshop(t, hung=HUNG)), bust("charred", "smile", 540, 960, 2.4, t=t, pose={"head": 6})]
     p = ease(min(1, t / dur))
-    return "".join(o), (lerp(1.1, 1.8, p), 540, lerp(960, 840, p))
+    return "".join(o), (lerp(1.1, 1.8, p), 540, lerp(980, 930, p))
 
 
 @shot(epi.T_TITLE, epi.DUR, look="lamp")

@@ -9,6 +9,17 @@ from kshots import *
 A = epi.at
 E = epi.end
 HUNG = ("munna", "dadi", "ganga", "potter", "vikram", "headwife")
+# 1912 flashback faces: an under-lit torch scare, but bright enough to read on a phone
+FLASH = dict(ambient=(0.24, 0.26, 0.42), key=(1.8, 1.0, 0.48), haze=(0.18, 0.2, 0.34), rays=0.25, ray_thresh=0.7,
+             ray_src=220, motes=50, mote_r=500, back_rim=0.5, exposure=0.8, glow=0.04, rim=1.5, lz=170,
+             bloom_thresh=0.95, sat=1.08)
+
+
+def underlight(x=540, y=960, flick_t=0.0, gain=1.0):
+    """torch held low: a strong warm key under the chin plus a soft fill so the eyes still read"""
+    f = 0.92 + 0.08 * np.sin(flick_t * 23) * np.sin(flick_t * 7)
+    light(x + 40, y + 460, 700, 1.15 * f * gain)
+    light(x - 60, y - 120, 800, 0.3 * gain)
 
 
 def shop(t):
@@ -35,7 +46,7 @@ def strings_down(t, prog):
 def s01_recap(t):
     dur = A('"I\'m not')
     return BG(shop(t)) + bust("charred", "smile", 540, 960, 2.4, t=t) + FX(previously(t)), \
-        cam(t, dur, 1.6, 1.7, (540, 860), (540, 850))
+        cam(t, dur, 1.6, 1.7, (540, 1000), (540, 990))
 
 
 # ============================================================ 02 "I'm not Gauri. I'm her granddaughter."
@@ -47,12 +58,13 @@ def s02_not(t):
 
 
 # ============================================================ 03 "And she was ten. She was terrified."
-@shot(A("And she was ten."), A("I told him"), fx="replay", look="night")
+@shot(A("And she was ten."), A("I told him"), fx="replay", look=FLASH)
 def s03_ten(t):
     dur = A("I told him") - A("And she was ten.")
     o = [BG(K.clearing(t, "night", "closed", torches=[(250, 2000), (1480, 2000)]))]
     o.append(bust("gauri", "terror", 540, 960, 2.6, t=t, pose={"head": 4 * np.sin(t * 9)}))
-    return "".join(o), cam(t, dur, 1.0, 1.1, (540, 1000), (540, 970), drift=0.6)
+    underlight(flick_t=t)
+    return "".join(o), cam(t, dur, 1.0, 1.1, (540, 1260), (540, 1220), drift=0.6)   # face held above the captions
 
 
 # ============================================================ 04 I told him about the lamp
@@ -75,7 +87,7 @@ def s05_forty(t):
 
 
 # ============================================================ 06 his hands went still
-@shot(A("His hands"), A('"Then why'), trans="zoom", look="sky")
+@shot(A("His hands"), A('"Then why'), trans="dip", look="sky")
 def s06_still(t):
     dur = A('"Then why') - A("His hands")
     hip = 2350 - (146 + 32) * 1.15
@@ -84,7 +96,8 @@ def s06_still(t):
     svg, _ = stand("charred", pose, "sad", 640, 2350, 1.15, t=0)
     o = [BG(shop(t)), svg + g(KC.puppet_head("chhoti_both", 6300), hx, hy + 12, -60, 0.35) +
          hand_over(pose, "f", hx, hy, 1.15) + hand_over(pose, "b", hx - 23, hy + 35, 1.15, seed=1)]
-    return "".join(o), cam(t, dur, 1.8, 1.9, (hx - 20, hy + 20), (hx - 20, hy + 10), drift=0.2)
+    # framed on the whole carver, head to bench, so the still hands sit in the lower third and nothing is cropped
+    return "".join(o), cam(t, dur, 1.3, 1.4, (hx - 110, hy - 20), (hx - 100, hy - 10), drift=0.2)
 
 
 # ============================================================ 07 "Then why did she point?"
@@ -96,14 +109,16 @@ def s07_why(t):
 
 
 # ============================================================ 08 "Because they held her arms. Because they lied. Not her."
-@shot(A('"Because they'), A("For a long"), look="sky")
+@shot(A('"Because they'), A("For a long"),
+      look=lambda lt: FLASH if lt < A("Because they lied.") - A('"Because they') else "sky")
 def s08_because(t):
     dur = A("For a long") - A('"Because they')
     tl = A("Because they lied.") - A('"Because they')
     if t < tl:
         o = [BG(K.clearing(t, "night", "closed", torches=[(250, 2000)])),
              bust("gauri", "grief", 540, 960, 2.6, t=t, pose={"arm_f": -100, "fore_f": 0})]
-        return "".join(o), cam(t, dur, 1.0, 1.05, (540, 1000), (540, 990), drift=0.6)
+        underlight(flick_t=t, gain=0.6)
+        return "".join(o), cam(t, dur, 1.0, 1.05, (540, 1260), (540, 1250), drift=0.6)
     return BG(shop(t)) + bust("chhoti", "grief", 540, 960, 2.3, t=t, pose={"head": 4}), \
         cam(t, dur, 1.05, 1.12, (540, 1000), (540, 980), drift=0.4)
 
