@@ -22,7 +22,9 @@ def letter_shot(t, upto, focus_line, reveal_t=99.0):
     lines = LETTER[:upto]
     full = sum(len(x) for x in LETTER[:upto - 1])
     svg = letter(lines, t=(full / 26.0) + reveal_t, speed=26.0)
-    y = 1000 - 490 + focus_line * 60
+    # keep the whole sheet in frame (paper spans x 110-970): zoom <= 1.22 centred on x 540, and only lean
+    # gently toward the line being read instead of cropping into it
+    y = 1000 + (focus_line - 5) * 14
     return BG(table_set(t, (1000, 300)) + K.PL(g(svg, 540, 1000, -1.5, 1.0), 1.0)), y
 
 
@@ -33,7 +35,7 @@ def s01_recap(t):
     o = [BG(K.room(t, lamp=True, drawings=5, charpai="dadi", gramophone=True, record_spin=t))]
     o.append(bust("dadi", "broken", 540, 960, 2.4, t=t))
     o.append(FX(previously(t)))
-    return "".join(o), cam(t, dur, 1.2, 1.3, (540, 960), (540, 940))
+    return "".join(o), cam(t, dur, 1.2, 1.3, (540, 1160), (540, 1150))
 
 
 # ============================================================ 02 she went to sleep without a word
@@ -76,7 +78,7 @@ def tin_open():
 def s05_gauri(t):
     dur = A("Ramkishan was") - A('"Chhoti.')
     svg, y = letter_shot(t, 3, 1, reveal_t=t * 1.1 - 1.15)
-    return svg, cam(t, dur, 1.4, 1.5, (520, y), (540, y + 40), drift=0.3)
+    return svg, cam(t, dur, 1.1, 1.18, (540, y - 20), (540, y), drift=0.3)
 
 
 # ============================================================ 06 "Ramkishan was my father."
@@ -84,7 +86,7 @@ def s05_gauri(t):
 def s06_father(t):
     dur = A("The zamindar's men") - A("Ramkishan was")
     svg, y = letter_shot(t, 4, 3, reveal_t=t - 0.2)
-    return svg, cam(t, dur, 1.5, 1.6, (540, y), (560, y), drift=0.3)
+    return svg, cam(t, dur, 1.14, 1.22, (540, y - 10), (540, y + 10), drift=0.3)
 
 
 # ============================================================ 07 they held my arms and made me point (flashback)
@@ -102,7 +104,7 @@ def s07_held(t):
     o.append(men + gr)
     tp = A("I pointed.") - A("The zamindar's men")
     p = ease(min(1, max(0, (t - tp) / 0.6)))
-    return "".join(o), (lerp(0.86, 1.6, p), lerp(560, 520, p), lerp(1600, 1060, p))
+    return "".join(o), (lerp(0.86, 1.5, p), lerp(560, 520, p), lerp(1820, 1690, p))
 
 
 # ============================================================ 08 "For forty years I have lit this lamp"
@@ -122,7 +124,7 @@ def s08_lamp(t):
 def s09_wants(t):
     dur = A("And Chhoti...") - A("But he doesn't")
     svg, y = letter_shot(t, 11, 10, reveal_t=t - 0.2)
-    return svg, cam(t, dur, 1.3, 1.4, (540, y - 30), (540, y), drift=0.3)
+    return svg, cam(t, dur, 1.12, 1.2, (540, y - 20), (540, y), drift=0.3)
 
 
 # ============================================================ 10 "And Chhoti... you have my face." (SCARE)
@@ -139,7 +141,7 @@ def s10_face(t):
             svg, _ = lamp_in_hands(t, "chhoti", "terror", 520, 1860, 2.2, r=650)
         light(540, 1300, 700, 1.3)
     o.append(svg)
-    return "".join(o), cam(t, dur, 1.0, 1.12, (540, 960), (540, 920), drift=0.5)
+    return "".join(o), cam(t, dur, 1.0, 1.12, (540, 1200), (540, 1170), drift=0.5)
 
 
 # ============================================================ 11 in the morning, her charpai was empty
@@ -181,7 +183,7 @@ def s14_ring(t):
     o = [BG(K.booth_inside(t, kinds=(), lamp=(800, 1300)))]
     o.append(big_puppet_head("dadi", 540, 1050, 3.0, rot=6 * np.sin(t * 2.2), seed=6000 + 35))
     p = ease(min(1, max(0, (t - tr) / 0.8)))
-    return "".join(o), (lerp(1.0, 2.6, p), lerp(540, 590, p), lerp(900, 960, p))
+    return "".join(o), (lerp(1.0, 2.3, p), lerp(540, 590, p), lerp(1020, 1110, p))
 
 
 @shot(epi.T_TITLE, epi.DUR, look="lamp")
