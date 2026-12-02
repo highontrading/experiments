@@ -1,6 +1,7 @@
 """KATHPUTLI - Show 13 ("The Last Show"). Device: the last show, every device at once.
 Opens on "Tomorrow, I perform. Or I hang." (Show 12), ends at dawn: twelve were taken, thirteen came home."""
 from shotkit import *
+import looks
 import ksets as KS
 import ksets2 as K
 import ksets3 as K3
@@ -11,6 +12,11 @@ E = epi.end
 HUNG = ("munna", "dadi", "ganga", "potter", "vikram", "headwife")
 
 
+# the fire on the booth: warm and hot but exposed for the puppets (the stock "fire" look blew them out to white)
+STAGE_FIRE = dict(looks.LOOKS["fire"], exposure=0.55, key=(1.7, 0.8, 0.3), haze=(0.16, 0.08, 0.05), glow=0.03,
+                  bloom_thresh=1.0, rays=0.2, sat=1.2)
+
+
 def stage(t, puppets, cur=1.0, fire=0.0):
     def pup(tt):
         o = puppets(tt)
@@ -19,7 +25,7 @@ def stage(t, puppets, cur=1.0, fire=0.0):
                 o += KS.flame(tt + k * 0.3, -200 + k * 70, -300, 1.6 * fire, 300 + k)
         return o
     if fire > 0:
-        light(540, 1100, 700, 1.4)
+        light(540, 1100, 620, 0.8)
     return BG(K.stage_front(t, cur, "well", True, pup))
 
 
@@ -68,7 +74,7 @@ def s04_lit(t):
     o = [BG(K.stage_front(t, 0.0, "well", t > 0.6))]
     svg, _ = lamp_in_hands(t, "chhoti", "resolve", 520, 2500, 2.2, r=700)
     o.append(svg)
-    return "".join(o), cam(t, dur, 1.0, 1.06, (540, 1300), (540, 1280), drift=0.4)
+    return "".join(o), cam(t, dur, 1.0, 1.06, (540, 1560), (540, 1540), drift=0.4)   # her face above the caption
 
 
 # ============================================================ 05 and I made the puppets tell the truth
@@ -80,13 +86,13 @@ def s05_truth(t):
         cam(t, dur, 1.0, 1.1, (540, 980), (540, 940))
 
 
-@shot(A("The famine."), A("The zamindar's hidden"), trans="whip", look="night")
+@shot(A("The famine."), A("The zamindar's hidden"), trans="zoom", look="night")
 def s06_famine(t):
     return stage(t, lambda tt: P_("man", -120, tt, 1, droop=0.7) + P_("woman", 120, tt, 2, droop=0.6)), \
         cam(t, A("The zamindar's hidden") - A("The famine."), 1.3, 1.4, (540, 820), (540, 800), drift=0.3)
 
 
-@shot(A("The zamindar's hidden"), A("The lie."), trans="whip", look="night")
+@shot(A("The zamindar's hidden"), A("The lie."), trans="cut", look="night")
 def s07_grain(t):
     sacks = lambda tt: "".join(g(shape(ellipse_pts(0, 0, 40, 32, n=10), "#C8B080", seed=13100 + k, w=3, shade=0.2,
                                        hi=0.15), 100 + k * 50, -320 - (k // 3) * 40) for k in range(6))
@@ -94,20 +100,20 @@ def s07_grain(t):
         cam(t, A("The lie.") - A("The zamindar's hidden"), 1.3, 1.4, (540, 820), (560, 800), drift=0.3)
 
 
-@shot(A("The lie."), A("A little girl,"), trans="whip", look="night")
+@shot(A("The lie."), A("A little girl,"), trans="zoom", look="night")
 def s08_lie(t):
     return stage(t, lambda tt: P_("king", -160, tt, 3, arm_l=-100) + P_("sutradhar", 140, tt, 4, droop=0.3)), \
         cam(t, A("A little girl,") - A("The lie."), 1.3, 1.4, (540, 820), (540, 800), drift=0.3)
 
 
-@shot(A("A little girl,"), A("The fire."), trans="whip", look="night")
+@shot(A("A little girl,"), A("The fire."), trans="cut", look="night")
 def s09_girl(t):
     return stage(t, lambda tt: P_("man", -180, tt, 5, arm_r=-40) + P_("chhoti_both", 0, tt, 6, arm_r=-100) +
                  P_("king", 180, tt, 7, arm_l=40)), \
         cam(t, A("The fire.") - A("A little girl,"), 1.2, 1.35, (540, 840), (540, 800), drift=0.3)
 
 
-@shot(A("The fire."), A("Nobody clapped."), trans="zoom", look="fire")
+@shot(A("The fire."), A("Nobody clapped."), trans="zoom", look=STAGE_FIRE)
 def s10_fire(t):
     return stage(t, lambda tt: P_("sutradhar", 0, tt, 4, droop=0.2), fire=min(1, 0.3 + t)), \
         cam(t, A("Nobody clapped.") - A("The fire."), 1.3, 1.5, (540, 840), (540, 800), drift=0.5)

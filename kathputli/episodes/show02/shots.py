@@ -1,6 +1,7 @@
 """KATHPUTLI - Show 2 ("The Patterns"). Device: the carver's pattern sheets.
 Opens where Show 1 ended (under the stage, the box open) and ends on Dadi: "I watched him burn." """
 from shotkit import *
+import looks
 import ksets as KS
 import ksets2 as K
 import ksets3 as K3
@@ -75,8 +76,9 @@ def s05_twelve(t):
 
 def name_sheet(t, k, dur):
     nm, kind = NAMES[k] if k < 12 else ("the daughter", "chhoti")
+    # framed high so the handwritten name lands above the caption band, not under it
     return table_doc(t, pattern_sheet(nm, kind, seed=k), 540, 1020, (k % 3 - 1) * 3, 1.25), \
-        cam(t, dur, 1.0, 1.08, (540, 1000), (540 + 20 * (k % 2 * 2 - 1), 1020), drift=0.4)
+        cam(t, dur, 1.0, 1.08, (540, 1240), (540 + 20 * (k % 2 * 2 - 1), 1250), drift=0.4)
 
 
 @shot(A("Ganga."), A("The potter."), trans="whip", look="paper")
@@ -99,7 +101,7 @@ def s08_headwife(t):
 def s09_daughter(t):
     dur = A("And it was") - A("The thirteenth")
     svg, c = name_sheet(t, 12, dur)
-    return svg, cam(t, dur, 1.0, 1.5, (540, 1000), (540, 760), drift=0.3)
+    return svg, cam(t, dur, 1.0, 1.5, (540, 1240), (540, 1400), drift=0.3)     # push in toward "the daughter"
 
 
 # ============================================================ 10 and it was my face
@@ -195,13 +197,13 @@ def s17_eyes(t):
 
 
 # ============================================================ 18 she looked at the corner. at the name.
-@shot(A("She looked at"), A("Ramkishan."), trans="zoom", look="paper")
+@shot(A("She looked at"), A("Ramkishan."), trans="cut", look="paper")
 def s18_corner(t):
     dur = A("Ramkishan.") - A("She looked at")
     sheet = pattern_sheet("the daughter", "chhoti", seed=12) + \
         P.text("Ramkishan", 250, 410, 40, "#4A1A10", family="Caveat", weight=700, anchor="end", rot=-4)
     p = ease(min(1, t / dur))
-    return table_doc(t, sheet, 540, 1000, -3, 1.2), (lerp(1.2, 2.3, p), lerp(560, 760, p), lerp(1000, 1500, p))
+    return table_doc(t, sheet, 540, 1000, -3, 1.2), (lerp(1.2, 2.3, p), lerp(560, 760, p), lerp(1220, 1500, p))
 
 
 # ============================================================ 19 Ramkishan. (SCARE)
@@ -239,10 +241,33 @@ def s21_whisper(t):
 
 
 # ============================================================ 22 "I watched him burn." (SCARE)
-@shot(A("I watched"), epi.T_TITLE, trans="zoom", fx="replay", look="fire")
+# the burn is graded hot rather than sepia: deep night, an orange key, the watchers as dark silhouettes
+BURN = dict(looks.LOOKS["fire"], ambient=(0.08, 0.05, 0.09), key=(2.6, 0.95, 0.25), haze=(0.12, 0.04, 0.02),
+            exposure=0.72, glow=0.08, rim=2.0, motes=260, mote_r=820, mote_col=(1.0, 0.45, 0.1), rays=0.45,
+            bloom_thresh=0.85, sat=1.35)
+
+
+def embers(t, x0, y0, n=46, seed=22):
+    """sparks lifting off the fire on the heat, drifting and winking out"""
+    rng = np.random.default_rng(seed)
+    o = []
+    for k in range(n):
+        life = rng.uniform(1.4, 2.6)
+        ph = ((t + rng.uniform(0, life)) % life) / life
+        x = x0 + rng.uniform(-300, 300) + 60 * np.sin(t * rng.uniform(1, 2.5) + k) * ph
+        y = y0 - ph * rng.uniform(500, 1100)
+        r = rng.uniform(6, 13) * (1 - 0.5 * ph)
+        a = round(float((1 - ph) * rng.uniform(0.6, 1.0)), 2)
+        col = "#EDB65C" if k % 3 == 0 else "#D86A4C"
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{col}" opacity="{a}"/>')
+    return "".join(o)
+
+
+@shot(A("I watched"), epi.T_TITLE, trans="zoom", look=BURN)
 def s22_burn(t):
     dur = epi.T_TITLE - A("I watched")
-    return BG(K3.fire_night(t, burn=min(1, 0.3 + t / 1.2))), cam(t, dur, 0.85, 1.05, (K.BX, 1500), (K.BX, 1400))
+    return BG(K3.fire_night(t, burn=min(1, 0.3 + t / 1.2))) + FX(embers(t, K.BX, K.BOOTH_Y - 300)), \
+        cam(t, dur, 0.85, 1.05, (K.BX, 1500), (K.BX, 1400))
 
 
 @shot(epi.T_TITLE, epi.DUR, look="lamp")
