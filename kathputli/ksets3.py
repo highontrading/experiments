@@ -341,10 +341,11 @@ def hall(t, eyes=0.0, rows=4, munna_lift=0.0, bench=True, lamp=(540, 1700)):
 # ------------------------------------------------------------------ the climb: strings above the sky
 def sky_climb(t, prog=0.0, past=True):
     """prog 0..1: how far up. the village drops away below, stars stream down, past shows flicker by"""
-    o = [PL(DP.sky("night", 3600 - 2400 * prog), 0)]
-    drop = 2600 * prog
-    o.append(PL(g(DP.banyan("night"), 860, 2700 + drop, 0, 0.5) + g(KS.booth_static(1.0, "well"), 860, 2780 + drop, 0, 0.36),
-                0.3, 1.5, 0.3, anim=True))
+    o = [PL(DP.sky("night", 4200), 0)]
+    by = 1500 + 4200 * (prog - 0.12)       # the booth's roof slides past first...
+    ty = 1700 + 3600 * (prog - 0.3)        # ...then the banyan canopy
+    o.append(PL(g(KS.booth_static(1.0, "well"), 860, by, 0, 0.9) + g(DP.banyan("night"), 700, ty + 900, 0, 1.4),
+                0.7, 1.0, 0.15, anim=True))
     rng = np.random.default_rng(5)
     st = []
     for k in range(70):
@@ -354,18 +355,19 @@ def sky_climb(t, prog=0.0, past=True):
     o.append(PL("".join(st), 0.6, 0, 0, anim=True))
     if past:   # past shows flickering past as small torn frames
         sc = []
-        scenes = [K.well_struct(True), KS.slate([("SHOW 1", 150)], 99, None),
-                  g(KS.booth_static(1.0, "well"), 0, 300, 0, 0.6), KS.under_stage_static(1.0)]
+        scenes = [g(K.well_struct(True), -540, -1500), KS.slate([("SHOW 1", 150)], 99, None),
+                  g(KS.booth_static(1.0, "well"), 0, 300, 0, 0.8),
+                  g(KC.puppet_head("chhoti", 6100), 0, 60, 0, 2.2)]
         for k, sv in enumerate(scenes):
             y = ((k * 900 + t * 520) % 3600) - 900
             x = (-300, 1300, -200, 1250)[k]
             vis = 0.55 + 0.4 * np.sin(t * 13 + k * 2)
-            frame = (shape([(-260, -340), (260, -340), (260, 340), (-260, 340)], "#2A1E16", seed=7600 + k, w=6, shade=0,
-                           hi=0) + f'<g opacity="{vis:.2f}">' + g(sv, 0, 0, 0, 0.36) + '</g>')
+            frame = (shape([(-260, -340), (260, -340), (260, 340), (-260, 340)], "#D8C49A", seed=7600 + k, w=6, shade=0,
+                           hi=0) + f'<g opacity="{vis:.2f}">' + g(sv, 0, 0, 0, 0.4) + '</g>')
             sc.append(g(frame, x, y, (k - 1.5) * 6, 1.0))
         o.append(PL("".join(sc), 0.8, 0.8, 0.1, anim=True))
     strings = "".join(ink([(x, -900), (x + 6, 3200)], w=3, seed=7650 + j, color=tone(PAPER)[1], taper=(0, 0), wobble=0.2)
-                      for j, x in enumerate((320, 470, 620, 760)))
+                      for j, x in enumerate((300, 455, 625, 780)))
     o.append(PL(strings, 1.0))
     o.append(PL("".join(ink([(x, -900), (x + 10, 3200)], w=5, seed=7670 + j, color="#E8DCC0", taper=(0, 0))
                         for j, x in enumerate((-180, 1260))), 1.5, 8, 0))

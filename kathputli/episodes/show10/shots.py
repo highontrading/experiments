@@ -29,14 +29,36 @@ def kids_in_hall(t, x, feet, s, munna_lift=0.0, expr="wary", mexpr="scared", rea
     return o
 
 
+def edge_puppets(t, spots, seed=0):
+    """big out-of-focus puppets hanging right in front of the lens at the frame edges, swinging.
+    spots: [(x, y, scale, kind)]; x near -60 or 1140 keeps them on the edge"""
+    o = []
+    for k, (x, y, s, kind) in enumerate(spots):
+        sw = 9 * np.sin(t * 1.1 + k * 2.1 + seed) + 3 * np.sin(t * 2.3 + k)
+        o.append(KC.puppet(kind, x + 30 * np.sin(t * 0.6 + k), y, s, sway=sw, droop=0.15, seed=40 + k + seed,
+                           string_top=-1600))
+    return PL("".join(o), 1.45, 6.5, 0.0, anim=True)
+
+
+PL = K3.PL
+
+
 # ============================================================ 01 previously: red string marks on my fingers
 @shot(0.0, A("I had to"), fx="replay", look="lamp")
 def s01_recap(t):
     dur = A("I had to")
-    o = [BG(K.PL(dark_bg("#1A120E"), 0.5) + K.PL(KS.diya(t, 540, 1700, 2.2, seed=7), 1.0)), hands(t, 1.0)]
-    light(560, 1600, 900, 1.4)
+    p = ease(min(1, t / dur))
+    marks = min(1.0, 0.34 + t / (dur * 0.75))                 # the red lines climb the fingers, one row at a time
+    shake = 1 + 2.5 * p                                          # the tremble builds
+    jx = shake * (4 * np.sin(t * 17) + 2.5 * np.sin(t * 29 + 1))
+    jy = shake * (3 * np.sin(t * 19 + 2) + 2 * np.sin(t * 31))
+    sc = lerp(0.88, 1.12, p)                                     # the hands come up toward her face (the lens)
+    rot = 3 * np.sin(t * 0.9) * (1 - p) + 2.5 * p
+    hd = g(g(hands(t, marks), -540, -1150), 540 + jx, 1150 - 120 * p + jy, rot, sc)
+    o = [BG(K.PL(dark_bg("#1A120E"), 0.5) + K.PL(KS.diya(t, 540, 1700, 2.2, seed=7), 1.0)), hd]
+    light(560, 1600, 900, 1.4 * K.flick(t))
     o.append(FX(previously(t)))
-    return "".join(o), cam(t, dur, 1.3, 1.4, (540, 1050), (540, 1030))
+    return "".join(o), cam(t, dur, 1.15, 1.45, (540, 1100), (540, 1000), drift=1.6)
 
 
 # ============================================================ 02 I had to steal my puppet back
@@ -81,23 +103,45 @@ def s04_flap(t):
 @shot(A("Inside, it was"), A("A hall,"), look=HALL)
 def s05_bigger(t):
     dur = A("A hall,") - A("Inside, it was")
-    o = [BG(K3.hall(t, lamp=None)), kids_in_hall(t, 640, 2500, 0.95, expr="shock")]
-    return "".join(o), cam(t, dur, 0.62, 0.56, (560, 1500), (560, 1400))
+    o = [BG(K3.hall(t, lamp=None) + edge_puppets(t, [(-60, 300, 1.7, "dancer")])),
+         kids_in_hall(t, 640, 2950, 0.95, expr="shock")]
+    return "".join(o), cam(t, dur, 0.66, 0.54, (600, 1560), (520, 1300))
 
 
 # ============================================================ 06 a hall, going on and on
 @shot(A("A hall,"), A("And from the dark"), trans="zoom", look=HALL)
 def s06_onandon(t):
     dur = A("And from the dark") - A("A hall,")
-    return BG(K3.hall(t, lamp=(540, 1900))), cam(t, dur, 0.9, 1.6, (540, 1100), (540, 1000))
+    o = BG(K3.hall(t, lamp=(540, 1900)) + edge_puppets(t, [(1160, 200, 1.8, "king"), (-120, 420, 1.6, "woman")], 3))
+    return o, cam(t, dur, 1.05, 1.35, (260, 1080), (820, 980))
 
 
 # ============================================================ 07 from the dark hung puppets. hundreds. everyone.
-@shot(A("And from the dark"), A("Ganga."), look=HALL)
-def s07_hundreds(t):
-    dur = A("Ganga.") - A("And from the dark")
+@shot(A("And from the dark"), A("Hundreds."), look=HALL)
+def s07_hung(t):
+    dur = A("Hundreds.") - A("And from the dark")
     p = ease(min(1, t / dur))
-    return BG(K3.hall(t, rows=5, lamp=(540, 1800))), (0.74, lerp(200, 880, p), lerp(900, 700, p))
+    # start up in the strings, tilt down until the puppets drop into frame
+    return BG(K3.hall(t, rows=5, lamp=(540, 1800)) + edge_puppets(t, [(1150, 120, 1.7, "potter")], 5)), \
+        (lerp(1.2, 0.95, p), 540 + 8 * np.sin(t * 0.8), lerp(420, 780, p))
+
+
+@shot(A("Hundreds."), A("Everyone"), trans="zoom", look=HALL)
+def s07b_look(t):
+    """reaction cutaway: Chhoti, lamp under her chin, looking up at them"""
+    dur = A("Everyone") - A("Hundreds.")
+    o = [BG(K3.hall(t, rows=3, lamp=None, bench=False) + edge_puppets(t, [(-40, -60, 1.5, "ganga")], 7))]
+    o.append(bust("chhoti", "shock", 540, 900, 2.5, t=t, pose={"head": -14}))
+    light(640, 1250, 760, 1.5 * K.flick(t))
+    return "".join(o), cam(t, dur, 1.0, 1.1, (540, 980), (540, 940), drift=0.6)
+
+
+@shot(A("Everyone"), A("Ganga."), look=HALL)
+def s07c_village(t):
+    dur = A("Ganga.") - A("Everyone")
+    p = ease(min(1, t / dur))
+    return BG(K3.hall(t, rows=5, lamp=(540, 1800)) + edge_puppets(t, [(-100, 260, 1.8, "man")], 9)), \
+        (0.78, lerp(860, 260, p), lerp(760, 700, p))
 
 
 def head_whip(t, kind, seed, dur):
@@ -127,13 +171,20 @@ def s11_dadi(t):
 
 
 # ============================================================ 12 their eyes turned... and followed us (SCARE)
-@shot(A("Their eyes"), A("My puppet sat"), look=HALL)
+@shot(A("Their eyes"), A("and followed"), look=HALL)
+def s12_turn(t):
+    """close on the front row: the heads turn, slowly, toward us"""
+    dur = A("and followed") - A("Their eyes")
+    e = ease(min(1, max(0, (t - 0.3) / max(0.3, dur - 0.3))))
+    return BG(K3.hall(t, eyes=e, lamp=(540, 1300), bench=False)), cam(t, dur, 1.7, 2.0, (380, 1000), (560, 960), drift=0.5)
+
+
+@shot(A("and followed"), A("My puppet sat"), trans="zoom", look=HALL)
 def s12_follow(t):
-    dur = A("My puppet sat") - A("Their eyes")
-    tf = A("followed us.") - A("Their eyes")
-    e = ease(min(1, max(0, (t - 0.4) / max(0.3, tf - 0.4))))
-    o = [BG(K3.hall(t, eyes=e, lamp=None)), kids_in_hall(t, 600, 2500, 0.95, expr="terror")]
-    return "".join(o), cam(t, dur, 0.64, 0.7, (560, 1500), (560, 1480))
+    dur = A("My puppet sat") - A("and followed")
+    o = [BG(K3.hall(t, eyes=1.0, lamp=None) + edge_puppets(t, [(1170, 250, 1.8, "dadi")], 11)),
+         kids_in_hall(t, 600, 2950, 0.95, expr="terror")]
+    return "".join(o), cam(t, dur, 0.7, 0.64, (560, 1480), (560, 1500))
 
 
 # ============================================================ 13 my puppet sat at the far end, on a bench, waiting
@@ -148,7 +199,8 @@ def s13_bench(t):
 @shot(A("I reached"), A("Behind me,"), look=HALL)
 def s14_reach(t):
     dur = A("Behind me,") - A("I reached")
-    o = [BG(K3.hall(t, eyes=1.0, lamp=None)), kids_in_hall(t, 600, 2300, 0.9, expr="resolve", reach=ease(min(1, t / 0.8)))]
+    o = [BG(K3.hall(t, eyes=1.0, lamp=None) + edge_puppets(t, [(-80, 380, 1.7, "vikram")], 13)),
+         kids_in_hall(t, 600, 2780, 0.9, expr="resolve", reach=ease(min(1, t / 0.8)))]
     return "".join(o), cam(t, dur, 0.7, 0.8, (560, 1500), (560, 1450))
 
 
@@ -165,9 +217,9 @@ def s15_sound(t):
 @shot(A("A string had"), A("And it pulled"), trans="zoom", look=HALL)
 def s16_wrist(t):
     dur = A("And it pulled") - A("A string had")
-    o = [BG(K3.hall(t, eyes=1.0, lamp=None, bench=False)), kids_in_hall(t, 640, 2300, 1.0, expr="terror", mexpr="shock",
+    o = [BG(K3.hall(t, eyes=1.0, lamp=None, bench=False)), kids_in_hall(t, 640, 1980, 1.0, expr="terror", mexpr="shock",
                                                                        munna_lift=0.0)]
-    return "".join(o), cam(t, dur, 1.3, 1.5, (440, 1500), (440, 1400), drift=0.4)
+    return "".join(o), cam(t, dur, 1.3, 1.45, (450, 1560), (440, 1480), drift=0.4)
 
 
 # ============================================================ 17 and it pulled him... up... into the dark (SCARE)
@@ -176,8 +228,8 @@ def s17_up(t):
     dur = epi.T_TITLE - A("And it pulled")
     lift = ease(min(1, t / (dur * 0.7)))
     o = [BG(K3.hall(t, eyes=1.0, lamp=None, bench=False)),
-         kids_in_hall(t, 640, 2300, 1.0, expr="terror", mexpr="shock", munna_lift=lift, reach=1.0)]
-    return "".join(o), (lerp(0.8, 0.62, lift), 520, lerp(1700, 900, lift))
+         kids_in_hall(t, 640, 2950, 1.0, expr="terror", mexpr="shock", munna_lift=lift, reach=1.0)]
+    return "".join(o), (lerp(0.8, 0.62, lift), 520, lerp(1800, 1080, lift))
 
 
 @shot(epi.T_TITLE, epi.DUR, look="lamp")
