@@ -1,39 +1,28 @@
-# Show 1 — "The Booth"  (KATHPUTLI · SHOW 1/13)
+# Show 1 — "The Puppet Box"  (KATHPUTLI · SHOW 1/13)
 
 Device: Chhoti's school slate and notebook (chalk on slate, ruled paper).
 Narrator: adult Chhoti, looking back. English, Indian-accented voice.
-Target: ~60 s. Narration ~120 words (~40 s at 3 words/s) + dread beats, sonic logo and end card.
+Target: ~60 s. Narration 116 words + dread beats, sonic logo and end card.
 
-## Narration (… = dread beat, silent or near-silent)
+## Narration (final, 116 words; red caption word: "My face.")
 
-[COLD OPEN, worst moment: footlights, the Ganga puppet over a painted well]
-The puppet fell into the well… and the whole village clapped.
-By morning, Ganga was gone.
+The puppet fell into the well... and the whole village clapped. By morning, Ganga was gone.
 
-[SONIC LOGO: ghungroo ×3, dholak tap, falling string note · title card · SHOW 1/13]
+Dhoolgarh, nineteen fifty-two. I was twelve.
 
-Dhoolgarh. Nineteen fifty-two. I was twelve.
-One morning, a puppet booth stood under our banyan tree.
-No cart. No tracks in the sand.
-Just its bells… ringing with no wind.
-Dadi lit her lamp early, and told us to stay inside.
-Nobody listened.
+One morning, a puppet booth stood under our banyan tree. No cart. No tracks. Just bells... ringing with no wind.
 
-That night, the puppeteer sang his show.
-A water-carrier walking to a well. She looked just like Ganga.
-Her string… went slack.
+Dadi lit her lamp early, and told us to stay inside. Nobody listened.
 
-Next morning, Ganga's pots sat by the real well. Still full.
-And in the booth, a new puppet hung… with Ganga's face.
+The puppeteer sang his show. A water-carrier at a well. She looked just like Ganga. Her string... went slack.
 
-I went back that night. Alone.
-Under the stage was a wooden box.
-Inside… a puppet. My plaits. My slate.
-My **face**.        <- the one red caption word
-Only its eyes… were still blank.
+Next morning, Ganga's pots sat by the well. Still full. In the booth hung a new puppet... with Ganga's face.
 
-[SONIC LOGO, reversed tail · END CARD]
-"Would you open the box? 👇"   ·   "SHOW 2 — The Patterns"
+I went back alone. Under the stage, a wooden box. Inside... my plaits. My slate. My face.
+
+Its eyes... were still blank.
+
+[SONIC LOGO at start and end · END CARD: "Why does it have her face?" · SHOW 2 → · "Would you open the box?"]
 
 ## Beats the visuals must hit (every noun gets a visual)
 - Cold open: footlights from below, Ganga puppet sways on strings, drops; crowd silhouettes clap in
@@ -51,7 +40,5 @@ Only its eyes… were still blank.
 Q1: Why is there a puppet with Chhoti's face?  Show 2: it's the 13th pattern sheet, "the daughter",
 and one eye-stroke is painted each night.
 
-## Title options
-1. **The Puppet Had My Face**
-2. **Never Clap for the Last Act**
-3. **Every Show Ends With One Less of Us**
+## Title
+**The Puppet Box** (chosen)
