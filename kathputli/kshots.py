@@ -183,19 +183,19 @@ def newspaper(seed=0, photo=True, names=False, girl_glow=0.0):
         for k, nm in enumerate(("Ganga's grandfather", "the potter's father", "the headman", "the zamindar's son")):
             o.append(P.text(nm, -380, -260 + k * 40, 26, "#3A2A20", family="Liberation Serif", weight=700, anchor="start"))
     if photo:
-        o.append(K.D.rect(-390, 110, 390, 560, "#3A342C") + K.D.rect(-380, 120, 380, 550, "#8A8070"))
+        o.append(K.D.rect(-390, 110, 390, 560, "#3A342C") + K.D.rect(-380, 120, 380, 550, "#B0A48A"))
         # the photograph: the burned booth behind, the crowd standing, a small girl in front pointing
         o.append(shape([(-60, 330), (90, 330), (110, 200), (-70, 200)], "#2A2420", seed=9560, w=2, shade=0, hi=0))
         for k in range(11):
             x = -340 + k * 64
-            o.append(shape(ellipse_pts(x, 360, 22, 26, n=8), "#4A4238", seed=9570 + k, w=1.5, shade=0, hi=0) +
-                     shape([(x - 24, 380), (x + 24, 380), (x + 30, 470), (x - 30, 470)], "#4A4238", seed=9590 + k, w=1.5,
+            o.append(shape(ellipse_pts(x, 360, 22, 26, n=8), "#6A5E4E", seed=9570 + k, w=1.5, shade=0, hi=0) +
+                     shape([(x - 24, 380), (x + 24, 380), (x + 30, 470), (x - 30, 470)], "#6A5E4E", seed=9590 + k, w=1.5,
                            shade=0, hi=0))
         gx, gy = 60, 440
-        o.append(shape(ellipse_pts(gx, gy, 16, 18, n=8), "#5A5248", seed=9620, w=1.5, shade=0, hi=0) +
-                 shape([(gx - 18, gy + 16), (gx + 18, gy + 16), (gx + 22, gy + 90), (gx - 22, gy + 90)], "#5A5248",
+        o.append(shape(ellipse_pts(gx, gy, 16, 18, n=8), "#2A221C", seed=9620, w=1.5, shade=0, hi=0) +
+                 shape([(gx - 18, gy + 16), (gx + 18, gy + 16), (gx + 22, gy + 90), (gx - 22, gy + 90)], "#2A221C",
                        seed=9621, w=1.5, shade=0, hi=0) +
-                 ink([(gx + 14, gy + 26), (gx + 70, gy - 30)], w=6, seed=9622, color="#5A5248"))
+                 ink([(gx + 14, gy + 26), (gx + 70, gy - 30)], w=6, seed=9622, color="#2A221C"))
         if girl_glow > 0:
             o.append(KS.op(shape(ellipse_pts(gx + 6, gy - 2, 3.5, 3.5, n=8), "#F4F4F8", seed=9623, w=0, outline=False,
                                  shade=0, hi=0), "#F4F4F8", round(girl_glow, 2)))
@@ -208,23 +208,30 @@ def newspaper(seed=0, photo=True, names=False, girl_glow=0.0):
 
 
 def photo_girl(glow=1.0):
-    """the newspaper photo very close: the girl pointing, a glint at her nose (ring)"""
-    o = [K.D.rect(-700, -900, 700, 900, "#8A8070")]
+    """the newspaper photo very close: the girl pointing, a glint at her nose (ring).
+    Pale print, adults faded behind, the girl dark and sharp in front so she reads on a phone."""
+    o = [K.D.rect(-700, -900, 700, 1200, "#C2B69A")]
     rng = np.random.default_rng(77)
     for k in range(400):
-        o.append(dot(rng.uniform(-700, 700), rng.uniform(-900, 900), rng.uniform(1.5, 4), "#4A4238"))
-    for k in range(5):     # adults behind, cut off by the frame
+        o.append(dot(rng.uniform(-700, 700), rng.uniform(-900, 1200), rng.uniform(1.5, 4), "#9A8E76"))
+    for k in range(5):     # adults behind, cut off by the frame, faded like an old print
         x = -560 + k * 280
-        o.append(shape([(x - 110, -900), (x + 110, -900), (x + 130, 300), (x - 130, 300)], "#4A4238", seed=9640 + k, w=3,
+        o.append(shape([(x - 110, -900), (x + 110, -900), (x + 130, 300), (x - 130, 300)], "#8E8270", seed=9640 + k, w=3,
                        shade=0, hi=0))
     # the girl (a child, holding still for the camera, her arm stretched toward the booth)
-    o.append(shape(ellipse_pts(0, 100, 120, 140, n=14), "#5E564A", seed=9650, w=3, shade=0.1, hi=0.05))
-    o.append(shape([(-130, 230), (130, 230), (170, 900), (-170, 900)], "#5E564A", seed=9651, w=3, shade=0.1, hi=0.05))
-    o.append(ink([(110, 300), (520, -60), (620, -130)], w=60, seed=9652, color="#5E564A"))
-    o.append(shape(ellipse_pts(-120, 20, 50, 100, n=10), "#3A342C", seed=9653, w=2, shade=0, hi=0))     # plait
-    o.append(dot(-40, 70, 9, "#2A2420") + dot(40, 70, 9, "#2A2420"))
-    o.append(KS.op(ink([(20, 120), (34, 140), (22, 156), (8, 144)], w=5, seed=9654, color=SILVER), SILVER, round(glow, 2)))
-    o.append(KS.op(dot(22, 156, 7, "#FFFFFF"), "#FFFFFF", round(glow, 2)))
+    o.append(shape([(-130, 230), (130, 230), (180, 1200), (-180, 1200)], "#3A3028", seed=9651, w=3, shade=0.1, hi=0.05))
+    o.append(ink([(110, 300), (520, -60), (620, -130)], w=60, seed=9652, color="#3A3028"))
+    o.append(dot(632, -140, 30, "#3A3028"))      # hand at the end of the arm
+    o.append(shape(ellipse_pts(-120, 20, 50, 100, n=10), "#2A221C", seed=9653, w=2, shade=0, hi=0))     # plait
+    o.append(shape(ellipse_pts(0, 100, 120, 140, n=14), "#7E6E58", seed=9650, w=4, shade=0.12, hi=0.08))   # face
+    o.append(shape(ellipse_pts(0, -6, 116, 46, n=12), "#2A221C", seed=9655, w=2, shade=0, hi=0))         # hair line
+    o.append(dot(-40, 70, 11, "#16110C") + dot(40, 70, 11, "#16110C"))
+    o.append(ink([(-20, 180), (20, 182)], w=4, seed=9656, color="#2A221C"))                               # mouth
+    # the nose ring: dark under-stroke so the silver reads on the pale face, then the glint
+    o.append(ink([(20, 120), (34, 140), (22, 156), (8, 144)], w=9, seed=9657, color="#2A221C"))
+    o.append(KS.op(ink([(20, 120), (34, 140), (22, 156), (8, 144)], w=5, seed=9654, color=SILVER), SILVER,
+                   round(0.55 + 0.45 * glow, 2)))
+    o.append(KS.op(dot(22, 156, 9, "#FFFFFF"), "#FFFFFF", round(glow, 2)))
     return "".join(o)
 
 
