@@ -88,8 +88,13 @@ def compose(t):
     if i + 1 < len(SHOTS) and s["end"] - t < TR:          # outgoing whip
         p = 1 - (s["end"] - t) / TR
         kind = SHOTS[i + 1]["trans"]
+<<<<<<< HEAD
         if kind == "cut":                                 # hard cut: no transition at all
             kind = None
+=======
+        if kind == "cut":
+            pass
+>>>>>>> 5fc9b00 (Kathputli: Show 6 seal stamp, lit cell shot and hard cut; Show 7 close-ups reframed clear of captions; cap MP4 bitrate)
         elif kind == "zoom":
             z *= 1 + 3.5 * p * p
             blur = p
@@ -102,7 +107,11 @@ def compose(t):
         p = 1 - lt / TR
         kind = s["trans"]
         if kind == "cut":
+<<<<<<< HEAD
             kind = None
+=======
+            pass
+>>>>>>> 5fc9b00 (Kathputli: Show 6 seal stamp, lit cell shot and hard cut; Show 7 close-ups reframed clear of captions; cap MP4 bitrate)
         elif kind == "zoom":
             z *= 1 + 3.5 * p * p
             blur = p

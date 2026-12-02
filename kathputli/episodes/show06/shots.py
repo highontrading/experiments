@@ -61,7 +61,7 @@ def s04_arrest(t):
 
 
 # ============================================================ 05 locked him in the cell
-@shot(A("locked him"), A("and pocketed"), look="lamp")
+@shot(A("locked him"), A("and pocketed"), trans="cut", look="lamp")
 def s05_cell(t):
     dur = A("and pocketed") - A("locked him")
     shut = ease(min(1, t / 0.7))
@@ -170,7 +170,9 @@ def s15_puppet(t):
     dur = A("And under") - A("Inside lay")
     key = g(shape(ellipse_pts(0, 0, 22, 22, n=12), OCHRE, seed=6610, w=4, shade=0.2, hi=0.4) +
             ink([(0, 22), (0, 100), (20, 100)], w=7, seed=6611, color=OCHRE), 1240, 1560, -30, 1.0)
-    o = [BG(K3.chowki(t, door=0.7, puppet=True, lantern=False, dawn=True, inside=key))]
+    # dawn light through the open door falls across the cell floor so the puppet reads on a phone
+    o = [BG(K3.chowki(t, door=0.7, puppet=True, lantern=False, dawn=True, inside=key) +
+            light(1180, 1440, 560, 0.55))]
     return "".join(o), cam(t, dur, 1.5, 1.9, (1160, 1440), (1200, 1500), drift=0.4)
 
 
