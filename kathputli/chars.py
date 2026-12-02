@@ -216,8 +216,14 @@ def eye(cx, cy, s, kind, seed, lid=SKIN):
     o.append(shape(ellipse_pts(cx, cy, rx, ry, n=10), PAPER, seed=seed, w=2.8 * s, shade=0.1, hi=0))
     px = cx + (3 * s if kind != "side" else -6 * s)
     pr = {"wide": 4.2, "tiny": 3.0}.get(kind, 6.0) * s
-    o.append(dot(px, cy + 2 * s, pr))
-    o.append(dot(px - 2 * s, cy - 1 * s, 1.5 * s, PAPER))
+    if kind in ("wide", "tiny"):
+        o.append(dot(px, cy + 2 * s, pr))
+        o.append(dot(px - 1.2 * s, cy + 0.6 * s, 1.1 * s, PAPER))
+    else:   # brown iris, pupil, two catchlights
+        o.append(dot(px, cy + 2 * s, pr * 1.2, "#5A3420"))
+        o.append(dot(px, cy + 2 * s, pr * 0.62))
+        o.append(dot(px - 2.4 * s, cy - 0.6 * s, 1.9 * s, "#FFF8E8"))
+        o.append(dot(px + 2.2 * s, cy + 4 * s, 0.9 * s, "#FFF8E8"))
     # heavy hooded lid
     lid_drop = {"hood": 0.55, "narrow": 0.8, "sad": 0.6, "wide": 0.0, "tiny": 0.15, "side": 0.5}.get(kind, 0.5)
     if lid_drop > 0:
