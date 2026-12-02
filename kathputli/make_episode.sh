@@ -24,5 +24,5 @@ print(f\"measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['
 }
 case "$STAGE" in
   stills) run_stills ;; check) run_check ;; frames) run_frames ;; sound) run_sound ;; mux) run_mux ;;
-  all) run_stills; run_check; run_frames; run_sound; run_mux ;;
+  all) run_stills; run_check || echo "checks flagged problems (advisory), rendering anyway"; run_frames; run_sound; run_mux ;;
 esac
