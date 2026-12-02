@@ -65,9 +65,9 @@ def s04_empty(t):
 def s05_gramophone(t):
     dur = A("And one record,") - A("In his study")
     o = [BG(K3.study(t))]
-    ch, _ = stand("chhoti", {"head": -6}, "curious", -100, 2200, 1.0, t=t)
+    ch, _ = stand("chhoti", {"head": -6}, "curious", -20, 2100, 1.0, t=t)
     o.append(ch)
-    return "".join(o), cam(t, dur, 0.9, 1.0, (300, 1500), (380, 1460))
+    return "".join(o), cam(t, dur, 0.75, 0.82, (200, 1560), (250, 1580))
 
 
 # ============================================================ 06 and one record, dated the night of the fire
