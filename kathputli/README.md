@@ -7,7 +7,7 @@ is drawn in code (engine copied from `../thirteenth-door`, which descends from `
 
 **Tagline:** Every show ends with one less of us.
 
-**Status:** bible draft, waiting for approval. No episode scripted, no audio generated, 0 credits spent.
+**Status:** bible approved (English narration). Show 1 "The Puppet Box": script, design sheet and 26-shot contact sheet done; narration/music/SFX pending (ElevenLabs was unreachable from the building session, see HANDOFF.md). 0 credits spent.
 
 ---
 
@@ -155,7 +155,8 @@ string-driven poses, while living characters move with normal weight.
 ## Episode status
 | Show | Script | Design | Shots | Audio | MP4 |
 |---|---|---|---|---|---|
-| 1–13 | — | — | — | — | — |
+| 1 · The Puppet Box | done | done (`out/show01_design_sheet.jpg`) | done, checks PASS (estimated timing) | pending | pending |
+| 2–13 | — | — | — | — | — |
 
 ## Voice, model, credits
 Not chosen yet. **Credits spent: 0.**

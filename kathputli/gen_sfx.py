@@ -1,54 +1,49 @@
-"""Generate the shared series sound library with ElevenLabs (run once; files are cached in sfx/)."""
+"""KATHPUTLI: generate the series sound library with ElevenLabs (run once; files are cached in sfx/)."""
 import json, os, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 SFX = {
-    "knocks3": ("three slow heavy knocks on an old wooden door in an empty house, dry and close, eerie silence after", 4),
-    "knock1": ("a single heavy knock on an old wooden door, close and dry", 1.5),
-    "hammer_wall": ("muffled slow hammering inside the wall of an old wooden house at night, steady blows, plaster creaks", 6),
-    "door_creak": ("long slow creak of an old wooden door opening in a silent house", 5),
-    "door_slam": ("heavy old wooden door slamming shut in a house, reverberant", 2.5),
-    "floor_creak": ("a single old wooden floorboard creaking under a slow footstep", 1.5),
-    "footsteps": ("slow soft barefoot footsteps on old creaking wooden floorboards in a quiet house", 5),
-    "running": ("a child running fast barefoot down an old wooden hallway, panicked", 4),
-    "clock_tick": ("old mechanical clock ticking slowly in a quiet room at night", 6),
-    "clock_chime": ("grandfather clock chiming three times, distant and reverberant", 6),
-    "heartbeat": ("slow heavy muffled heartbeat, cinematic", 6),
-    "sting": ("sudden horror sting, dissonant screeching strings with a deep boom", 3),
-    "riser": ("rising horror tension riser, strings and air, building to an abrupt cut", 4),
+    "logo": ("sonic logo: three sharp shakes of brass ghungroo ankle bells, one deep dholak drum tap, then a single long "
+             "bowed string note that bends downward and fades, eerie, dry, close", 4),
+    "ghungroo": ("a short shake of small brass ankle bells, close", 1.5),
+    "dholak": ("a single deep dholak drum hit, dry", 1.5),
+    "bells_wind": ("small brass bells on a wooden roof ringing softly and slowly with no wind, eerie desert silence", 6),
+    "string_snap": ("a taut thin string snapping, then a soft wooden clatter", 2),
+    "string_creak": ("thin cords creaking under tension, wooden puppet joints clacking softly", 4),
+    "wood_clack": ("wooden puppet limbs clacking together, hollow", 2),
+    "puppet_drop": ("a small wooden puppet dropping and clattering into a deep stone well, distant splash", 3),
+    "crowd_clap": ("a village crowd of thirty people clapping outdoors at night, a few cheers, then dying away", 4),
+    "crowd_murmur": ("a small village crowd murmuring outdoors at night, desert, crickets", 15),
+    "desert_night": ("desert night ambience, soft wind over sand, crickets, a distant dog barking once", 20),
+    "desert_dawn": ("desert village at dawn, light wind over sand, distant peacock call, sparrows", 20),
+    "kites": ("a black kite bird calling high in the sky, distant", 4),
+    "well_rope": ("an old wooden well pulley creaking, a rope swaying", 4),
+    "water_ripple": ("still water in a deep stone well, a few tiny drips and ripples echoing", 5),
+    "match": ("a match striking and flaring", 2),
+    "lamp_flame": ("an oil lamp flame flickering softly, close", 4),
+    "door_wood": ("an old heavy wooden door creaking shut on iron hinges", 3),
+    "footsteps_sand": ("slow light barefoot footsteps on soft sand at night", 5),
+    "cloth_lift": ("heavy cloth curtain being lifted and brushed aside", 2),
+    "box_lid": ("the heavy wooden lid of an old chest creaking slowly open, brass latch click first", 4),
+    "chalk": ("chalk writing quickly on a school slate", 3),
+    "sting": ("sudden horror sting, a dissonant bowed string screech with a deep drum boom", 3),
+    "riser": ("rising horror tension riser, bowed strings and breath, building to an abrupt cut", 4),
     "boom": ("deep cinematic horror impact boom with a long dark tail", 4),
     "whoosh_burn": ("short dark whoosh like old film burning through, soft", 1.5),
-    "wind_house": ("wind moaning softly around an old farmhouse at night, distant creaks, ambience", 20),
-    "room_night": ("quiet night room tone in an old house, faint crickets outside, subtle hum", 20),
-    "morning": ("quiet country morning, distant birds and a rooster, old house", 15),
-    "crows": ("crows cawing in the distance at dusk", 5),
-    "candle": ("candle flame flickering with a soft crackle, close", 4),
-    "match": ("a match striking and flaring", 2),
-    "page_turn": ("old paper diary page turning, close", 2),
-    "pen_scratch": ("fountain pen scratching on paper, writing quickly", 4),
-    "typewriter": ("1930s typewriter typing a few lines with a carriage return bell", 6),
-    "phonograph": ("old wax cylinder phonograph crackle and hiss, warped and slow", 8),
-    "radio_static": ("old 1930s radio static and tuning whine", 5),
-    "whispers": ("faint unintelligible ghostly whispers in a dark room", 6),
-    "child_giggle": ("a distant echoing child's giggle in an empty house, eerie", 3),
-    "block_roll": ("a small wooden toy block tumbling and rolling across a wooden floor", 3),
-    "thunder": ("distant rolling thunder at night", 6),
-    "rain_window": ("rain against an old window at night", 15),
-    "car_old": ("1930s car engine idling then driving away on a dirt road", 6),
-    "fire": ("old house fire crackling and roaring, timber burning", 8),
-    "water_drip": ("water dripping in a dark flooded room, echo", 6),
-    "saw_wood": ("hand saw cutting wood slowly in a workshop, then stopping", 5),
-    "chalk_crayon": ("child drawing quickly with a wax crayon on paper", 4),
-    "paper_rustle": ("old newspaper rustling and being unfolded", 3),
-    "shovel": ("a lantern swinging on a creaking metal handle in the dark", 4),
+    "heartbeat": ("slow heavy muffled heartbeat, cinematic", 6),
+    "whispers": ("faint unintelligible whispers in a dark wooden space", 6),
+    "sutradhar_sing": ("an old man's distant wordless sung call, a slow eerie folk melody, one voice, outdoors at night, "
+                       "reverberant, no words", 6),
 }
 MUSIC = {
-    "theme": ("Horror series theme: a slow, warped, slightly out-of-tune music box lullaby in a minor key over low sustained "
-              "strings, haunting and sparse, no drums, builds gently then stops", 30000),
-    "drone": ("Dark ambient horror underscore: low sustained strings, distant wordless choir, slow breathing pulses, no "
-              "melody, no drums, uneasy and quiet", 60000),
-    "dread": ("Slow-building horror tension cue: tremolo strings, low piano notes, ticking pulse, grows to a sudden stop", 40000),
-    "tender": ("Melancholy 1930s memory cue: soft solo piano and a faraway music box, gentle but sad, sparse", 40000),
+    "theme": ("Horror series theme for an Indian folk tale: a slow detuned bowed string (sarangi-like) melody in a minor "
+              "mode over a low drone, sparse frame drum, tiny ankle bells, haunting, no vocals, ends abruptly", 30000),
+    "drone": ("Dark ambient horror underscore: low tanpura-like drone, distant bowed strings, slow breathing pulse, "
+              "no melody, no drums, uneasy and quiet", 60000),
+    "dread": ("Slow-building horror tension cue: tremolo bowed strings, low frame drum heartbeat, ticking bells, grows "
+              "to a sudden stop", 40000),
+    "show_music": ("Eerie village puppet show music: a lone dholak rhythm, a wavering folk melody on a bowed string, "
+                   "slightly out of tune and slowed down, desert night", 30000),
 }
 
 

@@ -7,8 +7,8 @@ Uses the shared ElevenLabs library in sfx/ (see gen_sfx.py). Each episode adds a
         beds=[("wind_house", t0, t1, gain), ...],        # looped ambience
         music=[("drone", t0, t1, gain), ...],           # looped/trimmed score cues
         events=[("door_creak", t, gain), ...])          # one-shots (t on the final timeline; use epi.at(...))
-The series signature is added automatically: three knocks at 0 s, a film-burn whoosh on every dip
-transition, sting + boom on every SCARE, three knocks + theme on the end card. Narration is ducked above all.
+The series signature is added automatically: the sonic logo at 0 s, a film-burn whoosh on every dip
+transition, sting + boom on every SCARE, sonic logo + theme on the end card. Narration is ducked above all.
 """
 import os, subprocess, wave
 import numpy as np
@@ -120,7 +120,7 @@ def mix():
         name, t, gain = ev[:3]
         add(fx, load(name), t, gain)
     # ---- series signature
-    add(fx, load("knocks3"), 0.0, 1.0)
+    add(fx, load("logo"), 0.0, 1.0)
     for s in R.SHOTS[1:]:
         if s["trans"] == "dip":
             add(fx, load("whoosh_burn"), s["start"] - 0.35, 0.35)
@@ -128,7 +128,7 @@ def mix():
         add(fx, load("riser")[-int(1.2 * SR):], t - 1.2, 0.5)
         add(fx, load("sting"), t, 1.0)
         add(fx, load("boom"), t, 0.8)
-    add(fx, load("knocks3"), epi.T_TITLE + 0.2, 1.0)
+    add(fx, load("logo"), epi.T_TITLE + 0.2, 1.0)
     add(mus, fade(load("theme")[:int(epi.TITLE_HOLD * SR + SR)], 0.6, 1.2), epi.T_TITLE + 0.4, 0.9)
     # ---- the breath before each scare: everything drops away
     hole = np.ones(N)
