@@ -1,0 +1,155 @@
+{
+ "format": "9:16",
+ "reframe": {
+  "mode": "crop",
+  "x": 0.5,
+  "y": 0.5
+ },
+ "look": "soft-neutral",
+ "cuts": {
+  "remove_pauses": true,
+  "max_pause": 0.35,
+  "remove_fillers": true,
+  "drop_words": [
+   [
+    39,
+    42
+   ]
+  ],
+  "drop": []
+ },
+ "captions": {
+  "enabled": true,
+  "style": "serif-mix",
+  "position": 0.74,
+  "emphasis": [
+   "reels",
+   "editing",
+   "views",
+   "two",
+   "seconds",
+   "scroll",
+   "ten",
+   "better",
+   "show"
+  ]
+ },
+ "audio": {
+  "denoise": false,
+  "loudness": -14
+ },
+ "events": [
+  {
+   "type": "zoom",
+   "at": 0,
+   "dur": 2.6,
+   "style": "push",
+   "amount": 1.12
+  },
+  {
+   "type": "title",
+   "text": "nobody tells you *this*",
+   "at": 0,
+   "dur": 2.5,
+   "style": "blur",
+   "font": "instrument-serif",
+   "size": "l",
+   "position": 0.12,
+   "color": "#1E1E1E",
+   "accent": "#8A6A3D",
+   "exit": "blur",
+   "sfx": "whoosh",
+   "outline": 0,
+   "shadow": 0
+  },
+  {
+   "type": "rack_focus",
+   "at": "Your content",
+   "dur": 0.5,
+   "direction": "in",
+   "amount": 12
+  },
+  {
+   "type": "title",
+   "text": "EDITING",
+   "at": "editing",
+   "until": "views",
+   "style": "fade",
+   "font": "dm-serif",
+   "size": 330,
+   "position": 0.2,
+   "color": "#2A2622",
+   "behind": true,
+   "exit": "fade",
+   "sfx": "swish",
+   "outline": 0,
+   "shadow": 0
+  },
+  {
+   "type": "dial",
+   "at": "People decide",
+   "until": "scroll",
+   "side": "right",
+   "labels": [
+    "0s",
+    "1s",
+    "2s",
+    "3s"
+   ],
+   "from": 0,
+   "to": 2,
+   "word": "2 seconds",
+   "size": 0.36,
+   "offset": 0.46,
+   "position": 0.52,
+   "sfx": "tick"
+  },
+  {
+   "type": "zoom",
+   "at": "scroll",
+   "dur": 0.5,
+   "style": "punch",
+   "amount": 1.08
+  },
+  {
+   "type": "bar_chart",
+   "at": "same video",
+   "until": "better",
+   "values": [
+    1,
+    10
+   ],
+   "labels": [
+    "raw",
+    "edited"
+   ],
+   "title": "Same video",
+   "sub": "views, relative",
+   "suffix": "x",
+   "theme": "light",
+   "position": "lower",
+   "width": 0.58,
+   "accent": "#8A6A3D",
+   "hide_captions": true,
+   "x": 0.5
+  },
+  {
+   "type": "light_leak",
+   "at": "Let me",
+   "dur": 0.75,
+   "color": "gold",
+   "side": "right",
+   "intensity": 0.8
+  },
+  {
+   "type": "zoom",
+   "at": "Let me",
+   "dur": 0.75,
+   "style": "push",
+   "amount": 1.1
+  }
+ ],
+ "output": {
+  "name": "a-editorial"
+ }
+}

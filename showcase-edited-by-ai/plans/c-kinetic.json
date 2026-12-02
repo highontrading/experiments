@@ -1,0 +1,141 @@
+{
+ "format": "9:16",
+ "reframe": {
+  "mode": "crop",
+  "x": 0.5,
+  "y": 0.5
+ },
+ "look": "creator-pop",
+ "cuts": {
+  "remove_pauses": true,
+  "max_pause": 0.3,
+  "remove_fillers": true,
+  "drop_words": [
+   [
+    39,
+    42
+   ]
+  ],
+  "drop": []
+ },
+ "captions": {
+  "enabled": true,
+  "style": "kinetic",
+  "position": 0.72,
+  "highlight": "#C8FF3D",
+  "emphasis_color": "#C8FF3D",
+  "emphasis": [
+   "nobody",
+   "editing",
+   "killing",
+   "views",
+   "two",
+   "seconds",
+   "scroll",
+   "ten",
+   "times"
+  ]
+ },
+ "audio": {
+  "denoise": false,
+  "loudness": -14
+ },
+ "events": [
+  {
+   "type": "zoom",
+   "at": 0,
+   "dur": 0.5,
+   "style": "punch",
+   "amount": 1.18
+  },
+  {
+   "type": "title",
+   "text": "NOBODY TELLS|YOU *THIS*",
+   "at": 0,
+   "dur": 2.5,
+   "style": "cascade",
+   "font": "anton",
+   "size": "xl",
+   "position": 0.15,
+   "accent": "#C8FF3D",
+   "sfx": "whoosh"
+  },
+  {
+   "type": "typewall",
+   "text": "EDITING",
+   "at": "editing",
+   "until": "views",
+   "behind": true,
+   "style": "mixed",
+   "color": "#FFFFFF",
+   "font": "anton",
+   "size": 230,
+   "speed": 260
+  },
+  {
+   "type": "zoom",
+   "at": "killing",
+   "dur": 0.4,
+   "style": "punch",
+   "amount": 1.15
+  },
+  {
+   "type": "chip_roll",
+   "at": "People decide",
+   "until": "scroll",
+   "prefix": "In 2s you",
+   "items": [
+    "stay",
+    "scroll",
+    "stay",
+    "scroll",
+    "stay"
+   ],
+   "final": "scroll",
+   "position": 0.17,
+   "roll": 1.6,
+   "size": 88
+  },
+  {
+   "type": "zoom",
+   "at": "same video",
+   "dur": 0.35,
+   "style": "through",
+   "amount": 1.5
+  },
+  {
+   "type": "counter",
+   "from": 1,
+   "to": 10,
+   "suffix": "X",
+   "label": "BETTER",
+   "at": "edited right",
+   "until": "better",
+   "position": 0.18
+  },
+  {
+   "type": "shockwave",
+   "at": "ten",
+   "dur": 0.8,
+   "x": 0.5,
+   "y": 0.22,
+   "color": "#C8FF3D",
+   "rings": 3
+  },
+  {
+   "type": "zoom",
+   "at": "Let me",
+   "dur": 0.4,
+   "style": "punch",
+   "amount": 1.12
+  },
+  {
+   "type": "flash",
+   "at": "show you",
+   "dur": 0.25
+  }
+ ],
+ "output": {
+  "name": "c-kinetic"
+ }
+}

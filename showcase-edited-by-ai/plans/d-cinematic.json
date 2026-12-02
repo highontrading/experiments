@@ -1,0 +1,147 @@
+{
+ "format": "9:16",
+ "reframe": {
+  "mode": "crop",
+  "x": 0.5,
+  "y": 0.5
+ },
+ "look": "warm-film",
+ "cuts": {
+  "remove_pauses": true,
+  "max_pause": 0.4,
+  "remove_fillers": true,
+  "drop_words": [
+   [
+    39,
+    42
+   ]
+  ],
+  "drop": []
+ },
+ "captions": {
+  "enabled": true,
+  "style": "rise",
+  "position": 0.73,
+  "uppercase": false,
+  "highlight": "#FFC98B",
+  "emphasis": [
+   "reels",
+   "editing",
+   "views",
+   "two",
+   "seconds",
+   "ten",
+   "better"
+  ],
+  "emphasis_color": "#FFC98B"
+ },
+ "audio": {
+  "denoise": false,
+  "loudness": -14
+ },
+ "events": [
+  {
+   "type": "letterbox",
+   "at": 0,
+   "dur": 12.6,
+   "size": 0.06
+  },
+  {
+   "type": "light_leak",
+   "at": 0,
+   "dur": 1.6,
+   "color": "warm",
+   "side": "left",
+   "intensity": 0.55
+  },
+  {
+   "type": "title",
+   "text": "the truth about *reels*",
+   "at": 0,
+   "dur": 2.5,
+   "style": "wipe",
+   "font": "instrument-serif-italic",
+   "size": "l",
+   "position": 0.14,
+   "accent": "#FFC98B",
+   "sfx": "whoosh-long",
+   "outline": 0,
+   "shadow": 2
+  },
+  {
+   "type": "title",
+   "text": "VIEWS",
+   "at": "killing",
+   "until": "views",
+   "style": "rise",
+   "font": "anton",
+   "size": 420,
+   "position": 0.21,
+   "color": "#FFFFFF",
+   "behind": true,
+   "sfx": "impact",
+   "outline": 0,
+   "shadow": 2
+  },
+  {
+   "type": "dolly",
+   "at": "People decide",
+   "dur": 1.6,
+   "amount": 1.25
+  },
+  {
+   "type": "freeze",
+   "at": "scroll",
+   "dur": 0.6,
+   "text": "SCROLL.",
+   "scale": 0.86,
+   "tilt": -3
+  },
+  {
+   "type": "light_leak",
+   "at": "Let me",
+   "dur": 0.75,
+   "color": "gold",
+   "side": "right",
+   "intensity": 1.2
+  },
+  {
+   "type": "rack_focus",
+   "at": "same video",
+   "dur": 0.5,
+   "direction": "in",
+   "amount": 10
+  },
+  {
+   "type": "title",
+   "text": "same video.",
+   "at": "same video",
+   "until": "right",
+   "style": "blur",
+   "font": "instrument-serif-italic",
+   "size": "l",
+   "position": 0.13,
+   "outline": 0,
+   "shadow": 2,
+   "sfx": "swish"
+  },
+  {
+   "type": "title",
+   "text": "10\u00d7",
+   "at": "ten",
+   "until": "better",
+   "style": "rise",
+   "font": "instrument-serif",
+   "size": 460,
+   "position": 0.21,
+   "color": "#FFFFFF",
+   "behind": true,
+   "outline": 0,
+   "shadow": 0,
+   "sfx": "impact"
+  }
+ ],
+ "output": {
+  "name": "d-cinematic"
+ }
+}
