@@ -2,7 +2,7 @@
 
 Device: Chhoti's school slate and notebook (chalk on slate, ruled paper).
 Narrator: adult Chhoti, looking back. English, Indian-accented voice.
-Target: ~60 s. Narration 112 words (~38 s at 3 words/s) + dread beats, sonic logo and end card.
+Target: ~60 s. Narration ~120 words (~40 s at 3 words/s) + dread beats, sonic logo and end card.
 
 ## Narration (… = dread beat, silent or near-silent)
 
