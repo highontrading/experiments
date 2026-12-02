@@ -159,16 +159,6 @@ def desk():
     out.append(line([(-20, 1528), (1100, 1526)], w=2.4, seed=2500, wobble=0.4))
     out.append(woodgrain(-10, DESK_TOP + 8, 1090, 1524, 2501, "#5E3A1C", rows=6, knots=2, op=0.55))
     out.append(woodgrain(-10, 1536, 1090, DESK_EDGE - 8, 2502, "#5E3A1C", rows=5, knots=1, op=0.55))
-    # rows of sockets with plugs standing in them (back row smaller)
-    for k, x in enumerate(np.arange(300, 1100, 44)):
-        out.append(plug(x, DESK_TOP + 34, 0.82, 2600 + k * 10, tall=1.0 - 0.15 * (k % 3 == 1)))
-    for k, x in enumerate(np.arange(322, 1100, 44)):
-        if 660 < x < 820:
-            continue   # her hand rests here; those plugs are up in the board
-        out.append(plug(x, DESK_TOP + 78, 0.95, 2800 + k * 10))
-    # key row
-    for k, x in enumerate(np.arange(300, 1100, 44)):
-        out.append(key(x, 1556, 0.95, 3000 + k * 5, tilt=(0.5 if k in (3, 8) else -0.35 if k == 5 else 0)))
     # front edge: rounded nosing catches the lamp
     out.append(fill([(-20, DESK_EDGE), (1100, DESK_EDGE), (1100, DESK_EDGE + 40), (-20, DESK_EDGE + 40)], "#6E4222",
                     smooth=False))
@@ -188,6 +178,21 @@ def desk():
         out.append(outline(pl, w=2.4, seed=3110 + k, smooth=False))
         for sx in (x + 6, x + 104):
             out.append(f'<circle cx="{sx}" cy="1707" r="2.4" fill="{dark(BRASS)}"/>')
+    return "".join(out)
+
+
+def desk_items():
+    out = []
+    # rows of sockets with plugs standing in them (back row smaller)
+    for k, x in enumerate(np.arange(300, 1100, 44)):
+        out.append(plug(x, DESK_TOP + 34, 0.82, 2600 + k * 10, tall=1.0 - 0.15 * (k % 3 == 1)))
+    for k, x in enumerate(np.arange(322, 1100, 44)):
+        if 660 < x < 820:
+            continue   # her hand rests here; those plugs are up in the board
+        out.append(plug(x, DESK_TOP + 78, 0.95, 2800 + k * 10))
+    # key row
+    for k, x in enumerate(np.arange(300, 1100, 44)):
+        out.append(key(x, 1556, 0.95, 3000 + k * 5, tilt=(0.5 if k in (3, 8) else -0.35 if k == 5 else 0)))
     return "".join(out)
 
 
@@ -219,7 +224,7 @@ def tickets():
 def mug():
     """enamel tin mug, chipped, coffee gone cold - one thin thread of steam"""
     out = []
-    x0, x1, y0, y1 = 930, 1040, 1470, 1588
+    x0, x1, y0, y1 = 934, 1040, 1440, 1550
     body = [(x0, y0), (x1, y0), (x1 - 3, y1), (x0 + 3, y1)]
     out.append(fill(body, "#D9D0BA", smooth=False))
     out.append(fill([(x0 + 70, y0), (x1, y0), (x1 - 3, y1), (x0 + 66, y1)], "#A59C88", smooth=False))
@@ -239,7 +244,7 @@ def mug():
     out.append(ink([(x0, y0), (x0 + 30, y0 + 11), (x1 - 30, y0 + 11), (x1, y0)], w=2.8, seed=3303, taper=(0.1, 0.1)))
     # steam (translucent bone ribbons)
     for k in range(2):
-        pts = [(980 + k * 18, 1456), (970 + k * 20, 1400), (992 + k * 10, 1350), (976 + k * 16, 1300), (990, 1250)]
+        pts = [(984 + k * 18, 1426), (974 + k * 20, 1370), (996 + k * 10, 1320), (980 + k * 16, 1270), (994, 1220)]
         out.append(ink(pts, w=9 - 3 * k, seed=3310 + k, color=BONE, opacity=0.22, taper=(0.3, 0.6), wobble=2.0))
     return "".join(out)
 
@@ -361,7 +366,7 @@ def resting_hand():
 
 
 def front():
-    return desk() + tickets() + mug() + resting_hand()
+    return desk() + drawer()
 
 
 def rod(a, b, r0, r1, col, seed, hi=None, dk=None, n_side=None, outline_w=2.8):
@@ -381,3 +386,85 @@ def rod(a, b, r0, r1, col, seed, hi=None, dk=None, n_side=None, outline_w=2.8):
     out.append(ink([a - n * r0, b - n * r1], w=outline_w * 1.2, seed=seed + 1, taper=(0.1, 0.1), wobble=0.2, smooth=False))
     out.append(ink([a + n * r0, a - n * r0], w=outline_w * 0.8, seed=seed + 2, taper=(0.2, 0.2), wobble=0.1, smooth=False))
     return "".join(out)
+
+
+def drawer():
+    """a shallow drawer in the desk front with a cup pull and a keyhole; panel moulding"""
+    out = []
+    x0, x1, y0, y1 = 250, 830, 1676, 1880
+    out.append(fill([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], "#4A2E18", smooth=False))
+    out.append(fill([(x0, y0), (x1, y0), (x1, y0 + 6), (x0, y0 + 6)], "#6E4626", smooth=False))
+    out.append(fill([(x0, y1 - 6), (x1, y1 - 6), (x1, y1), (x0, y1)], "#24150A", smooth=False))
+    out.append(woodgrain(x0 + 10, y0 + 12, x1 - 10, y1 - 12, 3150, "#2E1C0E", rows=8, knots=1, op=0.6))
+    out.append(outline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], w=3.6, seed=3151, smooth=False, breaks=2))
+    out.append(outline([(x0 + 16, y0 + 16), (x1 - 16, y0 + 16), (x1 - 16, y1 - 16), (x0 + 16, y1 - 16)], w=2.2,
+                       seed=3152, smooth=False, breaks=2))
+    cx = (x0 + x1) / 2
+    pull = [(cx - 40, 1712), (cx + 40, 1712), (cx + 34, 1730), (cx - 34, 1730)]
+    out.append(fill(pull, BRASS, smooth=False))
+    out.append(fill([(cx - 34, 1724), (cx + 34, 1724), (cx + 34, 1730), (cx - 34, 1730)], dark(BRASS), smooth=False))
+    out.append(outline(pull, w=2.4, seed=3153, smooth=False))
+    out.append(f'<circle cx="{cx}" cy="1700" r="5" fill="#120A05"/>')
+    out.append(fill([(cx - 2, 1700), (cx + 2, 1700), (cx + 2.5, 1710), (cx - 2.5, 1710)], "#120A05", smooth=False))
+    return "".join(out)
+
+
+def directory():
+    """the thick 1948 subscriber directory lying on the shelf; the mug sits on it"""
+    out = []
+    top = [(904, 1546), (1080, 1540), (1084, 1556), (906, 1562)]
+    side = [(906, 1562), (1084, 1556), (1084, 1600), (908, 1606)]
+    out.append(fill(top, "#6E2A22", smooth=False))
+    out.append(fill(side, "#E3D6B6", smooth=False))
+    for k in range(9):    # page edges
+        y = 1566 + k * 4.4
+        out.append(fine([(910, y), (1080, y - 6)], w=1.0, seed=3160 + k, op=0.45, smooth=False))
+    out.append(fill([(904, 1560), (1084, 1554), (1084, 1562), (906, 1568)], "#6E2A22", smooth=False))
+    out.append(fill([(906, 1598), (1084, 1592), (1084, 1602), (908, 1608)], "#6E2A22", smooth=False))
+    out.append(outline([top[0], top[1], top[2], side[2], side[3], top[3]], w=3.0, seed=3170, smooth=False, breaks=2))
+    out.append(f'<text x="992" y="1586" font-family="DejaVu Serif" font-weight="bold" font-size="13" fill="#4A1A14" '
+               f'text-anchor="middle" transform="rotate(-2 992 1586)">DIRECTORY 1948</text>')
+    return "".join(out)
+
+
+def ashtray():
+    """a bakelite ashtray with one cigarette burning down, a ribbon of smoke"""
+    out = []
+    cx, cy = 236, 1588
+    out.append(f'<ellipse cx="{cx}" cy="{cy + 6}" rx="36" ry="12" fill="#1A120D"/>')
+    out.append(f'<ellipse cx="{cx}" cy="{cy}" rx="36" ry="12" fill="#3A2A20"/>')
+    out.append(f'<ellipse cx="{cx}" cy="{cy}" rx="26" ry="7.5" fill="#1C140F"/>')
+    out.append(fill([(cx - 22, cy + 1), (cx - 10, cy - 2), (cx + 4, cy + 2), (cx - 8, cy + 4)], "#8A8478", smooth=True))  # ash
+    out.append(ink([(cx - 36, cy), (cx, cy + 12), (cx + 36, cy)], w=3.0, seed=3180, taper=(0.1, 0.1)))
+    out.append(ink([(cx - 36, cy), (cx, cy - 12), (cx + 36, cy)], w=2.2, seed=3181, taper=(0.1, 0.1)))
+    # the cigarette resting in the notch, ember glowing
+    a, b = np.array([cx + 22, cy - 3]), np.array([cx + 62, cy - 14])
+    out.append(ink([a, b], w=6.5, seed=3182, color="#EFE6D2", taper=(0.02, 0.02), smooth=False))
+    out.append(ink([b - (8, -2.2), b], w=6.5, seed=3183, color="#C98A50", taper=(0.02, 0.02), smooth=False))
+    out.append(ink([a, a + (5, -1.4)], w=6.5, seed=3184, color="#FF7A3A", taper=(0.02, 0.02), smooth=False))
+    out.append(f'<circle cx="{f1(a[0])}" cy="{f1(a[1])}" r="2.4" fill="#FFD9A0"/>')
+    # smoke: a thin ribbon that rises, then breaks into curls
+    pts = [a + (-2, -4), a + (-10, -40), a + (6, -90), a + (-14, -140), a + (4, -190), a + (-20, -240)]
+    out.append(ink(pts, w=5, seed=3185, color=BONE, opacity=0.32, taper=(0.1, 0.5), wobble=2.5))
+    out.append(ink([a + (-10, -150), a + (-34, -190), a + (-20, -230), a + (-44, -270)], w=4, seed=3186, color=BONE,
+                   opacity=0.2, taper=(0.3, 0.6), wobble=3.0))
+    return "".join(out)
+
+
+def chair_near():
+    """the OTHER operator's chair, empty, right in front of the camera (drawn sharp, defocused in compose)"""
+    out = []
+    W_ = "#5A361C"
+    # bentwood back: an outer hoop and an inner hoop
+    for k, (r, w) in enumerate(((1.0, 26), (0.72, 16))):
+        cx, cy = 1050, 1960
+        pts = [(cx - 190 * r, cy), (cx - 196 * r, cy - 170 * r), (cx - 120 * r, cy - 290 * r), (cx, cy - 320 * r),
+               (cx + 120 * r, cy - 290 * r)]
+        out.append(ink(pts, w=w, seed=3190 + k, color=W_, taper=(0.02, 0.02), wobble=0.3))
+        out.append(ink([(x - w * 0.2, y - w * 0.25) for x, y in pts], w=w * 0.25, seed=3195 + k, color="#C08A52",
+                       taper=(0.2, 0.2), wobble=0.3, opacity=0.8))
+    return "".join(out)
+
+
+def front_items():
+    return desk_items() + tickets() + directory() + mug() + ashtray() + resting_hand()

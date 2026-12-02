@@ -24,15 +24,18 @@ NOSE = [(462, 784), (446, 808), (420, 830), (382, 846), (374, 860), (388, 870), 
 MOUTH_O = [(406, 904), (424, 896), (450, 897), (474, 905), (478, 918), (468, 934), (444, 942), (420, 940), (406, 926)]
 EYE_N = (512, 784)   # near eye centre
 EYE_F = (424, 786)   # far eye centre
-NECK = [(486, 990), (586, 972), (604, 1010), (616, 1066), (522, 1082), (484, 1040)]
+NECK = [(494, 992), (574, 968), (590, 1006), (600, 1062), (528, 1080), (494, 1040)]
 
 
 def neck():
     out = [fill(NECK, SK, seed=901)]
-    # lamp is low: the front of the throat is lit, the side turning away is in hard shadow
-    out.append(fill([(546, 980), (586, 972), (604, 1010), (616, 1066), (566, 1076), (556, 1020)], SKD, seed=902))
-    out.append(fill([(490, 996), (520, 992), (512, 1040), (494, 1040)], SKL, seed=905, op=0.8))
-    out.append(fine([(536, 1004), (546, 1056)], w=1.8, seed=903, op=0.5))   # tendon
+    # the side of the neck under the jaw turns away from the lamp: hard shadow with the jaw's edge
+    out.append(fill([(540, 984), (574, 968), (590, 1006), (600, 1062), (560, 1074), (548, 1030)], SKD, seed=902))
+    # the jaw's own shadow line wrapping round under the ear
+    out.append(fill([(574, 968), (650, 924), (640, 960), (596, 990)], SKD, seed=906))
+    out.append(fill([(498, 996), (520, 994), (514, 1036), (500, 1036)], SKL, seed=905, op=0.8))
+    out.append(fine([(532, 1000), (544, 1054)], w=1.8, seed=903, op=0.55))   # tendon (sternocleidomastoid)
+    out.append(fine([(508, 1046), (530, 1052), (552, 1048)], w=1.6, seed=907, op=0.5))   # throat crease
     out.append(outline(NECK, w=3.4, seed=904, breaks=2))
     return "".join(out)
 
@@ -52,6 +55,12 @@ def hair_back():
         b = (700 + 60 * t, 640 + 80 * t)
         c = (760 + 40 * t, 760 + 90 * t)
         out.append(line([a, b, c], w=2.0, seed=920 + k, col=HAIRL if k % 3 else "#4E3626", op=0.7, taper=(0.4, 0.4)))
+    for k in range(22):
+        t = k / 21
+        a = (500 + 200 * t, 590 + 6 * t)
+        b = (690 + 70 * t, 650 + 90 * t)
+        c = (750 + 50 * t, 790 + 80 * t)
+        out.append(line([a, b, c], w=1.3, seed=960 + k, col=HAIRD if k % 2 else HAIRL, op=0.55, taper=(0.5, 0.5)))
     # nape roll: a fat tube tucked under, light catches its lower lip
     roll = [(690, 930), (730, 900), (790, 892), (830, 912), (836, 952), (800, 980), (740, 986), (700, 968)]
     out.append(fill(roll, HAIR, seed=930))
@@ -102,7 +111,13 @@ def face():
     out.append(fill([(398, 950), (408, 982), (440, 1000), (500, 994), (560, 974), (500, 984), (446, 988), (414, 968)], SKL,
                     seed=1006))
     # cheek flush (fear makes the face blotchy): translucent accent
-    out.append(fill([(480, 858), (540, 850), (574, 880), (540, 904), (494, 896)], ACCENT, seed=1008, op=0.16))
+    out.append('<defs><radialGradient id="blush" cx="0.5" cy="0.5" r="0.5">'
+               '<stop offset="0" stop-color="#C4463C" stop-opacity="0.30"/>'
+               '<stop offset="0.6" stop-color="#C4463C" stop-opacity="0.14"/>'
+               '<stop offset="1" stop-color="#C4463C" stop-opacity="0"/></radialGradient></defs>'
+               '<ellipse cx="530" cy="878" rx="62" ry="38" fill="url(#blush)"/>')
+    out.append(ticks(Polygon([(492, 860), (560, 852), (578, 884), (548, 902), (500, 896)]), 14, 1013, ACCENT, ang=0.4,
+                     ln=(5, 9), w=1.6, op=0.35))
     # --- skin texture: pores, freckles across the nose and near cheek ---
     out.append(dots(P.buffer(-10), 160, 1010, SKD, r=(0.7, 1.3), op=0.5))
     freck = Polygon([(440, 812), (480, 806), (560, 822), (584, 856), (540, 864), (480, 858), (450, 838)])
@@ -249,8 +264,8 @@ def hair_front():
     out.append(line([(404, 680), (420, 630), (470, 588), (540, 566), (620, 562)], w=6, seed=1403, col="#8A6A4E", op=0.7,
                     taper=(0.3, 0.4), wobble=1.2))
     # spiral strands winding around the roll
-    for k in range(16):
-        t = k / 15
+    for k in range(26):
+        t = k / 25
         cx = 392 + 280 * t
         cy = 668 - 130 * t + 40 * t * t
         out.append(line([(cx - 10, cy + 30), (cx - 14, cy - 4), (cx + 2, cy - 30), (cx + 22, cy - 26)], w=1.9,
@@ -413,4 +428,23 @@ def head_all():
 
 def ada():
     sleeve, el = arm_right_sleeve()
-    return torso() + transmitter() + head_all() + sleeve
+    return torso() + cardigan_folds() + transmitter() + head_all() + sleeve
+
+
+def cardigan_folds():
+    """hard-edged fold shapes and ribbing: pull from the raised arm, sag at the waist, bunch at the far elbow"""
+    out = []
+    folds = [
+        [(460, 1170), (500, 1230), (520, 1320), (506, 1330), (486, 1250), (452, 1196)],
+        [(420, 1300), (470, 1340), (500, 1420), (486, 1430), (452, 1360), (410, 1320)],
+        [(800, 1120), (836, 1190), (846, 1262), (832, 1264), (818, 1196), (790, 1140)],
+        [(780, 1250), (820, 1300), (836, 1400), (822, 1404), (804, 1320), (772, 1270)],
+        [(620, 1300), (680, 1330), (700, 1400), (688, 1404), (664, 1346), (612, 1318)],
+    ]
+    for k, f in enumerate(folds):
+        out.append(fill(f, dark(KNIT), seed=1760 + k, op=0.9))
+        out.append(line(f[:3], w=2.4, seed=1770 + k, taper=(0.5, 0.2), op=0.85))
+    # a lit ridge riding each fold (the lamp catches the top of the cloth)
+    for k, (a, b, c) in enumerate([((452, 1180), (492, 1236), (510, 1316)), ((794, 1130), (826, 1194), (836, 1252))]):
+        out.append(line([a, b, c], w=4, seed=1780 + k, col=light(KNIT), op=0.7, taper=(0.4, 0.4)))
+    return "".join(out)
