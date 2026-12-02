@@ -14,11 +14,12 @@ HALL = dict(ambient=(0.16, 0.16, 0.3), key=(1.9, 1.05, 0.5), haze=(0.12, 0.1, 0.
 HUNG = ("munna", "dadi", "ganga", "potter", "vikram", "headwife")
 
 
-def climber(t, x=520, feet=2000, s=1.0, expr="resolve"):
+def climber(t, x=540, feet=2350, s=1.6, expr="resolve"):
     ph = t * 3.2
     pose = {"arm_f": -165 + 12 * np.sin(ph), "arm_b": -160 - 12 * np.sin(ph), "fore_f": -5, "fore_b": -5,
             "leg_f": 26 * np.sin(ph), "leg_b": -26 * np.sin(ph), "head": -16}
     svg, _ = stand("chhoti", pose, expr, x, feet - 20 * np.sin(ph), s, t=t)
+    light(x + 200, feet - 700 * s / 1.6, 900, 1.0)      # moonlight on her from above the clouds
     return svg
 
 
