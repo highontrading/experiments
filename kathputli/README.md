@@ -1,6 +1,6 @@
 # KATHPUTLI — series bible
 
-An original serialized horror IP for vertical Shorts. 13 episodes, one puppet show each. Every frame
+An original serialized horror IP for vertical Shorts on **The Fear Stories** channel. 13 episodes, one puppet show each. Every frame
 is drawn in code (engine copied from `../thirteenth-door`, which descends from `../emu-war-cartoon`).
 
 > *"Last night the puppet died on stage. This morning... so did he."*
