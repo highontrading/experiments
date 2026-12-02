@@ -13,3 +13,5 @@ END_HOLD = 2.8
 TITLE_HOLD = 3.6
 END_NEXT = 'Who pulls the strings?'
 END_QUESTION = 'Would you look behind the booth?'
+# the rules are painted on the curtain and read aloud: show them once, not twice
+HIDE_CAPTIONS = [("Sit before", "And the last"), ("the show ends", "Vikram,")]

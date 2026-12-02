@@ -182,7 +182,9 @@ def captions():
         if k + 1 < len(chunks):
             stop = min(stop, ws[chunks[k + 1][0]]["s"] - 0.04)
         caps.append(dict(text=text, s=start, e=stop, red=bool(red) and bool(set(idx) & red)))
-    return caps
+    # stretches where the words are already on screen (painted rules, a letter): no burned-in caption
+    hide = [(at(a), at(b)) for a, b in getattr(cfg, "HIDE_CAPTIONS", [])]
+    return [c for c in caps if not any(h0 - 0.05 <= c["s"] < h1 - 0.05 for h0, h1 in hide)]
 
 
 if __name__ == "__main__":
