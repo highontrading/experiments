@@ -14,6 +14,7 @@ import epi
 import looks
 import deep as DP
 import cine
+import svgout
 SHOTS = epi._load("episode_shots", os.path.join(epi.EP_DIR, "shots.py")).SHOTS
 BUILD = os.path.join(epi.EP_DIR, "build")
 os.makedirs(BUILD, exist_ok=True)
@@ -35,6 +36,18 @@ def shot_at(t):
 
 
 TWOS = 15.0       # characters/props animate "on twos" (15 drawings/s); the camera stays smooth at 30
+
+
+def split_hud(svg):
+    """<!--HUD-->...<!--/HUD--> is screen space (titles, tags): never moved or scaled by the camera."""
+    hud = []
+    while True:
+        a = svg.find("<!--HUD-->")
+        if a < 0:
+            return svg, "".join(hud) or None
+        b = svg.find("<!--/HUD-->", a)
+        hud.append(svg[a + 10:b])
+        svg = svg[:a] + svg[b + 11:]
 
 
 def split_fx(svg):
@@ -115,6 +128,7 @@ def compose(t):
         else:
             cx -= 1500 * p * p * (1 if s["name"].endswith("back") else -1)
             blur = p
+    svg, hud = split_hud(svg)
     svg, fx = split_fx(svg)
     bg, fg = split_layers(svg)
     planes = DP.split_planes(bg) if bg else []
@@ -122,7 +136,7 @@ def compose(t):
     look = looks.get(lk, lights)
     cam = (z, cx, cy)
     faces = [((f[0] - cx) * z + W / 2, (f[1] - cy) * z + H / 2, (f[2] if len(f) > 2 else 120) * z) for f in faces]
-    return dict(planes=planes, fg=fg.strip() or None, fx=fx, cam=cam, ref=ref, look=look), \
+    return dict(planes=planes, fg=fg.strip() or None, fx=fx, cam=cam, ref=ref, look=look, hud=hud), \
         dict(blur=blur, kind=kind, fx=s["fx"], shot=i, lt=lt, z=z, dip=dip, t=t, faces=faces)
 
 
@@ -424,6 +438,9 @@ def render_frame(fi):
     docs, info = compose(t)
     img = cine.frame(docs["planes"], docs["fg"], docs["fx"], docs["cam"], docs["look"], ref=docs["ref"], t=t,
                      seed=fi)
+    if docs.get("hud"):
+        hud = cine.rasterize(svgout.doc(docs["hud"], bg=None))
+        img = hud[..., :3] * hud[..., 3:4] + img * (1 - hud[..., 3:4])
     img = finish_cine(img, info, fi)
     img = badge(img, t)
     img = caption_layer(img, t)
