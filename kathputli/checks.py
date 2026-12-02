@@ -12,6 +12,8 @@ from multiprocessing import Pool
 
 import epi
 import render as R
+import cine
+from svgout import doc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = ["ink.py", "rig.py", "chars.py", "cast.py", "props.py", "detail.py", "sets2.py", "sets.py", "palette.py",
@@ -99,10 +101,13 @@ def _skin_in_band(args):
     inside the caption box (raw frame, before finishing and before captions are burned in)"""
     t, x0, x1 = args
     docs, info = R.compose(t)
-    img = R.layered(docs)
-    box = img[1385:1495, max(0, int(x0)):min(R.W, int(x1))]
-    d = np.min(np.linalg.norm(box[:, :, None, :] - SKIN_TONES[None, None], axis=3), axis=2)
-    return t, info["shot"], float((d < 0.07).mean())
+    if not docs["fg"]:                      # no cel layer in this shot: no characters to cover
+        return t, info["shot"], 0.0
+    # characters live on the cel (fg) layer; test its flat paint so the cine grade cannot shift the colours
+    fg = cine.rasterize(doc(f'<g transform="{cine.cam_tr(*docs["cam"])}">{docs["fg"]}</g>', bg=None))
+    box = fg[1385:1495, max(0, int(x0)):min(R.W, int(x1))]
+    d = np.min(np.linalg.norm(box[:, :, None, :3] - SKIN_TONES[None, None], axis=3), axis=2)
+    return t, info["shot"], float(((d < 0.07) & (box[..., 3] > 0.5)).mean())
 
 
 def skin_under_captions():
