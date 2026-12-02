@@ -7,7 +7,7 @@ is drawn in code (engine copied from `../thirteenth-door`, which descends from `
 
 **Tagline:** Every show ends with one less of us.
 
-**Status:** bible approved (English narration). Show 1 "The Puppet Box": script, design sheet and 26-shot contact sheet done; narration/music/SFX pending (ElevenLabs was unreachable from the building session, see HANDOFF.md). 0 credits spent.
+**Status:** bible approved (English narration). Show 1 "The Puppet Box" is finished: `episodes/show01/out/show01_the-puppet-box.mp4` (64.6 s) and `episodes/show01/out/show01_contact_sheet.jpg`. 3,758 ElevenLabs credits spent so far.
 
 ---
 
@@ -149,14 +149,29 @@ string-driven poses, while living characters move with normal weight.
 - Engine: copy of `../thirteenth-door` (ink, rigs, shotkit, epi, soundkit, checks) into this folder,
   with a new `cast/` (Chhoti, Dadi, Munna, Bapu, Sutradhar, puppets), `sets/` (booth, village lane,
   courtyard, banyan, haveli, police chowki, workshop above the sky) and per-episode shot files.
-- Narration: one narrator voice for the whole series (adult Chhoti looking back). Voice and model to be
-  picked after the episode 1 script is approved; credits and models reported before spending.
+- Narration: one narrator voice for the whole series (adult Chhoti looking back): see below.
 
 ## Episode status
 | Show | Script | Design | Shots | Audio | MP4 |
 |---|---|---|---|---|---|
-| 1 · The Puppet Box | done | done (`out/show01_design_sheet.jpg`) | done, checks PASS (estimated timing) | pending | pending |
+| 1 · The Puppet Box | done | done (`out/show01_design_sheet.jpg`) | 27 shots, checks PASS on real timing | done (VO, score, SFX, logo) | done, 64.6 s |
 | 2–13 | — | — | — | — | — |
 
 ## Voice, model, credits
-Not chosen yet. **Credits spent: 0.**
+- **Narrator:** "Samayra - Gripping Suspense Narrator" (ElevenLabs Voice Library, Indian English, adult woman),
+  voice id `ZmaVrQ0qM1vmqAaI0w33`. Use it for every show.
+- **TTS model:** `eleven_v4` via `/v1/text-to-speech/{voice}/with-timestamps`, `mp3_44100_128`, settings in
+  `gen_vo.py` (stability 0.5, similarity 0.8, style 0.35, speed 0.95). The raw take is kept as
+  `audio/vo_raw.mp3`; `audio/vo.mp3` is that take sped up 5% with ffmpeg `atempo=1.05` (keeps Shows near 60 s;
+  `words.json` is scaled to match). Do the same for later shows, or set speed 1.0 in `gen_vo.py`.
+- **Music:** ElevenLabs Music (`/v1/music`): `theme`, `drone`, `dread`, `show_music` in `sfx/`.
+- **SFX + sonic logo:** ElevenLabs Sound Effects (`/v1/sound-generation`), 29 cues in `sfx/` (see `gen_sfx.py`).
+  The library is cached: later shows only add new cues.
+- **Whisper check (faster-whisper small.en):** 116/116 words heard; only differences are number/hyphen
+  spelling ("1952", "12", "water carrier").
+
+| Item | Credits |
+|---|---|
+| Show 1 narration (620 chars, eleven_v4) | ~263 |
+| Series sound library (29 SFX) + 4 music cues (one-off) | ~3,495 |
+| **Total spent** | **3,758** (account: 16,518 / 40,000 used this cycle after the run) |

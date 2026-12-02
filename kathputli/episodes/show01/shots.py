@@ -132,12 +132,49 @@ def s07_tracks(t):
     return "".join(o), cam(t, dur, 1.0, 1.12, (520, 1800), (760, 1760))
 
 
-# ============================================================ 08 just bells, ringing with no wind
-@shot(A("Just bells..."), A("Dadi lit"))
+# ============================================================ 08a just bells: Chhoti backs away from the booth
+def ring_bells(t, amp=30, rings=True, bs=0.58):
+    """the booth's roof bells swinging hard, with chalky ring marks pulsing out (no wind: dust hangs still)"""
+    o = []
+    for k in range(7):
+        x = 860 + (-240 + k * 80) * 0.72
+        y = 1150 + 520 - 0.72 * 740
+        o.append(KS.bell(t * 1.6, x, y, bs, seed=k, amp=amp))
+        if rings:
+            for j in range(2):
+                ph = (t * 1.3 + k * 0.37 + j * 0.5) % 1.0
+                r = (14 + 46 * ph) * bs / 0.58
+                arc = [(x + r * np.cos(a), y + 70 * bs + r * np.sin(a)) for a in np.linspace(-0.6, 0.6, 7)]
+                arc2 = [(x - r * np.cos(a), y + 70 * bs + r * np.sin(a)) for a in np.linspace(-0.6, 0.6, 7)]
+                o.append(g(ink(arc, w=3.0, seed=8850 + k * 3 + j, color=PAPER) + ink(arc2, w=3.0, seed=8870 + k * 3 + j, color=PAPER),
+                           0, 0, 0, 1.0, extra=f' opacity="{0.8 * (1 - ph):.2f}"'))
+    # dust motes hanging perfectly still in the air: there is no wind
+    for k in range(14):
+        dx, dy = (k * 137) % 520 - 260, (k * 89) % 240 - 120
+        o.append(dot(860 + dx, 1180 + dy, 3, KS.SAND_HI))
+    return "".join(o)
+
+
+@shot(A("Just bells..."), A("ringing with"))
 def s08_bells(t):
-    dur = A("Dadi lit") - A("Just bells...")
-    o = [BG(KS.village_dawn(t))]
-    return "".join(o), cam(t, dur, 1.7, 2.0, (860, 1180), (860, 1160), drift=0.4)
+    dur = A("ringing with") - A("Just bells...")
+    o = [BG(KS.village_dawn_static() + ring_bells(t, 22, rings=False))]
+    tb = 0.35                                    # she hears it: squash, then steps back
+    sx, sy = antic(t, tb, 0.12)
+    x = lerp(470, 410, ease(min(1, max(0, (t - tb) / 0.6))))
+    pose = {"head": -14 + 4 * np.sin(t * 3), "arm_f": 30 * ease(min(1, max(0, (t - tb) / 0.4))), "fore_f": -60,
+            "leg_f": -10 * ease(min(1, max(0, (t - tb) / 0.4)))}
+    svg, _ = stand("chhoti", pose, "wary" if t < tb + 0.4 else "shock", x, 2120, 1.0, t=t, sq=(sx, sy))
+    o.append(svg)
+    return "".join(o), cam(t, dur, 0.78, 0.9, (580, 1560), (640, 1460))
+
+
+# ============================================================ 08b ...ringing with no wind (bells close-up)
+@shot(A("ringing with"), A("Dadi lit"), trans="zoom")
+def s08b_ring(t):
+    dur = A("Dadi lit") - A("ringing with")
+    o = [BG(KS.village_dawn_static() + ring_bells(t, 30, bs=0.85))]
+    return "".join(o), cam(t, dur, 2.4, 2.9, (860, 1190), (860, 1165), drift=0.6)
 
 
 # ============================================================ 09 Dadi lights her lamp early
@@ -147,11 +184,13 @@ def s09_lamp(t):
     lit = t > 0.5
     o = [BG(KS.doorstep(t, lamp=lit))]
     pose = hold("dadi", 640, 1580 - 152, 1.25, {"f": (880, 1040)})
-    pose.update({"head": -6})
-    svg, hip = stand("dadi", pose, "stern" if t < 1.2 else "guarded", 640, 1580, 1.25, t=t)
+    pose.update({"head": -6 + 16 * ease(min(1, max(0, (t - 0.9) / 0.4)))})   # she glances off toward the booth
+    svg, hip = stand("dadi", pose, "stern" if t < 0.9 else "guarded", 640, 1580, 1.25, t=t)
     o.append(svg + hand_over(pose, "f", 880, 1040, 1.25))
     if t < 0.7:   # the match flaring
-        o.append(KS.flame(t, 906, 1020, 0.9, 11))
+        o.append(KS.flame(t, 906, 1020, 0.9 + 0.5 * pop(t, 0.05), 11))
+    if lit:       # the wick catches with a spring
+        o.append(KS.flame(t, 932, 1034, 0.6 * pop(t, 0.5), 12))
     light = [lamp_pool(t, 900, 1000, 380)] if lit else [(900, 1020, 120)]
     o.append(FX(P.darkness(light, op=(0.46, 0.28)) + (P.glow(900, 1000, 300, OCHRE, 0.2) if lit else "")))
     return "".join(o), cam(t, dur, 1.15, 1.3, (760, 1120), (800, 1080))
@@ -161,12 +200,16 @@ def s09_lamp(t):
 @shot(A("and told us"), A("Nobody listened."))
 def s10_inside(t):
     dur = A("Nobody listened.") - A("and told us")
-    o = [BG(KS.doorstep(t + 2, lamp=True, door_open=1.0))]
-    pose = {"arm_f": -70 + 10 * np.sin(t * 2), "fore_f": -30, "head": -8}
-    svg, _ = stand("dadi", pose, "stern", 300, 1600, 1.1, t=t)
+    shut = ease(min(1, max(0, (t - dur + 0.7) / 0.5)))
+    o = [BG(KS.doorstep(t + 2, lamp=True, door_open=1.0 - 0.85 * shut))]
+    sx, sy = antic(t, 0.25, 0.08)
+    pose = {"arm_f": -80 + 22 * np.sin(t * 7), "fore_f": -40 + 15 * np.sin(t * 7 + 1), "head": -8 + 5 * np.sin(t * 7)}
+    svg, _ = stand("dadi", pose, "stern", lerp(260, 320, ease(min(1, t / 0.5))), 1600, 1.1, t=t, sq=(sx, sy))
     o.append(svg)
-    ch, _ = stand("chhoti", {"head": 6}, "wary", 640, 1640, 0.78, flip=True, t=t, seed=2)
-    mu, _ = stand("munna", {"head": -4, "arm_f": 30}, "scared", 470, 1660, 0.7, flip=True, t=t, seed=3)
+    fl = pop(t, 0.3)
+    ch, _ = stand("chhoti", {"head": 6 + 8 * fl, "arm_f": 20 * fl}, "wary", 640 + 14 * fl, 1640, 0.78, flip=True, t=t, seed=2)
+    mu, _ = stand("munna", {"head": -4 - 10 * fl, "arm_f": 30 + 40 * fl}, "scared", 470 + 10 * fl, 1660, 0.7, flip=True, t=t,
+                  seed=3, sq=antic(t, 0.3, 0.1))
     o.append(mu + ch)
     o.append(FX(P.darkness([lamp_pool(t, 900, 1000, 460), (460, 1200, 380)], op=(0.44, 0.26)) +
                 P.glow(900, 1000, 300, OCHRE, 0.18)))
@@ -178,13 +221,14 @@ def s10_inside(t):
 def s11_sneak(t):
     dur = A("The puppeteer sang") - A("Nobody listened.")
     o = [BG(KS.booth_night(t, 1.0, None, True))]
-    x = lerp(-120, 160, t / dur)
-    ch, flame = chhoti_lamp(t, x, 2600, 0.8, "wary", walk_amp=16)
-    mu, _ = stand("munna", walk(t * 6 + 1, 14), "secret", x - 170, 2620, 0.64, t=t, seed=3)
+    x = lerp(-160, 260, t / dur)
+    ch, flame = chhoti_lamp(t, x, 2600 - 10 * abs(np.sin(t * 6)), 0.8, "wary", walk_amp=18,
+                            extra={"head": 14 * np.sin(min(1, t / dur) * np.pi)})   # a glance back over her shoulder
+    mu, _ = stand("munna", walk(t * 7 + 1, 18), "secret", x - 170, 2620 - 16 * abs(np.sin(t * 7)), 0.64, t=t, seed=3)
     o.append(mu + ch)
     o.append(FX(P.darkness([lamp_pool(t, 540, 1420, 600), (flame[0], flame[1], 260)], op=(0.54, 0.34)) +
                 P.glow(540, 1500, 640, OCHRE, 0.14)))
-    return "".join(o), cam(t, dur, 0.62, 0.66, (500, 1900), (540, 1880))
+    return "".join(o), cam(t, dur, 0.66, 0.74, (300, 1980), (560, 1900))
 
 
 # ============================================================ 12 the puppeteer sang his show (clue: no shadow)

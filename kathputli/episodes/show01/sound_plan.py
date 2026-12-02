@@ -19,6 +19,7 @@ def plan():
                 ("well_rope", A("By morning") + 0.2, 0.5), ("water_ripple", A("Ganga was gone.") , 0.6),
                 ("kites", A("Dhoolgarh,"), 0.4), ("chalk", A("I was twelve.") - 0.1, 0.7),
                 ("footsteps_sand", A("One morning,"), 0.5), ("bells_wind", A("Just bells..."), 1.0),
+                ("ghungroo", A("ringing with"), 0.7), ("ghungroo", A("with no wind.") + 0.4, 0.5),
                 ("match", A("Dadi lit"), 0.8), ("lamp_flame", A("Dadi lit") + 0.5, 0.5),
                 ("door_wood", A("Nobody listened.") - 0.6, 0.7), ("footsteps_sand", A("Nobody listened."), 0.6),
                 ("sutradhar_sing", A("The puppeteer sang"), 0.8), ("ghungroo", A("A water-carrier"), 0.6),

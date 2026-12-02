@@ -25,3 +25,6 @@ python3 gen_sfx.py                      # series sound library + score, cached i
 Script (`episodes/show01/script.txt`) is ~116 words, ~620 characters.
 Then sample frames every 0.5 s, fix, commit `episodes/show01/out/show01_the-puppet-box.mp4` + contact sheet,
 and update the README (voice, model, credits spent).
+
+## Status (2026-12-02)
+Done. Show 1 audio generated (voice/model/credits in README.md), shots retimed, middle stretch reworked (s08 split into Chhoti backing away + bells close-up, more motion in s09-s11), final MP4 and contact sheet in `episodes/show01/out/`.
