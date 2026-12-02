@@ -247,6 +247,35 @@ def rules_curtain(n_shown=4, t=99.0):
     return "".join(o)
 
 
+def police_stamp(cx, cy, r=92, rot=-14, col="#3A4C8A"):
+    """an inked rubber seal: double ring, station name around the rim, star and P.S. in the middle, patchy ink"""
+    o = []
+    for rr, w in ((r, 7), (r - 13, 3), (r * 0.52, 3)):
+        o.append(f'<circle cx="0" cy="0" r="{rr:.1f}" fill="none" stroke="{col}" stroke-width="{w}"/>')
+    rim = "POLICE STATION * PHALODI * "
+    for k, ch in enumerate(rim):
+        a = -90 + k * 360 / len(rim)
+        x, y = (r - 26) * np.cos(np.radians(a)), (r - 26) * np.sin(np.radians(a))
+        o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-family="Liberation Sans" font-weight="700" font-size="17" '
+                 f'fill="{col}" text-anchor="middle" dominant-baseline="central" '
+                 f'transform="rotate({a + 90:.1f} {x:.1f} {y:.1f})">{ch}</text>')
+    star = []
+    for k in range(10):
+        a = np.radians(-90 + k * 36)
+        rr = 22 if k % 2 == 0 else 9
+        star.append(f"{rr * np.cos(a):.1f},{rr * np.sin(a) - 10:.1f}")
+    o.append(f'<polygon points="{" ".join(star)}" fill="{col}"/>')
+    o.append(f'<text x="0" y="28" font-family="Liberation Sans" font-weight="700" font-size="20" fill="{col}" '
+             f'text-anchor="middle">P.S.</text>')
+    # patchy ink: paper-coloured flecks knock out bits of the impression
+    rng = np.random.default_rng(9302)
+    for _ in range(46):
+        a, d = rng.uniform(0, 2 * np.pi), r * np.sqrt(rng.uniform(0, 1.05))
+        o.append(f'<circle cx="{d * np.cos(a):.1f}" cy="{d * np.sin(a):.1f}" r="{rng.uniform(1.5, 5):.1f}" '
+                 f'fill="#E4DCC4" opacity="{rng.uniform(0.5, 0.9):.2f}"/>')
+    return f'<g transform="translate({cx} {cy}) rotate({rot})" opacity="0.86">{"".join(o)}</g>'
+
+
 def report(t=99.0, extra=0.0):
     """the Thanedar's typed report on a police form; a handwritten line appears under it"""
     o = [paper(860, 1180, 9300, "#E4DCC4", torn=False, stains=2)]
@@ -260,7 +289,7 @@ def report(t=99.0, extra=0.0):
         o.append(P.text(ln, -380, -360 + k * 56, 30, "#2A2420", family="Liberation Mono", weight=400, anchor="start"))
     o.append(P.text("Signed: Thanedar, P.S. Phalodi", -380, 160, 28, "#2A2420", family="Liberation Mono", weight=400,
                     anchor="start"))
-    o.append(shape(ellipse_pts(250, 220, 80, 60, n=16), "#5A6AA0", seed=9302, w=3, shade=0, hi=0, outline=True))
+    o.append(police_stamp(250, 215, 92, -14))
     if extra > 0:
         o.append(hand_text(["She is not one of the twelve.", "She is the thirteenth."], -380, 360, 52, "#7A1810",
                            t=extra, speed=16))

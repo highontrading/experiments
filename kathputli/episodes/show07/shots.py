@@ -120,7 +120,7 @@ def s10_point(t):
                       t=t, seed=2 + k)
         hands += sv
     o.append(hands + gr)
-    return "".join(o), cam(t, dur, 0.82, 0.9, (560, 1620), (560, 1580))
+    return "".join(o), cam(t, dur, 0.8, 0.86, (560, 1740), (560, 1720))
 
 
 # ============================================================ 11 then fire. another man, burning, calm.
@@ -147,7 +147,7 @@ def s13_baba(t):
     dur = A("Behind me,") - A("A little girl")
     o = [BG(K3.fire_night(t + 5, burn=1.0, crowd=False))]
     o.append(bust("gauri", "terror", 540, 980, 2.6, t=t))
-    return "".join(o), cam(t, dur, 1.0, 1.15, (540, 1000), (540, 960), drift=0.8)
+    return "".join(o), cam(t, dur, 0.95, 1.05, (540, 1140), (540, 1120), drift=0.8)
 
 
 # ============================================================ 14 behind me, Dadi whispered it with her
@@ -166,7 +166,7 @@ def s15_dadi(t):
     dur = A("Same voice.") - A('"Baba."', 2)
     o = gram_room(t, spin=t + 8)
     o.append(bust("dadi", "broken", 540, 960, 2.4, t=t, pose={"head": 3}))
-    return "".join(o), cam(t, dur, 1.0, 1.25, (540, 1000), (540, 960), drift=0.3)
+    return "".join(o), cam(t, dur, 0.92, 1.05, (540, 1150), (540, 1130), drift=0.3)
 
 
 # ============================================================ 16 same voice. (match: the girl's face over Dadi's)
@@ -177,7 +177,7 @@ def s16_same(t):
     o = gram_room(t, spin=t + 10)
     face = bust("dadi", "broken", 540, 960, 2.6, t=t) if mix < 0.5 else bust("gauri", "grief", 540, 960, 3.0, t=t)
     o.append(face)
-    return "".join(o), cam(t, dur, 1.3, 1.6, (540, 920), (540, 900), drift=0.3)
+    return "".join(o), cam(t, dur, 1.1, 1.3, (540, 1100), (540, 1090), drift=0.3)
 
 
 @shot(epi.T_TITLE, epi.DUR, look="lamp")
