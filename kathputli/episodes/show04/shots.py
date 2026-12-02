@@ -25,7 +25,7 @@ def rule_cam(t, dur, k):
 def s01_recap(t):
     dur = A("That night")
     return BG(K.PL(g(photo_girl(1.0), 540, 960, 0, 1.0), 1.0)) + FX(previously(t)), \
-        cam(t, dur, 2.6, 3.4, (560, 1080), (562, 1100))
+        cam(t, dur, 1.15, 1.6, (560, 1040), (562, 1090))
 
 
 # ============================================================ 02 that night I asked her
