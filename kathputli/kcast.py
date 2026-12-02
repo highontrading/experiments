@@ -362,7 +362,18 @@ PUPPET_KINDS = {
     "man":    ("turban", WOOD, PAPER, TEAL, True, "painted"),
     "woman":  ("odhni", WOOD, BRICK, TEAL, False, "painted"),
     "dancer": ("odhni", WOOD, OCHRE, BRICK, False, "painted"),
+    # the series' own puppets: one per villager taken, and Chhoti's being finished show by show
+    "chhoti_brow": ("plaits", WOOD, OCHRE, BRICK, False, "brow"),     # show 2: one eyebrow painted
+    "chhoti_both": ("plaits", WOOD, OCHRE, BRICK, False, "painted"),  # show 9: both eyes
+    "potter":  ("turban", WOOD, "#8A5A3A", OCHRE, True, "painted"),
+    "headwife": ("odhni", WOOD, "#6A3A6E", OCHRE, False, "painted"),
+    "vikram":  ("bare", WOOD, TEAL, PAPER, True, "painted"),
+    "dadi":    ("odhni", WOOD, PAPER, "#3A5A6A", False, "painted"),
+    "munna":   ("bare", WOOD, OCHRE, TEAL, False, "painted"),
+    "sutradhar": ("turban", WOOD, PAPER, PAPER, True, "painted"),
 }
+ODHNI_COL = {"dadi": PAPER, "headwife": OCHRE}
+NOSE_RING = {"dadi"}
 
 
 @lru_cache(None)
@@ -371,7 +382,8 @@ def puppet_head(kind, seed=6000):
     o = []
     if hd == "odhni":
         o.append(shape([(-80, -40), (-70, -150), (0, -176), (72, -150), (82, -40), (100, 80), (-100, 80)],
-                       BRICK if cost != BRICK else TEAL, seed=seed, w=4, shade=0.18, hi=0.1, tex="dots", tex_n=10))
+                       ODHNI_COL.get(kind, BRICK if cost != BRICK else TEAL), seed=seed, w=4, shade=0.18, hi=0.1,
+                       tex="dots", tex_n=10))
     if hd == "plaits":
         for sx in (-1, 1):
             for k in range(4):
@@ -394,13 +406,21 @@ def puppet_head(kind, seed=6000):
         if eyes == "painted" or (eyes == "one" and sx < 0):
             o.append(dot(cx + 3, -63, 7, INK))
             o.append(dot(cx + 1, -65, 2, PAPER))
-        o.append(ink([(cx - 26 * sx * 0 - 24, -84), (cx, -92), (cx + 26, -84)] if sx > 0 else
-                     [(cx + 24, -84), (cx, -92), (cx - 26, -84)], w=4, seed=seed + 40 + sx, taper=(0.2, 0.6)))
-        o.append(ink([(cx + 22 * sx, -60), (cx + 38 * sx, -66)], w=2.6, seed=seed + 44 + sx, taper=(0.1, 0.8)))  # kohl flick
+        if eyes != "blank" and (eyes != "brow" or sx < 0):
+            o.append(ink([(cx - 26 * sx * 0 - 24, -84), (cx, -92), (cx + 26, -84)] if sx > 0 else
+                         [(cx + 24, -84), (cx, -92), (cx - 26, -84)], w=4, seed=seed + 40 + sx, taper=(0.2, 0.6)))
+        if eyes not in ("blank", "brow"):
+            o.append(ink([(cx + 22 * sx, -60), (cx + 38 * sx, -66)], w=2.6, seed=seed + 44 + sx, taper=(0.1, 0.8)))
     o.append(ink([(0, -60), (6, -30), (-2, -24)], w=2.4, seed=seed + 50))
     o.append(shape(ellipse_pts(0, -4, 12, 6, n=8), BRICK, seed=seed + 51, w=2, shade=0.2, hi=0.3))          # red lips
     o.append(dot(-36, -24, 6, BRICK) + dot(36, -24, 6, BRICK))                                               # cheek dots
     o.append(dot(0, -96, 4, BRICK))
+    if kind in NOSE_RING:      # Dadi's silver nose ring
+        o.append(ink([(14, -30), (26, -16), (16, -4), (6, -14)], w=3, seed=seed + 55, color="#D8D8E0", taper=(0, 0)))
+        o.append(dot(16, -4, 4, "#F2F2F6"))
+    if hd == "bare":
+        o.append(shape([(-62, -70), (-60, -124), (0, -140), (60, -124), (62, -70), (36, -110), (0, -118), (-36, -110)],
+                       INK, seed=seed + 92, w=3, shade=0.2, hi=0.3))
     if tache:
         for sx in (-1, 1):
             o.append(ink([(0, -16), (sx * 26, -18), (sx * 44, -34), (sx * 46, -46)], w=7, seed=seed + 60 + sx,

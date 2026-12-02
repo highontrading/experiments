@@ -427,7 +427,7 @@ def frames(a, b, out):
            "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", out]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     t0 = time.time()
-    with Pool(4) as pool:
+    with Pool(4, maxtasksperchild=40) as pool:
         for k, fr in enumerate(pool.imap(render_frame, range(a, b), chunksize=2)):
             ff.stdin.write(fr.tobytes())
             if k % 60 == 0:
@@ -444,7 +444,7 @@ def stills():
     for s in SHOTS:
         mid = s["start"] + (s["end"] - s["start"]) * 0.62
         times.append((s["name"], mid))
-    with Pool(4) as pool:
+    with Pool(4, maxtasksperchild=40) as pool:
         imgs = pool.map(render_frame, [int(t * TL.FPS) for _, t in times])
     cols = 7
     tw, th = 270, 480

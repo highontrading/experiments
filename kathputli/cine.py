@@ -165,14 +165,15 @@ def _plane_canvas(svg, ref, blur, haze, hz):
     pm = np.concatenate([rgb * a, a], 2)
     if blur > 0:
         pm = gblur(pm, blur * CANVAS_SS)
-    if len(_pcache) > 24:
+    while len(_pcache) >= 10:       # ~75 MB each (float16): keep memory per worker under ~1 GB
         _pcache.pop(next(iter(_pcache)))
-    _pcache[key] = (pm, zr, cx0, cy0, wc, hc)
+    _pcache[key] = (pm.astype(np.float16), zr, cx0, cy0, wc, hc)
     return _pcache[key]
 
 
 def _warp_canvas(entry, pc):
     pm, zr, cx0, cy0, wc, hc = entry
+    pm = pm.astype(np.float32)
     zf, cxf, cyf = pc
     k = zr / zf      # canvas px per screen px
     M = np.array([[k, 0, (cxf - W / (2 * zf) - cx0) * zr + wc / 2],
