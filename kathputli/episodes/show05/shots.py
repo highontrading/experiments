@@ -71,15 +71,15 @@ def moth(t, x0, y0, x1, y1, dur, s=1.0, seed=0):
     return g(o, x, y, 25 * np.sin(t * 5 + seed), 1.0)
 
 
-def thread(t, x, top, length, seed=0, amp=18, twitch=None):
+def thread(t, x, top, length, seed=0, amp=18, twitch=None, w=3):
     """a real string hanging down out of the dark in front of the wall"""
     sw = amp * np.sin(t * 1.6 + seed) + 0.4 * amp * np.sin(t * 3.7 + seed)
     if twitch is not None and t > twitch:
         sw += 60 * np.exp(-(t - twitch) * 5) * np.sin((t - twitch) * 24)
     bot = top + length
-    return ink([(x, top), (x + sw * 0.4, top + length * 0.5), (x + sw, bot)], w=3, seed=5400 + seed,
+    return ink([(x, top), (x + sw * 0.4, top + length * 0.5), (x + sw, bot)], w=w, seed=5400 + seed,
                color=tone(PAPER)[1], taper=(0, 0), wobble=0.2, opacity=0.9) + \
-        shape(ellipse_pts(x + sw, bot, 7, 7, n=8), "#7A5A3A", seed=5410 + seed, w=2, shade=0.2, hi=0.2)
+        shape(ellipse_pts(x + sw, bot, 4 + 1.5 * w, 4 + 1.5 * w, n=8), "#7A5A3A", seed=5410 + seed, w=2, shade=0.2, hi=0.2)
 
 
 def charcoal_hand(x, y, rot=0.0, s=1.0):
@@ -163,7 +163,7 @@ def s06c_hanging(t):
     dur = A("He's a puppet") - A("hanging from")
     too = A("too.") - A("hanging from")
     drop = ease(min(1, max(0, t - 0.3) / 0.5))
-    o = [BG(wall(t, 4, lamp=(1100, 1100))), thread(t, 690, 300, 60 + 320 * drop, seed=4, amp=10, twitch=too)]
+    o = [BG(wall(t, 4, lamp=(1100, 1100))), thread(t, 690, 300, 60 + 320 * drop, seed=4, amp=10, twitch=too, w=7)]
     jolt = 0.12 * np.exp(-max(0, t - too) * 6) if t > too else 0
     return "".join(o), (2.4 + 0.15 * t / dur + jolt, 850, 700 + 6 * np.sin(t * 2))
 
