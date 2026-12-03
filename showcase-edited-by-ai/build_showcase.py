@@ -10,7 +10,7 @@ prompt bar that types and sends, and a late plugin pill reveal.
 
 Usage:
   python3 build_showcase.py --reels a.mp4 b.mp4 c.mp4 d.mp4 --out showcase.mp4
-  (optional) --workers 4 --duration 12.5 --fps 60
+  (optional) --theme {black,purple,white,combo} --workers 4 --duration 12.5 --fps 60
 No music is added (silent stereo track) so the music bed can be dropped in later.
 """
 import argparse, math, os, subprocess, sys, tempfile
@@ -35,10 +35,50 @@ COPY = dict(
     prompt="Edit this clip in 4 premium styles",
     chip="vibe-editor",
     pill="Vibe Editor plugin  ·  1 prompt, 4 styles",
-    card_labels=["Editorial", "AI Tech", "Kinetic", "Cinematic"],
+    card_labels=["Noir Studio", "Blue Glow", "Pictogram", "Peach Social"],
 )
 ACC_A = (139, 92, 246)    # violet
 ACC_B = (255, 138, 120)   # rose-gold
+
+# ---------------------------------------------------------------- background colourways
+CHROME = [(0.0, (255, 255, 255)), (0.36, (214, 219, 232)), (0.50, (120, 128, 150)),
+          (0.545, (246, 247, 252)), (0.74, (182, 188, 205)), (1.0, (104, 110, 132))]
+BLACK_CHROME = [(0.0, (104, 106, 122)), (0.36, (40, 40, 52)), (0.50, (12, 12, 18)),
+                (0.545, (178, 180, 198)), (0.74, (62, 62, 78)), (1.0, (22, 22, 30))]
+THEMES = {
+    # deep black glass, warm-white + cool-white lights (monochrome, studio)
+    "black": dict(base=((5, 5, 7), (10, 10, 13), (18, 17, 22)), mix=(0.62, 0.38),
+                  colA=(255, 222, 196), kA=0.34, colB=(206, 214, 255), kB=0.30,
+                  vig=(0.55, 0.22), grain=2.6, fade_to=0, dust=(255, 236, 220), dust_k=0.75,
+                  sub=((255, 255, 255), (232, 226, 214), (0, 0, 0, 170)),
+                  chrome=CHROME, extrude=(14, 14, 18), dshadow=0.6,
+                  card_sh=((0, 0, 0), 0.70), panel_stroke=None, refl=0.26),
+    # rich purple glass, violet + pink lights
+    "purple": dict(base=((22, 10, 46), (40, 18, 82), (66, 28, 118)), mix=(0.62, 0.38),
+                   colA=(255, 140, 200), kA=0.55, colB=(150, 100, 255), kB=0.85,
+                   vig=(0.50, 0.30), grain=3.0, fade_to=0, dust=(255, 214, 236), dust_k=1.0,
+                   sub=((255, 255, 255), (236, 222, 255), (20, 0, 40, 160)),
+                   chrome=CHROME, extrude=(30, 16, 62), dshadow=0.55,
+                   card_sh=((10, 2, 24), 0.62), panel_stroke=None, refl=0.30),
+    # bright white / pearl glass, soft lavender + warm lights, dark chrome type
+    "white": dict(base=((226, 225, 232), (232, 231, 238), (214, 210, 226)), mix=(0.80, 0.20),
+                  colA=(40, 34, 26), kA=0.9, colB=(26, 24, 40), kB=0.9,
+                  vig=(0.20, 0.70), grain=1.8, fade_to=255, dust=(150, 128, 230), dust_k=0.45,
+                  sub=((18, 18, 26), (112, 72, 226), (0, 0, 0, 40)),
+                  chrome=BLACK_CHROME, extrude=(78, 50, 170), dshadow=0.28,
+                  card_sh=((40, 30, 70), 0.40), panel_stroke=(0, 0, 0, 22), refl=0.22),
+    # combo: black top melting into deep purple, white + violet lights
+    "combo": dict(base=((4, 4, 8), (22, 12, 48), (92, 42, 172)), mix=(0.62, 0.38),
+                  colA=(255, 255, 255), kA=0.42, colB=(170, 120, 255), kB=0.80,
+                  vig=(0.50, 0.30), grain=2.8, fade_to=0, dust=(255, 255, 255), dust_k=0.9,
+                  sub=((255, 255, 255), (230, 220, 255), (0, 0, 0, 160)),
+                  chrome=CHROME, extrude=(24, 14, 52), dshadow=0.55,
+                  card_sh=((4, 2, 14), 0.65), panel_stroke=None, refl=0.30),
+}
+TH = THEMES["purple"]
+def set_theme(name):
+    global TH
+    TH = THEMES[name]
 
 # ---------------------------------------------------------------- easing
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
@@ -76,6 +116,8 @@ def grad_sparkle(size, r_frac=0.46):
     return img.resize((size, size), Image.LANCZOS)
 
 def panel(w, h, r, fill=(255, 255, 255, 255), shadow=0.35, sblur=22, soff=10, pad=40, stroke=None):
+    if stroke is None: stroke = TH["panel_stroke"]
+    if TH["fade_to"] == 255: fill = (255, 255, 255, 255); shadow = shadow * 0.6
     """Rounded panel with soft drop shadow. Returns (RGBA image, (ox, oy)) where ox,oy is panel origin inside image."""
     iw, ih = (w + 2 * pad) * SS, (h + 2 * pad) * SS
     img = Image.new("RGBA", (iw, ih), (0, 0, 0, 0))
@@ -190,9 +232,10 @@ def make_subline():
     d = ImageDraw.Draw(img)
     sh = Image.new("RGBA", (iw, ih))
     ds = ImageDraw.Draw(sh)
-    for dd, col in ((ds, (0, 0, 0, 150)), (d, None)):
-        dd.text((20 * SS, 26 * SS), COPY["sub_a"], font=fa, fill=col or (255, 255, 255, 255))
-        dd.text((20 * SS + wa + gap, 16 * SS), COPY["sub_b"], font=fb, fill=col or (226, 214, 255, 255))
+    ca, cb, csh = TH["sub"]
+    for dd, col in ((ds, csh), (d, None)):
+        dd.text((20 * SS, 26 * SS), COPY["sub_a"], font=fa, fill=col or ca + (255,))
+        dd.text((20 * SS + wa + gap, 16 * SS), COPY["sub_b"], font=fb, fill=col or cb + (255,))
     sh = sh.filter(ImageFilter.GaussianBlur(8 * SS))
     out = Image.new("RGBA", (iw, ih)); out.alpha_composite(sh, (0, 4 * SS)); out.alpha_composite(img)
     return finish(out)
@@ -223,8 +266,7 @@ def make_headline(target_w=760):
         x += adv
     # face gradient (chrome)
     yy = (np.arange(ih) - pad) / th
-    stops = [(0.0, (255, 255, 255)), (0.36, (214, 219, 232)), (0.50, (120, 128, 150)),
-             (0.545, (246, 247, 252)), (0.74, (182, 188, 205)), (1.0, (104, 110, 132))]
+    stops = TH["chrome"]
     col = np.zeros((ih, 3))
     for i in range(3):
         col[:, i] = np.interp(yy, [s for s, _ in stops], [c[i] for _, c in stops])
@@ -241,12 +283,12 @@ def make_headline(target_w=760):
     for k in range(depth, 0, -1):
         sh = np.roll(np.roll(M, k, 0), int(k * 0.35), 1)
         shade = 1 - k / depth
-        c = np.array([22, 26, 48]) * (0.55 + 0.45 * shade)
+        c = np.array(TH["extrude"]) * (0.55 + 0.45 * shade)
         a = sh[..., None]
         ext[..., :3] = ext[..., :3] * (1 - a) + c * a
         ext[..., 3] = np.maximum(ext[..., 3], sh)
     # drop shadow
-    sh = Image.fromarray((np.roll(M, depth + 18, 0) * 255 * 0.55).astype(np.uint8)).filter(ImageFilter.GaussianBlur(20))
+    sh = Image.fromarray((np.roll(M, depth + 18, 0) * 255 * TH["dshadow"]).astype(np.uint8)).filter(ImageFilter.GaussianBlur(20))
     S = np.array(sh).astype(float) / 255
     out = np.zeros((ih, iw, 4))
     out[..., 3] = S; out[..., :3] = np.array([4, 4, 14])
@@ -264,7 +306,7 @@ def make_headline(target_w=760):
 class Background:
     def __init__(self):
         y = np.linspace(0, 1, H)
-        top, mid, bot = np.array([9, 11, 26]), np.array([16, 14, 40]), np.array([30, 18, 52])
+        top, mid, bot = (np.array(c, float) for c in TH["base"])
         self.base = np.where(y[:, None] < 0.5, top + (mid - top) * (y[:, None] / 0.5), mid + (bot - mid) * ((y[:, None] - 0.5) / 0.5))
         x = np.arange(W)
         self.sw = W / 24
@@ -275,9 +317,10 @@ class Background:
         self.shade = (0.50 + 0.50 * np.sign(c) * np.abs(c) ** 0.7) * (1 - 0.7 * np.exp(-((np.abs(self.u) - 0.5) / 0.035) ** 2))
         yy, xx = np.mgrid[0:H, 0:W]
         v = ((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.48) / (H * 0.62)) ** 2
-        self.vig = np.clip(1.05 - 0.55 * v, 0.25, 1.0)[..., None].astype(np.float32)
+        vk, vfloor = TH["vig"]
+        self.vig = np.clip(1.05 - vk * v, vfloor, 1.0)[..., None].astype(np.float32)
         rng = np.random.default_rng(7)
-        self.grain = [rng.normal(0, 3.0, (H, W, 1)).astype(np.float32) for _ in range(6)]
+        self.grain = [rng.normal(0, TH["grain"], (H, W, 1)).astype(np.float32) for _ in range(6)]
         yv = np.arange(H)
         self.VA = np.exp(-((yv - 1180) / 700) ** 2)
         self.VB = np.exp(-((yv - 520) / 760) ** 2)
@@ -291,12 +334,14 @@ class Background:
         bA = 0.70 + 0.30 * math.sin(2 * math.pi * t / 5.1)
         bB = 0.80 + 0.20 * math.sin(2 * math.pi * t / 4.3 + 2.0)
         fade = ease_in_out(t / 0.7)
-        colA = np.array([255, 150, 125]) * 0.62 * bA
-        colB = np.array([128, 96, 255]) * 0.85 * bB
+        colA = np.array(TH["colA"], float) * TH["kA"] * bA
+        colB = np.array(TH["colB"], float) * TH["kB"] * bB
         s = self.shade[None, :, None]
-        img = self.base[:, None, :] * (0.65 + 0.35 * s) \
+        m0, m1 = TH["mix"]
+        img = self.base[:, None, :] * (m0 + m1 * s) \
             + s * (self.VA[:, None, None] * IA[None, :, None] * colA + self.VB[:, None, None] * IB[None, :, None] * colB)
-        img = img * self.vig * fade + self.grain[fi % 6]
+        img = img * self.vig
+        img = img * fade + TH["fade_to"] * (1 - fade) + self.grain[fi % 6]
         return np.clip(img, 0, 255).astype(np.uint8)
 
 # ---------------------------------------------------------------- 3D card projection
@@ -399,7 +444,7 @@ class Scene:
             m = Image.new("L", (s, s), 0)
             ImageDraw.Draw(m).ellipse([s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r], fill=255)
             m = m.filter(ImageFilter.GaussianBlur(r * 0.9))
-            img = Image.new("RGBA", (s, s), (255, 214, 236, 255)); img.putalpha(m)
+            img = Image.new("RGBA", (s, s), TH["dust"] + (255,)); img.putalpha(m)
             self.dot[r] = img
         return self.dot[r]
 
@@ -407,7 +452,7 @@ class Scene:
         for (x, y, r, a, sp, ph) in self.dust:
             yy = (y - sp * t) % H
             xx = x + 18 * math.sin(t * 0.35 + ph)
-            tw = a * (0.6 + 0.4 * math.sin(t * 0.9 + ph * 2)) * ease_in_out(t / 1.2)
+            tw = TH["dust_k"] * a * (0.6 + 0.4 * math.sin(t * 0.9 + ph * 2)) * ease_in_out(t / 1.2)
             spr = self.dot_sprite(r)
             if tw > 0.01:
                 im = spr.copy(); im.putalpha(im.getchannel("A").point(lambda v, tw=tw: int(v * tw)))
@@ -462,8 +507,8 @@ class Scene:
             # depth shading: cards turned away get a touch darker on their far side
             # soft shadow (blurred at 1/4 res)
             al = warped.getchannel("A").resize((max(1, bw // 4), max(1, bh // 4)), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6))
-            al = al.resize((bw, bh), Image.BILINEAR).point(lambda v: int(v * 0.62))
-            sh = Image.new("RGBA", (bw, bh), (4, 2, 12, 255)); sh.putalpha(al)
+            al = al.resize((bw, bh), Image.BILINEAR).point(lambda v, k=TH["card_sh"][1]: int(v * k))
+            sh = Image.new("RGBA", (bw, bh), TH["card_sh"][0] + (255,)); sh.putalpha(al)
             layer.alpha_composite(sh, (int(x0 + 6), int(y0 + 26)))
             layer.alpha_composite(warped, (int(x0), int(y0)))
 
@@ -522,7 +567,7 @@ class Scene:
         self.draw_cards(layer, None, t)
         mirror_y = 1352
         refl = layer.crop((0, mirror_y - 420, W, mirror_y)).transpose(Image.FLIP_TOP_BOTTOM)
-        rf = np.linspace(0.30, 0.0, refl.height) ** 1.25
+        rf = np.linspace(TH["refl"], 0.0, refl.height) ** 1.25
         ra = (np.array(refl.getchannel("A")).astype(float) * rf[:, None]).astype(np.uint8)
         refl.putalpha(Image.fromarray(ra))
         refl = refl.filter(ImageFilter.GaussianBlur(2))
@@ -553,7 +598,8 @@ class Scene:
 
 # ---------------------------------------------------------------- render (parallel chunks)
 G = {}
-def _init(reels, T, fps):
+def _init(reels, T, fps, theme="purple"):
+    set_theme(theme)
     G["scene"] = Scene(reels, T, fps)
 
 def _chunk(args):
@@ -574,8 +620,10 @@ def main():
     ap.add_argument("--duration", type=float, default=12.5)
     ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--theme", choices=sorted(THEMES), default="purple")
     ap.add_argument("--still", type=float, nargs="*", help="only write PNG stills at these times")
     a = ap.parse_args()
+    set_theme(a.theme)
     if a.still:
         sc = Scene(a.reels, a.duration, a.fps)
         for t in a.still:
@@ -585,7 +633,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="showcase_")
     k = a.workers
     bounds = [(N * i // k, N * (i + 1) // k, os.path.join(tmp, f"part{i}.mp4"), a.fps) for i in range(k)]
-    with Pool(k, initializer=_init, initargs=(a.reels, a.duration, a.fps)) as pool:
+    with Pool(k, initializer=_init, initargs=(a.reels, a.duration, a.fps, a.theme)) as pool:
         parts = pool.map(_chunk, bounds)
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
