@@ -403,7 +403,7 @@ S('wait', 1760, 1819, 'studio', { dis: 0,
 // ---------- BOOKIE ----------
 // 16 "You see, bookies notice everybody betting the same two numbers."
 const sal = (f, o = {}) => a('sal', 1.15, -2.4, { expr: 'stern', L: 'holdUp', propL: 'chalk', R: 'hang', propR: 'cigar', ...o }, { seed: 15 });
-const mo = (f, o = {}) => a('mo', -1.0, -0.95, { pose: 'sit', expr: 'think', L: 'chin', R: 'hang', ...o }, { y: 0.46, seed: 16 });
+const mo = (f, o = {}, x = -0.5) => a('mo', x, -0.95, { pose: 'sit', expr: 'think', L: 'chin', R: 'hang', ...o }, { y: 0.46, seed: 16 });
 S('bk1', 1820, 1866, 'bookie', { dis: 8, whip: [0.035, 0],
   cam: [O(1820, [-0.1, 1.5, -1.5], 4.0, 12, 6, 58, -3), O(1843, [-0.1, 1.52, -1.55], 3.85, 4, 6, 57, 0), O(1866, [-0.1, 1.56, -1.6], 3.6, -6, 5, 55, 3)],
   focus: () => [0.4, 1.6, -2.0], cinf: 6,
@@ -411,10 +411,10 @@ S('bk1', 1820, 1866, 'bookie', { dis: 8, whip: [0.035, 0],
   A: (f) => [sal(f, { expr: pick(f, [[1820, 'stern'], [1845, 'think']]), L: f % 10 < 5 ? 'holdUp' : 'point', look: -0.7 }), mo(f, { expr: pick(f, [[1820, 'think'], [1852, 'neutral']]), R: arm(f, 1840, 1848, 'hang', 'holdUp'), propR: f > 1844 ? 'phone' : null, talk: talk(f, [[1848, 1866]]) })],
 });
 S('bk2', 1867, 1917, 'bookie', { dis: 5,
-  cam: [O(1867, [-0.15, 1.6, -2.98], 3.7, 6, 0, 50, 3), O(1888, [-0.1, 1.65, -2.98], 3.4, -3, 1, 48, -2), O(1897, [0.1, 1.5, -2.0], 4.3, 10, 6, 58, 2, 'easeOut'), O(1917, [0.1, 1.5, -2.0], 4.0, 2, 5, 56, -2)],
+  cam: [O(1867, [-0.15, 1.6, -2.98], 3.7, 6, 0, 50, 3), O(1888, [-0.1, 1.65, -2.98], 3.4, -3, 1, 48, -2), O(1897, [-0.25, 1.5, -2.0], 4.4, 6, 6, 60, 2, 'easeOut'), O(1917, [-0.25, 1.5, -2.0], 4.1, 0, 5, 58, -2)],
   kicks: [{ f: 1890, a: 0.04 }], focus: () => [-0.4, 1.75, -2.98], cinf: 6,
   W: (f) => ({ bookie: { lines: 9 + Math.floor(ramp(f, 1867, 1888) * 9), hi: f >= 1890 } }),
-  A: (f) => [a('sal', 0.3, -2.6, { expr: pick(f, [[1867, 'think'], [1890, 'shock']]), L: f < 1888 ? (f % 8 < 4 ? 'holdUp' : 'up') : arm(f, 1888, 1894, 'holdUp', 'up'), propL: 'chalk', R: 'hang', propR: 'cigar', look: pick(f, [[1867, -0.9], [1890, 0.4]]), headTilt: f < 1888 ? 4 * Math.sin(f * 0.6) : 0 }, { seed: 15 }), mo(f, { expr: pick(f, [[1867, 'neutral'], [1891, 'shock']]), L: arm(f, 1889, 1895, 'chin', 'up'), R: 'hang' })],
+  A: (f) => [a('sal', 0.3, -2.6, { expr: pick(f, [[1867, 'think'], [1890, 'shock']]), L: f < 1888 ? (f % 8 < 4 ? 'holdUp' : 'up') : arm(f, 1888, 1894, 'holdUp', 'up'), propL: 'chalk', R: 'hang', propR: 'cigar', look: pick(f, [[1867, -0.9], [1890, 0.4]]), headTilt: f < 1888 ? 4 * Math.sin(f * 0.6) : 0 }, { seed: 15 }), mo(f, { expr: pick(f, [[1867, 'neutral'], [1891, 'shock']]), L: arm(f, 1889, 1895, 'chin', 'up'), R: 'hang' }, -0.8)],
 });
 
 // ---------- BAR ----------
