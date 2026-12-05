@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 300; src: url(fonts/fraunces-latin-300-italic.woff2); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 400; src: url(fonts/fraunces-latin-400-italic.woff2); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 500; src: url(fonts/fraunces-latin-500-italic.woff2); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400; src: url(fonts/fraunces-latin-400-normal.woff2); }
+
+:root {
+  --champ: #E9CFA4;
+  --champ-hi: #F8EBD3;
+  --champ-lo: #C9A56E;
+  --ink: #15110D;
+  --sans: "Inter Display", "Inter", sans-serif;
+  --serif: "Fraunces", serif;
+  --mono: "JetBrains Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+#video img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+
+/* ---------------------------------------------------------------- glass */
+.g {
+  position: absolute;
+  background:
+    radial-gradient(120% 80% at 18% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 55%),
+    linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 40%, rgba(255,255,255,.015) 65%, rgba(255,255,255,.06) 100%),
+    rgba(14, 11, 9, .46);
+  -webkit-backdrop-filter: blur(34px) saturate(185%) brightness(.86);
+  backdrop-filter: blur(34px) saturate(185%) brightness(.86);
+  border-radius: 40px;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.42),
+    inset 0 0 0 1px rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(255,255,255,.05),
+    inset 0 -24px 48px rgba(255,255,255,.025),
+    inset 0 0 26px rgba(255,255,255,.06),
+    0 26px 64px rgba(0,0,0,.26),
+    0 6px 16px rgba(0,0,0,.12);
+  overflow: hidden;
+}
+.g::before {           /* specular rim, brighter top-left */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(255,255,255,.85), rgba(255,255,255,.16) 30%, rgba(255,255,255,.04) 58%, rgba(255,255,255,.34) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.g::after {            /* frosted grain */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.sheen { position: absolute; inset: -2px; pointer-events: none; z-index: 3;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.16) 47%, rgba(255,255,255,.30) 50%, rgba(255,255,255,.16) 53%, transparent 62%);
+  transform: translateX(-120%); }
+.g > .in { position: relative; z-index: 2; }
+
+/* ---------------------------------------------------------------- captions */
+#caps { position: absolute; left: 0; width: 1080px; top: 1384px; height: 110px; display: flex; justify-content: center; align-items: center; }
+#capline { display: flex; align-items: center; gap: 16px; white-space: nowrap; transform-origin: 50% 50%; }
+.cw { font: 600 62px/1 var(--sans); letter-spacing: -1.3px; color: #fff; display: inline-block;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.42), 0 0 30px rgba(0,0,0,.48), 0 0 72px rgba(0,0,0,.30); }
+.cg { position: relative; display: inline-flex; align-items: center; gap: 14px; height: 96px; padding: 0 32px 6px; border-radius: 999px; }
+.cg .w { font: italic 400 70px/1 var(--serif); letter-spacing: -1px; display: inline-block;
+  background: linear-gradient(180deg, #FFFFFF 20%, var(--champ-hi) 70%, var(--champ) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 4px 6px; }
+
+/* ---------------------------------------------------------------- shared bits */
+.wrap { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+.kicker { font: 600 24px/1 var(--sans); letter-spacing: .34em; color: rgba(255,255,255,.80); text-transform: uppercase; }
+.mono { font: 400 22px/1 var(--mono); letter-spacing: .08em; color: rgba(255,255,255,.62); }
+.ltr { display: inline-block; will-change: transform; }
+svg { display: block; }
+
+/* title */
+.title .g { position: relative; padding: 34px 56px 32px; border-radius: 46px; display: flex; flex-direction: column; align-items: center; }
+.title .row1 { display: flex; align-items: center; gap: 14px; }
+.title h1 { font: italic 300 118px/1.02 var(--serif); letter-spacing: -2.5px; color: #fff; margin: 14px 0 18px; white-space: nowrap; }
+.title .line { position: relative; height: 1px; width: 420px; background: rgba(255,255,255,.34); transform-origin: 50% 50%; }
+.title .line i { position: absolute; left: 50%; top: -3px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--champ); box-shadow: 0 0 12px var(--champ); }
+.title .meta { margin-top: 18px; }
+
+/* viewfinder */
+.corner { position: absolute; width: 96px; height: 96px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+.chip { position: absolute; height: 64px; padding: 0 26px; border-radius: 999px; display: flex; align-items: center; gap: 14px; }
+.chip .lbl { font: 700 24px/1 var(--sans); letter-spacing: .2em; color: #fff; }
+.chip .tc { font: 500 25px/1 var(--mono); color: rgba(255,255,255,.92); letter-spacing: .04em; }
+.chip .sep { width: 1px; height: 24px; background: rgba(255,255,255,.28); }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: #FF4B3A; box-shadow: 0 0 14px rgba(255,75,58,.9); }
+.af { position: absolute; left: 0; top: 0; }
+
+/* pills */
+.pills { display: flex; gap: 22px; }
+.pill { position: relative; height: 100px; padding: 0 40px 0 32px; border-radius: 999px; display: flex; align-items: center; gap: 16px; }
+.pill .t { font: 500 48px/1 var(--sans); letter-spacing: -.8px; color: #fff; position: relative; }
+.pill .strike { position: absolute; left: -6px; right: -6px; top: 52%; height: 5px; border-radius: 3px; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--champ-hi), var(--champ)); box-shadow: 0 0 14px rgba(233,207,164,.65); }
+
+/* prompt card */
+.card { position: relative; border-radius: 46px; }
+.prompt { width: 900px; padding: 32px 34px 34px; }
+.hdr { display: flex; align-items: center; gap: 14px; height: 46px; }
+.hdr .nm { font: 600 34px/1 var(--sans); color: #fff; letter-spacing: -.4px; }
+.hdr .sp { flex: 1; }
+.tag { font: 500 22px/1 var(--sans); color: rgba(255,255,255,.80); padding: 9px 18px; border-radius: 999px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); letter-spacing: .02em; }
+.att { position: relative; height: 158px; margin: 22px 0 22px; }
+.att .ph { position: absolute; inset: 0; border-radius: 26px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; font: 500 28px/1 var(--sans); color: rgba(255,255,255,.34); }
+.att .file { position: absolute; inset: 0; display: flex; align-items: center; gap: 24px; padding: 4px; border-radius: 26px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.att .thumb { width: 84px; height: 150px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 8px 20px rgba(0,0,0,.3); flex: none; }
+.att .thumb img { width: 84px; height: 150px; object-fit: cover; display: block; }
+.att .fn { font: 600 32px/1 var(--sans); color: #fff; letter-spacing: -.3px; }
+.att .fm { margin-top: 12px; }
+.att .ok { margin-left: auto; margin-right: 26px; width: 44px; height: 44px; }
+.field { position: relative; height: 96px; border-radius: 30px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); display: flex; align-items: center; padding: 0 16px 0 28px; }
+.field .txt { font: 500 36px/1 var(--sans); color: #fff; letter-spacing: -.3px; white-space: nowrap; flex: 1; overflow: hidden; display: flex; align-items: center; }
+.field .phd { position: absolute; left: 28px; font: 500 36px/1 var(--sans); color: rgba(255,255,255,.36); }
+.caret { display: inline-block; width: 3px; height: 40px; margin-left: 3px; border-radius: 2px; background: var(--champ); }
+.send { position: relative; width: 66px; height: 66px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, var(--champ-hi), var(--champ) 55%, var(--champ-lo)); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 6px 16px rgba(0,0,0,.28); }
+.ring { position: absolute; left: 50%; top: 50%; width: 66px; height: 66px; margin: -33px; border-radius: 50%; box-shadow: 0 0 0 2px var(--champ); opacity: 0; }
+
+/* checklist */
+.check { width: 780px; padding: 30px 38px 34px; }
+.check .st { font: 400 21px/1 var(--mono); color: rgba(255,255,255,.58); letter-spacing: .06em; }
+.div { height: 1px; background: rgba(255,255,255,.14); margin: 22px 0 10px; }
+.row { position: relative; display: flex; align-items: center; height: 78px; gap: 22px; }
+.row .hl { position: absolute; left: -18px; right: -18px; top: 6px; bottom: 6px; border-radius: 20px; background: rgba(255,255,255,.07); opacity: 0; }
+.row .cb { position: relative; width: 46px; height: 46px; flex: none; }
+.row .lb { font: 500 42px/1 var(--sans); color: #fff; letter-spacing: -.6px; position: relative; }
+.row .mt { margin-left: auto; position: relative; }
+.bar { position: relative; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 22px; overflow: hidden; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: 0 50%; border-radius: 3px; background: linear-gradient(90deg, var(--champ-lo), var(--champ), var(--champ-hi)); box-shadow: 0 0 10px rgba(233,207,164,.6); }
+.foot { display: flex; align-items: baseline; margin-top: 20px; height: 46px; }
+.foot .all { font: italic 400 44px/1 var(--serif); color: var(--champ-hi); }
+.foot .pc { margin-left: auto; font: 500 24px/1 var(--mono); color: rgba(255,255,255,.75); }
+.spin { width: 30px; height: 30px; }
+
+/* typebar */
+.typebar { width: 900px; height: 118px; border-radius: 999px; display: flex; align-items: center; padding: 0 26px 0 34px; gap: 18px; }
+
+/* hero */
+.hero { padding: 36px 48px 36px 38px; display: flex; align-items: center; gap: 36px; border-radius: 52px; }
+.icon { position: relative; width: 176px; height: 176px; border-radius: 46px; flex: none;
+  background: radial-gradient(120% 90% at 28% 12%, rgba(255,255,255,.55), rgba(255,255,255,0) 52%),
+              linear-gradient(155deg, #F8EAD2 0%, #E3C391 46%, #B98F57 100%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.8), inset 0 -3px 8px rgba(80,50,20,.25), 0 22px 44px rgba(0,0,0,.38), 0 0 60px rgba(233,207,164,.25); }
+.icon svg { position: absolute; left: 0; top: 0; }
+.hero .col { display: flex; flex-direction: column; }
+.hero .plug { align-self: flex-start; font: 700 19px/1 var(--sans); letter-spacing: .24em; color: var(--ink); padding: 9px 15px 8px; border-radius: 999px;
+  background: linear-gradient(160deg, var(--champ-hi), var(--champ)); }
+.hero h2 { font: italic 400 112px/1 var(--serif); letter-spacing: -2.5px; color: #fff; margin: 14px 0 10px; white-space: nowrap; }
+.hero .sub { font: 500 36px/1 var(--sans); color: rgba(255,255,255,.80); letter-spacing: -.3px; display: flex; align-items: center; gap: 12px; }
+
+/* end sweep */
+.sweep { left: 0; top: 0; width: 1080px; height: 1920px; border-radius: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03) 40%, rgba(255,255,255,.06)), rgba(12,10,8,.52);
+  -webkit-backdrop-filter: blur(48px) saturate(160%) brightness(.85); backdrop-filter: blur(48px) saturate(160%) brightness(.85); }
+.sweep .edge { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.9), transparent); }
+.sweep .wm { font: italic 400 104px/1 var(--serif); color: #fff; letter-spacing: -2px; margin-top: 30px; }
+.sweep .k2 { margin-top: 22px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="video"><img id="L0"><img id="L1"></div>
+  <div id="fx"></div>
+  <div id="caps"><div id="capline"></div></div>
+</div>
+<script>
+const S = window.CFG;
+const FPS = S.fps;
+const $ = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstElementChild; };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const oCubic = p => 1 - Math.pow(1 - p, 3);
+const oQuint = p => 1 - Math.pow(1 - p, 5);
+const iCubic = p => p * p * p;
+const ioCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const ioQuint = p => p < .5 ? 16 * Math.pow(p, 5) : 1 - Math.pow(-2 * p + 2, 5) / 2;
+function spring(s, z = 0.72, w = 12.5) {   // s = seconds since start
+  if (s <= 0) return 0;
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + (z * w / wd) * Math.sin(wd * s));
+}
+function setFx(el, op, blur, tf, base = "") {
+  el.style.opacity = op.toFixed(4);
+  el.style.filter = (base + (blur > 0.08 ? ` blur(${blur.toFixed(2)}px)` : "")).trim() || "none";
+  if (tf !== undefined) el.style.transform = tf;
+}
+// standard in/out life for a glass object
+function life(t, t0, t1, outDur = 0.34) {
+  const s = t - t0;
+  const i = spring(s);
+  const ii = clamp(s / 0.36);
+  const o = iCubic(prog(t, t1 - outDur, outDur));
+  return { i, ii: oCubic(ii), o, vis: t > t0 - 0.02 && t < t1 + 0.02 };
+}
+function sheen(el, t, at, dur = 0.85) {
+  const p = ioCubic(prog(t, at, dur));
+  el.style.transform = `translateX(${(-120 + 240 * p).toFixed(1)}%)`;
+}
+function letters(el, text) {
+  el.innerHTML = "";
+  return [...text].map(ch => { const s = document.createElement("span"); s.className = "ltr"; s.textContent = ch === " " ? " " : ch; el.appendChild(s); return s; });
+}
+function animLetters(ls, t, at, step = 0.034, dur = 0.55, dy = 30) {
+  ls.forEach((l, k) => {
+    const p = oQuint(prog(t, at + k * step, dur));
+    setFx(l, p, (1 - p) * 12, `translateY(${((1 - p) * dy).toFixed(1)}px)`);
+  });
+}
+
+// ---------------------------------------------------------------- icons
+const IC = {
+  pin: `<svg width="26" height="30" viewBox="0 0 26 30"><path d="M13 29s10-9.6 10-17A10 10 0 0 0 3 12c0 7.4 10 17 10 17z" fill="none" stroke="#E9CFA4" stroke-width="2.4"/><circle cx="13" cy="12" r="3.6" fill="#E9CFA4"/></svg>`,
+  spark: (s = 34, c = "#E9CFA4") => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 0C12.9 6.6 17.4 11.1 24 12 17.4 12.9 12.9 17.4 12 24 11.1 17.4 6.6 12.9 0 12 6.6 11.1 11.1 6.6 12 0Z" fill="${c}"/></svg>`,
+  scissors: `<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="11" r="5.5"/><circle cx="10" cy="29" r="5.5"/><path d="M14.5 14 34 31M14.5 26 34 9"/></svg>`,
+  timeline: `<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 11h18M11 20h24M5 29h14"/><path d="M28 5v30" stroke-opacity=".55"/></svg>`,
+  sliders: `<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 10h28M6 20h28M6 30h28" stroke-opacity=".45"/><circle cx="14" cy="10" r="4" fill="#fff"/><circle cx="26" cy="20" r="4" fill="#fff"/><circle cx="18" cy="30" r="4" fill="#fff"/></svg>`,
+  arrow: `<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#15110D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 24V7M7.5 14 15 6.5 22.5 14"/></svg>`,
+  okc: `<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#E9CFA4"/><path d="M13 22.5l6 6 12-13" fill="none" stroke="#15110D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  cb: `<svg width="46" height="46" viewBox="0 0 46 46"><circle class="ring0" cx="23" cy="23" r="20.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="2.4"/><circle class="fill" cx="23" cy="23" r="21.5" fill="url(#cg)"/><path class="tick" d="M14 23.5l6.2 6.2L32.5 17" fill="none" stroke="#15110D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30"/></svg>`,
+  spin: `<svg class="spin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"/><path d="M15 3a12 12 0 0 1 12 12" fill="none" stroke="#E9CFA4" stroke-width="3" stroke-linecap="round"/></svg>`,
+  appglyph: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 176 176"><path d="M64 52.5c0-6.6 7.2-10.8 13-7.4l52 30.5c5.6 3.3 5.6 11.5 0 14.8l-52 30.5c-5.8 3.4-13-.8-13-7.4z" fill="#1B1611"/><path d="M128 26c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12 6.6-.9 11.1-5.4 12-12z" fill="#1B1611"/></svg>`,
+  corner: (rot) => `<svg class="corner" viewBox="0 0 96 96" style="transform:rotate(${rot}deg)"><path d="M6 90V30Q6 6 30 6h60" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg>`,
+};
+document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBD3"/><stop offset=".55" stop-color="#E9CFA4"/><stop offset="1" stop-color="#C9A56E"/></linearGradient></defs></svg>`);
+
+const fx = document.getElementById("fx");
+
+// ---------------------------------------------------------------- components
+const MAKERS = {};
+
+MAKERS.title = (e) => {
+  const root = $(`<div class="wrap title" style="top:${e.y || 150}px"><div class="g"><div class="sheen"></div><div class="in" style="display:flex;flex-direction:column;align-items:center">
+     <div class="row1">${IC.pin}<span class="kicker">${e.kicker}</span></div>
+     <h1></h1><div class="line"><i></i></div><div class="meta mono">${e.meta}</div></div></div></div>`);
+  fx.appendChild(root);
+  const g = root.querySelector(".g"), sh = root.querySelector(".sheen"), r1 = root.querySelector(".row1"),
+        ln = root.querySelector(".line"), mt = root.querySelector(".meta");
+  const ls = letters(root.querySelector("h1"), e.title);
+  return (t) => {
+    const L = life(t, e.t0, e.t1, 0.4);
+    root.style.display = L.vis ? "flex" : "none"; if (!L.vis) return;
+    const y = (1 - L.i) * -26 - L.o * 30, sc = 0.94 + 0.06 * L.i - 0.03 * L.o;
+    root.style.transform = `translateY(${y.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+    setFx(g, clamp(L.ii * 1.2) * (1 - L.o), (1 - L.ii) * 16 + L.o * 14);
+    const k = oCubic(prog(t, e.t0 + 0.12, 0.45));
+    setFx(r1, k, (1 - k) * 8, `translateY(${((1 - k) * 10).toFixed(1)}px)`);
+    animLetters(ls, t, e.t0 + 0.2, 0.042, 0.6, 34);
+    const lp = ioCubic(prog(t, e.t0 + 0.55, 0.7));
+    ln.style.transform = `scaleX(${lp.toFixed(4)})`;
+    const m = oCubic(prog(t, e.t0 + 0.8, 0.5));
+    setFx(mt, m, (1 - m) * 6);
+    sheen(sh, t, e.t0 + 0.95, 1.0);
+  };
+};
+
+MAKERS.viewfinder = (e) => {
+  const root = $(`<div style="position:absolute;inset:0"></div>`);
+  const C = [[64, 214, 0], [1080 - 64 - 96, 214, 90], [1080 - 64 - 96, 1560 - 96, 180], [64, 1560 - 96, 270]];
+  const corners = C.map(([x, y, r]) => { const c = $(IC.corner(r)); c.style.left = x + "px"; c.style.top = y + "px"; root.appendChild(c); return c; });
+  const chip = $(`<div class="g chip" style="left:96px;top:236px"><div class="in" style="display:flex;align-items:center;gap:14px">
+      <div class="dot"></div><span class="lbl">${e.chip}</span><div class="sep"></div><span class="tc"></span></div></div>`);
+  const sub = $(`<div class="g chip" style="right:96px;top:236px"><div class="in"><span class="lbl" style="letter-spacing:.14em;font-weight:600">${e.sub}</span></div></div>`);
+  const af = $(`<div class="af"></div>`);
+  const afc = [0, 90, 180, 270].map(r => { const c = $(`<svg viewBox="0 0 40 40" style="position:absolute;width:40px;height:40px;transform:rotate(${r}deg);filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))"><path d="M3 37V14Q3 3 14 3h23" fill="none" stroke="#F8EBD3" stroke-width="3.6" stroke-linecap="round"/></svg>`); af.appendChild(c); return c; });
+  root.append(chip, sub, af);
+  fx.appendChild(root);
+  const dot = chip.querySelector(".dot"), tc = chip.querySelector(".tc");
+  if (e.chip !== "REC") { dot.style.background = "var(--champ)"; dot.style.boxShadow = "0 0 12px rgba(233,207,164,.9)"; }
+  return (t, f) => {
+    const L = life(t, e.t0, e.t1, 0.3);
+    root.style.display = L.vis ? "block" : "none"; if (!L.vis) return;
+    corners.forEach((c, k) => {
+      const [x, y] = C[k]; const dx = (k === 0 || k === 3) ? -1 : 1, dy = k < 2 ? -1 : 1;
+      const off = (1 - L.i) * 46 + L.o * 30;
+      setFx(c, clamp(L.ii * 1.3) * (1 - L.o), (1 - L.ii) * 6, `translate(${(dx * off).toFixed(1)}px,${(dy * off).toFixed(1)}px) rotate(${[0, 90, 180, 270][k]}deg)`, "drop-shadow(0 2px 6px rgba(0,0,0,.35))");
+    });
+    const ci = spring(t - e.t0 - 0.1), co = L.o;
+    const bump = e.chip_at ? 1 + 0.10 * Math.sin(Math.PI * clamp((t - e.chip_at) / 0.32)) : 1;
+    setFx(chip, clamp(ci * 1.3) * (1 - co), (1 - clamp(ci)) * 10 + co * 8, `translateY(${((1 - ci) * -16).toFixed(1)}px) scale(${bump.toFixed(3)})`);
+    const si = spring(t - e.t0 - 0.2);
+    setFx(sub, clamp(si * 1.3) * (1 - co), (1 - clamp(si)) * 10 + co * 8, `translateY(${((1 - si) * -16).toFixed(1)}px)`);
+    const el = t - e.t0, secs = e.tc0 + el, fr = Math.floor((secs % 1) * 30);
+    const ss = Math.floor(secs);
+    tc.textContent = e.chip === "REC" ? `00:00:${String(ss).padStart(2, "0")}:${String(fr).padStart(2, "0")}` : `00:${String(ss).padStart(2, "0")}`;
+    dot.style.opacity = (Math.floor(el * 2) % 2 === 0 || e.chip !== "REC") ? 1 : 0.25;
+    // autofocus square snaps onto the face
+    const h = S.heads[f]; const size = h[2] * 1.55;
+    const cx = h[0], cy = h[1] + h[2] * 0.66;
+    const ai = spring(t - e.t0 - 0.28, 0.55, 15), aiv = clamp((t - e.t0 - 0.28) / 0.12);
+    const sz = size * (1.5 - 0.5 * ai);
+    af.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
+    const half = sz / 2;
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy], k) => {
+      const c = afc[k]; c.style.left = (sx * half - (sx < 0 ? 0 : 40)).toFixed(1) + "px"; c.style.top = (sy * half - (sy < 0 ? 0 : 40)).toFixed(1) + "px";
+      c.style.opacity = (aiv * (1 - L.o) * (t - e.t0 > 0.75 ? 0.75 : 1)).toFixed(3);
+    });
+  };
+};
+
+MAKERS.pills = (e) => {
+  const root = $(`<div class="wrap" style="top:${e.y - 50}px"><div class="pills"></div></div>`);
+  const box = root.querySelector(".pills");
+  const P = e.items.map(it => { const p = $(`<div class="g pill"><div class="sheen"></div><div class="in" style="display:flex;align-items:center;gap:16px">${IC[it.icon]}<span class="t">${it.text}<i class="strike"></i></span></div></div>`); box.appendChild(p); return p; });
+  fx.appendChild(root);
+  return (t) => {
+    const vis = t > e.t0 - 0.02 && t < e.t1 + 0.02;
+    root.style.display = vis ? "flex" : "none"; if (!vis) return;
+    const o = iCubic(prog(t, e.t1 - 0.32, 0.32));
+    e.items.forEach((it, k) => {
+      const p = P[k], s = t - it.at, i = spring(s), ii = oCubic(clamp(s / 0.34));
+      if (s < -0.02) { p.style.opacity = 0; p.style.display = "none"; return; }
+      p.style.display = "flex";
+      const sp = oCubic(prog(t, it.strike, 0.36));
+      const dim = 1 - 0.5 * oCubic(prog(t, it.strike + 0.25, 0.4));
+      setFx(p, clamp(ii * 1.2) * (1 - o), (1 - ii) * 12 + o * 10, `translateY(${((1 - i) * 34 - o * 24).toFixed(1)}px) scale(${(0.9 + 0.1 * i - 0.04 * sp * (1 - dim + 0.5)).toFixed(4)})`);
+      p.querySelector(".strike").style.transform = `scaleX(${sp.toFixed(4)})`;
+      p.querySelector(".in").style.opacity = dim.toFixed(3);
+      sheen(p.querySelector(".sheen"), t, it.at + 0.12, 0.8);
+    });
+  };
+};
+
+function typeState(t, text, t0, t1) {
+  const n = text.length; const p = clamp((t - t0) / Math.max(0.3, t1 - t0));
+  return text.slice(0, Math.round(n * p));
+}
+
+MAKERS.prompt = (e) => {
+  const root = $(`<div class="wrap" style="top:${e.y}px"><div class="g card prompt"><div class="sheen"></div><div class="in">
+      <div class="hdr"><span class="spk">${IC.spark(34)}</span><span class="nm">Claude</span><span class="sp"></span><span class="tag">Vibe Editor</span></div>
+      <div class="att"><div class="ph">+ attach a clip</div><div class="file"><div class="thumb"><img src="${S.src}/${String(e.thumb).padStart(5, "0")}.jpg"></div>
+         <div><div class="fn">${e.file}</div><div class="fm mono">${e.meta}</div></div><div class="ok">${IC.okc}</div></div></div>
+      <div class="field"><span class="phd">Message Claude…</span><div class="txt"><span class="tt"></span><span class="caret"></span></div><div class="send">${IC.arrow}<div class="ring"></div></div></div>
+    </div></div></div>`);
+  fx.appendChild(root);
+  const g = root.querySelector(".g"), sh = root.querySelector(".sheen"), file = root.querySelector(".file"), ph = root.querySelector(".ph"),
+        ok = root.querySelector(".ok"), tt = root.querySelector(".tt"), caret = root.querySelector(".caret"), phd = root.querySelector(".phd"),
+        send = root.querySelector(".send"), ring = root.querySelector(".ring"), spk = root.querySelector(".spk"), nm = root.querySelector(".nm"), txt = root.querySelector(".txt");
+  return (t) => {
+    const L = life(t, e.t0, e.t1, 0.36);
+    root.style.display = L.vis ? "flex" : "none"; if (!L.vis) return;
+    root.style.transform = `translateY(${((1 - L.i) * 46 - L.o * 60).toFixed(1)}px) scale(${(0.93 + 0.07 * L.i - 0.03 * L.o).toFixed(4)})`;
+    setFx(g, clamp(L.ii * 1.2) * (1 - L.o), (1 - L.ii) * 16 + L.o * 14);
+    sheen(sh, t, e.t0 + 0.2, 0.9);
+    // attachment lands
+    const a = spring(t - e.attach_at, 0.68, 13), av = clamp((t - e.attach_at) / 0.2);
+    setFx(file, av, (1 - av) * 10, `translateX(${((1 - a) * -60).toFixed(1)}px) scale(${(0.94 + 0.06 * a).toFixed(4)})`);
+    ph.style.opacity = (1 - av).toFixed(3);
+    const okp = spring(t - e.attach_at - 0.45, 0.5, 16);
+    ok.style.transform = `scale(${clamp(okp, 0, 1.2).toFixed(3)})`; ok.style.opacity = clamp((t - e.attach_at - 0.45) / 0.1).toFixed(3);
+    // Claude name glows when spoken
+    const ng = Math.sin(Math.PI * clamp((t - e.name_at) / 0.6));
+    spk.style.transform = `rotate(${(90 * ioCubic(prog(t, e.name_at - 0.1, 0.7))).toFixed(1)}deg) scale(${(1 + 0.25 * ng).toFixed(3)})`;
+    nm.style.textShadow = `0 0 ${(22 * ng).toFixed(1)}px rgba(248,235,211,${(0.9 * ng).toFixed(2)})`;
+    // typing
+    const sent = t >= e.send_at + 0.12;
+    const s = typeState(t, e.text, e.type_at, e.send_at - 0.25);
+    tt.textContent = s;
+    phd.style.opacity = s.length ? 0 : 1;
+    caret.style.opacity = (Math.floor(t * 2.4) % 2 === 0 || (t > e.type_at && t < e.send_at - 0.25)) ? 1 : 0;
+    const sp = oCubic(prog(t, e.send_at + 0.12, 0.3));
+    txt.style.transform = `translateY(${(-40 * sp).toFixed(1)}px)`; txt.style.opacity = (1 - sp).toFixed(3);
+    // send press + ripple
+    const pr = Math.sin(Math.PI * clamp((t - e.send_at) / 0.22));
+    send.style.transform = `scale(${(1 - 0.14 * pr).toFixed(3)})`;
+    const rp = prog(t, e.send_at + 0.08, 0.55);
+    ring.style.opacity = (rp > 0 && rp < 1 ? 1 - rp : 0).toFixed(3); ring.style.transform = `scale(${(1 + 1.3 * oCubic(rp)).toFixed(3)})`;
+  };
+};
+
+MAKERS.typebar = (e) => {
+  const root = $(`<div class="wrap" style="top:${e.y}px"><div class="g typebar"><div class="sheen"></div>
+      <div class="in" style="display:flex;align-items:center;gap:18px;width:100%">${IC.spark(36)}
+      <div class="field" style="flex:1;background:none;box-shadow:none;padding:0 0 0 4px;height:96px"><span class="phd" style="left:4px">Message Claude…</span>
+        <div class="txt"><span class="tt"></span><span class="caret"></span></div><div class="send">${IC.arrow}<div class="ring"></div></div></div></div></div></div>`);
+  fx.appendChild(root);
+  const g = root.querySelector(".g"), sh = root.querySelector(".sheen"), tt = root.querySelector(".tt"), caret = root.querySelector(".caret"),
+        phd = root.querySelector(".phd"), send = root.querySelector(".send"), ring = root.querySelector(".ring"), txt = root.querySelector(".txt");
+  return (t) => {
+    const L = life(t, e.t0, e.t1, 0.32);
+    root.style.display = L.vis ? "flex" : "none"; if (!L.vis) return;
+    root.style.transform = `translateY(${((1 - L.i) * 40 - L.o * 50).toFixed(1)}px) scale(${(0.93 + 0.07 * L.i).toFixed(4)})`;
+    setFx(g, clamp(L.ii * 1.2) * (1 - L.o), (1 - L.ii) * 14 + L.o * 12);
+    sheen(sh, t, e.t0 + 0.15, 0.8);
+    const s = typeState(t, e.text, e.type_at, e.send_at - 0.18);
+    tt.textContent = s; phd.style.opacity = s.length ? 0 : 1;
+    caret.style.opacity = (Math.floor(t * 2.4) % 2 === 0 || (t > e.type_at && t < e.send_at)) ? 1 : 0;
+    const sp = oCubic(prog(t, e.send_at + 0.1, 0.28));
+    txt.style.transform = `translateY(${(-36 * sp).toFixed(1)}px)`; txt.style.opacity = (1 - sp).toFixed(3);
+    const pr = Math.sin(Math.PI * clamp((t - e.send_at) / 0.22));
+    send.style.transform = `scale(${(1 - 0.14 * pr).toFixed(3)})`;
+    const rp = prog(t, e.send_at + 0.06, 0.55);
+    ring.style.opacity = (rp > 0 && rp < 1 ? 1 - rp : 0).toFixed(3); ring.style.transform = `scale(${(1 + 1.3 * oCubic(rp)).toFixed(3)})`;
+  };
+};
+
+MAKERS.checklist = (e) => {
+  const rows = e.rows.map(r => `<div class="row"><div class="hl"></div><div class="cb">${IC.cb}</div><span class="lb">${r.text}</span><span class="mt mono">${r.meta}</span></div>`).join("");
+  const root = $(`<div class="wrap" style="top:${e.y}px"><div class="g card check"><div class="sheen"></div><div class="in">
+     <div class="hdr"><span class="sw">${IC.spin}</span><span class="nm" style="font-size:32px">${e.head}</span><span class="sp"></span><span class="st"></span></div>
+     <div class="div"></div>${rows}<div class="bar"><i></i></div><div class="foot"><span class="all">${e.done}</span><span class="pc"></span></div></div></div></div>`);
+  fx.appendChild(root);
+  const g = root.querySelector(".g"), sh = root.querySelector(".sheen"), R = [...root.querySelectorAll(".row")], bar = root.querySelector(".bar i"),
+        all = root.querySelector(".all"), pc = root.querySelector(".pc"), st = root.querySelector(".st"), sw = root.querySelector(".sw");
+  const done = `<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#E9CFA4"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#15110D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  let isDone = false;
+  return (t) => {
+    const L = life(t, e.t0, e.t1, 0.36);
+    root.style.display = L.vis ? "flex" : "none"; if (!L.vis) return;
+    root.style.transform = `translateY(${((1 - L.i) * 50 - L.o * 50).toFixed(1)}px) scale(${(0.93 + 0.07 * L.i - 0.03 * L.o).toFixed(4)})`;
+    setFx(g, clamp(L.ii * 1.2) * (1 - L.o), (1 - L.ii) * 16 + L.o * 14);
+    sheen(sh, t, e.t0 + 0.25, 0.9);
+    let n = 0;
+    e.rows.forEach((r, k) => {
+      const row = R[k];
+      const ri = oCubic(prog(t, e.t0 + 0.12 + k * 0.06, 0.4));
+      const tk = prog(t, r.at - 0.02, 0.32); if (t >= r.at) n++;
+      const lb = row.querySelector(".lb"), mt = row.querySelector(".mt");
+      row.style.opacity = ri.toFixed(3); row.style.transform = `translateY(${((1 - ri) * 18).toFixed(1)}px)`;
+      lb.style.opacity = (0.45 + 0.55 * oCubic(tk)).toFixed(3); mt.style.opacity = (0.35 + 0.65 * oCubic(tk)).toFixed(3);
+      lb.style.transform = `translateX(${(8 * Math.sin(Math.PI * clamp(tk * 1.4))).toFixed(1)}px)`;
+      const fill = row.querySelector(".fill"), tick = row.querySelector(".tick");
+      const fs = spring(t - r.at + 0.02, 0.5, 18);
+      fill.setAttribute("r", (21.5 * clamp(fs, 0, 1.15)).toFixed(2));
+      fill.style.opacity = clamp((t - r.at + 0.02) / 0.06).toFixed(3);
+      tick.setAttribute("stroke-dashoffset", (30 * (1 - oCubic(prog(t, r.at + 0.08, 0.26)))).toFixed(2));
+      row.querySelector(".hl").style.opacity = (0.9 * Math.sin(Math.PI * clamp((t - r.at) / 0.6))).toFixed(3);
+    });
+    const allP = ioCubic(prog(t, e.all_at - 0.05, 0.5));
+    const frac = Math.max(n / e.rows.length * 0.8, 0.8 * (n / e.rows.length) + 0.2 * allP);
+    bar.style.transform = `scaleX(${clamp(frac).toFixed(4)})`;
+    pc.textContent = Math.round(clamp(frac) * 100) + "%";
+    const a = oQuint(prog(t, e.all_at, 0.5));
+    setFx(all, a, (1 - a) * 10, `translateY(${((1 - a) * 14).toFixed(1)}px)`);
+    const dn = t >= e.all_at + 0.15;
+    if (dn !== isDone) { sw.innerHTML = dn ? done : IC.spin; isDone = dn; }
+    if (!dn) sw.firstElementChild.style.transform = `rotate(${(t * 420) % 360}deg)`;
+    else { const ds = spring(t - e.all_at - 0.15, 0.5, 16); sw.firstElementChild.style.transform = `scale(${clamp(ds, 0, 1.2).toFixed(3)})`; }
+    st.textContent = dn ? "done" : e.status + ".".repeat(1 + Math.floor(t * 3) % 3);
+  };
+};
+
+MAKERS.hero = (e) => {
+  const root = $(`<div class="wrap" style="top:${e.y}px"><div class="g hero"><div class="sheen"></div>
+      <div class="in" style="display:flex;align-items:center;gap:36px"><div class="icon">${IC.appglyph(176)}</div>
+      <div class="col"><span class="plug">PLUGIN</span><h2></h2><div class="sub">${IC.spark(28)}<span>${e.sub}</span></div></div></div></div></div>`);
+  fx.appendChild(root);
+  const g = root.querySelector(".g"), sh = root.querySelector(".sheen"), icon = root.querySelector(".icon"), plug = root.querySelector(".plug"), sub = root.querySelector(".sub");
+  const ls = letters(root.querySelector("h2"), e.title);
+  return (t) => {
+    const L = life(t, e.t0, e.t1, 0.4);
+    root.style.display = L.vis ? "flex" : "none"; if (!L.vis) return;
+    root.style.transform = `translateY(${((1 - L.i) * -34 - L.o * 30).toFixed(1)}px) scale(${(0.9 + 0.1 * L.i - 0.03 * L.o).toFixed(4)})`;
+    setFx(g, clamp(L.ii * 1.15) * (1 - L.o), (1 - L.ii) * 20 + L.o * 14);
+    const ic = spring(t - e.t0 - 0.1, 0.5, 13);
+    icon.style.transform = `scale(${(0.55 + 0.45 * ic).toFixed(4)}) rotate(${((1 - ic) * -14).toFixed(2)}deg)`;
+    icon.style.opacity = clamp((t - e.t0 - 0.1) / 0.15).toFixed(3);
+    const pl = oCubic(prog(t, e.t0 + 0.3, 0.4));
+    setFx(plug, pl, (1 - pl) * 8, `translateY(${((1 - pl) * 12).toFixed(1)}px)`);
+    animLetters(ls, t, e.t0 + 0.22, 0.038, 0.6, 36);
+    const sb = oQuint(prog(t, e.sub_at, 0.55));
+    setFx(sub, sb, (1 - sb) * 10, `translateY(${((1 - sb) * 16).toFixed(1)}px)`);
+    sheen(sh, t, e.t0 + 0.75, 1.05);
+  };
+};
+
+MAKERS.endsweep = (e) => {
+  const root = $(`<div class="g sweep"><div class="edge"></div><div class="in" style="display:flex;flex-direction:column;align-items:center">
+      <div class="icon" style="width:150px;height:150px;border-radius:40px">${IC.appglyph(150)}</div>
+      <div class="wm">Vibe Editor</div><div class="kicker k2">edited with Claude</div></div></div>`);
+  fx.appendChild(root);
+  const inn = root.querySelector(".in");
+  return (t) => {
+    const vis = t > e.t0 - 0.02;
+    root.style.display = vis ? "flex" : "none"; if (!vis) return;
+    const p = ioQuint(prog(t, e.t0, 0.55));
+    root.style.transform = `translateY(${((1 - p) * 1920).toFixed(1)}px)`;
+    const c = oQuint(prog(t, e.t0 + 0.28, 0.45));
+    setFx(inn, c, (1 - c) * 14, `translateY(${((1 - c) * 26).toFixed(1)}px) scale(${(0.96 + 0.04 * c).toFixed(4)})`);
+  };
+};
+
+const UPD = S.elements.map(e => MAKERS[e.type](e));
+
+// ---------------------------------------------------------------- captions
+const capline = document.getElementById("capline");
+let capIdx = -1, capEls = [];
+function buildCap(c) {
+  capline.innerHTML = ""; capEls = [];
+  let pill = null;
+  c.words.forEach((w) => {
+    if (w.glass) {
+      if (!pill) { pill = $(`<div class="g cg"><div class="sheen"></div></div>`); capline.appendChild(pill); pill._words = []; capEls.push({ el: pill, t: w.t, pill: true, sh: pill.querySelector(".sheen") }); }
+      const s = $(`<span class="w in"></span>`); s.textContent = w.text; pill.appendChild(s); pill._words.push({ el: s, t: w.t }); capEls.push({ el: s, t: w.t, inner: true });
+    } else {
+      pill = null;
+      const s = $(`<span class="cw"></span>`); s.textContent = w.text; capline.appendChild(s); capEls.push({ el: s, t: w.t });
+    }
+  });
+  capline.style.transform = "none";
+  const wdt = capline.scrollWidth;
+  // widths of each glass pill with 1..n words showing, so the pill grows as words are spoken
+  capEls.filter(x => x.pill).forEach(x => {
+    const ws = x.el._words; let acc = 64;
+    x.widths = ws.map((w, k) => (acc += w.el.offsetWidth + (k ? 14 : 0)));
+    x.el.style.justifyContent = "flex-start";
+  });
+  capline.dataset.fit = wdt > 990 ? (990 / wdt).toFixed(4) : "1";
+}
+function updCaps(t) {
+  let k = -1;
+  S.captions.forEach((c, i) => { if (t >= c.t0 && t < c.t1) k = i; });
+  if (S.hide.some(([a, b]) => t >= a && t < b)) k = -1;
+  if (k !== capIdx) { capIdx = k; if (k >= 0) buildCap(S.captions[k]); else capline.innerHTML = ""; }
+  if (k < 0) return;
+  const c = S.captions[k];
+  const o = iCubic(prog(t, c.t1 - 0.2, 0.2));
+  capline.style.transform = `scale(${capline.dataset.fit})`;
+  capEls.forEach(x => {
+    const s = t - (x.t - 0.07);
+    if (x.pill) {
+      const i = spring(s, 0.66, 13), ii = oCubic(clamp(s / 0.3));
+      setFx(x.el, clamp(ii * 1.3) * (1 - o), (1 - ii) * 12 + o * 10, `translateY(${((1 - i) * 26 - o * 14).toFixed(1)}px) scale(${(0.84 + 0.16 * i).toFixed(4)})`);
+      sheen(x.sh, t, x.t + 0.08, 0.75);
+      let wd = x.widths[0];
+      x.el._words.forEach((w, k) => { if (k) wd += (x.widths[k] - x.widths[k - 1]) * oQuint(clamp((t - (w.t - 0.07)) / 0.42)); });
+      x.el.style.width = wd.toFixed(1) + "px";
+    } else if (x.inner) {
+      const p = oQuint(clamp(s / 0.42));
+      setFx(x.el, p, (1 - p) * 9, `translateY(${((1 - p) * 18).toFixed(1)}px)`);
+    } else {
+      const p = oQuint(clamp(s / 0.42));
+      setFx(x.el, p * (1 - o), (1 - p) * 10 + o * 9, `translateY(${((1 - p) * 24 - o * 14).toFixed(1)}px) scale(${(0.95 + 0.05 * p).toFixed(4)})`);
+    }
+  });
+}
+
+// ---------------------------------------------------------------- video layers
+const L0 = document.getElementById("L0"), L1 = document.getElementById("L1");
+async function setLayer(img, ly) {
+  if (!ly) { img.style.display = "none"; return; }
+  img.style.display = "block";
+  const src = `${S.src}/${String(ly[0]).padStart(5, "0")}.jpg`;
+  if (img.dataset.src !== src) { img.src = src; img.dataset.src = src; await img.decode(); }
+  img.style.opacity = ly[1];
+  img.style.filter = ly[5] > 0.1 ? `blur(${ly[5]}px)` : "none";
+  img.style.transform = `matrix(${ly[2]},0,0,${ly[2]},${ly[3]},${ly[4]})`;
+}
+
+window.renderAt = async (t) => {
+  const f = Math.min(S.N - 1, Math.max(0, Math.round(t * FPS)));
+  const ly = S.frames[f];
+  await Promise.all([setLayer(L0, ly[0]), setLayer(L1, ly[1])]);
+  UPD.forEach(u => u(t, f));
+  updCaps(t);
+};
+window.ready = (async () => {
+  await Promise.all([
+    document.fonts.load('italic 300 100px "Fraunces"'), document.fonts.load('italic 400 100px "Fraunces"'),
+    document.fonts.load('600 60px "Inter Display"'), document.fonts.load('500 40px "Inter Display"'), document.fonts.load('700 20px "Inter Display"'),
+    document.fonts.load('400 20px "JetBrains Mono"'), document.fonts.load('500 20px "JetBrains Mono"')]);
+  await document.fonts.ready;
+})();
+</script>
+</body>
+</html>

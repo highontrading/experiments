@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <style>
-@font-face { font-family: "ISerif"; src: url("fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+@font-face { font-family: "ISerif"; src: url("../v2/fonts/fraunces-latin-300-italic.woff2"); font-style: italic; }
 @font-face { font-family: "Mono"; src: url("fonts/SpaceMono-Regular.ttf"); }
 @font-face { font-family: "MonoB"; src: url("fonts/SpaceMono-Bold.ttf"); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,17 +31,17 @@ body { font-family: "Inter", sans-serif; color: #fff; -webkit-font-smoothing: an
   font-size: 100px; letter-spacing: -3.6px; line-height: 1; white-space: nowrap; }
 .headline span { display: inline-block; background: linear-gradient(180deg, #ffffff 30%, #8d8d8d 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
-.strike { position: absolute; height: 9px; border-radius: 6px; background: linear-gradient(90deg, #8EC2FF, #3B82FF);
-  box-shadow: 0 0 22px rgba(70,140,255,.85); transform-origin: left center; }
-.then { position: absolute; top: 488px; width: 100%; text-align: center; font-family: "ISerif"; font-style: italic; font-size: 76px;
+.strike { position: absolute; height: 9px; border-radius: 6px; background: linear-gradient(90deg, #F8EBD3, #C9A56E);
+  box-shadow: 0 0 22px rgba(233,200,150,.75); transform-origin: left center; }
+.then { position: absolute; top: 488px; width: 100%; text-align: center; font-family: "ISerif"; font-style: italic; font-size: 64px;
   letter-spacing: -.5px; white-space: nowrap; }
-.then span { display: inline-block; background: linear-gradient(180deg, #ffffff 15%, #9cc8ff 60%, #4f8ff7 100%);
+.then span { display: inline-block; background: linear-gradient(180deg, #ffffff 15%, #F3E0C0 60%, #D2AA70 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 4px; }
 
 /* ---------- stage ---------- */
 #stage { position: absolute; inset: 0; perspective: 2000px; perspective-origin: 540px 1180px; }
 .glow { position: absolute; width: 900px; height: 1300px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(56,124,255,.30), rgba(56,124,255,.10) 45%, rgba(0,0,0,0) 100%); }
+  background: radial-gradient(closest-side, rgba(233,196,140,.20), rgba(233,196,140,.07) 45%, rgba(0,0,0,0) 100%); }
 .card { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
 .frame { position: absolute; inset: 0; border-radius: 34px; overflow: hidden; background: #050505;
   box-shadow: 0 40px 90px rgba(0,0,0,.85), 0 0 0 1.5px rgba(255,255,255,.10);
@@ -53,11 +53,11 @@ body { font-family: "Inter", sans-serif; color: #fff; -webkit-font-smoothing: an
   font-family: "MonoB"; font-size: 19px; letter-spacing: 1.5px; white-space: nowrap; }
 .chip.raw { background: #141414; color: #9a9a9a; border: 1.5px solid #262626; }
 .chip.raw i { width: 10px; height: 10px; border-radius: 50%; background: #5a5a5a; }
-.chip.ed { background: rgba(30,80,190,.22); color: #cfe3ff; border: 1.5px solid rgba(110,170,255,.45); }
-.chip.ed i { width: 10px; height: 10px; border-radius: 50%; background: #6EB0FF; box-shadow: 0 0 12px #4A90FF; }
+.chip.ed { background: rgba(233,207,164,.12); color: #F6E7CF; border: 1.5px solid rgba(233,207,164,.45); }
+.chip.ed i { width: 10px; height: 10px; border-radius: 50%; background: #E9CFA4; box-shadow: 0 0 12px #D9B887; }
 .tc { position: absolute; right: 0; top: -54px; font-family: "Mono"; font-size: 19px; color: #5f5f5f; letter-spacing: 1px; }
 .scan { position: absolute; left: -10%; width: 120%; height: 260px; pointer-events: none;
-  background: linear-gradient(180deg, rgba(60,130,255,0) 0%, rgba(80,150,255,.28) 70%, rgba(200,225,255,.95) 97%, rgba(60,130,255,0) 100%); mix-blend-mode: screen; }
+  background: linear-gradient(180deg, rgba(233,200,150,0) 0%, rgba(233,200,150,.26) 70%, rgba(252,240,220,.95) 97%, rgba(233,200,150,0) 100%); mix-blend-mode: screen; }
 .playbtn { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
   background: rgba(10,10,10,.55); border: 1.5px solid rgba(255,255,255,.22); backdrop-filter: blur(12px); }
 .playbtn:after { content: ""; position: absolute; left: 47px; top: 36px; border-left: 36px solid #fff; border-top: 24px solid transparent; border-bottom: 24px solid transparent; }
@@ -65,14 +65,14 @@ body { font-family: "Inter", sans-serif; color: #fff; -webkit-font-smoothing: an
 .pill { position: absolute; left: 540px; height: 74px; border-radius: 37px; padding: 0 30px 0 22px; display: flex; align-items: center; gap: 16px;
   background: rgba(14,14,14,.92); border: 1.5px solid #2a2a2a; box-shadow: 0 20px 60px rgba(0,0,0,.7); white-space: nowrap;
   font-size: 28px; font-weight: 600; letter-spacing: -.2px; color: #eaeaea; overflow: hidden; }
-.pill .spin { width: 30px; height: 30px; border-radius: 50%; border: 3.5px solid rgba(120,170,255,.25); border-top-color: #7DB8FF; }
-.pill .ok { width: 30px; height: 30px; border-radius: 50%; background: #3B82FF; position: relative; }
-.pill .ok:after { content: ""; position: absolute; left: 10px; top: 5px; width: 8px; height: 14px; border: solid #fff; border-width: 0 3.5px 3.5px 0; transform: rotate(45deg); }
-.pill .bar { position: absolute; left: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #3B82FF, #9cc8ff); }
+.pill .spin { width: 30px; height: 30px; border-radius: 50%; border: 3.5px solid rgba(233,207,164,.25); border-top-color: #E9CFA4; }
+.pill .ok { width: 30px; height: 30px; border-radius: 50%; background: #D9B887; position: relative; }
+.pill .ok:after { content: ""; position: absolute; left: 10px; top: 5px; width: 8px; height: 14px; border: solid #15110D; border-width: 0 3.5px 3.5px 0; transform: rotate(45deg); }
+.pill .bar { position: absolute; left: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #C9A56E, #F3E0C0); }
 .pill .muted { color: #8a8a8a; font-weight: 500; }
 
 /* wipe */
-.divider { position: absolute; top: -2%; height: 104%; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 24px rgba(120,180,255,.9); }
+.divider { position: absolute; top: -2%; height: 104%; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 24px rgba(240,215,170,.9); }
 .knob { position: absolute; top: 50%; width: 86px; height: 86px; margin: -43px 0 0 -43px; border-radius: 50%; background: rgba(255,255,255,.96);
   box-shadow: 0 10px 40px rgba(0,0,0,.6), 0 0 0 8px rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; gap: 12px; }
 .knob b { width: 0; height: 0; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
@@ -82,20 +82,20 @@ body { font-family: "Inter", sans-serif; color: #fff; -webkit-font-smoothing: an
 
 /* bottom track */
 #track { position: absolute; left: 70px; right: 70px; top: 1838px; height: 50px; }
-#track .lbl { position: absolute; left: 0; top: 2px; font-family: "MonoB"; font-size: 20px; letter-spacing: 1.5px; color: #8EBDFF; white-space: nowrap; }
+#track .lbl { position: absolute; left: 0; top: 2px; font-family: "MonoB"; font-size: 20px; letter-spacing: 1.5px; color: #E9CFA4; white-space: nowrap; }
 #track .lbl span { color: #fff; }
 #track .rail { position: absolute; left: 300px; right: 0; top: 14px; height: 2px; background: #1f1f1f; }
-#track .fill { position: absolute; left: 0; top: 0; height: 2px; background: linear-gradient(90deg, #2f6fe0, #8EC2FF); }
+#track .fill { position: absolute; left: 0; top: 0; height: 2px; background: linear-gradient(90deg, #B88E57, #F3E0C0); }
 #track .tick { position: absolute; top: -7px; width: 3px; height: 16px; border-radius: 2px; background: #2c2c2c; }
-#track .tick.on { background: #8EC2FF; box-shadow: 0 0 8px #4A90FF; }
-#track .head { position: absolute; top: -8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgba(140,190,255,.9); }
+#track .tick.on { background: #E9CFA4; box-shadow: 0 0 8px #D9B887; }
+#track .head { position: absolute; top: -8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px rgba(240,215,170,.9); }
 
 /* end */
 .end { position: absolute; width: 100%; text-align: center; }
 .end .wm { font-family: "Inter Display", "Inter"; font-weight: 800; font-size: 74px; letter-spacing: -2.5px; color: #fff; }
-.end .wm em { font-style: normal; color: #7DB8FF; text-shadow: 0 0 24px rgba(80,150,255,.8); margin-right: 14px; }
-.end .sub { font-family: "ISerif"; font-style: italic; font-size: 50px; margin-top: 4px;
-  background: linear-gradient(180deg, #fff, #8fbfff); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+.end .wm em { font-style: normal; color: #E9CFA4; text-shadow: 0 0 24px rgba(233,200,150,.7); margin-right: 14px; }
+.end .sub { font-family: "ISerif"; font-style: italic; font-size: 44px; margin-top: 8px;
+  background: linear-gradient(180deg, #fff, #E3C391); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
 </style>
 </head>
 <body>
@@ -114,7 +114,7 @@ body { font-family: "Inter", sans-serif; color: #fff; -webkit-font-smoothing: an
         <img id="edRawImg" style="display:none">
         <div class="clipwrap" id="edClip"><img id="edImg"></div>
         <div class="wlab" id="wlL" style="left:22px">RAW</div>
-        <div class="wlab" id="wlR" style="right:22px;color:#cfe3ff">EDITED</div>
+        <div class="wlab" id="wlR" style="right:22px;color:#F6E7CF">EDITED</div>
         <div class="divider" id="divider"><div class="knob"><b class="l"></b><b class="r"></b></div></div>
       </div>
     </div>
@@ -270,7 +270,7 @@ window.renderAt = async function (t) {
   // scan beam over raw during editing
   const sc = prog(t, 1.0, 1.78);
   $("scan").style.top = (lerp(-30, 105, eIO(sc))) + "%"; $("scan").style.opacity = (sc > 0 && sc < 1) ? 1 : 0;
-  $("rawEdge").style.boxShadow = `0 0 0 2px rgba(110,170,255,${(sc > 0 && sc < 1 ? .9 : 0) * Math.sin(Math.PI * sc)}), 0 0 60px rgba(60,130,255,${.6 * Math.sin(Math.PI * clamp(sc))})`;
+  $("rawEdge").style.boxShadow = `0 0 0 2px rgba(240,215,170,${(sc > 0 && sc < 1 ? .9 : 0) * Math.sin(Math.PI * sc)}), 0 0 60px rgba(220,180,120,${.6 * Math.sin(Math.PI * clamp(sc))})`;
   $("play").style.opacity = 1 - eOut(prog(t, 1.62, 1.85));
   $("play").style.transform = `scale(${1 - .25 * eOut(prog(t, 1.62, 1.85))})`;
   // chips

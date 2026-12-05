@@ -11,7 +11,28 @@ Two raw AI-generated talking-head clips (Dubai Marina man, housing-society woman
 | `output/woman-edited-reel.mp4` | Same, woman version |
 | `sounds/pv-*.wav` | The premium sound kit (soft clicks, glassy pops, airy whooshes, shimmer, riser, sub thump, pad) |
 
-## How it is built
+## v2: the glass edit (current)
+
+The current reels are the v2 edit: no colour grade, nothing hidden behind the person, fewer and softer cuts, and
+glassmorphism captions and motion graphics in a smoked-glass + champagne look.
+
+* **Pacing:** only the long silences and the fluffed retake are cut (3 cuts in the man's reel, 2 in the woman's).
+  Each cut is a soft-focus blend: defocus, swap, re-focus, with a tiny push-in and face alignment, so there are no jump cuts.
+* **Captions:** short phrases fade in word by word (blur-to-sharp, rise, spring). Key words sit in a real frosted-glass pill
+  (serif italic, champagne gradient) that grows as each word is spoken; other words are clean white sans with a soft shadow.
+* **Motion graphics (all real glass, blurring the video behind them):** location title card, camera viewfinder with
+  REC timecode and a face-tracking autofocus box, strike-through pills, Claude prompt card (attached clip, typing, send),
+  live checklist with progress, Vibe Editor app reveal, and a frosted end sweep.
+* **Camera:** slow eased push-ins, with a bigger push on the "Vibe Editor" reveal.
+* **Sound:** soft close-up cues on the exact frame of every animation (glass taps, ticks, keyboard, send, airy breaths
+  through the focus pulls), light room reverb, quiet ambient pad, −14 LUFS.
+
+Build: `python3 v2/prep.py <job>` (cuts, frames, face tracking, voice), then `python3 v2/build.py <job>`
+(`v2/story.py` timeline → `v2/comp.html` + `v2/render.js` compositor in headless Chromium → `v2/sound.py` → encode,
+then the comparison wrapper).
+
+## v1 (first version, superseded)
+
 
 1. `inbox/*-raw.mp4`: the two 15 s generations joined into one 30 s raw take (not committed).
 2. `python3 vibe.py prep …`: transcribe, cut pauses; the fluffed take ("It's called Vibe… sorry") is dropped.
