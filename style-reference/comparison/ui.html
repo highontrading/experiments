@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "GMono"; src: url("fonts/GeistMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "GMono"; src: url("fonts/GeistMono-Bold.ttf"); font-weight: 700; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden;
+  font-family: "Inter", sans-serif; color: #F4F4F5; -webkit-font-smoothing: antialiased; }
+body.chips { background: transparent; }
+body.chips #stage > *:not(.chip) { display: none; }
+#stage { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.mono { font-family: "GMono", monospace; }
+
+/* comment cards */
+.card { position: absolute; left: 150px; top: 132px; width: 780px; min-height: 140px; border-radius: 26px;
+  background: #0C0C0E; border: 1px solid rgba(255,255,255,0.09); padding: 22px 26px; display: flex; gap: 18px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+.avatar { width: 50px; height: 50px; border-radius: 50%; flex: none; display: flex; align-items: center;
+  justify-content: center; font-weight: 600; font-size: 21px; color: #D4D4D8;
+  background: linear-gradient(145deg, #3A3A40, #1C1C20); }
+.avatar.brand { background: #F4F4F5; }
+.cbody { flex: 1; min-width: 0; }
+.chead { font-size: 18px; color: #A1A1AA; display: flex; align-items: center; gap: 8px; }
+.chead b { color: #F4F4F5; font-weight: 600; }
+.author { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #232327; color: #C4C4CC; font-weight: 500; }
+.ctext { font-size: 24px; line-height: 31px; margin-top: 6px; color: #F4F4F5; font-weight: 500; letter-spacing: -0.2px; }
+.creply { font-size: 15px; color: #71717A; margin-top: 6px; }
+.heart { position: absolute; right: 26px; top: 42px; width: 26px; height: 26px; }
+
+/* window */
+#win { position: absolute; left: 36px; top: 306px; width: 1008px; height: 1452px; border-radius: 30px;
+  background: #050506; border: 1px solid rgba(255,255,255,0.08); }
+.title { position: absolute; left: 0; right: 0; top: 0; height: 68px; display: flex; align-items: center;
+  padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.brandrow { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -0.3px; }
+.brandrow .sub { color: #71717A; font-weight: 400; }
+.menu { display: flex; gap: 20px; margin-left: 30px; font-size: 15px; color: #8A8A93; }
+.proj { position: absolute; left: 520px; font-size: 15px; color: #C4C4CC; }
+.status { position: absolute; right: 22px; top: 16px; height: 36px; border-radius: 18px; padding: 0 16px 0 14px;
+  border: 1px solid rgba(255,255,255,0.12); background: #0E0E11; display: flex; align-items: center; gap: 9px;
+  font-size: 14px; color: #E4E4E7; font-weight: 500; overflow: hidden; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #F4F4F5; }
+
+.panel { position: absolute; border-radius: 20px; background: #0B0B0D; border: 1px solid rgba(255,255,255,0.065);
+  overflow: hidden; }
+.phead { position: absolute; left: 18px; right: 18px; top: 14px; display: flex; justify-content: space-between;
+  align-items: center; font-size: 12.5px; letter-spacing: 1.3px; color: #8A8A93; font-weight: 600; }
+.phead .r { letter-spacing: 0.3px; font-weight: 500; color: #63636B; font-size: 13px; }
+.live { color: #FF9F87; }
+.hole { position: absolute; background: #000; border-radius: 14px; }
+
+/* log */
+.row { position: absolute; left: 18px; height: 30px; display: flex; align-items: center; gap: 12px; font-size: 15.5px;
+  white-space: nowrap; }
+.row .tm { width: 34px; color: #55555D; font-size: 13px; }
+.tag { width: 60px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 600; display: flex;
+  align-items: center; justify-content: center; letter-spacing: 0.3px; flex: none; }
+.row .desc { color: #E4E4E7; }
+.caret { display: inline-block; width: 2px; height: 17px; background: #F4F4F5; margin-left: 2px; vertical-align: -3px; }
+
+/* timeline */
+.tc { font-size: 31px; font-weight: 700; letter-spacing: 0.5px; color: #F4F4F5; }
+.tcs { font-size: 15px; color: #55555D; margin-left: 10px; }
+.play { font-size: 13.5px; letter-spacing: 1.2px; color: #A1A1AA; font-weight: 600; margin-left: 22px; }
+.tlr { font-size: 12.5px; letter-spacing: 1px; color: #55555D; font-weight: 500; }
+.rl { position: absolute; font-size: 11.5px; color: #4A4A52; transform: translateX(-2px); }
+.tk { position: absolute; width: 1px; background: rgba(255,255,255,0.10); }
+.trk { position: absolute; left: 36px; font-size: 12px; letter-spacing: 1.4px; color: #63636B; font-weight: 600; }
+.lane { position: absolute; height: 1px; background: rgba(255,255,255,0.045); }
+.clip { position: absolute; height: 30px; border-radius: 8px; transform-origin: left center; overflow: hidden;
+  font-size: 13px; font-weight: 600; display: flex; align-items: center; padding-left: 10px; white-space: nowrap;
+  letter-spacing: 0.2px; }
+.dia { position: absolute; width: 13px; height: 13px; border-radius: 3px; background: #FF9F87; }
+#wave { position: absolute; }
+.ph { position: absolute; width: 2px; background: #F4F4F5; box-shadow: 0 0 12px rgba(255,255,255,0.35); }
+.phh { position: absolute; width: 14px; height: 16px; background: #F4F4F5; border-radius: 4px 4px 7px 7px; }
+
+/* cursors */
+.cur { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.cur .lab { position: absolute; left: 20px; top: 24px; height: 24px; border-radius: 7px; padding: 0 9px;
+  font-size: 12.5px; font-weight: 600; display: flex; align-items: center; white-space: nowrap; color: #0A0A0A;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+
+/* over-video chips */
+.chip { position: absolute; height: 28px; border-radius: 8px; padding: 0 11px; font-size: 13px; font-weight: 700;
+  letter-spacing: 1.4px; display: flex; align-items: center; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const D = __DATA__;
+const W = 1080;
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const stage = document.getElementById('stage');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const expoOut = p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+const sineIO = p => -(Math.cos(Math.PI * p) - 1) / 2;
+const cubicIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const prog = (t, a, d) => clamp((t - a) / d);
+
+const COL = { text: '#F4F4F5', ui: '#8FB3FF', matte: '#A1A1AA', sound: '#FF9F87', mix: '#8EE3BE' };
+const LOGO = (s, bg = '#F4F4F5', fg = '#050506') => `<svg width="${s}" height="${s}" viewBox="0 0 28 28">
+  <rect width="28" height="28" rx="8" fill="${bg}"/>
+  <rect x="6.5" y="11" width="3" height="6" rx="1.5" fill="${fg}"/><rect x="12.5" y="7" width="3" height="14" rx="1.5" fill="${fg}"/>
+  <rect x="18.5" y="9.5" width="3" height="9" rx="1.5" fill="${fg}"/></svg>`;
+const HEART = (fill) => `<svg class="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2z"
+  fill="${fill ? '#F4F4F5' : 'none'}" stroke="#A1A1AA" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+
+// ---------------------------------------------------------------- geometry
+const WX = 36, WY = 306;
+const P = {
+  log:  { x: 52, y: 390, w: 404, h: 420 },
+  src:  { x: 52, y: 822, w: 404, h: 470 },
+  prog: { x: 468, y: 390, w: 560, h: 902 },
+  tl:   { x: 52, y: 1304, w: 976, h: 438 },
+};
+const HOLE = { prog: { x: 518, y: 440, w: 461, h: 820 }, src: { x: 141, y: 872, w: 225, h: 400 } };
+const TL0 = 172, TL1 = 1004, DUR = 15.0;
+const X = t => TL0 + (TL1 - TL0) * t / DUR;
+const RY0 = P.tl.y + 112, RH = 48;
+const ROWS = ['TEXT', 'UI', 'MATTE', 'VIDEO', 'SFX', 'MIX'];
+const rowY = i => RY0 + i * RH;
+
+// ---------------------------------------------------------------- content
+const CARDS = [
+  { t0: 0.10, t1: 5.15, av: 'M', name: 'mark.edits', meta: '2h', text: 'Claude editing is a lie. It only does basics.', heart: false },
+  { t0: 5.15, t1: 10.15, av: 'S', name: 'sana.creates', meta: '1h', text: 'wait… how is the text BEHIND her?? that’s not basic', heart: false },
+  { t0: 10.15, t1: 99, av: null, name: 'vibe editor', meta: 'Author', text: 'Every word, graphic &amp; sound in this reel?<br>All Vibe Editor. Not a human editor.', heart: true },
+];
+const LOG = [
+  { t: 0.05, tm: '0:00', tag: 'matte', d: 'cut her out of every frame' },
+  { t: 0.30, tm: '0:00', tag: 'text', d: '“editing” tucked behind her head' },
+  { t: 2.00, tm: '0:02', tag: 'text', d: '“lie” · soft focus-rise' },
+  { t: 3.55, tm: '0:04', tag: 'ui', d: 'basics → 3 glass chips' },
+  { t: 5.10, tm: '0:05', tag: 'text', d: '“think” + serif “right?”' },
+  { t: 6.55, tm: '0:07', tag: 'ui', d: 'timeline + sweeping playhead' },
+  { t: 8.95, tm: '0:09', tag: 'ui', d: '0 → 100% progress card' },
+  { t: 10.60, tm: '0:10', tag: 'sound', d: 'asmr swishes on every hand-off' },
+  { t: 11.90, tm: '0:12', tag: 'text', d: '“not me” → “claude”' },
+  { t: 13.60, tm: '0:14', tag: 'mix', d: 'end pill · mix to −14 LUFS' },
+];
+const TEXTC = [['editing', .15, 2.22], ['lie', 2.22, 3.86], ['basics', 3.86, 5.36], ['think', 5.36, 6.08],
+  ['right?', 6.08, 7.04], ['this', 7.04, 9.36], ['entire', 9.36, 12.26], ['not me', 12.26, 13.94], ['claude', 13.94, 15]];
+const UIC = [['chips', 4.12, 5.98], ['timeline', 7.05, 9.6], ['100%', 9.6, 12.46], ['end pill', 14.25, 15]];
+const LEAD = 0.5;
+
+// ---------------------------------------------------------------- static build
+function build(chipsOnly) {
+  if (chipsOnly) {
+    document.body.classList.add('chips'); document.documentElement.style.background = 'transparent';
+    stage.append($(`<div class="chip" style="left:${HOLE.prog.x + 16}px;top:${HOLE.prog.y + 16}px;background:#F4F4F5;color:#0A0A0A">AFTER</div>`));
+    stage.append($(`<div class="chip" style="left:${HOLE.src.x + 12}px;top:${HOLE.src.y + 12}px;background:rgba(10,10,12,0.78);color:#E4E4E7;border:1px solid rgba(255,255,255,0.18)">BEFORE</div>`));
+    return;
+  }
+  // cards
+  CARDS.forEach((c, i) => {
+    const av = c.av ? `<div class="avatar">${c.av}</div>` : `<div class="avatar brand">${LOGO(30, '#050506', '#F4F4F5')}</div>`;
+    const meta = c.av ? `<span>· ${c.meta}</span>` : `<span class="author">${c.meta}</span>`;
+    stage.append($(`<div class="card" id="card${i}">${av}<div class="cbody"><div class="chead"><b>${c.name}</b>${meta}</div>
+      <div class="ctext">${c.text}</div><div class="creply">Reply</div></div>${HEART(c.heart)}</div>`));
+  });
+  // window
+  const win = $(`<div id="win"><div class="title">
+     <div class="brandrow">${LOGO(28)}<span>vibe editor</span><span class="sub">plugin</span></div>
+     <div class="menu"><span>File</span><span>Edit</span><span>Clip</span></div>
+     <div class="proj mono">rooftop_reel.vibe</div>
+     <div class="status" id="status"><div class="dot" id="sdot"></div><span id="stxt">editing</span></div></div></div>`);
+  stage.append(win);
+  const panel = (k, l, r) => stage.append($(`<div class="panel" style="left:${P[k].x}px;top:${P[k].y}px;width:${P[k].w}px;height:${P[k].h}px">
+      <div class="phead"><span>${l}</span><span class="r">${r}</span></div></div>`));
+  panel('log', `<span style="display:inline-flex;gap:8px;align-items:center">${LOGO(16)}VIBE EDITOR · AGENT</span>`, '<span id="work"></span>');
+  panel('src', 'SOURCE', '<span class="mono">raw.mp4 · 24p</span>');
+  panel('prog', 'PROGRAM&nbsp;&nbsp;<span class="live">● LIVE</span>', '<span class="mono" id="ptc"></span>');
+  panel('tl', '', '');
+  for (const k of ['prog', 'src']) stage.append($(`<div class="hole" style="left:${HOLE[k].x}px;top:${HOLE[k].y}px;width:${HOLE[k].w}px;height:${HOLE[k].h}px"></div>`));
+  // log rows
+  LOG.forEach((e, i) => {
+    const c = COL[e.tag];
+    stage.append($(`<div class="row" id="log${i}" style="top:${P.log.y + 50 + i * 35}px;left:${P.log.x + 18}px">
+      <span class="tm mono">${e.tm}</span><span class="tag mono" style="background:${c}22;color:${c};border:1px solid ${c}44">${e.tag}</span>
+      <span class="desc"><span id="ld${i}"></span><span class="caret" id="lc${i}"></span></span></div>`));
+  });
+  // timeline header
+  const ty = P.tl.y;
+  stage.append($(`<div class="abs" style="left:${P.tl.x + 22}px;top:${ty + 20}px;display:flex;align-items:baseline">
+     <span class="tc mono" id="tc">00:00:00:00</span><span class="tcs mono">/ 00:00:15:00</span>
+     <span class="play">▶&nbsp; PLAYING · FINAL CUT</span></div>`));
+  stage.append($(`<div class="abs tlr mono" style="right:${W - P.tl.x - P.tl.w + 22}px;top:${ty + 30}px">SNAP · RIPPLE · 1080×1920 · 30P</div>`));
+  // ruler
+  for (let s = 0; s <= 15; s++) {
+    stage.append($(`<div class="rl mono" style="left:${X(s)}px;top:${ty + 76}px">${String(s).padStart(2, '0')}s</div>`));
+    stage.append($(`<div class="tk" style="left:${X(s)}px;top:${ty + 94}px;height:8px"></div>`));
+  }
+  ROWS.forEach((r, i) => {
+    stage.append($(`<div class="trk" style="left:${P.tl.x + 20}px;top:${rowY(i) + 16}px">${r}</div>`));
+    stage.append($(`<div class="lane" style="left:${TL0}px;width:${TL1 - TL0}px;top:${rowY(i) + RH - 1}px"></div>`));
+  });
+  // clips
+  const clip = (id, row, a, b, label, bg, fg, extra = '') => stage.append($(`<div class="clip" id="${id}" style="left:${X(a) + 1}px;top:${rowY(row) + 9}px;width:${X(b) - X(a) - 3}px;background:${bg};color:${fg};${extra}"><span>${label}</span></div>`));
+  TEXTC.forEach(([l, a, b], i) => clip('tx' + i, 0, a, b, l, '#F4F4F5', '#0A0A0A'));
+  UIC.forEach(([l, a, b], i) => clip('ui' + i, 1, a, b, l, '#8FB3FF', '#0A0A0A'));
+  clip('matte', 2, 0, 15, 'her · cut-out', '#2E2E33', '#D4D4D8');
+  clip('video', 3, 0, 15, 'rooftop.mp4', '#1B1B1F', '#8A8A93', 'border:1px solid rgba(255,255,255,0.08)');
+  stage.append($(`<div class="lane" style="left:${TL0}px;width:${TL1 - TL0}px;top:${rowY(4) + 24}px;background:rgba(255,159,135,0.18)"></div>`));
+  D.sfx.forEach((s, i) => stage.append($(`<div class="dia" id="sx${i}" style="left:${X(s) - 6.5}px;top:${rowY(4) + 18}px"></div>`)));
+  stage.append($(`<canvas id="wave" width="${(TL1 - TL0) * 2}" height="${36 * 2}" style="left:${TL0}px;top:${rowY(5) + 6}px;width:${TL1 - TL0}px;height:36px"></canvas>`));
+  // playhead
+  stage.append($(`<div class="ph" id="ph" style="top:${ty + 92}px;height:${rowY(6) - ty - 92}px"></div>`));
+  stage.append($(`<div class="phh" id="phh" style="top:${ty + 86}px"></div>`));
+  // cursors
+  for (const c of CURS) {
+    c.el = $(`<div class="cur"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M2 2 L2 24 L8 18.5 L12.2 27.5 L16 25.8 L11.8 17 L20 17 Z"
+      fill="#F4F4F5" stroke="#050506" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="lab" style="background:${c.col}">${c.label}</div></div>`);
+    stage.append(c.el);
+  }
+}
+
+// ---------------------------------------------------------------- cursors (agents)
+const CURS = [
+  { label: 'vibe · text', col: '#F4F4F5', pts: TEXTC.map(([l, a]) => [Math.max(0.05, a - LEAD), X(a) + 10, rowY(0) + 26]) },
+  { label: 'vibe · ui', col: '#8FB3FF', pts: [[0.05, X(1.6), rowY(1) + 26], ...UIC.map(([l, a]) => [a - LEAD, X(a) + 10, rowY(1) + 26])] },
+  { label: 'vibe · sound', col: '#FF9F87', pts: [] },
+];
+{
+  let last = 0;
+  D.sfx.forEach(s => { const tp = Math.max(last + 0.12, s - LEAD, 0.05); CURS[2].pts.push([tp, X(s) + 1, rowY(4) + 25]); last = tp; });
+  CURS[2].pts.forEach((p, i) => { if (i) p[0] = Math.max(p[0], CURS[2].pts[i - 1][0] + 0.12); });
+}
+const SFX_PLACE = CURS[2].pts.map(p => p[0]);
+
+function cursorAt(c, t) {
+  const pts = c.pts;
+  let x = pts[0][1], y = pts[0][2], press = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [tp, px, py] = pts[i];
+    if (t >= tp) { x = px; y = py; }
+    const dp = t - tp;
+    if (dp > -0.02 && dp < 0.22) press = Math.max(press, Math.sin(Math.PI * clamp((dp + 0.02) / 0.24)));
+    if (i + 1 < pts.length) {
+      const [tn, nx, ny] = pts[i + 1];
+      const dist = Math.hypot(nx - px, ny - py);
+      const arrive = tn - 0.06;
+      const md = Math.min(Math.max(dist / 650, 0.16), 0.95, Math.max(0.08, arrive - tp - 0.2));
+      const dep = arrive - md;
+      if (t >= dep && t < arrive) {
+        const p = cubicIO((t - dep) / md);
+        x = px + (nx - px) * p; y = py + (ny - py) * p - Math.sin(Math.PI * p) * Math.min(26, dist * 0.08);
+        return { x, y, press };
+      }
+      if (t >= tp && t < dep) {  // idle: tiny living drift
+        const k = clamp((t - tp) / 0.4) * clamp((dep - t) / 0.4);
+        x = px + Math.sin(t * 2.1 + px) * 2.2 * k; y = py + Math.cos(t * 1.7 + px) * 1.6 * k;
+        return { x, y, press };
+      }
+    }
+  }
+  return { x, y, press };
+}
+
+// ---------------------------------------------------------------- per-frame render
+const tcode = t => { const f = Math.floor(t * 30 + 1e-6); return `00:00:${String(Math.floor(f / 30)).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`; };
+function drawWave(t) {
+  const cv = document.getElementById('wave'), g = cv.getContext('2d');
+  const w = cv.width, h = cv.height; g.clearRect(0, 0, w, h);
+  const n = D.wave.length, bw = w / n, xp = (X(t) - TL0) * 2;
+  for (let i = 0; i < n; i++) {
+    const x = i * bw, a = D.wave[i], bh = Math.max(3, a * (h - 6));
+    g.fillStyle = x + bw * 0.5 <= xp ? '#8EE3BE' : '#26262B';
+    const r = Math.min(bw * 0.3, 2);
+    g.beginPath(); g.roundRect(x + bw * 0.22, (h - bh) / 2, bw * 0.56, bh, r); g.fill();
+  }
+}
+function render(t) {
+  // comment cards: soft focus carousel
+  CARDS.forEach((c, i) => {
+    const el = document.getElementById('card' + i);
+    const pin = expoOut(prog(t, c.t0, 0.8)), pout = sineIO(prog(t, c.t1 - 0.45, 0.45));
+    const vis = t >= c.t0 && t < c.t1;
+    const a = vis ? pin * (1 - pout) : 0;
+    const y = 18 * (1 - pin) - 16 * pout, b = 8 * (1 - pin) + 6 * pout;
+    el.style.opacity = a; el.style.transform = `translateY(${y}px) scale(${0.985 + 0.015 * pin})`;
+    el.style.filter = b > 0.05 ? `blur(${b}px)` : 'none';
+    if (i === 2) {
+      const hp = prog(t, c.t0 + 1.4, 0.35);
+      el.querySelector('.heart path').setAttribute('fill', hp > 0 ? `rgba(244,244,245,${hp})` : 'none');
+      el.querySelector('.heart').style.transform = `scale(${1 + 0.25 * Math.sin(Math.PI * hp)})`;
+    }
+  });
+  // status chip
+  const done = prog(t, 14.55, 0.35);
+  const pulse = 0.55 + 0.45 * Math.cos(t * Math.PI * 1.6);
+  document.getElementById('sdot').style.opacity = done > 0 ? 1 : pulse;
+  document.getElementById('stxt').textContent = done > 0.5 ? 'exported' : 'editing';
+  document.getElementById('status').style.filter = Math.abs(done - 0.5) < 0.5 && done > 0 ? `blur(${3 * Math.sin(Math.PI * done)}px)` : 'none';
+  document.getElementById('sdot').style.background = done > 0.5 ? '#8EE3BE' : '#F4F4F5';
+  // log
+  let shown = 0;
+  LOG.forEach((e, i) => {
+    const row = document.getElementById('log' + i);
+    const p = prog(t, e.t, 0.5);
+    if (t >= e.t) shown++;
+    row.style.opacity = expoOut(p); row.style.transform = `translateY(${8 * (1 - expoOut(p))}px)`;
+    const ty = prog(t, e.t + 0.12, Math.max(0.35, e.d.length * 0.018));
+    const n = Math.round(e.d.length * ty);
+    document.getElementById('ld' + i).textContent = e.d.slice(0, n);
+    const typing = ty > 0 && ty < 1, isLast = (i === LOG.length - 1 || t < LOG[i + 1].t);
+    document.getElementById('lc' + i).style.opacity = t >= e.t && (typing || (isLast && Math.floor(t * 2.4) % 2 === 0) ) && done === 0 ? 1 : 0;
+  });
+  document.getElementById('work').innerHTML = done > 0.5 ? `<span style="color:#8EE3BE">✓ done ${LOG.length}/${LOG.length}</span>`
+    : `<span style="color:#C4C4CC">● working ${shown}/${LOG.length}</span>`;
+  // timecodes
+  document.getElementById('tc').textContent = tcode(t);
+  document.getElementById('ptc').textContent = tcode(t);
+  // clips grow out of the agent cursor
+  const grow = (id, tp) => {
+    const el = document.getElementById(id), p = prog(t, tp, 0.45), e = expoOut(p);
+    el.style.opacity = t < tp ? 0 : clamp(p * 3);
+    el.style.transform = `scaleX(${0.02 + 0.98 * e})`;
+    el.firstChild.style.opacity = clamp((p - 0.35) / 0.4);
+  };
+  TEXTC.forEach(([l, a], i) => grow('tx' + i, Math.max(0.05, a - LEAD)));
+  UIC.forEach(([l, a], i) => grow('ui' + i, a - LEAD));
+  const xp = X(t);
+  const m = document.getElementById('matte');
+  m.style.opacity = 1; m.style.width = Math.max(4, Math.min(X(15) - X(0) - 3, xp - X(0) + 4)) + 'px';
+  m.firstChild.style.opacity = clamp((t - 0.3) / 0.4);
+  document.getElementById('video').style.opacity = 1;
+  D.sfx.forEach((s, i) => {
+    const el = document.getElementById('sx' + i), p = prog(t, SFX_PLACE[i], 0.4), e = expoOut(p);
+    const hit = Math.exp(-Math.pow((t - s) / 0.12, 2));
+    el.style.opacity = t < SFX_PLACE[i] ? 0 : clamp(p * 2.5);
+    el.style.transform = `rotate(45deg) scale(${(0.3 + 0.7 * e) * (1 + 0.35 * hit)})`;
+    el.style.boxShadow = `0 0 ${14 * hit}px rgba(255,159,135,${0.9 * hit})`;
+  });
+  drawWave(t);
+  document.getElementById('ph').style.left = (xp - 1) + 'px';
+  document.getElementById('phh').style.left = (xp - 7) + 'px';
+  // cursors
+  for (const c of CURS) {
+    const s = cursorAt(c, t), fade = clamp(t / 0.35) * (1 - prog(t, 14.7, 0.3));
+    c.el.style.opacity = fade;
+    c.el.style.transform = `translate(${s.x - 2}px, ${s.y - 2}px) scale(${1 - 0.12 * s.press})`;
+    const lab = c.el.querySelector('.lab'); const lw = lab.offsetWidth; const k = sineIO(clamp((s.x - 860) / 80));
+    lab.style.transform = `translateX(${-k * (lw + 28)}px)`;
+  }
+}
+window.__build = build; window.__render = render;
+</script>
+</body>
+</html>
