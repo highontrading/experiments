@@ -129,7 +129,7 @@ const rowY = i => RY0 + i * RH;
 const CARDS = [
   { t0: 0.10, t1: 5.15, av: 'M', name: 'mark.edits', meta: '2h', text: 'Claude editing is a lie. It only does basics.', heart: false },
   { t0: 5.15, t1: 10.15, av: 'S', name: 'sana.creates', meta: '1h', text: 'wait… how is the text BEHIND her?? that’s not basic', heart: false },
-  { t0: 10.15, t1: 99, av: null, name: 'vibe editor', meta: 'Author', text: 'Every word, graphic &amp; sound in this reel?<br>All Vibe Editor. Not a human editor.', heart: true },
+  { t0: 10.15, t1: 99, av: null, name: 'Vibe Editing App', meta: 'Author', text: 'Every word, graphic &amp; sound in this reel?<br>All made in Vibe Editing App. Not a human editor.', heart: true },
 ];
 const LOG = [
   { t: 0.05, tm: '0:00', tag: 'matte', d: 'cut her out of every frame' },
@@ -165,14 +165,14 @@ function build(chipsOnly) {
   });
   // window
   const win = $(`<div id="win"><div class="title">
-     <div class="brandrow">${LOGO(28)}<span>vibe editor</span><span class="sub">plugin</span></div>
+     <div class="brandrow">${LOGO(28)}<span>Vibe Editing App</span></div>
      <div class="menu"><span>File</span><span>Edit</span><span>Clip</span></div>
      <div class="proj mono">rooftop_reel.vibe</div>
      <div class="status" id="status"><div class="dot" id="sdot"></div><span id="stxt">editing</span></div></div></div>`);
   stage.append(win);
   const panel = (k, l, r) => stage.append($(`<div class="panel" style="left:${P[k].x}px;top:${P[k].y}px;width:${P[k].w}px;height:${P[k].h}px">
       <div class="phead"><span>${l}</span><span class="r">${r}</span></div></div>`));
-  panel('log', `<span style="display:inline-flex;gap:8px;align-items:center">${LOGO(16)}VIBE EDITOR · AGENT</span>`, '<span id="work"></span>');
+  panel('log', `<span style="display:inline-flex;gap:8px;align-items:center">${LOGO(16)}VIBE EDITING APP · AGENT</span>`, '<span id="work"></span>');
   panel('src', 'SOURCE', '<span class="mono">raw.mp4 · 24p</span>');
   panel('prog', 'PROGRAM&nbsp;&nbsp;<span class="live">● LIVE</span>', '<span class="mono" id="ptc"></span>');
   panel('tl', '', '');
