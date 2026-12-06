@@ -6,12 +6,36 @@ Two raw AI-generated talking-head clips (Dubai Marina man, housing-society woman
 | File | What it is |
 | --- | --- |
 | `output/man-comparison.mp4` | Comparison reel: raw vs edited, pure-black stage (1080×1920, 30 fps) |
-| `output/woman-comparison.mp4` | Same layout, woman version |
+| `output/woman-comparison.mp4` | Same layout, woman version (v3 edit) |
 | `output/man-edited-reel.mp4` | The edited reel on its own, with the final sound design |
-| `output/woman-edited-reel.mp4` | Same, woman version |
+| `output/woman-edited-reel.mp4` | The woman's v3 edit (see below) |
 | `sounds/pv-*.wav` | The premium sound kit (soft clicks, glassy pops, airy whooshes, shimmer, riser, sub thump, pad) |
 
-## v2: the glass edit (current)
+## v3 (woman): "the video does what she says"
+
+`output/woman-edited-reel.mp4` and `output/woman-comparison.mp4` are now the v3 edit, a new style built for this clip.
+It is a single story told in five acts, and every edit happens on the exact word she says.
+
+1. **Raw:** it opens as a plain phone recording: REC timecode, rule-of-thirds grid, a typed raw transcript log, and an
+   edit counter sitting at 00.
+2. **Claude sees:** on "I'm about to hand it to Claude" a scan line reveals what Claude perceives. Her live outline
+   (AI matte, every frame) and a face lock appear, with perspective guides that pass *behind* her and scene tags
+   (towers, golden-hour sky, trees, road). A live analysis log runs alongside a word timeline scrolling over her real
+   voice waveform. She dictates the prompt, it sends, and the whole HUD collapses into one spark.
+3. **It obeys:** "captions" switches captions on, "B-rolls" flies in three cards cut from her own footage, "zooms" pushes
+   the camera in, "music" drops a real music track on the kick, and "colour" wipes a warm golden-hour grade across the
+   frame. Each is a glass toggle, and the counter climbs to 47.
+4. **Step out:** on "Vibe Editor" the frame shrinks into a card with the title above, and she stays full size,
+   stepping out of her own video (full-resolution AI cut-out).
+5. **Rewind:** before "This is the before" the edit rewinds. The picture plays backwards, her voice chatters in
+   reverse, the music tape-stops and the counter spins to 00. The raw camera returns, then on "after" everything snaps
+   back finished, and it ends on a frosted end sweep.
+
+Build: `python3 v2/prep.py woman`, `python3 v3/story3.py`, `python3 v3/assets3.py` (outlines, cut-outs, b-roll, waveform),
+then `python3 v3/build3.py`. The music (`v3build/music_raw.mp3`, not committed) was generated with the ElevenLabs music API.
+The man's reels are still v2.
+
+## v2: the glass edit
 
 The current reels are the v2 edit: no colour grade, nothing hidden behind the person, fewer and softer cuts, and
 glassmorphism captions and motion graphics in a smoked-glass + champagne look.
