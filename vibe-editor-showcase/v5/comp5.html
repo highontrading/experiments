@@ -69,7 +69,11 @@ canvas.fx { position: absolute; left: 0; top: 0; }
 .dgl { position: absolute; background: linear-gradient(180deg, rgba(34,36,44,.72), rgba(16,17,22,.78)); -webkit-backdrop-filter: blur(28px) saturate(150%); backdrop-filter: blur(28px) saturate(150%);
   box-shadow: inset 0 1.5px 0 rgba(255,255,255,.22), inset 0 0 0 1.5px rgba(255,255,255,.12), 0 24px 60px rgba(0,0,0,.35); }
 .serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
-.blue { background: linear-gradient(180deg, #F4FAFF 0%, #B9DCFF 38%, #6FAEFF 70%, #2F6FE0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* purple glass type: see-through violet body, bright top highlight, a diagonal sheen and a thin glass rim */
+.pglass { background: linear-gradient(112deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, rgba(252,248,255,.96) 0%, rgba(220,198,255,.78) 28%, rgba(160,112,255,.64) 58%, rgba(104,54,226,.88) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.5); }
+.rl.pglass { -webkit-text-stroke: 1px rgba(255,255,255,.55); }
 .ltr { display: inline-block; }
 .rl { position: absolute; left: 0; top: 0; white-space: pre; transform-origin: 50% 60%; font: italic 400 80px/1 var(--serif); }
 </style>
@@ -100,7 +104,7 @@ canvas.fx { position: absolute; left: 0; top: 0; }
         <div class="il" id="iback"><canvas class="fx" id="cb" width="1080" height="1920"></canvas></div>
         <img id="icut">
         <div class="il" id="ifront"><canvas class="fx" id="cf" width="1080" height="1920"></canvas></div>
-        <div id="seam" style="position:absolute;top:0;width:6px;height:1920px;margin-left:-3px;background:#fff;box-shadow:0 0 40px 14px rgba(150,200,255,.8);display:none"></div>
+        <div id="seam" style="position:absolute;top:0;width:6px;height:1920px;margin-left:-3px;background:#fff;box-shadow:0 0 40px 14px rgba(190,160,255,.8);display:none"></div>
       </div>
       <div class="tag" id="after" style="left:490px;top:119px;background:var(--or);z-index:5">AFTER</div>
       <div class="panel" id="tlp" style="left:12px;top:960px;width:978px;height:450px"></div>
@@ -237,7 +241,7 @@ let HEAD = [540, 600, 190, 920];
 (() => {
   const e = EL.ring, txt = (e.text + e.text).split("");
   const mk = (par) => { const box = $(`<div style="position:absolute;left:0;top:0"></div>`); par.appendChild(box);
-    return { box, ls: txt.map(ch => { const s = $(`<span class="rl blue"></span>`); s.textContent = ch; box.appendChild(s); return s; }) }; };
+    return { box, ls: txt.map(ch => { const s = $(`<span class="rl pglass"></span>`); s.textContent = ch; box.appendChild(s); return s; }) }; };
   const B = mk(IB), F = mk(IF);
   const mc = document.createElement("canvas").getContext("2d"); mc.font = 'italic 400 80px "Fraunces"';
   let acc = 0; const pos = txt.map(ch => { const w = mc.measureText(ch).width; const c = acc + w / 2; acc += w + 4; return [c, w]; });
@@ -266,11 +270,11 @@ let HEAD = [540, 600, 190, 920];
     const sweep = clamp((t - e.t0 - 0.1) / 0.9) * Math.PI * 2;
     [[cb, -1], [cf, 1]].forEach(([g, side]) => {
       g.save(); g.translate(hx, cy); g.rotate(rot); g.globalAlpha = op;
-      g.lineCap = "round"; g.shadowColor = "rgba(120,180,255,.9)"; g.shadowBlur = 24;
+      g.lineCap = "round"; g.shadowColor = "rgba(170,130,255,.9)"; g.shadowBlur = 24;
       for (let a = 0; a < sweep; a += 0.04) {
         const ph = a - t * 1.4, c = Math.cos(ph); if (Math.sign(c) !== side) continue;
         const x0 = RA * Math.sin(ph), y0 = RYA * c, x1 = RA * Math.sin(ph + 0.045), y1 = RYA * Math.cos(ph + 0.045);
-        g.strokeStyle = `rgba(150,200,255,${(0.35 + 0.55 * Math.abs(c)).toFixed(3)})`; g.lineWidth = 6 + 4 * c;
+        g.strokeStyle = `rgba(200,172,255,${(0.35 + 0.55 * Math.abs(c)).toFixed(3)})`; g.lineWidth = 6 + 4 * c;
         g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
       }
       const hp = sweep - t * 1.4; const hc = Math.cos(hp);
@@ -283,11 +287,11 @@ let HEAD = [540, 600, 190, 920];
 // ---------------------------------------------------------------- "Marina" in the sky behind him
 (() => {
   const e = EL.marina;
-  const box = $(`<div style="position:absolute;left:0;top:250px;width:1080px;text-align:center"><div class="sub" style="font:600 44px/1 var(--sans);letter-spacing:.42em;color:#fff;text-shadow:0 2px 18px rgba(0,30,80,.45);margin-left:.42em">${e.sub.toUpperCase()}</div>
-     <div class="w serif" style="font-size:250px;line-height:1.02;letter-spacing:-6px;margin-top:6px;filter:drop-shadow(0 10px 30px rgba(0,40,110,.35))"></div></div>`);
+  const box = $(`<div style="position:absolute;left:0;top:250px;width:1080px;text-align:center"><div class="sub" style="font:600 44px/1 var(--sans);letter-spacing:.42em;color:#fff;text-shadow:0 2px 18px rgba(50,16,120,.5);margin-left:.42em">${e.sub.toUpperCase()}</div>
+     <div class="w serif" style="font-size:250px;line-height:1.02;letter-spacing:-6px;margin-top:6px;filter:drop-shadow(0 10px 30px rgba(64,24,150,.38))"></div></div>`);
   IB.appendChild(box);
   const wd = box.querySelector(".w"), sub = box.querySelector(".sub");
-  const ls = [...e.word].map(ch => { const s = $(`<span class="ltr blue"></span>`); s.textContent = ch; wd.appendChild(s); return s; });
+  const ls = [...e.word].map(ch => { const s = $(`<span class="ltr pglass"></span>`); s.textContent = ch; wd.appendChild(s); return s; });
   UPD.push((t) => {
     if (!vis(box, t > e.t0 - 0.02 && t < e.t1 + 0.4)) return;
     const o = ioCubic(prog(t, e.t1 - 0.1, 0.42));
@@ -347,7 +351,7 @@ let HEAD = [540, 600, 190, 920];
   const sb = $(`<div class="lgl" style="left:110px;top:1240px;width:860px;height:120px;border-radius:60px;display:flex;align-items:center;padding:0 16px 0 40px;gap:22px">
      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
      <div class="q" style="flex:1;font:500 50px/1 var(--sans);color:#202020"></div>
-     <div class="go" style="height:86px;padding:0 34px;border-radius:43px;background:linear-gradient(180deg,#5AA2FF,#2F74F0);font:600 36px/86px var(--sans);color:#fff">Search</div></div>`);
+     <div class="go" style="height:86px;padding:0 34px;border-radius:43px;background:linear-gradient(180deg,#A78BFF,#6D45E8);font:600 36px/86px var(--sans);color:#fff">Search</div></div>`);
   const pb = $(`<div class="dgl" style="left:60px;top:1600px;width:960px;height:132px;border-radius:66px;display:flex;align-items:center;padding:0 22px 0 40px;gap:24px">
      ${SPARK(54)}<div class="q" style="flex:1;font:500 40px/1.1 var(--sans);color:#fff;white-space:nowrap;overflow:hidden"></div>
      <div class="sd" style="width:90px;height:90px;border-radius:50%;background:#E07A4F;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 24V7M7.5 14 15 6.5 22.5 14"/></svg></div></div>`);
@@ -406,17 +410,17 @@ let HEAD = [540, 600, 190, 920];
         const edge = (a.f + b.f) / 2;                        // edge-on = bright rim (fresnel)
         const al = (side > 0 ? 1 : 0.65) * (0.30 + 0.5 * Math.pow(edge, 2.5));
         const gr = g.createLinearGradient(0, a.y - a.w / 2, 0, a.y + a.w / 2);
-        gr.addColorStop(0, `rgba(${Math.round(120 + 110 * edge)},${Math.round(185 + 50 * edge)},255,${(al * 1.1).toFixed(3)})`);
-        gr.addColorStop(0.5, `rgba(40,120,255,${(al * 0.55).toFixed(3)})`);
-        gr.addColorStop(1, `rgba(${Math.round(90 + 120 * edge)},${Math.round(160 + 60 * edge)},255,${al.toFixed(3)})`);
+        gr.addColorStop(0, `rgba(${Math.round(175 + 70 * edge)},${Math.round(145 + 85 * edge)},255,${(al * 1.1).toFixed(3)})`);
+        gr.addColorStop(0.5, `rgba(124,64,250,${(al * 0.55).toFixed(3)})`);
+        gr.addColorStop(1, `rgba(${Math.round(150 + 80 * edge)},${Math.round(115 + 95 * edge)},255,${al.toFixed(3)})`);
         g.fillStyle = gr;
         g.beginPath(); g.moveTo(a.x, a.y - a.w / 2); g.lineTo(b.x, b.y - b.w / 2); g.lineTo(b.x, b.y + b.w / 2); g.lineTo(a.x, a.y + a.w / 2); g.closePath(); g.fill();
       }
-      g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.shadowColor = "rgba(130,190,255,.9)"; g.shadowBlur = 18;
+      g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.shadowColor = "rgba(180,140,255,.9)"; g.shadowBlur = 18;
       [-0.5, 0.5].forEach(sg => { g.beginPath(); let on = false;
         for (let i = 0; i <= N; i++) { const a = pts[i]; if (Math.sign(a.z) !== side) { on = false; continue; }
           const y = a.y + sg * a.w; if (!on) { g.moveTo(a.x, y); on = true; } else g.lineTo(a.x, y); }
-        g.strokeStyle = `rgba(200,228,255,${side > 0 ? 0.9 : 0.45})`; g.lineWidth = 5; g.stroke(); });
+        g.strokeStyle = `rgba(228,214,255,${side > 0 ? 0.9 : 0.45})`; g.lineWidth = 5; g.stroke(); });
       // the travelling head of the ribbon: a soft light
       const hd = pts[N]; if (Math.sign(hd.z) === side && grow < 1) { g.fillStyle = "#fff"; g.shadowBlur = 40; g.beginPath(); g.arc(hd.x, hd.y, 16, 0, 7); g.fill(); }
       g.restore();
@@ -427,9 +431,9 @@ let HEAD = [540, 600, 190, 920];
 // ---------------------------------------------------------------- every edit he names lands as a word
 (() => {
   const e = EL.words;
-  const lead = $(`<div style="position:absolute;left:0;width:1080px;top:820px;text-align:center;font:600 46px/1 var(--sans);color:#fff;letter-spacing:.02em;text-shadow:0 2px 16px rgba(0,20,60,.6)">${e.lead}</div>`);
+  const lead = $(`<div style="position:absolute;left:0;width:1080px;top:820px;text-align:center;font:600 46px/1 var(--sans);color:#fff;letter-spacing:.02em;text-shadow:0 2px 16px rgba(50,16,120,.55)">${e.lead}</div>`);
   IF.appendChild(lead);
-  const ws = e.items.map(([at, tx], k) => { const d = $(`<div class="serif blue" style="position:absolute;left:0;width:1080px;top:880px;text-align:center;font-size:${tx.length > 8 ? 168 : 230}px;line-height:1.05;letter-spacing:-4px;filter:drop-shadow(0 6px 18px rgba(0,25,70,.55))">${tx}</div>`);
+  const ws = e.items.map(([at, tx], k) => { const d = $(`<div class="serif pglass" style="position:absolute;left:0;width:1080px;top:880px;text-align:center;font-size:${tx.length > 8 ? 168 : 230}px;line-height:1.05;letter-spacing:-4px;filter:drop-shadow(0 8px 22px rgba(64,24,150,.42))">${tx}</div>`);
     IF.appendChild(d); return { d, at, nx: k + 1 < e.items.length ? e.items[k + 1][0] : e.t1 }; });
   UPD.push((t) => {
     const t0 = e.items[0][0] - 0.15;
@@ -444,7 +448,7 @@ let HEAD = [540, 600, 190, 920];
 (() => {
   const e = EL.chat;
   const c = $(`<div class="lgl" style="left:110px;top:1330px;width:860px;height:390px;border-radius:44px;padding:34px 34px">
-    <div class="u" style="position:absolute;right:34px;top:34px;max-width:620px;padding:24px 32px;border-radius:34px 34px 8px 34px;background:linear-gradient(180deg,#5AA2FF,#2F74F0);font:500 40px/1.15 var(--sans);color:#fff"></div>
+    <div class="u" style="position:absolute;right:34px;top:34px;max-width:620px;padding:24px 32px;border-radius:34px 34px 8px 34px;background:linear-gradient(180deg,#A78BFF,#6D45E8);font:500 40px/1.15 var(--sans);color:#fff"></div>
     <div class="r" style="position:absolute;left:34px;top:190px;display:flex;align-items:center;gap:18px;padding:22px 30px 22px 22px;border-radius:34px 34px 34px 8px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08)">
       ${SPARK(46)}<div class="rt" style="font:600 40px/1.1 var(--sans);color:#151515"></div></div></div>`);
   IF.appendChild(c);
@@ -464,11 +468,11 @@ let HEAD = [540, 600, 190, 920];
 // ---------------------------------------------------------------- fly through "it's called", then "Vibe Editor" behind him
 (() => {
   const f = EL.fly, h = EL.hero, p = EL.plugin;
-  const fl = $(`<div class="serif" style="position:absolute;left:0;width:1080px;top:820px;text-align:center;font-size:190px;line-height:1;color:#fff;letter-spacing:-3px;text-shadow:0 8px 30px rgba(0,30,80,.5);transform-origin:50% 55%">${f.text}</div>`);
+  const fl = $(`<div style="position:absolute;left:0;width:1080px;top:820px;text-align:center;transform-origin:50% 55%;filter:drop-shadow(0 8px 26px rgba(64,24,150,.42))"><span class="serif pglass" style="display:inline-block;font-size:190px;line-height:1.05;letter-spacing:-3px;padding:0 20px">${f.text}</span></div>`);
   IF.appendChild(fl);
-  const hb = $(`<div style="position:absolute;left:0;width:1080px;top:300px;text-align:center"><div class="w serif" style="font-size:176px;line-height:1.05;letter-spacing:-4px;white-space:nowrap;filter:drop-shadow(0 10px 30px rgba(0,40,110,.4))"></div></div>`);
+  const hb = $(`<div style="position:absolute;left:0;width:1080px;top:300px;text-align:center"><div class="w serif" style="font-size:176px;line-height:1.05;letter-spacing:-4px;white-space:nowrap;filter:drop-shadow(0 10px 30px rgba(64,24,150,.38))"></div></div>`);
   IB.appendChild(hb);
-  const hw = hb.querySelector(".w"); const hl = [..."Vibe Editor"].map(ch => { const s = $(`<span class="ltr blue"></span>`); s.textContent = ch === " " ? " " : ch; hw.appendChild(s); return s; });
+  const hw = hb.querySelector(".w"); const hl = [..."Vibe Editor"].map(ch => { const s = $(`<span class="ltr pglass"></span>`); s.textContent = ch === " " ? " " : ch; hw.appendChild(s); return s; });
   const pc = $(`<div class="lgl" style="left:100px;top:1440px;width:880px;height:250px;border-radius:48px;display:flex;align-items:center;gap:32px;padding:0 36px">
      <div style="width:150px;height:150px;border-radius:38px;flex:none;background:linear-gradient(155deg,#F6A27F,#E07A4F 55%,#B9532E);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 12px 30px rgba(224,122,79,.4);display:flex;align-items:center;justify-content:center">${SPARK(82, "#fff")}</div>
      <div style="flex:1"><div style="font:700 56px/1.05 var(--sans);color:#111;letter-spacing:-1px">Vibe Editor</div><div style="font:500 36px/1.3 var(--sans);color:rgba(0,0,0,.55)">a plugin for Claude</div></div>
@@ -514,7 +518,7 @@ UPD.push((t) => {
   const c = $(`<div class="lgl" style="left:0;top:0;width:1080px;height:1920px;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(14,18,28,.30),rgba(8,10,16,.55))">
      <div class="in" style="display:flex;flex-direction:column;align-items:center">
      <div style="width:190px;height:190px;border-radius:50px;background:linear-gradient(155deg,#F6A27F,#E07A4F 55%,#B9532E);box-shadow:inset 0 3px 0 rgba(255,255,255,.6),0 20px 50px rgba(224,122,79,.45);display:flex;align-items:center;justify-content:center">${SPARK(104, "#fff")}</div>
-     <div class="serif blue" style="font-size:170px;line-height:1.1;letter-spacing:-4px;margin-top:40px;filter:drop-shadow(0 8px 24px rgba(0,30,90,.35))">Vibe Editor</div>
+     <div class="serif pglass" style="font-size:170px;line-height:1.1;letter-spacing:-4px;margin-top:40px;filter:drop-shadow(0 8px 26px rgba(64,24,150,.4))">Vibe Editor</div>
      <div style="font:600 46px/1 var(--sans);color:#fff;margin-top:20px;text-shadow:0 2px 14px rgba(0,0,0,.35)">a plugin for Claude</div>
      <div style="margin-top:44px;height:76px;padding:0 34px;border-radius:38px;background:rgba(17,17,17,.82);font:500 32px/76px var(--sans);color:#fff;display:flex;align-items:center;gap:14px">${SPARK(30)} edited by chatting</div></div></div>`);
   IF.appendChild(c);
