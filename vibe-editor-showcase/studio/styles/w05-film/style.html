@@ -45,10 +45,10 @@ STYLE.videoFx = (t) => ({ filter: `sepia(.14) saturate(.96) contrast(1.05) brigh
 const SCRIM = IF.appendChild($(`<div class="scrim"></div>`));
 const LK1 = TOP.appendChild($(`<div class="leak" style="width:760px;height:900px;background:radial-gradient(circle, rgba(255,120,30,.75) 0%, rgba(255,60,20,.0) 68%)"></div>`));
 const LK2 = TOP.appendChild($(`<div class="leak" style="width:620px;height:760px;background:radial-gradient(circle, rgba(255,200,120,.7) 0%, rgba(255,120,40,0) 66%)"></div>`));
-const GR = TOP.appendChild($(`<canvas class="top" width="1080" height="1920" style="mix-blend-mode:overlay;opacity:.5"></canvas>`)).getContext("2d");
+const GR = TOP.appendChild($(`<canvas class="top" width="540" height="960" style="width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.32"></canvas>`)).getContext("2d");
 const STRIP = TOP.appendChild($(`<canvas class="top" width="1080" height="1920"></canvas>`)).getContext("2d");
 const TILES = [0, 1, 2].map(k => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), r = rng(31 + k * 7), im = x.createImageData(256, 256);
-  for (let i = 0; i < 256 * 256; i++) { const v = 128 + (r() + r() + r() - 1.5) * 120; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); return c; });
+  for (let i = 0; i < 256 * 256; i++) { const v = 128 + (r() + r() + r() - 1.5) * 70; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); return c; });
 // 7-segment orange date stamp
 const SEG = { a: [[4, 0], [36, 0], [30, 6], [10, 6]], b: [[37, 2], [37, 33], [31, 30], [31, 8]], c: [[37, 37], [37, 68], [31, 62], [31, 40]], d: [[4, 70], [36, 70], [30, 64], [10, 64]],
   e: [[3, 37], [9, 40], [9, 62], [3, 68]], f: [[3, 2], [9, 8], [9, 30], [3, 33]], g: [[5, 35], [10, 32], [30, 32], [35, 35], [30, 38], [10, 38]] };
@@ -82,8 +82,8 @@ UPD.push((t, f) => {
   const s = slip(t);
   strips(STRIP, t, s);
   // grain: shifted tiles, new every frame (seeded)
-  GR.clearRect(0, 0, 1080, 1920); const r = rng(f * 13 + 5), tile = TILES[f % 3], ox = Math.floor(r() * 256), oy = Math.floor(r() * 256);
-  for (let y = -oy; y < 1920; y += 256) for (let x = -ox; x < 1080; x += 256) GR.drawImage(tile, x, y);
+  const g = Math.floor(f / 2); GR.clearRect(0, 0, 540, 960); const r = rng(g * 13 + 5), tile = TILES[g % 3], ox = Math.floor(r() * 256), oy = Math.floor(r() * 256);
+  for (let y = -oy; y < 960; y += 256) for (let x = -ox; x < 540; x += 256) GR.drawImage(tile, x, y);
   // leaks drift slowly; bloom on the splices and on the end card
   const b = burn(t) + (t > tEnd - 0.25 ? Math.exp(-Math.pow((t - tEnd) / 0.18, 2)) : 0);
   LK1.style.left = (-380 + 60 * Math.sin(t * 0.35)).toFixed(1) + "px"; LK1.style.top = (180 + 140 * Math.sin(t * 0.21)).toFixed(1) + "px";

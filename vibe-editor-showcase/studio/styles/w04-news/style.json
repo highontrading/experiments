@@ -25,7 +25,7 @@
               "cta_title": "VIBE EDITOR", "cta_sub": "a plugin for Claude", "cta_tag": "edit by chatting"},
     "palette": {"bg": "#061233", "bg2": "#12306e", "fg": "#ffffff", "accent": "#d7192a", "accent2": "#3fa9f5", "tag_fg": "#ffffff",
                 "display": "BarlowCondensed-Black", "display_weight": 400, "body": "Barlow-ExtraBold", "body_weight": 400, "ui": "Inter"},
-    "opts": {"likes_raw": 9, "likes_ed": 126000, "comments_raw": 0, "comments_ed": 3400, "tilt": 22, "backdrop": "grid", "tag_style": "bar",
+    "opts": {"header": false, "likes_raw": 9, "likes_ed": 126000, "comments_raw": 0, "comments_ed": 3400, "tilt": 22, "backdrop": "grid", "tag_style": "bar",
              "shots": [[0, "over"], [2.6, "ed"], ["HAND-0.6", "over"], ["CAPS-0.6", "ed"], ["VE-0.45", "hero"], ["BEFORE-0.4", "raw"], ["LAST-1.2", "ed"]]}
   }
 }

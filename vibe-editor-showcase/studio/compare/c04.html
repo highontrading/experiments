@@ -8,7 +8,7 @@ and a look back at the raw phone (opts.shots overrides the default shot list).
 texts:   hook_small, hook_big, kicker, left_user, right_user, left_cap, right_cap, audio_left, audio_right,
          left_tag, right_tag, cta_title, cta_sub, cta_tag
 palette: bg, bg2, fg, accent, accent2, display, display_style, display_weight, body, body_weight, ui
-opts:    likes_raw, likes_ed, comments_raw, comments_ed, shares_ed, tilt (deg), grain (bool), backdrop ("glow" | "grid" | "rays"),
+opts:    header (false hides the "Reels" title when the edit has its own top-left logo), likes_raw, likes_ed, comments_raw, comments_ed, shares_ed, tilt (deg), grain (bool), backdrop ("glow" | "grid" | "rays"),
          tag_style ("pill" | "bar"), shots [[reelTime | moment name, "over" | "ed" | "hero" | "raw"], ...] -->
 <link rel="stylesheet" href="../lib/fonts.css">
 <style>
@@ -91,7 +91,7 @@ function phone(user, cap, audio, ringA, ringB) {
     <div class="btn" style="left:-4px;top:190px;height:46px"></div><div class="btn" style="left:-4px;top:262px;height:80px"></div><div class="btn" style="right:-4px;top:280px;height:120px"></div>
     <div class="scr"><img class="vid"><div class="topg"></div><div class="shade"></div>
       <div class="ui sb"><span>9:41</span>${I_SIG}</div>
-      <div class="ui hdr"><span>Reels <span style="font-weight:400;font-size:20px;opacity:.9">⌄</span></span>${I_CAM}</div>
+      <div class="ui hdr"><span style="visibility:${OP.header === false ? "hidden" : "visible"}">Reels <span style="font-weight:400;font-size:20px;opacity:.9">⌄</span></span>${OP.header === false ? "" : I_CAM}</div>
       <div class="ui rail"><div class="it lk"><div class="hw" style="position:relative">${I_HEART("none")}</div><span class="nl"></span></div>
         <div class="it">${I_COM}<span class="nc"></span></div><div class="it">${I_SEND}<span class="ns"></span></div>
         <div class="it" style="padding:6px 0">${I_DOTS}</div><div class="au" style="background:linear-gradient(135deg, ${ringA}, ${ringB})"></div></div>

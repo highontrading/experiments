@@ -117,7 +117,7 @@ window.renderAt = async (t) => {
   STK.querySelector(".ft").style.display = dock > 0.5 && undock < 0.5 ? "none" : "flex";
   vis(RP, undock > 0.3, "flex"); RP.style.opacity = clamp((t - (I + D + 0.45)) / 0.3).toFixed(3);
   RP.style.transform = `translateY(${((1 - spring(t - (I + D + 0.45), 0.6, 13)) * 30).toFixed(1)}px)`;
-  const likes = (OP.likes || 24000) * Math.pow(clamp((t - 0.6) / (T - 1.2)), 1.3);
+  const L0 = OP.likes || 24000, likes = L0 * (0.04 + 0.96 * Math.pow(clamp((t - 0.6) / (T - 1.2)), 1.3));
   STK.querySelector(".lk").textContent = fmt(Math.max(1, likes)) + " likes";
   const hp = STK.querySelector(".hp"), liked = t > I + D + 0.9;
   hp.setAttribute("fill", liked ? AC2 : "none"); hp.setAttribute("stroke", liked ? AC2 : (dark ? "#fff" : "#16161d"));

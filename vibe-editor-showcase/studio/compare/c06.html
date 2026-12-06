@@ -33,7 +33,7 @@ const O_ = C.opts || {}, RAD = O_.radius ?? 18, UP = (s) => (O_.caps === false ?
 window.FONTS = [`400 100px ${DF}`, `600 30px ${BF}`, `700 30px "${MF}"`];
 const M = C.M, ST = $id("st");
 ST.style.background = BG; ST.style.fontFamily = BF; ST.style.color = FG;
-const hero = O_.hero || [M.VE - 0.25, M.SO - 0.1];
+const hero = O_.hero || [M.VE - 0.25, (M.SO ?? M.BEFORE ?? M.VE + 3.2) - 0.1];
 const mt = (x) => typeof x === "number" ? x : (M[x] ?? 0);
 const STEPS = (O_.steps || [[0.4, "Cutting pauses and the retake…"], ["CAPS", "Captions on, word by word"], ["ZOOMS", "Punch-in zooms on the beats"], ["MUSIC", "Music bed + sound design"], ["COLOR", "Colour grade, subtle"], ["VE", "Title moment for the name"]]).map(([w, s]) => [mt(w), s]);
 // story data (voice waveform + cut times) lives next to the comparison frames
