@@ -1,0 +1,37 @@
+"""SVG -> RGBA numpy via rsvg-convert, at a chosen supersample."""
+import os
+import subprocess
+import hashlib
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BUILD = os.path.join(HERE, "build")
+W, H = 1080, 1920
+SS = 2   # render at 2x, finish, then downsample
+
+
+def svg_doc(body, w=W, h=H, ss=SS):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w * ss}" height="{h * ss}">'
+            f'{body}</svg>')
+
+
+def rasterize(body, name, ss=SS):
+    os.makedirs(BUILD, exist_ok=True)
+    doc = svg_doc(body, ss=ss)
+    key = hashlib.md5(doc.encode()).hexdigest()[:10]
+    svg = os.path.join(BUILD, f"{name}.svg")
+    png = os.path.join(BUILD, f"{name}_{key}.png")
+    if not os.path.exists(png):
+        with open(svg, "w") as f:
+            f.write(doc)
+        subprocess.run(["rsvg-convert", svg, "-o", png], check=True)
+    im = Image.open(png).convert("RGBA")
+    return np.asarray(im, np.float32) / 255.0
+
+
+def save(img, path, size=None):
+    im = Image.fromarray((np.clip(img[..., :3], 0, 1) * 255 + 0.5).astype(np.uint8))
+    if size:
+        im = im.resize(size, Image.LANCZOS)
+    im.save(path, quality=92)
