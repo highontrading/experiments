@@ -7,7 +7,7 @@ the CTA gets circled by hand.
 texts:   hook_small, hook_big, raw_label, tally ("edits spotted"), cta_title, cta_sub, cta_tag, cta_note
 palette: bg, ink (annotation stroke), label_bg, label_fg, accent, hand (annotation font), display, body,
          chrome ("paper" | "term" | "plain"), chrome_bg, chrome_fg
-opts:    pip [x, y, w] (default [790, 660, 230]), stroke (px, 7), label_size (px, 52), hand_upper (bool),
+opts:    pip [x, y, w] (default [790, 660, 230]), stroke (px, 7), label_size (px, 52), hand_upper (bool), tally_size, pip_out (reel time the PiP leaves, default M.D = end card), outro_from, card_w, card_y, hook_y, cta_y,
          callouts: [{at: seconds | "MOMENT+0.2", dur, text, lab: [cx, cy], to: [x, y], from: [x, y]?, bend,
                      circle: [cx, cy, rx, ry]?, rot}]  (frame coordinates of the 1080x1920 edit) -->
 <link rel="stylesheet" href="../lib/fonts.css">
@@ -69,7 +69,7 @@ const RW = ST.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;h
   <div class="abs vw" style="left:0;top:0;width:100%;height:100%;overflow:hidden;background:#000"><img class="v"></div>
   <div class="abs tc" style="right:8px;bottom:8px;font-family:JetBrains Mono;font-weight:700;font-size:16px;color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;white-space:nowrap"></div></div>`));
 const RWI = RW.querySelector("img"), RVW = RW.querySelector(".vw");
-const TAL = ST.appendChild($(`<div class="abs" style="z-index:4;white-space:nowrap;font-family:${HF};font-size:44px;color:${LFG};background:${LBG};${LBD}padding:8px 18px 10px;transform:rotate(-2deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.5)"></div>`));
+const TAL = ST.appendChild($(`<div class="abs" style="z-index:4;white-space:nowrap;transform-origin:100% 50%;font-family:${HF};font-size:${OP.tally_size || 44}px;color:${LFG};background:${LBG};${LBD}padding:8px 18px 10px;transform:rotate(-2deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.5)"></div>`));
 // hook
 const HK = ST.appendChild($(`<div class="abs" style="z-index:5;left:0;top:${OP.hook_y || 220}px;width:1080px;text-align:center">
   <div class="hs" style="display:inline-block;font-family:${HF};font-size:64px;color:${LFG};background:${LBG};${LBD}padding:10px 26px 14px;transform:rotate(-2deg)">${X.hook_small || "raw clip vs. one chat"}</div>
@@ -99,7 +99,7 @@ const CEL = CO.map((c, k) => {
 function placeRW(x, y, w, h) { RW.style.left = x + "px"; RW.style.top = y + "px"; RW.style.width = w + "px"; RW.style.height = h + "px"; }
 
 window.renderAt = async (t) => {
-  const r = reelT(t), oq = ioQuint(prog(t, I + D - 0.05, 0.6)), ofrom = OP.outro_from ?? M.CUTS;
+  const r = reelT(t), oq = ioQuint(prog(t, I + D - 0.05, 0.6)), ofrom = OP.outro_from ?? M.CUTS ?? M.CAPS ?? D * 0.45;
   const jobs = [setVideo(EDI, "ed", t > I + D - 0.05 ? Math.min(D - 0.05, ofrom + (t - I - D)) : r), setVideo(RWI, "raw", r)];
   // outro: the edit shrinks into a card under the CTA and keeps playing its best part
   const cw = OP.card_w || 330, card = [540 - cw / 2, OP.card_y || 900, cw, cw * 16 / 9], eg = [0, 0, 1080, 1920].map((v, k) => lerp(v, card[k], oq));
@@ -108,7 +108,7 @@ window.renderAt = async (t) => {
   EDW.style.boxShadow = oq > 0 ? `0 30px 60px -20px rgba(0,0,0,${(.6 * oq).toFixed(2)})` : "none";
   const inMain = t >= I && t < I + D;
   // ---- raw window: full screen in the intro, shrinks into the PiP, flies off in the outro
-  const s = ioQuint(prog(t, I - 0.6, 0.6)), out_ = ioCubic(prog(t, I + D - 0.1, 0.5));
+  const s = ioQuint(prog(t, I - 0.6, 0.6)), out_ = ioCubic(prog(t, I + Math.min(D, OP.pip_out ?? M.D ?? D) - 0.1, 0.5));
   const pw = PIP[2], ph = pw * 16 / 9;
   const x = lerp(0, PIP[0], s) + out_ * 500, y = lerp(0, PIP[1], s), w = lerp(1080, pw, s), h = lerp(1920, ph, s);
   placeRW(x, y, w, h);
@@ -144,7 +144,7 @@ window.renderAt = async (t) => {
   });
   // ---- tally under the PiP
   const ty = PIP[1] + ph + (CH === "paper" ? 100 : 30);
-  TAL.style.left = PIP[0] - 20 + "px"; TAL.style.top = ty + "px";
+  TAL.style.left = "auto"; TAL.style.right = Math.max(16, 1080 - (PIP[0] + PIP[2]) - 14) + "px"; TAL.style.top = ty + "px";
   TAL.textContent = `${X.tally || "edits spotted"}: ${n}`;
   let bump = 0; CO.forEach(c => { const d = r - c.t0 - 0.05; if (d >= 0 && d < 0.3) bump = 1 - d / 0.3; });
   fx(TAL, s * (1 - out_) * (CO.length ? 1 : 0), 0, `rotate(-2deg) scale(${(1 + 0.15 * bump).toFixed(3)})`);

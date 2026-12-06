@@ -86,6 +86,8 @@
       "pip": [800, 730, 210],
       "stroke": 6,
       "label_size": 38,
+      "tally_size": 36,
+      "pip_out": 24.75,
       "hook_size": 180,
       "cta_size": 210,
       "callouts": [
@@ -97,7 +99,8 @@
         {"at": "BROLL", "text": "flags typed live", "lab": [240, 800], "to": [260, 652], "bend": -0.25},
         {"at": "MUSIC+0.3", "dur": 1.5, "text": "+ lo-fi hip-hop beat", "lab": [540, 1540], "uw": 260},
         {"at": "VE+0.15", "text": "ascii title banner", "lab": [260, 800], "to": [270, 618], "bend": 0.25},
-        {"at": "AFTER-0.1", "text": "live render bar", "lab": [250, 600], "to": [300, 490], "bend": -0.3}
+        {"at": "BEFORE+0.1", "dur": 1.2, "text": "tracking box", "lab": [165, 770], "to": [292, 880], "bend": 0.3},
+        {"at": "AFTER-0.05", "dur": 0.7, "text": "live render bar", "lab": [250, 580], "to": [300, 425], "bend": -0.3}
       ]
     }
   }

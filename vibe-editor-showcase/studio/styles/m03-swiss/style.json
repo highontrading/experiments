@@ -161,7 +161,8 @@
       "cta_kicker": "05 — PRODUCT",
       "cta_title": "Vibe<br>Editor",
       "cta_sub": "A plugin for Claude.",
-      "cta_tag": "Edit your reels by chatting"
+      "cta_tag": "Edit your reels by chatting",
+      "cta_block": "05/05<br>edits.<br>0 time-<br>lines."
     },
     "palette": {
       "bg": "#ffffff",
@@ -196,21 +197,21 @@
       "cta_y": 860,
       "sweeps": [
         [
-          5.7,
-          7.9,
-          820,
-          "Raw: no editor"
-        ],
-        [
-          9.5,
-          11.6,
-          560,
+          2.3,
+          3.5,
+          640,
           "Raw: 0 graphics"
         ],
         [
+          9.9,
+          11.5,
+          600,
+          "Raw: no captions"
+        ],
+        [
           22.0,
-          24.3,
-          900,
+          24.2,
+          880,
           "Raw version"
         ]
       ],

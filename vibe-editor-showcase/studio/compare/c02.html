@@ -71,7 +71,7 @@ const SA = ST.appendChild($(`<div class="stamp" style="${ff(SF)};font-size:104px
 // ---- margin checklist (what changed)
 const CHG = X.changes || ["captions", "zooms", "music", "colour"];
 const CT = O_.change_times || (C.beats || []).slice(0, CHG.length);
-const LST = ST.appendChild($(`<div class="abs" style="left:46px;top:760px;width:200px">${CHG.map(c => `<div class="it" style="display:flex;align-items:center;gap:10px;margin-bottom:30px;transform-origin:0 50%;${ff(HF)};font-size:34px;color:${FG};white-space:nowrap">
+const LST = ST.appendChild($(`<div class="abs" style="left:46px;top:760px;width:200px">${CHG.map(c => `<div class="it" style="display:flex;align-items:center;gap:10px;margin-bottom:30px;transform-origin:0 50%;${ff(HF)};font-size:${O_.list_size || 34}px;color:${FG};white-space:nowrap">
   <span class="bx" style="width:28px;height:28px;border:3px solid ${FG};border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none"></span><span>${c}</span></div>`).join("")}</div>`));
 const LSL = ST.appendChild($(`<div class="abs" style="left:52px;top:700px;${ff(BF, 600)};font-size:22px;letter-spacing:5px;color:${AC};white-space:nowrap">${X.margin || ""}</div>`));
 // ---- CTA
