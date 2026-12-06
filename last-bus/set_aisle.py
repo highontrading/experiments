@@ -15,152 +15,233 @@ from body import rod
 from set_cab import text, rivets, rust
 from palette import (INK, BONE, COOL, WARM, ACCENT, PANEL, SEAT, STEEL, RUBBER, WOOD, TIN, GOLD, tone, dark, light)
 
-VP = (540, 760)              # vanishing point
-BULB = (540, 250)            # the key bulb (aisle)
-EXIT = (540, 560)
-ROWS = 8
+# ---- true one-point perspective. World metres: X across (+ right), Y up from the floor, Z away from the camera.
+FOC = 860.0
+EYE = 1.25                   # camera height (a standing conductor at the front, looking back)
+VP = (540, 800)
+ROWS = 9
+Z0, PITCH = 1.35, 0.78       # first seat row backrest distance, seat pitch
+HALF_W = 1.22                # half the bus width
+ROOF = 2.15
+AISLE = 0.32                 # half aisle width
+Z_BACK = Z0 + PITCH * ROWS + 0.4
+BULB_W = (0.0, ROOF - 0.05, Z0 + PITCH * 0.6)
+EXIT_W = (0.0, 1.95, Z_BACK)
 
 
-def _row_t(k):
-    """depth parameter of seat row k (0 = nearest)"""
-    return 1.0 - 0.82 * (1 - np.exp(-k * 0.42)) / (1 - np.exp(-ROWS * 0.42))
+def Pw(X, Y, Z):
+    return (VP[0] + FOC * X / Z, VP[1] - FOC * (Y - EYE) / Z)
 
 
-def P(x, y, t):
-    """perspective: a point at screen offset (x, y) from VP at depth scale t"""
-    return (VP[0] + x * t, VP[1] + y * t)
+BULB = tuple(int(v) for v in Pw(*BULB_W))
+EXIT = tuple(int(v) for v in Pw(*EXIT_W))
+
+
+def _row_z(k):
+    return Z0 + PITCH * k
+
+
+def quad(X0, X1, Y0, Y1, Z0_, Z1_=None, axis="z"):
+    """axis z: a face at constant Z (X0..X1, Y0..Y1). axis x: constant X=X0 from Z0_ to Z1_ (Y0..Y1).
+    axis y: constant Y=Y0, X0..X1, Z0_..Z1_"""
+    if axis == "z":
+        return [Pw(X0, Y0, Z0_), Pw(X1, Y0, Z0_), Pw(X1, Y1, Z0_), Pw(X0, Y1, Z0_)]
+    if axis == "x":
+        return [Pw(X0, Y0, Z0_), Pw(X0, Y0, Z1_), Pw(X0, Y1, Z1_), Pw(X0, Y1, Z0_)]
+    return [Pw(X0, Y0, Z0_), Pw(X1, Y0, Z0_), Pw(X1, Y0, Z1_), Pw(X0, Y0, Z1_)]
 
 
 def seat_block(side, k, st, seed):
-    """the double seat of row k on one side (side -1 left, +1 right), seen from the front"""
-    t = _row_t(k)
-    t2 = _row_t(k + 0.55)
+    """the double seat of row k (side -1 left, +1 right), seen from the front: backrest face, cushion, aisle-side
+    frame, grab rail along the top"""
+    z = _row_z(k)
+    zc = z - 0.46
+    xa, xb = (-HALF_W + 0.06, -AISLE) if side < 0 else (AISLE, HALF_W - 0.06)
+    xi = xb if side < 0 else xa           # the aisle-side edge
+    sc = FOC / z
     o = []
-    xs = (-1080, -160) if side < 0 else (160, 1080)
-    xa, xb = xs
-    # backrest (facing us), cushion, steel grab rail along the top of the backrest
-    back = [P(xa, -620, t2), P(xb, -620, t2), P(xb, 260, t2), P(xa, 260, t2)]
-    o.append(fill(back, SEAT, smooth=False))
-    o.append(fill([P(xa, -620, t2), P(xb, -620, t2), P(xb, -560, t2), P(xa, -560, t2)], light(SEAT), smooth=False))
-    for j in range(1, 4):   # vertical stitched tufts
-        x = xa + (xb - xa) * j / 4
-        o.append(ink([P(x, -540, t2), P(x, 230, t2)], w=max(1.0, 3 * t2), seed=seed + j, color=dark(SEAT), opacity=0.8,
-                     taper=(0.1, 0.1)))
-    o.append(fill([P(xa, 260, t2), P(xb, 260, t2), P(xb, 420, t), P(xa, 420, t)], dark(SEAT), smooth=False))   # cushion top
-    o.append(fill([P(xa, 420, t), P(xb, 420, t), P(xb, 520, t), P(xa, 520, t)], "#16302E", smooth=False))      # cushion front
-    o.append(rod(P(xa, -640, t2), P(xb, -640, t2), 14 * t2, 14 * t2, STEEL, seed + 9))
-    o.append(outline(back, w=max(1.2, 3.4 * t2), seed=seed + 10, smooth=False))
-    if k % 3 == 1:   # a torn patch on the rexine
-        c = P(xa + (xb - xa) * 0.62, -200, t2)
-        o.append(crack(c[0], c[1], 60 * t2, seed + 11, ang=1.0, w=max(1, 2 * t2), col="#0E2020"))
+    # leg / frame under the cushion
+    o.append(fill(quad(xa, xb, 0.0, 0.42, zc + 0.05), "#141A1A", smooth=False))
+    leg = [Pw(xi, 0.0, zc + 0.08), Pw(xi, 0.0, zc + 0.14), Pw(xi, 0.42, zc + 0.14), Pw(xi, 0.42, zc + 0.08)]
+    o.append(fill(leg, STEEL, smooth=False))
+    # backrest (slightly reclined: top further back)
+    bk = [Pw(xa, 0.48, z - 0.04), Pw(xb, 0.48, z - 0.04), Pw(xb, 1.12, z + 0.06), Pw(xa, 1.12, z + 0.06)]
+    o.append(fill(bk, SEAT, smooth=False))
+    top = [Pw(xa, 1.04, z + 0.05), Pw(xb, 1.04, z + 0.05), Pw(xb, 1.12, z + 0.06), Pw(xa, 1.12, z + 0.06)]
+    o.append(fill(top, light(SEAT), smooth=False))
+    for j in range(1, 6):
+        X = xa + (xb - xa) * j / 6
+        o.append(ink([Pw(X, 0.55, z - 0.03), Pw(X, 1.02, z + 0.05)], w=max(0.8, 2.2 * sc / 600), seed=seed + j,
+                     color=dark(SEAT), opacity=0.75, taper=(0.1, 0.1)))
+    o.append(outline(bk, w=max(1.0, 3.0 * sc / 600), seed=seed + 10, smooth=False))
+    # cushion: top face + front face
+    o.append(fill(quad(xa, xb, 0.46, 0.46, zc, z - 0.04, axis="y"), light(SEAT), smooth=False))
+    o.append(fill(quad(xa, xb, 0.34, 0.46, zc), "#173232", smooth=False))
+    o.append(outline(quad(xa, xb, 0.34, 0.46, zc), w=max(1.0, 2.6 * sc / 600), seed=seed + 11, smooth=False))
+    # aisle-side panel of the seat (we see it in perspective)
+    sp = [Pw(xi, 0.34, zc), Pw(xi, 0.46, zc), Pw(xi, 1.12, z + 0.06), Pw(xi, 0.48, z - 0.04)]
+    o.append(fill(sp, dark(SEAT), smooth=False))
+    # steel grab rail on top of the backrest, with the aisle-side handle post
+    o.append(rod(Pw(xa, 1.16, z + 0.06), Pw(xb, 1.16, z + 0.06), 0.035 * sc, 0.035 * sc, STEEL, seed + 9))
+    o.append(rod(Pw(xi, 1.16, z + 0.06), Pw(xi, 1.0, z + 0.06), 0.03 * sc, 0.03 * sc, STEEL, seed + 12))
+    if k % 3 == 1:
+        c = Pw(xa + (xb - xa) * 0.62, 0.8, z)
+        o.append(crack(c[0], c[1], 0.12 * sc, seed + 13, ang=1.0, w=max(1, 2 * sc / 600), col="#0E2020"))
+    if st.get("seat_numbers"):
+        c = Pw((xa + xb) / 2, 1.08, z + 0.06)
+        o.append(text(c[0], c[1] + 0.02 * sc, str(k * 2 + (1 if side < 0 else 2)), max(8, 0.05 * sc), "#E8DCC0",
+                      "DejaVu Sans"))
+    return "".join(o)
+
+
+def seat_pos(side, k, slot=0.5):
+    """screen position (head centre) and figure scale for a passenger seated in row k; slot 0 window .. 1 aisle"""
+    z = _row_z(k) - 0.16
+    xa, xb = (-HALF_W + 0.25, -AISLE - 0.2) if side < 0 else (HALF_W - 0.25, AISLE + 0.2)
+    X = xa + (xb - xa) * slot
+    hx, hy = Pw(X, 1.30, z)
+    return (hx, hy), FOC / z * 0.00118 * 0.95
+
+
+def stand_pos(X, Z, head_y=1.62):
+    """a standing figure in the aisle at depth Z: (head screen pos, scale)"""
+    hx, hy = Pw(X, head_y, Z)
+    return (hx, hy), FOC / Z * 0.00118
+
+
+def _shell(st):
+    o = []
+    zf, zb = 0.9, Z_BACK
+    # walls, ceiling, floor
+    o.append(fill([Pw(-HALF_W, ROOF, zf), Pw(HALF_W, ROOF, zf), Pw(HALF_W, ROOF, zb), Pw(-HALF_W, ROOF, zb)],
+                  dark(PANEL), smooth=False))
+    for sd in (-1, 1):
+        o.append(fill([Pw(sd * HALF_W, 0, zf), Pw(sd * HALF_W, 0, zb), Pw(sd * HALF_W, ROOF, zb), Pw(sd * HALF_W, ROOF, zf)],
+                      PANEL, smooth=False))
+        # lower wall panel (darker, rivets line)
+        o.append(fill([Pw(sd * HALF_W, 0, zf), Pw(sd * HALF_W, 0, zb), Pw(sd * HALF_W, 0.95, zb), Pw(sd * HALF_W, 0.95, zf)],
+                      dark(PANEL), smooth=False))
+    o.append(fill([Pw(-HALF_W, 0, zf), Pw(HALF_W, 0, zf), Pw(HALF_W, 0, zb), Pw(-HALF_W, 0, zb)], "#34342E", smooth=False))
+    # back wall with the rear window and the emergency door
+    o.append(fill(quad(-HALF_W, HALF_W, 0, ROOF, zb), light(PANEL), smooth=False))
+    o.append(fill(quad(-0.9, 0.9, 1.05, 1.8, zb - 0.01), "#2A3C42", smooth=False))
+    o.append(fill(quad(-0.9, 0.9, 1.05, 1.35, zb - 0.01), "#3A5054", smooth=False))
+    o.append(outline(quad(-0.9, 0.9, 1.05, 1.8, zb - 0.01), w=2.2, seed=81, smooth=False))
+    ex = EXIT
+    o.append(fill([(ex[0] - 34, ex[1] - 11), (ex[0] + 34, ex[1] - 11), (ex[0] + 34, ex[1] + 11), (ex[0] - 34, ex[1] + 11)],
+                  ACCENT, smooth=False))
+    o.append(text(ex[0], ex[1] + 6, "EXIT", 15, "#F2D8C8", "DejaVu Sans"))
+    # ceiling ribs
+    for k in range(int((zb - zf) / 0.5) + 1):
+        z = zf + k * 0.5
+        o.append(ink([Pw(-HALF_W, ROOF, z), Pw(0, ROOF + 0.06, z), Pw(HALF_W, ROOF, z)], w=max(1, 2600 / z / 600 * 3),
+                     seed=10 + k, color=dark(dark(PANEL)), opacity=0.6, taper=(0.02, 0.02)))
+    # luggage racks: two steel rods each side
+    for sd in (-1, 1):
+        for yy, xx in ((1.86, 0.98), (1.86, 0.78)):
+            o.append(rod(Pw(sd * xx, yy, zf), Pw(sd * xx, yy, zb), 0.025 * FOC / zf, 0.025 * FOC / zb, STEEL, 20 + sd))
+    # side windows with rain and the night outside, pillars between
+    r = rng(20)
+    for sd in (-1, 1):
+        for k in range(ROWS + 1):
+            za, zb_ = _row_z(k) - 0.62, _row_z(k) + 0.06
+            win = [Pw(sd * HALF_W, 1.08, za), Pw(sd * HALF_W, 1.08, zb_), Pw(sd * HALF_W, 1.78, zb_), Pw(sd * HALF_W, 1.78, za)]
+            o.append(fill(win, "#16242C", smooth=False))
+            o.append(fill([Pw(sd * HALF_W, 1.08, za), Pw(sd * HALF_W, 1.08, zb_), Pw(sd * HALF_W, 1.3, zb_),
+                           Pw(sd * HALF_W, 1.3, za)], "#1F3238", smooth=False))
+            for j in range(4):
+                z = za + (zb_ - za) * r.uniform(0.1, 0.9)
+                y = r.uniform(1.2, 1.7)
+                p0 = Pw(sd * HALF_W, y, z)
+                o.append(ink([p0, (p0[0], p0[1] + 0.09 * FOC / z)], w=max(0.8, 1.6 * FOC / z / 600), seed=30 + k * 10 + j,
+                             color="#9AB0B4", opacity=0.45, taper=(0.3, 0.2)))
+            o.append(outline(win, w=max(1.0, 2.6 * FOC / za / 600), seed=60 + k + sd, smooth=False))
+    # floor: ribbed rubber runner down the aisle
+    o.append(fill([Pw(-AISLE, 0, zf), Pw(AISLE, 0, zf), Pw(AISLE, 0, zb), Pw(-AISLE, 0, zb)], RUBBER, smooth=False))
+    for k in range(40):
+        z = zf + k * 0.22
+        if z > zb:
+            break
+        o.append(ink([Pw(-AISLE, 0, z), Pw(AISLE, 0, z)], w=max(0.8, 2.4 * FOC / z / 600), seed=90 + k, color="#100C0A",
+                     opacity=0.7, taper=(0.01, 0.01)))
+    if st.get("puddles"):
+        for k in range(int(st.get("puddles", 8))):
+            z = 1.0 + k * 0.62
+            if z > zb - 0.8:
+                break
+            X = -0.1 if k % 2 else 0.1
+            c = Pw(X, 0, z)
+            rx, ry = 0.12 * FOC / z, 0.04 * FOC / z
+            o.append(f'<ellipse cx="{f1(c[0])}" cy="{f1(c[1])}" rx="{f1(rx)}" ry="{f1(ry)}" fill="#6A8288" fill-opacity="0.7"/>')
+            o.append(f'<ellipse cx="{f1(c[0] - rx * 0.2)}" cy="{f1(c[1] - ry * 0.2)}" rx="{f1(rx * 0.35)}" ry="{f1(ry * 0.3)}" '
+                     f'fill="#C8D8D8" fill-opacity="0.7"/>')
+    # ceiling bulbs (little domes) down the aisle, the bell rope along the left of the ceiling
+    for k in range(5):
+        c = Pw(0, ROOF - 0.03, Z0 + PITCH * 0.6 + k * 1.7)
+        z = Z0 + PITCH * 0.6 + k * 1.7
+        o.append(f'<ellipse cx="{f1(c[0])}" cy="{f1(c[1])}" rx="{f1(0.09 * FOC / z)}" ry="{f1(0.035 * FOC / z)}" fill="{STEEL}"/>')
+    o.append(ink([Pw(-0.62, 2.02, zf), Pw(-0.62, 2.0, 3.0), Pw(-0.62, 2.02, zb)], w=3, seed=150, color="#B8A880",
+                 taper=(0.01, 0.4)))
+    return "".join(o)
+
+
+def _seated(st, k):
+    """passengers baked into the static plate, row k: st['seated'] = [(name, side, row, slot, ex), ...]"""
+    from cast import figure
+    o = []
+    for (name, side, row, slot, ex) in st.get("seated", []):
+        if row != k:
+            continue
+        (hx, hy), s = seat_pos(side, row, slot)
+        L = np.subtract(BULB, (hx, hy)).astype(float)
+        L = L / (np.linalg.norm(L) + 1e-9)
+        f = figure(name, ex, hx, hy, s, -1 if hx > 540 else 1, L)
+        o.append(f["far"] + f["char"] + f["hands"])
     return "".join(o)
 
 
 def bg(st=None):
+    """everything behind the passenger row st['row'] (default 3): shell + rows >= row (+ baked passengers there)"""
     st = st or {}
-    o = []
-    # ceiling, walls, floor as perspective bands toward the VP
-    o.append(fill([(0, 0), (1080, 0), P(420, -330, 0.18), P(-420, -330, 0.18)], dark(PANEL), smooth=False))
-    o.append(fill([(0, 0), P(-420, -330, 0.18), P(-420, 260, 0.18), (0, 1920)], PANEL, smooth=False))
-    o.append(fill([(1080, 0), P(420, -330, 0.18), P(420, 260, 0.18), (1080, 1920)], PANEL, smooth=False))
-    o.append(fill([(0, 1920), P(-420, 260, 0.18), P(420, 260, 0.18), (1080, 1920)], "#3A3A34", smooth=False))
-    # ceiling ribs converging
-    for k in range(12):
-        t = _row_t(k * 0.7)
-        o.append(ink([P(-1500, -760, t), P(1500, -760, t)], w=max(1, 4 * t), seed=10 + k, color=dark(dark(PANEL)), opacity=0.7,
-                     taper=(0.01, 0.01)))
-    # side windows (rain) between rows, on both walls
-    r = rng(20)
-    for side in (-1, 1):
-        for k in range(ROWS):
-            t, t2 = _row_t(k + 0.1), _row_t(k + 0.9)
-            xw = side * 1300
-            win = [P(xw, -700, t), P(xw, -700, t2), P(xw, -180, t2), P(xw, -180, t)]
-            o.append(fill(win, "#1A2A32", smooth=False))
-            o.append(fill([P(xw, -420, t), P(xw, -420, t2), P(xw, -180, t2), P(xw, -180, t)], "#22343A", smooth=False))
-            for j in range(5):
-                x0 = P(xw, -680 + r.uniform(0, 480), t + (t2 - t) * r.uniform(0, 1))
-                o.append(ink([x0, (x0[0] + r.uniform(-2, 2), x0[1] + 40 * t)], w=max(1, 2 * t), seed=30 + k * 10 + j,
-                             color="#9AB0B4", opacity=0.5, taper=(0.3, 0.2)))
-            o.append(outline(win, w=max(1.2, 3 * t), seed=60 + k + side, smooth=False))
-    # rear window and the EXIT sign
-    rw = [P(-300, -300, 0.2), P(300, -300, 0.2), P(300, 120, 0.2), P(-300, 120, 0.2)]
-    o.append(fill(rw, "#3E5458", smooth=False))
-    o.append(fill([P(-300, 0, 0.2), P(300, 0, 0.2), P(300, 120, 0.2), P(-300, 120, 0.2)], "#5A6E6E", smooth=False))
-    o.append(outline(rw, w=2.4, seed=80, smooth=False))
-    o.append(fill([(EXIT[0] - 50, EXIT[1] - 16), (EXIT[0] + 50, EXIT[1] - 16), (EXIT[0] + 50, EXIT[1] + 16),
-                   (EXIT[0] - 50, EXIT[1] + 16)], ACCENT, smooth=False))
-    o.append(text(EXIT[0], EXIT[1] + 8, "EXIT", 22, "#F2D8C8", "DejaVu Sans"))
-    # floor: ribbed rubber mat runner down the aisle, a wet trail of footprints if asked
-    for k in range(18):
-        t = _row_t(k * 0.45)
-        o.append(ink([P(-160, 420, t), P(160, 420, t)], w=max(1, 3 * t), seed=90 + k, color="#2A2A26", opacity=0.8,
-                     taper=(0.01, 0.01)))
-    if st.get("puddles"):
-        for k in range(st.get("puddles", 6)):
-            t = _row_t(0.3 + k * 0.9)
-            x = (-40 if k % 2 else 40)
-            c = P(x, 440, t)
-            o.append(f'<ellipse cx="{f1(c[0])}" cy="{f1(c[1])}" rx="{f1(70 * t)}" ry="{f1(18 * t)}" fill="#6A8288" '
-                     f'fill-opacity="0.75"/>')
-            o.append(f'<ellipse cx="{f1(c[0] - 14 * t)}" cy="{f1(c[1] - 4 * t)}" rx="{f1(26 * t)}" ry="{f1(5 * t)}" '
-                     f'fill="#C8D8D8" fill-opacity="0.7"/>')
-    # seats, back rows first
-    for k in range(ROWS - 1, -1, -1):
+    k_from = st.get("row", 3)
+    o = [_shell(st)]
+    for k in range(ROWS - 1, k_from - 1, -1):
         for side in (-1, 1):
             o.append(seat_block(side, k, st, 200 + k * 20 + (side + 1) * 5))
-    # ceiling bulbs in little domes down the aisle
-    for k in range(5):
-        t = _row_t(k * 1.6 + 0.6)
-        c = P(0, -860, t)
-        o.append(f'<ellipse cx="{f1(c[0])}" cy="{f1(c[1])}" rx="{f1(46 * t)}" ry="{f1(20 * t)}" fill="{STEEL}"/>')
-    # the bell rope along the ceiling
-    o.append(ink([P(-120, -820, 1.0), P(-120, -820, 0.6), P(-120, -820, 0.3), P(-120, -820, 0.18)], w=4, seed=150,
-                 color="#B8A880", taper=(0.01, 0.4)))
+        if k > k_from:
+            o.append(_seated(st, k))
+    return "".join(o)
+
+
+def front_rows(k_from, st=None):
+    """rows nearer than the passenger row: drawn over the dynamic passengers (with their baked passengers)"""
+    st = st or {}
+    o = []
+    for k in range(k_from - 1, -1, -1):
+        o.append(_seated(st, k + 1) if k + 1 == k_from else "")
+        for side in (-1, 1):
+            o.append(seat_block(side, k, st, 200 + k * 20 + (side + 1) * 5))
+        o.append(_seated(st, k))
     return "".join(o)
 
 
 def bulb_cores(st=None):
     o = []
     for k in range(5):
-        t = _row_t(k * 1.6 + 0.6)
-        c = P(0, -850, t)
-        o.append(f'<ellipse cx="{f1(c[0])}" cy="{f1(c[1])}" rx="{f1(30 * t)}" ry="{f1(12 * t)}" fill="#fff"/>')
+        z = Z0 + PITCH * 0.6 + k * 1.7
+        c = Pw(0, ROOF - 0.04, z)
+        o.append(f'<ellipse cx="{f1(c[0])}" cy="{f1(c[1])}" rx="{f1(0.06 * FOC / z)}" ry="{f1(0.022 * FOC / z)}" fill="#fff"/>')
     return "".join(o)
 
 
 def glass_mask(st=None):
     o = []
-    for side in (-1, 1):
-        for k in range(ROWS):
-            t, t2 = _row_t(k + 0.1), _row_t(k + 0.9)
-            xw = side * 1300
-            o.append(fill([P(xw, -700, t), P(xw, -700, t2), P(xw, -180, t2), P(xw, -180, t)], "#fff", smooth=False))
-    o.append(fill([P(-300, -300, 0.2), P(300, -300, 0.2), P(300, 120, 0.2), P(-300, 120, 0.2)], "#fff", smooth=False))
-    return "".join(o)
-
-
-def seat_pos(side, k, slot=0.5):
-    """screen position (head centre) and scale for a passenger sitting in row k on a side; slot 0..1 across the seat"""
-    t2 = _row_t(k + 0.55)
-    xa, xb = (-1080, -160) if side < 0 else (160, 1080)
-    x = xa + (xb - xa) * slot
-    hx, hy = P(x, -430, t2)
-    return (hx, hy), t2 * 0.95
-
-
-def front_rows(k_from, st=None):
-    """the rear sides of the seat backs of rows nearer than k_from (they hide a seated passenger's lap)"""
-    o = []
-    for k in range(k_from - 1, -1, -1):
-        for side in (-1, 1):
-            t = _row_t(k + 0.05)
-            xa, xb = (-1080, -160) if side < 0 else (160, 1080)
-            bk = [P(xa, -600, t), P(xb, -600, t), P(xb, 300, t), P(xa, 300, t)]
-            o.append(fill(bk, dark(SEAT), smooth=False))
-            o.append(fill([P(xa, -600, t), P(xb, -600, t), P(xb, -540, t), P(xa, -540, t)], SEAT, smooth=False))
-            o.append(rod(P(xa, -620, t), P(xb, -620, t), 14 * t, 14 * t, STEEL, 300 + k * 7 + side))
-            o.append(outline(bk, w=3.4 * t, seed=310 + k * 7 + side, smooth=False))
+    for sd in (-1, 1):
+        for k in range(ROWS + 1):
+            za, zb_ = _row_z(k) - 0.62, _row_z(k) + 0.06
+            o.append(fill([Pw(sd * HALF_W, 1.08, za), Pw(sd * HALF_W, 1.08, zb_), Pw(sd * HALF_W, 1.78, zb_),
+                           Pw(sd * HALF_W, 1.78, za)], "#fff", smooth=False))
+    o.append(fill(quad(-0.9, 0.9, 1.05, 1.8, Z_BACK - 0.01), "#fff", smooth=False))
     return "".join(o)
 
 

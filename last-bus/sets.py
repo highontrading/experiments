@@ -11,6 +11,10 @@ Key light position for each set: SetSpec.key (design px). Use sets.L_for(spec, (
 import numpy as np
 import set_cab as CAB
 import set_aisle as AIS
+import set_road as RD
+import set_ghat as GH
+import set_home as HM
+import set_insert as INS
 import light as LT
 
 WARM_KEY = (1.02, 0.74, 0.42)
@@ -89,9 +93,9 @@ def aisle(st=None):
     k_from = st.get("row", 3)
     layers = {"bg": AIS.bg(st), "front": AIS.front_rows(k_from, st)}
     masks = {"_glass": AIS.glass_mask(st), "_story": st.get("story_svg"), "bulbs": AIS.bulb_cores(st),
-             "spillL": '<path d="M0,0 L300,0 L540,760 L0,1920Z" fill="#fff"/>',
-             "spillR": '<path d="M1080,0 L780,0 L540,760 L1080,1920Z" fill="#fff"/>'}
-    order = [("bg", "bg"), ("c2", "dyn"), ("c3", "dyn"), ("front", "front"), ("c1f", "dyn"), ("c1", "dyn"), ("c1h", "dyn"),
+             "spillL": '<path d="M0,0 L300,0 L540,800 L0,1920Z" fill="#fff"/>',
+             "spillR": '<path d="M1080,0 L780,0 L540,800 L1080,1920Z" fill="#fff"/>'}
+    order = [("bg", "bg"), ("c2f", "dyn"), ("c2", "dyn"), ("c2h", "dyn"), ("c3", "dyn"), ("front", "front"), ("c1f", "dyn"), ("c1", "dyn"), ("c1h", "dyn"),
              ("fx", "dyn"), ("bulbs", "emissive")]
 
     def rig(M, slot_pos):
@@ -128,4 +132,108 @@ def seat(st=None):
     return SetSpec("seat", layers, masks, order, rig, AIS.SEAT_BULB)
 
 
-REGISTRY = {"cab": cab, "aisle": aisle, "seat": seat}
+# ================================================================== ROAD: milestone 13 in the headlights
+def road(st=None):
+    st = dict(dict(rain=True, fog=0.7), **(st or {}))
+    layers = {"bg": RD.bg(st), "front": RD.front(st)}
+    masks = {"_glass": RD.glass(st), "_story": st.get("story_svg"), "beam": RD.beam(st)}
+    order = [("bg", "bg"), ("c2f", "dyn"), ("c2", "dyn"), ("c2h", "dyn"), ("c3", "dyn"), ("front", "front"),
+             ("c1f", "dyn"), ("c1", "dyn"), ("c1h", "dyn"), ("fx", "dyn")]
+
+    def rig(M, slot_pos):
+        key = dict(pos=RD.HEAD, col=(1.0, 0.93, 0.78), gain=1.35, r=1250, floor=0.05, cone=(-122, -58), soft=6.0,
+                   spill=0.08)
+        rims = {}
+        for slot in ("c1", "c2", "c3"):
+            rims[slot] = [((0.0, -1.0), -4, (0.6, 0.75, 0.85), 0.35), ((1.0, -0.2), -5, (0.7, 0.85, 0.95), 0.45)]
+            rims[slot + "h"] = [((1.0, -0.2), -4, (0.7, 0.85, 0.95), 0.4)]
+        return LT.Rig(key, amb=(0.20, 0.27, 0.36), cool=[], accent=[],
+                      shadow=dict(scale=1.06, casters=["c1", "c1f", "c2", "c3", "fx"], halo=0.25, strength=0.85),
+                      outside_gain=1.25, motes=0, rims=rims, haze=0.22, haze_col=(0.26, 0.32, 0.36),
+                      beam=dict(mask=LT.gblur(M["beam"], 60), col=(0.30, 0.30, 0.26), gain=0.35),
+                      layer_gain={"front": {"key": 1.1}})
+    return SetSpec("road", layers, masks, order, rig, RD.HEAD)
+
+
+# ================================================================== GHAT: wide establishing, bus on the hairpins
+def ghat(st=None):
+    st = dict(dict(rain=True, fog=0.7), **(st or {}))
+    layers = {"bg": GH.bg(st), "front": GH.front(st)}
+    masks = {"_glass": None, "_story": None}
+    order = [("bg", "bg"), ("c1", "dyn"), ("fx", "dyn"), ("front", "front")]
+
+    def rig(M, slot_pos):
+        key = dict(pos=GH.KEYP, col=(0.62, 0.72, 0.82), gain=0.9, r=1500, floor=0.25, cone=None)
+        return LT.Rig(key, amb=(0.22, 0.28, 0.36), cool=[], accent=[], shadow=dict(scale=1.02, casters=[], halo=0.1),
+                      outside_gain=1.0, motes=0, haze=0.18, haze_col=(0.2, 0.26, 0.3))
+    return SetSpec("ghat", layers, masks, order, rig, GH.KEYP)
+
+
+# ================================================================== HOME: kerosene lamp night
+def home(st=None):
+    st = dict(st or {})
+    layers = {"bg": HM.home_bg(st), "quilt": HM.quilt(st) if st.get("cot") else "", "table": HM.home_table(st)}
+    layers = {k: v for k, v in layers.items() if v}
+    masks = {"_glass": None, "_story": st.get("story_svg"), "flame": HM.home_flame(st),
+             "door": '<path d="M0,420 L250,420 L250,1560 L0,1560Z" fill="#fff"/>'}
+    order = [("bg", "bg"), ("c3", "dyn"), ("quilt", "front"), ("c2f", "dyn"), ("c2", "dyn"), ("c2h", "dyn"),
+             ("c1f", "dyn"), ("c1", "dyn"), ("table", "front"), ("c1h", "dyn"), ("fx", "dyn"), ("flame", "emissive")]
+    dawn = st.get("dawn")
+
+    def rig(M, slot_pos):
+        key = dict(pos=HM.LAMP, col=(1.05, 0.70, 0.36), gain=1.3, r=520, floor=0.06 if not dawn else 0.12, cone=None)
+        rims = _resolve_rims(_rims(None, (-1.0, 0.0)), HM.LAMP, slot_pos)
+        cool = [dict(mask=M["door"], col=(0.20, 0.30, 0.42) if dawn else (0.05, 0.08, 0.12), blur=120, gain=1.4)]
+        return LT.Rig(key, amb=(0.16, 0.18, 0.26) if not dawn else (0.26, 0.32, 0.42), cool=cool, accent=[],
+                      shadow=dict(scale=1.5, casters=["c1", "c1f", "c2", "c2f", "c3"], halo=0.3, strength=0.9,
+                                  drop={"c1h": (-6, 12, 0.45, 6), "fx": (-6, 10, 0.4, 4)}),
+                      outside_gain=1.0, motes=30, rims=rims, haze=0.05,
+                      layer_gain={"table": {"key": 1.0}})
+    return SetSpec("home", layers, masks, order, rig, HM.LAMP,
+                   glows=[dict(pos=HM.LAMP, col=(1.0, 0.72, 0.38), core=14, mid=70, far=320, gains=(1.3, 0.3, 0.12))])
+
+
+# ================================================================== DEPOT: Shinde's office, morning
+def depot(st=None):
+    st = dict(st or {})
+    layers = {"bg": HM.depot_bg(st), "desk": HM.depot_desk(st)}
+    x0, y0, x1, y1 = HM.WIN_D
+    masks = {"_glass": f'<path d="M{x0},{y0} L{x1},{y0} L{x1},{y1} L{x0},{y1}Z" fill="#fff"/>', "_story": None}
+    order = [("bg", "bg"), ("c1f", "dyn"), ("c1", "dyn"), ("c2f", "dyn"), ("c2", "dyn"), ("c3", "dyn"), ("desk", "front"),
+             ("c1h", "dyn"), ("c2h", "dyn"), ("fx", "dyn")]
+
+    def rig(M, slot_pos):
+        key = dict(pos=HM.DEPOT_KEY, col=(1.0, 0.92, 0.78), gain=1.1, r=900, floor=0.25, cone=None)
+        rims = _resolve_rims(_rims(None, (1.0, 0.0)), HM.DEPOT_KEY, slot_pos)
+        return LT.Rig(key, amb=(0.40, 0.42, 0.44), cool=[], accent=[],
+                      shadow=dict(scale=1.2, casters=["c1", "c1f", "c2", "c2f", "c3"], halo=0.25, strength=0.6,
+                                  drop={"c1h": (6, 12, 0.4, 6), "c2h": (6, 12, 0.4, 6), "fx": (6, 10, 0.4, 4)}),
+                      outside_gain=1.05, motes=60, rims=rims, shaft_origin=(-300, -200), haze=0.04)
+    return SetSpec("depot", layers, masks, order, rig, HM.DEPOT_KEY)
+
+
+# ================================================================== INSERT: paper and object close-ups
+def insert(st=None):
+    st = dict(st or {})
+    obj = st.get("obj")
+    layers = {"bg": INS.surface(st)}
+    if obj:
+        layers["obj"] = INS.OBJECTS[obj](st)
+    masks = {"_glass": None, "_story": st.get("story_svg")}
+    order = [("bg", "bg"), ("c1f", "dyn"), ("obj", "mid"), ("c1", "dyn"), ("c1h", "dyn"), ("fx", "dyn")]
+    road_ = st.get("surface") == "road"
+    kp = (540, 2300) if road_ else tuple(st.get("key", INS.KEY))
+
+    def rig(M, slot_pos):
+        warm = (1.0, 0.93, 0.8) if road_ else (1.02, 0.76, 0.46)
+        key = dict(pos=kp, col=warm, gain=st.get("gain", 1.15), r=1400 if road_ else 900, floor=0.12, cone=None)
+        return LT.Rig(key, amb=(0.30, 0.32, 0.40), cool=[], accent=[],
+                      shadow=dict(scale=1.03, casters=["c1", "c1f", "fx"], halo=0.35, strength=0.8,
+                                  drop={"c1h": (12, 22, 0.5, 10), "fx": (10, 18, 0.5, 8)}),
+                      outside_gain=1.0, motes=20, haze=0.0,
+                      layer_gain={"obj": {"key": 1.0, "amb": 1.1}})
+    return SetSpec("insert", layers, masks, order, rig, kp)
+
+
+REGISTRY = {"cab": cab, "aisle": aisle, "seat": seat, "road": road, "ghat": ghat, "home": home, "depot": depot,
+            "insert": insert}

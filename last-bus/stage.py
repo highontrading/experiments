@@ -6,7 +6,7 @@
 """
 import hashlib
 import numpy as np
-from raster import rasterize
+from raster import rasterize, rasterize_mem
 import light as LT
 
 
@@ -46,13 +46,27 @@ class Stage:
                         gains=g.get("gains", (1.2, 0.22, 0.05)), mask=mask)
             adds.append(z)
         self.S.prepare(adds)
+        self.S.slim()
 
     def frame(self, dyn_svgs, flicker=1.0, story_shift=(0, 0), story_gain=1.0, extra_add=None, tag=""):
         dyn = {}
+        glow = None
         for name, svg in dyn_svgs.items():
-            if svg:
-                dyn[name] = _ras(svg, f"dyn_{name}")
-        return self.S.frame(dyn, flicker=flicker, story_shift=story_shift, story_gain=story_gain, extra_add=extra_add)
+            if svg and name == "glow":
+                glow = rasterize_mem(svg)
+            elif svg:
+                dyn[name] = rasterize_mem(svg)
+        img = self.S.frame(dyn, flicker=flicker, story_shift=story_shift, story_gain=story_gain, extra_add=extra_add)
+        if glow is not None:      # emissive dynamic shapes (lit windows, headlights, torch): added light + a soft halo
+            a = glow[..., 3:4]
+            em = glow[..., :3] * a
+            small = em[::4, ::4]
+            halo = LT.gblur(small, 10) * 0.9 + LT.gblur(small, 40) * 0.6
+            from PIL import Image as _I
+            hh, ww = img.shape[:2]
+            halo = np.stack([np.asarray(_I.fromarray(halo[..., c]).resize((ww, hh), _I.BILINEAR)) for c in range(3)], 2)
+            img = img * (1 - a) + em * 1.25 + halo
+        return img
 
     @staticmethod
     def finish(img2x, cam=(1.0, 540, 960), grain_seed=0, cap=None):

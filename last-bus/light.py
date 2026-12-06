@@ -343,6 +343,15 @@ class Static:
             elif kind == "dyn":
                 self.post.append((name, "dyn", None))
 
+    def slim(self):
+        """drop everything the per-frame path does not need (a Static holds ~40 full-res arrays while preparing)"""
+        for k in ("ras", "lit", "bg_alb", "bg_key", "bg_amb", "bg_rest", "outside", "haze_a", "shafts", "motes_img",
+                  "xx", "static_sh"):
+            if hasattr(self, k):
+                setattr(self, k, None)
+        import gc
+        gc.collect()
+
     def frame(self, dyn, flicker=1.0, story_shift=(0, 0), story_gain=1.0, extra_shadow=None, extra_add=None):
         """dyn: {name: RGBA 2x}. flicker scales the key light (±4%)."""
         if not hasattr(self, "base"):

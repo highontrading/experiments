@@ -20,12 +20,14 @@ def rasterize(body, name, ss=SS):
     os.makedirs(BUILD, exist_ok=True)
     doc = svg_doc(body, ss=ss)
     key = hashlib.md5(doc.encode()).hexdigest()[:10]
-    svg = os.path.join(BUILD, f"{name}.svg")
+    svg = os.path.join(BUILD, f"{name}_{os.getpid()}.svg")
     png = os.path.join(BUILD, f"{name}_{key}.png")
     if not os.path.exists(png):
         with open(svg, "w") as f:
             f.write(doc)
-        subprocess.run(["rsvg-convert", svg, "-o", png], check=True)
+        subprocess.run(["rsvg-convert", svg, "-o", png + ".tmp"], check=True)
+        os.replace(png + ".tmp", png)
+        os.remove(svg)
     im = Image.open(png).convert("RGBA")
     return np.asarray(im, np.float32) / 255.0
 
@@ -35,3 +37,12 @@ def save(img, path, size=None):
     if size:
         im = im.resize(size, Image.LANCZOS)
     im.save(path, quality=92)
+
+
+def rasterize_mem(body, ss=SS):
+    """uncached: per-frame dynamic layers (piped through rsvg-convert, nothing written to disk)"""
+    import io
+    p = subprocess.run(["rsvg-convert", "-f", "png"], input=svg_doc(body, ss=ss).encode(), capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError(p.stderr.decode()[:400])
+    return np.asarray(Image.open(io.BytesIO(p.stdout)).convert("RGBA"), np.float32) / 255.0
