@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- M01 Bold Authority: business-podcast short style. Heavy all-caps word-by-word captions (white, yellow active
+word), hard jump cuts with alternating punch-ins, flash frames, big slammed keywords, black / white / yellow / red. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --y: #FFD60A; --r: #FF3B30; --k: #0b0b0b; }
+  .cap { position: absolute; left: 0; width: 1080px; top: 1180px; text-align: center; font-family: "Montserrat-Black";
+         font-size: 94px; line-height: 1.02; letter-spacing: -1px; text-transform: uppercase; transform-origin: 540px 60px; }
+  .cap span { display: inline-block; margin: 0 12px; color: #fff; paint-order: stroke fill; -webkit-text-stroke: 14px #000;
+              text-shadow: 0 8px 0 #000, 0 14px 30px rgba(0,0,0,.55); transform-origin: 50% 70%; }
+  .cap span.on { color: var(--y); }
+  .cap span.hero { color: #000; -webkit-text-stroke: 0; text-shadow: none; background: var(--y); padding: 4px 18px 0; border-radius: 10px;
+                   box-shadow: 0 10px 0 #000, 0 16px 36px rgba(0,0,0,.5); }
+  .hook { position: absolute; left: 0; width: 1080px; top: 210px; text-align: center; }
+  .hook .l1 { font-family: "Anton-Regular"; font-size: 132px; line-height: 1; color: #fff; letter-spacing: 1px;
+              -webkit-text-stroke: 10px #000; paint-order: stroke fill; text-shadow: 0 10px 0 #000; }
+  .hook .l2 { display: inline-block; margin-top: 14px; font-family: "Anton-Regular"; font-size: 120px; line-height: 1; color: #000;
+              background: var(--y); padding: 10px 34px 6px; transform: rotate(-2deg); box-shadow: 0 12px 0 #000; }
+  .pin { position: absolute; left: 60px; top: 220px; height: 112px; background: #fff; border-radius: 22px; display: flex; align-items: center;
+         padding: 0 36px 0 24px; box-shadow: 0 12px 0 #000, 0 20px 40px rgba(0,0,0,.4); overflow: hidden; }
+  .pin .t1 { font-family: "Montserrat-Black"; font-size: 52px; color: #000; letter-spacing: -1px; line-height: 1; }
+  .pin .t2 { font-family: "Montserrat-Bold"; font-size: 24px; color: #555; letter-spacing: 3px; margin-top: 6px; }
+  .pin .ul { position: absolute; left: 0; bottom: 0; height: 12px; background: var(--y); width: 100%; transform-origin: 0 0; }
+  .phone { position: absolute; left: 770px; top: 400px; width: 230px; height: 400px; transform-origin: 50% 50%; }
+  .tag { position: absolute; font-family: "Montserrat-Black"; color: #000; background: var(--y); font-size: 36px; padding: 10px 18px 8px;
+         border-radius: 10px; box-shadow: 0 8px 0 #000; white-space: nowrap; }
+  .no { position: absolute; left: 0; width: 1080px; top: 140px; text-align: center; }
+  .no .s { font-family: "Montserrat-Black"; font-size: 86px; color: var(--y); -webkit-text-stroke: 10px #000; paint-order: stroke fill;
+           text-shadow: 0 8px 0 #000; line-height: 1; }
+  .no .b { font-family: "Anton-Regular"; font-size: 230px; line-height: .95; color: #fff; -webkit-text-stroke: 14px #000; paint-order: stroke fill;
+           text-shadow: 0 14px 0 #000; letter-spacing: 2px; }
+  .chat { position: absolute; left: 70px; top: 200px; width: 940px; background: #fff; border-radius: 34px; padding: 30px 34px 30px;
+          box-shadow: 0 14px 0 #000, 0 30px 60px rgba(0,0,0,.45); transform-origin: 50% 0; }
+  .chat .hd { display: flex; align-items: center; gap: 16px; font-family: "Montserrat-Black"; font-size: 40px; color: #111; }
+  .chat .file { margin-top: 22px; display: flex; align-items: center; gap: 18px; background: #f1f1f1; border-radius: 20px; padding: 16px 22px;
+                width: 520px; transform-origin: 0 50%; }
+  .chat .file .n { font-family: "Montserrat-Black"; font-size: 34px; color: #111; }
+  .chat .file .m { font-family: "Montserrat-Bold"; font-size: 24px; color: #777; margin-top: 2px; }
+  .chat .inp { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; border: 4px solid #111; border-radius: 26px;
+               padding: 16px 16px 16px 26px; height: 96px; }
+  .chat .typed { font-family: "Montserrat-Bold"; font-size: 38px; color: #111; white-space: nowrap; overflow: hidden; }
+  .chat .send { width: 64px; height: 64px; border-radius: 18px; background: #111; display: flex; align-items: center; justify-content: center; }
+  .pills { position: absolute; left: 0; width: 1080px; top: 190px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 18px; padding: 0 60px; }
+  .pills .p { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 999px; padding: 14px 30px 14px 16px;
+              box-shadow: 0 10px 0 #000; font-family: "Montserrat-Black"; font-size: 50px; color: #000; letter-spacing: -1px; transform-origin: 50% 50%; }
+  .pills .ck { width: 62px; height: 62px; border-radius: 50%; background: #e6e6e6; display: flex; align-items: center; justify-content: center; }
+  .badge { position: absolute; left: 0; width: 1080px; top: 230px; text-align: center; }
+  .badge .in { display: inline-block; font-family: "Anton-Regular"; font-size: 170px; line-height: 1; color: #000; background: var(--y);
+               padding: 20px 46px 10px; box-shadow: 0 16px 0 #000; transform: rotate(-3deg); }
+  .badge .sub { font-family: "Montserrat-Black"; font-size: 46px; color: #fff; margin-top: 30px; -webkit-text-stroke: 8px #000; paint-order: stroke fill;
+                text-shadow: 0 6px 0 #000; letter-spacing: 2px; }
+  .ve { position: absolute; left: 0; width: 1080px; top: 170px; text-align: center; }
+  .ve .w { font-family: "Anton-Regular"; font-size: 196px; line-height: 1; letter-spacing: 2px; color: #fff; -webkit-text-stroke: 14px #000;
+           paint-order: stroke fill; text-shadow: 0 14px 0 #000, 0 30px 60px rgba(0,0,0,.5); white-space: nowrap; }
+  .ve .w b { color: var(--y); font-weight: 400; }
+  .ve .pl { display: inline-block; margin-top: 20px; font-family: "Montserrat-Black"; font-size: 50px; color: var(--y); background: #000;
+            padding: 16px 34px 14px; border-radius: 16px; letter-spacing: 1px; transform-origin: 50% 0; }
+  .stamp { position: absolute; left: 90px; top: 250px; border: 12px solid var(--r); color: var(--r); font-family: "Anton-Regular"; font-size: 150px;
+           line-height: 1; padding: 6px 34px 0; border-radius: 18px; transform-origin: 50% 50%; background: #fff; box-shadow: 0 12px 0 #000; }
+  .stamp small { display: block; font-family: "Montserrat-Black"; font-size: 30px; letter-spacing: 8px; margin: -4px 0 12px; text-align: center; }
+  .watch { position: absolute; right: 70px; top: 330px; display: flex; align-items: center; gap: 18px; }
+  .watch .tx { font-family: "Montserrat-Black"; font-size: 46px; color: #000; background: var(--y); padding: 14px 26px 12px; border-radius: 14px;
+               box-shadow: 0 10px 0 #000; line-height: 1.05; text-align: right; }
+  .end { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .end .dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.92) 70%); }
+  .end .card { position: absolute; left: 0; top: 1060px; width: 1080px; text-align: center; }
+  .end .bar { width: 120px; height: 14px; background: var(--y); margin: 0 auto 40px; }
+  .end .t { font-family: "Anton-Regular"; font-size: 190px; line-height: 1; color: #fff; letter-spacing: 3px; }
+  .end .s { font-family: "Montserrat-Black"; font-size: 60px; color: var(--y); margin-top: 22px; letter-spacing: -.5px; }
+  .end .btn { display: inline-block; margin-top: 56px; font-family: "Montserrat-Black"; font-size: 42px; color: #000; background: var(--y);
+              padding: 26px 56px 22px; border-radius: 999px; letter-spacing: 1px; }
+  .prog { position: absolute; left: 0; top: 0; height: 12px; background: var(--y); }
+  .flash { position: absolute; inset: 0; background: #fff; }
+  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%); }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["400 100px Anton-Regular", "400 90px Montserrat-Black", "400 40px Montserrat-Bold"];
+const Y = "#FFD60A", R = "#FF3B30";
+const CUTT = S.cuts;                                   // hard cut times
+const SLAMS = [M.NOED, M.NOTL, M.VE];
+const tEnd = M.LAST + 0.05;                            // end card
+STYLE.videoFx = () => ({ filter: "contrast(1.07) saturate(1.08) brightness(1.02)" });
+STYLE.needCut = (t) => t > M.VE - 0.1 && t < M.SO;
+// impact shake on slams and cuts
+STYLE.sceneFx = (t) => {
+  let x = 0, y = 0;
+  for (const s of SLAMS.concat(CUTT)) { const d = t - s; if (d >= 0 && d < 0.4) { const a = (SLAMS.includes(s) ? 16 : 7) * Math.exp(-d * 11); x += a * Math.sin(d * 83); y += a * Math.cos(d * 61); } }
+  return { transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)` };
+};
+const ICON = {
+  pin: `<svg width="64" height="78" viewBox="0 0 64 78"><path d="M32 2C16 2 4 14 4 30c0 21 28 46 28 46s28-25 28-46C60 14 48 2 32 2z" fill="#FF3B30" stroke="#000" stroke-width="5"/><circle cx="32" cy="30" r="10" fill="#fff" stroke="#000" stroke-width="5"/></svg>`,
+  phone: `<svg width="230" height="400" viewBox="0 0 230 400"><rect x="8" y="8" width="214" height="384" rx="40" fill="rgba(0,0,0,.35)" stroke="#fff" stroke-width="10"/><rect x="80" y="26" width="70" height="16" rx="8" fill="#fff"/><circle cx="56" cy="80" r="16" fill="#FF3B30"/><text x="82" y="92" font-family="Montserrat-Black" font-size="34" fill="#fff">REC</text><rect x="40" y="320" width="150" height="10" rx="5" fill="#fff" opacity=".6"/></svg>`,
+  claude: `<svg width="52" height="52" viewBox="0 0 52 52"><g fill="#D97757">${[...Array(8)].map((_, k) => `<rect x="23" y="2" width="6" height="22" rx="3" transform="rotate(${k * 45} 26 26)"/>`).join("")}</g></svg>`,
+  film: `<svg width="70" height="70" viewBox="0 0 70 70"><rect x="4" y="10" width="62" height="50" rx="10" fill="#111"/><polygon points="28,24 48,35 28,46" fill="#FFD60A"/></svg>`,
+  send: `<svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 30V6M6 16l11-11 11 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  check: `<svg width="40" height="40" viewBox="0 0 40 40"><path d="M8 21l8 8 16-17" stroke="#000" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  arrow: `<svg width="110" height="110" viewBox="0 0 110 110"><path d="M20 20 Q90 20 88 88" stroke="#FFD60A" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M62 70l26 22 18-30" stroke="#FFD60A" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+const shake = (t, t0, a = 10) => { const d = t - t0; return d < 0 ? 0 : a * Math.exp(-d * 9) * Math.sin(d * 70); };
+
+// ---------------------------------------------------------------- captions (word by word, 1-3 words)
+const CAP = IF.appendChild($(`<div class="cap"></div>`));
+const HERO = new Set([6, 7, 22, 25, 51, 54, 56, 61]);
+const clean = (s) => s.replace(/[.,!?]/g, "").toUpperCase();
+const CH = chunks({ maxWords: 3, maxChars: 15, gap: 0.3 });
+let curChunk = -1;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.04 <= t) k = i;
+  const show = k >= 0 && t < tEnd && t < CH[k].e + 0.6 && !(t > M.NOED - 0.05 && t < M.TIMELINE + 0.65 && false);
+  if (!vis(CAP, show)) return;
+  const c = CH[k];
+  if (k !== curChunk) { CAP.innerHTML = c.words.map(w => `<span class="${HERO.has(w.i) ? "hero" : ""}">${clean(w.text)}</span>`).join(""); curChunk = k; }
+  const s = t - c.t + 0.04, sp = spring(s, 0.55, 22);
+  CAP.style.transform = `translateY(${(1 - sp) * 26}px) scale(${0.82 + 0.18 * sp})`;
+  [...CAP.children].forEach((el, j) => {
+    const w = c.words[j], on = t >= w.t - 0.03;
+    el.classList.toggle("on", on && !HERO.has(w.i));
+    const ps = t - w.t + 0.03, pop = on ? 1 + 0.1 * Math.exp(-ps * 9) * (ps > 0 ? 1 : 0) : 1;
+    el.style.opacity = on ? 1 : 0.95; el.style.transform = `scale(${pop.toFixed(3)})`;
+  });
+});
+
+// ---------------------------------------------------------------- hook 0 - 2.45
+const HOOK = IF.appendChild($(`<div class="hook"><div class="l1">THIS WHOLE EDIT</div><div class="l2">= ONE CHAT</div></div>`));
+UPD.push((t) => {
+  if (!vis(HOOK, t < 2.5)) return;
+  const a = spring(t - 0.05, 0.5, 18), b = spring(t - 0.45, 0.45, 18), out = prog(t, 2.25, 0.2);
+  HOOK.children[0].style.transform = `scale(${(0.6 + 0.4 * a).toFixed(3)})`;
+  HOOK.children[1].style.transform = `rotate(-2deg) scale(${(b).toFixed(3)})`;
+  fx(HOOK, 1 - out, 0, `translateY(${-out * 60}px)`);
+});
+
+// ---------------------------------------------------------------- location chip  (Dubai Marina)
+const PIN = IF.appendChild($(`<div class="pin">${ICON.pin}<div style="margin-left:18px"><div class="t1">DUBAI MARINA</div><div class="t2">UAE · 25.08°N 55.14°E</div></div><div class="ul"></div></div>`));
+UPD.push((t) => {
+  const t0 = M.DUBAI - 0.05, t1 = M.NOED - 0.34;
+  if (!vis(PIN, t > t0 && t < t1 + 0.25, "flex")) return;
+  const a = spring(t - t0, 0.6, 15), o = prog(t, t1, 0.22);
+  fx(PIN, 1 - o, 0, `translateX(${(-560 * (1 - a) - 300 * oCubic(o)).toFixed(1)}px) rotate(${(-3 * (1 - a)).toFixed(2)}deg)`);
+  PIN.querySelector(".ul").style.transform = `scaleX(${oCubic(prog(t, t0 + 0.3, 0.5)).toFixed(3)})`;
+  PIN.querySelector("svg").style.transform = `translateY(${(-18 * Math.abs(Math.sin(prog(t, t0 + 0.2, 0.6) * Math.PI))).toFixed(1)}px)`;
+});
+
+// ---------------------------------------------------------------- phone sticker (shooting this on my phone)
+const PH = IF.appendChild($(`<div class="phone">${ICON.phone}<div class="tag" style="left:-40px;top:330px;transform:rotate(-6deg)">SHOT ON PHONE</div></div>`));
+UPD.push((t) => {
+  const t0 = M.SHOOT, t1 = M.NOED - 0.3;
+  if (!vis(PH, t > t0 && t < t1 + 0.2)) return;
+  const a = spring(t - t0, 0.45, 16), o = prog(t, t1, 0.18);
+  fx(PH, 1 - o, 0, `rotate(${(8 - 12 * (1 - a)).toFixed(2)}deg) scale(${(a * (1 - 0.3 * o)).toFixed(3)})`);
+  PH.querySelector("circle").style.opacity = (Math.floor((t - t0) * 2.5) % 2) ? 0.25 : 1;
+});
+
+// ---------------------------------------------------------------- NO EDITOR / NO TIMELINE
+const NO = IF.appendChild($(`<div class="no"><div class="s">NO</div><div class="b">EDITOR</div></div>`));
+const TL = IF.appendChild($(`<div class="abs" style="left:190px;top:470px;width:700px;height:90px"></div>`));
+TL.innerHTML = [[0, 180, "#FFD60A"], [190, 150, "#fff"], [350, 210, "#4CD964"], [570, 130, "#5AC8FA"]].map(([x, w, c]) =>
+  `<div class="abs" style="left:${x}px;top:14px;width:${w}px;height:62px;border-radius:12px;background:${c};border:6px solid #000"></div>`).join("") +
+  `<div class="abs" style="left:300px;top:-8px;width:8px;height:106px;background:#FF3B30;border:2px solid #000"></div>`;
+UPD.push((t) => {
+  const a0 = M.NOED, a1 = M.NOTL, a2 = S.cuts[0];
+  if (!vis(NO, t > a0 - 0.05 && t < a2)) { vis(TL, false); return; }
+  const second = t >= a1 - 0.02;
+  NO.children[1].textContent = second ? "TIMELINE" : "EDITOR";
+  NO.children[1].style.fontSize = second ? "196px" : "230px";
+  const s0 = second ? a1 : a0, sp = spring(t - s0 + 0.03, 0.5, 20);
+  NO.style.transform = `scale(${(1.5 - 0.5 * sp).toFixed(3)}) translateX(${shake(t, s0, 8).toFixed(1)}px)`;
+  NO.style.opacity = clamp((t - s0 + 0.05) / 0.05) * (1 - prog(t, a2 - 0.12, 0.1));
+  vis(TL, second);
+  if (second) TL.style.transform = `scaleX(${oCubic(prog(t, a1, 0.3)).toFixed(3)})`, TL.style.opacity = NO.style.opacity;
+  // red slash drawn across the word
+  const ds = prog(t, s0 + 0.28, 0.16);
+  if (ds > 0) {
+    cf.save(); cf.globalAlpha = +NO.style.opacity; cf.lineCap = "round";
+    const y0 = second ? 420 : 470, y1 = second ? 290 : 330, x0 = 120, x1 = 960;
+    const xe = lerp(x0, x1, oCubic(ds)), ye = lerp(y0, y1, oCubic(ds));
+    cf.strokeStyle = "#000"; cf.lineWidth = 46; cf.beginPath(); cf.moveTo(x0, y0); cf.lineTo(xe, ye); cf.stroke();
+    cf.strokeStyle = R; cf.lineWidth = 30; cf.beginPath(); cf.moveTo(x0, y0); cf.lineTo(xe, ye); cf.stroke();
+    cf.restore();
+  }
+});
+
+// ---------------------------------------------------------------- chat card: raw clip -> Claude, typed request
+const CHAT = IF.appendChild($(`<div class="chat"><div class="hd">${ICON.claude}<span>Claude</span><span style="margin-left:auto;font-family:Montserrat-Bold;font-size:26px;color:#999">+ Vibe Editor</span></div>
+  <div class="file">${ICON.film}<div><div class="n">raw_clip.mov</div><div class="m">0:25 · 4K · unedited</div></div></div>
+  <div class="inp"><div class="typed"></div><div class="send">${ICON.send}</div></div></div>`));
+const REQ = "cut it, caption it, make it hit";
+UPD.push((t) => {
+  const t0 = M.GIVE - 0.1, t1 = S.cuts[1] - 0.05;
+  if (!vis(CHAT, t > t0 && t < t1 + 0.25)) return;
+  const a = spring(t - t0, 0.62, 14), o = prog(t, t1 - 0.05, 0.22);
+  fx(CHAT, 1 - o, 0, `translateY(${((1 - a) * -260 - 120 * iCubic(o)).toFixed(1)}px) scale(${(0.9 + 0.1 * a).toFixed(3)})`);
+  const fa = spring(t - M.RAW, 0.5, 16);
+  CHAT.querySelector(".file").style.transform = `scale(${fa.toFixed(3)})`;
+  CHAT.querySelector(".file").style.opacity = t > M.RAW ? 1 : 0;
+  const n = Math.floor(clamp((t - M.TELL) / 0.95) * REQ.length);
+  const cursor = (Math.floor(t * 3) % 2 === 0) ? "|" : "";
+  CHAT.querySelector(".typed").textContent = t < M.TELL ? "Describe your edit…" : REQ.slice(0, n) + cursor;
+  CHAT.querySelector(".typed").style.color = t < M.TELL ? "#aaa" : "#111";
+  const sd = t - (M.WANT + 0.25); CHAT.querySelector(".send").style.background = sd > 0 ? Y : "#111";
+  CHAT.querySelector(".send").style.transform = `scale(${(1 + (sd > 0 ? 0.25 * Math.exp(-sd * 8) : 0)).toFixed(3)})`;
+});
+
+// ---------------------------------------------------------------- the list: cuts, captions, zooms, music, color grade
+const LIST = [["CUTS", "CUTS"], ["CAPTIONS", "CAPS"], ["ZOOMS", "ZOOMS"], ["MUSIC", "MUSIC"], ["COLOR GRADE", "COLOR"]];
+const PILLS = IF.appendChild($(`<div class="pills">${LIST.map(([w]) => `<div class="p"><div class="ck"></div>${w}</div>`).join("")}</div>`));
+const BADGE = IF.appendChild($(`<div class="badge"><div class="in">ALL OF IT</div><div class="sub">JUST BY CHATTING</div></div>`));
+UPD.push((t) => {
+  const tA = M.ALL, t1 = S.cuts[2];
+  if (vis(PILLS, t > M.CUTS - 0.05 && t < tA + 0.25, "flex")) {
+    const o = prog(t, tA - 0.06, 0.12);
+    [...PILLS.children].forEach((p, k) => {
+      const tk = M[LIST[k][1]], s = t - tk + 0.04;
+      const sp = spring(s, 0.45, 18);
+      p.style.visibility = s > 0 ? "visible" : "hidden";
+      p.style.transform = `scale(${(sp * (1 - 0.6 * iCubic(o))).toFixed(3)}) translateY(${(o * 120).toFixed(1)}px)`;
+      p.style.opacity = 1 - o;
+      const on = s > 0.22, ck = p.firstElementChild;
+      ck.style.background = on ? Y : "#e6e6e6"; ck.innerHTML = on ? ICON.check : "";
+      ck.style.transform = `scale(${(on ? 1 + 0.3 * Math.exp(-(s - 0.22) * 10) : 1).toFixed(3)})`;
+      p.style.background = (s > 0 && s < 0.12) ? Y : "#fff";
+    });
+  }
+  if (vis(BADGE, t > tA - 0.03 && t < t1)) {
+    const a = spring(t - tA + 0.03, 0.42, 17), b = spring(t - M.CHAT + 0.05, 0.6, 16), o = prog(t, t1 - 0.14, 0.12);
+    BADGE.firstElementChild.style.transform = `rotate(-3deg) scale(${(1.6 - 0.6 * a).toFixed(3)})`;
+    BADGE.lastElementChild.style.opacity = clamp(b); BADGE.lastElementChild.style.transform = `translateY(${((1 - b) * 30).toFixed(1)}px)`;
+    BADGE.style.opacity = clamp((t - tA + 0.03) / 0.05) * (1 - o);
+  }
+});
+
+// ---------------------------------------------------------------- VIBE EDITOR (behind-head depth) + plugin pill
+const VE = IF.appendChild($(`<div class="ve"><div class="w">VIBE <b>EDITOR</b></div><div class="pl">A PLUGIN FOR CLAUDE</div></div>`));
+UPD.push((t) => {
+  const t0 = M.VE, t1 = M.SO;
+  if (!vis(VE, t > t0 - 0.06 && t < t1 + 0.2)) return;
+  const a = spring(t - t0 + 0.06, 0.45, 18), o = prog(t, t1 - 0.05, 0.2);
+  VE.firstElementChild.style.transform = `scale(${(1.7 - 0.7 * a).toFixed(3)}) translateX(${shake(t, t0, 10).toFixed(1)}px)`;
+  const p = spring(t - M.PLUGIN, 0.5, 15);
+  VE.lastElementChild.style.transform = `scaleY(${p.toFixed(3)})`; VE.lastElementChild.style.opacity = t > M.PLUGIN ? 1 : 0;
+  // "Claude" word flashes yellow -> orange accent as he says it
+  VE.lastElementChild.style.color = (t > M.CL2 && t < M.CL2 + 0.5) ? "#fff" : Y;
+  fx(VE, clamp((t - t0 + 0.06) / 0.05) * (1 - o), 0);
+});
+
+// ---------------------------------------------------------------- RAW stamp + WATCH arrow
+const ST_ = IF.appendChild($(`<div class="stamp"><small>THIS IS THE</small>RAW</div>`));
+const WT = IF.appendChild($(`<div class="watch"><div class="tx">WATCH WHAT<br>IT TURNS INTO</div>${ICON.arrow}</div>`));
+UPD.push((t) => {
+  const t0 = M.RAWW - 0.05;
+  if (vis(ST_, t > t0 && t < tEnd + 0.1)) {
+    const s = t - t0, a = s < 0.12 ? lerp(2.2, 1, oCubic(s / 0.12)) : 1 + 0.04 * Math.exp(-(s - 0.12) * 8);
+    fx(ST_, clamp(s / 0.06) * (1 - prog(t, tEnd - 0.1, 0.2)), 0, `rotate(-9deg) scale(${a.toFixed(3)})`);
+  }
+  if (vis(WT, t > M.WATCH && t < tEnd + 0.1, "flex")) {
+    const a = spring(t - M.WATCH, 0.55, 15);
+    fx(WT, 1 - prog(t, tEnd - 0.1, 0.2), 0, `translateX(${((1 - a) * 500).toFixed(1)}px) translateY(${(6 * Math.sin((t - M.WATCH) * 9)).toFixed(1)}px)`);
+  }
+});
+
+// ---------------------------------------------------------------- end card
+const END = TOP.appendChild($(`<div class="end"><div class="dim"></div><div class="card"><div class="bar"></div><div class="t">VIBE EDITOR</div>
+  <div class="s">a plugin for Claude</div><div class="btn">EDIT YOUR REELS BY CHATTING</div></div></div>`));
+UPD.push((t) => {
+  if (!vis(END, t > tEnd)) return;
+  const s = t - tEnd;
+  END.firstElementChild.style.opacity = oCubic(clamp(s / 0.35));
+  const c = END.lastElementChild, k = c.children;
+  k[0].style.transform = `scaleX(${oExpo(clamp(s / 0.4)).toFixed(3)})`;
+  k[1].style.transform = `translateY(${((1 - spring(s - 0.05, 0.6, 14)) * 120).toFixed(1)}px)`; k[1].style.opacity = clamp((s - 0.05) / 0.12);
+  k[2].style.opacity = clamp((s - 0.3) / 0.2); k[2].style.transform = `translateY(${((1 - oCubic(clamp((s - 0.3) / 0.35))) * 30).toFixed(1)}px)`;
+  const b = spring(s - 0.55, 0.5, 14);
+  k[3].style.transform = `scale(${b.toFixed(3)})`;
+  k[3].style.boxShadow = `0 0 0 ${(14 * (0.5 + 0.5 * Math.sin(s * 6))).toFixed(1)}px rgba(255,214,10,.25)`;
+});
+
+// ---------------------------------------------------------------- frame chrome: vignette, progress, flash on cuts
+const VIG = TOP.insertBefore($(`<div class="vig"></div>`), TOP.firstChild);
+const PROG = TOP.appendChild($(`<div class="prog"></div>`));
+const FL = TOP.appendChild($(`<div class="flash"></div>`));
+UPD.push((t) => {
+  PROG.style.width = (1080 * clamp(t / tEnd)).toFixed(1) + "px"; PROG.style.opacity = t > tEnd ? 0 : 1;
+  let f = 0;
+  for (const c of CUTT) { const d = t - c; if (d >= -0.01 && d < 0.14) f = Math.max(f, 0.38 * (1 - d / 0.14)); }
+  for (const s of [M.NOED, M.VE]) { const d = t - s; if (d >= 0 && d < 0.1) f = Math.max(f, 0.35 * (1 - d / 0.1)); }
+  FL.style.opacity = f.toFixed(3);
+});
+</script>
+</body></html>

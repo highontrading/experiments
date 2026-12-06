@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- C01 "Side by side": raw and edited play next to each other on a dark stage. The edited tile takes over the
+whole frame for the hero moment (opts.hero = [reelStart, reelEnd], default "Vibe Editor" .. "So"), then drops back.
+texts: hook_small, hook_big, left, right, cta_title, cta_sub, cta_tag
+palette: bg, fg, accent, accent2, display (font), body (font) -->
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #st { position: absolute; inset: 0; overflow: hidden; }
+  .glow { position: absolute; width: 1400px; height: 1400px; border-radius: 50%; left: -160px; top: 260px; filter: blur(40px); }
+  .tile { position: absolute; overflow: hidden; border-radius: 30px; box-shadow: 0 40px 90px rgba(0,0,0,.6); background: #111; }
+  .tile img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .tile .edge { position: absolute; inset: 0; border-radius: 30px; border: 3px solid rgba(255,255,255,.14); pointer-events: none; }
+  .lab { position: absolute; font-size: 34px; letter-spacing: 5px; padding: 14px 26px 11px; border-radius: 999px; white-space: nowrap; }
+  .hs { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 54px; letter-spacing: 1px; }
+  .hb { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 190px; line-height: 1; letter-spacing: 2px; }
+  .bar { position: absolute; height: 10px; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.12); }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; }
+  .tk { position: absolute; top: -8px; width: 6px; height: 26px; border-radius: 3px; }
+  .cta { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .cap { position: absolute; left: 60px; width: 960px; text-align: center; font-size: 46px; line-height: 1.15; }
+</style></head>
+<body><div id="st"></div>
+<script src="../lib/cmp.js"></script>
+<script>
+const BG = P.bg || "#0a0a0a", FG = P.fg || "#fff", AC = P.accent || "#FFD60A", AC2 = P.accent2 || "#FF3B30";
+const DF = P.display || "Anton-Regular", BF = P.body || "Montserrat-Black";
+window.FONTS = [`400 100px ${DF}`, `400 40px ${BF}`];
+const M = C.M, ST = $id("st");
+ST.style.background = BG;
+const hero = (C.opts && C.opts.hero) || [M.VE - 0.25, M.SO - 0.1];
+const GLOW = ST.appendChild($(`<div class="glow" style="background:radial-gradient(circle, ${AC}26 0%, ${AC}00 60%)"></div>`));
+const HS = ST.appendChild($(`<div class="hs" style="font-family:${BF};color:${FG};opacity:.75">${X.hook_small || "Same clip."}</div>`));
+const HB = ST.appendChild($(`<div class="hb" style="font-family:${DF};color:${AC}">${X.hook_big || "ONE PROMPT."}</div>`));
+const mk = (lab, col, txt) => {
+  const t = ST.appendChild($(`<div class="tile"><img><div class="edge"></div></div>`));
+  const l = ST.appendChild($(`<div class="lab" style="font-family:${BF};background:${col};color:${txt}">${lab}</div>`));
+  return [t, t.querySelector("img"), l];
+};
+const [TR, IR, LR] = mk(X.left || "RAW", "rgba(255,255,255,.14)", FG);
+const [TE, IE, LE] = mk(X.right || "EDITED", AC, "#000");
+const BR = ST.appendChild($(`<div class="bar"><i style="background:rgba(255,255,255,.5)"></i></div>`));
+const BE = ST.appendChild($(`<div class="bar"><i style="background:${AC}"></i></div>`));
+(C.beats || []).forEach(b => BE.appendChild($(`<div class="tk" style="left:${(b / D * 100).toFixed(2)}%;background:${FG}"></div>`)));
+BE.style.overflow = "visible";
+const CAP = ST.appendChild($(`<div class="cap" style="font-family:${BF};color:${FG}"></div>`));
+const PR = ST.appendChild($(`<div style="position:absolute;left:90px;width:900px;height:118px;border-radius:999px;border:3px solid ${FG}33;background:${FG}0d;display:flex;align-items:center;padding:0 22px 0 40px;gap:22px">
+  <div style="font-family:${BF};font-size:26px;letter-spacing:4px;color:${AC}">PROMPT</div><div class="pt" style="font-family:${BF};font-size:34px;color:${FG};white-space:nowrap;overflow:hidden;flex:1"></div>
+  <div style="width:76px;height:76px;border-radius:50%;background:${AC};display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 30V6M6 16l11-11 11 11" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`));
+const PRT = X.prompt || "cut it, caption it, make it hit";
+const CTA = ST.appendChild($(`<div class="cta"><div style="width:110px;height:12px;margin:0 auto 46px;background:${AC}"></div>
+  <div style="font-family:${DF};font-size:200px;line-height:1;color:${FG};letter-spacing:2px">${X.cta_title || "Vibe Editor"}</div>
+  <div style="font-family:${BF};font-size:62px;color:${AC};margin-top:24px">${X.cta_sub || "a plugin for Claude"}</div>
+  <div style="display:inline-block;margin-top:60px;font-family:${BF};font-size:36px;letter-spacing:4px;color:${FG};border:3px solid ${FG}55;border-radius:999px;padding:20px 44px 16px">${(X.cta_tag || "edit by chatting").toUpperCase()}</div></div>`));
+const words = C.words;
+// tile geometry: side by side (w 500 x 889) <-> edited full frame
+const SIDE = { r: [26, 540, 502, 892], e: [552, 540, 502, 892] };
+function place(el, [x, y, w, h], r = 30) { el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.height = h + "px"; el.style.borderRadius = r + "px"; }
+
+window.renderAt = async (t) => {
+  const r = reelT(t), inMain = t >= I && t < I + D;
+  // ---- intro: hook words, tiles rise in
+  const ia = oCubic(prog(t, 0.1, 0.5)), ib = spring(t - 0.45, 0.55, 14), it = ioCubic(prog(t, I - 0.75, 0.75));
+  HS.style.top = lerp(640, 150, it) + "px"; HS.style.opacity = ia * (1 - prog(t, I + D - 0.3, 0.3));
+  HB.style.top = lerp(720, 226, it) + "px"; HB.style.fontSize = lerp(190, 150, it) + "px";
+  HB.style.transform = `scale(${(0.6 + 0.4 * ib).toFixed(3)})`; HB.style.opacity = clamp(ib * 1.4) * (1 - prog(t, I + D - 0.3, 0.3));
+  // ---- tiles
+  const enter = ioQuint(prog(t, I - 0.8, 0.8)), leave = ioCubic(prog(t, I + D - 0.05, 0.55));
+  const hIn = ioQuint(prog(r, hero[0], 0.45)) * (inMain ? 1 : 0), hOut = ioQuint(prog(r, hero[1], 0.45));
+  const H = hIn * (1 - hOut);
+  const yOff = (1 - enter) * 1500 + leave * 1500;
+  const e0 = SIDE.e, eF = [0, 0, 1080, 1920];
+  const eg = e0.map((v, k) => lerp(v, eF[k], H));
+  place(TE, [eg[0], eg[1] + yOff, eg[2], eg[3]], lerp(30, 0, H));
+  place(TR, [SIDE.r[0] - H * 600, SIDE.r[1] + (1 - enter) * 1500 + leave * 1500, SIDE.r[2], SIDE.r[3]]);
+  TR.style.opacity = 1 - H;
+  TE.style.zIndex = 5; TE.querySelector(".edge").style.opacity = 1 - H;
+  place(LR, [SIDE.r[0] + 24, SIDE.r[1] - 76 + yOff * 1.1, 0, 0].map(Math.round)); LR.style.width = LR.style.height = "auto";
+  place(LE, [SIDE.e[0] + 24, SIDE.e[1] - 76 + yOff * 1.1, 0, 0].map(Math.round)); LE.style.width = LE.style.height = "auto";
+  LR.style.opacity = LE.style.opacity = (1 - H) * enter * (1 - leave);
+  // ---- progress bars under each tile
+  const by = SIDE.r[1] + SIDE.r[3] + 40 + yOff;
+  place(BR, [SIDE.r[0] + 10, by, SIDE.r[2] - 20, 10], 6); place(BE, [SIDE.e[0] + 10, by, SIDE.e[2] - 20, 10], 6);
+  BR.firstElementChild.style.width = BE.firstElementChild.style.width = (100 * r / D).toFixed(2) + "%";
+  BR.style.opacity = BE.style.opacity = (1 - H) * enter * (1 - leave);
+  [...BE.querySelectorAll(".tk")].forEach((k, j) => { const d = r - C.beats[j]; k.style.background = d >= 0 ? AC : FG; k.style.transform = `scaleY(${(1 + (d >= 0 && d < 0.3 ? 0.7 * (1 - d / 0.3) : 0)).toFixed(2)})`; });
+  // ---- the line being said (under the tiles)
+  let k = -1; for (let i = 0; i < words.length; i++) if (words[i].t <= r + 0.02) k = i;
+  const line = k < 0 ? [] : words.filter(w => w.t <= r + 0.02 && w.t > r - 1.6).slice(-5);
+  CAP.textContent = inMain ? line.map(w => w.text).join(" ") : "";
+  CAP.style.top = (by + 60) + "px"; CAP.style.opacity = (1 - H) * 0.85;
+  // ---- prompt bar (typed during the intro, sits under the tiles)
+  PR.style.top = (by + 170) + "px"; PR.style.opacity = (1 - H) * oCubic(prog(t, 0.3, 0.4)) * (1 - leave);
+  const n = Math.floor(clamp((t - I + 0.3) / 1.0) * PRT.length);
+  PR.querySelector(".pt").textContent = PRT.slice(0, n) + (t < I + 0.8 && Math.floor(t * 3) % 2 === 0 ? "|" : "");
+  PR.style.transform = `scale(${(1 + (t > I + 0.75 && t < I + 1.1 ? 0.03 * Math.sin((t - I - 0.75) / 0.35 * Math.PI) : 0)).toFixed(3)})`;
+  // ---- glow drift
+  GLOW.style.transform = `translate(${(80 * Math.sin(t * 0.5)).toFixed(1)}px, ${(60 * Math.cos(t * 0.4)).toFixed(1)}px)`;
+  // ---- outro CTA
+  const o = t - (I + D + 0.15);
+  CTA.style.top = "690px"; CTA.style.opacity = clamp(o / 0.3);
+  CTA.style.transform = `translateY(${((1 - spring(o, 0.6, 12)) * 90).toFixed(1)}px)`;
+  await Promise.all([setVideo(IR, "raw", r), setVideo(IE, "ed", r)]);
+  await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+};
+</script></body></html>

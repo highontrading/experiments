@@ -1,0 +1,32 @@
+{
+  "name": "Bold Authority",
+  "job": "man",
+  "cuts": "hard",
+  "tail": 2.0,
+  "focus": [540, 800],
+  "camera": [[0, 1.06], ["NOED-0.03", 1.12], ["NOED", 1.30], ["NOTL-0.03", 1.30], ["NOTL", 1.14], [8.10, 1.18], [8.14, 1.04],
+             ["CLAUDE-0.03", 1.08], ["CLAUDE", 1.2], [12.88, 1.22], [12.92, 1.08],
+             ["CUTS-0.03", 1.08], ["CUTS", 1.24], ["CAPS-0.03", 1.24], ["CAPS", 1.12], ["ZOOMS-0.03", 1.12], ["ZOOMS", 1.32],
+             ["MUSIC-0.03", 1.32], ["MUSIC", 1.14], ["COLOR-0.03", 1.14], ["COLOR", 1.26], ["ALL-0.03", 1.26], ["ALL", 1.12],
+             [18.18, 1.14], [18.22, 1.02], ["VE-0.03", 1.02], ["VE", 1.16], ["PLUGIN-0.03", 1.17], ["PLUGIN", 1.08],
+             ["SO-0.03", 1.1], ["SO", 1.0], ["WATCH", 1.02], ["T", 1.1]],
+  "beats": ["NOED", "NOTL", "CUTS", "CAPS", "ZOOMS", "MUSIC", "COLOR", "VE", "PLUGIN"],
+  "music": {"prompt": "Instrumental modern hip-hop trap beat for a motivational business short: punchy 808 bass, crisp hi-hats, hard snare, dark confident piano stab loop, 140 bpm, energetic from the first second, no vocals, no intro silence", "db": -21, "duck": 0.5},
+  "sfx": {
+    "hit": {"prompt": "single deep cinematic bass impact hit, punchy, short tail, trailer boom, no music", "dur": 1.2, "influence": 0.7},
+    "slam": {"prompt": "single hard punchy whoosh-less snare slam impact for text animation, tight, dry", "dur": 0.6, "influence": 0.7},
+    "pop": {"prompt": "single short clean UI pop, bubbly, crisp, for text appearing", "dur": 0.5, "influence": 0.7},
+    "riser": {"prompt": "short tension riser building up to a drop, cinematic, 1.5 seconds, ends abruptly", "dur": 1.6, "influence": 0.6},
+    "stamp": {"prompt": "single rubber stamp hitting paper hard, close, dry", "dur": 0.6, "influence": 0.7},
+    "scratch": {"prompt": "short vinyl record scratch, single quick scratch, dry", "dur": 0.6, "influence": 0.7},
+    "ding": {"prompt": "single bright cash register style ding, short, clean", "dur": 0.7, "influence": 0.7}
+  },
+  "room": 0.5, "wet": 0.08,
+  "compare": {
+    "template": "c01", "I": 2.2, "O": 2.8,
+    "texts": {"hook_small": "Same clip. Same phone.", "hook_big": "ONE PROMPT.", "left": "RAW", "right": "EDITED",
+              "cta_title": "Vibe Editor", "cta_sub": "a plugin for Claude", "cta_tag": "edit by chatting"},
+    "palette": {"bg": "#0a0a0a", "fg": "#ffffff", "accent": "#FFD60A", "accent2": "#FF3B30",
+                "display": "Anton-Regular", "body": "Montserrat-Black"}
+  }
+}

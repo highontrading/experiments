@@ -1,0 +1,15 @@
+@import url("fonts.css");
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: "Inter", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+/* the frame stack, bottom to top:
+   #BG (behind the video: for styles that shrink/move the video) > #vid (the footage) > #cb canvas > #IB (DOM behind
+   the person) > #CUT (the person cut-out, shown only when STYLE.needCut(t) is true) > #cf canvas > #IF (DOM in front)
+   > #TOP (frame-level overlays: borders, grain, letterbox, UI chrome) */
+#frame { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#BG, #IB, #IF, #TOP { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; }
+#vid img.v { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+#CUT { position: absolute; left: 0; top: 0; width: 540px; height: 960px; transform-origin: 0 0; display: none; }
+canvas.fx { position: absolute; left: 0; top: 0; }
+.abs { position: absolute; }

@@ -9,3 +9,7 @@ vibe-editor-showcase/v2build/
 vibe-editor-showcase/v3build/
 vibe-editor-showcase/v4build/
 vibe-editor-showcase/v5build/
+vibe-editor-showcase/studio/build/
+vibe-editor-showcase/studio/cache/man/
+vibe-editor-showcase/studio/cache/woman/
+vibe-editor-showcase/studio/cache/*.log

@@ -1,0 +1,60 @@
+/* every font in studio/fonts: family name = file name without extension (e.g. "Anton-Regular"),
+   plus Fraunces (italic 300/400/500, normal 400). System: "Inter", "Inter Display" (all weights), "JetBrains Mono". */
+@font-face { font-family: "AbrilFatface-Regular"; src: url("../fonts/AbrilFatface-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Anton-Regular"; src: url("../fonts/Anton-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Archivo-Expanded-900"; src: url("../fonts/Archivo-Expanded-900.ttf") format("truetype"); }
+@font-face { font-family: "ArchivoBlack-Regular"; src: url("../fonts/ArchivoBlack-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Bangers-Regular"; src: url("../fonts/Bangers-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Barlow-Black"; src: url("../fonts/Barlow-Black.ttf") format("truetype"); }
+@font-face { font-family: "Barlow-ExtraBold"; src: url("../fonts/Barlow-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow-SemiBold"; src: url("../fonts/Barlow-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "BarlowCondensed-Black"; src: url("../fonts/BarlowCondensed-Black.ttf") format("truetype"); }
+@font-face { font-family: "BarlowCondensed-ExtraBold"; src: url("../fonts/BarlowCondensed-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "BebasNeue-Regular"; src: url("../fonts/BebasNeue-Regular.ttf") format("truetype"); }
+@font-face { font-family: "BlackOpsOne-Regular"; src: url("../fonts/BlackOpsOne-Regular.ttf") format("truetype"); }
+@font-face { font-family: "BowlbyOne-Regular"; src: url("../fonts/BowlbyOne-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Bungee-Regular"; src: url("../fonts/Bungee-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Caveat-600"; src: url("../fonts/Caveat-600.ttf") format("truetype"); }
+@font-face { font-family: "ChakraPetch-Bold"; src: url("../fonts/ChakraPetch-Bold.ttf") format("truetype"); }
+@font-face { font-family: "DMSerifDisplay-Italic"; src: url("../fonts/DMSerifDisplay-Italic.ttf") format("truetype"); }
+@font-face { font-family: "DMSerifDisplay-Regular"; src: url("../fonts/DMSerifDisplay-Regular.ttf") format("truetype"); }
+@font-face { font-family: "GloriaHallelujah"; src: url("../fonts/GloriaHallelujah.ttf") format("truetype"); }
+@font-face { font-family: "IBMPlexMono-Bold"; src: url("../fonts/IBMPlexMono-Bold.ttf") format("truetype"); }
+@font-face { font-family: "IBMPlexMono-Medium"; src: url("../fonts/IBMPlexMono-Medium.ttf") format("truetype"); }
+@font-face { font-family: "InstrumentSerif-Italic"; src: url("../fonts/InstrumentSerif-Italic.ttf") format("truetype"); }
+@font-face { font-family: "InstrumentSerif-Regular"; src: url("../fonts/InstrumentSerif-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Inter-Bold"; src: url("../fonts/Inter-Bold.otf") format("opentype"); }
+@font-face { font-family: "Inter-ExtraBold"; src: url("../fonts/Inter-ExtraBold.otf") format("opentype"); }
+@font-face { font-family: "Kalam-Bold"; src: url("../fonts/Kalam-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Kanit-Black"; src: url("../fonts/Kanit-Black.ttf") format("truetype"); }
+@font-face { font-family: "Kanit-SemiBold"; src: url("../fonts/Kanit-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "LilitaOne-Regular"; src: url("../fonts/LilitaOne-Regular.ttf") format("truetype"); }
+@font-face { font-family: "LuckiestGuy-Regular"; src: url("../fonts/LuckiestGuy-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Monoton-Regular"; src: url("../fonts/Monoton-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat-Black"; src: url("../fonts/Montserrat-Black.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat-BlackItalic"; src: url("../fonts/Montserrat-BlackItalic.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat-Bold"; src: url("../fonts/Montserrat-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Montserrat-ExtraBold"; src: url("../fonts/Montserrat-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Pacifico-Regular"; src: url("../fonts/Pacifico-Regular.ttf") format("truetype"); }
+@font-face { font-family: "PermanentMarker-Regular"; src: url("../fonts/PermanentMarker-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Poppins-Black"; src: url("../fonts/Poppins-Black.ttf") format("truetype"); }
+@font-face { font-family: "Poppins-Bold"; src: url("../fonts/Poppins-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Poppins-ExtraBold"; src: url("../fonts/Poppins-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Poppins-SemiBold"; src: url("../fonts/Poppins-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "PressStart2P-Regular"; src: url("../fonts/PressStart2P-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Righteous-Regular"; src: url("../fonts/Righteous-Regular.ttf") format("truetype"); }
+@font-face { font-family: "RozhaOne-Regular"; src: url("../fonts/RozhaOne-Regular.ttf") format("truetype"); }
+@font-face { font-family: "RubikMonoOne-Regular"; src: url("../fonts/RubikMonoOne-Regular.ttf") format("truetype"); }
+@font-face { font-family: "RussoOne-Regular"; src: url("../fonts/RussoOne-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Satisfy-Regular"; src: url("../fonts/Satisfy-Regular.ttf") format("truetype"); }
+@font-face { font-family: "ShadowsIntoLight"; src: url("../fonts/ShadowsIntoLight.ttf") format("truetype"); }
+@font-face { font-family: "Shrikhand-Regular"; src: url("../fonts/Shrikhand-Regular.ttf") format("truetype"); }
+@font-face { font-family: "SpaceMono-Bold"; src: url("../fonts/SpaceMono-Bold.ttf") format("truetype"); }
+@font-face { font-family: "SpaceMono-Regular"; src: url("../fonts/SpaceMono-Regular.ttf") format("truetype"); }
+@font-face { font-family: "SpecialElite-Regular"; src: url("../fonts/SpecialElite-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Ultra-Regular"; src: url("../fonts/Ultra-Regular.ttf") format("truetype"); }
+@font-face { font-family: "VT323-Regular"; src: url("../fonts/VT323-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 300; src: url("../fonts/fraunces-latin-300-italic.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 400; src: url("../fonts/fraunces-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400; src: url("../fonts/fraunces-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 500; src: url("../fonts/fraunces-latin-500-italic.woff2") format("woff2"); }
