@@ -1,6 +1,6 @@
 # THE LAST BUS — series bible (checkpoint 0)
 
-Original horror series for vertical Shorts on **The Fear Stories**. 13 episodes, about 60 s each, English narration.
+Original horror series for vertical Shorts on **The Fear Stories**. 13 episodes, about 90 s each, English narration (language still to confirm).
 Every frame drawn in code at HERO quality (detailed cel workflow). All places, people and the bus route are invented.
 
 > *"Never stop at milestone thirteen. Not even if someone waves."*
@@ -74,15 +74,31 @@ The passengers are ordinary people, never gods, saints or holy figures.
 
 Ending: cliffhanger for each episode, quiet dread for the finale.
 
-## Episode 1 beat sheet (60 s)
+## How every 90-second episode is told
+The extra 30 seconds go to context, so a viewer who has never seen the series still follows it.
+
+| Time | Part | What the viewer gets |
+|---|---|---|
+| 0-4 s | Hook | One present-tense line inside the strangest moment of tonight's episode. |
+| 4-12 s | Recap | "Last night..." in two sentences, with the counter PASSENGER 3 OF 13. Skipped in episode 1. |
+| 12-35 s | Setup | Where Kishan is tonight, what he wants or fears, and the rule shown again on screen. |
+| 35-55 s | Build | The bus climbs the ghat, the milestone appears, the passenger boards and something small is wrong. |
+| 55-75 s | Reveal | The episode's mystery is answered clearly. One new piece of the 1979 story. |
+| 75-90 s | Cliffhanger | A new question, a beat of silence, then the comment question. |
+
+Narration runs at about 2.6 words a second (about 230 words an episode), slower than before, with silences around every scare.
+
+## Episode 1 beat sheet (90 s)
 | Time | Beat | Purpose |
 |---|---|---|
-| 0-3 s | Hook: rain, a stone milestone in the headlights, *"I was told one thing. Never stop at milestone thirteen."* | Grab |
-| 3-15 s | Kishan in uniform at Sonwadi depot; Pinu's fee notice in his pocket; bus 4417, 11:40 PM, last service. | Who, where, why he needs the job |
-| 15-25 s | Tukaram taps the painted rule in the cabin: *NEVER STOP AT MILESTONE 13*. "Not even if someone waves." | The rule, clearly |
-| 25-38 s | The ghat road, fog, the bus nearly empty. The milestone appears. A woman with a baby waving in the rain. Tukaram says "Don't." Kishan pulls the bell rope. | Rule broken |
-| 38-50 s | She boards, soaked, and pays with a coin. Kishan looks down: 1979. He looks up into the mirror. Her seat is empty. | The twist |
-| 50-60 s | Silence, then the baby crying from the empty seat. *"Every night after that, someone was waiting at milestone thirteen."* Comment question: "Would you have stopped?" | Cliffhanger and comment question |
+| 0-4 s | Hook: rain, a stone milestone in the headlights. *"I was told one thing on my first night. Never stop at milestone thirteen."* | Grab |
+| 4-16 s | Sonwadi, 1996. Kishan at home before his shift: Pinu asleep over her schoolbooks, the fee notice with the date circled, his late wife's photo. *"My daughter's school fees were due in nine days. This job was all I had."* | Who he is and what he stands to lose |
+| 16-28 s | Sonwadi depot. Shinde hands him the ticket bag and punch. Bus 4417, *11:40 PM, last service to Ghatmali*. | Where we are, the bus, the route |
+| 28-40 s | Tukaram, tea in hand, taps the rule painted in the cabin: *NEVER STOP AT MILESTONE 13*. "Not even if someone waves." Kishan laughs; Tukaram doesn't. | The rule, clearly, and that it is serious |
+| 40-52 s | The ghat road in fog. The bus is nearly empty. The gap in the crash barrier. Milestone 13 comes into the headlights, and a woman with a baby is waving in the rain. | Build |
+| 52-62 s | Tukaram: "Don't." The baby is crying. Kishan pulls the bell rope. The bus stops. | Rule broken, and why he broke it (he's a father) |
+| 62-76 s | She boards, soaked, and pays with a coin. He punches her ticket, then looks down at the coin: 1979. He looks up into the mirror. Her seat is empty. | The twist |
+| 76-90 s | Silence. Then the baby crying from the empty seat. Tukaram, not turning: "Now they know you'll stop." *"Every night after that, someone was waiting at milestone thirteen."* Comment question: "Would you have stopped?" | Cliffhanger and comment question |
 
 ## Look
 - Vintage hand-inked cel, lit like a film still, HERO tier.
