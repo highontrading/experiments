@@ -93,6 +93,8 @@ behind / in front of the person), `CUT` cut-out; hooks `STYLE.fonts needCut cutF
   "InstrumentSerif-Italic", "Fraunces" italic 300-500, "AbrilFatface-Regular", "PressStart2P-Regular",
   "IBMPlexMono-Bold", "PermanentMarker-Regular", "Bangers-Regular" ... see the file). System: "Inter" (all weights),
   "Inter Display", "JetBrains Mono". List the ones you use in `STYLE.fonts`.
+- `#scene` is not sized (zero height, default transform-origin): with `sceneFx` scale/clip, compute the transform
+  for origin = element centre-top, or clip with a negative inset (see w10-notion). Kept as-is: styles are tuned to it.
 - Look: footage grade via `STYLE.videoFx` must stay subtle and natural (no heavy colour filters, no glitch).
 
 ## sound.py

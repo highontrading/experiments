@@ -30,7 +30,7 @@ const DF = P.display || "Anton-Regular", BF = P.body || "Montserrat-Black";
 window.FONTS = [`400 100px ${DF}`, `400 40px ${BF}`];
 const M = C.M, ST = $id("st");
 ST.style.background = BG;
-const hero = (C.opts && C.opts.hero) || [M.VE - 0.25, M.SO - 0.1];
+const hero = (C.opts && C.opts.hero) || [M.VE - 0.25, (M.SO ?? M.BEFORE) - 0.1];
 const GLOW = ST.appendChild($(`<div class="glow" style="background:radial-gradient(circle, ${AC}26 0%, ${AC}00 60%)"></div>`));
 const HS = ST.appendChild($(`<div class="hs" style="font-family:${BF};color:${FG};opacity:.75">${X.hook_small || "Same clip."}</div>`));
 const HB = ST.appendChild($(`<div class="hb" style="font-family:${DF};color:${AC}">${X.hook_big || "ONE PROMPT."}</div>`));
