@@ -29,6 +29,15 @@ Theme: a black-purple fusion. All type is solid ink that runs from near-black at
 the bottom; the glass ribbon has a dark black-purple core with glowing violet rims; the orbit line, buttons,
 chat bubble and pills are black-purple too. The end card sits on light frosted glass so the dark title reads.
 
+Motion graphics layer (all black-purple): drifting violet light dust behind and in front of him; a camera frame
+(corner brackets, blinking REC that turns to RAW in the black-and-white part, running timecode, progress line);
+kinetic word-by-word captions in the quiet stretches; a location pin with typed coordinates; autofocus brackets
+locking on his face with a thirds grid; violet light sweeps over the three cuts; a Claude spark burst and a send
+pulse; an "EDITS n/5" checklist ticking on with sparkle bursts per word; a hand-drawn underline under "Vibe Editor";
+confetti on Install; a camera-data strip on the raw version; and on "watch what it turns into" a play button that
+morphs into a render bar, fills to 100% and lands on "final cut ready ✓". Each one has its own synthesised sound
+(pin drop, focus beeps, glass shimmer, ticks, rising crystal notes), still no whooshes.
+
 In both, every effect lands on the word he says:
 - "vibe editor ✦ claude editing" on a 3D ring orbiting his neck (back half dimmed and soft, front half crisp)
 - "DUBAI Marina" huge in the sky behind him (AI cut-out), then two marina photo cards with a shutter flash

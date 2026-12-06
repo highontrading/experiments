@@ -142,6 +142,24 @@ def main():
         "bw": {"t0": M["RAWV"] - 0.05, "t1": M["WATCH"] - 0.02, "tag_at": M["RAWW"]},
         "end": {"t0": M["END"], "fly": D - 0.15},
     }
+    # extra motion graphics layer (all in the black-purple theme)
+    def phrase(a, b):
+        ws = [(words[i]["text"].strip(), w(i)) for i in range(a, b + 1)]
+        return {"t0": ws[0][1], "t1": we(b), "w": ws}
+    els["mg"] = {
+        "pin": {"t0": w(3) + 0.02, "t1": M["PHONE"] - 0.12, "name": "Dubai Marina", "coords": "25.0805° N · 55.1403° E"},
+        "af": {"t0": M["PHONE"] + 0.02, "t1": M["NOED"] - 0.22},
+        "sweeps": [round(o, 3) for o in tm.offs[1:]],
+        "burst": M["CLAUDE"] + 0.02,
+        "pulse": els["prompt"]["send_at"] + 0.02,
+        "checks": {"items": els["words"]["items"], "t1": M["ALL"] + 0.02},
+        "underline": M["VE"] + 0.22,
+        "confetti": els["plugin"]["press"] + 0.04,
+        "rawstrip": {"t0": M["RAWV"] + 0.3, "t1": M["WATCH"] - 0.04, "text": "4K · ISO 400 · 1/50 · LOG · NO GRADE"},
+        "play": {"t0": M["WATCH"] + 0.04, "morph": w(64) - 0.02, "done": M["END"] - 0.28},
+        "hud": {"t0": 0.0, "t1": M["END"] - 0.1},
+        "caps": [phrase(0, 1), phrase(2, 5), phrase(8, 12), phrase(13, 14), phrase(15, 16), phrase(57, 62)],
+    }
     # windows where something sits behind him (needs his cut-out)
     cut_windows = [[0.0, M["MARINA"] - 0.05 + 0.3], [M["MARINA"] - 0.1, M["PHONE"] + 0.3],
                    [M["CUTS"] - 0.2, M["CALLED"] - 0.2], [M["VE"] - 0.1, M["RAWV"] + 0.1]]

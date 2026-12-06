@@ -290,6 +290,44 @@ def main():
         mx.add(mallet(penta(3 + j, 0), 0.6), M["WATCH"] + j * 0.08, -26, -0.5 + 0.25 * j)
     mx.add(thock(70, 40, 0.6), M["WATCH"] + 0.35, -22)
 
+    # ---- motion graphics layer
+    G = E["mg"]
+    pn = G["pin"]                                     # location pin drops, coordinates type in
+    mx.add(thock(95, 52, 0.35), pn["t0"] + 0.12, -27, 0.3)
+    mx.add(mallet(penta(2, 1), 0.5), pn["t0"] + 0.15, -29, 0.3)
+    for j in range(12):
+        mx.add(key(), pn["t0"] + 0.6 + j * 0.06, -37, 0.4)
+    af = G["af"]                                      # autofocus: soft click, then the double focus beep
+    mx.add(click(0.7), af["t0"], -33)
+    mx.add(crystal(penta(4, 2), 0.06), af["t0"] + 0.55, -28)
+    mx.add(crystal(penta(4, 2), 0.06), af["t0"] + 0.66, -28)
+    for at in G["sweeps"]:                            # light sweep: a glassy shimmer that travels left to right
+        for j in range(7):
+            mx.add(crystal(penta(4 - j % 5, 2 + (j < 3)), 0.04), at - 0.25 + j * 0.07, -36, -0.8 + 0.27 * j)
+    mx.add(felt(penta(0, 0), 1.2), G["burst"], -27)    # the Claude spark
+    for j in range(6):
+        mx.add(crystal(penta(j % 5, 2), 0.03), G["burst"] + 0.06 + j * 0.04, -35, -0.5 + 0.2 * j)
+    mx.add(mallet(penta(4, 1), 0.5), G["pulse"] + 0.05, -31, 0.6)
+    for k, (at, _) in enumerate(G["checks"]["items"]):  # checklist ticks
+        mx.add(click(0.7), at + 0.03, -31, -0.6)
+        mx.add(crystal(penta(k, 2), 0.05), at + 0.2, -31, -0.6)
+    mx.add(glide(penta(0, 1), penta(4, 1), 0.45), G["underline"], -33)
+    rc = np.random.default_rng(5)                     # confetti
+    for j in range(14):
+        mx.add(crystal(rc.uniform(2400, 6000), rc.uniform(0.012, 0.03)), G["confetti"] + rc.uniform(0, 0.8), -35, 0.4 + rc.uniform(-0.3, 0.3))
+    rs = G["rawstrip"]
+    for j in range(len(rs["text"]) // 2):
+        mx.add(key(), rs["t0"] + j * 0.6 / (len(rs["text"]) // 2), -39, 0.0)
+    pl2 = G["play"]                                   # play button, render bar, done chord
+    mx.add(thock(80, 45, 0.45), pl2["t0"], -23)
+    mx.add(mallet(penta(0, 1), 0.6), pl2["t0"] + 0.02, -26)
+    mx.add(mallet(penta(2, 1), 0.4), pl2["morph"], -30)
+    nfill = 9
+    for j in range(nfill):
+        mx.add(crystal(penta(j % 5, 1 + j // 5), 0.04), pl2["morph"] + 0.35 + j * (pl2["done"] - pl2["morph"] - 0.35) / nfill, -35, -0.6 + 0.15 * j)
+    for f in (penta(0, 2), penta(2, 2), penta(4, 2)):
+        mx.add(mallet(f, 0.7), pl2["done"], -28)
+
     # done + end card
     mx.add(mallet(penta(4, 1), 0.4), M["LAST"] + 0.06, -30, 0.5)
     e0 = E["end"]["t0"] + 0.4 if solo else E["end"]["fly"] + 0.75  # the title settles
