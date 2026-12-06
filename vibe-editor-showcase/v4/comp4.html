@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+:root { --y: #FFC629; --ink: #141414; --sans: "Inter Display", "Inter", sans-serif; --mono: "JetBrains Mono", monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: #0b0b0b; }
+#video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.grade { position: absolute; inset: 0; pointer-events: none; display: none; }
+#gA { mix-blend-mode: soft-light; background: linear-gradient(180deg, rgba(255,168,92,.46) 0%, rgba(255,196,140,.22) 40%, rgba(40,110,130,.18) 70%, rgba(20,70,95,.40) 100%); }
+#gB { mix-blend-mode: multiply; background: radial-gradient(125% 80% at 50% 40%, rgba(255,255,255,0) 58%, rgba(30,24,20,.45) 100%); }
+#grid, #boards { position: absolute; inset: 0; pointer-events: none; }
+#cut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; display: none; }
+#cutg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; display: none; mix-blend-mode: soft-light;
+  background: linear-gradient(180deg, rgba(255,168,92,.46) 0%, rgba(255,196,140,.22) 40%, rgba(40,110,130,.18) 70%, rgba(20,70,95,.40) 100%);
+  -webkit-mask-size: 1080px 1920px; mask-size: 1080px 1920px; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+
+/* split-flap tile */
+.tile { position: absolute; perspective: 700px; }
+.h { position: absolute; left: 0; width: 100%; overflow: hidden; backface-visibility: hidden; }
+.h.t { top: 0; }
+.h.b { }
+.f { position: absolute; left: 0; top: 0; background-repeat: no-repeat; display: flex; align-items: center; justify-content: center;
+  font-family: var(--sans); font-weight: 700; color: #F1EEE7; letter-spacing: 0; }
+.f.ch { background: linear-gradient(180deg, #2a2a2a 0%, #1d1d1d 49.6%, #0c0c0c 50%, #1a1a1a 51%, #121212 100%); }
+.k-paper .f.ch { background: linear-gradient(180deg, #2c2c2c 0%, #1f1f1f 49.6%, #0a0a0a 50%, #1c1c1c 51%, #141414 100%); }
+.shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.lit { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); opacity: 0; pointer-events: none; }
+
+/* boarding pass */
+#passwrap { position: absolute; left: 60px; top: 236px; width: 960px; height: 380px; overflow: hidden; display: none; }
+#slot { position: absolute; left: 50px; top: 222px; width: 980px; height: 18px; border-radius: 9px; display: none;
+  background: linear-gradient(180deg, #050505, #1a1a1a); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 8px 24px rgba(0,0,0,.5), inset 0 -2px 0 rgba(255,198,41,.55); }
+#pass { position: absolute; left: 20px; top: 0; width: 920px; height: 330px; }
+.pp { position: absolute; top: 0; height: 330px; overflow: hidden;
+  background: radial-gradient(120% 90% at 20% 0%, #FFFDF7, #F3EEE2 60%, #EAE3D3);
+  box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 4px 12px rgba(0,0,0,.25); }
+#pmain { left: 0; width: 700px; border-radius: 22px 0 0 22px; }
+#pstub { left: 700px; width: 220px; border-radius: 0 22px 22px 0; }
+#pstub::before { content: ""; position: absolute; left: 0; top: 56px; bottom: 10px; border-left: 3px dashed rgba(20,20,20,.28); }
+.band { position: absolute; left: 0; right: 0; top: 0; height: 56px; background: var(--y); display: flex; align-items: center; padding: 0 30px;
+  font: 800 22px/1 var(--sans); letter-spacing: .3em; color: #141414; }
+.lbl { position: absolute; font: 600 17px/1 var(--mono); letter-spacing: .14em; color: rgba(20,20,20,.5); }
+.val { position: absolute; font: 800 30px/1 var(--mono); color: #141414; letter-spacing: -.5px; white-space: pre; }
+.code { position: absolute; font: 900 104px/1 var(--sans); color: #141414; letter-spacing: -4px; }
+#stamp { position: absolute; left: 430px; top: 196px; padding: 10px 22px; border: 6px solid #E0362C; border-radius: 14px; color: #E0362C;
+  font: 900 46px/1 var(--sans); letter-spacing: .1em; transform-origin: 50% 50%; opacity: 0; mix-blend-mode: multiply; }
+#tearfx { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="video">
+  <div class="grade" id="gA"></div><div class="grade" id="gB"></div>
+  <div id="grid"></div>
+  <img id="cut"><div id="cutg"></div>
+  <div id="slot"></div>
+  <div id="passwrap"><div id="pass">
+    <div class="pp" id="pmain">
+      <div class="band">BOARDING PASS</div>
+      <div class="lbl" style="left:34px;top:80px">FROM</div><div class="code" style="left:30px;top:106px">PHN</div>
+      <svg style="position:absolute;left:262px;top:126px" width="130" height="64" viewBox="0 0 130 64"><path d="M4 32H112" stroke="#141414" stroke-width="3" stroke-dasharray="6 8"/>
+        <path d="M100 18 126 32 100 46" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="lbl" style="left:432px;top:80px">TO</div>
+      <div class="lbl" style="left:34px;top:236px">PASSENGER</div><div class="val" id="pname" style="left:34px;top:264px"></div>
+      <div class="lbl" style="left:432px;top:236px">SEAT</div><div class="val" style="left:432px;top:264px">4K</div>
+      <div class="lbl" style="left:540px;top:236px">BOARDS</div><div class="val" style="left:540px;top:264px">17:42</div>
+      <div id="stamp">BOARDED</div>
+    </div>
+    <div class="pp" id="pstub">
+      <div class="band" style="padding:0 0 0 26px;letter-spacing:.2em">VE 001</div>
+      <div class="lbl" style="left:26px;top:80px">GATE</div><div class="val" style="left:26px;top:106px;font-size:44px">✦</div>
+      <div class="lbl" style="left:110px;top:80px">SEAT</div><div class="val" style="left:110px;top:108px">4K</div>
+      <svg id="barcode" style="position:absolute;left:26px;top:200px" width="170" height="100"></svg>
+    </div>
+  </div></div>
+  <div id="boards"></div>
+</div>
+<script>
+const S = window.CFG, FPS = S.fps, M = S.moments;
+const $id = (i) => document.getElementById(i);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const oCubic = p => 1 - Math.pow(1 - p, 3), iCubic = p => p * p * p, oBack = p => 1 + 2.4 * Math.pow(p - 1, 3) + 1.4 * Math.pow(p - 1, 2);
+const ioCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const pad5 = (n) => String(n).padStart(5, "0");
+const COL = { w: "#F1EEE7", y: "#FFC629", r: "#FF4F3F", g: "#3EE08A", d: "#8A8A8A" };
+const GF = "contrast(1.08) saturate(1.2) brightness(1.02)";
+const imgURL = (idx) => `${S.src}/${pad5(idx)}.jpg`;
+
+// ---------------------------------------------------------------- split-flap tile
+class Flap {
+  constructor(parent, x, y, w, h, o = {}) {
+    this.x = x; this.y = y; this.w = w; this.h = h; this.o = o;
+    const el = document.createElement("div"); el.className = "tile" + (o.kind ? " k-" + o.kind : "");
+    Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", display: "none" });
+    const r = o.radius ?? 6, hh = h / 2;
+    this.H = ["t", "b", "t", "b"].map((k, i) => {
+      const d = document.createElement("div"); d.className = "h " + k;
+      d.style.height = hh + "px"; if (k === "b") d.style.top = hh + "px";
+      d.style.borderRadius = k === "t" ? `${r}px ${r}px 0 0` : `0 0 ${r}px ${r}px`;
+      if (i === 2) d.style.transformOrigin = "50% 100%";
+      if (i === 3) d.style.transformOrigin = "50% 0%";
+      const f = document.createElement("div"); f.className = "f"; f.style.width = w + "px"; f.style.height = h + "px";
+      f.style.top = k === "b" ? -hh + "px" : "0px"; f.style.fontSize = (o.font || 40) + "px"; f.style.lineHeight = h + "px";
+      d.appendChild(f);
+      const sh = document.createElement("div"); sh.className = i === 2 ? "lit" : "shade"; d.appendChild(sh);
+      el.appendChild(d); d._f = f; d._sh = sh; d._k = null;
+      return d;
+    });
+    this.H[2].style.zIndex = 3; this.H[3].style.zIndex = 3;
+    if (o.shadow) el.style.filter = o.shadow;
+    parent.appendChild(el); this.el = el; this.vis = false;
+  }
+  face(d, F) {
+    if (!F) { if (d._k !== "none") { d.style.visibility = "hidden"; d._k = "none"; } return; }
+    let k;
+    if (F.img) k = "i" + F.img.join(",") + "|" + F.g; else k = "c" + F.ch + F.co;
+    if (d._k === k) return;
+    if (d._k === "none" || d._k === null) d.style.visibility = "visible";
+    d._k = k; const f = d._f;
+    if (F.img) {
+      const [idx, s, tx, ty] = F.img;
+      f.className = "f im"; f.textContent = "";
+      f.style.backgroundImage = `url(${imgURL(idx)})`;
+      f.style.backgroundSize = `${(1080 * s).toFixed(2)}px ${(1920 * s).toFixed(2)}px`;
+      f.style.backgroundPosition = `${(tx - this.x).toFixed(2)}px ${(ty - this.y).toFixed(2)}px`;
+      f.style.filter = F.g ? GF : "none";
+    } else {
+      f.className = "f ch"; f.style.backgroundImage = ""; f.style.filter = "none";
+      f.textContent = F.ch || ""; f.style.color = COL[F.co] || COL.w;
+    }
+  }
+  hide() { if (this.vis) { this.el.style.display = "none"; this.vis = false; } }
+  show() { if (!this.vis) { this.el.style.display = "block"; this.vis = true; } }
+  still(F) {
+    if (!F) return this.hide();
+    this.show(); const [t, b, ft, fb] = this.H;
+    this.face(t, F); this.face(b, F); this.face(ft, null); this.face(fb, null);
+    t._sh.style.opacity = 0; b._sh.style.opacity = 0;
+  }
+  flip(P, Q, u) {
+    if (!P && !Q) return this.hide();
+    this.show(); const [t, b, ft, fb] = this.H;
+    this.face(t, Q); this.face(b, P);
+    if (u < 0.5) {
+      const a = u * 2;                       // top flap falls from 0 to -90deg
+      this.face(ft, P); this.face(fb, null);
+      ft.style.transform = `rotateX(${(-90 * a).toFixed(2)}deg)`;
+      ft._sh.style.opacity = (0.35 * a).toFixed(3);
+      t._sh.style.opacity = (0.5 * (1 - a)).toFixed(3); b._sh.style.opacity = 0;
+    } else {
+      const a = (u - 0.5) * 2;               // bottom flap lands from 90 to 0deg
+      this.face(ft, null); this.face(fb, Q);
+      fb.style.transform = `rotateX(${(90 * (1 - a)).toFixed(2)}deg)`;
+      fb._sh.style.opacity = (0.55 * (1 - a)).toFixed(3);
+      t._sh.style.opacity = 0; b._sh.style.opacity = (0.45 * a).toFixed(3);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- full-frame grid + waves
+const G = S.grid, TW = 1080 / G.cols, TH = 1920 / G.rows;
+const grid = [];
+for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++)
+  grid.push(new Flap($id("grid"), c * TW, r * TH, TW, TH, { font: 62, radius: 4 }));
+const W = S.waves;
+W.forEach(w => { w.dur = (w.mid + 1) * w.fd; });
+function baseGrade(t) { let g = 0; W.forEach(w => { if (t >= w.t0 && w.B.k === "live") g = w.B.g; }); return g; }
+function faceOf(spec, i, f, base) {
+  if (spec.k === "live") return { img: S.frames[f], g: spec.g };
+  if (spec.k === "freeze") return { img: S.frames[spec.f], g: spec.g || 0 };
+  if (spec.k === "wall") return { ch: "", co: "w" };
+  if (spec.k === "board") { const b = S.faces[spec.b]; return { ch: b.ch[i], co: b.co[i] }; }
+}
+function updGrid(t, f) {
+  let wi = -1; W.forEach((w, k) => { if (t >= w.t0) wi = k; });
+  const g = baseGrade(t);
+  grid.forEach((tile, i) => {
+    if (wi < 0) { tile.still(faceOf(W[0].A, i, f)); return; }
+    const w = W[wi], s = w.t0 + w.d[i];
+    const isBase = (sp) => sp.k === "live" && sp.g === g;
+    if (t < s) { if (isBase(w.A)) tile.hide(); else tile.still(faceOf(w.A, i, f)); return; }
+    if (t >= s + w.dur) { if (w.B.k === "live") tile.hide(); else tile.still(faceOf(w.B, i, f)); return; }
+    const seq = [faceOf(w.A, i, f), ...w.mids[i].map(ch => ({ ch, co: "w" })), faceOf(w.B, i, f)];
+    const x = (t - s) / w.fd, k = Math.min(seq.length - 2, Math.floor(x));
+    tile.flip(seq[k], seq[k + 1], x - k);
+  });
+  return { g, wi };
+}
+
+// ---------------------------------------------------------------- boards (header, flights, title, captions, pass code)
+const boards = S.boards.map(b => {
+  const parent = b.parent ? $id(b.parent === "pass" ? "pmain" : b.parent) : $id("boards");
+  const kind = b.kind;
+  const opts = { font: b.font, kind, radius: kind === "big" ? 12 : kind === "paper" ? 8 : 6,
+    shadow: kind === "paper" ? "drop-shadow(0 3px 4px rgba(0,0,0,.35))" : "drop-shadow(0 8px 14px rgba(0,0,0,.45))" };
+  const tiles = b.tiles.map(([r, c, ev]) => ({ ev, fl: new Flap(parent, b.x + c * (b.tw + b.gap), b.y + r * (b.th + b.rgap), b.tw, b.th, opts) }));
+  return { b, tiles };
+});
+const chF = (ch, co) => ch ? { ch, co } : null;
+function updBoards(t) {
+  boards.forEach(({ tiles }) => tiles.forEach(({ ev, fl }) => {
+    let k = -1; for (let j = 0; j < ev.length; j++) if (t >= ev[j][0]) k = j;
+    if (k < 0) return fl.hide();
+    const [t0, seq, cols, fd] = ev[k];
+    let prev = null;
+    if (k > 0) { const p = ev[k - 1]; prev = chF(p[1][p[1].length - 1], p[2][p[2].length - 1]); }
+    const x = (t - t0) / fd, n = Math.floor(x);
+    if (n >= seq.length) return fl.still(chF(seq[seq.length - 1], cols[cols.length - 1]));
+    const P = n === 0 ? prev : chF(seq[n - 1], cols[n - 1]), Q = chF(seq[n], cols[n]);
+    fl.flip(P, Q, x - n);
+    if (!prev && n === 0) fl.el.style.opacity = clamp(x * 2.5).toFixed(3); else fl.el.style.opacity = 1;
+  }));
+}
+
+// ---------------------------------------------------------------- boarding pass
+const P = S.elements.find(e => e.type === "pass");
+(() => {
+  const bc = $id("barcode"); let x = 0, k = 0, h = "";
+  while (x < 170) { const wv = 2 + ((k * 7919) % 5); if (k % 2 === 0) h += `<rect x="${x}" y="0" width="${wv}" height="100" fill="#141414"/>`; x += wv + 1; k++; }
+  bc.innerHTML = h;
+})();
+function updPass(t) {
+  const wrap = $id("passwrap"), slot = $id("slot");
+  const vis = t > P.t0 - 0.15 && t < P.t1;
+  wrap.style.display = slot.style.display = vis ? "block" : "none"; if (!vis) return;
+  // printer slot
+  const so = clamp((t - P.t0 + 0.15) / 0.15) * (1 - prog(t, P.tear_at + 0.1, 0.2));
+  slot.style.opacity = so.toFixed(3); slot.style.transform = `scaleX(${(0.6 + 0.4 * oCubic(so)).toFixed(3)})`;
+  // print: stepped feed down out of the slot
+  const pr = prog(t, P.t0, P.print), steps = 16;
+  const q = Math.floor(pr * steps) / steps + oCubic(clamp((pr * steps) % 1 / 0.45)) / steps;
+  const y = -340 * (1 - Math.min(1, q));
+  const pass = $id("pass"), main = $id("pmain"), stub = $id("pstub");
+  const tear = prog(t, P.tear_at, 0.42);
+  wrap.style.overflow = tear > 0 ? "visible" : "hidden";
+  pass.style.transform = `translateY(${y.toFixed(1)}px) rotate(${(-1.2 * (1 - pr)).toFixed(2)}deg)`;
+  const te = iCubic(tear);
+  main.style.transform = tear > 0 ? `translate(${(-60 * te).toFixed(1)}px, ${(-700 * te).toFixed(1)}px) rotate(${(-14 * te).toFixed(2)}deg)` : "none";
+  stub.style.transform = tear > 0 ? `translate(${(30 + 220 * te).toFixed(1)}px, ${(40 * Math.sin(Math.min(1, tear * 3)) + 1400 * te * te).toFixed(1)}px) rotate(${(18 * oCubic(tear)).toFixed(2)}deg)` : "none";
+  stub.style.transformOrigin = "0% 0%";
+  // passenger name, printed character by character
+  const name = "RAW_CLIP.MOV", n = Math.round(name.length * clamp((t - P.raw_at) / 0.42));
+  $id("pname").textContent = t < P.raw_at ? "—" : name.slice(0, n);
+  // stamp
+  const st = $id("stamp"), ss = t - P.stamp_at;
+  if (ss < 0) st.style.opacity = 0;
+  else { const s = 1 + 1.4 * Math.exp(-ss * 26); st.style.opacity = clamp(ss / 0.05) * 0.92; st.style.transform = `rotate(-14deg) scale(${s.toFixed(3)})`; }
+  // a little paper shake on the stamp
+  const sh = ss > 0 && ss < 0.25 ? Math.sin(ss * 90) * 6 * (1 - ss / 0.25) : 0;
+  pass.style.marginTop = sh.toFixed(2) + "px";
+}
+
+// ---------------------------------------------------------------- render
+const video = $id("video"), cut = $id("cut"), cutg = $id("cutg");
+const CW = S.cut_window;
+async function setImg(img, idx) { const src = imgURL(idx); if (img.dataset.src !== src) { img.src = src; img.dataset.src = src; await img.decode(); } }
+const preload = new Map();
+async function decodeURL(u) { if (!preload.has(u)) { const im = new Image(); im.src = u; preload.set(u, im.decode().catch(() => {})); } return preload.get(u); }
+window.renderAt = async (t) => {
+  const f = Math.min(S.N - 1, Math.max(0, Math.round(t * FPS)));
+  const [idx, s, tx, ty] = S.frames[f];
+  await setImg(video, idx);
+  video.style.transform = `matrix(${s},0,0,${s},${tx},${ty})`;
+  const g = baseGrade(t);
+  video.style.filter = g ? GF : "none";
+  $id("gA").style.display = $id("gB").style.display = g ? "block" : "none";
+  // every image a tile might show this frame must be decoded before the screenshot
+  const urls = new Set([imgURL(idx)]);
+  W.forEach(w => { [w.A, w.B].forEach(sp => { if (sp.k === "freeze" && t >= w.t0 - 0.1 && t < w.t0 + 1.5) urls.add(imgURL(S.frames[sp.f][0])); }); });
+  await Promise.all([...urls].map(decodeURL));
+  // him, in front of the flap wall
+  const cv = t >= CW[0] - 0.02 && t <= CW[1];
+  cut.style.display = cutg.style.display = cv ? "block" : "none";
+  if (cv) {
+    const u = `../v4build/cut/${pad5(idx)}.png`;
+    if (cut.dataset.src !== u) { cut.src = u; cut.dataset.src = u; await cut.decode().catch(() => {}); }
+    const m = `matrix(${s},0,0,${s},${tx},${ty})`;
+    cut.style.transform = m; cut.style.filter = g ? GF : "none";
+    cutg.style.transform = m; cutg.style.display = g ? "block" : "none";
+    cutg.style.webkitMaskImage = cutg.style.maskImage = `url(${u})`;
+  }
+  updGrid(t, f);
+  updPass(t);
+  updBoards(t);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.ready = (async () => {
+  await Promise.all(['700 60px "Inter Display"', '800 22px "Inter Display"', '900 100px "Inter Display"', '600 17px "JetBrains Mono"', '800 30px "JetBrains Mono"'].map(x => document.fonts.load(x)));
+  await document.fonts.ready;
+})();
+</script>
+</body>
+</html>

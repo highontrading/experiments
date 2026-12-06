@@ -5,11 +5,35 @@ Two raw AI-generated talking-head clips (Dubai Marina man, housing-society woman
 
 | File | What it is |
 | --- | --- |
-| `output/man-comparison.mp4` | Comparison reel: raw vs edited, pure-black stage (1080×1920, 30 fps) |
+| `output/man-comparison.mp4` | Comparison reel: raw vs edited, pure-black stage (1080×1920, 30 fps), v4 edit |
 | `output/woman-comparison.mp4` | Same layout, woman version (v3 edit) |
-| `output/man-edited-reel.mp4` | The edited reel on its own, with the final sound design |
+| `output/man-edited-reel.mp4` | The man's v4 split-flap edit on its own |
 | `output/woman-edited-reel.mp4` | The woman's v3 edit (see below) |
 | `sounds/pv-*.wav` | The premium sound kit (soft clicks, glassy pops, airy whooshes, shimmer, riser, sub thump, pad) |
+
+## v4 (man): "DEPARTURES", the split-flap edit
+
+`output/man-edited-reel.mp4` and `output/man-comparison.mp4` are now the v4 edit. The whole reel is an airport
+split-flap departures board, and every single flap is animated and heard.
+
+* **Opening:** the first frame is a full-screen departures board (DEPARTURES, 17:42 MARINA, NO EDITOR, GATE 01) that
+  flips away flap by flap into the video.
+* **Every cut is a flap wave:** the frame breaks into 264 flaps that flutter through letters and land on the next shot.
+* **Flights above his head:** MARINA WALK (on time), PHONE CAMERA (raw), EDITOR / TIMELINE (cancelled, in red).
+* **Boarding pass:** on "give this raw clip to Claude" a pass prints out of the board (PHN → CLD, passenger
+  RAW_CLIP.MOV). It is stamped BOARDED on "tell it", then torn off at the perforation.
+* **Edits as flights:** CUTS, CAPTIONS, ZOOMS, MUSIC and COLOR GRADE flap in on their words. The camera punches in on
+  "zooms", the music drops on "music", and the grade flips in tile by tile on "color grade". On "all of it" every
+  flight flips to DONE ✓.
+* **The wall:** on "Vibe Editor" Dubai flips away behind him (AI cut-out) into a giant black flap wall that spells
+  VIBE EDITOR.
+* **Raw, then final:** on "raw version" the frame flips back to raw and the music goes muffled. On "watch" it flips to
+  the finished grade, and the reel closes into a full-screen NOW BOARDING board.
+* **Captions** are split-flap tiles that flutter before landing: keywords in yellow, "no" and "raw" in red.
+* **Sound:** about 8,000 synthesized flap clacks, each on its exact frame and panned to where its flap is, plus a
+  receipt printer, rubber stamp, paper tear and a tech-house track (ElevenLabs music API) ducked under the voice.
+
+Build: `python3 v4/story4.py`, `python3 v4/assets4.py`, `python3 v4/build4.py`.
 
 ## v3 (woman): "the video does what she says"
 
@@ -33,7 +57,6 @@ It is a single story told in five acts, and every edit happens on the exact word
 
 Build: `python3 v2/prep.py woman`, `python3 v3/story3.py`, `python3 v3/assets3.py` (outlines, cut-outs, b-roll, waveform),
 then `python3 v3/build3.py`. The music (`v3build/music_raw.mp3`, not committed) was generated with the ElevenLabs music API.
-The man's reels are still v2.
 
 ## v2: the glass edit
 
