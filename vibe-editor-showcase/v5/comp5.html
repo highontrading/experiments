@@ -134,7 +134,8 @@ const UPD = [];
 // ================================================================ world camera: pull out of the program monitor, fly back in at the end
 const BOX = [520, 429, 450]; // program video box on screen at rest
 function worldAt(t) {
-  const p = ioQuint(prog(t, 0.08, 1.3)), q = ioQuint(prog(t, EL.end.fly, 1.05));
+  // solo: just the edited reel, the program monitor fills the screen the whole time
+  const p = S.solo ? 0 : ioQuint(prog(t, 0.08, 1.3)), q = ioQuint(prog(t, EL.end.fly, 1.05));
   const k = (1 - p) + q * p;  // 1 = monitor fills the screen
   const w = lerp(BOX[2], 1080, k), x = lerp(BOX[0], 0, k), y = lerp(BOX[1], 0, k);
   const s = w / BOX[2];

@@ -7,20 +7,25 @@ Two raw AI-generated talking-head clips (Dubai Marina man, housing-society woman
 | --- | --- |
 | `output/man-comparison.mp4` | Comparison reel: raw vs edited, pure-black stage (1080×1920, 30 fps), v4 edit |
 | `output/woman-comparison.mp4` | Same layout, woman version (v3 edit) |
-| `output/man-studio-reel.mp4` | The man's v5 "Vibe Editor studio" edit (newest, see below) |
+| `output/man-v5-edited-reel.mp4` | The man's v5 edit on its own, full-screen (newest, see below) |
+| `output/man-studio-reel.mp4` | The same v5 edit shown inside an editing-studio window (not needed, kept for reference) |
 | `output/man-edited-reel.mp4` | The man's v4 split-flap edit on its own |
 | `output/woman-edited-reel.mp4` | The woman's v3 edit (see below) |
 | `sounds/pv-*.wav` | The premium sound kit (soft clicks, glassy pops, airy whooshes, shimmer, riser, sub thump, pad) |
 
-## v5 (man): "Vibe Editor studio", the edit that shows itself being made
+## v5 (man): the edited reel
 
-`output/man-studio-reel.mp4` (26.7 s, 1080×1920, 30 fps, −14 LUFS). The reel opens full-screen on him, then the
+`output/man-v5-edited-reel.mp4` (26.7 s, 1080×1920, 30 fps, −14 LUFS) is the edit on its own, full-screen the
+whole time, with no app window, timeline or before/after. Its sound drops the studio-only cues (timeline clicks,
+log typing, the pull-out). `python3 v5/build5.py` builds it; `--studio` builds the studio version below.
+
+`output/man-studio-reel.mp4` is the same edit shown inside an editing app. That reel opens full-screen on him, then the
 camera pulls back to reveal a live editing app: a hater's comment on top ("AI can't edit a talking-head reel."),
 Claude's agent log ticking through 15 steps, the raw SOURCE in black and white, the PROGRAM monitor playing the
 edit, and a nine-track timeline that Claude's cursors fill clip by clip while the playhead runs. At the end the
 camera flies back into the program monitor for the end card.
 
-Inside the program monitor, every effect lands on the word he says:
+In both, every effect lands on the word he says:
 - "vibe editor ✦ claude editing" on a 3D ring orbiting his neck (back half dimmed and soft, front half crisp)
 - "DUBAI Marina" huge in the sky behind him (AI cut-out), then two marina photo cards with a shutter flash
 - editor / timeline toggles switching off, then a Claude prompt that types, attaches raw.mp4 and sends

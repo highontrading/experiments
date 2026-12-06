@@ -167,26 +167,33 @@ class Mix:
 
 def main():
     out = sys.argv[1]
+    solo = "--solo" in sys.argv  # just the edited reel: no studio, timeline or camera pull-out sounds
     S = json.load(open(os.path.join(WS, "v5build", "story.json")))
     M, E, T = S["moments"], S["els"], S["T"]
     mx = Mix(T)
     n = int(T * SR)
 
-    # pull-out from the monitor, fly back in at the end
-    mx.add(servo(1.3, up=False), 0.1, -31)
-    mx.add(thock(90, 55, 0.4), 1.36, -27)
-    mx.add(servo(1.0, up=True), E["end"]["fly"], -31)
+    if not solo:
+        # pull-out from the monitor, fly back in at the end
+        mx.add(servo(1.3, up=False), 0.1, -31)
+        mx.add(thock(90, 55, 0.4), 1.36, -27)
+        mx.add(servo(1.0, up=True), E["end"]["fly"], -31)
 
-    # Claude building the timeline: a mallet note per clip snap, a click per cursor grab
-    for k, c in enumerate(S["clips"]):
-        pan = ((c["t0"] / S["tl_end"]) - 0.5) * 0.9
-        mx.add(click(), c["at"] - 0.02, -33, pan)
-        mx.add(mallet(penta([0, 2, 4, 3, 1, 3, 2, 4][k % 8], 1)), c["at"] + 0.28, -25, pan)
-    for kk in S["camkeys"]:
-        mx.add(crystal(penta(4, 2), 0.04), max(0.5, kk - 1.2), -34, 0.3)
-    for at, tg, tx in S["log"]:
-        for j in range(3):
-            mx.add(key(), at + j * 0.07, -36, -0.55)
+        # Claude building the timeline: a mallet note per clip snap, a click per cursor grab
+        for k, c in enumerate(S["clips"]):
+            pan = ((c["t0"] / S["tl_end"]) - 0.5) * 0.9
+            mx.add(click(), c["at"] - 0.02, -33, pan)
+            mx.add(mallet(penta([0, 2, 4, 3, 1, 3, 2, 4][k % 8], 1)), c["at"] + 0.28, -25, pan)
+        for kk in S["camkeys"]:
+            mx.add(crystal(penta(4, 2), 0.04), max(0.5, kk - 1.2), -34, 0.3)
+        for at, tg, tx in S["log"]:
+            for j in range(3):
+                mx.add(key(), at + j * 0.07, -36, -0.55)
+
+    else:
+        # the first frame: a soft felt note under the ring so it opens on a sound, not silence
+        mx.add(felt(penta(0, -1), 2.2), 0.0, -27)
+        mx.add(crystal(penta(4, 2), 0.05), 0.05, -31, 0.25)
 
     # 3D ring: glass harmonica, panned with the rotation
     r = E["ring"]
@@ -285,7 +292,7 @@ def main():
 
     # done + end card
     mx.add(mallet(penta(4, 1), 0.4), M["LAST"] + 0.06, -30, 0.5)
-    e0 = E["end"]["fly"] + 0.75
+    e0 = E["end"]["t0"] + 0.4 if solo else E["end"]["fly"] + 0.75  # the title settles
     for f in (penta(0, -2), penta(3, -2), penta(2, -1), penta(4, -1)):
         mx.add(felt(f, 2.6), e0, -22)
     for j in range(6):
