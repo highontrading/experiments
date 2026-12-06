@@ -24,7 +24,7 @@ def _safe_rng(seed=None):
 
 np.random.default_rng = _safe_rng
 
-LIGHT = np.array([-0.55, 0.83])  # this scene: the desk lamp is low and to the left
+LIGHT = np.array([-0.55, 0.83])  # default; every call passes its own light
 MISREG = (2.2, 1.6)               # paint-to-line offset in drawing units
 
 
