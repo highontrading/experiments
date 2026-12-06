@@ -113,7 +113,7 @@ class actor:
         pos = key(self.pos, t, start)
         x, y = pos
         seed = hash(self.name) % 97
-        y += self.breathe * self.s * np.sin(2 * np.pi * 0.23 * t + seed)
+        y += self.breathe * self.s * np.round(np.sin(2 * np.pi * 0.23 * t + seed) * 2) / 2
         L = SETS.L_for(spec, (x, y))
         ex = key(self.ex, t, start)
         e = dict(ex) if isinstance(ex, dict) else __import__("face").expr(ex)
@@ -127,7 +127,11 @@ class actor:
                 k = int(t * 9 + seed) % 4
                 e["mouth"] = ["a", "o", "e", "closed"][k]
                 e["amt"] = 0.65
-        fig = figure(self.name, e, x, y, self.s, self.facing, L, pose=key(self.pose, t, start),
+        pose = key(self.pose, t, start)
+        if isinstance(pose, str):
+            from cine import POSE
+            pose = POSE[pose]
+        fig = figure(self.name, e, x, y, self.s, self.facing, L, pose=pose,
                      torso_rot=key(self.torso_rot, t, start), head_rot=key(self.head_rot, t, start),
                      head_off=self.head_off)
         out = {self.slot: fig["char"], self.slot + "f": fig["far"], self.slot + "h": fig["hands"]}

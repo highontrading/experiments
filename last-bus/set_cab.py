@@ -159,35 +159,52 @@ def waver_woman(x, y, s):
 
 # ======================================================================= the convex mirror
 def mirror_view(st, cx, cy, r):
-    """the aisle seen in the convex mirror: two rows of seats converging, ceiling bulbs, the back window.
-    st['mirror']: 'empty' | 'woman' (one wet figure on the left, third row) | 'full'"""
-    o = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#2A3A3E"/>']
-    # ceiling, aisle floor, receding seat rows (fisheye: curved)
-    o.append(fill([(cx - r, cy - r), (cx + r, cy - r), (cx + r * 0.3, cy - r * 0.1), (cx - r * 0.3, cy - r * 0.1)], "#22302F",
-                  smooth=False))
-    o.append(fill([(cx - r * 0.3, cy + r * 0.1), (cx + r * 0.3, cy + r * 0.1), (cx + r * 0.7, cy + r), (cx - r * 0.7, cy + r)],
+    """the aisle seen in the convex mirror: rows of seats converging on the back window, ceiling bulbs.
+    st['mirror']: 'empty' | 'woman' (one wet woman with a baby, left, second row) | 'full' (a wet passenger in every
+    seat, all looking at the mirror) | 'turned' (everyone looking toward the driver, faces in profile)"""
+    mode = st.get("mirror", "empty")
+    o = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#24343A"/>']
+    o.append(fill([(cx - r * 0.25, cy + r * 0.05), (cx + r * 0.25, cy + r * 0.05), (cx + r * 0.75, cy + r), (cx - r * 0.75, cy + r)],
                   "#4A4A40", smooth=False))
-    o.append(fill([(cx - r * 0.12, cy - r * 0.18), (cx + r * 0.12, cy - r * 0.18), (cx + r * 0.12, cy + r * 0.08),
-                   (cx - r * 0.12, cy + r * 0.08)], "#5E7678", smooth=False))   # back window
-    for side in (-1, 1):
-        for k in range(5):
-            t = k / 5
-            sx = cx + side * (r * 0.95 - t * r * 0.7)
-            sy = cy + r * 0.5 - t * r * 0.55
-            sw, shh = r * 0.36 * (1 - t * 0.7), r * 0.32 * (1 - t * 0.6)
+    o.append(fill([(cx - r * 0.13, cy - r * 0.22), (cx + r * 0.13, cy - r * 0.22), (cx + r * 0.13, cy + r * 0.05),
+                   (cx - r * 0.13, cy + r * 0.05)], "#5E7678", smooth=False))   # back window
+    heads = []
+    for k in range(4, -1, -1):          # far rows first
+        t = k / 5
+        for side in (-1, 1):
+            sw = r * 0.44 * (1 - t * 0.72)
+            sx = cx + side * (r * 0.30 + sw * 0.55) * (1 - t * 0.55)
+            sy = cy + r * 0.62 - t * r * 0.62
+            shh = sw * 0.75
             q = [(sx - sw / 2, sy - shh), (sx + sw / 2, sy - shh), (sx + sw / 2, sy), (sx - sw / 2, sy)]
-            o.append(fill(q, SEAT, smooth=True, wob=0.5))
-            o.append(fill(q[:2] + [(sx + sw / 2, sy - shh * 0.75), (sx - sw / 2, sy - shh * 0.75)], STEEL, smooth=False))
-            if st["mirror"] == "full" or (st["mirror"] == "woman" and side == -1 and k == 2):
-                hx, hy = sx, sy - shh * 1.05
-                o.append(f'<circle cx="{f1(hx)}" cy="{f1(hy)}" r="{f1(sw * 0.24)}" fill="#A88A70"/>')
-                o.append(fill([(hx - sw * 0.25, hy - sw * 0.1), (hx, hy - sw * 0.35), (hx + sw * 0.25, hy - sw * 0.1),
-                               (hx + sw * 0.3, hy + sw * 0.5), (hx - sw * 0.3, hy + sw * 0.5)], "#1E2E2A", seed=700 + k))
+            o.append(fill(q, SEAT, smooth=True, wob=0.4))
+            o.append(fill(q[:2] + [(sx + sw / 2, sy - shh * 0.82), (sx - sw / 2, sy - shh * 0.82)], STEEL, smooth=False))
+            o.append(outline(q, w=max(1, sw * 0.03), seed=720 + k + side, smooth=False))
+            sit = mode in ("full", "turned") or (mode == "woman" and side == -1 and k == 0)
+            if sit:
+                hr = sw * 0.25
+                hx, hy = sx, sy - shh * 0.75
+                body = [(hx - hr * 1.7, sy), (hx - hr * 1.5, hy + hr * 1.0), (hx, hy + hr * 0.6),
+                        (hx + hr * 1.5, hy + hr * 1.0), (hx + hr * 1.7, sy)]
+                cloth = ["#2E5A3A", "#5A5A58", "#4A5A2E", "#8E2A24", "#E2DCC8", "#3A4A6A"][(k * 2 + side + 1) % 6]
+                o.append(fill(body, cloth, seed=690 + k * 3 + side))
+                o.append(f'<circle cx="{f1(hx)}" cy="{f1(hy)}" r="{f1(hr)}" fill="#8E8A78"/>')
+                if mode == "turned":
+                    o.append(f'<circle cx="{f1(hx - side * hr * 0.5)}" cy="{f1(hy - hr * 0.1)}" r="{f1(hr * 0.13)}" fill="#141010"/>')
+                else:
+                    o.append(f'<circle cx="{f1(hx - hr * 0.38)}" cy="{f1(hy - hr * 0.1)}" r="{f1(hr * 0.14)}" fill="#141010"/>'
+                             f'<circle cx="{f1(hx + hr * 0.38)}" cy="{f1(hy - hr * 0.1)}" r="{f1(hr * 0.14)}" fill="#141010"/>')
+                if mode == "woman" or (mode in ("full", "turned") and side == -1 and k == 0):
+                    o.append(fill([(hx - hr * 1.2, hy + hr * 0.7), (hx - hr * 1.15, hy - hr * 0.5), (hx, hy - hr * 1.3),
+                                   (hx + hr * 1.15, hy - hr * 0.5), (hx + hr * 1.2, hy + hr * 0.7), (hx + hr * 0.85, hy - hr * 0.2),
+                                   (hx, hy - hr * 0.9), (hx - hr * 0.85, hy - hr * 0.2)], "#3E6A48", seed=700 + k))
+                    o.append(f'<ellipse cx="{f1(hx + hr * 0.9)}" cy="{f1(hy + hr * 1.9)}" rx="{f1(hr * 0.75)}" ry="{f1(hr * 0.5)}" fill="#C8C0A8"/>')
+                for j in range(3):
+                    o.append(ink([(hx - hr * 0.6 + j * hr * 0.6, hy + hr * 0.3), (hx - hr * 0.6 + j * hr * 0.6, hy + hr * 1.6)],
+                                 w=max(1, hr * 0.07), seed=710 + j + k, color="#B8CCD0", opacity=0.6, taper=(0.3, 0.3)))
     for k in range(4):
         t = k / 4
-        bx = cx
-        by = cy - r * 0.85 + t * r * 0.6
-        o.append(f'<circle cx="{f1(bx)}" cy="{f1(by)}" r="{f1(5 * (1 - t * 0.6))}" fill="#F2D28A"/>')
+        o.append(f'<circle cx="{f1(cx)}" cy="{f1(cy - r * 0.85 + t * r * 0.6)}" r="{f1(r * 0.04 * (1 - t * 0.6))}" fill="#F2D28A"/>')
     return clip(f'M{cx - r},{cy} a{r},{r} 0 1,0 {2 * r},0 a{r},{r} 0 1,0 {-2 * r},0Z', "".join(o))
 
 

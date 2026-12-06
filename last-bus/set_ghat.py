@@ -103,7 +103,7 @@ def bus_side(x, y, s, ang=0.0, facing=1, windows=True, lit=True, seed=0):
     Returns (body_svg, glow_svg): the glow is the lit windows + headlights (emissive)."""
     L, Hh = 520 * s, 170 * s
     f = facing
-    tf = f'transform="translate({f1(x)} {f1(y)}) rotate({np.degrees(ang) * 0.6:.1f}) scale({f} 1)"'
+    tf = f'transform="translate({f1(x)} {f1(y)}) rotate({np.degrees(ang):.1f}) scale({f} 1)"'
     o = [f'<g {tf}>']
     body = [(-L / 2, -24 * s), (-L / 2, -Hh + 10 * s), (-L / 2 + 10 * s, -Hh), (L / 2 - 30 * s, -Hh), (L / 2, -Hh + 30 * s),
             (L / 2 + 6 * s, -40 * s), (L / 2, -24 * s)]
@@ -192,6 +192,8 @@ def bus_on_road(u, s0=0.5, lit=True):
     """(body, glow) of the bus at road parameter u on the ghat; scale shrinks with distance up the slope"""
     p, ang, w = road_at(u)
     s = s0 * w / 150
-    facing = 1 if np.cos(ang) >= 0 else -1
-    a = ang if facing > 0 else ang - np.pi
-    return bus_side(p[0], p[1] + w * 0.15, s, ang=a * facing, facing=facing, lit=lit)
+    dx, dy = np.cos(ang), np.sin(ang)
+    facing = 1 if dx >= 0 else -1
+    tilt = np.arctan2(dy * facing, abs(dx) + 1e-6) * facing
+    tilt = float(np.clip(tilt, -0.25, 0.25))
+    return bus_side(p[0], p[1] + w * 0.15, s, ang=tilt, facing=facing, lit=lit)

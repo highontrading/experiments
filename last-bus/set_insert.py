@@ -41,6 +41,32 @@ def surface(st):
             x, y = r.uniform(0, 1080), r.uniform(0, 1920)
             o.append(f'<circle cx="{f1(x)}" cy="{f1(y)}" r="{f1(r.uniform(1, 4))}" fill="#5A5A54" fill-opacity="0.6"/>')
         o.append(fill([(300, 0), (700, 0), (900, 1920), (100, 1920)], "#8A9A9A", smooth=False, op=0.18))
+    elif kind in ("palm", "palm_wet"):
+        # an open palm filling the frame from below: fingers to the top, crease lines, khaki cuff at the bottom
+        from palette import SKIN
+        o.append(fill([(0, 0), (1080, 0), (1080, 1920), (0, 1920)], "#1A1410", smooth=False))
+        palm = [(120, 1920), (90, 1300), (150, 900), (260, 720), (520, 640), (800, 700), (960, 880), (1000, 1300), (960, 1920)]
+        o.append(fill(palm, SKIN, wob=3, seed=3030))
+        for k, (fx, fw, top) in enumerate([(230, 120, 260), (420, 130, 120), (610, 128, 150), (790, 118, 300)]):
+            fpts = [(fx - fw / 2, 760), (fx - fw / 2 + 6, top + 60), (fx, top), (fx + fw / 2 - 6, top + 60), (fx + fw / 2, 760)]
+            o.append(fill(fpts, SKIN, wob=2, seed=3040 + k))
+            o.append(outline(fpts, w=4, seed=3050 + k))
+            for j in (0.45, 0.7):
+                y = top + (760 - top) * j
+                o.append(ink([(fx - fw * 0.3, y), (fx + fw * 0.3, y + 4)], w=3, seed=3060 + k * 3 + int(j * 10),
+                             color=dark(SKIN), opacity=0.7))
+        o.append(fill([(960, 1300), (1080, 1100), (1080, 1500), (990, 1600)], SKIN, wob=3, seed=3070))      # thumb
+        o.append(ink([(200, 1000), (520, 900), (900, 960)], w=6, seed=3071, color=dark(SKIN), opacity=0.8))
+        o.append(ink([(160, 1200), (500, 1120), (820, 1300)], w=6, seed=3072, color=dark(SKIN), opacity=0.8))
+        o.append(ink([(700, 1700), (640, 1300), (560, 1000)], w=6, seed=3073, color=dark(SKIN), opacity=0.7))
+        o.append(outline(palm, w=5, seed=3074))
+        o.append(fill([(80, 1760), (1000, 1760), (1000, 1920), (80, 1920)], KHAKI, smooth=False))
+        if kind == "palm_wet":
+            r = rng(3080)
+            for k in range(14):
+                x, y = r.uniform(200, 900), r.uniform(700, 1700)
+                o.append(f'<ellipse cx="{f1(x)}" cy="{f1(y)}" rx="{f1(r.uniform(6, 14))}" ry="{f1(r.uniform(4, 9))}" '
+                         f'fill="#D8E4E4" fill-opacity="0.55"/>')
     elif kind == "paper":
         o.append(fill([(0, 0), (1080, 0), (1080, 1920), (0, 1920)], "#2A1E16", smooth=False))
     else:
@@ -55,7 +81,7 @@ def _sheet(x0, y0, x1, y1, col=PAPER, rot=0, seed=0):
 
 
 # ------------------------------------------------------------------------------- objects
-def coin(st, x=540, y=900, r=170):
+def coin(st, x=540, y=1150, r=200):
     yr = st.get("year", "1979")
     o = [f'<circle cx="{x + 14}" cy="{y + 18}" r="{r}" fill="#000" fill-opacity="0.45"/>',
          f'<circle cx="{x}" cy="{y}" r="{r}" fill="#A8A08A"/>',

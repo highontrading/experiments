@@ -39,8 +39,23 @@ def save(img, path, size=None):
     im.save(path, quality=92)
 
 
+_MEM = {}
+
+
 def rasterize_mem(body, ss=SS):
-    """uncached: per-frame dynamic layers (piped through rsvg-convert, nothing written to disk)"""
+    """per-frame dynamic layers (piped through rsvg-convert, nothing written to disk); a small in-memory cache
+    (uint8) catches layers that repeat between drawings (a hand that did not move, a held pose)"""
+    k = hashlib.md5(body.encode()).hexdigest() + str(ss)
+    if k in _MEM:
+        return _MEM[k].astype(np.float32) / 255.0
+    out = _rasterize_mem(body, ss)
+    if len(_MEM) > 14:
+        _MEM.pop(next(iter(_MEM)))
+    _MEM[k] = (out * 255 + 0.5).astype(np.uint8)
+    return _MEM[k].astype(np.float32) / 255.0
+
+
+def _rasterize_mem(body, ss=SS):
     import io
     p = subprocess.run(["rsvg-convert", "-f", "png"], input=svg_doc(body, ss=ss).encode(), capture_output=True)
     if p.returncode != 0:

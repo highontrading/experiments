@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, TL.FPS
 BUILD = os.path.join(TL.EP_DIR, "build")
 os.makedirs(os.path.join(BUILD, "shots"), exist_ok=True)
-DRAW_RATE = 12.0
+DRAW_RATE = 8.0
 DIP = 0.30           # seconds of fade on each side of a "dip" cut
 
 
@@ -130,6 +130,12 @@ def _wrap(s, x, y, size, fill, family="Fredoka", maxc=22):
 
 # =========================================================================== shots
 _STAGES = {}
+_BUILD_LOCK = None
+
+
+def _init_worker(lock):
+    global _BUILD_LOCK
+    _BUILD_LOCK = lock
 
 
 def stage_for(s):
@@ -137,8 +143,16 @@ def stage_for(s):
     if k not in _STAGES:
         if len(_STAGES) >= 1:
             _STAGES.clear()
+        import gc
+        gc.collect()
         spec = SETS.REGISTRY[s["set"]](s["st"])
-        _STAGES[k] = (Stage(spec, s["slot_pos"], tag=hashlib.md5(repr(k).encode()).hexdigest()[:6]), spec)
+        if _BUILD_LOCK is not None:      # one static plate is built at a time (each build peaks at ~5 GB)
+            with _BUILD_LOCK:
+                stg = Stage(spec, s["slot_pos"], tag=hashlib.md5(repr(k).encode()).hexdigest()[:6])
+                gc.collect()
+        else:
+            stg = Stage(spec, s["slot_pos"], tag=hashlib.md5(repr(k).encode()).hexdigest()[:6])
+        _STAGES[k] = (stg, spec)
     return _STAGES[k]
 
 
@@ -295,7 +309,8 @@ def run(js, nproc):
     from multiprocessing import Pool
     js = sorted(js, key=lambda j: -(frames_of(j[1])[1] - frames_of(j[1])[0]) if j[0] == "shot" else 0)
     t0 = time.time()
-    with Pool(nproc, maxtasksperchild=6) as pool:
+    from multiprocessing import Lock
+    with Pool(nproc, initializer=_init_worker, initargs=(Lock(),), maxtasksperchild=6) as pool:
         for kind, i, n, dt in pool.imap_unordered(render_segment, js):
             print(f"  {kind} {i:3d}: {n} frames in {dt:.0f}s ({dt / max(n, 1):.2f}s/f)   [{time.time() - t0:.0f}s]",
                   flush=True)
@@ -312,7 +327,8 @@ def still(i, lt=None):
 def contact_sheet(path=None):
     from multiprocessing import Pool
     path = path or os.path.join(BUILD, "contact_sheet.jpg")
-    with Pool(3, maxtasksperchild=4) as pool:
+    from multiprocessing import Lock
+    with Pool(3, initializer=_init_worker, initargs=(Lock(),), maxtasksperchild=4) as pool:
         ims = pool.map(_still_small, range(len(SHOTS)), chunksize=1)
     ims = [_small(logo_frame(1.6))] + ims + [_small(end_frame(TL.DUR - 0.2))]
     cols = 8
@@ -334,7 +350,13 @@ def _small(img):
 
 
 def _still_small(i):
-    return _small(still(i))
+    try:
+        return _small(still(i))
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"!! shot {i} {SHOTS[i]['name']} failed: {e}", flush=True)
+        return Image.new("RGB", (270, 480), (120, 20, 20))
 
 
 if __name__ == "__main__":
