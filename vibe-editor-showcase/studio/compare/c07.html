@@ -50,9 +50,9 @@ const lands = () => [I].concat(FLIPS.map(b => I + b));            // edited land
 const BGC = ST.appendChild($(`<canvas class="abs" style="left:0;top:0" width="1080" height="1920"></canvas>`)).getContext("2d");
 if (PAT === "halftone") ST.appendChild($(`<div class="abs" style="inset:0;background-image:radial-gradient(circle, ${AC2}55 0 4px, transparent 4.8px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, #000 85%)"></div>`));
 const GLOW = ST.appendChild($(`<div class="abs" style="left:-160px;top:300px;width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle, ${AC}33 0%, ${AC}00 62%)"></div>`));
-const GR = PAT === "grain" ? ST.appendChild($(`<canvas class="abs" style="left:0;top:0;mix-blend-mode:overlay;opacity:.45;z-index:30" width="1080" height="1920"></canvas>`)).getContext("2d") : null;
+const GR = PAT === "grain" ? ST.appendChild($(`<canvas class="abs" style="left:0;top:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.25;z-index:30" width="540" height="960"></canvas>`)).getContext("2d") : null;
 const TILE = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), r = rng(9), im = x.createImageData(256, 256);
-  for (let i = 0; i < 65536; i++) { const v = 128 + (r() + r() + r() - 1.5) * 130; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); return c; })();
+  for (let i = 0; i < 65536; i++) { const v = 128 + (r() + r() + r() - 1.5) * 80; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); return c; })();
 // ---------------------------------------------------------------- top: title + RAW / EDITED toggle
 const TOPT = ST.appendChild($(`<div class="abs" style="left:0;width:1080px;top:70px;text-align:center;font-family:${BF};font-size:26px;letter-spacing:6px;color:${FG};opacity:.8">${U(X.title || "Before / After")}</div>`));
 const TGL = ST.appendChild($(`<div class="tg" style="left:334px;top:112px;background:${BG2};${CARD === "outline" ? `border:6px solid ${INK};box-shadow:6px 6px 0 ${INK}` : `border:2px solid ${FG}22`}">
@@ -107,8 +107,8 @@ window.renderAt = async (t) => {
   // ---- background
   BGC.clearRect(0, 0, 1080, 1920);
   GLOW.style.transform = `translate(${(70 * Math.sin(t * 0.5)).toFixed(1)}px, ${(50 * Math.cos(t * 0.4)).toFixed(1)}px)`;
-  if (GR) { GR.clearRect(0, 0, 1080, 1920); const q = rng(Math.round(t * 30) * 7 + 3), ox = Math.floor(q() * 256), oy = Math.floor(q() * 256);
-    for (let y = -oy; y < 1920; y += 256) for (let x = -ox; x < 1080; x += 256) GR.drawImage(TILE, x, y); }
+  if (GR) { GR.clearRect(0, 0, 540, 960); const q = rng(Math.floor(Math.round(t * 30) / 2) * 7 + 3), ox = Math.floor(q() * 256), oy = Math.floor(q() * 256);
+    for (let y = -oy; y < 960; y += 256) for (let x = -ox; x < 540; x += 256) GR.drawImage(TILE, x, y); }
   // ---- card pose
   const A = angleAt(t), m = ((A % 360) + 360) % 360, edge = Math.abs(Math.sin(A * Math.PI / 180));
   const intro = 1 - ioCubic(prog(t, I - 0.6, 0.6)), enter = spring(t - 0.05, 0.62, 10);
