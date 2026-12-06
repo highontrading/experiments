@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- M05 Tech Keynote Launch: Inter Display everywhere, huge gradient words on dark frosted glass, blur reveals,
+an iOS-style location widget, a glass chat panel with the raw clip attached, five feature cards with gradient
+icons, an "Introducing" moment where the footage shrinks into a phone on a dark stage, a Before/After segmented
+control, and a launch end card. Word-by-word blur-in captions. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  #scene { transform-origin: 0 0; }
+  :root { --g: linear-gradient(90deg,#6ea8ff 0%,#a47bff 36%,#ff6fb0 70%,#ffb26b 100%); }
+  .gt { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .glass { position: absolute; background: rgba(14,14,20,.52); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);
+           border: 1.5px solid rgba(255,255,255,.14); box-shadow: 0 30px 80px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+  .D { font-family: "Inter Display"; }
+  .cap { position: absolute; left: 70px; width: 940px; top: 1300px; text-align: center; font-family: "Inter Display"; font-weight: 700; font-size: 66px;
+         line-height: 1.08; letter-spacing: -1.2px; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
+  .cap span { display: inline-block; margin: 0 9px; }
+  .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+           background: linear-gradient(0deg, rgba(0,0,0,.5) 14%, rgba(0,0,0,0) 40%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%); }
+  .slab { left: 60px; top: 150px; width: 960px; border-radius: 52px; padding: 46px 56px 50px; }
+  .big { font-family: "Inter Display"; font-weight: 800; letter-spacing: -4px; line-height: 1; }
+  .sm { font-family: "Inter Display"; font-weight: 600; font-size: 46px; letter-spacing: -.8px; color: rgba(255,255,255,.72); }
+  .wid { left: 60px; top: 160px; width: 600px; height: 270px; border-radius: 54px; padding: 36px 42px; }
+  .card { position: absolute; width: 288px; height: 162px; border-radius: 36px; padding: 24px 26px; }
+  .card .t { font-family: "Inter Display"; font-weight: 700; font-size: 40px; letter-spacing: -.8px; color: #fff; margin-top: 14px; }
+  .card .s { font-family: "Inter"; font-weight: 500; font-size: 20px; color: rgba(255,255,255,.62); margin-top: 3px; white-space: nowrap; }
+  .chat { left: 60px; top: 150px; width: 960px; border-radius: 48px; padding: 30px 34px 32px; }
+  .chip { display: inline-flex; align-items: center; gap: 18px; padding: 14px 26px 14px 14px; border-radius: 26px; background: rgba(255,255,255,.08);
+          border: 1.5px solid rgba(255,255,255,.12); transform-origin: 0 50%; }
+  .inp { margin-top: 20px; height: 96px; border-radius: 30px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14);
+         display: flex; align-items: center; padding: 0 16px 0 30px; }
+  .seg { left: 160px; top: 230px; width: 760px; height: 116px; border-radius: 58px; padding: 10px; }
+  .seg .th { position: absolute; top: 10px; height: 96px; width: 370px; border-radius: 48px; }
+  .seg .lb { position: absolute; top: 10px; width: 370px; height: 96px; display: flex; align-items: center; justify-content: center;
+             font-family: "Inter Display"; font-weight: 700; font-size: 42px; letter-spacing: -.5px; }
+  .dev { position: absolute; border-radius: 72px; box-shadow: 0 0 0 14px #1b1b20, 0 0 0 16px #3a3a42, 0 60px 140px rgba(0,0,0,.7); }
+  .end { position: absolute; inset: 0; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["800 100px Inter Display", "700 60px Inter Display", "600 40px Inter Display", "500 40px Inter Display", "500 20px Inter"];
+const G = "linear-gradient(90deg,#6ea8ff 0%,#a47bff 36%,#ff6fb0 70%,#ffb26b 100%)";
+const tEnd = M.LAST + 0.05;
+STYLE.videoFx = () => ({ filter: "contrast(1.06) saturate(1.04) brightness(.97)" });
+// blur reveal helper (keynote grammar: blur + rise + fade, exits blur up)
+function br(el, s, d = 0.7, dy = 30, o = 0, sc = 0.04) {
+  const p = oQuint(clamp(s / d)); el.style.opacity = (p * (1 - o)).toFixed(3);
+  const b = (1 - p) * 26 + o * 22; el.style.filter = b > 0.2 ? `blur(${b.toFixed(1)}px)` : "none";
+  el.style.transform = `translateY(${((1 - p) * dy - o * 24).toFixed(1)}px) scale(${(1 + sc * (1 - p) - 0.03 * o).toFixed(4)})`; return p;
+}
+const CLAUDE = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 52 52"><g fill="#D97757">${[...Array(10)].map((_, k) => `<rect x="23.5" y="2" width="5" height="23" rx="2.5" transform="rotate(${k * 36} 26 26)"/>`).join("")}</g></svg>`;
+const gid = (id) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ea8ff"/><stop offset=".4" stop-color="#a47bff"/><stop offset=".75" stop-color="#ff6fb0"/><stop offset="1" stop-color="#ffb26b"/></linearGradient></defs>`;
+const ICO = {
+  cuts: `<svg width="58" height="58" viewBox="0 0 58 58">${gid("g1")}<g fill="none" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round"><circle cx="15" cy="44" r="8"/><circle cx="43" cy="44" r="8"/><path d="M20 38 45 6M38 38 13 6"/></g></svg>`,
+  caps: `<svg width="58" height="58" viewBox="0 0 58 58">${gid("g2")}<g fill="none" stroke="url(#g2)" stroke-width="4.5" stroke-linecap="round"><rect x="4" y="10" width="50" height="38" rx="10"/><path d="M14 30h12M32 30h12M14 38h22"/></g></svg>`,
+  zooms: `<svg width="58" height="58" viewBox="0 0 58 58">${gid("g3")}<g fill="none" stroke="url(#g3)" stroke-width="4.5" stroke-linecap="round"><circle cx="25" cy="25" r="17"/><path d="M38 38l14 14M25 17v16M17 25h16"/></g></svg>`,
+  music: `<svg width="58" height="58" viewBox="0 0 58 58">${gid("g4")}<g fill="none" stroke="url(#g4)" stroke-width="4.5" stroke-linecap="round"><path d="M22 44V12l26-6v32"/><circle cx="15" cy="44" r="7"/><circle cx="41" cy="38" r="7"/></g></svg>`,
+  color: `<svg width="58" height="58" viewBox="0 0 58 58">${gid("g5")}<g fill="none" stroke="url(#g5)" stroke-width="4.5"><circle cx="22" cy="22" r="15"/><circle cx="36" cy="22" r="15"/><circle cx="29" cy="36" r="15"/></g></svg>`,
+  pin: `<svg width="52" height="52" viewBox="0 0 40 40">${gid("g6")}<path d="M20 2C12 2 6 8 6 16c0 11 14 22 14 22s14-11 14-22C34 8 28 2 20 2z" fill="url(#g6)"/><circle cx="20" cy="16" r="5" fill="#fff"/></svg>`,
+  send: `<svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 27V6M7 14l9-9 9 9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+
+// ---------------------------------------------------------------- stage (BG) + the device moment (footage -> phone)
+BG.innerHTML = `<div class="abs" style="inset:0;background:radial-gradient(ellipse 70% 45% at 50% 62%, #241a45 0%, #0c0a16 55%, #050507 100%)"></div>
+  <div class="abs glowb" style="left:140px;top:820px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle, rgba(164,123,255,.45) 0%, rgba(255,111,176,.18) 40%, rgba(0,0,0,0) 70%);filter:blur(20px)"></div>`;
+const DV0 = M.VE - 0.55, DV1 = M.SO - 0.35, DS = 0.5, DX = 270, DY = 650;
+const rrect = (r) => `path('M${r},0 H${1080 - r} A${r},${r} 0 0 1 1080,${r} V${1920 - r} A${r},${r} 0 0 1 ${1080 - r},1920 H${r} A${r},${r} 0 0 1 0,${1920 - r} V${r} A${r},${r} 0 0 1 ${r},0 Z')`;
+function devP(t) { return ioQuint(prog(t, DV0, 0.85)) * (1 - ioQuint(prog(t, DV1, 0.85))); }
+STYLE.sceneFx = (t) => {
+  const p = devP(t); if (p <= 0.001) return {};
+  const s = lerp(1, DS, p), x = lerp(0, DX, p), y = lerp(0, DY, p);
+  return { transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${s.toFixed(4)})`, clip: rrect(lerp(0, 144, p)) };
+};
+const DEV = TOP.appendChild($(`<div class="dev"><div class="abs" style="left:50%;top:22px;width:150px;height:44px;margin-left:-75px;border-radius:24px;background:#000"></div></div>`));
+const INTRO = TOP.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px">
+  <div class="ctr sm" style="position:absolute;left:0;width:1080px;top:226px;text-align:center;font-weight:500;font-size:44px">Introducing</div>
+  <div class="ctr big gt" style="position:absolute;left:0;width:1080px;top:292px;text-align:center;font-size:158px;padding-bottom:14px">Vibe Editor</div>
+  <div class="ctr pl" style="position:absolute;left:0;width:1080px;top:500px;text-align:center"><span class="glass" style="position:relative;display:inline-flex;align-items:center;gap:16px;padding:16px 34px 16px 22px;border-radius:999px">
+    ${CLAUDE(44)}<span class="D" style="font-weight:600;font-size:40px;color:#fff;letter-spacing:-.4px">A plugin for Claude</span></span></div></div>`));
+const PILLS = [["Auto-cut", 40, 860], ["Captions", 40, 1110], ["Zooms", 836, 980], ["Color", 836, 1230]].map(([w, x, y], i) =>
+  [TOP.appendChild($(`<div class="glass D" style="left:${x}px;top:${y}px;border-radius:999px;padding:16px 26px;font-weight:600;font-size:32px;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:12px">
+    <i style="width:14px;height:14px;border-radius:50%;background:${G}"></i>${w}</div>`)), i]);
+UPD.push((t) => {
+  PILLS.forEach(([el, i]) => { const t0 = M.VE + 0.5 + i * 0.22;
+    if (!vis(el, t > t0 && t < DV1 + 0.4, "flex")) return;
+    br(el, t - t0, 0.6, 20, prog(t, DV1 - 0.15, 0.35), 0.1);
+    el.style.transform += ` translateY(${(8 * Math.sin(t * 2 + i)).toFixed(1)}px)`; });
+});
+UPD.push((t) => {
+  const p = devP(t);
+  if (vis(DEV, p > 0.002)) {
+    const s = lerp(1, DS, p), x = lerp(0, DX, p), y = lerp(0, DY, p), rad = lerp(0, 144, p) * s;
+    Object.assign(DEV.style, { left: x + "px", top: y + "px", width: 1080 * s + "px", height: 1920 * s + "px", borderRadius: rad + "px", opacity: clamp(p * 3).toFixed(3) });
+  }
+  if (!vis(INTRO, t > DV0 + 0.2 && t < DV1 + 0.6)) return;
+  const o = prog(t, DV1 - 0.1, 0.4);
+  br(INTRO.children[0], t - DV0 - 0.35, 0.7, 20, o);
+  const v = INTRO.children[1]; br(v, t - M.VE + 0.05, 0.9, 40, o, 0.08); v.style.letterSpacing = (-4 + 10 * (1 - oQuint(clamp((t - M.VE + 0.05) / 1.1)))).toFixed(2) + "px";
+  br(INTRO.children[2], t - M.PLUGIN + 0.1, 0.7, 24, o);
+  const g = BG.querySelector(".glowb"); g.style.transform = `scale(${(0.8 + 0.25 * Math.sin(t * 1.3)).toFixed(3)})`;
+});
+
+// ---------------------------------------------------------------- scrim + captions (word-by-word blur reveal)
+TOP.insertBefore($(`<div class="scrim"></div>`), TOP.firstChild);
+const CAP = TOP.appendChild($(`<div class="cap"></div>`));
+const GW = new Set([51, 56]);                       // "Vibe Editor", "Claude" in gradient
+const CH = chunks({ maxWords: 4, maxChars: 20, gap: 0.3 });
+let ck = -1;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.08 <= t) k = i;
+  if (!vis(CAP, k >= 0 && t < tEnd && t < CH[k].e + 0.5)) return;
+  const c = CH[k];
+  if (k !== ck) { CAP.innerHTML = c.words.map(w => `<span class="${GW.has(w.i) ? "gt" : ""}">${w.text}</span>`).join(""); ck = k; }
+  CAP.style.opacity = (1 - devP(t)).toFixed(3);
+  [...CAP.children].forEach((el, j) => { const s = t - c.words[j].t + 0.08; br(el, s, 0.32, 14, prog(t, c.e + 0.32, 0.18), 0.02); });
+});
+
+// ---------------------------------------------------------------- hook: "What if editing was / a conversation."
+const HOOK = TOP.appendChild($(`<div class="glass slab"><div class="sm">What if editing was</div><div class="big gt" style="font-size:136px;margin-top:10px;padding-bottom:10px">a conversation.</div></div>`));
+UPD.push((t) => {
+  if (!vis(HOOK, t < 2.5)) return;
+  const o = prog(t, 2.15, 0.35);
+  br(HOOK, t - 0.02, 0.6, 20, o, 0.03);
+  br(HOOK.children[0], t - 0.15, 0.6, 16); br(HOOK.children[1], t - 0.5, 0.8, 30, 0, 0.06);
+  HOOK.children[1].style.backgroundPosition = `${(t * 80) % 960}px 0`;
+});
+
+// ---------------------------------------------------------------- location widget (iOS style)
+const WID = TOP.appendChild($(`<div class="glass wid"><div style="display:flex;align-items:center;gap:12px">${ICO.pin}<span class="D" style="font-weight:700;font-size:52px;color:#fff;letter-spacing:-.8px">Dubai Marina</span></div>
+  <div style="display:flex;align-items:baseline;gap:18px;margin-top:16px"><span class="D tm" style="font-weight:300;font-size:100px;color:#fff;letter-spacing:-3px">6:42</span>
+  <span class="D" style="font-weight:600;font-size:34px;color:rgba(255,255,255,.65)">PM · 31° · Clear</span></div></div>`));
+UPD.push((t) => {
+  const t0 = M.DUBAI - 0.12, t1 = M.SHOOT - 0.12;
+  if (!vis(WID, t > t0 && t < t1 + 0.4)) return;
+  br(WID, t - t0, 0.6, 24, prog(t, t1, 0.35), 0.05);
+});
+
+// ---------------------------------------------------------------- "Shot on a phone."
+const SHOT = TOP.appendChild($(`<div class="glass slab" style="display:flex;align-items:center;gap:40px">
+  <svg width="130" height="250" viewBox="0 0 130 250"><defs><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ea8ff"/><stop offset=".5" stop-color="#a47bff"/><stop offset="1" stop-color="#ff6fb0"/></linearGradient></defs>
+    <rect x="4" y="4" width="122" height="242" rx="26" fill="none" stroke="url(#gp)" stroke-width="6"/><rect x="45" y="16" width="40" height="11" rx="5.5" fill="#fff" opacity=".8"/>
+    <circle class="rec" cx="65" cy="200" r="16" fill="#ff453a"/><circle cx="65" cy="200" r="22" fill="none" stroke="#fff" stroke-width="3"/></svg>
+  <div><div class="sm">Shot on</div><div class="big gt" style="font-size:150px;padding-bottom:12px">a phone.</div><div class="D" style="font-weight:600;font-size:28px;color:rgba(255,255,255,.55);letter-spacing:4px;margin-top:6px">4K · 30 FPS · HANDHELD</div></div></div>`));
+UPD.push((t) => {
+  const t0 = M.SHOOT - 0.05, t1 = M.NOED - 0.3;
+  if (!vis(SHOT, t > t0 && t < t1 + 0.35, "flex")) return;
+  const s = t - t0;
+  br(SHOT, s, 0.6, 24, prog(t, t1, 0.3), 0.05);
+  br(SHOT.querySelector(".big"), s - 0.25, 0.7, 26, 0, 0.06);
+  SHOT.querySelector(".rec").style.opacity = Math.floor(s * 2.4) % 2 ? 0.35 : 1;
+});
+
+// ---------------------------------------------------------------- No editor. No timeline.
+const NO = TOP.appendChild($(`<div class="glass slab" style="padding:40px 56px 44px">
+  <div class="big a" style="font-size:150px;color:#fff;padding-bottom:6px">No editor.</div>
+  <div class="big b gt" style="font-size:150px;padding-bottom:10px">No timeline.</div>
+  <div class="tl" style="position:relative;height:56px;margin-top:18px">${[[0, 210], [222, 140], [374, 250], [636, 210]].map(([x, w]) =>
+    `<div class="abs" style="left:${x}px;top:8px;width:${w}px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2)"></div>`).join("")}
+    <div class="abs" style="left:300px;top:0;width:4px;height:56px;border-radius:2px;background:#ff6fb0"></div></div></div>`));
+UPD.push((t) => {
+  const t0 = M.NOED - 0.06, t1 = S.cuts[0] - 0.25;
+  if (!vis(NO, t > t0 && t < t1 + 0.4)) return;
+  const o = prog(t, t1, 0.35), s2 = t - M.NOTL + 0.06;
+  br(NO, t - t0, 0.5, 20, o, 0.03);
+  br(NO.querySelector(".a"), t - t0, 0.6, 26, 0, 0.06);
+  NO.querySelector(".a").style.opacity = (+NO.querySelector(".a").style.opacity * lerp(1, 0.32, oCubic(clamp(s2 / 0.4)))).toFixed(3);
+  const b = NO.querySelector(".b"); b.style.visibility = s2 > 0 ? "visible" : "hidden"; br(b, s2, 0.6, 26, 0, 0.06);
+  // the timeline appears with "no timeline" and immediately dissolves into blur
+  const tl = NO.querySelector(".tl"), d = clamp((s2 - 0.1) / 0.3), g = clamp((s2 - 0.6) / 0.7);
+  tl.style.opacity = (s2 > 0 ? d * (1 - g) : 0).toFixed(3); tl.style.filter = `blur(${(g * 18).toFixed(1)}px)`; tl.style.transform = `scaleX(${(1 + 0.15 * g).toFixed(3)})`;
+});
+
+// ---------------------------------------------------------------- chat panel: raw clip -> Claude, typed prompt
+const CHAT = TOP.appendChild($(`<div class="glass chat">
+  <div style="display:flex;align-items:center;gap:16px">${CLAUDE(46)}<span class="D" style="font-weight:700;font-size:40px;color:#fff;letter-spacing:-.5px">Claude</span>
+    <span class="vb" style="margin-left:auto;padding:2px;border-radius:999px;background:${G}"><span class="D" style="display:block;padding:9px 22px;border-radius:999px;background:#121218;font-weight:600;font-size:24px;color:#fff">Vibe Editor  ✓</span></span></div>
+  <div class="chip" style="margin-top:22px"><div style="width:74px;height:96px;border-radius:14px;overflow:hidden;position:relative"><img src="${S.src}/00090.jpg" style="position:absolute;left:-10px;top:-6px;width:94px;height:167px;object-fit:cover"></div>
+    <div><div class="D" style="font-weight:700;font-size:34px;color:#fff">raw_clip.mov</div><div class="D" style="font-weight:500;font-size:24px;color:rgba(255,255,255,.55);margin-top:4px">0:25 · 4K · unedited</div></div>
+    <div class="pg" style="margin-left:22px;width:120px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden"><i style="display:block;height:100%;background:${G}"></i></div></div>
+  <div class="inp"><div class="D ty" style="font-weight:500;font-size:38px;color:#fff;white-space:nowrap;overflow:hidden;flex:1;letter-spacing:-.4px"></div>
+    <div class="sd" style="width:66px;height:66px;border-radius:50%;background:${G};display:flex;align-items:center;justify-content:center">${ICO.send}</div></div></div>`));
+const REQ = "Make it look like a launch film.";
+UPD.push((t) => {
+  const t0 = S.cuts[0] + 0.05, t1 = S.cuts[1] - 0.3;
+  if (!vis(CHAT, t > t0 && t < t1 + 0.4)) return;
+  const o = prog(t, t1, 0.35);
+  br(CHAT, t - t0, 0.7, 30, o, 0.04);
+  const chip = CHAT.querySelector(".chip"), sc = t - M.RAW + 0.12;
+  chip.style.visibility = sc > 0 ? "visible" : "hidden"; br(chip, sc, 0.5, 16, 0, 0.1);
+  CHAT.querySelector(".pg i").style.width = (100 * oCubic(clamp((sc - 0.2) / 1.0))).toFixed(1) + "%";
+  const vb = CHAT.querySelector(".vb"), sv = t - M.CLAUDE;
+  vb.style.boxShadow = sv > 0 ? `0 0 ${(40 * Math.exp(-sv * 2.5)).toFixed(1)}px rgba(164,123,255,.9)` : "none";
+  const ty = CHAT.querySelector(".ty"), st = t - M.TELL + 0.05, n = Math.floor(clamp(st / 0.9) * REQ.length);
+  ty.textContent = st < 0 ? "Describe your edit" : REQ.slice(0, n) + (Math.floor(t * 3) % 2 ? "" : "|");
+  ty.style.color = st < 0 ? "rgba(255,255,255,.4)" : "#fff";
+  const sd = t - M.WANT - 0.15; CHAT.querySelector(".sd").style.transform = `scale(${(1 + (sd > 0 ? 0.22 * Math.exp(-sd * 7) : 0)).toFixed(3)})`;
+});
+
+// ---------------------------------------------------------------- feature cards + "All of it."
+const FEAT = [["cuts", "Cuts", "Every pause, gone.", "CUTS"], ["caps", "Captions", "Word by word.", "CAPS"], ["zooms", "Zooms", "On every beat.", "ZOOMS"],
+              ["music", "Music", "Scored to the mood.", "MUSIC"], ["color", "Color", "Graded like film.", "COLOR"]];
+const POS = [[60, 140], [396, 140], [732, 140], [228, 318], [564, 318]];
+const CARDS = FEAT.map(([ic, ti, su], i) => TOP.appendChild($(`<div class="glass card" style="left:${POS[i][0]}px;top:${POS[i][1]}px">${ICO[ic]}<div class="t">${ti}</div><div class="s">${su}</div></div>`)));
+const ALL = TOP.appendChild($(`<div class="glass slab" style="text-align:left"><div class="big gt" style="font-size:150px;padding-bottom:10px">All of it.</div>
+  <div class="big" style="font-size:96px;color:#fff;letter-spacing:-3px;margin-top:6px">Just by chatting.</div></div>`));
+UPD.push((t) => {
+  const tA = M.ALL - 0.06, t1 = S.cuts[2] - 0.3;
+  CARDS.forEach((c, i) => {
+    const ts = M[FEAT[i][3]] - 0.1;
+    if (!vis(c, t > ts && t < tA + 0.45)) return;
+    const s = t - ts, o = prog(t, tA + i * 0.03, 0.35);
+    const p = br(c, s, 0.6, 30, o, 0.12);
+    c.style.boxShadow = `0 30px 80px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 ${s < 0.6 ? 2 : 0}px rgba(164,123,255,${(0.8 * (1 - clamp(s / 0.6))).toFixed(2)})`;
+  });
+  if (!vis(ALL, t > tA && t < t1 + 0.4)) return;
+  const o = prog(t, t1, 0.35);
+  br(ALL, t - tA, 0.5, 20, o, 0.03); br(ALL.children[0], t - tA, 0.7, 30, 0, 0.08); br(ALL.children[1], t - M.CHAT + 0.45, 0.7, 24, 0, 0.05);
+});
+
+// ---------------------------------------------------------------- Before / After segmented control
+const SEG = TOP.appendChild($(`<div class="glass seg"><div class="th"></div><div class="lb" style="left:10px">Before</div><div class="lb" style="left:380px">After</div></div>`));
+const SEGL = TOP.appendChild($(`<div class="abs D" style="left:0;width:1080px;top:372px;text-align:center;font-weight:600;font-size:38px;color:rgba(255,255,255,.72);letter-spacing:-.2px"></div>`));
+UPD.push((t) => {
+  const t0 = M.SO - 0.05, t1 = tEnd - 0.05;
+  if (!vis(SEG, t > t0 && t < t1 + 0.4)) { vis(SEGL, false); return; }
+  vis(SEGL, true);
+  const o = prog(t, t1, 0.35), sw = ioQuint(clamp((t - M.TURNS + 0.1) / 0.45));
+  br(SEG, t - t0, 0.6, 24, o, 0.05);
+  const th = SEG.querySelector(".th");
+  th.style.left = (10 + 360 * sw).toFixed(1) + "px";
+  th.style.background = sw > 0.5 ? G : "rgba(255,255,255,.9)";
+  th.style.boxShadow = sw > 0.5 ? `0 0 ${(30 + 20 * Math.sin(t * 6)).toFixed(1)}px rgba(255,111,176,.6)` : "0 6px 20px rgba(0,0,0,.25)";
+  const [lb, la] = SEG.querySelectorAll(".lb");
+  lb.style.color = sw < 0.5 ? "#111" : "rgba(255,255,255,.6)"; la.style.color = sw < 0.5 ? "rgba(255,255,255,.6)" : "#fff";
+  SEGL.textContent = t < M.WATCH - 0.05 ? "Raw. Unedited. Ungraded." : "Watch what it turns into.";
+  const sl = t < M.WATCH - 0.05 ? t - M.RAWW + 0.1 : t - M.WATCH + 0.05;
+  br(SEGL, sl, 0.5, 12, o);
+});
+
+// ---------------------------------------------------------------- end card: launch slide
+const END = TOP.appendChild($(`<div class="end"><div class="abs bgd" style="inset:0;background:radial-gradient(ellipse 80% 55% at 50% 48%, rgba(36,26,69,.92) 0%, rgba(8,7,14,.97) 60%, #050507 100%)"></div>
+  <div class="abs orb" style="left:240px;top:520px;width:600px;height:600px;border-radius:50%;background:${G};filter:blur(120px);opacity:.35"></div>
+  <div class="abs D in" style="left:0;width:1080px;top:640px;text-align:center;font-weight:500;font-size:44px;color:rgba(255,255,255,.7)">Edit your reels by chatting.</div>
+  <div class="abs big gt tt" style="left:0;width:1080px;top:720px;text-align:center;font-size:176px;padding-bottom:16px">Vibe Editor</div>
+  <div class="abs su" style="left:0;width:1080px;top:948px;text-align:center"><span style="display:inline-flex;align-items:center;gap:18px">${CLAUDE(54)}<span class="D" style="font-weight:600;font-size:56px;color:#fff;letter-spacing:-.8px">a plugin for Claude</span></span></div>
+  <div class="abs bt" style="left:0;width:1080px;top:1110px;text-align:center"><span style="display:inline-block;padding:2.5px;border-radius:999px;background:${G}"><span class="D" style="display:block;padding:20px 48px;border-radius:999px;background:#0d0b16;font-weight:600;font-size:36px;color:#fff">Available now</span></span></div></div>`));
+UPD.push((t) => {
+  if (!vis(END, t > tEnd)) return;
+  const s = t - tEnd;
+  END.querySelector(".bgd").style.opacity = oCubic(clamp(s / 0.5)).toFixed(3);
+  END.querySelector(".orb").style.transform = `scale(${(0.7 + 0.3 * oCubic(clamp(s / 1.5)) + 0.05 * Math.sin(t * 2)).toFixed(3)}) rotate(${(t * 20).toFixed(1)}deg)`;
+  END.querySelector(".orb").style.opacity = (0.35 * oCubic(clamp(s / 0.8))).toFixed(3);
+  br(END.querySelector(".in"), s - 0.3, 0.7, 20); br(END.querySelector(".tt"), s - 0.15, 0.9, 40, 0, 0.08);
+  END.querySelector(".tt").style.letterSpacing = (-4 + 8 * (1 - oQuint(clamp((s - 0.15) / 1.2)))).toFixed(2) + "px";
+  br(END.querySelector(".su"), s - 0.55, 0.7, 20); br(END.querySelector(".bt"), s - 0.85, 0.7, 20, 0, 0.1);
+});
+</script>
+</body></html>

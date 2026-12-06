@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- C06 "NLE editor": a video-editor interface. Program monitor (edited, the hero), source monitor (raw), a Claude
+chat panel where the prompt is typed and the edit steps are reported, transport + timecode, and a scrolling timeline
+(caption track, video clips with thumbnails split at the cuts, FX beat markers, the voice waveform, music) under a
+fixed playhead. The program monitor goes full screen for the hero moment; outro = export dialog -> CTA.
+texts:   hook_small, hook_big, prompt, left (RAW), right (EDITED), app, project, cta_title, cta_sub, cta_tag, done
+palette: bg, panel, panel2, line, fg, dim, accent, accent2, display, body, mono
+opts:    hero [r0, r1] (reel s, default VE-0.25 .. SO-0.1), steps [[moment|seconds, text], ...], radius, caps (uppercase labels) -->
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #st { position: absolute; inset: 0; overflow: hidden; }
+  .abs { position: absolute; }
+  .pn { position: absolute; overflow: hidden; }
+  .mon img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .lab { position: absolute; left: 0; top: 0; right: 0; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 19px; letter-spacing: 2px; z-index: 3; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .tc { font-variant-numeric: tabular-nums; }
+  .msg { padding: 14px 18px; border-radius: 18px; font-size: 24px; line-height: 1.3; margin-top: 12px; max-width: 330px; }
+  .trk { position: absolute; left: 40px; right: 40px; height: 62px; }
+  .th { position: absolute; left: 0; top: 0; width: 108px; height: 62px; display: flex; align-items: center; padding-left: 14px; font-size: 18px; letter-spacing: 2px; border-radius: 10px; }
+  .ln { position: absolute; left: 116px; right: 0; top: 0; height: 62px; overflow: hidden; border-radius: 10px; }
+  .blk { position: absolute; top: 8px; height: 46px; border-radius: 8px; padding: 0 10px; display: flex; align-items: center; font-size: 17px; white-space: nowrap; overflow: hidden; }
+</style></head>
+<body><div id="st"></div>
+<script src="../lib/cmp.js"></script>
+<script>
+const BG = P.bg || "#0b0b0d", PN = P.panel || "#141417", PN2 = P.panel2 || "#1c1c21", LN = P.line || "#2a2a31", FG = P.fg || "#fff", DIM = P.dim || "#8a8a95";
+const AC = P.accent || "#D4FF1E", AC2 = P.accent2 || "#ffffff", DF = P.display || "Inter", BF = P.body || "Inter", MF = P.mono || "JetBrains Mono";
+const O_ = C.opts || {}, RAD = O_.radius ?? 18, UP = (s) => (O_.caps === false ? s : s.toUpperCase());
+window.FONTS = [`400 100px ${DF}`, `600 30px ${BF}`, `700 30px "${MF}"`];
+const M = C.M, ST = $id("st");
+ST.style.background = BG; ST.style.fontFamily = BF; ST.style.color = FG;
+const hero = O_.hero || [M.VE - 0.25, M.SO - 0.1];
+const mt = (x) => typeof x === "number" ? x : (M[x] ?? 0);
+const STEPS = (O_.steps || [[0.4, "Cutting pauses and the retake…"], ["CAPS", "Captions on, word by word"], ["ZOOMS", "Punch-in zooms on the beats"], ["MUSIC", "Music bed + sound design"], ["COLOR", "Colour grade, subtle"], ["VE", "Title moment for the name"]]).map(([w, s]) => [mt(w), s]);
+// story data (voice waveform + cut times) lives next to the comparison frames
+let WAVE = [], CUTS = [];
+window.ready = window.ready.then(() => new Promise(res => { const x = new XMLHttpRequest(); x.open("GET", C.frames + "/../story.json");
+  x.onload = () => { try { const s = JSON.parse(x.responseText); WAVE = s.wave || []; CUTS = s.cuts || []; } catch (e) {} res(); }; x.onerror = () => res(); x.send(); }));
+
+// ---------------------------------------------------------------- layout
+const PG = [40, 122, 600, 1067], SRC = [664, 122, 376, 668], CHAT = [664, 806, 376, 383];
+const box = (x, y, w, h, bg, r = RAD, extra = "") => ST.appendChild($(`<div class="pn" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};border-radius:${r}px;border:2px solid ${LN};${extra}"></div>`));
+// title bar
+const TB = ST.appendChild($(`<div class="abs" style="left:40px;top:40px;width:1000px;height:60px;display:flex;align-items:center;gap:12px">
+  <div class="dot" style="background:${LN};width:16px;height:16px"></div><div class="dot" style="background:${LN};width:16px;height:16px"></div><div class="dot" style="background:${LN};width:16px;height:16px"></div>
+  <div style="margin-left:18px;font-family:${DF};font-size:30px;color:${FG};letter-spacing:1px">${X.app || "Vibe Editor"}</div>
+  <div style="font-size:20px;color:${DIM};margin-left:8px">/ ${X.project || "reel_final.vibe"}</div>
+  <div class="st" style="margin-left:auto;font-family:'${MF}';font-size:18px;letter-spacing:2px;color:${DIM};display:flex;align-items:center;gap:10px"><span class="dot sd" style="background:${AC}"></span><span class="stx">CLAUDE CONNECTED</span></div></div>`));
+// source monitor (raw)
+const SM = box(...SRC, "#000"); SM.classList.add("mon");
+SM.innerHTML = `<img><div class="lab" style="background:linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,0));color:#fff"><span class="dot" style="background:#ff4a3d"></span>${UP("Source")} · ${X.left || "RAW"}</div>
+  <div class="abs tc" style="left:16px;bottom:12px;font-family:'${MF}';font-size:18px;color:#fff;opacity:.85"></div>`;
+// chat panel
+const CP = box(...CHAT, PN);
+CP.innerHTML = `<div class="abs" style="left:0;top:0;right:0;height:56px;border-bottom:2px solid ${LN};display:flex;align-items:center;gap:12px;padding:0 18px">
+  <svg width="26" height="26" viewBox="0 0 100 100"><g fill="#D97757">${[...Array(8)].map((_, k) => `<rect x="45" y="4" width="10" height="44" rx="5" transform="rotate(${k * 45} 50 50)"/>`).join("")}</g></svg>
+  <span style="font-size:22px;font-weight:700">Claude</span><span style="font-size:16px;color:${DIM};margin-left:auto;font-family:'${MF}'">VIBE EDITOR</span></div>
+  <div class="ms abs" style="left:14px;right:14px;top:58px;bottom:84px;overflow:hidden"><div class="mi abs" style="left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start"></div></div>
+  <div class="abs" style="left:14px;right:14px;bottom:14px;height:58px;border:2px solid ${LN};border-radius:16px;background:${PN2};display:flex;align-items:center;padding:0 10px 0 16px;gap:10px">
+  <div class="in" style="flex:1;font-size:20px;white-space:nowrap;overflow:hidden;color:${DIM}"></div>
+  <div class="sb" style="width:40px;height:40px;border-radius:12px;background:${AC};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 34 34"><path d="M17 30V6M6 16l11-11 11 11" stroke="${BG}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`;
+const MSGS = [{ t: I - 0.55, who: "u", s: X.prompt || "cut it, caption it, make it hit" }, { t: I - 0.2, who: "a", s: "On it. Editing your reel…" }]
+  .concat(STEPS.map(([r, s]) => ({ t: I + r, who: "a", s: "✓ " + s }))).concat([{ t: I + D + 0.1, who: "a", s: X.done || "Done. Exported 1080×1920." }]);
+const MI = CP.querySelector(".mi");
+MSGS.forEach(m => { m.el = MI.appendChild($(`<div class="msg" style="${m.who === "u" ? `align-self:flex-end;background:${AC};color:${BG};font-weight:600` : `background:${PN2};color:${FG};border:2px solid ${LN}`}">${m.s}</div>`)); });
+// program monitor (edited) + placeholder hook
+const PM = box(...PG, "#000"); PM.classList.add("mon"); PM.style.zIndex = 5;
+PM.innerHTML = `<img><div class="lab pl" style="background:linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,0));color:#fff"><span class="dot" style="background:${AC}"></span>${UP("Program")} · ${X.right || "EDITED"}</div>
+  <div class="hk abs" style="inset:0;background:${PN};display:flex;flex-direction:column;justify-content:center;padding:0 46px">
+    <div class="h1" style="font-family:${BF};font-size:40px;color:${DIM};font-weight:600">${X.hook_small || "Same clip. Same phone."}</div>
+    <div class="h2" style="font-family:${DF};font-size:118px;line-height:.98;color:${FG};margin-top:18px">${X.hook_big || "No timeline."}</div>
+    <div class="pr" style="margin-top:40px;height:10px;border-radius:5px;background:${LN};overflow:hidden"><div style="height:100%;width:0;background:${AC}"></div></div>
+    <div class="pt" style="margin-top:14px;font-family:'${MF}';font-size:18px;letter-spacing:2px;color:${DIM}">WAITING FOR PROMPT</div></div>
+  <div class="ptc abs tc" style="left:18px;bottom:14px;font-family:'${MF}';font-size:20px;color:#fff;opacity:.85"></div>`;
+// transport
+const TR = ST.appendChild($(`<div class="abs" style="left:40px;top:1204px;width:1000px;height:56px;display:flex;align-items:center;gap:18px">
+  <div style="width:56px;height:56px;border-radius:50%;background:${AC};display:flex;align-items:center;justify-content:center"><svg class="pp" width="22" height="22" viewBox="0 0 22 22"></svg></div>
+  <div class="tc t1" style="font-family:'${MF}';font-size:34px;font-weight:700;color:${FG}"></div><div class="tc" style="font-family:'${MF}';font-size:22px;color:${DIM}">/ ${fmt(D)}</div>
+  <div class="bt" style="margin-left:auto;display:flex;gap:8px;align-items:center"></div></div>`));
+function fmt(r) { const f = Math.floor(r * FPS); return `00:${String(Math.floor(f / FPS)).padStart(2, "0")}:${String(f % FPS).padStart(2, "0")}`; }
+// timeline
+const TL = ST.appendChild($(`<div class="abs" style="left:0;top:1272px;width:1080px;height:648px"></div>`));
+const RUL = TL.appendChild($(`<canvas class="abs" style="left:156px;top:0" width="884" height="30"></canvas>`)).getContext("2d");
+const TRK = ["CAPTIONS", "VIDEO", "FX", "VOICE", "MUSIC"].map((n, k) => {
+  const el = TL.appendChild($(`<div class="trk" style="top:${36 + k * 70}px"><div class="th" style="background:${PN};color:${DIM};border:2px solid ${LN}">${UP(n)}</div>
+    <div class="ln" style="background:${PN};border:2px solid ${LN}"></div></div>`));
+  return el.querySelector(".ln");
+});
+const TW = 884 - 0, PPS = 150, PHX = 300;   // lane px/s, playhead x inside the lane
+const WCV = TRK[3].appendChild($(`<canvas class="abs" style="left:0;top:0" width="884" height="58"></canvas>`)).getContext("2d");
+const MCV = TRK[4].appendChild($(`<canvas class="abs" style="left:0;top:0" width="884" height="58"></canvas>`)).getContext("2d");
+const FCV = TRK[2].appendChild($(`<canvas class="abs" style="left:0;top:0" width="884" height="58"></canvas>`)).getContext("2d");
+const THUMBS = [...Array(18)].map(() => TRK[1].appendChild($(`<img class="abs" style="top:6px;height:46px;width:64px;object-fit:cover;border-radius:4px">`)));
+const VCV = TRK[1].appendChild($(`<canvas class="abs" style="left:0;top:0" width="884" height="58"></canvas>`)).getContext("2d");
+const CAPS = []; { let cur = []; C.words.forEach((w, i) => { if (cur.length && (cur.length >= 3 || w.t - cur[cur.length - 1].e > 0.3)) { CAPS.push(cur); cur = []; } cur.push(w); }); if (cur.length) CAPS.push(cur); }
+const CBL = CAPS.map(c => ({ t: c[0].t, e: c[c.length - 1].e, s: c.map(w => w.text).join(" "), el: TRK[0].appendChild($(`<div class="blk" style="background:${PN2};color:${FG};border:2px solid ${LN}"></div>`)) }));
+CBL.forEach(b => b.el.textContent = b.s);
+const PH = TL.appendChild($(`<div class="abs" style="left:${156 + PHX - 2}px;top:0;width:4px;height:420px;background:${AC};border-radius:2px;z-index:4"></div>`));
+PH.appendChild($(`<div class="abs" style="left:-10px;top:-4px;width:24px;height:18px;background:${AC};clip-path:polygon(0 0,100% 0,50% 100%)"></div>`));
+// outro: export dialog -> CTA
+const DLG = ST.appendChild($(`<div class="abs" style="inset:0;z-index:20">
+  <div class="dm abs" style="inset:0;background:${BG}"></div>
+  <div class="cd abs" style="left:110px;top:560px;width:860px;padding:56px 56px 60px;background:${PN};border:2px solid ${LN};border-radius:${RAD + 10}px;box-shadow:0 40px 120px rgba(0,0,0,.35)">
+    <div style="display:flex;align-items:center;gap:14px;font-family:'${MF}';font-size:20px;letter-spacing:3px;color:${DIM}"><span class="dot" style="background:${AC};width:14px;height:14px"></span><span class="ex">EXPORTING</span><span class="pc" style="margin-left:auto;color:${FG}"></span></div>
+    <div style="margin-top:22px;height:12px;border-radius:6px;background:${LN};overflow:hidden"><div class="eb" style="height:100%;width:0;background:${AC}"></div></div>
+    <div class="t1" style="font-family:${DF};font-size:132px;line-height:1;margin-top:58px;color:${FG}">${X.cta_title || "Vibe Editor"}</div>
+    <div class="t2" style="font-family:${BF};font-size:52px;font-weight:600;margin-top:20px;color:${AC2}">${X.cta_sub || "a plugin for Claude"}</div>
+    <div class="t3" style="display:inline-block;margin-top:46px;font-family:'${MF}';font-size:24px;letter-spacing:4px;color:${BG};background:${AC};border-radius:999px;padding:18px 32px 16px">${UP(X.cta_tag || "edit by chatting")}</div></div></div>`));
+function place(el, [x, y, w, h], r) { el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.height = h + "px"; if (r != null) el.style.borderRadius = r + "px"; }
+
+window.renderAt = async (t) => {
+  const r = reelT(t), inMain = t >= I && t < I + D, playing = t >= I - 0.05 && t < I + D;
+  // ---- intro: UI builds in, hook in the empty program monitor, prompt typed + sent
+  const ui = (k) => oCubic(clamp((t + 0.12 - k * 0.05) / 0.32));
+  [TB, SM, CP, TR, TL].forEach((el, k) => { el.style.opacity = ui(k + 1); el.style.transform = `translateY(${((1 - ui(k + 1)) * 40).toFixed(1)}px)`; });
+  PM.style.opacity = ui(0);
+  const hk = PM.querySelector(".hk"), H1 = hk.querySelector(".h1"), H2 = hk.querySelector(".h2");
+  if (!H2.dataset.fit) { H2.dataset.fit = 1; H2.style.display = "table"; let fs = 118, n = 0; while ((H2.offsetWidth > 508 || H2.offsetHeight > 560) && n++ < 60) { fs *= 0.95; H2.style.fontSize = fs + "px"; } }
+  vis(hk, t < I + 0.15, "flex"); hk.style.opacity = 1 - prog(t, I - 0.1, 0.25);
+  const a = spring(t + 0.1, 0.6, 13), b = spring(t - 0.25, 0.55, 13);
+  H1.style.opacity = clamp((t + 0.1) / 0.15); H1.style.transform = `translateY(${((1 - a) * 30).toFixed(1)}px)`;
+  H2.style.opacity = clamp((t - 0.22) / 0.15); H2.style.transform = `translateY(${((1 - b) * 50).toFixed(1)}px)`;
+  const gen = clamp((t - (I - 0.2)) / 0.25);
+  hk.querySelector(".pr > div").style.width = (gen * 100).toFixed(1) + "%";
+  hk.querySelector(".pt").textContent = t < I - 0.55 ? "WAITING FOR PROMPT" : "EDITING · " + Math.round(gen * 100) + "%";
+  const PRT = X.prompt || "cut it, caption it, make it hit", inp = CP.querySelector(".in");
+  const tt0 = 0.35, tt1 = I - 0.6, n = Math.floor(clamp((t - tt0) / (tt1 - tt0)) * PRT.length);
+  if (t < I - 0.55) { inp.textContent = n ? PRT.slice(0, n) + (Math.floor(t * 4) % 2 ? "|" : "") : "Describe your edit…"; inp.style.color = n ? FG : DIM; }
+  else { inp.textContent = "Ask for a change…"; inp.style.color = DIM; }
+  const sd = t - (I - 0.55); CP.querySelector(".sb").style.transform = `scale(${(1 + (sd > 0 && sd < 0.3 ? 0.2 * Math.sin(sd / 0.3 * Math.PI) : 0)).toFixed(3)})`;
+  // ---- chat messages (stack from the bottom, newest slides in)
+  let newest = null, hTot = 0;
+  MSGS.forEach(m => { const on = t >= m.t; m.el.style.display = on ? "block" : "none"; if (on) newest = m; });
+  if (newest) { const p = oCubic(clamp((t - newest.t) / 0.3)); MI.style.transform = `translateY(${((1 - p) * (newest.el.offsetHeight + 12)).toFixed(1)}px)`; newest.el.style.opacity = p; }
+  // ---- status, transport, timecodes
+  TB.querySelector(".stx").textContent = inMain ? "RENDERING PREVIEW" : t >= I + D ? "EXPORT READY" : "CLAUDE CONNECTED";
+  TB.querySelector(".sd").style.opacity = (Math.floor(t * 3) % 2 && inMain) ? 0.35 : 1;
+  TR.querySelector(".t1").textContent = fmt(r);
+  TR.querySelector(".pp").innerHTML = playing ? `<rect x="3" y="2" width="6" height="18" rx="1.5" fill="${BG}"/><rect x="13" y="2" width="6" height="18" rx="1.5" fill="${BG}"/>` : `<path d="M5 2 L20 11 L5 20 Z" fill="${BG}"/>`;
+  TR.querySelector(".bt").innerHTML = (C.beats || []).map(bt => { const d = r - bt, hit = d >= 0 && d < 0.35; return `<div style="width:${hit ? 18 : 12}px;height:${hit ? 18 : 12}px;transform:rotate(45deg);background:${d >= 0 ? AC : LN}"></div>`; }).join("");
+  SM.querySelector(".tc").textContent = fmt(r); PM.querySelector(".ptc").textContent = fmt(r);
+  // ---- timeline (scrolls under a fixed playhead)
+  const X0 = (tm) => PHX + (tm - r) * PPS;
+  RUL.clearRect(0, 0, 884, 30); RUL.fillStyle = DIM; RUL.font = `16px "${MF}"`;
+  for (let s = Math.floor(r - 3); s < r + 6; s += 0.5) { if (s < 0 || s > D) continue; const x = X0(s); RUL.fillRect(x, s % 1 === 0 ? 14 : 22, 2, s % 1 === 0 ? 16 : 8); if (s % 1 === 0) RUL.fillText(`${Math.round(s)}s`, x + 6, 14); }
+  CBL.forEach(b => { const x = X0(b.t), w = Math.max(30, (b.e - b.t) * PPS - 4), on = r >= b.t && r < b.e + 0.15;
+    if (!vis(b.el, x < 900 && x + w > -10, "flex")) return; b.el.style.left = x + "px"; b.el.style.width = w + "px";
+    b.el.style.background = on ? AC : PN2; b.el.style.color = on ? BG : FG; b.el.style.borderColor = on ? AC : LN; });
+  // video thumbs + clip borders split at the cuts
+  const step = 64 / PPS, s0 = Math.floor((r - PHX / PPS) / step) * step;
+  const segs = [0, ...CUTS, D];
+  THUMBS.forEach((im, k) => { const tm = s0 + k * step; const ok = tm >= 0 && tm < D; vis(im, ok); if (ok) { im.style.left = X0(tm) + "px"; } });
+  await Promise.all(THUMBS.map((im, k) => { const tm = s0 + k * step; return tm >= 0 && tm < D ? setVideo(im, "ed", tm + step / 2) : null; }));
+  VCV.clearRect(0, 0, 884, 58);
+  for (let k = 0; k < segs.length - 1; k++) { const x0 = X0(segs[k]), x1 = X0(segs[k + 1]), on = r >= segs[k] && r < segs[k + 1];
+    VCV.strokeStyle = on ? AC : FG; VCV.globalAlpha = on ? 1 : 0.35; VCV.lineWidth = 4; VCV.beginPath(); VCV.roundRect(x0 + 3, 4, x1 - x0 - 6, 50, 8); VCV.stroke();
+    VCV.globalAlpha = 1; VCV.fillStyle = PN; VCV.fillRect(x1 - 3, 0, 6, 58); }
+  // fx: beat diamonds
+  FCV.clearRect(0, 0, 884, 58);
+  (C.beats || []).forEach((bt, k) => { const x = X0(bt), d = r - bt, hit = d >= 0 && d < 0.4; FCV.save(); FCV.translate(x, 29); FCV.rotate(Math.PI / 4);
+    const s = hit ? 22 * (1 + 0.4 * (1 - d / 0.4)) : 16; FCV.fillStyle = d >= 0 ? AC : DIM; FCV.fillRect(-s / 2, -s / 2, s, s); FCV.restore();
+    FCV.fillStyle = d >= 0 ? FG : DIM; FCV.font = `15px "${MF}"`; FCV.fillText(["ZOOM", "TITLE", "HIT", "SFX"][k % 4], x + 18, 35); });
+  // voice waveform + music
+  WCV.clearRect(0, 0, 884, 58); MCV.clearRect(0, 0, 884, 58);
+  for (let x = 0; x < 884; x += 4) { const tm = r + (x - PHX) / PPS; if (tm < 0 || tm > D) continue;
+    const v = WAVE.length ? (WAVE[Math.min(WAVE.length - 1, Math.floor(tm * 60))] || 0) : 0.2, hgt = Math.max(2, Math.min(52, v * 70));
+    WCV.fillStyle = x < PHX ? AC : FG; WCV.globalAlpha = x < PHX ? 0.95 : 0.4; WCV.fillRect(x, 29 - hgt / 2, 3, hgt);
+    const mv = 0.35 + 0.25 * Math.abs(Math.sin(tm * 7.7)) * (0.6 + 0.4 * Math.sin(tm * 1.3)) + 0.2 * ((Math.floor(tm * 8) % 2) ? 1 : 0.3);
+    MCV.fillStyle = x < PHX ? AC2 : DIM; MCV.globalAlpha = x < PHX ? 0.8 : 0.35; MCV.fillRect(x, 29 - mv * 22, 3, mv * 44); }
+  WCV.globalAlpha = MCV.globalAlpha = 1;
+  // ---- hero: program monitor goes full screen
+  const hIn = ioQuint(prog(r, hero[0], 0.45)) * (inMain ? 1 : 0), hOut = ioQuint(prog(r, hero[1], 0.45)), Hh = hIn * (1 - hOut);
+  const g = PG.map((v, k) => lerp(v, [0, 0, 1080, 1920][k], Hh));
+  place(PM, g, lerp(RAD, 0, Hh)); PM.style.borderWidth = (2 * (1 - Hh)).toFixed(2) + "px";
+  PM.querySelector(".pl").style.opacity = 1 - Hh; PM.querySelector(".ptc").style.opacity = 0.85 * (1 - Hh);
+  // ---- outro dialog
+  const o = t - (I + D + 0.1);
+  if (vis(DLG, o > 0)) {
+    DLG.querySelector(".dm").style.opacity = (0.82 * oCubic(clamp(o / 0.35))).toFixed(3);
+    const cd = DLG.querySelector(".cd"), cs = spring(o - 0.05, 0.62, 13);
+    cd.style.opacity = clamp(o / 0.15); cd.style.transform = `translateY(${((1 - cs) * 120).toFixed(1)}px) scale(${(0.94 + 0.06 * cs).toFixed(3)})`;
+    const ep = oCubic(clamp((o - 0.1) / 0.6)); DLG.querySelector(".eb").style.width = (ep * 100).toFixed(1) + "%";
+    DLG.querySelector(".pc").textContent = Math.round(ep * 100) + "%"; DLG.querySelector(".ex").textContent = ep >= 1 ? "EXPORTED ✓" : "EXPORTING";
+    [".t1", ".t2", ".t3"].forEach((c, k) => { const el = DLG.querySelector(c), s = spring(o - 0.55 - k * 0.15, 0.62, 13); el.style.opacity = clamp((o - 0.55 - k * 0.15) / 0.15); el.style.transform = `translateY(${((1 - s) * 40).toFixed(1)}px)`; });
+  }
+  await Promise.all([setVideo(SM.querySelector("img"), "raw", r), setVideo(PM.querySelector("img"), "ed", r)]);
+  await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+};
+</script></body></html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- C05 "Comment reply": opens on a social comment sticker ("how do you edit like this??") with the hook and the
+prompt typed underneath, then the sticker docks top-left and the reply video plays: the edit big in a rounded card,
+the raw take in a small picture-in-picture "before" card, viewer comments popping in at the side, a like counter
+on the sticker. Outro: the sticker returns as a comment thread with the creator's reply + the CTA.
+texts:   comment_user, comment, reply_label, hook_small, hook_big, before, after, prompt, side_comments [..],
+         cta_title, cta_sub, cta_tag
+palette: bg, bg2, fg, accent, accent2, grad (css gradient), display, display_weight, body, body_weight,
+         sticker ("glass" dark frosted | "y2k" white + gradient rim | "paper" white)
+opts:    pip ("glass" | "window"), likes, sparkles (bool) -->
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #st { position: absolute; inset: 0; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); }
+  .card { position: absolute; overflow: hidden; }
+  .card img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .stk { position: absolute; left: 0; top: 0; width: 900px; transform-origin: 0 0; }
+  .stk .in { border-radius: 40px; padding: 30px 38px 34px; }
+  .stk .hd { display: flex; align-items: center; gap: 18px; }
+  .stk .av { width: 70px; height: 70px; border-radius: 50%; padding: 4px; flex: none; }
+  .stk .av i { display: block; width: 100%; height: 100%; border-radius: 50%; }
+  .bub { position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 24px 14px 14px; border-radius: 30px; white-space: nowrap; }
+  .bub .a { width: 46px; height: 46px; border-radius: 50%; flex: none; }
+  .lab { position: absolute; white-space: nowrap; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><div id="st"></div>
+<script src="../lib/cmp.js"></script>
+<script>
+const BG = P.bg || "#0a0a10", BG2 = P.bg2 || "#1b1530", FG = P.fg || "#fff", AC = P.accent || "#a47bff", AC2 = P.accent2 || "#ff6fb0";
+const GR = P.grad || `linear-gradient(90deg, ${AC}, ${AC2})`;
+const DF = P.display || "Inter Display", DW = P.display_weight || 800, BF = P.body || "Inter", BW = P.body_weight || 600;
+const SK = P.sticker || "glass", OP = C.opts || {};
+window.FONTS = [`${DW} 100px ${DF}`, `${BW} 40px ${BF}`, "700 40px Inter", "500 30px Inter"];
+const M = C.M, ST = $id("st");
+const df = `font-family:'${DF}';font-weight:${DW}`, bf = `font-family:'${BF}';font-weight:${BW}`;
+const dark = SK === "glass";
+// ---------------------------------------------------------------- stage
+ST.style.background = `linear-gradient(160deg, ${BG} 0%, ${BG2} 100%)`;
+const O1 = ST.appendChild($(`<div class="orb" style="width:760px;height:760px;background:${AC};opacity:${dark ? .35 : .45}"></div>`));
+const O2 = ST.appendChild($(`<div class="orb" style="width:680px;height:680px;background:${AC2};opacity:${dark ? .28 : .4}"></div>`));
+const SPC = OP.sparkles ? ST.appendChild($(`<canvas width="1080" height="1920"></canvas>`)).getContext("2d") : null;
+// ---------------------------------------------------------------- edited card + raw pip
+const CARD = ST.appendChild($(`<div class="card"><img></div>`)), IE = CARD.querySelector("img");
+const PIP = ST.appendChild($(`<div class="card"><img></div>`)), IR = PIP.querySelector("img");
+const PIPL = ST.appendChild($(`<div class="lab" style="${bf};font-size:26px;padding:8px 18px 7px;border-radius:999px;background:${dark ? "rgba(255,255,255,.16)" : "#fff"};color:${dark ? "#fff" : FG};${dark ? "backdrop-filter:blur(10px);" : `border:3px solid ${AC}`}">${X.before || "before"}</div>`));
+const EDL = ST.appendChild($(`<div class="lab" style="${bf};font-size:26px;padding:8px 18px 7px;border-radius:999px;background:${GR};color:#fff">${X.after || "after"}</div>`));
+if (OP.pip === "window") {
+  PIP.style.border = "5px solid #fff"; PIP.style.boxShadow = `0 0 0 4px ${AC}, 0 20px 40px rgba(80,20,140,.35)`;
+  PIP.insertAdjacentHTML("afterbegin", `<div style="position:absolute;left:0;right:0;top:0;height:30px;z-index:2;background:linear-gradient(180deg,#d9f3ff,${AC2});display:flex;align-items:center;padding:0 10px;gap:6px">
+    <i style="width:12px;height:12px;border-radius:50%;background:#ff9ad5;border:1.5px solid #fff"></i><i style="width:12px;height:12px;border-radius:50%;background:#ffe27a;border:1.5px solid #fff"></i></div>`);
+} else { PIP.style.border = "3px solid rgba(255,255,255,.35)"; PIP.style.boxShadow = "0 24px 50px rgba(0,0,0,.5)"; }
+// ---------------------------------------------------------------- the comment sticker
+const avg = `linear-gradient(45deg, ${AC}, ${AC2})`;
+const stkBG = dark ? "rgba(22,20,34,.72)" : "#fff";
+const STK = ST.appendChild($(`<div class="stk"><div class="in" style="background:${stkBG};${dark ? "backdrop-filter:blur(24px);border:2px solid rgba(255,255,255,.16);" : ""}box-shadow:0 30px 70px rgba(0,0,0,${dark ? .45 : .2})${SK === "y2k" ? `, 0 0 0 6px #fff, 0 0 0 11px ${AC}` : ""}">
+  <div class="hd"><div class="av" style="background:${avg}"><i style="background:linear-gradient(135deg,#d6d6e2,#7c7c92)"></i></div>
+    <div style="flex:1;min-width:0"><div style="font-family:Inter;font-weight:500;font-size:27px;color:${dark ? "rgba(255,255,255,.6)" : "#8a8a99"}">${X.reply_label || "Reply to comment"}</div>
+    <div class="ct" style="font-family:Inter;font-weight:700;font-size:46px;line-height:1.15;color:${dark ? "#fff" : "#16161d"};margin-top:6px">${X.comment || "how do you edit like this??"}</div></div></div>
+  <div class="ft" style="display:flex;align-items:center;gap:26px;margin-top:20px;padding-left:88px;font-family:Inter;font-weight:600;font-size:26px;color:${dark ? "rgba(255,255,255,.55)" : "#9a9aa8"}">
+    <span>2h</span><span class="lk"></span><span>Reply</span>
+    <svg style="margin-left:auto" width="34" height="32" viewBox="0 0 30 28"><path class="hp" d="M15 26 C6 19 2 14 2 8.6 2 4.7 5 2 8.6 2c2.6 0 4.8 1.4 6.4 3.6C16.6 3.4 18.8 2 21.4 2 25 2 28 4.7 28 8.6 28 14 24 19 15 26z" fill="none" stroke="${dark ? "#fff" : "#16161d"}" stroke-width="2.4"/></svg></div>
+  <div class="rp" style="display:flex;align-items:flex-start;gap:16px;margin-top:22px;padding-left:88px">
+    <div style="width:52px;height:52px;border-radius:50%;background:${avg};flex:none;border:3px solid ${dark ? "#222" : "#fff"}"></div>
+    <div><div style="font-family:Inter;font-weight:600;font-size:24px;color:${dark ? "rgba(255,255,255,.6)" : "#8a8a99"}">creator · <span style="color:${AC}">Author</span></div>
+    <div style="font-family:Inter;font-weight:700;font-size:38px;line-height:1.2;color:${dark ? "#fff" : "#16161d"};margin-top:4px">${X.cta_title || "Vibe Editor"} — ${X.cta_sub || "a plugin for Claude"} ✨</div></div></div></div></div>`));
+const RP = STK.querySelector(".rp");
+// hook copy + prompt line
+const HS = ST.appendChild($(`<div class="lab" style="left:0;width:1080px;text-align:center;${bf};font-size:40px;color:${FG};opacity:.75;letter-spacing:1px">${X.hook_small || ""}</div>`));
+const HB = ST.appendChild($(`<div class="lab" style="left:0;width:1080px;text-align:center;${df};font-size:150px;line-height:1.1;color:${FG}"><span style="background:${GR};-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 10px 14px">${X.hook_big || "One sentence."}</span></div>`));
+const PRM = ST.appendChild($(`<div class="lab" style="left:0;width:1080px;text-align:center"><span style="display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:999px;background:${dark ? "rgba(255,255,255,.08)" : "#ffffffcc"};border:2px solid ${dark ? "rgba(255,255,255,.16)" : AC};font-family:Inter;font-weight:600;font-size:34px;color:${dark ? "#fff" : FG}">
+  <span style="font-size:22px;letter-spacing:3px;color:${AC}">PROMPT</span><span class="pt"></span></span></div>`));
+// side comments
+const SC = (X.side_comments || []).map((txt, i) => ST.appendChild($(`<div class="bub" style="background:${dark ? "rgba(20,18,30,.78)" : "#ffffffee"};${dark ? "border:1.5px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);" : `box-shadow:0 10px 24px rgba(80,20,140,.2);border:3px solid #fff;`}">
+  <div class="a" style="background:linear-gradient(135deg, ${["#ffb86b", "#6ea8ff", "#ff6fb0", "#7be3a0", "#c9b4ff"][i % 5]}, #888)"></div>
+  <div style="font-family:Inter;font-weight:600;font-size:28px;color:${dark ? "#fff" : "#16161d"}">${txt}</div></div>`)));
+const CTA = ST.appendChild($(`<div class="lab" style="left:0;width:1080px;text-align:center">
+  <div class="t" style="${df};font-size:176px;line-height:1.05;color:${FG}"><span style="background:${GR};-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 10px 16px">${X.cta_title || "Vibe Editor"}</span></div>
+  <div class="s" style="${bf};font-size:60px;color:${FG};margin-top:6px">${X.cta_sub || "a plugin for Claude"}</div>
+  <div class="g" style="display:inline-block;margin-top:40px;padding:3px;border-radius:999px;background:${GR}"><div style="padding:18px 46px;border-radius:999px;background:${dark ? "#0d0b16" : "#fff"};${bf};font-size:34px;color:${FG};letter-spacing:1px">${X.cta_tag || "edit by chatting"}</div></div></div>`));
+const fmt = (n) => n < 1000 ? String(Math.round(n)) : (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+function spark(x, y, r, a) { if (!SPC || r < .5) return; SPC.save(); SPC.globalAlpha = a; SPC.translate(x, y); SPC.fillStyle = "#fff"; SPC.shadowColor = AC; SPC.shadowBlur = r;
+  SPC.beginPath(); SPC.moveTo(0, -r); SPC.quadraticCurveTo(r * .14, -r * .14, r, 0); SPC.quadraticCurveTo(r * .14, r * .14, 0, r); SPC.quadraticCurveTo(-r * .14, r * .14, -r, 0); SPC.quadraticCurveTo(-r * .14, -r * .14, 0, -r); SPC.fill(); SPC.restore(); }
+const lerpA = (A, B, p) => A.map((v, k) => lerp(v, B[k], p));
+function box(el, [x, y, w, h], r) { Object.assign(el.style, { left: x.toFixed(1) + "px", top: y.toFixed(1) + "px", width: w.toFixed(1) + "px", height: h.toFixed(1) + "px", borderRadius: r + "px" }); }
+
+window.renderAt = async (t) => {
+  const r = reelT(t), inMain = t >= I && t < I + D;
+  const dock = ioQuint(prog(t, I - 0.75, 0.75)), undock = ioQuint(prog(t, I + D - 0.05, 0.7));
+  // ---- stage
+  O1.style.left = (-160 + 120 * Math.sin(t * 0.45)).toFixed(1) + "px"; O1.style.top = (180 + 90 * Math.cos(t * 0.37)).toFixed(1) + "px";
+  O2.style.left = (480 + 110 * Math.cos(t * 0.5)).toFixed(1) + "px"; O2.style.top = (1100 + 100 * Math.sin(t * 0.41)).toFixed(1) + "px";
+  // ---- edited card (big) rises in, shrinks away for the outro
+  const CE0 = [108, 1950, 864, 1536], CE1 = [108, 330, 864, 1536], CE2 = [290, 1150, 500, 889];
+  const ce = undock > 0 ? lerpA(CE1, CE2, undock) : lerpA(CE0, CE1, dock);
+  box(CARD, ce, 44); CARD.style.opacity = (1 - clamp(undock * 1.8)).toFixed(3);
+  CARD.style.boxShadow = `0 40px 90px rgba(0,0,0,${dark ? .6 : .25}), 0 0 0 3px ${dark ? "rgba(255,255,255,.12)" : "#fff"}`;
+  // beat punch on the edited card
+  let bp = 0; for (const b of (C.beats || [])) { const d = r - b; if (inMain && d >= 0 && d < 0.35) bp = Math.max(bp, Math.exp(-d * 10)); }
+  CARD.style.transform = `scale(${(1 + 0.012 * bp).toFixed(4)})`;
+  // ---- raw pip: drops into the top-right, wobbles gently
+  const pipIn = spring(t - (I - 0.35), 0.55, 12), pw = 180, ph = 320;
+  box(PIP, [858, 112 + (1 - pipIn) * -500, pw, ph], OP.pip === "window" ? 18 : 28);
+  PIP.style.transform = `rotate(${(4 + 1.2 * Math.sin(t * 1.3)).toFixed(2)}deg)`; PIP.style.opacity = (clamp(pipIn * 2) * (1 - clamp(undock * 1.8))).toFixed(3);
+  PIPL.style.left = "846px"; PIPL.style.top = (404 + (1 - pipIn) * -500).toFixed(1) + "px"; PIPL.style.opacity = PIP.style.opacity; PIPL.style.transform = "rotate(4deg)";
+  EDL.style.left = (ce[0] + 26).toFixed(1) + "px"; EDL.style.top = (ce[1] + 26).toFixed(1) + "px"; EDL.style.opacity = (dock * (1 - undock) * (r < 3 ? 1 : 1 - clamp((r - 3) / 0.4))).toFixed(3);
+  // ---- the sticker: big centre (intro) -> docked top-left (main) -> thread (outro)
+  const sIn = spring(t - 0.05, 0.5, 13);
+  const S0 = [90, 640, 1.0], S1 = [56, 112, 0.84], S2 = [90, 210, 1.0];
+  const sv = undock > 0 ? lerpA(S1, S2, undock) : lerpA(S0, S1, dock);
+  STK.style.transform = `translate(${sv[0].toFixed(1)}px, ${sv[1].toFixed(1)}px) scale(${(sv[2] * (0.6 + 0.4 * sIn)).toFixed(4)}) rotate(${(-2 * (1 - sIn) + (inMain ? -1.5 : 0)).toFixed(2)}deg)`;
+  STK.style.opacity = clamp(sIn * 2).toFixed(3);
+  // docked: comment text only (footer + reply hidden), thread grows in the outro
+  STK.querySelector(".ft").style.display = dock > 0.5 && undock < 0.5 ? "none" : "flex";
+  vis(RP, undock > 0.3, "flex"); RP.style.opacity = clamp((t - (I + D + 0.45)) / 0.3).toFixed(3);
+  RP.style.transform = `translateY(${((1 - spring(t - (I + D + 0.45), 0.6, 13)) * 30).toFixed(1)}px)`;
+  const likes = (OP.likes || 24000) * Math.pow(clamp((t - 0.6) / (T - 1.2)), 1.3);
+  STK.querySelector(".lk").textContent = fmt(Math.max(1, likes)) + " likes";
+  const hp = STK.querySelector(".hp"), liked = t > I + D + 0.9;
+  hp.setAttribute("fill", liked ? AC2 : "none"); hp.setAttribute("stroke", liked ? AC2 : (dark ? "#fff" : "#16161d"));
+  // ---- hook copy (intro only)
+  const hk = 1 - ioCubic(prog(t, I - 0.8, 0.4));
+  HS.style.top = "520px"; HS.style.opacity = (oCubic(prog(t, 0.35, 0.4)) * hk).toFixed(3);
+  const hb = spring(t - 0.55, 0.6, 13);
+  HB.style.top = "940px"; HB.style.opacity = (clamp(hb * 1.5) * hk).toFixed(3); HB.style.transform = `translateY(${((1 - hb) * 60).toFixed(1)}px)`;
+  HB.style.filter = hb < 0.95 ? `blur(${((1 - clamp(hb)) * 14).toFixed(1)}px)` : "none";
+  const ptxt = X.prompt || "", n = Math.floor(clamp((t - 0.95) / 0.75) * ptxt.length);
+  PRM.style.top = "1160px"; PRM.style.opacity = (oCubic(prog(t, 0.85, 0.3)) * hk).toFixed(3);
+  PRM.querySelector(".pt").textContent = `“${ptxt.slice(0, n)}${n < ptxt.length ? "|" : "”"}`;
+  // ---- side comments, one at a time, sliding up at the left edge
+  const nC = SC.length, span = D - 4, per = nC ? span / nC : 1;
+  SC.forEach((el, i) => { const t0 = I + 2 + i * per, s = t - t0;
+    if (!vis(el, inMain && s > 0 && s < per - 0.1, "flex")) return;
+    const a = spring(s, 0.55, 14), o = prog(s, per - 0.6, 0.45);
+    el.style.left = "40px"; el.style.top = (1180 - 40 * a - 30 * o).toFixed(1) + "px";
+    el.style.opacity = (clamp(s / 0.12) * (1 - o)).toFixed(3); el.style.transform = `scale(${(0.8 + 0.2 * a).toFixed(3)})`; el.style.transformOrigin = "0 50%"; });
+  // ---- sparkles (palette option)
+  if (SPC) { SPC.clearRect(0, 0, 1080, 1920); const rr = rng(5);
+    for (let i = 0; i < 14; i++) { const x = rr() * 1080, y = rr() * 1920, ph = rr() * 6, sz = 10 + rr() * 22;
+      spark(x, y, sz * Math.abs(Math.sin(t * 2.2 + ph)), 0.85); } }
+  // ---- outro CTA (above the thread)
+  const o = t - (I + D + 0.4), co = spring(o, 0.62, 12);
+  CTA.style.top = "860px"; CTA.style.opacity = clamp(o / 0.3).toFixed(3);
+  CTA.style.transform = `translateY(${((1 - co) * 90).toFixed(1)}px)`;
+  CTA.querySelector(".s").style.opacity = clamp((o - 0.3) / 0.3).toFixed(3); CTA.querySelector(".g").style.opacity = clamp((o - 0.55) / 0.3).toFixed(3);
+  await Promise.all([setVideo(IR, "raw", r), setVideo(IE, "ed", r)]);
+  await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+};
+</script></body></html>

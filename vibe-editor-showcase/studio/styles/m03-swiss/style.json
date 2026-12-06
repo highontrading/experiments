@@ -1,0 +1,226 @@
+{
+  "name": "Swiss Grid",
+  "job": "man",
+  "cuts": "hard",
+  "tail": 2.2,
+  "focus": [
+    540,
+    760
+  ],
+  "camera": [
+    [
+      0,
+      1.0
+    ],
+    [
+      "DUBAI-0.03",
+      1.0
+    ],
+    [
+      "DUBAI",
+      1.06
+    ],
+    [
+      "NOED-0.03",
+      1.06
+    ],
+    [
+      "NOED",
+      1.16
+    ],
+    [
+      "NOTL-0.03",
+      1.16
+    ],
+    [
+      "NOTL",
+      1.24
+    ],
+    [
+      8.1,
+      1.24
+    ],
+    [
+      8.14,
+      1.04
+    ],
+    [
+      "CLAUDE-0.03",
+      1.04
+    ],
+    [
+      "CLAUDE",
+      1.12
+    ],
+    [
+      12.88,
+      1.12
+    ],
+    [
+      12.92,
+      1.02
+    ],
+    [
+      "ALL-0.03",
+      1.02
+    ],
+    [
+      "ALL",
+      1.14
+    ],
+    [
+      18.18,
+      1.14
+    ],
+    [
+      18.22,
+      1.0
+    ],
+    [
+      "PLUGIN-0.03",
+      1.0
+    ],
+    [
+      "PLUGIN",
+      1.08
+    ],
+    [
+      "SO-0.03",
+      1.08
+    ],
+    [
+      "SO",
+      1.0
+    ],
+    [
+      "T",
+      1.0
+    ]
+  ],
+  "beats": [
+    "DUBAI",
+    "NOED",
+    "NOTL",
+    "CUTS",
+    "CAPS",
+    "ZOOMS",
+    "MUSIC",
+    "COLOR",
+    "VE",
+    "RAWW"
+  ],
+  "music": {
+    "prompt": "Instrumental minimal techno with a tight electronic pulse: dry punchy kick, crisp closed hats, clicky rimshot percussion, a precise sequenced analog synth arpeggio, deep round bassline, 124 bpm, clean and architectural, driving from the first second, no vocals, no intro",
+    "db": -20,
+    "duck": 0.5
+  },
+  "sfx": {
+    "blip": {
+      "prompt": "single short clean digital user interface blip, high sine tone, precise, dry",
+      "dur": 0.5,
+      "influence": 0.75
+    },
+    "click": {
+      "prompt": "single crisp mechanical switch click, metallic, very short, dry",
+      "dur": 0.5,
+      "influence": 0.75
+    },
+    "tick": {
+      "prompt": "single mechanical clock escapement tick, tiny, dry",
+      "dur": 0.5,
+      "influence": 0.75
+    },
+    "wipe": {
+      "prompt": "short fast clean electronic swipe sweep, filtered noise, 0.3 seconds, no tail",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "kick": {
+      "prompt": "single deep tight electronic kick drum hit with short sub tail, dry",
+      "dur": 0.6,
+      "influence": 0.75
+    },
+    "counter": {
+      "prompt": "fast mechanical split-flap counter flipping rapidly, small clicks, short",
+      "dur": 0.8,
+      "influence": 0.7
+    }
+  },
+  "room": 0.35,
+  "wet": 0.06,
+  "compare": {
+    "template": "c03",
+    "I": 2.3,
+    "O": 2.8,
+    "texts": {
+      "hook_kicker": "FIG. 2 — BEFORE / AFTER",
+      "hook_big": "Left: raw.<br>Right: one chat.",
+      "hook_small": "Drag the line →",
+      "left": "Raw",
+      "right": "Edited",
+      "cta_kicker": "05 — PRODUCT",
+      "cta_title": "Vibe<br>Editor",
+      "cta_sub": "A plugin for Claude.",
+      "cta_tag": "Edit your reels by chatting"
+    },
+    "palette": {
+      "bg": "#ffffff",
+      "fg": "#0b0b0b",
+      "accent": "#e4002b",
+      "accent2": "#e4002b",
+      "line": "#ffffff",
+      "handle": "#e4002b",
+      "handle_fg": "#ffffff",
+      "raw_bg": "#0b0b0b",
+      "raw_fg": "#ffffff",
+      "ed_bg": "#e4002b",
+      "ed_fg": "#ffffff",
+      "note_bg": "#0b0b0b",
+      "note_fg": "#ffffff",
+      "dim": "rgba(255,255,255,.84)",
+      "display": "'Inter Display'",
+      "display_weight": 900,
+      "body": "'Inter Display'",
+      "body_weight": 700
+    },
+    "opts": {
+      "handle": "square",
+      "cursor": "arrow",
+      "labels": "block",
+      "handle_y": 1060,
+      "label_y": 1500,
+      "rest": 0,
+      "hook_size": 112,
+      "cta_size": 190,
+      "cta_align": "left",
+      "cta_y": 860,
+      "sweeps": [
+        [
+          5.7,
+          7.9,
+          820,
+          "Raw: no editor"
+        ],
+        [
+          9.5,
+          11.6,
+          560,
+          "Raw: 0 graphics"
+        ],
+        [
+          22.0,
+          24.3,
+          900,
+          "Raw version"
+        ]
+      ],
+      "snd": {
+        "hit": "kick",
+        "grab": "click",
+        "swipe": "wipe",
+        "cta": "kick"
+      },
+      "thumb_y": 200
+    }
+  }
+}

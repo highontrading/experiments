@@ -1,0 +1,76 @@
+{
+  "name": "Luxury Gold Minimal",
+  "job": "man",
+  "cuts": "soft",
+  "tail": 2.0,
+  "focus": [540, 760],
+  "camera": [
+    [0, 1.0],
+    ["NOED", 1.04],
+    [8.0, 1.07],
+    [8.4, 1.02],
+    ["CLAUDE", 1.04],
+    [12.8, 1.07],
+    [13.2, 1.0],
+    ["ALL", 1.02],
+    ["CHAT", 1.06],
+    [18.1, 1.08],
+    [18.5, 1.02],
+    ["PLUGIN", 1.05],
+    ["SO", 1.06],
+    ["WATCH", 1.03],
+    ["T", 1.09]
+  ],
+  "beats": ["NOED", "NOTL", "CLAUDE", "CUTS", "CAPS", "ZOOMS", "MUSIC", "COLOR", "ALL", "VE", "PLUGIN"],
+  "music": {
+    "prompt": "Instrumental deep lounge house for a luxury Dubai hotel rooftop at golden hour: warm deep bassline, soft four-on-the-floor kick, brushed shakers, smooth Rhodes chords, airy pads, subtle saxophone-like synth lead, sophisticated and expensive, 118 bpm, groove starts immediately, no vocals, no intro silence",
+    "db": -21,
+    "duck": 0.5
+  },
+  "sfx": {
+    "chime": {"prompt": "single soft elegant high chime, crystal bell, gentle shimmer tail, luxurious", "dur": 1.5, "influence": 0.7},
+    "silk": {"prompt": "soft silk fabric swish, smooth gentle airy movement, short, close", "dur": 0.8, "influence": 0.7},
+    "ting": {"prompt": "single champagne glass ting, delicate crystal clink, clean, short tail", "dur": 1.0, "influence": 0.75},
+    "boom": {"prompt": "deep soft warm sub bass swell hit, cinematic, smooth, no distortion, short", "dur": 1.5, "influence": 0.6},
+    "shimmer": {"prompt": "soft rising golden shimmer swell, airy sparkle, elegant, 1.2 seconds", "dur": 1.3, "influence": 0.6},
+    "key": {"prompt": "single soft click of a luxury pen or typewriter key, subtle, close, dry", "dur": 0.5, "influence": 0.7}
+  },
+  "room": 0.7,
+  "wet": 0.14,
+  "compare": {
+    "template": "c08",
+    "I": 2.4,
+    "O": 2.8,
+    "texts": {
+      "masthead": "LUXE",
+      "issue": "N° 09 · Dubai · December 2026",
+      "cover_lines": ["No editor.", "No timeline.", "One conversation."],
+      "kicker": "The art of the effortless edit",
+      "hook": "Composed by conversation.",
+      "spread_kicker": "Feature — Dubai Marina",
+      "spread_title": "Raw, then refined.",
+      "raw_label": "Raw rushes",
+      "ed_label": "The finished film",
+      "folio": "Luxe · The edit issue",
+      "pull": "One conversation. One film.",
+      "cta_kicker": "The atelier behind the film",
+      "cta_title": "Vibe Editor",
+      "cta_sub": "a plugin for Claude",
+      "cta_tag": "Edit by conversation"
+    },
+    "palette": {
+      "paper": "#0d0c0a",
+      "ink": "#efe6d3",
+      "accent": "#d9be8c",
+      "accent2": "#e8cf9f",
+      "strip": "#030303",
+      "edge": "#b8955a",
+      "display": "Fraunces",
+      "body": "Inter",
+      "quote": "Fraunces",
+      "quote_style": "italic",
+      "cover_ink": "#f6f0e4"
+    },
+    "opts": {"mast_size": 230, "hook_size": 118, "title_size": 84}
+  }
+}

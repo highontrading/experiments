@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- M08 Notebook / Hand-drawn doodles: a creator's sketchbook laid over the walk. Handwritten captions written on a
+torn notebook strip with marker highlights, graph-paper cards and sticky notes, every arrow / circle / tick drawn on
+stroke by stroke, a pencil progress line. Navy ballpoint ink, red pen, yellow highlighter, Claude orange. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --ink: #1f2b4d; --red: #e0453a; --hl: #ffe45c; --or: #d97757; --paper: #fdfbf4; }
+  .grid { background-color: var(--paper);
+          background-image: linear-gradient(rgba(70,120,200,.16) 2px, transparent 2px), linear-gradient(90deg, rgba(70,120,200,.16) 2px, transparent 2px);
+          background-size: 34px 34px; background-position: -2px -2px; }
+  .lined { background-color: var(--paper);
+           background-image: linear-gradient(transparent 62px, rgba(70,120,200,.28) 62px, rgba(70,120,200,.28) 64px, transparent 64px);
+           background-size: 100% 66px; }
+  .card { position: absolute; border-radius: 6px; box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 18px 34px -14px rgba(0,0,0,.45); }
+  .sticky { position: absolute; background: linear-gradient(170deg, #fff27a 0%, #ffe95c 70%, #f6dc4c 100%); border-radius: 2px 2px 18px 2px;
+            box-shadow: 0 22px 30px -18px rgba(0,0,0,.55); }
+  .tape { position: absolute; width: 130px; height: 40px; background: rgba(240,228,196,.82); box-shadow: 0 1px 2px rgba(0,0,0,.12);
+          clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 94%, 0 50%); }
+  .hand { font-family: "Kalam-Bold"; color: var(--ink); white-space: nowrap; line-height: 1; }
+  .cav { font-family: "Caveat-600"; white-space: nowrap; line-height: 1; }
+  .mk { font-family: "PermanentMarker-Regular"; color: var(--ink); white-space: nowrap; line-height: 1; }
+  svg.dd { position: absolute; left: 0; top: 0; overflow: visible; }
+  svg.dd path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+  .cap { position: absolute; left: 0; width: 1080px; top: 1236px; text-align: center; }
+  .strip { display: inline-block; position: relative; padding: 18px 40px 20px; }
+  .strip .bg { position: absolute; left: 0; top: 0; height: 100%; background: var(--paper);
+           clip-path: polygon(0 4%, 6% 0, 13% 5%, 21% 1%, 30% 4%, 39% 0, 48% 3%, 57% 0, 66% 4%, 75% 1%, 84% 4%, 92% 0, 100% 3%,
+                              99% 97%, 92% 100%, 84% 96%, 75% 100%, 66% 97%, 57% 100%, 48% 96%, 39% 100%, 30% 97%, 21% 100%, 13% 96%, 6% 100%, 0 97%);
+           background-image: linear-gradient(90deg, transparent 54px, rgba(224,69,58,.45) 54px, rgba(224,69,58,.45) 57px, transparent 57px),
+                             linear-gradient(transparent 92%, rgba(70,120,200,.22) 92%); }
+  .strip span { display: inline-block; font-family: "Kalam-Bold"; font-size: 76px; line-height: 1.05; color: var(--ink); margin: 0 9px;
+                background-image: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 90%, transparent 90%); background-repeat: no-repeat;
+                background-size: 0% 100%; padding: 0 6px; }
+  .capwrap { position: relative; display: inline-block; filter: drop-shadow(0 14px 18px rgba(0,0,0,.32)); }
+  .end { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["400 80px Kalam-Bold", "400 80px Caveat-600", "400 80px PermanentMarker-Regular"];
+const INK = "#1f2b4d", RED = "#e0453a", HL = "#ffe45c", OR = "#d97757", WH = "#fffdf6";
+const tEnd = M.LAST + 0.05;
+STYLE.videoFx = () => ({ filter: "contrast(1.04) saturate(1.06) brightness(1.02) sepia(.06)" });
+
+// ---------------------------------------------------------------- hand-drawn path kit (seeded, pure)
+function smooth(p) {
+  let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+    d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`;
+  }
+  return d;
+}
+function hLine(x0, y0, x1, y1, seed = 1, amp = 4, n = 6) {
+  const r = rng(seed), p = [];
+  for (let i = 0; i <= n; i++) { const u = i / n; p.push([lerp(x0, x1, u) + (i && i < n ? (r() - .5) * amp : 0), lerp(y0, y1, u) + (r() - .5) * amp]); }
+  return smooth(p);
+}
+function hCirc(cx, cy, rx, ry, seed = 1, turn = 1.14, n = 16) {
+  const r = rng(seed), a0 = -2.4 + r() * .5, p = [];
+  for (let i = 0; i <= n; i++) { const u = i / n, a = a0 + u * turn * 2 * Math.PI, k = 1 + (r() - .5) * .07 + u * .06; p.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
+  return smooth(p);
+}
+function hArrow(x0, y0, x1, y1, bend = .25, seed = 1, hl = 30) {
+  const r = rng(seed), dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+  const p = [[x0, y0]];
+  for (let i = 1; i < 6; i++) { const u = i / 6, b = Math.sin(u * Math.PI) * bend * L; p.push([x0 + dx * u + nx * b + (r() - .5) * 4, y0 + dy * u + ny * b + (r() - .5) * 4]); }
+  p.push([x1, y1]);
+  const q = p[5], ang = Math.atan2(y1 - q[1], x1 - q[0]);
+  const h1 = [x1 - hl * Math.cos(ang - .5), y1 - hl * Math.sin(ang - .5)], h2 = [x1 - hl * Math.cos(ang + .5), y1 - hl * Math.sin(ang + .5)];
+  return [smooth(p), `M${h1[0].toFixed(1)} ${h1[1].toFixed(1)} L${x1} ${y1} L${h2[0].toFixed(1)} ${h2[1].toFixed(1)}`];
+}
+function hScrib(x, y, w, h, seed = 1, n = 6) {
+  const r = rng(seed), p = [];
+  for (let i = 0; i <= n * 2; i++) { const u = i / (n * 2); p.push([x + w * u + (r() - .5) * 10, y + (i % 2 ? h : 0) + (r() - .5) * 10 + u * h * .2]); }
+  return "M" + p.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L");
+}
+function hBox(x, y, w, h, seed = 1) {
+  const r = rng(seed), j = () => (r() - .5) * 6;
+  return `M${x + j()} ${y + j()} L${x + w + j()} ${y + j()} L${x + w + j()} ${y + h + j()} L${x + j()} ${y + h + j()} Z`;
+}
+function hTick(x, y, s = 1) { return `M${x} ${y + 18 * s} L${x + 16 * s} ${y + 36 * s} L${x + 50 * s} ${y - 8 * s}`; }
+// svg with drawable paths: [[d, color, width], ...]
+function sv(w, h, paths, x = 0, y = 0) {
+  return `<svg class="dd" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="left:${x}px;top:${y}px">${paths.map(([d, c, sw]) =>
+    `<path d="${d}" pathLength="1" stroke="${c}" stroke-width="${sw}"/>`).join("")}</svg>`;
+}
+function draw(path, p) { path.style.strokeDashoffset = (1 - clamp(p)).toFixed(4); path.style.opacity = p > 0.002 ? 1 : 0; }
+const wr = (el, p) => { el.style.clipPath = `inset(-30% ${((1 - clamp(p)) * 100).toFixed(2)}% -30% -4%)`; };
+// sticky / card entrance: slapped down from slightly above, settles with a spring; exit peels up
+function slap(el, t, t0, t1, rot, dx = 0, dy = -60) {
+  const a = spring(t - t0, 0.5, 15), o = ioCubic(prog(t, t1, 0.3));
+  const s = 1.12 - 0.12 * a, r = rot + (1 - a) * 5 - o * 8;
+  fx(el, clamp((t - t0) / 0.06) * (1 - o), 0, `translate(${((1 - a) * dx + o * 60).toFixed(1)}px, ${((1 - a) * dy - o * 150).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`);
+}
+const CLAUDE = (s = 1, c = OR) => `<svg width="${60 * s}" height="${60 * s}" viewBox="0 0 60 60"><g stroke="${c}" stroke-width="6.5" stroke-linecap="round">${[...Array(10)].map((_, k) => {
+  const a = k * Math.PI / 5 + .2, r1 = 6, r2 = 24 + (k % 3) * 2.5; return `<line x1="${30 + r1 * Math.cos(a)}" y1="${30 + r1 * Math.sin(a)}" x2="${(30 + r2 * Math.cos(a)).toFixed(1)}" y2="${(30 + r2 * Math.sin(a)).toFixed(1)}"/>`; }).join("")}</g></svg>`;
+const P = (el, i = 0) => el.querySelectorAll("svg.dd path")[i];
+
+// ---------------------------------------------------------------- captions on a torn notebook strip
+const CAP = IF.appendChild($(`<div class="cap"><div class="capwrap"><div class="strip"><div class="bg"></div><div class="ws"></div></div><div class="tape" style="left:-36px;top:-14px;transform:rotate(-24deg)"></div></div></div>`));
+const STRIP = CAP.querySelector(".ws"), SBG = CAP.querySelector(".bg"), CW = CAP.querySelector(".capwrap");
+const HLW = new Set([6, 7, 12, 14, 16, 22, 25, 33, 34, 35, 36, 37, 38, 44, 51, 56, 61, 66, 67]);
+const CH = chunks({ maxWords: 3, maxChars: 17, gap: 0.3 });
+let cur = -1;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.05 <= t) k = i;
+  if (!vis(CAP, k >= 0 && t < tEnd - 0.05 && t < CH[k].e + 0.7)) return;
+  const c = CH[k];
+  if (k !== cur) { STRIP.innerHTML = c.words.map(w => `<span>${w.text.replace(/[.,!?]$/, "")}</span>`).join(""); cur = k; }
+  const s = t - c.t + 0.05, a = spring(s, 0.55, 17);
+  const rot = (k % 2 ? -1.4 : 1.1) + (1 - a) * (k % 2 ? -3 : 3);
+  CW.style.transform = `translateY(${((1 - a) * 30).toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
+  CW.style.opacity = clamp(s / 0.08) * (1 - prog(t, tEnd - 0.25, 0.2));
+  let wEnd = 0;
+  [...STRIP.children].forEach((el, j) => {
+    const w = c.words[j], p = clamp((t - w.t + 0.04) / 0.16);
+    wr(el, p);
+    if (HLW.has(w.i)) el.style.backgroundSize = `${(oCubic(prog(t, w.t + 0.1, 0.22)) * 100).toFixed(1)}% 100%`;
+    if (p > 0) wEnd = 40 + el.offsetLeft + (el.offsetWidth + 18) * oCubic(p);
+  });
+  SBG.style.width = Math.max(120, wEnd + 40).toFixed(1) + "px";
+  if (wEnd === 0) CW.style.opacity = 0;
+});
+
+// ---------------------------------------------------------------- pencil progress line (top), redraws on hard cuts
+const PL = TOP.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:80px">${sv(1080, 80, [[hLine(40, 40, 1040, 46, 3, 7, 14), WH, 6]])}
+  <svg class="abs" width="80" height="40" viewBox="0 0 80 40" style="left:0;top:20px"><path d="M2 20 L18 12 L74 12 L74 28 L18 28 Z" fill="#f3c34a" stroke="${INK}" stroke-width="3"/><path d="M2 20 L18 12 L18 28 Z" fill="#f2dcc0" stroke="${INK}" stroke-width="3"/><path d="M2 20 L8 17 L8 23Z" fill="${INK}"/><rect x="64" y="12" width="10" height="16" fill="#e98f8f" stroke="${INK}" stroke-width="3"/></svg></div>`));
+UPD.push((t) => {
+  const p = clamp(t / tEnd);
+  draw(P(PL), p); PL.querySelector("path").style.filter = "drop-shadow(0 2px 2px rgba(0,0,0,.35))";
+  const pen = PL.children[1]; pen.style.left = (40 + 1000 * p - 2) + "px"; pen.style.top = (20 + 2 * Math.sin(t * 9)).toFixed(1) + "px";
+  PL.style.opacity = 1 - prog(t, tEnd - 0.2, 0.2);
+});
+
+// ---------------------------------------------------------------- HOOK sticky: "I didn't edit this reel." (Claude did)
+const HOOK = IF.appendChild($(`<div class="sticky" style="left:70px;top:170px;width:560px;height:330px">
+  <div class="tape" style="left:215px;top:-18px;transform:rotate(3deg)"></div>
+  <div class="mk" style="position:absolute;left:44px;top:50px;font-size:84px">I <span class="dn">didn't</span></div>
+  <div class="mk" style="position:absolute;left:44px;top:156px;font-size:84px">edit this.</div>
+  ${sv(560, 330, [[hCirc(232, 96, 150, 60, 5), RED, 7], [hLine(48, 262, 470, 258, 9, 6), RED, 7]])}</div>`));
+const HOOK2 = IF.appendChild($(`<div class="abs" style="left:600px;top:420px;width:440px;height:300px">
+  <div class="card grid" style="left:90px;top:40px;width:330px;height:130px;transform:rotate(-5deg)"><div class="tape" style="left:100px;top:-18px;width:110px"></div>
+  <div class="cav" style="position:absolute;left:30px;top:22px;font-size:82px;color:${RED}">Claude did</div></div>
+  ${sv(440, 300, [...hArrow(120, 60, 0, -150, .3, 4, 28).map(d => [d, RED, 8])])}</div>`));
+UPD.push((t) => {
+  const t1 = M.DUBAI - 0.35;
+  if (vis(HOOK, t < t1 + 0.35)) {
+    slap(HOOK, t, 0.02, t1, -3);
+    const ls = HOOK.querySelectorAll(".mk"); wr(ls[0], prog(t, 0.1, 0.3)); wr(ls[1], prog(t, 0.38, 0.32));
+    draw(P(HOOK, 0), oCubic(prog(t, 0.85, 0.35))); draw(P(HOOK, 1), oCubic(prog(t, 0.7, 0.2)));
+  }
+  if (vis(HOOK2, t > 1.1 && t < t1 + 0.35)) {
+    slap(HOOK2.firstElementChild, t, 1.1, 99, -5, 40, -30); wr(HOOK2.querySelector(".cav"), prog(t, 1.15, 0.35)); draw(P(HOOK2, 0), oCubic(prog(t, 1.45, 0.3))); draw(P(HOOK2, 1), prog(t, 1.72, 0.1));
+    HOOK2.style.opacity = 1 - prog(t, t1, 0.25); HOOK2.style.transform = `translateY(${(-40 * iCubic(prog(t, t1, 0.3))).toFixed(1)}px)`;
+  }
+});
+
+// ---------------------------------------------------------------- Dubai Marina: torn paper label + map pin doodle + arrow to the skyline
+const LOC = IF.appendChild($(`<div class="abs" style="left:70px;top:190px;width:940px;height:420px">
+  <div class="card lined" style="left:0;top:0;width:610px;height:190px;transform:rotate(-2deg)">
+    <div class="tape" style="left:190px;top:-20px"></div>
+    ${sv(520, 190, [["M46 44 C46 20 86 20 86 44 C86 66 66 82 66 100 C66 82 46 66 46 44 Z", RED, 6], [hCirc(66, 44, 9, 9, 2, 1.05, 8), RED, 5]])}
+    <div class="hand" style="position:absolute;left:118px;top:30px;font-size:74px">Dubai Marina</div>
+    <div class="cav" style="position:absolute;left:120px;top:118px;font-size:44px;color:#6a7391">25.08°N, 55.14°E · golden hour</div></div>
+  ${sv(940, 420, [...hArrow(630, 90, 800, 230, -.4, 7, 34).map(d => [d, RED, 9])])}
+  <div class="card grid" style="left:650px;top:250px;width:270px;height:96px;transform:rotate(-4deg)"><div class="cav" style="position:absolute;left:24px;top:14px;font-size:62px;color:${INK}">the skyline!</div></div></div>`));
+UPD.push((t) => {
+  const t0 = M.DUBAI - 0.32, t1 = M.SHOOT - 0.22;
+  if (!vis(LOC, t > t0 && t < t1 + 0.35)) return;
+  slap(LOC.children[0], t, t0, 99, -2, -40, -40);
+  const o = prog(t, t1, 0.3);
+  LOC.style.opacity = 1 - o; LOC.style.transform = `translateX(${(-260 * iCubic(o)).toFixed(1)}px)`;
+  draw(P(LOC.children[0], 0), prog(t, t0 + 0.15, 0.35)); draw(P(LOC.children[0], 1), prog(t, t0 + 0.45, 0.15));
+  const h = LOC.querySelectorAll(".hand,.cav"); wr(h[0], prog(t, M.DUBAI - 0.05, 0.45)); wr(h[1], prog(t, M.MARINA + 0.2, 0.4));
+  const ar = LOC.querySelectorAll(":scope > svg path"); draw(ar[0], oCubic(prog(t, M.MARINA + 0.25, 0.35))); draw(ar[1], prog(t, M.MARINA + 0.58, 0.1));
+  const sk = LOC.children[2]; sk.style.opacity = t > M.MARINA + 0.55 ? 1 : 0;
+  sk.style.transform = `rotate(-4deg) scale(${(0.9 + 0.1 * spring(t - M.MARINA - 0.55, 0.5, 15)).toFixed(3)})`; wr(h[2], prog(t, M.MARINA + 0.6, 0.35));
+});
+
+// ---------------------------------------------------------------- phone doodle on graph paper ("shot on my phone")
+const PH = IF.appendChild($(`<div class="card grid" style="left:610px;top:170px;width:400px;height:400px">
+  <div class="tape" style="left:135px;top:-18px;transform:rotate(-4deg)"></div>
+  ${sv(400, 400, [[hBox(130, 50, 140, 250, 11), INK, 7], [hLine(176, 72, 224, 72, 4, 2, 3), INK, 6], [hCirc(200, 278, 10, 10, 3, 1.05, 8), INK, 5],
+                  [hCirc(165, 110, 12, 12, 8, 1.1, 8), RED, 9], [hLine(195, 110, 245, 110, 5, 2, 3), RED, 6],
+                  ["M100 100 Q82 90 86 72 M96 140 Q72 140 64 126 M300 100 Q318 90 314 72 M304 140 Q328 140 336 126", INK, 5]])}
+  <div class="cav" style="position:absolute;left:0;width:400px;text-align:center;top:316px;font-size:58px;color:${INK}">shot on my phone</div></div>`));
+UPD.push((t) => {
+  const t0 = M.SHOOT - 0.12, t1 = M.NOED - 0.2;
+  if (!vis(PH, t > t0 && t < t1 + 0.35)) return;
+  slap(PH, t, t0, t1, 4, 80, -40);
+  const ps = PH.querySelectorAll("svg.dd path");
+  draw(ps[0], oCubic(prog(t, t0 + 0.12, 0.45))); draw(ps[1], prog(t, t0 + 0.5, 0.1)); draw(ps[2], prog(t, t0 + 0.55, 0.1));
+  const rec = prog(t, M.PHONE - 0.3, 0.15); draw(ps[3], rec); draw(ps[4], prog(t, M.PHONE - 0.18, 0.12));
+  ps[3].style.fill = rec >= 1 && Math.floor((t - M.PHONE) * 2.5) % 2 === 0 ? RED : "none";
+  draw(ps[5], prog(t, M.PHONE + 0.05, 0.3));
+  wr(PH.querySelector(".cav"), prog(t, M.PHONE - 0.25, 0.5));
+});
+
+// ---------------------------------------------------------------- no editor / no timeline: written, then scratched out
+const NO = IF.appendChild($(`<div class="card grid" style="left:80px;top:160px;width:920px;height:360px">
+  <div class="tape" style="left:-30px;top:20px;transform:rotate(-40deg)"></div><div class="tape" style="right:-30px;top:20px;transform:rotate(40deg)"></div>
+  <div class="cav" style="position:absolute;left:46px;top:26px;font-size:52px;color:${RED}">what I'm NOT using:</div>
+  <div class="mk" style="position:absolute;left:60px;top:96px;font-size:104px">editor</div>
+  <div class="mk" style="position:absolute;left:60px;top:220px;font-size:104px">timeline</div>
+  ${sv(920, 360, [[hScrib(56, 120, 380, 80, 4, 7), RED, 9], [hScrib(56, 246, 500, 80, 6, 8), RED, 9],
+                  [hBox(600, 236, 80, 58, 1), INK, 5], [hBox(690, 236, 120, 58, 2), INK, 5], [hBox(820, 236, 60, 58, 3), INK, 5], [hLine(720, 220, 720, 312, 4, 3, 3), RED, 6] ])}</div>`));
+UPD.push((t) => {
+  const t0 = M.NOED - 0.12, t1 = S.cuts[0] - 0.25;
+  if (!vis(NO, t > t0 && t < t1 + 0.35)) return;
+  slap(NO, t, t0, t1, -1.5, 0, -80);
+  const tx = NO.querySelectorAll(".cav,.mk"), ps = NO.querySelectorAll("svg.dd path");
+  wr(tx[0], prog(t, t0 + 0.05, 0.3)); wr(tx[1], prog(t, M.EDITOR - 0.3, 0.4)); wr(tx[2], prog(t, M.NOTL - 0.05, 0.4));
+  draw(ps[0], prog(t, M.EDITOR + 0.25, 0.3)); draw(ps[1], prog(t, M.TIMELINE + 0.45, 0.32));
+  for (let k = 0; k < 4; k++) draw(ps[2 + k], prog(t, M.NOTL + 0.05 + k * 0.08, 0.15));
+});
+
+// ---------------------------------------------------------------- flowchart: [raw clip] --> (Claude)  + speech bubble "what I want"
+const FLOW = IF.appendChild($(`<div class="card grid" style="left:70px;top:150px;width:940px;height:400px">
+  <div class="tape" style="left:400px;top:-18px;transform:rotate(2deg)"></div>
+  ${sv(940, 400, [[hBox(40, 40, 250, 150, 21), INK, 7], ["M64 52 v12 M64 80 v12 M64 108 v12 M64 136 v12 M64 164 v12 M266 52 v12 M266 80 v12 M266 108 v12 M266 136 v12 M266 164 v12", INK, 5],
+                  ["M142 86 L194 116 L142 146 Z", RED, 7], ...hArrow(320, 112, 600, 110, -.25, 13, 32).map(d => [d, INK, 7]), [hCirc(720, 112, 98, 84, 12), OR, 7],
+                  ["M60 240 Q60 218 84 218 L856 218 Q880 218 880 240 L880 330 Q880 352 856 352 L180 352 L130 388 L140 352 L84 352 Q60 352 60 330 Z", INK, 6]])}
+  <div class="hand fl1" style="position:absolute;left:350px;top:136px;font-size:50px;color:${RED};transform:rotate(-3deg)">raw clip</div>
+  <div class="cl" style="position:absolute;left:681px;top:36px">${CLAUDE(1.3)}</div>
+  <div class="hand fl2" style="position:absolute;left:0;width:1440px;text-align:center;top:126px;font-size:48px">Claude</div>
+  <div class="hand fl3" style="position:absolute;left:96px;top:250px;font-size:60px"></div></div>`));
+const REQ = "make it look pro, please!";
+UPD.push((t) => {
+  const t0 = M.GIVE - 0.1, t1 = S.cuts[1] - 0.25;
+  if (!vis(FLOW, t > t0 && t < t1 + 0.35)) return;
+  slap(FLOW, t, t0, t1, 1.2, 0, -80);
+  const ps = FLOW.querySelectorAll("svg.dd path");
+  draw(ps[0], oCubic(prog(t, M.GIVE + 0.1, 0.45))); draw(ps[1], prog(t, M.GIVE + 0.45, 0.25)); draw(ps[2], prog(t, M.RAW - 0.15, 0.2));
+  wr(FLOW.querySelector(".fl1"), prog(t, M.RAW - 0.05, 0.4));
+  draw(ps[3], oCubic(prog(t, M.CLIP, 0.45))); draw(ps[4], prog(t, M.CLIP + 0.45, 0.1));
+  draw(ps[5], oCubic(prog(t, M.CLAUDE - 0.1, 0.4)));
+  const cl = FLOW.querySelector(".cl"), ca = spring(t - M.CLAUDE + 0.1, 0.45, 14);
+  cl.style.transform = `scale(${ca.toFixed(3)}) rotate(${(t * 25).toFixed(1)}deg)`; cl.style.opacity = t > M.CLAUDE - 0.1 ? 1 : 0;
+  wr(FLOW.querySelector(".fl2"), prog(t, M.CLAUDE + 0.05, 0.35));
+  draw(ps[6], oCubic(prog(t, M.TELL - 0.3, 0.45)));
+  const n = Math.floor(clamp((t - M.TELL + 0.05) / 1.0) * REQ.length);
+  const f3 = FLOW.querySelector(".fl3"); f3.textContent = REQ.slice(0, n);
+});
+
+// ---------------------------------------------------------------- the to-do list: written on each word, ticked by hand, then "ALL of it"
+const LIST = [["cuts", "CUTS"], ["captions", "CAPS"], ["zooms", "ZOOMS"], ["music", "MUSIC"], ["color grade", "COLOR"]];
+const TD = IF.appendChild($(`<div class="card grid" style="left:66px;top:150px;width:560px;height:430px">
+  <div class="tape" style="left:200px;top:-18px;transform:rotate(-3deg)"></div>
+  <div class="mk" style="position:absolute;left:36px;top:22px;font-size:50px;color:${RED}">edit to-do</div>
+  ${LIST.map(([w], k) => `<div class="hand it" style="position:absolute;left:112px;top:${92 + k * 66}px;font-size:56px">${w}</div>`).join("")}
+  ${sv(560, 430, [[hLine(36, 80, 300, 78, 7, 3), RED, 5], ...LIST.map((_, k) => [hBox(44, 100 + k * 66, 44, 44, 30 + k), INK, 5]), ...LIST.map((_, k) => [hTick(48, 92 + k * 66, 1), RED, 8]),
+                  [hCirc(290, 245, 300, 240, 41, 1.1, 18), RED, 8]])}</div>`));
+const ALLN = IF.appendChild($(`<div class="sticky" style="left:640px;top:250px;width:380px;height:300px">
+  <div class="tape" style="left:110px;top:-18px;transform:rotate(5deg)"></div>
+  <div class="mk" style="position:absolute;left:30px;top:42px;font-size:68px">ALL of it</div>
+  <div class="cav" style="position:absolute;left:34px;top:140px;font-size:64px;color:${INK}">just by</div>
+  <div class="cav" style="position:absolute;left:34px;top:206px;font-size:64px;color:${RED}">chatting :)</div>
+  ${sv(360, 300, [[hLine(28, 122, 320, 118, 3, 5), RED, 7]])}</div>`));
+UPD.push((t) => {
+  const t0 = M.CUTS - 0.3, t1 = S.cuts[2] - 0.25;
+  if (vis(TD, t > t0 && t < t1 + 0.35)) {
+    slap(TD, t, t0, t1, -1.8, -60, -60);
+    const ps = TD.querySelectorAll("svg.dd path"), it = TD.querySelectorAll(".it");
+    wr(TD.querySelector(".mk"), prog(t, t0 + 0.05, 0.3)); draw(ps[0], prog(t, t0 + 0.3, 0.2));
+    LIST.forEach(([, m], k) => {
+      const tk = M[m]; draw(ps[1 + k], prog(t, tk - 0.2, 0.18)); wr(it[k], prog(t, tk - 0.08, 0.3)); draw(ps[6 + k], oCubic(prog(t, tk + 0.3, 0.16)));
+      it[k].style.color = t > tk + 0.4 ? "#6a7391" : INK;
+    });
+    draw(ps[11], oCubic(prog(t, M.ALL - 0.05, 0.4)));
+  }
+  if (vis(ALLN, t > M.ALL + 0.05 && t < t1 + 0.35)) {
+    slap(ALLN, t, M.ALL + 0.05, t1, 4, 80, -40);
+    const tx = ALLN.querySelectorAll(".mk,.cav");
+    wr(tx[0], prog(t, M.ALL + 0.12, 0.35)); wr(tx[1], prog(t, M.CHAT - 0.4, 0.3)); wr(tx[2], prog(t, M.CHAT - 0.05, 0.4));
+    draw(P(ALLN, 0), prog(t, M.ALL + 0.45, 0.25));
+  }
+});
+
+// ---------------------------------------------------------------- VIBE EDITOR on a torn page, highlighter + underline, "a plugin for Claude"
+const VE = IF.appendChild($(`<div class="card lined" style="left:70px;top:150px;width:940px;height:400px">
+  <div class="tape" style="left:-24px;top:24px;transform:rotate(-38deg)"></div><div class="tape" style="right:-24px;top:24px;transform:rotate(38deg)"></div>
+  <div class="cav" style="position:absolute;left:60px;top:22px;font-size:48px;color:#6a7391">it's called…</div>
+  <div class="hlb" style="position:absolute;left:52px;top:118px;height:86px;width:830px;background:${HL};transform-origin:0 50%;border-radius:8px 30px 10px 24px;opacity:.9"></div>
+  <div class="mk vw" style="position:absolute;left:66px;top:82px;font-size:142px">Vibe Editor</div>
+  <div class="cav pl" style="position:absolute;left:150px;top:282px;font-size:76px;color:${RED}">a plugin for Claude</div>
+  <div class="clv" style="position:absolute;left:680px;top:270px">${CLAUDE(1.35)}</div>
+  ${sv(940, 400, [[hLine(64, 250, 880, 246, 8, 6), INK, 8], [hLine(90, 266, 860, 262, 9, 6), INK, 6], ...hArrow(60, 330, 128, 322, -.4, 2, 22).map(d => [d, RED, 6]),
+                  [hCirc(718, 306, 62, 54, 61, 1.1), OR, 6]])}</div>`));
+UPD.push((t) => {
+  const t0 = M.VE - 0.3, t1 = M.SO - 0.15;
+  if (!vis(VE, t > t0 && t < t1 + 0.35)) return;
+  slap(VE, t, t0, t1, -1.2, 0, -80);
+  const ps = VE.querySelectorAll("svg.dd path");
+  wr(VE.querySelector(".cav"), prog(t, t0 + 0.05, 0.3));
+  wr(VE.querySelector(".vw"), oCubic(prog(t, M.VE - 0.02, 0.6)));
+  VE.querySelector(".hlb").style.transform = `scaleX(${oCubic(prog(t, M.VE + 0.45, 0.35)).toFixed(3)}) rotate(-.6deg)`;
+  draw(ps[0], oCubic(prog(t, M.VE + 0.75, 0.3))); draw(ps[1], oCubic(prog(t, M.VE + 0.95, 0.3)));
+  draw(ps[2], prog(t, M.PLUGIN - 0.2, 0.2)); draw(ps[3], prog(t, M.PLUGIN, 0.08));
+  wr(VE.querySelector(".pl"), prog(t, M.PLUGIN - 0.05, 0.6));
+  const cv = VE.querySelector(".clv"), ca = spring(t - M.CL2 - 0.15, 0.4, 14);
+  cv.style.transform = `scale(${ca.toFixed(3)}) rotate(${(t * 30).toFixed(1)}deg)`; cv.style.opacity = t > M.CL2 + 0.15 ? 1 : 0; cv.style.left = "735px";
+  draw(ps[4], 0);
+});
+
+// ---------------------------------------------------------------- "raw version" note + arrow to him, then "watch what it turns into"
+const RW = IF.appendChild($(`<div class="abs" style="left:60px;top:170px;width:960px;height:560px">
+  <div class="sticky" style="left:10px;top:0;width:430px;height:250px"><div class="tape" style="left:150px;top:-18px"></div>
+    <div class="cav" style="position:absolute;left:34px;top:30px;font-size:56px;color:${INK}">this is the</div>
+    <div class="mk" style="position:absolute;left:34px;top:96px;font-size:96px">RAW one</div></div>
+  ${sv(960, 560, [...hArrow(200, 262, 262, 500, .35, 5, 32).map(d => [d, RED, 9])])}
+  <div class="card grid wt" style="left:520px;top:30px;width:420px;height:300px"><div class="tape" style="left:145px;top:-18px;transform:rotate(-4deg)"></div>
+    <div class="cav" style="position:absolute;left:30px;top:22px;font-size:58px;color:${INK}">watch what it</div>
+    <div class="mk" style="position:absolute;left:30px;top:90px;font-size:76px;color:${RED}">turns into</div>
+    ${sv(420, 300, [[hBox(40, 200, 90, 70, 3), INK, 5], ...hArrow(150, 236, 250, 236, -.15, 4, 18).map(d => [d, INK, 5]), [hBox(270, 196, 110, 80, 5), RED, 6],
+                    ["M290 216 h70 M290 236 h50 M290 256 h60", RED, 4]])}</div></div>`));
+UPD.push((t) => {
+  const t0 = M.SO - 0.1, t1 = tEnd - 0.1;
+  if (!vis(RW, t > t0 && t < t1 + 0.35)) return;
+  const st = RW.children[0], wt = RW.querySelector(".wt");
+  slap(st, t, t0, t1, -4, -40, -40);
+  const tx = st.querySelectorAll(".cav,.mk"); wr(tx[0], prog(t, t0 + 0.08, 0.35)); wr(tx[1], prog(t, M.RAWW - 0.08, 0.4));
+  const ar = RW.querySelectorAll(":scope > svg path"); draw(ar[0], oCubic(prog(t, M.VERSION, 0.35))); draw(ar[1], prog(t, M.VERSION + 0.35, 0.08));
+  vis(wt, t > M.WATCH - 0.1);
+  slap(wt, t, M.WATCH - 0.1, t1, 3, 60, -40);
+  const w2 = wt.querySelectorAll(".cav,.mk"), ps = wt.querySelectorAll("svg.dd path");
+  wr(w2[0], prog(t, M.WATCH, 0.45)); wr(w2[1], prog(t, M.TURNS - 0.1, 0.4));
+  draw(ps[0], prog(t, M.WATCH + 0.4, 0.2)); draw(ps[1], prog(t, M.WATCH + 0.6, 0.2)); draw(ps[2], prog(t, M.WATCH + 0.8, 0.1));
+  draw(ps[3], prog(t, M.TURNS, 0.25)); draw(ps[4], prog(t, M.TURNS + 0.2, 0.3));
+});
+
+// ---------------------------------------------------------------- end card: a graph-paper page slides up over the walk
+const END = TOP.appendChild($(`<div class="end"><div class="pg grid" style="position:absolute;left:0;top:0;width:1080px;height:1920px;box-shadow:0 -30px 60px rgba(0,0,0,.4)">
+  <div style="position:absolute;left:96px;top:0;width:4px;height:1920px;background:rgba(224,69,58,.5)"></div>
+  <div class="hlb" style="position:absolute;left:120px;top:770px;width:850px;height:110px;background:${HL};transform-origin:0 50%;border-radius:10px 40px 12px 30px"></div>
+  <div class="mk e1" style="position:absolute;left:0;width:1080px;text-align:center;top:690px;font-size:160px">Vibe Editor</div>
+  <div class="cav e2" style="position:absolute;left:0;width:1080px;text-align:center;top:930px;font-size:92px;color:${RED}">a plugin for Claude</div>
+  <div class="e3" style="position:absolute;left:172px;top:1110px;display:flex;align-items:center;gap:26px">
+    <div style="width:70px;height:70px;position:relative"></div><div class="hand" style="font-size:58px">edit your reels by chatting</div></div>
+  <div class="sticky es" style="left:330px;top:1290px;width:420px;height:230px"><div class="tape" style="left:145px;top:-18px"></div>
+    <div class="mk" style="position:absolute;left:0;width:420px;text-align:center;top:44px;font-size:78px">just chat.</div>
+    <div class="cav" style="position:absolute;left:0;width:420px;text-align:center;top:142px;font-size:52px;color:${RED}">that's the whole edit</div></div>
+  <div class="cle" style="position:absolute;left:470px;top:500px">${CLAUDE(2.3)}</div>
+  ${sv(1080, 1920, [[hLine(160, 900, 920, 894, 31, 7), INK, 9], [hBox(172, 1110, 66, 66, 4), INK, 6], [hTick(178, 1100, 1.3), RED, 10],
+                    ["M150 520 l18 40 l40 6 l-30 28 l8 42 l-36 -22 l-36 22 l8 -42 l-30 -28 l40 -6 Z", OR, 6], ["M900 1260 l12 26 l28 4 l-20 20 l6 28 l-26 -14 l-26 14 l6 -28 l-20 -20 l28 -4 Z", INK, 5]])}
+  </div></div>`));
+UPD.push((t) => {
+  if (!vis(END, t > tEnd - 0.05)) return;
+  const s = t - tEnd + 0.05, pg = END.firstElementChild;
+  const a = ioCubic(clamp(s / 0.45));
+  pg.style.transform = `translateY(${((1 - a) * 1920).toFixed(1)}px) rotate(${((1 - a) * 4).toFixed(2)}deg)`;
+  wr(pg.querySelector(".e1"), oCubic(prog(s, 0.4, 0.55)));
+  pg.querySelector(".hlb").style.transform = `scaleX(${oCubic(prog(s, 0.75, 0.3)).toFixed(3)}) rotate(-.8deg)`;
+  const ps = pg.querySelectorAll("svg.dd path");
+  draw(ps[0], oCubic(prog(s, 0.95, 0.3)));
+  wr(pg.querySelector(".e2"), prog(s, 0.95, 0.5));
+  draw(ps[1], prog(s, 1.3, 0.15)); wr(pg.querySelector(".e3 .hand"), prog(s, 1.35, 0.4)); draw(ps[2], oCubic(prog(s, 1.65, 0.18)));
+  draw(ps[3], prog(s, 0.55, 0.4)); draw(ps[4], prog(s, 1.2, 0.4));
+  slap(pg.querySelector(".es"), s, 0.9, 99, -4, 0, -60); wr(pg.querySelector(".es .mk"), prog(s, 1.0, 0.35)); wr(pg.querySelector(".es .cav"), prog(s, 1.3, 0.4));
+  const ce = pg.querySelector(".cle"), cs = spring(s - 0.3, 0.45, 12);
+  ce.style.transform = `scale(${cs.toFixed(3)}) rotate(${(s * 20).toFixed(1)}deg)`;
+});
+</script>
+</body></html>

@@ -1,0 +1,33 @@
+{
+  "name": "Y2K Chrome Bubble",
+  "job": "woman",
+  "cuts": "hard",
+  "tail": 2.4,
+  "focus": [540, 780],
+  "camera": [[0, 1.0], ["RAW-0.03", 1.02], ["RAW", 1.1], ["NOEDITS-0.03", 1.1], ["NOEDITS", 1.16], [8.3, 1.06], ["CLAUDE-0.03", 1.06], ["CLAUDE", 1.12],
+             ["WANT", 1.08], [13.74, 1.1], [13.78, 1.02], ["CAPS-0.03", 1.02], ["CAPS", 1.07], ["ZOOMS-0.03", 1.07], ["ZOOMS", 1.14],
+             ["COLOR-0.03", 1.14], ["COLOR", 1.06], [18.62, 1.08], [18.66, 1.0], ["VE-0.03", 1.0], ["VE", 1.08], ["BEFORE", 1.05], ["T", 1.1]],
+  "beats": ["RAW", "NOEDITS", "CLAUDE", "CAPS", "BROLL", "ZOOMS", "MUSIC", "COLOR", "VE", "AFTER"],
+  "music": {"prompt": "Instrumental hyperpop-lite bubblegum electronic pop: bouncy bright synths, sparkly arpeggios, glossy pitched plucks, punchy but light drums, playful Y2K early-2000s internet vibe, cute and upbeat, 128 bpm, energetic from the first second, no vocals, no vocal chops", "db": -21, "duck": 0.5},
+  "sfx": {
+    "sparkle": {"prompt": "single magical sparkle twinkle, bright glittery chime, short, cute", "dur": 0.8, "influence": 0.7},
+    "bloop": {"prompt": "single bubbly cartoon bloop pop, round and wet, cute, short", "dur": 0.5, "influence": 0.7},
+    "beep": {"prompt": "single retro computer interface beep, early 2000s desktop, short, clean", "dur": 0.5, "influence": 0.7},
+    "error": {"prompt": "retro early 2000s computer error alert chime, two short tones, playful, clean", "dur": 0.8, "influence": 0.7},
+    "window": {"prompt": "cute bubbly whoosh pop of a window opening on a retro computer desktop, short, playful", "dur": 0.6, "influence": 0.6},
+    "sent": {"prompt": "retro instant messenger message sent sound, short airy swoosh with a soft blip", "dur": 0.6, "influence": 0.7},
+    "glitter": {"prompt": "rising glittery magical shimmer sweep, chimes and sparkles building up, 1.2 seconds, bright", "dur": 1.3, "influence": 0.6}
+  },
+  "room": 0.5, "wet": 0.1,
+  "compare": {
+    "template": "c05", "I": 2.4, "O": 2.8,
+    "texts": {"comment_user": "xo.mira", "comment": "how do you edit like this?? ✨🦋", "reply_label": "Reply to xo.mira's comment",
+              "hook_small": "ok the secret is literally ✦", "hook_big": "one chat ✦", "before": "before", "after": "after ♡",
+              "prompt": "make it sparkly + cute pls ♡", "side_comments": ["the chrome letters omg 💿", "y2k me is screaming", "the error popup 😭", "need this rn ✨", "teach meee"],
+              "cta_title": "Vibe Editor", "cta_sub": "a plugin for Claude", "cta_tag": "edit by chatting ✦"},
+    "palette": {"bg": "#ffd6f2", "bg2": "#b9e8ff", "fg": "#3b1a5c", "accent": "#ff4fd8", "accent2": "#7fd8ff",
+                "grad": "linear-gradient(90deg,#ff4fd8 0%,#b69cff 50%,#7fd8ff 100%)",
+                "display": "Shrikhand-Regular", "display_weight": 400, "body": "Bungee-Regular", "body_weight": 400, "sticker": "y2k"},
+    "opts": {"pip": "window", "likes": 88600, "sparkles": true}
+  }
+}

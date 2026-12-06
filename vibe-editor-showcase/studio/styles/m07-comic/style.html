@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- M07 Comic Pop: the reel is a comic page. Footage sits in an inked panel on Ben-Day paper, panels slam in on the
+cuts, his lines are speech bubbles with a tail to his mouth, narration boxes, onomatopoeia bursts (SNIP! ZOOM!
+SPLASH!), a sunburst behind him for the logo moment, last-page end card. CMYK + black, Bangers / Luckiest Guy. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --c: #00A8E8; --m: #E6007E; --y: #FFE600; --k: #111; --p: #FFF4D6; }
+  #BG { background-color: var(--p); background-image: radial-gradient(circle, rgba(230,0,126,.28) 0 3px, transparent 3.6px); background-size: 16px 16px; }
+  .tone { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(0,0,0,.55) 0 2.4px, transparent 3px); background-size: 11px 11px;
+          -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 46%, transparent 62%, #000 100%); opacity: .55; }
+  .lt { font-family: "Bangers-Regular"; letter-spacing: 2px; color: var(--k); }
+  .lg { font-family: "LuckiestGuy-Regular"; }
+  .bub { position: absolute; left: 0; top: 1205px; max-width: 840px; background: #fff; border: 7px solid var(--k); border-radius: 90px;
+         padding: 26px 50px 18px; text-align: center; font-family: "Bangers-Regular"; font-size: 86px; line-height: .98; letter-spacing: 2px; color: var(--k);
+         box-shadow: 9px 9px 0 var(--k); transform-origin: 50% 0; white-space: nowrap; }
+  .bub span { display: inline-block; margin: 0 9px; }
+  .bub span.k { color: var(--m); }
+  .box { position: absolute; background: var(--y); border: 6px solid var(--k); box-shadow: 8px 8px 0 var(--k); padding: 14px 26px 8px;
+         font-family: "Bangers-Regular"; letter-spacing: 2px; color: var(--k); line-height: 1; white-space: nowrap; transform-origin: 0 0; }
+  .title { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "LuckiestGuy-Regular"; color: var(--y); line-height: .95;
+           -webkit-text-stroke: 7px var(--k); paint-order: stroke fill; }
+  .burst { position: absolute; left: 0; top: 0; }
+  .ono { position: absolute; left: 0; width: 100%; text-align: center; font-family: "LuckiestGuy-Regular"; line-height: 1; -webkit-text-stroke: 6px var(--k); paint-order: stroke fill; }
+  .tag { display: inline-block; background: var(--k); color: #fff; font-family: "Bangers-Regular"; letter-spacing: 3px; padding: 10px 22px 4px; }
+  .inset { position: absolute; left: 70px; top: 150px; width: 940px; height: 370px; background-color: #fff; border: 10px solid var(--k); box-shadow: 10px 10px 0 var(--k);
+           background-image: radial-gradient(circle, rgba(0,168,232,.35) 0 3px, transparent 3.6px); background-size: 15px 15px; overflow: hidden; transform-origin: 50% 0; }
+  .end { position: absolute; inset: 0; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["400 80px Bangers-Regular", "400 100px LuckiestGuy-Regular"];
+const C_ = "#00A8E8", M_ = "#E6007E", Y_ = "#FFE600", K_ = "#111", P_ = "#FFF4D6", ORANGE = "#D97757";
+const CUTT = S.cuts, tEnd = M.LAST + 0.05;
+const wt = (i) => W.find(w => w.i === i).t;
+const ext = (n, col) => [...Array(n)].map((_, k) => `${k + 1}px ${k + 1}px 0 ${col}`).join(",");
+// ---------------------------------------------------------------- panel geometry (changes on every cut) + panel slams
+const PANELS = [[[30, 40], [1050, 26], [1044, 1888], [36, 1896]], [[26, 30], [1052, 44], [1048, 1894], [30, 1880]],
+                [[34, 26], [1046, 36], [1052, 1882], [28, 1894]], [[30, 34], [1050, 30], [1046, 1890], [34, 1886]]];
+const seg = (t) => CUTT.filter(c => t >= c).length;
+const poly = (P) => `polygon(${P.map(([x, y]) => `${x}px ${y}px`).join(",")})`;
+STYLE.videoFx = () => ({ filter: "contrast(1.1) saturate(1.12) brightness(1.02)" });
+STYLE.sceneFx = (t) => {
+  const P = PANELS[seg(t)];
+  let s = 1, r = 0, dx = 0;
+  for (const c of CUTT) {
+    if (t > c - 0.14 && t < c) { const p = iCubic(prog(t, c - 0.14, 0.14)); s = 1 - 0.1 * p; r = -2.5 * p; }
+    if (t >= c && t < c + 0.5) { const sp = spring(t - c, 0.5, 18), k = CUTT.indexOf(c) % 2 ? 1 : -1; s = 0.86 + 0.14 * sp; r = k * 3 * (1 - sp); dx = k * 220 * (1 - sp); }
+  }
+  if (t > tEnd) { const p = ioCubic(prog(t, tEnd, 0.4)); s = 1 - 0.12 * p; r = 2 * p; }
+  return { transform: `translate(${(540 + dx).toFixed(1)}px,960px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(4)}) translate(-540px,-960px)`, clip: poly(P) };
+};
+STYLE.needCut = (t) => t > M.VE - 0.1 && t < M.SO - 0.05;
+
+// burst polygon (jagged star) as SVG
+function burstSVG(w, h, n, seed, fill, stroke = K_) {
+  const r = rng(seed), cx = w / 2, cy = h / 2, pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = (i / (n * 2)) * Math.PI * 2, out = i % 2 === 0, k = out ? 0.92 + 0.08 * r() : 0.68 + 0.08 * r();
+    pts.push([cx + Math.cos(a) * (w / 2 - 14) * k, cy + Math.sin(a) * (h / 2 - 14) * k]);
+  }
+  const p = pts.map(q => q.map(v => v.toFixed(1)).join(",")).join(" ");
+  return `<svg width="${w}" height="${h}" viewBox="-14 -14 ${w + 28} ${h + 28}" style="overflow:visible"><polygon points="${p}" transform="translate(12,12)" fill="${K_}"/>
+    <polygon points="${p}" fill="${fill}" stroke="${stroke}" stroke-width="8" stroke-linejoin="round"/></svg>`;
+}
+const pop = (s, z = 0.45, w = 16) => spring(s, z, w);
+
+// ---------------------------------------------------------------- inked panel: tone vignette + border
+const TONE = IF.appendChild($(`<div class="tone"></div>`));
+const BORDER = IF.appendChild($(`<svg class="abs" style="left:0;top:0" width="1080" height="1920"><polygon fill="none" stroke="${K_}" stroke-width="26" stroke-linejoin="round"/></svg>`));
+UPD.push((t) => { BORDER.firstElementChild.setAttribute("points", PANELS[seg(t)].map(p => p.join(",")).join(" ")); });
+
+// ---------------------------------------------------------------- speech bubble captions with a tail to his mouth
+const TAIL = IF.appendChild($(`<svg class="abs" style="left:0;top:0" width="1080" height="1920"><polygon fill="#fff" stroke="${K_}" stroke-width="7" stroke-linejoin="round"/></svg>`));
+const BUB = IF.appendChild($(`<div class="bub"></div>`));
+const KEYW = new Set([6, 7, 12, 14, 16, 22, 25, 33, 34, 35, 36, 37, 44, 51, 56, 61]);
+const CH = chunks({ maxWords: 4, maxChars: 20, gap: 0.3 });
+let curK = -1;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.05 <= t) k = i;
+  const show = k >= 0 && t < tEnd && t < CH[k].e + 0.55;
+  vis(TAIL, show); if (!vis(BUB, show)) return;
+  const c = CH[k];
+  if (k !== curK) { BUB.innerHTML = c.words.map(w => `<span class="${KEYW.has(w.i) ? "k" : ""}">${w.text.replace(/[,.]$/, "").toUpperCase()}</span>`).join(""); curK = k; }
+  [...BUB.children].forEach((el, j) => { el.style.display = t >= c.words[j].t - 0.04 ? "inline-block" : "none"; });
+  const bw = BUB.offsetWidth, hx = HEAD[0];
+  const bx = clamp(540 - bw / 2 + (540 - hx) * 0.3, 70, 1010 - bw);
+  BUB.style.left = bx.toFixed(1) + "px";
+  const s = t - c.t + 0.05, sp = pop(s, 0.5, 18);
+  BUB.style.transform = `scale(${(0.7 + 0.3 * sp).toFixed(3)}) rotate(${((k % 2 ? 1 : -1) * 1.2).toFixed(2)}deg)`;
+  BUB.style.opacity = clamp(s / 0.05);
+  // tail: base on the bubble's top edge, tip just under his chin
+  const tipX = hx + 18, tipY = HEAD[3] + 52, baseX = clamp(hx + 40, bx + 70, bx + bw - 70), baseY = 1205 + 30;
+  const L = 0.7 + 0.3 * sp;
+  TAIL.firstElementChild.setAttribute("points", `${baseX - 44},${baseY} ${baseX + 40},${baseY} ${lerp(baseX, tipX, L).toFixed(1)},${lerp(baseY, tipY, L).toFixed(1)}`);
+  TAIL.style.opacity = BUB.style.opacity;
+});
+
+// ---------------------------------------------------------------- hook: comic-cover title
+const HOOK = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px">
+  <div class="abs" style="left:300px;top:150px;width:480px;text-align:center"><span class="tag" style="font-size:38px;background:${M_}">VIBE COMICS · ISSUE #1</span></div>
+  <div class="title" style="top:226px;font-size:104px;text-shadow:${ext(10, M_)}">THE EDIT THAT</div>
+  <div class="title" style="top:340px;font-size:118px;color:#fff;text-shadow:${ext(10, C_)}">EDITED ITSELF!</div></div>`));
+UPD.push((t) => {
+  if (!vis(HOOK, t < 2.35)) return;
+  const o = prog(t, 2.1, 0.22), ch = HOOK.children;
+  [0.02, 0.12, 0.5].forEach((t0, j) => { const s = pop(t - t0, 0.42, 17);
+    ch[j].style.transform = `rotate(${(j === 1 ? -3 : j === 2 ? 2 : 0) * (1 - 0.3 * s)}deg) scale(${(t > t0 ? 0.3 + 0.7 * s : 0).toFixed(3)})`; });
+  HOOK.style.opacity = 1 - o; HOOK.style.transform = `translateY(${(-80 * iCubic(o)).toFixed(1)}px)`;
+});
+
+// ---------------------------------------------------------------- narration boxes
+function narr(html, x, y, size, rot, t0, t1, col = Y_) {
+  const el = IF.appendChild($(`<div class="box" style="left:${x}px;top:${y}px;font-size:${size}px;background:${col}">${html}</div>`));
+  UPD.push((t) => {
+    if (!vis(el, t > t0 && t < t1 + 0.25)) return;
+    const s = pop(t - t0, 0.55, 15), o = prog(t, t1, 0.2);
+    el.style.transform = `rotate(${rot}deg) translateX(${((1 - s) * -620 - o * 700).toFixed(1)}px)`;
+  });
+  return el;
+}
+narr(`<span style="font-size:.62em">MEANWHILE…</span><br>IN DUBAI MARINA`, 70, 175, 82, -2, M.DUBAI - 0.08, M.SHOOT - 0.1);
+narr(`<span style="font-size:.62em">SO… THIS IS THE</span><br>RAW VERSION.`, 70, 175, 82, -2, M.SO - 0.02, M.WATCH - 0.08);
+narr(`…JUST BY CHATTING!`, 150, 440, 60, -1.5, wt(42) - 0.03, CUTT[2] - 0.1, C_);
+
+// ---------------------------------------------------------------- phone (shooting this on my phone)
+const PHONE = IF.appendChild($(`<div class="abs" style="left:96px;top:150px;width:200px;height:340px;transform-origin:50% 80%">
+  <svg width="200" height="340" viewBox="0 0 200 340"><rect x="8" y="8" width="184" height="324" rx="32" fill="${K_}"/><rect x="22" y="40" width="156" height="262" rx="12" fill="${C_}"/>
+  <g fill="rgba(255,255,255,.45)">${[...Array(60)].map((_, i) => `<circle cx="${30 + (i % 8) * 20}" cy="${50 + Math.floor(i / 8) * 34}" r="4"/>`).join("")}</g>
+  <circle cx="54" cy="74" r="14" fill="#FF2A2A" stroke="${K_}" stroke-width="4"/><rect x="78" y="18" width="44" height="10" rx="5" fill="#444"/></svg>
+  <svg class="abs" style="left:-60px;top:40px" width="60" height="200"><path d="M50 20 L10 10 M54 80 L6 80 M50 140 L10 150" stroke="${K_}" stroke-width="9" stroke-linecap="round"/></svg></div>`));
+const PBOX = IF.appendChild($(`<div class="box" style="left:340px;top:200px;font-size:84px">SHOT ON<br><span style="color:${M_}">MY PHONE!</span></div>`));
+UPD.push((t) => {
+  const t0 = M.SHOOT - 0.03, t1 = M.NOED - 0.1;
+  vis(PBOX, t > M.PHONE - 0.1 && t < t1 + 0.2);
+  if (!vis(PHONE, t > t0 && t < t1 + 0.2)) return;
+  const s = pop(t - t0, 0.4, 15), o = prog(t, t1, 0.18);
+  PHONE.style.transform = `rotate(${(-8 + 6 * Math.sin((t - t0) * 14) * Math.exp(-(t - t0) * 3)).toFixed(2)}deg) scale(${(s * (1 - o)).toFixed(3)})`;
+  PHONE.querySelector("circle[r='14']").style.opacity = Math.floor((t - t0) * 3) % 2 ? 0.3 : 1;
+  const b = pop(t - M.PHONE + 0.1, 0.5, 16);
+  PBOX.style.transform = `rotate(2deg) scale(${(b * (1 - o)).toFixed(3)})`;
+});
+
+// ---------------------------------------------------------------- bursts: NO EDITOR / NO TIMELINE + the list
+const BURSTS = [
+  { t0: M.NOED - 0.04, t1: M.NOTL - 0.05, w: 920, h: 420, fill: Y_, seed: 3, txt: "NO EDITOR!", col: M_, size: 112 },
+  { t0: M.NOTL - 0.04, t1: CUTT[0] - 0.12, w: 960, h: 420, fill: C_, seed: 7, txt: "NO TIMELINE!", col: Y_, size: 100 },
+  { t0: M.CUTS - 0.05, t1: M.CAPS - 0.05, w: 760, h: 380, fill: Y_, seed: 11, txt: "SNIP!", col: M_, size: 150, lab: "CUTS", rot: -4 },
+  { t0: M.CAPS - 0.05, t1: M.ZOOMS - 0.05, w: 800, h: 380, fill: M_, seed: 13, txt: "BLAH!", col: Y_, size: 150, lab: "CAPTIONS", rot: 3 },
+  { t0: M.ZOOMS - 0.05, t1: M.MUSIC - 0.05, w: 800, h: 380, fill: C_, seed: 17, txt: "ZOOM!", col: "#fff", size: 156, lab: "ZOOMS", rot: -3 },
+  { t0: M.MUSIC - 0.05, t1: M.COLOR - 0.05, w: 860, h: 380, fill: Y_, seed: 19, txt: "BOOM-TSS!", col: C_, size: 120, lab: "MUSIC", rot: 4 },
+  { t0: M.COLOR - 0.05, t1: M.ALL - 0.06, w: 860, h: 380, fill: M_, seed: 23, txt: "SPLASH!", col: Y_, size: 140, lab: "COLOR GRADE", rot: -3 },
+];
+BURSTS.forEach((b, j) => {
+  b.el = IF.appendChild($(`<div class="burst" style="width:${b.w}px;height:${b.h}px">${burstSVG(b.w, b.h, 14, b.seed, b.fill)}
+    <div class="ono" style="top:${b.lab ? 72 : 150}px;font-size:${b.size}px;color:${b.col};text-shadow:${ext(8, K_)}">${b.txt}</div>
+    ${b.lab ? `<div style="position:absolute;left:0;width:100%;top:${72 + b.size * 0.98}px;text-align:center"><span class="tag" style="font-size:50px">${b.lab}</span></div>` : ""}</div>`));
+});
+UPD.push((t) => {
+  BURSTS.forEach((b, j) => {
+    if (!vis(b.el, t > b.t0 && t < b.t1 + 0.12)) return;
+    const top = Math.max(120, Math.min(150, HEAD[1] - b.h - 18));
+    const s = pop(t - b.t0, 0.38, 19), o = prog(t, b.t1, 0.12);
+    b.el.style.left = (540 - b.w / 2) + "px"; b.el.style.top = top + "px";
+    const wob = 1 + 0.025 * Math.sin((t - b.t0) * 10);
+    b.el.style.transform = `rotate(${((b.rot || -2) * (2 - s)).toFixed(2)}deg) scale(${(s * wob * (1 - o)).toFixed(3)})`;
+    const on = b.el.querySelector(".ono"); on.style.transform = `scale(${(1 + 0.18 * Math.exp(-(t - b.t0) * 8)).toFixed(3)})`;
+  });
+});
+
+// ---------------------------------------------------------------- inset panel: raw clip -> Claude, then the ask
+const FILM = `<svg width="230" height="150" viewBox="0 0 230 150"><rect x="5" y="5" width="220" height="140" rx="8" fill="${K_}"/>
+  ${[...Array(7)].map((_, i) => `<rect x="${16 + i * 30}" y="14" width="16" height="14" rx="3" fill="#fff"/><rect x="${16 + i * 30}" y="122" width="16" height="14" rx="3" fill="#fff"/>`).join("")}
+  <rect x="20" y="38" width="88" height="74" fill="#9aa"/><rect x="122" y="38" width="88" height="74" fill="#9aa"/></svg>`;
+const SPARK = (r, col) => `<svg width="${2 * r}" height="${2 * r}" viewBox="0 0 100 100"><g fill="${col}" stroke="${K_}" stroke-width="3.5">${[...Array(8)].map((_, k) => `<rect x="44" y="4" width="12" height="44" rx="6" transform="rotate(${k * 45} 50 50)"/>`).join("")}</g><circle cx="50" cy="50" r="9" fill="${col}"/></svg>`;
+const INS = IF.appendChild($(`<div class="inset">
+  <div class="a abs" style="left:0;top:0;width:940px;height:370px">
+    <div class="spd abs" style="left:0;top:120px;width:600px;height:120px"></div>
+    <div class="film abs" style="left:50px;top:70px;transform-origin:0 0"><div style="transform:scale(1.3);transform-origin:0 0">${FILM}</div><div class="lt" style="position:absolute;left:0;width:300px;top:200px;text-align:center;font-size:46px">RAW_CLIP.MOV</div></div>
+    <div class="cl abs" style="left:670px;top:40px;width:240px;text-align:center"><div class="sp" style="display:inline-block">${SPARK(110, ORANGE)}</div><div class="lt" style="font-size:52px;margin-top:2px">CLAUDE</div></div>
+    <div class="wh ono" style="top:24px;left:250px;width:420px;font-size:84px;color:${C_};text-shadow:${ext(6, K_)}">FWOOSH!</div></div>
+  <div class="b abs" style="left:0;top:0;width:940px;height:370px">
+    <div class="abs" style="left:40px;top:60px">${SPARK(60, ORANGE)}</div>
+    <div class="abs lt" style="left:180px;top:52px;font-size:40px;color:#444">CLAUDE: WHAT'S THE EDIT?</div>
+    <div class="msg abs" style="left:170px;top:120px;width:620px;height:140px;background:#fff;border:7px solid ${K_};border-radius:40px;box-shadow:7px 7px 0 ${K_}">
+      <div class="ty lt" style="position:absolute;left:36px;top:30px;font-size:86px;color:${M_}"></div></div>
+    <div class="sb ono" style="left:640px;top:200px;width:300px;font-size:96px;color:${Y_};text-shadow:${ext(6, K_)}">BLIP!</div></div></div>`));
+const INSB = narr(`HAND IT OVER…`, 50, 118, 56, -2, M.GIVE - 0.12, CUTT[1] - 0.1, Y_);
+UPD.push((t) => {
+  const t0 = M.GIVE - 0.1, t1 = CUTT[1] - 0.1;
+  if (!vis(INS, t > t0 && t < t1 + 0.2)) return;
+  const s = pop(t - t0, 0.55, 15), o = prog(t, t1, 0.16);
+  INS.style.transform = `rotate(1deg) scaleY(${(s * (1 - o)).toFixed(3)})`;
+  INSB.innerHTML = t < M.TELL - 0.05 ? "HAND IT OVER…" : "…AND JUST ASK!";
+  const A = INS.querySelector(".a"), B = INS.querySelector(".b"), second = t > M.TELL - 0.05;
+  vis(A, !second); vis(B, second);
+  if (!second) {
+    const f = INS.querySelector(".film"), fl = oBack(clamp((t - M.RAW) / 0.35)), go = ioCubic(prog(t, M.CLAUDE - 0.1, 0.4));
+    f.style.opacity = t > M.RAW - 0.05 ? 1 : 0;
+    f.style.transform = `translateX(${(-360 * (1 - fl) + 480 * go).toFixed(1)}px) translateY(${(60 * go).toFixed(1)}px) rotate(${(-6 + 10 * go).toFixed(1)}deg) scale(${(1 - 0.7 * go).toFixed(3)})`;
+    const c = INS.querySelector(".cl"), cs = pop(t - (M.CLIP + 0.1), 0.45, 15);
+    c.style.transform = `scale(${(t > M.CLIP + 0.1 ? cs * (1 + 0.15 * Math.exp(-Math.max(0, t - M.CLAUDE - 0.3) * 8) * (t > M.CLAUDE + 0.3 ? 1 : 0)) : 0).toFixed(3)})`;
+    c.querySelector(".sp").style.transform = `rotate(${(t * 40).toFixed(1)}deg)`;
+    const sp = INS.querySelector(".spd"); sp.innerHTML = go > 0.05 && go < 1 ? [0, 1, 2, 3].map(k => `<div style="position:absolute;left:${(80 + 420 * go - 260).toFixed(0)}px;top:${k * 30}px;width:${(200 + k * 40)}px;height:9px;border-radius:5px;background:${K_}"></div>`).join("") : "";
+    const w = INS.querySelector(".wh"), ws = pop(t - (M.CLAUDE + 0.05), 0.4, 18);
+    w.style.transform = `rotate(-6deg) scale(${(t > M.CLAUDE + 0.05 ? ws : 0).toFixed(3)})`;
+  } else {
+    const REQ = "MAKE IT POP!", n = Math.floor(clamp((t - M.TELL) / 0.5) * REQ.length);
+    INS.querySelector(".ty").textContent = REQ.slice(0, n) + (t < M.WANT && Math.floor(t * 4) % 2 ? "|" : "");
+    const b = INS.querySelector(".sb"), bs = pop(t - (M.WANT + 0.28), 0.4, 18);
+    b.style.transform = `rotate(8deg) scale(${(t > M.WANT + 0.28 ? bs : 0).toFixed(3)})`;
+  }
+});
+
+// ---------------------------------------------------------------- ALL OF IT title
+const ALL = IF.appendChild($(`<div class="title" style="top:200px;font-size:170px;text-shadow:${ext(12, M_)}">ALL OF IT!</div>`));
+UPD.push((t) => {
+  const t0 = M.ALL - 0.04, t1 = CUTT[2] - 0.1;
+  if (!vis(ALL, t > t0 && t < t1 + 0.15)) return;
+  const s = pop(t - t0, 0.4, 17), o = prog(t, t1, 0.14);
+  ALL.style.top = Math.min(200, HEAD[1] - 330) + "px";
+  ALL.style.transform = `rotate(-3deg) scale(${(s * (1 - o)).toFixed(3)})`;
+});
+
+// ---------------------------------------------------------------- VIBE EDITOR: sunburst behind him + logo + plugin box
+const LOGO = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px">
+  <div class="title" style="top:180px;font-size:150px;text-shadow:${ext(12, M_)}">VIBE EDITOR</div>
+  <div style="position:absolute;left:0;width:1080px;top:372px;text-align:center"><span class="box pl" style="position:relative;display:inline-block;font-size:62px;background:${C_};color:#fff;-webkit-text-stroke:0">A PLUGIN FOR <span style="color:${Y_}">CLAUDE!</span></span></div></div>`));
+UPD.push((t) => {
+  const t0 = M.VE - 0.05, t1 = M.SO - 0.08;
+  if (t > t0 && t < t1 + 0.2) {   // sunburst rays on the canvas behind him
+    const a = clamp((t - t0) / 0.2) * (1 - prog(t, t1, 0.2)), cx = 540, cy = Math.min(420, HEAD[1] - 140), n = 22, rot = (t - t0) * 0.25;
+    cb.save(); cb.globalAlpha = 0.82 * a; cb.translate(cx, cy);
+    for (let k = 0; k < n; k++) { const a0 = rot + (k / n) * Math.PI * 2, a1 = a0 + Math.PI / n;
+      cb.fillStyle = k % 2 ? Y_ : "#FFB000"; cb.beginPath(); cb.moveTo(0, 0); cb.lineTo(Math.cos(a0) * 2400, Math.sin(a0) * 2400); cb.lineTo(Math.cos(a1) * 2400, Math.sin(a1) * 2400); cb.fill(); }
+    cb.restore();
+    const g = cb.createRadialGradient(cx, cy, 200, cx, cy, 1300); g.addColorStop(0, "rgba(230,0,126,0)"); g.addColorStop(1, `rgba(230,0,126,${(0.45 * a).toFixed(3)})`);
+    cb.fillStyle = g; cb.fillRect(0, 0, 1080, 1920);
+  }
+  if (!vis(LOGO, t > t0 && t < t1 + 0.2)) return;
+  const s = pop(t - t0, 0.4, 16), o = prog(t, t1, 0.18), top = Math.min(0, HEAD[1] - 560);
+  LOGO.style.top = top + "px";
+  LOGO.children[0].style.transform = `rotate(${(-4 + 2 * s).toFixed(2)}deg) scale(${(s * (1 - o)).toFixed(3)})`;
+  const p = pop(t - M.PLUGIN + 0.03, 0.5, 16);
+  LOGO.children[1].style.opacity = t > M.PLUGIN - 0.03 ? 1 - o : 0;
+  LOGO.children[1].style.transform = `rotate(-2deg) translateX(${((1 - p) * 800).toFixed(1)}px)`;
+});
+
+// ---------------------------------------------------------------- TO BE CONTINUED (watch what it turns into)
+const TBC = IF.appendChild($(`<div class="abs" style="left:300px;top:180px;width:720px;height:170px">
+  <svg width="720" height="170" viewBox="0 0 720 170" style="overflow:visible"><path d="M14 22 H560 L700 85 L560 148 H14 Z" fill="${K_}" transform="translate(9,9)"/>
+  <path d="M14 22 H560 L700 85 L560 148 H14 Z" fill="${Y_}" stroke="${K_}" stroke-width="8" stroke-linejoin="round"/></svg>
+  <div class="lt abs" style="left:46px;top:46px;font-size:84px">TO BE CONTINUED…</div></div>`));
+UPD.push((t) => {
+  const t0 = M.WATCH - 0.03;
+  if (!vis(TBC, t > t0 && t < tEnd + 0.1)) return;
+  const s = pop(t - t0, 0.55, 14);
+  TBC.style.top = Math.min(180, HEAD[1] - 230) + "px";
+  TBC.style.transform = `translateX(${((1 - s) * 760 + 10 * Math.sin((t - t0) * 7)).toFixed(1)}px) rotate(-2deg)`;
+});
+
+// ---------------------------------------------------------------- end card: the last page
+const END = TOP.appendChild($(`<div class="end">
+  <div class="pg abs" style="inset:0;background:${P_};background-image:radial-gradient(circle, rgba(0,168,232,.3) 0 3px, transparent 3.6px);background-size:16px 16px"></div>
+  <div class="p1 abs" style="left:0;top:0;width:1080px;height:1920px;clip-path:polygon(40px 130px,1040px 104px,1040px 1080px,40px 1110px)"><canvas width="1080" height="1920"></canvas></div>
+  <svg class="b1 abs" style="left:0;top:0" width="1080" height="1920"><polygon points="40,130 1040,104 1040,1080 40,1110" fill="none" stroke="${K_}" stroke-width="12" stroke-linejoin="round"/></svg>
+  <div class="ti title" style="top:330px;font-size:230px;text-shadow:${ext(16, M_)}">VIBE<br>EDITOR</div>
+  <div class="p2 abs" style="left:40px;top:1140px;width:1000px;height:420px;background:${C_};border:12px solid ${K_};box-shadow:12px 12px 0 ${K_};
+       background-image:radial-gradient(circle, rgba(255,255,255,.35) 0 3.5px, transparent 4px);background-size:18px 18px"></div>
+  <div class="nb box" style="left:110px;top:1190px;font-size:96px">A PLUGIN FOR CLAUDE</div>
+  <div class="sb bub" style="left:300px;top:1360px;font-size:62px;padding:22px 40px 14px">EDIT REELS BY CHATTING!</div></div>`));
+const ECV = END.querySelector("canvas").getContext("2d");
+UPD.push((t) => {
+  if (!vis(END, t > tEnd)) return;
+  const s = t - tEnd, q = (x) => END.querySelector(x);
+  q(".pg").style.opacity = clamp(s / 0.25);
+  const a = pop(s - 0.05, 0.6, 14), b = pop(s - 0.18, 0.6, 14);
+  q(".p1").style.transform = q(".b1").style.transform = `translateY(${((1 - a) * -1200).toFixed(1)}px)`;
+  q(".p2").style.transform = `translateY(${((1 - b) * 900).toFixed(1)}px) rotate(-1deg)`;
+  ECV.clearRect(0, 0, 1080, 1920); ECV.save(); ECV.translate(540, 600);
+  for (let k = 0; k < 24; k++) { const a0 = s * 0.3 + (k / 24) * Math.PI * 2, a1 = a0 + Math.PI / 24; ECV.fillStyle = k % 2 ? M_ : "#FF4FA8";
+    ECV.beginPath(); ECV.moveTo(0, 0); ECV.lineTo(Math.cos(a0) * 1500, Math.sin(a0) * 1500); ECV.lineTo(Math.cos(a1) * 1500, Math.sin(a1) * 1500); ECV.fill(); }
+  ECV.restore();
+  const ti = pop(s - 0.35, 0.4, 15); q(".ti").style.transform = `rotate(-4deg) scale(${(s > 0.35 ? ti : 0).toFixed(3)})`;
+  q(".ti").style.textShadow = ext(16, K_);
+  const nb = pop(s - 0.6, 0.55, 15); q(".nb").style.transform = `rotate(-2deg) translateX(${((1 - nb) * -1000).toFixed(1)}px)`;
+  const sb = pop(s - 0.9, 0.45, 16); q(".sb").style.transform = `rotate(1.5deg) scale(${(s > 0.9 ? sb : 0).toFixed(3)})`;
+});
+</script>
+</body></html>

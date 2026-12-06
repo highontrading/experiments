@@ -1,0 +1,181 @@
+{
+  "name": "Editorial Magazine",
+  "job": "man",
+  "cuts": "hard",
+  "tail": 2.2,
+  "focus": [
+    540,
+    760
+  ],
+  "camera": [
+    [
+      0,
+      1.03
+    ],
+    [
+      "NOED-0.2",
+      1.09
+    ],
+    [
+      "NOED+0.3",
+      1.13
+    ],
+    [
+      8.1,
+      1.15
+    ],
+    [
+      8.14,
+      1.04
+    ],
+    [
+      "CLAUDE",
+      1.08
+    ],
+    [
+      12.88,
+      1.12
+    ],
+    [
+      12.92,
+      1.06
+    ],
+    [
+      "ALL",
+      1.12
+    ],
+    [
+      18.18,
+      1.14
+    ],
+    [
+      18.22,
+      1.02
+    ],
+    [
+      "PLUGIN",
+      1.07
+    ],
+    [
+      "SO-0.2",
+      1.08
+    ],
+    [
+      "SO+0.3",
+      1.03
+    ],
+    [
+      "T",
+      1.08
+    ]
+  ],
+  "beats": [
+    "NOED",
+    "NOTL",
+    "CUTS",
+    "ALL",
+    "VE",
+    "PLUGIN",
+    "RAWW"
+  ],
+  "music": {
+    "prompt": "Instrumental jazzy lounge neo-soul groove: warm Rhodes electric piano chords, round upright bass, brushed drums with a soft swung hi-hat, muted trumpet phrases, 88 bpm, classy late-night magazine feel, smooth and confident, starts immediately on the groove, no vocals, no intro silence",
+    "db": -20,
+    "duck": 0.5
+  },
+  "sfx": {
+    "pageturn": {
+      "prompt": "single glossy magazine page turn, crisp paper flip, close mic, dry room",
+      "dur": 0.8,
+      "influence": 0.75
+    },
+    "slide": {
+      "prompt": "a sheet of thick paper sliding across a wooden desk, short soft swish, close, dry",
+      "dur": 0.6,
+      "influence": 0.7
+    },
+    "shutter": {
+      "prompt": "single soft vintage film camera shutter click, close, dry",
+      "dur": 0.5,
+      "influence": 0.75
+    },
+    "tick": {
+      "prompt": "single fountain pen tick mark on paper, quick short nib stroke, close, dry",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "pen": {
+      "prompt": "fountain pen writing a short line on paper, gentle scratchy nib, close, dry",
+      "dur": 1.2,
+      "influence": 0.7
+    },
+    "thud": {
+      "prompt": "a thick glossy magazine dropped flat on a table, soft paper thud, close, dry",
+      "dur": 0.7,
+      "influence": 0.7
+    }
+  },
+  "room": 0.55,
+  "wet": 0.1,
+  "compare": {
+    "template": "c02",
+    "I": 2.3,
+    "O": 2.8,
+    "texts": {
+      "hook_kicker": "THE EDIT ISSUE · Nº 07",
+      "hook_big": "One clip,<br>two editions.",
+      "hook_small": "the second one was edited by a chat",
+      "before": "BEFORE",
+      "after": "AFTER",
+      "split": "— one prompt later —",
+      "margin": "WHAT CHANGED",
+      "changes": [
+        "Cuts",
+        "Captions",
+        "Zooms",
+        "Music",
+        "Grade"
+      ],
+      "cta_kicker": "THE BACK PAGE",
+      "cta_title": "Vibe Editor",
+      "cta_sub": "a plugin for Claude",
+      "cta_tag": "EDIT YOUR REELS BY CHATTING",
+      "cta_stamp": "EDITED BY CHAT",
+      "before_small": "the raw cut",
+      "after_small": "the edition"
+    },
+    "palette": {
+      "bg": "#f3ede2",
+      "fg": "#17130f",
+      "accent": "#c4122f",
+      "accent2": "#17130f",
+      "tile": "#fbf8f2",
+      "display": "DMSerifDisplay-Regular",
+      "body": "Inter",
+      "hand": "DMSerifDisplay-Italic",
+      "stamp": "DMSerifDisplay-Regular"
+    },
+    "opts": {
+      "texture": "paper",
+      "tile": "clean",
+      "raw_focus": 800,
+      "change_times": [
+        13.25,
+        13.99,
+        14.61,
+        15.19,
+        15.89
+      ],
+      "stamp_rot": [
+        -7,
+        -80
+      ],
+      "snd": {
+        "hit": "thud",
+        "stamp": "thud",
+        "slide": "slide",
+        "tick": "tick"
+      }
+    }
+  }
+}

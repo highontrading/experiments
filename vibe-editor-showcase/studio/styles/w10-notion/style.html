@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- W10 Notion Doc Productivity: her evening walk becomes a workspace page. Captions are text blocks typed in with a
+caret and Notion colour highlights on keywords; a white page panel above her head changes with every line: page title
++ properties, a to-do list, the Share popover inviting Claude, the "/" command menu, an edits checklist ticking, the
+Vibe Editor page with cover, Before/After toggles; the end card shrinks the reel into an embedded video block. Inter,
+warm greys, Notion's soft shadows, quick fade-slide popover motion. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --ink: #37352F; --grey: #787774; --lt: #9B9A97; --line: rgba(55,53,47,.12); --blue: #2383E2; }
+  #frame, #frame * { font-family: "Inter"; }
+  .abs { position: absolute; }
+  .pg { position: absolute; left: 70px; top: 150px; width: 940px; background: #fff; border-radius: 22px; overflow: hidden;
+        box-shadow: 0 0 0 1.5px rgba(15,15,15,.05), 0 6px 12px rgba(15,15,15,.10), 0 20px 50px rgba(15,15,15,.22); transform-origin: 50% 0; }
+  .crumb { display: flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 500; color: var(--grey); padding: 26px 40px 0; }
+  .crumb .sep { color: #c7c6c3; }
+  .ttl { font-size: 62px; font-weight: 700; color: var(--ink); letter-spacing: -1.4px; line-height: 1.1; }
+  .prop { display: flex; align-items: center; height: 60px; overflow: hidden; font-size: 32px; }
+  .prop .k { width: 250px; display: flex; align-items: center; gap: 14px; color: var(--grey); font-weight: 500; flex: none; }
+  .prop .v { color: var(--ink); font-weight: 500; display: flex; align-items: center; gap: 12px; }
+  .tag { display: inline-flex; align-items: center; gap: 10px; font-size: 29px; font-weight: 500; padding: 4px 14px; border-radius: 6px; white-space: nowrap; }
+  .tag .d { width: 14px; height: 14px; border-radius: 50%; }
+  .callout { display: flex; gap: 22px; align-items: center; background: #F1F1EF; border-radius: 10px; padding: 0 28px; overflow: hidden; }
+  .callout .tx { font-size: 38px; font-weight: 600; color: var(--ink); letter-spacing: -.6px; line-height: 1.2; }
+  .todo { display: flex; align-items: center; gap: 22px; height: 64px; font-size: 38px; font-weight: 500; color: var(--ink); letter-spacing: -.4px; position: relative; }
+  .cbx { width: 38px; height: 38px; border-radius: 6px; border: 3px solid #37352F; flex: none; display: flex; align-items: center; justify-content: center; }
+  .todo .txt { position: relative; white-space: nowrap; }
+  .todo .strike { position: absolute; left: -4px; top: 52%; height: 4px; border-radius: 2px; background: #D44C47; transform-origin: 0 50%; width: calc(100% + 8px); }
+  .h2 { font-size: 44px; font-weight: 700; color: var(--ink); letter-spacing: -.8px; }
+  .tabs { display: flex; gap: 40px; padding: 26px 40px 0; font-size: 31px; font-weight: 600; color: var(--grey); border-bottom: 1.5px solid var(--line); }
+  .tabs span { padding-bottom: 18px; } .tabs .on { color: var(--ink); box-shadow: inset 0 -4px 0 var(--ink); }
+  .fld { display: flex; align-items: center; gap: 14px; height: 84px; border-radius: 10px; background: #F7F7F5; box-shadow: inset 0 0 0 2px rgba(55,53,47,.14); padding: 0 12px 0 22px; flex: 1; }
+  .ph { font-size: 31px; color: #a5a4a0; font-weight: 500; white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; gap: 12px; background: rgba(35,131,226,.12); color: var(--ink); border-radius: 8px; padding: 6px 14px 6px 8px; font-size: 31px; font-weight: 600; }
+  .av { border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; flex: none; }
+  .btn { height: 72px; padding: 0 30px; border-radius: 10px; background: var(--blue); color: #fff; font-size: 31px; font-weight: 600; display: flex; align-items: center; }
+  .acc { font-size: 29px; color: var(--grey); font-weight: 500; white-space: nowrap; }
+  .row { display: flex; align-items: center; gap: 18px; }
+  .menu { position: absolute; left: 150px; top: 276px; width: 640px; background: #fff; border-radius: 16px; padding: 14px 10px;
+          box-shadow: 0 0 0 1.5px rgba(15,15,15,.05), 0 6px 12px rgba(15,15,15,.12), 0 20px 50px rgba(15,15,15,.25); transform-origin: 0 0; }
+  .menu .mh { font-size: 24px; font-weight: 600; color: var(--lt); padding: 6px 18px 10px; letter-spacing: .2px; }
+  .menu .mi { display: flex; align-items: center; gap: 20px; height: 58px; padding: 0 16px; border-radius: 10px; font-size: 32px; font-weight: 500; color: var(--ink); }
+  .menu .mi .ic { width: 46px; height: 46px; border-radius: 8px; border: 1.5px solid rgba(55,53,47,.16); display: flex; align-items: center; justify-content: center; background: #fff; flex: none; }
+  .menu .mi .sc { margin-left: auto; font-size: 25px; color: var(--lt); }
+  .cover { height: 116px; background: linear-gradient(100deg, #F6C9A8 0%, #EBB6C9 38%, #B9C7EE 72%, #A9DCD0 100%); }
+  .tg { display: flex; align-items: center; gap: 16px; height: 70px; font-size: 40px; font-weight: 600; color: var(--ink); letter-spacing: -.6px; }
+  .tri { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .kid { margin-left: 50px; overflow: hidden; }
+  .cur { position: absolute; width: 44px; height: 58px; z-index: 50; }
+  /* captions: a text block typed in */
+  .cap { position: absolute; left: 112px; top: 1250px; max-width: 840px; background: #fff; border-radius: 14px; padding: 16px 26px 18px;
+         box-shadow: 0 0 0 1.5px rgba(15,15,15,.05), 0 8px 26px rgba(15,15,15,.20); font-size: 54px; font-weight: 600; color: var(--ink);
+         letter-spacing: -1px; line-height: 1.22; }
+  .cap .w { border-radius: 6px; padding: 0 4px; margin: 0 -4px; }
+  .cap .car { display: inline-block; width: 4px; height: 56px; background: var(--ink); vertical-align: -8px; margin-left: 4px; border-radius: 2px; }
+  .hdl { position: absolute; left: 62px; top: 1272px; display: flex; flex-direction: column; gap: 10px; }
+  .hdl i { display: block; width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.88); box-shadow: 0 2px 8px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; }
+  /* end page */
+  .epage { position: absolute; inset: 0; background: #fff; }
+  .epage .cv { position: absolute; left: 0; top: 0; width: 1080px; height: 330px; background: linear-gradient(100deg, #F6C9A8 0%, #EBB6C9 38%, #B9C7EE 72%, #A9DCD0 100%); }
+  .epage .ic { position: absolute; left: 90px; top: 250px; }
+  .epage .t { position: absolute; left: 90px; top: 430px; font-size: 128px; font-weight: 700; color: var(--ink); letter-spacing: -4px; line-height: 1; }
+  .epage .s { position: absolute; left: 94px; top: 580px; font-size: 54px; font-weight: 500; color: var(--grey); letter-spacing: -1px; }
+  .epage .cl { position: absolute; left: 90px; top: 676px; width: 900px; height: 88px; border-radius: 12px; background: #F1F1EF; display: flex; align-items: center; gap: 20px; padding: 0 28px;
+               font-size: 37px; font-weight: 600; color: var(--ink); letter-spacing: -.5px; }
+  .epage .lst { position: absolute; left: 590px; top: 840px; }
+  .epage .lst .todo { height: 76px; font-size: 40px; }
+  .epage .getb { position: absolute; left: 590px; top: 1290px; height: 92px; padding: 0 32px; border-radius: 12px; background: var(--blue); color: #fff; font-size: 38px; font-weight: 600; display: flex; align-items: center; gap: 14px; }
+  .epage .vc { position: absolute; left: 592px; top: 1410px; font-size: 28px; color: var(--grey); font-weight: 500; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["500 40px Inter", "600 40px Inter", "700 40px Inter"];
+const BLUE = "#2383E2", INK = "#37352F";
+const tEnd = M.LAST + 0.05;
+const C1 = S.cuts[0], C2 = S.cuts[1];
+STYLE.videoFx = () => ({ filter: "contrast(1.02) saturate(1.03) brightness(1.03)" });
+const HL = { yellow: "#FBEFC6", green: "#DDEDDA", blue: "#D6E8F5", red: "#FADBDB", orange: "#FBE2CC", purple: "#EADFF3", pink: "#F8DDEA", grey: "#ECEBE8" };
+const TX = { yellow: "#B07A16", green: "#448361", blue: "#337EA9", red: "#D44C47", orange: "#D9730D", purple: "#9065B0", pink: "#C14C8A", grey: "#787774" };
+const tagH = (txt, c, dot = true) => `<span class="tag" style="background:${HL[c]};color:${TX[c] === "#787774" ? INK : INK}">${dot ? `<span class="d" style="background:${TX[c]}"></span>` : ""}${txt}</span>`;
+
+// ---------------------------------------------------------------- icons
+const SV = (w, h, inner, vb) => `<svg width="${w}" height="${h}" viewBox="${vb || `0 0 ${w} ${h}`}">${inner}</svg>`;
+const ICN = {
+  sunset: (s) => SV(s, s, `<circle cx="50" cy="58" r="26" fill="#F5A35C"/><rect x="0" y="58" width="100" height="42" fill="#fff"/><g stroke="#E58B4A" stroke-width="6" stroke-linecap="round">
+      <line x1="16" y1="66" x2="84" y2="66"/><line x1="28" y1="78" x2="72" y2="78"/><line x1="40" y1="90" x2="60" y2="90"/></g><g stroke="#F5A35C" stroke-width="6" stroke-linecap="round">
+      <line x1="50" y1="14" x2="50" y2="24"/><line x1="20" y1="28" x2="27" y2="35"/><line x1="80" y1="28" x2="73" y2="35"/></g>`, "0 0 100 100"),
+  bulb: (s) => SV(s, s, `<path d="M50 12c-17 0-29 13-29 28 0 11 6 18 11 23 3 3 4 6 4 10h28c0-4 1-7 4-10 5-5 11-12 11-23 0-15-12-28-29-28z" fill="#F5C343"/><rect x="36" y="78" width="28" height="7" rx="3" fill="#9B9A97"/><rect x="39" y="88" width="22" height="7" rx="3" fill="#9B9A97"/>`, "0 0 100 100"),
+  clock: `<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#9B9A97" stroke-width="3"/><path d="M16 9v8l5 3" stroke="#9B9A97" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  pin: `<svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 3c-6 0-10 4.5-10 10 0 7.5 10 16 10 16s10-8.5 10-16c0-5.5-4-10-10-10z" fill="none" stroke="#9B9A97" stroke-width="3"/><circle cx="16" cy="13" r="3.5" fill="#9B9A97"/></svg>`,
+  status: `<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#9B9A97" stroke-width="3" stroke-dasharray="5 4"/><circle cx="16" cy="16" r="5" fill="#9B9A97"/></svg>`,
+  phone: `<svg width="32" height="32" viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3.5" fill="none" stroke="#9B9A97" stroke-width="3"/><line x1="14" y1="24" x2="18" y2="24" stroke="#9B9A97" stroke-width="3" stroke-linecap="round"/></svg>`,
+  video: (s) => SV(s, s, `<rect x="6" y="20" width="62" height="60" rx="10" fill="none" stroke="#787774" stroke-width="7"/><path d="M68 42 L92 28 V72 L68 58" fill="none" stroke="#787774" stroke-width="7" stroke-linejoin="round"/>`, "0 0 100 100"),
+  check: (s, c = "#fff") => SV(s, s, `<path d="M22 52 L42 71 L79 31" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`, "0 0 100 100"),
+  ve: (s) => SV(s, s, `<defs><linearGradient id="vg${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F2E2B"/><stop offset="1" stop-color="#4A4842"/></linearGradient></defs>
+      <rect width="100" height="100" rx="22" fill="url(#vg${s})"/><path d="M38 30 L72 50 L38 70 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M74 14 l3.2 8.6 8.6 3.2 -8.6 3.2 -3.2 8.6 -3.2 -8.6 -8.6 -3.2 8.6 -3.2z" fill="#F6C9A8"/>`, "0 0 100 100"),
+  claude: (s) => `<div class="av" style="width:${s}px;height:${s}px;background:#D97757">${SV(s * 0.62, s * 0.62, `<g fill="#fff">${[...Array(10)].map((_, k) => `<rect x="46" y="10" width="8" height="40" rx="4" transform="rotate(${k * 36} 50 50)"/>`).join("")}</g>`, "0 0 100 100")}</div>`,
+  tri: SV(34, 34, `<path d="M11 7 L26 17 L11 27 Z" fill="#37352F"/>`),
+  slash: (g) => SV(30, 30, g, "0 0 30 30"),
+  cursor: `<svg class="cur" viewBox="0 0 44 58"><path d="M4 3 L4 46 L15 36 L23 54 L31 50 L23 33 L38 33 Z" fill="#111" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+  dots: `<svg width="16" height="24" viewBox="0 0 16 24"><g fill="#9B9A97"><circle cx="4" cy="4" r="2.6"/><circle cx="12" cy="4" r="2.6"/><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="4" cy="20" r="2.6"/><circle cx="12" cy="20" r="2.6"/></g></svg>`,
+  plus: `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16" stroke="#9B9A97" stroke-width="3" stroke-linecap="round"/></svg>`,
+};
+const MENU_IC = {
+  caps: `<rect x="4" y="7" width="22" height="16" rx="3" fill="none" stroke="#37352F" stroke-width="2.4"/><path d="M9 13h5M9 17h11" stroke="#37352F" stroke-width="2.4" stroke-linecap="round"/>`,
+  broll: `<rect x="4" y="6" width="22" height="18" rx="3" fill="none" stroke="#37352F" stroke-width="2.4"/><path d="M8 20l5-6 4 4 3-3 3 5" fill="none" stroke="#37352F" stroke-width="2.2" stroke-linejoin="round"/>`,
+  zoom: `<circle cx="13" cy="13" r="8" fill="none" stroke="#37352F" stroke-width="2.4"/><path d="M19 19l6 6M13 9v8M9 13h8" stroke="#37352F" stroke-width="2.4" stroke-linecap="round"/>`,
+  music: `<path d="M11 22V8l13-3v14" fill="none" stroke="#37352F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="8" cy="22" r="3.5" fill="#37352F"/><circle cx="21" cy="19" r="3.5" fill="#37352F"/>`,
+  color: `<circle cx="15" cy="11" r="6" fill="#F5A35C"/><circle cx="10.5" cy="18.5" r="6" fill="#B9C7EE" opacity=".9"/><circle cx="19.5" cy="18.5" r="6" fill="#EBB6C9" opacity=".9"/>`,
+};
+
+// ---------------------------------------------------------------- panel helpers
+const MK = (h) => IF.appendChild($(h));
+// popover-style in/out: quick fade + 14px slide + slight scale; returns the in-amount
+function pane(el, t, t0, t1, disp = "block") {
+  if (!vis(el, t > t0 && t < t1 + 0.22, disp)) return -1;
+  const a = oCubic(clamp((t - t0) / 0.26)), sp = spring(t - t0, 0.8, 16), o = clamp((t - t1) / 0.2);
+  el.style.opacity = (a * (1 - o)).toFixed(3);
+  el.style.transform = `translateY(${((1 - sp) * -22 - 12 * o).toFixed(1)}px) scale(${(0.97 + 0.03 * sp - 0.02 * o).toFixed(4)})`;
+  return a;
+}
+function blockIn(el, t, t0, dy = 16) {
+  const s = spring(t - t0, 0.78, 17);
+  el.style.opacity = clamp((t - t0) / 0.18).toFixed(3); el.style.transform = `translateY(${((1 - s) * dy).toFixed(1)}px)`;
+  return t > t0;
+}
+const grow = (el, t, t0, h, d = 0.3) => { el.style.height = (h * oCubic(clamp((t - t0) / d))).toFixed(1) + "px"; };
+const typed = (str, t, t0, t1) => str.slice(0, Math.floor(clamp((t - t0) / (t1 - t0)) * str.length));
+const CURSOR = TOP.appendChild($(ICN.cursor));
+let curOn = false;
+function cursorPath(t, keys) {   // keys [[t, x, y], ...] eased between; click dip at times ending with 'c'
+  let k = 0; for (let i = 0; i < keys.length; i++) if (keys[i][0] <= t) k = i;
+  const a = keys[k], b = keys[Math.min(k + 1, keys.length - 1)];
+  const p = b === a ? 1 : ioCubic(clamp((t - a[0]) / (b[0] - a[0])));
+  return [lerp(a[1], b[1], p), lerp(a[2], b[2], p)];
+}
+
+// ---------------------------------------------------------------- captions: typed text blocks with highlights
+const KEYW = { 5: "yellow", 9: "green", 16: "blue", 18: "red", 20: "red", 28: "orange", 31: "purple", 36: "blue", 37: "green", 38: "orange",
+               39: "pink", 40: "purple", 43: "yellow", 52: "blue", 54: "grey", 56: "orange", 60: "yellow", 65: "green" };
+const CAP = MK(`<div class="cap"></div>`);
+const HDL = MK(`<div class="hdl"><i>${ICN.plus}</i><i>${ICN.dots}</i></div>`);
+const CH = chunks({ maxWords: 4, maxChars: 20, gap: 0.3 });
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.06 <= t) k = i;
+  const on = k >= 0 && t < tEnd - 0.02 && t < CH[k].e + 0.9;
+  vis(HDL, on, "flex");
+  if (!vis(CAP, on)) return;
+  const c = CH[k], key = "c" + k;
+  if (CAP.dataset.k !== key) {
+    CAP.dataset.k = key;
+    CAP.innerHTML = c.words.map(w => `<span class="w">${w.text}</span>`).join(" ") + `<span class="car"></span>`;
+  }
+  const s = t - c.t + 0.06, sp = spring(s, 0.8, 18);
+  CAP.style.opacity = clamp(s / 0.12).toFixed(3);
+  CAP.style.transform = `translateY(${((1 - sp) * 18).toFixed(1)}px)`;
+  [...CAP.querySelectorAll(".w")].forEach((el, j) => {
+    const w = c.words[j], on2 = t >= w.t - 0.04, hl = KEYW[w.i];
+    el.style.opacity = on2 ? 1 : 0;
+    const hp = clamp((t - w.t - 0.02) / 0.16);
+    el.style.background = hl && on2 ? `linear-gradient(90deg, ${HL[hl]} ${(hp * 100).toFixed(1)}%, transparent ${(hp * 100).toFixed(1)}%)` : "transparent";
+    el.style.color = hl && on2 ? TX[hl] === "#787774" ? INK : TX[hl] : INK;
+  });
+  // caret sits after the last typed word, blinks when idle
+  const car = CAP.querySelector(".car"), last = c.words.filter(w => t >= w.t - 0.04).length;
+  CAP.insertBefore(car, CAP.querySelectorAll(".w")[last] || null);
+  car.style.opacity = (t > c.e + 0.1 ? (Math.floor(t * 2.2) % 2 ? 0 : 1) : 1);
+  const ho = clamp(s / 0.2) * (1 - prog(t, c.e + 0.7, 0.2));
+  HDL.style.opacity = (ho * 0.95).toFixed(3);
+  HDL.style.top = (CAP.offsetTop + 10) + "px";
+  CAP.style.opacity = (clamp(s / 0.12) * (1 - prog(t, c.e + 0.7, 0.2))).toFixed(3);
+});
+
+// ---------------------------------------------------------------- A: page "My evening reel" + hook callout + properties
+const PA = MK(`<div class="pg" style="padding:34px 44px 30px">
+  <div class="row" style="gap:24px"><div class="ic">${ICN.sunset(96)}</div><div class="ttl"></div></div>
+  <div class="callout" style="margin-top:22px;height:0"><div>${ICN.bulb(56)}</div><div class="tx">This reel was edited by typing<br><span style="background:${HL.yellow};border-radius:6px;padding:0 6px">one sentence</span> to Claude.</div></div>
+  <div class="props" style="margin-top:16px">
+   <div class="prop" style="height:0"><div class="k">${ICN.clock}Time</div><div class="v">Evening walk · 7:12 PM</div></div>
+   <div class="prop" style="height:0"><div class="k">${ICN.pin}Location</div><div class="v">${tagH("My society", "green", false)}</div></div>
+   <div class="prop" style="height:0"><div class="k">${ICN.status}Status</div><div class="v sv"></div></div>
+   <div class="prop" style="height:0"><div class="k">${ICN.phone}Shot on</div><div class="v">${tagH("Phone", "blue", false)}<span style="color:#9B9A97;font-size:28px">no camera crew</span></div></div>
+  </div></div>`);
+UPD.push((t) => {
+  const t1 = M.TOTALLY - 0.12;
+  if (pane(PA, t, -0.2, t1) < 0) return;
+  const ic = PA.querySelector(".ic"), is = spring(t - 0.02, 0.5, 15);
+  ic.style.transform = `scale(${(0.4 + 0.6 * is).toFixed(3)}) rotate(${((1 - is) * -20).toFixed(1)}deg)`;
+  const tt = typed("My evening reel", t, 0.06, 0.62);
+  PA.querySelector(".ttl").innerHTML = tt.length ? tt + (t < 0.75 ? `<span style="display:inline-block;width:4px;height:60px;background:${INK};vertical-align:-8px;margin-left:3px"></span>` : "") : `<span style="color:#c7c6c3">Untitled</span>`;
+  // callout grows in, then collapses when the properties take over
+  const co = PA.querySelector(".callout");
+  const cin = oCubic(clamp((t - 0.5) / 0.3)), cout = ioCubic(clamp((t - 2.12) / 0.3));
+  co.style.height = (150 * cin * (1 - cout)).toFixed(1) + "px"; co.style.opacity = (cin * (1 - cout)).toFixed(3);
+  co.style.marginTop = (22 * (1 - cout)).toFixed(1) + "px";
+  const tx = co.querySelector(".tx"); tx.style.transform = `translateX(${((1 - spring(t - 0.55, 0.8, 15)) * 30).toFixed(1)}px)`;
+  const P = [...PA.querySelectorAll(".prop")], at = [2.3, M.SOCIETY - 0.08, M.FILMING - 0.08, M.PHONE - 0.06];
+  P.forEach((p, k) => { grow(p, t, at[k], 60, 0.28); p.style.opacity = clamp((t - at[k] - 0.06) / 0.18).toFixed(3);
+    p.querySelector(".v").style.transform = `translateX(${((1 - spring(t - at[k], 0.75, 16)) * 24).toFixed(1)}px)`; });
+  PA.querySelector(".sv").innerHTML = tagH("Filming", "yellow");
+  PA.querySelector(".props").style.marginTop = (16 * clamp((t - 2.2) / 0.2)).toFixed(1) + "px";
+});
+
+// ---------------------------------------------------------------- B: to-do list: totally raw, no edits
+const PB = MK(`<div class="pg" style="padding:0 0 26px">
+  <div class="crumb">${ICN.sunset(34)}<span>My evening reel</span><span class="sep">/</span><span style="color:${INK}">Plan</span></div>
+  <div style="padding:18px 44px 0">
+   <div class="todo"><div class="cbx"></div><span class="txt">Film the walk on my phone</span></div>
+   <div class="todo"><div class="cbx"></div><span class="txt">Keep it totally raw</span></div>
+   <div class="todo"><div class="cbx"></div><span class="txt">Edit it myself<div class="strike"></div></span><span class="ntag">${tagH("No edits", "red")}</span></div>
+   <div class="todo"><div class="cbx"></div><span class="txt">Hand it to Claude</span></div>
+  </div></div>`);
+UPD.push((t) => {
+  const t0 = M.TOTALLY - 0.12, t1 = 8.62;
+  if (pane(PB, t, t0, t1) < 0) return;
+  const T = [...PB.querySelectorAll(".todo")];
+  const ins = [t0 + 0.05, t0 + 0.12, M.NOEDITS - 0.1, 7.75], chk = [M.TOTALLY + 0.15, M.RAW + 0.1, 99, 99];
+  T.forEach((r, k) => {
+    blockIn(r, t, ins[k]);
+    const box = r.querySelector(".cbx"), d = t - chk[k], on = d > 0;
+    box.style.background = on ? BLUE : "#fff"; box.style.borderColor = on ? BLUE : INK;
+    box.innerHTML = on ? ICN.check(30) : "";
+    box.style.transform = `scale(${(on ? 1 + 0.25 * Math.exp(-d * 9) * Math.cos(d * 20) : 1).toFixed(3)})`;
+    r.querySelector(".txt").style.color = on ? "#9B9A97" : INK;
+    r.querySelector(".txt").style.textDecoration = on ? "line-through" : "none";
+  });
+  const st = T[2].querySelector(".strike"), sd = clamp((t - M.NOEDITS - 0.08) / 0.25);
+  st.style.transform = `scaleX(${oCubic(sd).toFixed(3)})`;
+  T[2].querySelector(".txt").style.color = sd > 0 ? "#9B9A97" : INK;
+  const nt = T[2].querySelector(".ntag"), ns = spring(t - M.NOEDITS - 0.18, 0.5, 16);
+  nt.style.display = "inline-block"; nt.style.transform = `scale(${ns.toFixed(3)})`; nt.style.opacity = clamp((t - M.NOEDITS - 0.18) / 0.08);
+  T[3].style.opacity = (+T[3].style.opacity * 1).toFixed(3);
+});
+
+// ---------------------------------------------------------------- C: Share popover, invite Claude
+const PC = MK(`<div class="pg" style="padding:0 0 30px">
+  <div class="tabs"><span class="on">Share</span><span>Publish</span></div>
+  <div style="padding:26px 40px 0">
+    <div class="row" style="gap:16px"><div class="fld"><span class="fc"></span></div><div class="btn">Invite</div></div>
+    <div class="frw" style="height:0;overflow:hidden"><div class="row frow" style="padding-top:26px;gap:20px"><div style="width:72px;height:72px;border-radius:10px;background:#F1F1EF;display:flex;align-items:center;justify-content:center">${ICN.video(44)}</div>
+      <div><div style="font-size:33px;font-weight:600;color:${INK}">evening_walk.mov</div><div style="font-size:27px;color:#9B9A97;font-weight:500">0:25 · raw · unedited</div></div></div></div>
+    <div class="crw" style="height:0;overflow:hidden"><div class="row crow" style="padding-top:22px;gap:20px">${ICN.claude(72)}<div><div style="font-size:33px;font-weight:600;color:${INK}">Claude <span style="color:#9B9A97;font-weight:500">with Vibe Editor</span></div>
+      <div class="cst" style="font-size:27px;color:#448361;font-weight:600"></div></div><span class="acc" style="margin-left:auto">Full access ▾</span></div></div>
+  </div></div>`);
+UPD.push((t) => {
+  const t0 = 8.66, t1 = M.DESCRIBE - 0.25;
+  let showCur = false;
+  if (pane(PC, t, t0, t1) >= 0) {
+    blockIn(PC.querySelector(".frow"), t, M.HAND - 0.08); grow(PC.querySelector(".frw"), t, M.HAND - 0.12, 98, 0.3);
+    const fc = PC.querySelector(".fc"), tc0 = M.CLAUDE - 0.32;
+    if (t < tc0) fc.innerHTML = `<span class="ph">Add people, emails, or integrations…</span>`;
+    else if (t < M.CLAUDE + 0.02) fc.innerHTML = `<span style="font-size:32px;color:${INK};font-weight:500">@${typed("Claude", t, tc0, M.CLAUDE)}</span>`;
+    else { const cs = spring(t - M.CLAUDE - 0.02, 0.55, 18); fc.innerHTML = `<span class="chip" style="transform:scale(${cs.toFixed(3)});display:inline-flex">${ICN.claude(40)}Claude</span>`; }
+    const btn = PC.querySelector(".btn"), click = M.CLAUDE + 0.62, d = t - click;
+    btn.style.transform = `scale(${(d > -0.06 && d < 0.14 ? 0.93 : 1).toFixed(3)})`;
+    btn.style.background = d > 0 && d < 0.35 ? "#0B6BCB" : BLUE;
+    const cr = PC.querySelector(".crow");
+    if (t > click + 0.12) blockIn(cr, t, click + 0.12); else cr.style.opacity = 0;
+    grow(PC.querySelector(".crw"), t, click + 0.08, 94, 0.3);
+    PC.querySelector(".cst").textContent = t > click + 0.5 ? "Invited · can edit this reel" : "Invited";
+    // cursor flies to Invite
+    if (t > M.CLAUDE + 0.05 && t < click + 0.55) {
+      showCur = true;
+      const [x, y] = cursorPath(t, [[M.CLAUDE + 0.05, 760, 520], [click - 0.08, 905, 262], [click + 0.55, 900, 290]]);
+      CURSOR.style.left = x + "px"; CURSOR.style.top = y + "px";
+      CURSOR.style.transform = `scale(${(d > -0.06 && d < 0.12 ? 0.85 : 1).toFixed(2)})`;
+      CURSOR.style.opacity = (clamp((t - M.CLAUDE - 0.05) / 0.1) * (1 - prog(t, click + 0.4, 0.15))).toFixed(3);
+    }
+  }
+  curOn = showCur;
+});
+
+// ---------------------------------------------------------------- D: "/" command menu: describe the edit
+const PD = MK(`<div class="pg" style="padding:24px 44px 24px">
+  <div class="row" style="height:72px"><span class="dtx" style="font-size:42px;font-weight:500;color:${INK};letter-spacing:-.6px;white-space:nowrap"></span></div></div>`);
+const MENU = MK(`<div class="menu"><div class="mh">Vibe Editor · ask Claude</div>
+  ${[["caps", "Captions", "/captions"], ["broll", "B-roll", "/broll"], ["zoom", "Zooms", "/zoom"], ["music", "Music", "/music"], ["color", "Color grade", "/color"]]
+    .map(([i, n, s]) => `<div class="mi"><div class="ic">${ICN.slash(MENU_IC[i])}</div><span>${n}</span><span class="sc">${s}</span></div>`).join("")}</div>`);
+UPD.push((t) => {
+  const t0 = M.DESCRIBE - 0.22, t1 = C1 - 0.12;
+  const a = pane(PD, t, t0, t1);
+  if (a >= 0) {
+    const d = PD.querySelector(".dtx"), ts = M.DESCRIBE;
+    const str = "/edit captions, b-roll, zooms, music, color";
+    const s = t < ts ? "" : typed(str, t, ts, M.WANT + 0.25);
+    const caret = `<span style="display:inline-block;width:4px;height:50px;background:${INK};vertical-align:-8px;margin-left:2px;opacity:${Math.floor(t * 3) % 2 ? 0.2 : 1}"></span>`;
+    d.innerHTML = s ? `<span style="background:${HL.grey};border-radius:6px;padding:0 6px">${s.slice(0, 5)}</span>${s.slice(5)}${caret}` : `<span style="color:#b9b8b5">Type '/' for commands</span>${caret}`;
+    d.style.fontSize = s.length > 34 ? "34px" : s.length > 26 ? "38px" : "42px";
+  }
+  const m0 = M.DESCRIBE + 0.05, m1 = M.WANT + 0.32;
+  if (pane(MENU, t, m0, m1) >= 0) {
+    const items = [...MENU.querySelectorAll(".mi")];
+    const sel = Math.min(4, Math.floor(clamp((t - M.EDIT + 0.1) / (M.WANT - M.EDIT + 0.1)) * 5));
+    items.forEach((it, k) => { blockIn(it, t, m0 + 0.04 + k * 0.04, 10); it.style.background = (t > M.EDIT - 0.1 ? k <= sel : k === 0) ? "rgba(55,53,47,.07)" : "transparent"; });
+  }
+});
+
+// ---------------------------------------------------------------- E: the edits checklist ticks as she lists them
+const LIST = [["Captions", "CAPS", "caps"], ["B-rolls", "BROLL", "broll"], ["Zooms", "ZOOMS", "zoom"], ["Music", "MUSIC", "music"], ["Color", "COLOR", "color"]];
+const PE = MK(`<div class="pg" style="padding:26px 44px 24px">
+  <div class="row" style="justify-content:space-between"><div class="h2">Edits</div><div class="cnt" style="font-size:29px;font-weight:600;color:#9B9A97"></div></div>
+  <div style="height:8px;border-radius:4px;background:#EFEEEB;margin:12px 0 8px;overflow:hidden"><div class="bar" style="height:100%;background:${BLUE};width:0"></div></div>
+  ${LIST.map(([n, , i]) => `<div class="todo" style="height:58px"><div class="cbx" style="width:36px;height:36px"></div><span class="txt">${n}</span><span style="margin-left:auto;opacity:.75">${ICN.slash(MENU_IC[i])}</span></div>`).join("")}
+  <div class="row ftr" style="margin-top:10px;gap:14px;font-size:27px;color:#9B9A97;font-weight:500">${ICN.claude(36)}<span>Claude edited this page · <b style="color:${INK};font-weight:600">just by typing</b></span></div></div>`);
+UPD.push((t) => {
+  const t0 = C1 + 0.06, t1 = C2 - 0.1;
+  if (pane(PE, t, t0, t1) < 0) return;
+  const R = [...PE.querySelectorAll(".todo")];
+  let n = 0;
+  R.forEach((r, k) => {
+    blockIn(r, t, t0 + 0.08 + k * 0.05, 12);
+    const tk = M[LIST[k][1]] - 0.02, d = t - tk, on = d > 0; if (on) n++;
+    const box = r.querySelector(".cbx");
+    box.style.background = on ? BLUE : "#fff"; box.style.borderColor = on ? BLUE : INK; box.innerHTML = on ? ICN.check(28) : "";
+    box.style.transform = `scale(${(on ? 1 + 0.28 * Math.exp(-d * 9) * Math.cos(d * 20) : 1).toFixed(3)})`;
+    const tx = r.querySelector(".txt"); tx.style.color = on ? "#9B9A97" : INK; tx.style.textDecoration = on ? "line-through" : "none";
+    r.style.background = d > -0.05 && d < 0.4 ? `rgba(35,131,226,${(0.10 * Math.sin(clamp((d + 0.05) / 0.45) * Math.PI)).toFixed(3)})` : "transparent";
+    r.style.borderRadius = "8px"; r.style.margin = "0 -12px"; r.style.padding = "0 12px";
+  });
+  PE.querySelector(".cnt").textContent = `${n} of 5 done`;
+  const done = LIST.reduce((s, l, k) => s + clamp((t - M[l[1]] + 0.02) / 0.3), 0) / 5;
+  PE.querySelector(".bar").style.width = (100 * done).toFixed(1) + "%";
+  PE.querySelector(".bar").style.background = done >= 1 ? "#448361" : BLUE;
+  const f = PE.querySelector(".ftr"); if (t > M.TYPE - 0.1) blockIn(f, t, M.TYPE - 0.1, 12); else f.style.opacity = 0;
+});
+
+// ---------------------------------------------------------------- F: the Vibe Editor page (cover, icon, title, plugin for Claude)
+const PF = MK(`<div class="pg" style="padding:0 0 30px"><div class="cover"></div>
+  <div class="vic" style="position:absolute;left:44px;top:58px">${ICN.ve(116)}</div>
+  <div style="padding:76px 44px 0"><div class="ttl ft" style="font-size:88px;letter-spacing:-2.6px"></div>
+   <div class="prop" style="height:64px;margin-top:8px"><div class="k" style="width:210px">${ICN.status}Type</div><div class="v pv"></div></div></div></div>`);
+UPD.push((t) => {
+  const t0 = C2 + 0.06, t1 = M.BEFORE - 0.45;
+  if (pane(PF, t, t0, t1) < 0) return;
+  const cv = PF.querySelector(".cover"); cv.style.backgroundPosition = `${(t * 20) % 400}px 0`;
+  const vs = spring(t - t0 - 0.1, 0.55, 14); PF.querySelector(".vic").style.transform = `scale(${vs.toFixed(3)})`;
+  const tt = t < M.VE - 0.05 ? "" : typed("Vibe Editor", t, M.VE - 0.05, M.VE + 0.42);
+  PF.querySelector(".ft").innerHTML = tt ? tt + (t < M.VE + 0.7 ? `<span style="display:inline-block;width:5px;height:84px;background:${INK};vertical-align:-10px;margin-left:4px"></span>` : "") : `<span style="color:#d3d2cf">Untitled</span>`;
+  const pv = PF.querySelector(".pv");
+  const a = t > M.PLUGIN - 0.08, b = t > M.CL2 - 0.06;
+  pv.innerHTML = (a ? `<span class="p1">${tagH("Plugin", "purple", false)}</span>` : `<span style="color:#c7c6c3">Empty</span>`) + (a ? `<span class="p2" style="color:#9B9A97">for</span>` : "")
+    + (b ? `<span class="p3 chip" style="background:${HL.orange}">${ICN.claude(36)}Claude</span>` : "");
+  const p1 = pv.querySelector(".p1"); if (p1) { p1.style.display = "inline-block"; p1.style.transform = `scale(${spring(t - M.PLUGIN + 0.08, 0.55, 17).toFixed(3)})`; }
+  const p3 = pv.querySelector(".p3"); if (p3) { p3.style.transform = `scale(${spring(t - M.CL2 + 0.06, 0.55, 17).toFixed(3)})`; }
+});
+
+// ---------------------------------------------------------------- G: Before / After toggles
+const PG = MK(`<div class="pg" style="padding:26px 44px 26px">
+  <div class="tg g1"><div class="tri">${ICN.tri}</div><span>Before</span><span class="bt">${tagH("raw", "red", false)}</span></div>
+  <div class="kid k1" style="height:0"><div class="row" style="gap:20px;padding:8px 0"><img src="${S.src}/00650.jpg" style="width:84px;height:110px;object-fit:cover;border-radius:10px">
+    <div><div style="font-size:31px;font-weight:600;color:${INK}">this clip, as filmed</div><div style="font-size:27px;color:#9B9A97;font-weight:500">no cuts · no captions · no music</div></div></div></div>
+  <div class="tg g2"><div class="tri">${ICN.tri}</div><span>After</span><span class="at">${tagH("edited by Claude", "green", false)}</span></div>
+  <div class="kid k2" style="height:0"><div style="font-size:31px;font-weight:600;color:#9B9A97;padding:6px 0">stick around, it's next</div></div></div>`);
+UPD.push((t) => {
+  const t0 = M.BEFORE - 0.42, t1 = tEnd - 0.05;
+  let showCur = curOn;
+  if (pane(PG, t, t0, t1) >= 0) {
+    const g1 = PG.querySelector(".g1"), g2 = PG.querySelector(".g2");
+    blockIn(g1, t, t0 + 0.05);
+    const o1 = M.BEFORE + 0.02, o2 = M.AFTER - 0.05;
+    g1.querySelector(".tri").style.transform = `rotate(${(90 * oCubic(clamp((t - o1) / 0.2))).toFixed(1)}deg)`;
+    grow(PG.querySelector(".k1"), t, o1, 128, 0.3);
+    const bt = g1.querySelector(".bt"); bt.style.opacity = clamp((t - o1 - 0.1) / 0.15);
+    if (t > M.STICK - 0.1) blockIn(g2, t, M.STICK - 0.1); else g2.style.opacity = 0;
+    g2.querySelector(".tri").style.transform = `rotate(${(90 * oCubic(clamp((t - o2) / 0.2))).toFixed(1)}deg)`;
+    grow(PG.querySelector(".k2"), t, o2, 56, 0.25);
+    g2.querySelector(".at").style.opacity = clamp((t - o2 - 0.1) / 0.15);
+    // cursor clicks each toggle triangle
+    const keys = [[o1 - 0.5, 300, 420], [o1 - 0.04, 136, 214], [o1 + 0.4, 150, 230], [M.STICK + 0.2, 160, 420], [o2 - 0.04, 136, 420], [o2 + 0.4, 150, 440]];
+    if (t > o1 - 0.5 && t < o2 + 0.4) {
+      showCur = true;
+      const [x, y] = cursorPath(t, keys);
+      const y2 = t > M.STICK ? 214 + 70 + 128 * oCubic(clamp((t - o1) / 0.3)) : y;   // follow the second toggle's row
+      CURSOR.style.left = x + "px"; CURSOR.style.top = (t > M.STICK + 0.2 ? y2 : y) + "px";
+      const clickD = Math.min(Math.abs(t - o1), Math.abs(t - o2));
+      CURSOR.style.transform = `scale(${(clickD < 0.07 ? 0.85 : 1).toFixed(2)})`;
+      CURSOR.style.opacity = (clamp((t - o1 + 0.5) / 0.12) * (1 - prog(t, o2 + 0.25, 0.15))).toFixed(3);
+    }
+  }
+  vis(CURSOR, showCur);
+});
+
+// ---------------------------------------------------------------- end: the reel shrinks into an embedded video block on the Vibe Editor page
+const EP = BG.appendChild($(`<div class="epage"><div class="cv"></div><div class="ic">${ICN.ve(150)}</div><div class="t">Vibe Editor</div>
+  <div class="s">a plugin for Claude</div><div class="cl">${ICN.bulb(48)}<span>Edit your reels by chatting</span></div>
+  <div class="lst">${LIST.map(([n]) => `<div class="todo"><div class="cbx" style="background:${BLUE};border-color:${BLUE}">${ICN.check(30)}</div><span class="txt">${n}</span></div>`).join("")}</div>
+  <div class="getb">${ICN.claude(48)}Add to Claude</div><div class="vc">works right inside Claude</div></div>`));
+const EMB = { x: 90, y: 830, s: 0.42 };
+$id("scene").style.transformOrigin = "0 0";
+STYLE.sceneFx = (t) => {
+  if (t < tEnd) return {};
+  const p = ioQuint(clamp((t - tEnd) / 0.6));
+  const s = lerp(1, EMB.s, p), x = lerp(0, EMB.x, p), y = lerp(0, EMB.y, p);
+  // #scene has no box of its own (height 0), so the clip is extended to the full frame with a negative bottom inset
+  return { transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`, clip: `inset(0px 0px -1920px 0px round ${(24 * p / s).toFixed(1)}px)` };
+};
+UPD.push((t) => {
+  if (!vis(EP, t > tEnd - 0.02)) return;
+  const s = t - tEnd;
+  EP.style.opacity = 1;
+  const k = EP.children;
+  k[0].style.transform = `scaleY(${oCubic(clamp(s / 0.5)).toFixed(3)})`; k[0].style.transformOrigin = "0 0";
+  const items = [[k[1], 0.3], [k[2], 0.4], [k[3], 0.52], [k[4], 0.64], [k[6], 1.25], [k[7], 1.35]];
+  items.forEach(([el, d]) => { const q = spring(s - d, 0.75, 14); el.style.opacity = clamp((s - d) / 0.16); el.style.transform = `translateY(${((1 - q) * 30).toFixed(1)}px)`; });
+  k[1].style.transform = `scale(${spring(s - 0.3, 0.55, 14).toFixed(3)})`;
+  [...k[5].children].forEach((r, j) => { blockIn(r, t, tEnd + 0.7 + j * 0.08, 14);
+    const cb = r.querySelector(".cbx"), d = s - 0.78 - j * 0.08; cb.style.transform = `scale(${(d > 0 ? 1 + 0.25 * Math.exp(-d * 9) * Math.cos(d * 20) : 0).toFixed(3)})`; });
+});
+</script>
+</body></html>

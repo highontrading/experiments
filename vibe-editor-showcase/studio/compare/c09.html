@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- C09 "Picture-in-picture with annotations": the hook sits on the raw clip full screen; the raw clip then shrinks
+into a floating window and the edit plays full screen underneath. Hand-drawn arrows, circles and labels call out what
+changed at the right moments (captions, zoom, music, colour...), a tally counts the edits spotted. Outro: the edit dims,
+the CTA gets circled by hand.
+texts:   hook_small, hook_big, raw_label, tally ("edits spotted"), cta_title, cta_sub, cta_tag, cta_note
+palette: bg, ink (annotation stroke), label_bg, label_fg, accent, hand (annotation font), display, body,
+         chrome ("paper" | "term" | "plain"), chrome_bg, chrome_fg
+opts:    pip [x, y, w] (default [790, 660, 230]), stroke (px, 7), label_size (px, 52), hand_upper (bool),
+         callouts: [{at: seconds | "MOMENT+0.2", dur, text, lab: [cx, cy], to: [x, y], from: [x, y]?, bend,
+                     circle: [cx, cy, rx, ry]?, rot}]  (frame coordinates of the 1080x1920 edit) -->
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #st { position: absolute; inset: 0; overflow: hidden; }
+  .abs { position: absolute; }
+  img.v { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  svg.dd { position: absolute; left: 0; top: 0; overflow: visible; }
+  svg.dd path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+  .lab { position: absolute; white-space: nowrap; line-height: 1; transform-origin: 50% 50%; }
+</style></head>
+<body><div id="st"></div>
+<script src="../lib/cmp.js"></script>
+<script>
+const BGC = P.bg || "#111", INK = P.ink || "#ff3b30", LBG = P.label_bg || "#fffbe8", LFG = P.label_fg || "#1f2b4d", AC = P.accent || INK;
+const HF = P.hand || "Caveat-600", DF = P.display || "PermanentMarker-Regular", BF = P.body || "Inter", CH = P.chrome || "plain";
+const CBG = P.chrome_bg || "#fff", CFG_ = P.chrome_fg || "#111", CTF = P.cta_fg || "#fff", LBD = P.label_border ? `border:${P.label_border};` : "";
+const OP = C.opts || {}, M = C.M;
+window.FONTS = [`400 60px ${HF}`, `400 100px ${DF}`, `600 40px ${BF}`];
+const PIP = OP.pip || [790, 660, 230], SW = OP.stroke || 7, LS = OP.label_size || 62;
+const at = (v) => { if (typeof v === "number") return v; const m = /^([A-Z0-9]+)\s*([+-]\s*[0-9.]+)?$/.exec(v.trim()); return (M[m[1]] ?? 0) + (m[2] ? parseFloat(m[2].replace(/\s/g, "")) : 0); };
+const CO = (OP.callouts || []).map(c => ({ ...c, t0: at(c.at), dur: c.dur || 1.9 })).sort((a, b) => a.t0 - b.t0);
+const ST = $id("st"); ST.style.background = BGC;
+
+// ---------------------------------------------------------------- hand-drawn path kit
+function smooth(p) { let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+  for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+    d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`; }
+  return d; }
+function arrow(x0, y0, x1, y1, bend = .25, seed = 1, hl = 30) { const r = rng(seed), dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  const p = [0, .2, .4, .6, .8, 1].map((u, i) => [x0 + dx * u + nx * Math.sin(u * Math.PI) * bend * L + (i && i < 5 ? (r() - .5) * 5 : 0), y0 + dy * u + ny * Math.sin(u * Math.PI) * bend * L + (i && i < 5 ? (r() - .5) * 5 : 0)]);
+  const q = p[4], an = Math.atan2(y1 - q[1], x1 - q[0]);
+  return [smooth(p), `M${(x1 - hl * Math.cos(an - .5)).toFixed(1)} ${(y1 - hl * Math.sin(an - .5)).toFixed(1)} L${x1} ${y1} L${(x1 - hl * Math.cos(an + .5)).toFixed(1)} ${(y1 - hl * Math.sin(an + .5)).toFixed(1)}`]; }
+function hCirc(cx, cy, rx, ry, seed = 1, turn = 1.13, n = 16) { const r = rng(seed), a0 = -2.3 + r() * .5, p = [];
+  for (let i = 0; i <= n; i++) { const u = i / n, a = a0 + u * turn * 6.2832, k = 1 + (r() - .5) * .06 + u * .07; p.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
+  return smooth(p); }
+function hLine(x0, y0, x1, y1, seed = 1, amp = 5) { const r = rng(seed), p = []; for (let i = 0; i <= 6; i++) { const u = i / 6; p.push([lerp(x0, x1, u), lerp(y0, y1, u) + (r() - .5) * amp]); } return smooth(p); }
+const draw = (p, q) => { p.style.strokeDashoffset = (1 - clamp(q)).toFixed(4); p.style.opacity = q > .002 ? 1 : 0; };
+const shadow = "drop-shadow(0 3px 5px rgba(0,0,0,.45))";
+
+// ---------------------------------------------------------------- layers
+const EDW = ST.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:2"><img class="v"></div>`));
+const EDI = EDW.firstElementChild;
+const DIM = ST.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:${BGC};${P.bg_css || ""}"></div>`));
+const AN = ST.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:3"></div>`));
+// raw window with chrome
+const chromeHTML = {
+  paper: `<div class="abs ch" style="left:-14px;top:-14px;right:-14px;bottom:-70px;background:${CBG};box-shadow:0 26px 40px -16px rgba(0,0,0,.6)"></div>
+          <div class="abs ch" style="left:50%;top:-30px;width:120px;height:40px;margin-left:-60px;background:rgba(240,228,196,.85);transform:rotate(-4deg)"></div>
+          <div class="abs ch rl" style="left:0;right:0;bottom:-60px;text-align:center;font-family:${HF};font-size:44px;color:${CFG_};white-space:nowrap">${X.raw_label || "the raw clip"}</div>`,
+  term: `<div class="abs ch" style="left:-3px;top:-43px;right:-3px;bottom:-3px;border:3px solid ${CBG};background:${CBG}"></div>
+         <div class="abs ch rl" style="left:10px;top:-38px;font-family:JetBrains Mono;font-weight:800;font-size:22px;color:${CFG_};white-space:nowrap">${X.raw_label || "raw.mov"}</div>`,
+  plain: `<div class="abs ch" style="left:-4px;top:-4px;right:-4px;bottom:-4px;border-radius:26px;border:4px solid ${CBG};box-shadow:0 20px 40px rgba(0,0,0,.5)"></div>
+          <div class="abs ch rl" style="left:14px;top:-56px;font-family:${BF};font-weight:700;font-size:24px;letter-spacing:3px;background:${CBG};color:${CFG_};padding:8px 16px;border-radius:99px;white-space:nowrap">${X.raw_label || "RAW"}</div>`,
+};
+const RW = ST.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px;z-index:4">${chromeHTML[CH] || chromeHTML.plain}
+  <div class="abs vw" style="left:0;top:0;width:100%;height:100%;overflow:hidden;background:#000"><img class="v"></div>
+  <div class="abs tc" style="right:8px;bottom:8px;font-family:JetBrains Mono;font-weight:700;font-size:16px;color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;white-space:nowrap"></div></div>`));
+const RWI = RW.querySelector("img"), RVW = RW.querySelector(".vw");
+const TAL = ST.appendChild($(`<div class="abs" style="z-index:4;white-space:nowrap;font-family:${HF};font-size:44px;color:${LFG};background:${LBG};${LBD}padding:8px 18px 10px;transform:rotate(-2deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.5)"></div>`));
+// hook
+const HK = ST.appendChild($(`<div class="abs" style="z-index:5;left:0;top:${OP.hook_y || 220}px;width:1080px;text-align:center">
+  <div class="hs" style="display:inline-block;font-family:${HF};font-size:64px;color:${LFG};background:${LBG};${LBD}padding:10px 26px 14px;transform:rotate(-2deg)">${X.hook_small || "raw clip vs. one chat"}</div>
+  <div class="hb" style="font-family:${DF};font-size:${OP.hook_size || 124}px;line-height:1;color:#fff;margin-top:34px;text-shadow:0 6px 30px rgba(0,0,0,.55);white-space:nowrap">${X.hook_big || "SPOT THE EDITS"}</div>
+  <svg class="dd" width="1080" height="400" style="left:0;top:0"><path d="${hLine(150, 300, 930, 292, 3, 8)}" pathLength="1" stroke="${INK}" stroke-width="${SW + 3}"/></svg></div>`));
+// CTA
+const CTA = ST.appendChild($(`<div class="abs" style="z-index:5;left:0;top:${OP.cta_y || 260}px;width:1080px;text-align:center">
+  <div class="cn" style="display:inline-block;font-family:${HF};font-size:56px;color:${LFG};background:${LBG};${LBD}padding:8px 24px 12px;transform:rotate(-2deg)">${X.cta_note || "made with"}</div>
+  <div class="ct" style="font-family:${DF};font-size:${OP.cta_size || 150}px;line-height:1.05;color:${CTF};margin-top:46px;white-space:nowrap">${X.cta_title || "Vibe Editor"}</div>
+  <div class="cs" style="font-family:${HF};font-size:76px;color:${AC};margin-top:26px;white-space:nowrap">${X.cta_sub || "a plugin for Claude"}</div>
+  <div class="cg" style="display:inline-block;margin-top:50px;font-family:${BF};font-weight:700;font-size:30px;letter-spacing:4px;text-transform:uppercase;color:${P.tag_fg || CFG_};background:${P.tag_bg || CBG};padding:20px 36px 18px">${X.cta_tag || "edit your reels by chatting"}</div>
+  <svg class="dd" width="1080" height="600" style="left:0;top:0"><path d="${hCirc(540, 200, 480, 120, 7)}" pathLength="1" stroke="${INK}" stroke-width="${SW + 1}"/></svg></div>`));
+// callout elements
+const CEL = CO.map((c, k) => {
+  const g = AN.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>`));
+  const lab = g.appendChild($(`<div class="lab" style="font-family:${HF};font-size:${c.size || LS}px;color:${LFG};background:${LBG};${LBD}padding:8px 20px 12px;box-shadow:0 12px 22px -10px rgba(0,0,0,.55)">${OP.hand_upper ? c.text.toUpperCase() : c.text}</div>`));
+  const [lx, ly] = c.lab;
+  let ps;
+  if (c.to) {
+    const [tx, ty] = c.to, from = c.from || [lx + Math.sign(tx - lx) * Math.min(Math.abs(tx - lx), 60), ly + Math.sign(ty - ly) * 50];
+    const [sh, hd] = arrow(from[0], from[1], tx, ty, c.bend ?? .25, k + 3, 30); ps = [[sh, SW], [hd, SW]];
+  } else { const hw = (c.uw || 200); ps = [[hLine(lx - hw, ly + 52, lx + hw, ly + 46, k + 5, 6), SW], [hLine(lx - hw * .8, ly + 66, lx + hw * .7, ly + 62, k + 9, 6), SW - 2]]; }
+  if (c.circle) ps.push([hCirc(...c.circle, k + 11), SW - 1]);
+  g.appendChild($(`<svg class="dd" width="1080" height="1920" style="filter:${shadow}">${ps.map(([d, w]) => `<path d="${d}" pathLength="1" stroke="${INK}" stroke-width="${w}"/>`).join("")}</svg>`));
+  return [g, lab];
+});
+function placeRW(x, y, w, h) { RW.style.left = x + "px"; RW.style.top = y + "px"; RW.style.width = w + "px"; RW.style.height = h + "px"; }
+
+window.renderAt = async (t) => {
+  const r = reelT(t), oq = ioQuint(prog(t, I + D - 0.05, 0.6)), ofrom = OP.outro_from ?? M.CUTS;
+  const jobs = [setVideo(EDI, "ed", t > I + D - 0.05 ? Math.min(D - 0.05, ofrom + (t - I - D)) : r), setVideo(RWI, "raw", r)];
+  // outro: the edit shrinks into a card under the CTA and keeps playing its best part
+  const cw = OP.card_w || 330, card = [540 - cw / 2, OP.card_y || 900, cw, cw * 16 / 9], eg = [0, 0, 1080, 1920].map((v, k) => lerp(v, card[k], oq));
+  EDW.style.left = eg[0] + "px"; EDW.style.top = eg[1] + "px"; EDW.style.width = eg[2] + "px"; EDW.style.height = eg[3] + "px";
+  EDW.style.outline = oq > 0 ? `${(10 * oq).toFixed(1)}px solid ${CBG}` : "none"; EDW.style.transform = `rotate(${(-2.5 * oq).toFixed(2)}deg)`;
+  EDW.style.boxShadow = oq > 0 ? `0 30px 60px -20px rgba(0,0,0,${(.6 * oq).toFixed(2)})` : "none";
+  const inMain = t >= I && t < I + D;
+  // ---- raw window: full screen in the intro, shrinks into the PiP, flies off in the outro
+  const s = ioQuint(prog(t, I - 0.6, 0.6)), out_ = ioCubic(prog(t, I + D - 0.1, 0.5));
+  const pw = PIP[2], ph = pw * 16 / 9;
+  const x = lerp(0, PIP[0], s) + out_ * 500, y = lerp(0, PIP[1], s), w = lerp(1080, pw, s), h = lerp(1920, ph, s);
+  placeRW(x, y, w, h);
+  const bob = inMain ? Math.sin(t * 1.3) * 4 : 0;
+  RW.style.transform = `translateY(${bob.toFixed(1)}px) rotate(${(CH === "paper" ? 3 * s : 0).toFixed(2)}deg)`;
+  RW.querySelectorAll(".ch").forEach(e => e.style.opacity = s.toFixed(3));
+  RVW.style.borderRadius = CH === "plain" ? (22 * s).toFixed(1) + "px" : "0";
+  RVW.style.filter = `brightness(${(1 - 0.35 * (1 - s)).toFixed(3)})`;
+  RW.querySelector(".tc").textContent = `RAW ${String(Math.floor(r)).padStart(2, "0")}:${String(Math.floor((r % 1) * 30)).padStart(2, "0")}`;
+  RW.querySelector(".tc").style.opacity = s;
+  RW.style.display = out_ >= 1 ? "none" : "block";
+  // ---- intro hook
+  const ha = spring(t - 0.1, 0.6, 12), hb = spring(t - 0.4, 0.55, 12);
+  fx(HK.querySelector(".hs"), clamp(ha * 2), 0, `rotate(-2deg) scale(${(0.7 + 0.3 * ha).toFixed(3)})`);
+  fx(HK.querySelector(".hb"), clamp(hb * 2), 0, `scale(${(1.25 - 0.25 * hb).toFixed(3)})`);
+  draw(HK.querySelector("path"), oCubic(prog(t, 0.85, 0.45)));
+  HK.style.opacity = 1 - prog(t, I - 0.55, 0.3);
+  HK.style.display = t < I ? "block" : "none";
+  // ---- dim: none during the edit, a veil in the outro
+  DIM.style.opacity = (ioCubic(prog(t, I + D - 0.05, 0.5))).toFixed(3);
+  // ---- callouts
+  let n = 0;
+  CEL.forEach(([g, lab], k) => {
+    const c = CO[k], d = r - c.t0, on = inMain && d >= -0.05 && d < c.dur + 0.3;
+    if (d >= 0.05) n++;
+    if (!vis(g, on)) return;
+    const a = spring(d, 0.55, 15), o = prog(d, c.dur, 0.28);
+    lab.style.left = (c.lab[0] - lab.offsetWidth / 2) + "px"; lab.style.top = (c.lab[1] - lab.offsetHeight / 2) + "px";
+    fx(lab, clamp(d / 0.06) * (1 - o), 0, `rotate(${(c.rot ?? (k % 2 ? 3 : -3))}deg) scale(${(0.6 + 0.4 * a).toFixed(3)})`);
+    const ps = g.querySelectorAll("path");
+    draw(ps[0], oCubic(prog(d, 0.15, 0.35))); draw(ps[1], prog(d, 0.48, 0.1)); if (ps[2]) draw(ps[2], oCubic(prog(d, 0.3, 0.45)));
+    g.querySelector("svg").style.opacity = 1 - o;
+  });
+  // ---- tally under the PiP
+  const ty = PIP[1] + ph + (CH === "paper" ? 100 : 30);
+  TAL.style.left = PIP[0] - 20 + "px"; TAL.style.top = ty + "px";
+  TAL.textContent = `${X.tally || "edits spotted"}: ${n}`;
+  let bump = 0; CO.forEach(c => { const d = r - c.t0 - 0.05; if (d >= 0 && d < 0.3) bump = 1 - d / 0.3; });
+  fx(TAL, s * (1 - out_) * (CO.length ? 1 : 0), 0, `rotate(-2deg) scale(${(1 + 0.15 * bump).toFixed(3)})`);
+  // ---- outro CTA
+  const o = t - (I + D + 0.1);
+  CTA.style.display = o > 0 ? "block" : "none";
+  if (o > 0) {
+    const a = spring(o, 0.6, 12), b = spring(o - 0.25, 0.6, 12);
+    fx(CTA.querySelector(".cn"), clamp(a * 2), 0, `rotate(-2deg) scale(${(0.7 + 0.3 * a).toFixed(3)})`);
+    fx(CTA.querySelector(".ct"), clamp(b * 2), 0, `translateY(${((1 - b) * 60).toFixed(1)}px)`);
+    fx(CTA.querySelector(".cs"), oCubic(prog(o, 0.5, 0.4)), 0);
+    fx(CTA.querySelector(".cg"), oCubic(prog(o, 0.75, 0.4)), 0, `translateY(${((1 - oCubic(prog(o, 0.75, 0.4))) * 30).toFixed(1)}px)`);
+    draw(CTA.querySelector("path"), oCubic(prog(o, 0.9, 0.6)));
+  }
+  await Promise.all(jobs);
+  await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+};
+</script></body></html>

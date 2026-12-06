@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- W02 Scrapbook Collage: a handmade journal page. Torn paper strips (seeded torn edges), washi tape, a polaroid that
+develops, rubber stamps, handwritten labels (Caveat / Kalam), lined-paper notes, ransom-note letters, a kraft-paper
+collage hero with her as a white-outlined sticker cut-out. All graphics move in stop-motion (10 fps steps + boil). -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  #scene { transform-origin: 0 0; }
+  :root { --ink: #2b2420; --red: #c8372d; --blue: #2f4f8f; --kraft: #c8a676; --cream: #f6efdf; }
+  .H { font-family: "Caveat-600"; color: var(--ink); line-height: 1; }
+  .K { font-family: "Kalam-Bold"; color: var(--ink); line-height: 1.05; }
+  .tex { background-image: var(--grain); background-size: 160px 160px; }
+  .sh { filter: drop-shadow(0 6px 7px rgba(40,25,10,.28)) drop-shadow(0 1px 1px rgba(40,25,10,.25)); }
+  .abs { position: absolute; }
+  .paper { position: absolute; left: 0; top: 0; }
+  .tape { position: absolute; height: 44px; opacity: .88; }
+  .stamp { position: absolute; white-space: nowrap; font-family: "BebasNeue-Regular"; letter-spacing: 4px; line-height: 1; padding: 12px 22px 6px; border: 7px solid; border-radius: 12px;
+           -webkit-mask-image: var(--rough); mask-image: var(--rough); -webkit-mask-size: 220px 220px; mask-size: 220px 220px; }
+  .capw { position: absolute; left: 0; top: 1290px; width: 1080px; height: 140px; }
+  .pol { position: absolute; background: #fbfaf5; padding: 18px 18px 74px; }
+  .pol img { display: block; object-fit: cover; }
+  .lined { background-color: #fdfcf7; background-image: var(--grain), linear-gradient(90deg, rgba(0,0,0,0) 74px, rgba(200,55,45,.45) 74px, rgba(200,55,45,.45) 77px, rgba(0,0,0,0) 77px),
+           repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 55px, rgba(80,120,190,.35) 55px 57px); background-size: 160px 160px, 100% 100%, 100% 57px; }
+  .rl { display: inline-block; margin: 0 2px; vertical-align: middle; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["400 80px Caveat-600", "400 60px Kalam-Bold", "400 80px BebasNeue-Regular", "400 80px AbrilFatface-Regular", "400 80px Anton-Regular",
+  "400 80px Bungee-Regular", "400 80px Shrikhand-Regular", "400 80px DMSerifDisplay-Regular", "400 80px Righteous-Regular", "400 80px SpecialElite-Regular", "400 80px Pacifico-Regular"];
+const INK = "#2b2420", RED = "#c8372d", BLUE = "#2f4f8f", KRAFT = "#c8a676", CREAM = "#f6efdf";
+const tEnd = M.LAST + 0.05, CUT1 = S.cuts[0], CUT2 = S.cuts[1];
+const COL0 = M.VE - 0.18, COL1 = M.BEFORE - 0.32;          // kraft collage hero window
+// ---------------------------------------------------------------- textures: paper grain + rough stamp mask (seeded)
+(() => {
+  const n = 160, c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d"), id = g.createImageData(n, n), r = rng(5);
+  for (let i = 0; i < n * n; i++) { const v = 70 + r() * 150 | 0; id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 30; }
+  g.putImageData(id, 0, 0); document.documentElement.style.setProperty("--grain", `url(${c.toDataURL()})`);
+  const m = 220, d = document.createElement("canvas"); d.width = d.height = m; const h = d.getContext("2d"), r2 = rng(9);
+  h.fillStyle = "#000"; h.fillRect(0, 0, m, m); h.globalCompositeOperation = "destination-out";
+  for (let i = 0; i < 260; i++) { h.globalAlpha = 0.3 + r2() * 0.7; h.beginPath(); h.arc(r2() * m, r2() * m, 0.6 + r2() * 2.6, 0, 7); h.fill(); }
+  document.documentElement.style.setProperty("--rough", `url(${d.toDataURL()})`);
+})();
+STYLE.videoFx = () => ({ filter: "sepia(0.1) saturate(1.06) contrast(1.03) brightness(1.02)" });
+STYLE.needCut = (t) => t > COL0 && t < COL1;
+STYLE.cutFx = () => ({ filter: "drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 10px 10px rgba(40,25,10,.35))" });
+
+// ---------------------------------------------------------------- helpers: stop motion, torn edges, tape, boil
+const q = (t, fps = 10) => Math.floor(t * fps) / fps;                      // stop-motion time
+function torn(w, h, seed, amp = 5, step = 13, sides = "tblr") {
+  const r = rng(seed * 7919 + 13), j = () => (r() - 0.5) * 2 * amp, pts = [];
+  for (let x = 0; x <= w; x += step) pts.push([x, sides.includes("t") ? amp + j() : 0]);
+  for (let y = 0; y <= h; y += step) pts.push([w - (sides.includes("r") ? amp + j() : 0), y]);
+  for (let x = w; x >= 0; x -= step) pts.push([x, h - (sides.includes("b") ? amp + j() : 0)]);
+  for (let y = h; y >= 0; y -= step) pts.push([sides.includes("l") ? amp + j() : 0, y]);
+  return `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})`;
+}
+const TAPES = [["rgba(168,213,194,.85)", "rgba(255,255,255,.35)"], ["rgba(242,167,181,.85)", "rgba(255,255,255,.3)"], ["rgba(232,184,74,.82)", "rgba(255,255,255,.3)"], ["rgba(160,180,230,.82)", "rgba(255,255,255,.3)"]];
+const zig = (w, h) => { const p = []; for (let y = 0; y <= h; y += 7) p.push(`${(y / 7) % 2 ? 5 : 0}px ${y}px`); for (let y = h; y >= 0; y -= 7) p.push(`${w - ((y / 7) % 2 ? 5 : 0)}px ${y}px`); return `polygon(${p.join(",")})`; };
+const tape = (x, y, w, rot, k = 0) => `<div class="tape" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg);clip-path:${zig(w, 44)};
+  background:repeating-linear-gradient(45deg, ${TAPES[k % 4][0]} 0 12px, ${TAPES[k % 4][1].replace(".3", ".18")} 12px 18px), ${TAPES[k % 4][0]}"></div>`;
+// a paper piece: outer (shadow + transform) > inner (torn clip + texture)
+function scrap(w, h, bg, seed, html = "", sides = "tblr", amp = 5, cls = "") {
+  return `<div class="abs sh ${cls}" style="width:${w}px;height:${h}px"><div class="paper tex" style="width:${w}px;height:${h}px;background-color:${bg};clip-path:${torn(w, h, seed, amp, 13, sides)}"></div>${html}</div>`;
+}
+function boil(t, seed, a = 1) { const r = rng(seed * 131 + Math.floor(t * 8) * 17 + 1); r(); return [(r() - 0.5) * 3 * a, (r() - 0.5) * 3 * a, (r() - 0.5) * 1.4 * a]; }
+// stop-motion entrance: drops in from dy with rotation, in 3-4 steps
+function enter(el, t, t0, rot = 0, dx = 0, dy = -90, seed = 1, out = -1) {
+  const s = q(t) - q(t0);
+  if (s < 0) { el.style.display = "none"; return; }
+  el.style.display = "block";
+  const p = s >= 0.3 ? 1 : [0.35, 0.75, 1.06, 1][Math.min(3, Math.floor(s / 0.1))];
+  const b = boil(t, seed);
+  let o = 0; if (out > 0 && t > out) o = [0.3, 0.7, 1.2][Math.min(2, Math.floor((q(t) - q(out)) / 0.1))];
+  el.style.opacity = o >= 1.2 ? 0 : 1;
+  el.style.transform = `translate(${(dx * (1 - p) + b[0] + o * 160).toFixed(1)}px, ${(dy * (1 - p) + b[1] - o * 60).toFixed(1)}px) rotate(${(rot + (1 - p) * 8 + b[2] + o * 10).toFixed(2)}deg) scale(${(1 + (1 - Math.min(p, 1)) * 0.12).toFixed(3)})`;
+}
+const STAMP = (txt, col, size, extra = "") => `<div class="stamp" style="color:${col};border-color:${col};font-size:${size}px;${extra}">${txt}</div>`;
+function stampIn(el, t, t0, rot) {           // slam: big -> settle, rough ink
+  const s = t - t0; if (s < 0) { el.style.display = "none"; return; } el.style.display = "block";
+  const k = s < 0.05 ? 1.5 : s < 0.1 ? 0.96 : 1; el.style.transform = `rotate(${rot}deg) scale(${k})`; el.style.opacity = s < 0.05 ? 0.5 : 0.88;
+}
+
+// ---------------------------------------------------------------- captions: handwritten on torn strips, taped
+const KEY = new Set([6, 9, 16, 18, 20, 28, 31, 33, 36, 37, 38, 39, 40, 43, 52, 56, 60, 65]);
+const CH = chunks({ maxWords: 4, maxChars: 22, gap: 0.3 });
+const CAPW = IF.appendChild($(`<div class="capw"></div>`));
+let cur = -1, capEl = null, capW = 0;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.06 <= t) k = i;
+  const show = k >= 0 && t < tEnd - 0.02 && t < CH[k].e + 0.6;
+  if (!vis(CAPW, show)) return;
+  const c = CH[k];
+  if (k !== cur) {
+    cur = k;
+    const html = c.words.map(w => `<span style="color:${KEY.has(w.i) ? RED : INK};position:relative;display:inline-block;margin:0 9px">${w.text.replace(/[,.]$/, "").toLowerCase()}${KEY.has(w.i) ?
+      `<svg style="position:absolute;left:-4px;bottom:-12px" width="110%" height="18" viewBox="0 0 100 18" preserveAspectRatio="none"><path d="M2 10 C25 4 50 15 75 7 S96 9 98 8" stroke="${RED}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>` : ""}</span>`).join("");
+    const meas = $(`<div class="K" style="position:absolute;visibility:hidden;font-size:62px;white-space:nowrap">${html}</div>`); document.body.appendChild(meas);
+    capW = Math.min(960, meas.offsetWidth + 70); meas.remove();
+    const bg = [CREAM, "#fbfaf5", "#f3e3c3"][k % 3];
+    CAPW.innerHTML = `<div class="cs abs" style="left:${(540 - capW / 2).toFixed(0)}px;top:0">${scrap(capW, 112, bg, k + 3, `<div class="K tx" style="position:absolute;left:0;top:22px;width:${capW}px;text-align:center;font-size:62px;white-space:nowrap">${html}</div>`, "tblr", 4)}
+      ${tape(-36, -14, 84, -28, k)}</div>`;
+    capEl = CAPW.firstElementChild;
+  }
+  const s = q(t, 12) - q(c.t - 0.06, 12), b = boil(t, 77 + k, 0.8), rot = k % 2 ? 1.6 : -1.8;
+  const p = s >= 0.17 ? 1 : s >= 0.08 ? 1.05 : 0.9;
+  capEl.style.transform = `translate(${b[0].toFixed(1)}px,${b[1].toFixed(1)}px) rotate(${(rot + b[2] * 0.6).toFixed(2)}deg) scale(${p})`;
+  capEl.style.opacity = t > c.e + 0.45 ? 0 : 1;
+  capEl.querySelectorAll(".tx > span").forEach((el, j) => { const w = c.words[j], on = t >= w.t - 0.05; el.style.opacity = on ? 1 : 0.22;
+    const u = el.querySelector("path"); if (u) { u.style.strokeDasharray = 120; u.style.strokeDashoffset = (120 * (1 - clamp(q(t - w.t, 12) / 0.25))).toFixed(1); } });
+});
+
+// ---------------------------------------------------------------- hook: torn headline + BY TEXTING stamp
+const HK = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:700px">
+  <div class="h1 abs" style="left:110px;top:250px">${scrap(860, 150, CREAM, 41, `<div class="K" style="position:absolute;left:0;top:30px;width:860px;text-align:center;font-size:84px">i edited this reel…</div>`)}${tape(-30, -14, 140, -20, 1)}${tape(760, -10, 130, 18, 0)}</div>
+  <div class="h2 abs" style="left:300px;top:420px">${STAMP("by texting", RED, 100)}</div>
+  <div class="h3 abs H" style="left:580px;top:548px;font-size:60px;color:${INK}">(not kidding) ✎</div></div>`));
+UPD.push((t) => {
+  if (!vis(HK, t < 1.85)) return;
+  enter(HK.querySelector(".h1"), t, 0.02, -2, 0, -120, 3, 1.55);
+  stampIn(HK.querySelector(".h2"), t, 0.62, -7);
+  const h3 = HK.querySelector(".h3"); h3.style.clipPath = `inset(0 ${(100 - 100 * clamp(q(t - 1.0, 12) / 0.4)).toFixed(0)}% 0 0)`;
+  if (t > 1.55) { HK.querySelector(".h2").style.opacity = t > 1.75 ? 0 : 0.88; h3.style.opacity = t > 1.7 ? 0 : 1; }
+});
+
+// ---------------------------------------------------------------- polaroid that develops (evening walk) + "my society" label
+const POL = IF.appendChild($(`<div class="abs" style="left:600px;top:196px"><div class="pol sh"><img src="${S.src}/00056.jpg" style="width:300px;height:330px;object-position:50% 40%">
+  <div class="H" style="position:absolute;left:0;bottom:12px;width:336px;text-align:center;font-size:52px">evening walk ☾</div></div>${tape(110, -22, 130, -4, 2)}</div>`));
+const SOC = IF.appendChild($(`<div class="abs" style="left:90px;top:330px">${scrap(400, 110, "#fbfaf5", 52, `<div class="K" style="position:absolute;left:0;top:26px;width:400px;text-align:center;font-size:54px">my society ♡</div>`)}${tape(-28, 30, 90, -70, 3)}</div>`));
+UPD.push((t) => {
+  const t0 = M.EVENING - 0.12, t1 = M.FILMING - 0.12;
+  if (vis(POL, t > t0 - 0.01 && t < t1 + 0.35)) {
+    enter(POL, t, t0, 6, 120, -140, 11, t1);
+    const dv = clamp((t - t0 - 0.15) / 1.1);                       // develops from milky white
+    POL.querySelector("img").style.filter = `brightness(${(1 + 1.2 * (1 - dv)).toFixed(2)}) saturate(${(0.2 + 0.8 * dv).toFixed(2)}) contrast(${(0.6 + 0.4 * dv).toFixed(2)})`;
+  }
+  const s0 = M.SOCIETY - 0.1;
+  if (vis(SOC, t > s0 - 0.01 && t < t1 + 0.35)) enter(SOC, t, s0, -4, -100, 0, 12, t1 + 0.05);
+});
+
+// ---------------------------------------------------------------- phone sticker + handwritten arrow
+const PHN = IF.appendChild($(`<div class="abs" style="left:110px;top:200px;width:560px;height:430px">
+  <div class="ph abs" style="left:0;top:0;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 8px 8px rgba(40,25,10,.3))">
+    <svg width="210" height="380" viewBox="0 0 210 380"><rect x="6" y="6" width="198" height="368" rx="34" fill="#f28fa4"/><rect x="20" y="22" width="170" height="320" rx="22" fill="#2b2420"/>
+    <circle cx="105" cy="182" r="38" fill="none" stroke="#fff" stroke-width="7"/><circle class="rec" cx="105" cy="182" r="24" fill="#ff5a4e"/><rect x="80" y="352" width="50" height="8" rx="4" fill="#fff" opacity=".7"/>
+    <text x="40" y="70" font-family="BebasNeue-Regular" font-size="30" fill="#fff" letter-spacing="2">REC</text></svg></div>
+  <svg class="ar abs" style="left:220px;top:90px" width="150" height="110" viewBox="0 0 150 110"><path d="M146 30 C110 4 50 6 22 62 M8 44 L22 66 L44 52" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="lb H abs" style="left:300px;top:20px;font-size:70px;white-space:nowrap">shot on my phone!</div></div>`));
+UPD.push((t) => {
+  const t0 = M.FILMING - 0.08, t1 = M.TOTALLY - 0.12;
+  if (!vis(PHN, t > t0 - 0.01 && t < t1 + 0.35)) return;
+  enter(PHN.querySelector(".ph"), t, t0, -8, -60, 40, 21, t1);
+  const w = Math.floor(q(t - t0) * 10) % 2; PHN.querySelector(".ph").style.transform += ` rotate(${w ? 2 : -2}deg)`;   // stop-motion wiggle
+  PHN.querySelector(".rec").style.opacity = Math.floor(t * 2.5) % 2 ? 0.3 : 1;
+  const a = PHN.querySelector(".ar path"); a.style.strokeDasharray = 260; a.style.strokeDashoffset = (260 * (1 - clamp(q(t - M.PHONE + 0.2, 12) / 0.35))).toFixed(0);
+  const lb = PHN.querySelector(".lb"); lb.style.clipPath = `inset(0 ${(100 - 100 * clamp(q(t - M.PHONE + 0.1, 12) / 0.4)).toFixed(0)}% 0 0)`;
+  PHN.querySelectorAll(".ar, .lb").forEach(e => e.style.opacity = t > t1 + 0.1 ? 0 : 1);
+});
+
+// ---------------------------------------------------------------- RAW + NO EDITS stamps, "not even a filter" note
+const STR = IF.appendChild($(`<div class="abs" style="left:110px;top:240px">${STAMP("raw", RED, 160, "padding:14px 40px 4px")}</div>`));
+const STN = IF.appendChild($(`<div class="abs" style="left:500px;top:286px">${STAMP("no edits", BLUE, 130)}</div>`));
+const NOTE = IF.appendChild($(`<div class="abs" style="left:560px;top:478px">${scrap(420, 140, "#fff6a8", 61, `<div class="H" style="position:absolute;left:0;top:34px;width:420px;text-align:center;font-size:62px">not even a filter!</div>`, "tblr", 3)}${tape(150, -18, 120, 3, 0)}</div>`));
+UPD.push((t) => {
+  const t1 = M.HAND - 0.5;
+  if (vis(STR, t > M.RAW - 0.04 && t < t1 + 0.3)) { stampIn(STR, t, M.RAW - 0.04, -9); if (t > t1) STR.style.opacity = t > t1 + 0.2 ? 0 : 0.5; }
+  if (vis(STN, t > M.NOEDITS + 0.08 && t < t1 + 0.3)) { stampIn(STN, t, M.NOEDITS + 0.08, 6); if (t > t1) STN.style.opacity = t > t1 + 0.2 ? 0 : 0.5; }
+  if (vis(NOTE, t > 7.25 && t < t1 + 0.35)) enter(NOTE, t, 7.3, 4, 80, 60, 31, t1);
+});
+
+// ---------------------------------------------------------------- note to claude on lined paper, written by hand
+const MSG = "make it cute & cozy — captions, b-rolls, music ♡";
+const LET = IF.appendChild($(`<div class="abs" style="left:70px;top:196px">${scrap(800, 400, "#fdfcf7", 71, `<div class="paper lined" style="width:800px;height:400px;clip-path:${torn(800, 400, 71, 6, 13, "t")}"></div>
+  <div class="H dear" style="position:absolute;left:100px;top:40px;font-size:66px">dear Claude,</div>
+  <div class="H msg" style="position:absolute;left:100px;top:132px;width:560px;font-size:58px;line-height:57px;color:#2a3a78"></div>`, "t", 6)}
+  <div class="pc abs" style="left:620px;top:-34px"><div class="pol sh" style="padding:10px 10px 40px;transform:rotate(7deg)"><img src="${S.src}/00290.jpg" style="width:150px;height:200px">
+    <div class="H" style="position:absolute;left:0;bottom:6px;width:170px;text-align:center;font-size:30px">raw clip</div></div>
+    <svg class="abs" style="left:70px;top:-26px" width="34" height="90" viewBox="0 0 34 90"><path d="M10 80 V14 a7 7 0 0 1 14 0 V70 a4 4 0 0 1-8 0 V22" stroke="#8d8f96" stroke-width="4" fill="none"/></svg></div>
+  <div class="snt abs" style="left:520px;top:300px">${STAMP("sent ✓", RED, 70)}</div></div>`));
+UPD.push((t) => {
+  const t0 = M.HAND - 0.35, t1 = CUT1 - 0.1;
+  if (!vis(LET, t > t0 - 0.01 && t < t1 + 0.35)) return;
+  enter(LET, t, t0, -1.5, 0, -160, 41, t1);
+  const pc = LET.querySelector(".pc"); enter(pc, t, M.HAND + 0.05, 0, 60, -60, 42);
+  const d = LET.querySelector(".dear"); d.style.clipPath = `inset(-10px ${(100 - 100 * clamp(q(t - M.CLAUDE + 0.05, 12) / 0.45)).toFixed(0)}% -10px 0)`;
+  const n = Math.floor(clamp(q(t - M.DESCRIBE + 0.1, 12) / 1.45) * MSG.length);
+  LET.querySelector(".msg").textContent = MSG.slice(0, n);
+  stampIn(LET.querySelector(".snt"), t, M.WANT + 0.22, -10);
+});
+
+// ---------------------------------------------------------------- the list: torn paper labels, taped, landing one by one
+const LIST = [["captions", "CAPS", "#f7c6cf", 40, 214, -4], ["b-rolls", "BROLL", "#c9e6d6", 560, 230, 3], ["zooms", "ZOOMS", "#fbe7a1", 90, 372, 2], ["music", "MUSIC", "#c8d6f3", 420, 378, -3], ["color", "COLOR", "#e3d0f2", 720, 366, 5]];
+const LAB = LIST.map(([w, , bg, x, y, r], k) => IF.appendChild($(`<div class="abs" style="left:${x}px;top:${y}px">${scrap(w.length * 34 + 90, 116, bg, 80 + k,
+  `<div class="K" style="position:absolute;left:0;top:24px;width:${w.length * 34 + 90}px;text-align:center;font-size:64px">${w}</div>`)}${tape(-20, -12, 100, -25 + k * 9, k)}</div>`)));
+const STICKY = IF.appendChild($(`<div class="abs" style="left:640px;top:520px">${scrap(330, 120, "#fff6a8", 91, `<div class="H" style="position:absolute;left:0;top:30px;width:330px;text-align:center;font-size:58px">i just type it ✎</div>`, "tblr", 3)}</div>`));
+UPD.push((t) => {
+  const t1 = CUT2 - 0.1;
+  LAB.forEach((el, k) => { const t0 = M[LIST[k][1]] - 0.1; if (vis(el, t > t0 - 0.01 && t < t1 + 0.35)) enter(el, t, t0, LIST[k][5], (k % 2 ? 1 : -1) * 70, -90, 50 + k, t1); });
+  if (vis(STICKY, t > M.TYPE - 0.32 && t < t1 + 0.35)) enter(STICKY, t, M.TYPE - 0.3, -4, 60, 60, 61, t1);
+});
+
+// ---------------------------------------------------------------- torn kraft sheet transition on each cut (3 stop-motion steps)
+const SW = TOP.appendChild($(`<div class="abs sh" style="left:-80px;top:0;width:1240px;height:2100px"><div class="paper tex" style="width:1240px;height:2100px;background-color:${KRAFT};clip-path:${torn(1240, 2100, 7, 14, 26, "tb")}"></div>
+  <div class="H" style="position:absolute;left:0;top:930px;width:1240px;text-align:center;font-size:120px;color:${INK}">…and then</div></div>`));
+UPD.push((t) => {
+  let on = null; for (const c of [CUT1, CUT2]) if (t > c - 0.3 && t < c + 0.3) on = c;
+  if (!vis(SW, on !== null)) return;
+  const st = Math.floor((t - on + 0.3) / 0.1);            // 0..5
+  const Y = [1500, 700, 40, 40, -800, -2200][Math.min(5, st)], R = [6, 3, -1, 1, -3, -6][Math.min(5, st)];
+  SW.style.transform = `translateY(${Y}px) rotate(${R}deg)`;
+  SW.lastElementChild.style.opacity = on === CUT1 ? 1 : 0;
+});
+
+// ---------------------------------------------------------------- kraft collage hero: her as a sticker, ransom-note letters
+const RANSOM = [["V", "AbrilFatface-Regular", "#f6efdf", INK, -6], ["i", "Anton-Regular", RED, "#fff", 4], ["b", "Shrikhand-Regular", "#c9e6d6", INK, -3], ["e", "Bungee-Regular", "#fbe7a1", INK, 6],
+  ["E", "DMSerifDisplay-Regular", INK, "#f6efdf", 3], ["d", "Righteous-Regular", "#f7c6cf", INK, -5], ["i", "SpecialElite-Regular", "#fbfaf5", INK, 4], ["t", "Anton-Regular", BLUE, "#fff", -4],
+  ["o", "Pacifico-Regular", "#e3d0f2", INK, 5], ["r", "AbrilFatface-Regular", "#fff6a8", INK, -3]];
+function tornP(seed, a = 3) { const r = rng(seed * 31 + 7), j = () => (r() - 0.5) * 2 * a, p = [];
+  for (let x = 0; x <= 100; x += 12.5) p.push([x, a + j()]); for (let y = 0; y <= 100; y += 12.5) p.push([100 - a - j(), y]);
+  for (let x = 100; x >= 0; x -= 12.5) p.push([x, 100 - a - j()]); for (let y = 100; y >= 0; y -= 12.5) p.push([a + j(), y]);
+  return `polygon(${p.map(([x, y]) => `${x.toFixed(1)}% ${y.toFixed(1)}%`).join(",")})`; }
+const letter = ([c, f, bg, fg, r], k) => `<span class="rl" style="transform:rotate(${r}deg)"><span style="display:inline-block;filter:drop-shadow(0 5px 5px rgba(40,25,10,.3))">
+  <span class="tex" style="display:block;padding:8px 16px 4px;font-family:${f};font-size:${f.includes("Pacifico") ? 92 : 116}px;line-height:1.05;background-color:${bg};color:${fg};clip-path:${tornP(300 + k)}">${c}</span></span></span>`;
+const COL = IB.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="paper tex" style="width:1080px;height:1920px;background-color:${KRAFT}"></div>
+  <div class="abs" style="left:-40px;top:1180px;opacity:.95">${scrap(700, 260, CREAM, 401, "", "tblr", 9)}</div>
+  <div class="abs" style="left:560px;top:1460px;transform:rotate(-8deg)">${scrap(600, 300, "#f7c6cf", 402, "", "tblr", 9)}</div>
+  <div class="abs" style="left:700px;top:700px;transform:rotate(10deg)">${scrap(420, 520, "#fdfcf7", 403, `<div class="paper lined" style="width:420px;height:520px;clip-path:${torn(420, 520, 403, 5)}"></div>`, "tblr", 5)}</div>
+  <div class="abs" style="left:-60px;top:640px;transform:rotate(-12deg)">${scrap(360, 360, "#c9e6d6", 404, "", "tblr", 8)}</div>
+  ${tape(760, 690, 150, 30, 1)}${tape(40, 650, 140, -40, 0)}</div>`));
+const RN = IF.appendChild($(`<div class="abs" style="left:0;top:196px;width:1080px;text-align:center">
+  <div class="r1">${RANSOM.slice(0, 4).map(letter).join("")}</div><div class="r2" style="margin-top:6px">${RANSOM.slice(4).map((l, k) => letter(l, k + 4)).join("")}</div></div>`));
+const PLG = IF.appendChild($(`<div class="abs" style="left:210px;top:556px">${scrap(660, 100, "#fbfaf5", 501, `<div class="K" style="position:absolute;left:0;top:20px;width:660px;text-align:center;font-size:56px">a plugin for Claude ✶</div>`)}${tape(-30, 22, 90, -60, 2)}${tape(600, 22, 90, 60, 3)}</div>`));
+UPD.push((t) => {
+  const on = vis(COL, t > COL0 && t < COL1);
+  if (on) { COL.style.opacity = 1; COL.querySelectorAll(":scope > .abs").forEach((p, j) => { const b = boil(t, 600 + j, 0.7); p.style.translate = `${b[0].toFixed(1)}px ${b[1].toFixed(1)}px`; }); }
+  if (vis(RN, t > M.VE - 0.1 && t < COL1)) {
+    RN.querySelectorAll(".rl").forEach((l, k) => { const s = q(t) - q(M.VE - 0.1 + k * 0.06); const r = RANSOM[k][4], b = boil(t, 700 + k, 0.8);
+      l.style.opacity = s < 0 ? 0 : 1; l.style.transform = `rotate(${(r + b[2]).toFixed(2)}deg) translate(${b[0].toFixed(1)}px, ${b[1].toFixed(1)}px) scale(${s < 0.1 ? 1.35 : 1})`; });
+  }
+  if (vis(PLG, t > M.PLUGIN - 0.15 && t < COL1)) enter(PLG, t, M.PLUGIN - 0.12, -2, 0, 80, 81);
+});
+
+// ---------------------------------------------------------------- the before (stamp + tag) / stick around for the after (sticky)
+const BEF = IF.appendChild($(`<div class="abs" style="left:90px;top:236px">${STAMP("before", BLUE, 130)}</div>`));
+const TAG = IF.appendChild($(`<div class="abs" style="left:520px;top:250px">${scrap(400, 110, CREAM, 121, `<div class="H" style="position:absolute;left:0;top:24px;width:400px;text-align:center;font-size:62px">↓ the raw one</div>`)}${tape(160, -18, 90, 4, 1)}</div>`));
+const AFT = IF.appendChild($(`<div class="abs" style="left:430px;top:430px">${scrap(560, 150, "#fff6a8", 131, `<div class="H" style="position:absolute;left:0;top:22px;width:560px;text-align:center;font-size:58px;line-height:1.05">stick around for<br>the after →</div>`, "tblr", 3)}${tape(230, -20, 110, -3, 0)}</div>`));
+UPD.push((t) => {
+  const t1 = tEnd;
+  if (vis(BEF, t > M.BEFORE - 0.06 && t < t1)) stampIn(BEF, t, M.BEFORE - 0.06, -6);
+  if (vis(TAG, t > M.BEFORE + 0.2 && t < t1)) enter(TAG, t, M.BEFORE + 0.25, 3, 80, -40, 91);
+  if (vis(AFT, t > M.STICK - 0.12 && t < t1)) enter(AFT, t, M.STICK - 0.1, -3, 60, 80, 101);
+});
+
+// ---------------------------------------------------------------- end page: kraft spread, polaroid, ransom title, label, stamp
+const END = TOP.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="paper tex" style="width:1080px;height:1920px;background-color:${KRAFT}"></div>
+  <div class="e0 abs" style="left:70px;top:190px">${scrap(560, 360, CREAM, 801, "", "tblr", 8)}</div>
+  <div class="e1 abs" style="left:560px;top:230px"><div class="pol sh" style="transform:rotate(6deg)"><img src="${S.src}/00760.jpg" style="width:340px;height:420px;object-position:50% 38%">
+    <div class="H" style="position:absolute;left:0;bottom:12px;width:376px;text-align:center;font-size:52px">my evening ♡</div></div>${tape(140, -20, 120, -6, 1)}</div>
+  <div class="e5 abs H" style="left:110px;top:260px;font-size:64px;line-height:1.1;transform:rotate(-3deg)">made by<br>chatting,<br>not editing.</div>
+  <div class="e2 abs" style="left:0;top:820px;width:1080px;text-align:center;transform:scale(1.25);transform-origin:50% 0"><div>${RANSOM.slice(0, 4).map((l, k) => letter(l, k + 20)).join("")}</div><div style="margin-top:6px">${RANSOM.slice(4).map((l, k) => letter(l, k + 24)).join("")}</div></div>
+  <div class="e3 abs" style="left:190px;top:1250px">${scrap(700, 110, "#fbfaf5", 811, `<div class="K" style="position:absolute;left:0;top:22px;width:700px;text-align:center;font-size:62px">a plugin for Claude</div>`)}${tape(-30, 26, 90, -60, 0)}${tape(640, 26, 90, 60, 2)}</div>
+  <div class="e4 abs" style="left:300px;top:1410px">${STAMP("edit by chatting", RED, 72)}</div></div>`));
+UPD.push((t) => {
+  if (!vis(END, t > tEnd - 0.05)) return;
+  const s = t - tEnd + 0.05, st = Math.floor(s / 0.1);
+  END.firstElementChild.style.clipPath = st >= 3 ? "none" : `inset(${[70, 35, 8][st]}% 0 0 0)`;
+  enter(END.querySelector(".e0"), t, tEnd + 0.2, -3, -80, -60, 201);
+  enter(END.querySelector(".e1"), t, tEnd + 0.3, 0, 120, -100, 202);
+  enter(END.querySelector(".e5"), t, tEnd + 0.75, 0, -40, 0, 205);
+  END.querySelectorAll(".e2 .rl").forEach((l, k) => { const a = q(t) - q(tEnd + 0.45 + k * 0.05); const b = boil(t, 900 + k, 0.8);
+    l.style.opacity = a < 0 ? 0 : 1; l.style.transform = `rotate(${(RANSOM[k][4] + b[2]).toFixed(2)}deg) translate(${b[0].toFixed(1)}px,${b[1].toFixed(1)}px) scale(${a < 0.1 ? 1.35 : 1})`; });
+  enter(END.querySelector(".e3"), t, tEnd + 1.05, -1.5, 0, 80, 203);
+  stampIn(END.querySelector(".e4"), t, tEnd + 1.4, -5);
+});
+</script>
+</body></html>

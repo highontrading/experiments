@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- M03 Swiss Grid: International Typographic Style in motion. One family (Inter Display 500-900), red / black / white
+modules that wipe in on a visible 6-column grid, numbered sections 01-05 with a segmented progress rule, kinetic
+counters (coordinates, timecode, edit count), left-aligned caption block, hard block wipes carrying the section
+number on every cut, Swiss-poster end card. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  #scene { transform-origin: 0 0; }
+  :root { --r: #e4002b; --k: #0b0b0b; --w: #ffffff; }
+  .D { font-family: "Inter Display"; font-feature-settings: "tnum" 1, "ss01" 1; }
+  .seg { position: absolute; left: 60px; top: 124px; width: 960px; height: 60px; }
+  .seg .s { position: absolute; top: 0; width: 184px; height: 60px; }
+  .seg .s .l { position: absolute; left: 0; top: 0; font-size: 17px; font-weight: 700; color: var(--k); letter-spacing: .2px; white-space: nowrap; }
+  .seg .s .b { position: absolute; left: 0; top: 30px; width: 184px; height: 6px; background: rgba(11,11,11,.22); }
+  .seg .s .b i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--k); transform-origin: 0 0; }
+  .grid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+  .grid i { position: absolute; width: 1px; background: rgba(11,11,11,.28); transform-origin: 0 0; }
+  .mod { position: absolute; overflow: hidden; }
+  .mod .lb { position: absolute; left: 24px; top: 20px; font-size: 18px; font-weight: 700; letter-spacing: .3px; }
+  .big { font-weight: 900; letter-spacing: -0.045em; line-height: .9; }
+  .capb { position: absolute; left: 60px; top: 1236px; max-width: 960px; background: var(--k); color: #fff; padding: 18px 30px 24px 28px; }
+  .capb .hd { display: flex; gap: 28px; font-size: 17px; font-weight: 600; color: rgba(255,255,255,.55); letter-spacing: .5px; margin-bottom: 8px; }
+  .capb .hd b { color: var(--r); font-weight: 800; }
+  .capb .tx { font-size: 64px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+  .capb .tx span { display: inline-block; overflow: hidden; vertical-align: top; margin-right: 15px; padding-bottom: 4px; }
+  .capb .tx span i { display: inline-block; font-style: normal; }
+  .capb .tx span.k i { color: var(--r); }
+  .wipe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .wipe .n { position: absolute; left: 40px; top: 980px; font-size: 520px; font-weight: 900; letter-spacing: -0.06em; line-height: .8; color: #fff; }
+  .wipe .t { position: absolute; left: 64px; top: 1430px; font-size: 92px; font-weight: 800; letter-spacing: -0.04em; color: #fff; }
+  .wipe .m { position: absolute; left: 66px; top: 200px; font-size: 20px; font-weight: 700; color: rgba(255,255,255,.7); }
+  .plus { position: absolute; width: 22px; height: 22px; }
+  .plus::before, .plus::after { content: ""; position: absolute; background: var(--k); }
+  .plus::before { left: 10px; top: 0; width: 2px; height: 22px; } .plus::after { left: 0; top: 10px; width: 22px; height: 2px; }
+  .endc { position: absolute; inset: 0; background: #fff; }
+  .flash { position: absolute; inset: 0; background: #fff; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["900 100px 'Inter Display'", "800 100px 'Inter Display'", "700 20px 'Inter Display'", "600 20px 'Inter Display'", "500 20px 'Inter Display'"];
+const R = "#e4002b", K = "#0b0b0b";
+const CUTT = S.cuts, tEnd = M.LAST + 0.05;
+STYLE.videoFx = () => ({ filter: "contrast(1.06) saturate(0.94) brightness(1.01)" });
+STYLE.needCut = (t) => t > CUTT[2] + 0.2 && t < M.SO + 0.1;
+const SEC = [[0, "01", "Location"], [M.NOED - 0.1, "02", "Method"], [CUTT[0], "03", "Input"], [CUTT[1], "04", "Output"], [CUTT[2], "05", "Product"]];
+const secAt = (t) => { let k = 0; SEC.forEach((s, i) => { if (t >= s[0]) k = i; }); return k; };
+const wipeX = (s, d = 0.28) => `inset(0 ${(100 - 100 * oExpo(clamp(s / d))).toFixed(2)}% 0 0)`;       // left -> right
+const wipeY = (s, d = 0.3) => `inset(0 0 ${(100 - 100 * oExpo(clamp(s / d))).toFixed(2)}% 0)`;       // top -> bottom
+const outX = (s, d = 0.25) => `inset(0 0 0 ${(100 * ioCubic(clamp(s / d))).toFixed(2)}%)`;            // retract to the right
+const CLAUDE = (c = "#D97757", n = 44) => `<svg width="${n}" height="${n}" viewBox="0 0 52 52"><g fill="${c}">${[...Array(8)].map((_, k) => `<rect x="23" y="2" width="6" height="22" rx="3" transform="rotate(${k * 45} 26 26)"/>`).join("")}</g></svg>`;
+const mod = (x, y, w, h, bg, html = "", cls = "") => IF.appendChild($(`<div class="mod D ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg}">${html}</div>`));
+const num = (v, d) => v.toFixed(d);
+
+// ---------------------------------------------------------------- 6-column grid hairlines + registration marks (top zone)
+const GRID = IF.appendChild($(`<div class="grid">${[60, 220, 380, 540, 700, 860, 1020].map(x => `<i style="left:${x}px;top:196px;height:330px"></i>`).join("")}
+  ${[[49, 185], [1009, 185], [49, 515], [1009, 515]].map(([x, y]) => `<div class="plus" style="left:${x}px;top:${y}px"></div>`).join("")}</div>`));
+UPD.push((t) => {
+  if (!vis(GRID, t < tEnd)) return;
+  const k = secAt(t), s = t - SEC[k][0];
+  [...GRID.querySelectorAll("i")].forEach((l, j) => { const p = oExpo(clamp((s - j * 0.03) / 0.45)); l.style.transform = `scaleY(${p.toFixed(3)})`;
+    l.style.opacity = (0.35 + 0.65 * Math.exp(-Math.max(0, s - 0.5) * 2)).toFixed(3); });
+  [...GRID.querySelectorAll(".plus")].forEach((p, j) => { p.style.opacity = oCubic(clamp((s - 0.1 - j * 0.05) / 0.2)); });
+});
+
+// ---------------------------------------------------------------- segmented section rule 01-05
+const SEG = TOP.appendChild($(`<div class="seg D">${SEC.map((s, k) => `<div class="s" style="left:${k * 194}px"><div class="l">${s[1]}&nbsp;&nbsp;${s[2]}</div><div class="b"><i></i></div></div>`).join("")}</div>`));
+UPD.push((t) => {
+  if (!vis(SEG, t < tEnd + 0.1)) return;
+  const k = secAt(t);
+  SEG.style.opacity = 1 - prog(t, tEnd - 0.1, 0.2);
+  [...SEG.children].forEach((s, j) => {
+    const a = oExpo(clamp((t - 0.05 - j * 0.06) / 0.4));
+    s.style.clipPath = `inset(0 ${(100 - 100 * a).toFixed(1)}% 0 0)`;
+    const end = j < SEC.length - 1 ? SEC[j + 1][0] : tEnd, f = clamp((t - SEC[j][0]) / (end - SEC[j][0]));
+    const bar = s.querySelector("i"); bar.style.transform = `scaleX(${f.toFixed(4)})`; bar.style.background = j === k ? R : K;
+    s.querySelector(".l").style.color = j === k ? R : K;
+  });
+});
+
+// ---------------------------------------------------------------- caption block (left aligned, words rise out of a mask)
+const KEY = new Set([6, 7, 12, 14, 16, 22, 25, 33, 34, 35, 36, 37, 38, 44, 51, 56, 61, 62, 66, 67]);
+const CH = chunks({ maxWords: 4, maxChars: 22, gap: 0.3 });
+const CAP = IF.appendChild($(`<div class="capb D"><div class="hd"><b></b><span class="sn"></span><span class="tc" style="margin-left:auto"></span></div><div class="tx"></div></div>`));
+let cur = -1;
+UPD.push((t, f) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.05 <= t) k = i;
+  const show = k >= 0 && t < tEnd - 0.02 && t < CH[k].e + 0.6;
+  if (!vis(CAP, show)) return;
+  const c = CH[k], sk = secAt(t);
+  if (k !== cur) { cur = k; CAP.querySelector(".tx").innerHTML = c.words.map(w => `<span class="${KEY.has(w.i) ? "k" : ""}"><i>${w.text.replace(/\.\.\.$/, "")}</i></span>`).join(""); }
+  CAP.querySelector("b").textContent = SEC[sk][1]; CAP.querySelector(".sn").textContent = SEC[sk][2];
+  CAP.querySelector(".tc").textContent = fmtTC(t).slice(3);
+  const prevGap = k === 0 || c.t - CH[k - 1].e > 0.6;
+  CAP.style.clipPath = prevGap ? wipeX(t - c.t + 0.05, 0.25) : "none";
+  CAP.style.opacity = 1 - prog(t, c.e + 0.4, 0.2);
+  [...CAP.querySelectorAll(".tx span")].forEach((sp, j) => {
+    const w = c.words[j], p = oExpo(clamp((t - w.t + 0.05) / 0.22));
+    sp.firstElementChild.style.transform = `translateY(${((1 - p) * 105).toFixed(1)}%)`;
+  });
+});
+
+// ---------------------------------------------------------------- 00 hook: red poster module
+const HOOK = mod(60, 196, 960, 330, R, `<div class="lb" style="color:#fff">00&nbsp;&nbsp;Fig. — this reel</div>
+  <div class="lb" style="left:auto;right:24px;color:rgba(255,255,255,.75)">0 timelines</div>
+  <div class="big" style="position:absolute;left:22px;top:84px;font-size:128px;color:#fff">Edited by</div>
+  <div class="big" style="position:absolute;left:22px;top:200px;font-size:128px;color:${K}">one chat.</div>`);
+UPD.push((t) => {
+  if (!vis(HOOK, t < 2.0)) return;
+  HOOK.style.clipPath = t < 1.72 ? wipeX(t - 0.02, 0.32) : outX(t - 1.72, 0.26);
+  const b = HOOK.querySelectorAll(".big");
+  b.forEach((el, j) => { const p = oExpo(clamp((t - 0.15 - j * 0.22) / 0.4)); el.style.transform = `translateY(${((1 - p) * 120).toFixed(1)}px)`; el.style.clipPath = "inset(-20px 0 0 0)"; });
+  HOOK.querySelectorAll(".lb").forEach(l => l.style.opacity = oCubic(prog(t, 0.3, 0.3)));
+});
+
+// ---------------------------------------------------------------- 01 location module + device module (kinetic coordinates)
+const LOC = mod(60, 196, 480, 330, "#fff", `<div class="lb" style="color:${K}">01&nbsp;&nbsp;Location</div><div style="position:absolute;right:24px;top:24px;width:22px;height:22px;background:${R}"></div>
+  <div class="big" style="position:absolute;left:22px;top:84px;font-size:92px;color:${K}">Dubai<br>Marina</div>
+  <div class="co" style="position:absolute;left:24px;top:270px;font-size:22px;font-weight:600;color:${K};white-space:nowrap"></div>`);
+const DEV = mod(540, 196, 480, 330, K, `<div class="lb" style="color:rgba(255,255,255,.6)">Device</div>
+  <div class="big" style="position:absolute;left:22px;top:84px;font-size:92px;color:#fff">Phone</div>
+  <div style="position:absolute;left:24px;top:232px;font-size:22px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.5">1080 × 1920<br><span class="fps"></span> fps · 1 take</div>
+  <div style="position:absolute;right:24px;top:24px;width:22px;height:22px;border-radius:50%;background:${R}" class="rec"></div>`);
+UPD.push((t) => {
+  const t0 = M.DUBAI - 0.1, t1 = M.NOED - 0.12;
+  if (vis(LOC, t > t0 && t < t1 + 0.3)) {
+    LOC.style.clipPath = t < t1 ? wipeY(t - t0, 0.3) : outX(t - t1, 0.25);
+    LOC.querySelector(".big").style.transform = `translateX(${((1 - oExpo(clamp((t - t0 - 0.08) / 0.4))) * -60).toFixed(1)}px)`;
+    const p = oCubic(clamp((t - t0 - 0.2) / 1.1));
+    LOC.querySelector(".co").textContent = `${num(25.0805 * p, 4)}° N   ${num(55.1403 * p, 4)}° E`;
+  }
+  const d0 = M.SHOOT - 0.06;
+  if (vis(DEV, t > d0 && t < t1 + 0.3)) {
+    DEV.style.clipPath = t < t1 ? wipeY(t - d0, 0.3) : outX(t - t1 + 0.04, 0.25);
+    DEV.querySelector(".big").style.transform = `translateY(${((1 - oExpo(clamp((t - M.PHONE + 0.1) / 0.35))) * 110).toFixed(1)}px)`; DEV.querySelector(".big").style.clipPath = `inset(0 0 ${(100 * (1 - oExpo(clamp((t - M.PHONE + 0.1) / 0.35)))).toFixed(1)}% 0)`;
+    DEV.querySelector(".fps").textContent = Math.round(30 * oCubic(clamp((t - d0 - 0.1) / 0.6)));
+    DEV.querySelector(".rec").style.opacity = Math.floor((t - d0) * 2.5) % 2 ? 0.25 : 1;
+  }
+});
+
+// ---------------------------------------------------------------- 02 method: No editor. No timeline. (timeline blocks collapse)
+const NO = mod(60, 196, 960, 330, R, `<div class="lb" style="color:#fff">02&nbsp;&nbsp;Method</div>
+  <div class="big l1" style="position:absolute;left:22px;top:70px;font-size:112px;color:#fff;white-space:nowrap"><span style="color:${K}">No</span> editor.</div>
+  <div class="big l2" style="position:absolute;left:22px;top:178px;font-size:112px;color:#fff;white-space:nowrap"><span style="color:${K}">No</span> timeline.</div>
+  <div class="tl" style="position:absolute;left:24px;top:296px;width:912px;height:16px">${[[0, 150], [158, 96], [262, 210], [480, 120], [608, 180], [796, 116]].map(([x, w]) =>
+    `<i style="position:absolute;left:${x}px;top:0;width:${w}px;height:16px;background:#fff;transform-origin:0 0"></i>`).join("")}</div>`);
+UPD.push((t) => {
+  const t0 = M.NOED - 0.1, t1 = CUTT[0];
+  if (!vis(NO, t > t0 && t < t1)) return;
+  NO.style.clipPath = wipeX(t - t0, 0.3);
+  const l1 = NO.querySelector(".l1"), l2 = NO.querySelector(".l2");
+  l1.style.transform = `translateY(${((1 - oExpo(clamp((t - M.NOED) / 0.35))) * 140).toFixed(1)}px)`;
+  l2.style.transform = `translateY(${((1 - oExpo(clamp((t - M.NOTL + 0.02) / 0.35))) * 140).toFixed(1)}px)`;
+  l2.style.opacity = t > M.NOTL - 0.03 ? 1 : 0;
+  l1.style.clipPath = l2.style.clipPath = "inset(0 -40px -10px 0)";
+  NO.querySelectorAll(".tl i").forEach((b, j) => {
+    const a = oExpo(clamp((t - t0 - 0.2 - j * 0.05) / 0.3)), c = ioCubic(clamp((t - M.TIMELINE - 0.1 - j * 0.07) / 0.3));
+    b.style.transform = `scaleX(${(a * (1 - c)).toFixed(3)})`;
+  });
+});
+
+// ---------------------------------------------------------------- 03 input: raw clip -> Claude, prompt typed
+const PRM = "Make it Swiss. Make it tight.";
+const RAWB = mod(60, 196, 420, 230, "#fff", `<div class="lb" style="color:${K}">Input</div>
+  <img src="${S.src}/00300.jpg" style="position:absolute;right:20px;top:20px;width:106px;height:188px;object-fit:cover">
+  <div class="big" style="position:absolute;left:22px;top:92px;font-size:52px;color:${K};letter-spacing:-0.03em">raw_clip<br>.mov</div>
+  <div class="dur" style="position:absolute;left:24px;top:192px;font-size:20px;font-weight:600;color:${R}"></div>`);
+const ARW = IF.appendChild($(`<svg class="abs" style="left:486px;top:286px" width="88" height="50" viewBox="0 0 88 50"><path d="M0 25 H80 M62 8 L80 25 L62 42" stroke="${K}" stroke-width="7" fill="none" pathLength="1"/></svg>`));
+const CLB = mod(580, 196, 440, 230, K, `<div class="lb" style="color:rgba(255,255,255,.6)">Engine</div>
+  <div style="position:absolute;left:22px;top:96px;display:flex;align-items:center;gap:18px">${CLAUDE("#D97757", 62)}<span class="big" style="font-size:76px;color:#fff">Claude</span></div>
+  <div class="st" style="position:absolute;left:24px;top:192px;font-size:20px;font-weight:600;color:rgba(255,255,255,.65)"></div>`);
+const PB = mod(60, 436, 960, 90, "#fff", `<div style="position:absolute;left:24px;top:28px;font-size:18px;font-weight:700;color:${R}">Prompt</div>
+  <div class="pt" style="position:absolute;left:120px;top:20px;font-size:40px;font-weight:700;letter-spacing:-0.02em;color:${K};white-space:nowrap"></div>
+  <div class="sd" style="position:absolute;right:14px;top:14px;width:62px;height:62px;background:${K}"><svg width="62" height="62" viewBox="0 0 62 62"><path d="M18 31 H44 M34 21 L44 31 L34 41" stroke="#fff" stroke-width="5" fill="none"/></svg></div>`);
+UPD.push((t) => {
+  const t1 = CUTT[1];
+  const r0 = M.GIVE - 0.05;
+  if (vis(RAWB, t > r0 && t < t1)) {
+    RAWB.style.clipPath = wipeY(t - r0, 0.3);
+    RAWB.querySelector(".dur").textContent = `${num(25.25 * oCubic(clamp((t - r0 - 0.1) / 0.7)), 2)} s · unedited`;
+    RAWB.querySelector("img").style.transform = `translateY(${((1 - oExpo(clamp((t - M.RAW + 0.05) / 0.4))) * -230).toFixed(1)}px)`;
+  }
+  if (vis(ARW, t > M.CLIP && t < t1)) ARW.querySelector("path").style.strokeDasharray = 1, ARW.querySelector("path").style.strokeDashoffset = (1 - oExpo(clamp((t - M.CLIP) / 0.4))).toFixed(3);
+  const c0 = M.CLAUDE - 0.08;
+  if (vis(CLB, t > c0 && t < t1)) {
+    CLB.style.clipPath = wipeX(t - c0, 0.3);
+    const sd = t - (M.WANT + 0.2);
+    CLB.style.background = sd > 0 && sd < 0.5 ? R : K;
+    CLB.querySelector(".st").textContent = sd > 0 ? "Editing — 5 tasks queued" : (t > M.TELL ? "Listening…" : "Ready");
+  }
+  const p0 = M.TELL - 0.12;
+  if (vis(PB, t > p0 && t < t1)) {
+    PB.style.clipPath = wipeX(t - p0, 0.3);
+    const n = Math.floor(clamp((t - M.TELL - 0.05) / 0.65) * PRM.length);
+    PB.querySelector(".pt").textContent = PRM.slice(0, n) + (Math.floor(t * 4) % 2 ? "▍" : "");
+    const sd = t - (M.WANT + 0.2); PB.querySelector(".sd").style.background = sd > 0 ? R : K;
+  }
+});
+
+// ---------------------------------------------------------------- 04 output: five modules + counter, then "All of it."
+const LIST = [["Cuts", "CUTS"], ["Captions", "CAPS"], ["Zooms", "ZOOMS"], ["Music", "MUSIC"], ["Color", "COLOR"]];
+const OUTM = LIST.map(([w], k) => mod(60 + k * 192, 196, 186, 230, "#fff", `<div class="lb" style="left:16px;top:16px;color:${R}">0${k + 1}</div>
+  <div class="big lbl" style="position:absolute;left:14px;bottom:20px;font-size:${w.length > 6 ? 37 : 44}px;color:${K};letter-spacing:-0.035em">${w}</div>
+  <div class="ck" style="position:absolute;right:16px;top:16px;width:26px;height:26px;border:3px solid ${K}"></div>`));
+const CNT = mod(60, 436, 960, 90, K, `<div style="position:absolute;left:24px;top:30px;font-size:20px;font-weight:700;color:rgba(255,255,255,.6)">Edits applied</div>
+  <div class="bar" style="position:absolute;left:190px;top:38px;width:600px;height:14px;background:rgba(255,255,255,.18)"><i style="position:absolute;left:0;top:0;bottom:0;width:600px;background:${R};transform-origin:0 0"></i></div>
+  <div class="n big" style="position:absolute;right:24px;top:16px;font-size:60px;color:#fff;letter-spacing:-0.03em"></div>`);
+const ALL = mod(60, 196, 960, 330, R, `<div class="lb" style="color:#fff">04&nbsp;&nbsp;Output — complete</div>
+  <div class="big a" style="position:absolute;left:22px;top:66px;font-size:150px;color:#fff;white-space:nowrap">All of it.</div>
+  <div class="big b" style="position:absolute;left:24px;top:230px;font-size:58px;color:${K};letter-spacing:-0.03em;white-space:nowrap">Just by chatting.</div>`);
+UPD.push((t) => {
+  const t1 = CUTT[2], tA = M.ALL - 0.06;
+  let done = 0;
+  OUTM.forEach((m, k) => {
+    const s = t - M[LIST[k][1]] + 0.06;
+    if (!vis(m, s > 0 && t < tA + 0.3)) return;
+    m.style.clipPath = t < tA ? wipeY(s, 0.25) : outX(t - tA - k * 0.03, 0.22);
+    const on = s > 0.12; if (on) done++;
+    m.style.background = on && s < 0.5 ? R : "#fff";
+    m.querySelector(".lbl").style.color = on && s < 0.5 ? "#fff" : K;
+    const ck = m.querySelector(".ck"); ck.style.background = on ? (s < 0.5 ? "#fff" : R) : "transparent"; ck.style.borderColor = on && s < 0.5 ? "#fff" : K;
+    m.querySelector(".lbl").style.transform = `translateY(${((1 - oExpo(clamp((s - 0.04) / 0.3))) * 80).toFixed(1)}px)`;
+  });
+  const c0 = M.CUTS - 0.1;
+  if (vis(CNT, t > c0 && t < tA + 0.3)) {
+    CNT.style.clipPath = t < tA ? wipeX(t - c0, 0.3) : outX(t - tA, 0.25);
+    // the counter rolls between steps
+    let f = 0; LIST.forEach(([, m]) => { f += oExpo(clamp((t - M[m] - 0.06) / 0.3)); });
+    CNT.querySelector(".bar i").style.transform = `scaleX(${(f / 5).toFixed(4)})`;
+    CNT.querySelector(".n").textContent = `${String(Math.round(f)).padStart(2, "0")}/05`;
+  }
+  if (vis(ALL, t > tA && t < t1)) {
+    ALL.style.clipPath = wipeX(t - tA, 0.3);
+    ALL.querySelector(".a").style.transform = `translateY(${((1 - oExpo(clamp((t - M.ALL) / 0.4))) * 170).toFixed(1)}px)`;
+    ALL.querySelector(".a").style.clipPath = "inset(0 -40px 0 0)";
+    const b = ALL.querySelector(".b"); b.style.clipPath = wipeX(t - M.CHAT + 0.35, 0.35);
+  }
+});
+
+// ---------------------------------------------------------------- 05 product: giant stacked type (cut-out depth) + plugin block
+const VE = IB.appendChild($(`<div class="D abs" style="left:52px;top:176px;width:980px;height:400px">
+  <div class="big w1" style="position:absolute;left:0;top:0;font-size:186px;color:${K}">Vibe</div>
+  <div class="big w2" style="position:absolute;left:0;top:168px;font-size:186px;color:${K}">Editor</div></div>`));
+const PLG = mod(690, 332, 330, 120, R, `<div class="lb" style="color:#fff;top:16px">For</div>
+  <div class="big" style="position:absolute;left:22px;top:56px;font-size:46px;color:#fff;letter-spacing:-0.03em;white-space:nowrap;display:flex;align-items:center;gap:10px">${CLAUDE("#fff", 38)} Claude</div>`);
+const PLS = mod(560, 196, 460, 126, K, `<div class="lb" style="color:rgba(255,255,255,.6);top:18px">Type</div>
+  <div class="big" style="position:absolute;left:22px;top:52px;font-size:54px;color:#fff;letter-spacing:-0.03em;white-space:nowrap">A plugin</div>`);
+UPD.push((t) => {
+  const t0 = M.VE - 0.06, t1 = M.SO - 0.06;
+  if (vis(VE, t > t0 && t < t1 + 0.3)) {
+    const o = t > t1 ? ioCubic(clamp((t - t1) / 0.25)) : 0;
+    VE.querySelector(".w1").style.transform = `translateY(${((1 - oExpo(clamp((t - t0) / 0.45))) * 220 - o * 400).toFixed(1)}px)`;
+    VE.querySelector(".w2").style.transform = `translateY(${((1 - oExpo(clamp((t - t0 - 0.12) / 0.45))) * 220 - o * 400).toFixed(1)}px)`;
+    VE.style.clipPath = "inset(0 0 0 0)";
+  }
+  const p0 = M.PLUGIN - 0.06;
+  if (vis(PLS, t > p0 && t < t1 + 0.2)) PLS.style.clipPath = t < t1 ? wipeX(t - p0, 0.28) : outX(t - t1, 0.2);
+  const q0 = M.CL2 - 0.06;
+  if (vis(PLG, t > q0 && t < t1 + 0.2)) PLG.style.clipPath = t < t1 ? wipeY(t - q0, 0.28) : outX(t - t1, 0.2);
+});
+
+// ---------------------------------------------------------------- raw spec sheet (all zeros) -> Output arrow
+const RAWS = [["Cuts", 0], ["Captions", 0], ["Zooms", 0], ["Grade", 0]];
+const SPEC = mod(60, 196, 600, 330, "#fff", `<div class="lb" style="color:${R}">Fig. 1&nbsp;&nbsp;Raw version</div>
+  ${RAWS.map(([w], k) => `<div class="rw" style="position:absolute;left:24px;top:${70 + k * 62}px;width:552px;height:56px;border-top:2px solid ${K};display:flex;justify-content:space-between;align-items:center">
+    <span style="font-size:36px;font-weight:800;letter-spacing:-0.02em;color:${K}">${w}</span><span class="v" style="font-size:36px;font-weight:800;color:${K}">0</span></div>`).join("")}`);
+const TC = mod(670, 196, 350, 150, K, `<div class="lb" style="color:rgba(255,255,255,.6)">Timecode</div><div class="v big" style="position:absolute;left:22px;top:66px;font-size:48px;color:#fff;letter-spacing:-0.02em"></div>`);
+const WT = mod(670, 352, 350, 174, R, `<div class="lb" style="color:#fff">Next</div><div class="big" style="position:absolute;left:22px;top:62px;font-size:52px;color:#fff;letter-spacing:-0.03em;line-height:1">Watch<br>the edit</div>
+  <svg class="ar" style="position:absolute;right:18px;top:12px" width="70" height="44" viewBox="0 0 70 44"><path d="M0 22 H62 M46 6 L62 22 L46 38" stroke="#fff" stroke-width="6" fill="none"/></svg>`);
+UPD.push((t) => {
+  const t0 = M.SO + 0.02, t1 = tEnd;
+  if (vis(SPEC, t > t0 && t < t1)) {
+    SPEC.style.clipPath = wipeY(t - t0, 0.3);
+    SPEC.querySelectorAll(".rw").forEach((r, k) => { const p = oExpo(clamp((t - M.RAWW + 0.2 - k * 0.1) / 0.35)); r.style.clipPath = `inset(0 ${(100 - 100 * p).toFixed(1)}% 0 0)`; });
+  }
+  if (vis(TC, t > t0 + 0.15 && t < t1)) { TC.style.clipPath = wipeX(t - t0 - 0.15, 0.28); TC.querySelector(".v").textContent = fmtTC(t).slice(3); }
+  if (vis(WT, t > M.WATCH - 0.05 && t < t1)) {
+    WT.style.clipPath = wipeY(t - M.WATCH + 0.05, 0.28);
+    WT.querySelector(".ar").style.transform = `translateX(${(10 * Math.sin((t - M.WATCH) * 8)).toFixed(1)}px)`;
+  }
+});
+
+// ---------------------------------------------------------------- block wipes on every cut, carrying the section number
+const BW = TOP.appendChild($(`<div class="wipe D"><div class="m">Vibe Editor — Fig.</div><div class="n"></div><div class="t"></div></div>`));
+const WIPES = [[CUTT[0], K, "03", "Input"], [CUTT[1], R, "04", "Output"], [CUTT[2], K, "05", "Product"]];
+UPD.push((t) => {
+  let on = null; for (const w of WIPES) if (t > w[0] - 0.3 && t < w[0] + 0.32) on = w;
+  if (!vis(BW, !!on)) return;
+  const s = t - on[0];
+  BW.style.background = on[1];
+  BW.querySelector(".n").textContent = on[2]; BW.querySelector(".t").textContent = on[3];
+  if (s < -0.04) { const p = oExpo(clamp((s + 0.3) / 0.26)); BW.style.clipPath = `inset(0 0 0 ${(100 - 100 * p).toFixed(2)}%)`; }
+  else if (s < 0.06) BW.style.clipPath = "none";
+  else { const p = ioCubic(clamp((s - 0.06) / 0.26)); BW.style.clipPath = `inset(0 ${(100 * p).toFixed(2)}% 0 0)`; }
+  BW.querySelector(".n").style.transform = `translateX(${(-s * 260).toFixed(1)}px)`;
+});
+
+// ---------------------------------------------------------------- end card: Swiss poster
+const END = TOP.appendChild($(`<div class="endc D">
+  ${[60, 220, 380, 540, 700, 860, 1020].map(x => `<i class="gl" style="position:absolute;left:${x}px;top:120px;width:1px;height:1500px;background:rgba(11,11,11,.12);transform-origin:0 0"></i>`).join("")}
+  <div class="rb" style="position:absolute;left:60px;top:200px;width:440px;height:430px;background:${R}"></div>
+  <div class="tg" style="position:absolute;left:84px;top:224px;font-size:20px;font-weight:700;color:#fff">05&nbsp;&nbsp;Product</div>
+  <div class="ck big" style="position:absolute;left:576px;top:210px;font-size:22px;font-weight:700;letter-spacing:0;line-height:1.5;color:${K}">Cuts<br>Captions<br>Zooms<br>Music<br>Color</div>
+  <div class="w1 big" style="position:absolute;left:52px;top:660px;font-size:230px;color:${K}">Vibe</div>
+  <div class="w2 big" style="position:absolute;left:52px;top:866px;font-size:230px;color:${K}">Editor</div>
+  <div class="ru" style="position:absolute;left:60px;top:1120px;width:960px;height:8px;background:${K};transform-origin:0 0"></div>
+  <div class="pl big" style="position:absolute;left:60px;top:1160px;font-size:72px;color:${R};letter-spacing:-0.035em">A plugin for Claude.</div>
+  <div class="cta" style="position:absolute;left:60px;top:1290px;font-size:26px;font-weight:700;color:${K}">Edit your reels by chatting.</div>
+  <div class="sq" style="position:absolute;left:940px;top:1290px;width:80px;height:80px;background:${K}"></div></div>`));
+UPD.push((t) => {
+  if (!vis(END, t > tEnd - 0.05)) return;
+  const s = t - tEnd + 0.05;
+  END.style.clipPath = `inset(0 0 0 ${(100 - 100 * oExpo(clamp(s / 0.35))).toFixed(2)}%)`;
+  END.querySelectorAll(".gl").forEach((g, j) => g.style.transform = `scaleY(${oExpo(clamp((s - 0.1 - j * 0.03) / 0.6)).toFixed(3)})`);
+  END.querySelector(".rb").style.clipPath = wipeY(s - 0.2, 0.4);
+  END.querySelector(".tg").style.opacity = oCubic(clamp((s - 0.45) / 0.2));
+  END.querySelector(".ck").style.clipPath = wipeY(s - 0.5, 0.5);
+  ["w1", "w2"].forEach((c, j) => { const el = END.querySelector("." + c); el.style.clipPath = "inset(0 0 -10px 0)";
+    el.style.transform = `translateY(${((1 - oExpo(clamp((s - 0.25 - j * 0.12) / 0.5))) * 240).toFixed(1)}px)`; el.style.opacity = s > 0.25 + j * 0.12 ? 1 : 0; });
+  END.querySelector(".ru").style.transform = `scaleX(${oExpo(clamp((s - 0.5) / 0.5)).toFixed(3)})`;
+  END.querySelector(".pl").style.clipPath = wipeX(s - 0.65, 0.4);
+  END.querySelector(".cta").style.opacity = oCubic(clamp((s - 0.95) / 0.3));
+  const q = END.querySelector(".sq"); q.style.transform = `rotate(${(90 * ioCubic(clamp((s - 1.0) / 0.5))).toFixed(1)}deg)`; q.style.background = s > 1.5 ? R : K;
+});
+const FL = TOP.appendChild($(`<div class="flash"></div>`));
+UPD.push((t) => {
+  let f = 0; for (const b of [M.NOED, M.NOTL, M.ALL, M.VE]) { const d = t - b; if (d >= 0 && d < 0.08) f = Math.max(f, 0.18 * (1 - d / 0.08)); }
+  FL.style.opacity = f.toFixed(3);
+});
+</script>
+</body></html>

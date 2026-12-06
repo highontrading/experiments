@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- C04 "Two phones": two iPhone mockups tilted in CSS 3D perspective, each running Instagram Reels chrome
+(status bar, Reels header, like / comment / share rail, avatar + username + Follow, caption, audio line, tab bar).
+The raw phone is dim with low counts; the edited phone's like counter climbs, its heart fills and hearts float up on
+the style's beats. A virtual camera moves between an overview of both phones, a push-in on the edit, a hero shot
+and a look back at the raw phone (opts.shots overrides the default shot list).
+texts:   hook_small, hook_big, kicker, left_user, right_user, left_cap, right_cap, audio_left, audio_right,
+         left_tag, right_tag, cta_title, cta_sub, cta_tag
+palette: bg, bg2, fg, accent, accent2, display, display_style, display_weight, body, body_weight, ui
+opts:    likes_raw, likes_ed, comments_raw, comments_ed, shares_ed, tilt (deg), grain (bool), backdrop ("glow" | "grid" | "rays"),
+         tag_style ("pill" | "bar"), shots [[reelTime | moment name, "over" | "ed" | "hero" | "raw"], ...] -->
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #st { position: absolute; inset: 0; overflow: hidden; perspective: 2300px; perspective-origin: 540px 900px; }
+  .bd { position: absolute; inset: 0; }
+  .ph { position: absolute; left: 0; top: 0; width: 448px; height: 908px; margin: -454px 0 0 -224px; border-radius: 74px; padding: 14px;
+        background: linear-gradient(135deg, #3a3a40 0%, #141417 40%, #0b0b0d 60%, #2c2c31 100%);
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,.16), inset 0 0 0 5px #050506, 0 60px 120px rgba(0,0,0,.55); transform-origin: 50% 50%; }
+  .ph .btn { position: absolute; width: 5px; border-radius: 3px; background: #2a2a2f; }
+  .scr { position: relative; width: 420px; height: 880px; border-radius: 60px; overflow: hidden; background: #000; }
+  .scr .vid { position: absolute; left: 0; top: 0; width: 420px; height: 818px; object-fit: cover; }
+  .scr .shade { position: absolute; left: 0; right: 0; bottom: 62px; height: 330px; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+  .scr .topg { position: absolute; left: 0; right: 0; top: 0; height: 150px; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0)); }
+  .scr .dim { position: absolute; inset: 0; background: #000; }
+  .scr .glare { position: absolute; inset: -40%; background: linear-gradient(115deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.10) 50%, rgba(255,255,255,0) 58%); }
+  .isl { position: absolute; left: 150px; top: 12px; width: 120px; height: 34px; border-radius: 20px; background: #000; }
+  .ui { position: absolute; color: #fff; font-family: "Inter"; }
+  .sb { left: 34px; right: 30px; top: 18px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 17px; }
+  .hdr { left: 22px; right: 22px; top: 62px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 25px; letter-spacing: -.3px; }
+  .rail { right: 12px; top: 420px; width: 54px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-weight: 600; font-size: 13px; text-align: center; }
+  .rail .it { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .rail .au { width: 34px; height: 34px; border-radius: 8px; border: 2px solid #fff; }
+  .meta { left: 16px; right: 80px; bottom: 80px; font-size: 14px; }
+  .meta .who { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; }
+  .meta .av { width: 34px; height: 34px; border-radius: 50%; padding: 2px; }
+  .meta .av i { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #000; }
+  .meta .fl { border: 1.5px solid rgba(255,255,255,.75); border-radius: 8px; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+  .meta .cap { margin-top: 9px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta .aud { margin-top: 8px; display: flex; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap; overflow: hidden; }
+  .tab { left: 0; right: 0; bottom: 0; height: 62px; background: #000; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 12px; }
+  .heart { position: absolute; width: 30px; height: 30px; }
+  .tag { position: absolute; white-space: nowrap; }
+  .hs, .hb, .kk { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .cta { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .floor { position: absolute; width: 520px; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+</style></head>
+<body><div id="st"></div>
+<script src="../lib/cmp.js"></script>
+<script>
+const BG = P.bg || "#0b0b0d", BG2 = P.bg2 || "#1a1a20", FG = P.fg || "#fff", AC = P.accent || "#FF3B5C", AC2 = P.accent2 || "#7A5CFF";
+const DF = P.display || "Inter", DS = P.display_style || "normal", DW = P.display_weight || 800;
+const BF = P.body || "Inter", BW = P.body_weight || 500, UF = P.ui || "Inter";
+const OP = C.opts || {}, TILT = OP.tilt ?? 16;
+window.FONTS = [`${DS} ${DW} 100px ${DF}`, `${BW} 40px ${BF}`, `600 20px ${UF}`];
+const M = C.M, ST = $id("st");
+const dfont = `font-family:'${DF}';font-style:${DS};font-weight:${DW}`;
+const bfont = `font-family:'${BF}';font-weight:${BW}`;
+
+// ---------------------------------------------------------------- backdrop
+const BD = ST.appendChild($(`<div class="bd"></div>`));
+const back = OP.backdrop || "glow";
+BD.style.background = `radial-gradient(ellipse 90% 60% at 50% 55%, ${BG2} 0%, ${BG} 70%)`;
+if (back === "grid") BD.innerHTML = `<div class="abs" style="position:absolute;inset:0;background-image:linear-gradient(${FG}0f 2px, transparent 2px),linear-gradient(90deg, ${FG}0f 2px, transparent 2px);background-size:90px 90px;background-position:0 0"></div>`;
+if (back === "rays") BD.innerHTML = `<div style="position:absolute;left:-460px;top:-500px;width:2000px;height:2000px;background:repeating-conic-gradient(from 0deg at 50% 50%, ${FG}08 0deg 6deg, transparent 6deg 15deg)"></div>`;
+const GLOW = ST.appendChild($(`<div style="position:absolute;width:1300px;height:1300px;left:-110px;top:300px;border-radius:50%;background:radial-gradient(circle, ${AC}2e 0%, ${AC}00 62%)"></div>`));
+const GRID = BD.firstElementChild;
+
+// ---------------------------------------------------------------- icons (Instagram-like, drawn)
+const svg = (w, h, inner, vb) => `<svg width="${w}" height="${h}" viewBox="${vb || `0 0 ${w} ${h}`}">${inner}</svg>`;
+const I_HEART = (fill, st = "#fff") => svg(30, 28, `<path d="M15 26 C6 19 2 14 2 8.6 2 4.7 5 2 8.6 2c2.6 0 4.8 1.4 6.4 3.6C16.6 3.4 18.8 2 21.4 2 25 2 28 4.7 28 8.6 28 14 24 19 15 26z" fill="${fill}" stroke="${st}" stroke-width="2.4" stroke-linejoin="round"/>`);
+const I_COM = svg(28, 28, `<path d="M14 3a11 11 0 1 0 5.6 20.5L25 25l-1.6-5.2A11 11 0 0 0 14 3z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>`);
+const I_SEND = svg(28, 28, `<path d="M25 3 3 11l9 4 4 9 9-21zM12 15l13-12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>`);
+const I_DOTS = svg(26, 8, `<circle cx="3" cy="4" r="2.6" fill="#fff"/><circle cx="13" cy="4" r="2.6" fill="#fff"/><circle cx="23" cy="4" r="2.6" fill="#fff"/>`);
+const I_CAM = svg(30, 26, `<rect x="2" y="5" width="26" height="19" rx="5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="15" cy="14.5" r="5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M10 5l2-3h6l2 3" fill="none" stroke="#fff" stroke-width="2.2"/>`);
+const I_NOTE = svg(14, 16, `<path d="M5 13V3l8-2v10" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="3.4" cy="13" r="2.3" fill="#fff"/><circle cx="11.4" cy="11" r="2.3" fill="#fff"/>`);
+const I_SIG = svg(58, 14, `<rect x="0" y="9" width="3.4" height="5" rx="1" fill="#fff"/><rect x="5" y="6" width="3.4" height="8" rx="1" fill="#fff"/><rect x="10" y="3" width="3.4" height="11" rx="1" fill="#fff"/><rect x="15" y="0" width="3.4" height="14" rx="1" fill="#fff"/>
+  <rect x="31" y="1" width="23" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.3"/><rect x="33" y="3" width="17" height="8" rx="2" fill="#fff"/><rect x="55" y="5" width="2" height="4" rx="1" fill="#fff" fill-opacity=".5"/>`);
+const TABS = [
+  `<path d="M4 12 14 3l10 9v12H4z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>`,
+  `<circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M18.5 18.5 25 25" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`,
+  `<rect x="3" y="3" width="22" height="22" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 9v10M9 14h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`,
+  `<rect x="3" y="3" width="22" height="22" rx="6" fill="#fff"/><path d="M3 9h22M10 3l3 6M17 3l3 6" stroke="#000" stroke-width="2"/><path d="M12 13v8l6-4z" fill="#000"/>`,
+  `<circle cx="14" cy="14" r="11" fill="url(#avg)"/>`].map(p => svg(28, 28, p));
+const fmt = (n) => n < 1000 ? String(Math.round(n)) : n < 1e6 ? (n / 1000).toFixed(n < 10000 ? 1 : 1).replace(/\.0$/, "") + "K" : (n / 1e6).toFixed(1) + "M";
+
+function phone(user, cap, audio, ringA, ringB) {
+  const el = ST.appendChild($(`<div class="ph">
+    <div class="btn" style="left:-4px;top:190px;height:46px"></div><div class="btn" style="left:-4px;top:262px;height:80px"></div><div class="btn" style="right:-4px;top:280px;height:120px"></div>
+    <div class="scr"><img class="vid"><div class="topg"></div><div class="shade"></div>
+      <div class="ui sb"><span>9:41</span>${I_SIG}</div>
+      <div class="ui hdr"><span>Reels <span style="font-weight:400;font-size:20px;opacity:.9">⌄</span></span>${I_CAM}</div>
+      <div class="ui rail"><div class="it lk"><div class="hw" style="position:relative">${I_HEART("none")}</div><span class="nl"></span></div>
+        <div class="it">${I_COM}<span class="nc"></span></div><div class="it">${I_SEND}<span class="ns"></span></div>
+        <div class="it" style="padding:6px 0">${I_DOTS}</div><div class="au" style="background:linear-gradient(135deg, ${ringA}, ${ringB})"></div></div>
+      <div class="ui meta"><div class="who"><div class="av" style="background:linear-gradient(45deg, ${ringA}, ${ringB})"><i style="background:linear-gradient(135deg,#ccc,#666)"></i></div>
+        <span>${user}</span><span style="opacity:.8">·</span><span class="fl">Follow</span></div>
+        <div class="cap">${cap}</div><div class="aud">${I_NOTE}<span>${user} · ${audio}</span></div></div>
+      <div class="ui tab">${TABS.join("")}</div>
+      <div class="dim"></div><div class="glare"></div><div class="isl"></div></div></div>`));
+  return el;
+}
+ST.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="avg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${AC}"/><stop offset="1" stop-color="${AC2}"/></linearGradient></defs></svg>`);
+const FLR = ST.appendChild($(`<div class="floor"></div>`)), FLE = ST.appendChild($(`<div class="floor"></div>`));
+const PR = phone(X.left_user || "raw.clip", X.left_cap || "okay so…", X.audio_left || "Original audio", "#777", "#bbb");
+const PE = phone(X.right_user || "vibe.editor", X.right_cap || "edited by chatting", X.audio_right || "Original audio", AC, AC2);
+const IR = PR.querySelector(".vid"), IE = PE.querySelector(".vid");
+// tags above each phone
+const tagHTML = (txt, on) => (OP.tag_style === "bar")
+  ? `<div class="tag" style="${bfont};font-size:34px;letter-spacing:6px;padding:12px 26px 10px;background:${on ? AC : "rgba(255,255,255,.12)"};color:${on ? (P.tag_fg || "#fff") : FG}">${txt}</div>`
+  : `<div class="tag" style="${bfont};font-size:32px;letter-spacing:6px;padding:14px 30px 12px;border-radius:999px;background:${on ? AC : "rgba(255,255,255,.12)"};color:${on ? (P.tag_fg || "#000") : FG};${on ? "" : `border:2px solid ${FG}33`}">${txt}</div>`;
+const TR = ST.appendChild($(tagHTML(X.left_tag || "BEFORE", false))), TE = ST.appendChild($(tagHTML(X.right_tag || "AFTER", true)));
+// floating hearts layer (screen space)
+const HL = ST.appendChild($(`<div style="position:absolute;inset:0;pointer-events:none"></div>`));
+const HEARTS = [];
+for (let k = 0; k < 18; k++) HEARTS.push(HL.appendChild($(`<div class="heart">${I_HEART(k % 3 ? AC : "#fff", "none")}</div>`)));
+// text
+const KK = ST.appendChild($(`<div class="kk" style="${bfont};font-size:26px;letter-spacing:10px;color:${AC}">${X.kicker || ""}</div>`));
+const HS = ST.appendChild($(`<div class="hs" style="${bfont};font-size:52px;color:${FG}">${X.hook_small || "Same clip."}</div>`));
+const HB = ST.appendChild($(`<div class="hb" style="${dfont};font-size:150px;line-height:1;color:${FG}">${X.hook_big || "One prompt."}</div>`));
+const CTA = ST.appendChild($(`<div class="cta"><div class="h" style="display:inline-block;margin-bottom:40px">${I_HEART(AC, "none").replace('width="30" height="28"', 'width="96" height="90"')}</div>
+  <div class="t" style="${dfont};font-size:190px;line-height:1;color:${FG}">${X.cta_title || "Vibe Editor"}</div>
+  <div class="s" style="${bfont};font-size:62px;color:${AC};margin-top:26px">${X.cta_sub || "a plugin for Claude"}</div>
+  <div class="g" style="display:inline-block;margin-top:58px;${bfont};font-size:34px;letter-spacing:6px;color:${FG};border:2px solid ${FG}55;border-radius:999px;padding:20px 44px 16px">${(X.cta_tag || "edit by chatting").toUpperCase()}</div></div>`));
+let GRAIN = null;
+if (OP.grain) {
+  GRAIN = ST.appendChild($(`<canvas width="540" height="960" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:.07;mix-blend-mode:overlay"></canvas>`));
+  var gctx = GRAIN.getContext("2d"), GN = [];
+  for (let k = 0; k < 4; k++) { const r = rng(31 + k * 977), im = gctx.createImageData(540, 960);
+    for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (r() + r() - 1) * 170; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } GN.push(im); }
+}
+
+// ---------------------------------------------------------------- camera shots
+const SH = {
+  over: { r: [282, 1075, 1.05, TILT, 3, 0.42], e: [798, 1075, 1.05, -TILT, 3, 0] },
+  ed:   { r: [70, 1080, 0.8, 42, 4, 0.6], e: [575, 960, 1.5, -7, 2, 0] },
+  hero: { r: [-60, 1100, 0.75, 50, 4, 0.7], e: [540, 950, 1.62, 0, 0, 0] },
+  raw:  { r: [505, 960, 1.5, 7, 2, 0.12], e: [1010, 1080, 0.8, -42, 4, 0] },
+};
+const mres = (v) => typeof v === "number" ? v : (/^[A-Z0-9]+([+-][0-9.]+)?$/.test(v) ? (M[v.match(/^[A-Z0-9]+/)[0]] + +(v.match(/[+-][0-9.]+$/) || [0])[0]) : 0);
+const SHOTS = (OP.shots || [[0, "over"], [2.7, "ed"], ["CLAUDE-0.9", "over"], ["CAPS-0.6", "ed"], ["VE-0.45", "hero"], ["CL2+0.5", "raw"], ["LAST-1.45", "ed"]])
+  .map(([w, n]) => [mres(w), n]).sort((a, b) => a[0] - b[0]);
+function shot(r) {
+  let a = SH[SHOTS[0][1]], b = a, p = 1;
+  for (let i = 0; i < SHOTS.length; i++) if (SHOTS[i][0] <= r) { a = i ? SH[SHOTS[i - 1][1]] : SH[SHOTS[0][1]]; b = SH[SHOTS[i][1]]; p = ioQuint(clamp((r - SHOTS[i][0]) / 0.95)); }
+  const mixv = (A, B) => A.map((v, k) => lerp(v, B[k], p));
+  return { r: mixv(a.r, b.r), e: mixv(a.e, b.e) };
+}
+function place(el, [x, y, s, ry, rx], extra = "") {
+  el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${s.toFixed(4)}) ${extra}`;
+}
+
+window.renderAt = async (t) => {
+  const r = reelT(t), inMain = t >= I && t < I + D;
+  // ---- intro / outro motion
+  const enter = ioQuint(prog(t, 0.55, I - 0.45)), leave = ioCubic(prog(t, I + D - 0.1, 0.8));
+  const sh = shot(inMain ? r : (t < I ? 0 : D));
+  const drift = Math.sin(t * 0.7) * 2.2;
+  const intro = (v, side) => [v[0] + (1 - enter) * side * 60, v[1] + (1 - enter) * 1300 + leave * 2100, v[2] * (1 - 0.15 * leave), v[3] + drift + (1 - enter) * side * -25, v[4] + (1 - enter) * 35 + leave * 30];
+  const vr = intro(sh.r, -1), ve = intro(sh.e, 1);
+  place(PR, vr); place(PE, ve);
+  PR.style.zIndex = vr[2] > ve[2] ? 6 : 4; PE.style.zIndex = vr[2] > ve[2] ? 4 : 6;
+  PR.querySelector(".dim").style.opacity = sh.r[5].toFixed(3); PE.querySelector(".dim").style.opacity = sh.e[5].toFixed(3);
+  PR.querySelector(".glare").style.transform = `translateX(${(vr[3] * 9).toFixed(1)}px)`; PE.querySelector(".glare").style.transform = `translateX(${(ve[3] * 9 + 60).toFixed(1)}px)`;
+  [[FLR, vr], [FLE, ve]].forEach(([f, v]) => { f.style.left = (v[0] - 260 * v[2]).toFixed(1) + "px"; f.style.top = (v[1] + 430 * v[2]).toFixed(1) + "px";
+    f.style.transform = `scale(${v[2].toFixed(3)})`; f.style.transformOrigin = "0 0"; f.style.opacity = (enter * (1 - leave)).toFixed(3); });
+  // ---- tags ride above the phones (only readable in the overview)
+  const ov = clamp(1 - Math.abs(sh.e[2] - 1.05) / 0.3);
+  [[TR, vr], [TE, ve]].forEach(([g, v]) => { g.style.left = (v[0] - g.offsetWidth / 2).toFixed(1) + "px"; g.style.top = (v[1] - 470 * v[2] - 90).toFixed(1) + "px";
+    g.style.opacity = (ov * enter * (1 - leave)).toFixed(3); g.style.transform = `rotate(${(g === TR ? -3 : 3)}deg)`; });
+  // ---- counters
+  const lp = inMain ? Math.pow(clamp(r / (D - 0.5)), 1.5) : (t < I ? 0 : 1);
+  const LE = (OP.likes_ed || 48200) * lp, CE = (OP.comments_ed || 1200) * lp, SE = (OP.shares_ed || Math.round((OP.likes_ed || 48200) * 0.09)) * lp;
+  PE.querySelector(".nl").textContent = fmt(Math.max(3, LE)); PE.querySelector(".nc").textContent = fmt(CE); PE.querySelector(".ns").textContent = fmt(SE);
+  PR.querySelector(".nl").textContent = fmt(Math.min(OP.likes_raw ?? 14, Math.floor(1 + r * 0.6))); PR.querySelector(".nc").textContent = fmt(OP.comments_raw ?? 0); PR.querySelector(".ns").textContent = "0";
+  // edited heart fills on the first beat and pops on every beat
+  const beats = C.beats || [];
+  const b0 = beats.length ? beats[0] : 2;
+  let pop = 0; for (const b of beats) { const d = r - b; if (inMain && d >= 0 && d < 0.5) pop = Math.max(pop, Math.exp(-d * 9)); }
+  const liked = (inMain && r > b0) || t >= I + D;
+  PE.querySelector(".hw").innerHTML = I_HEART(liked ? AC : "none", liked ? AC : "#fff");
+  PE.querySelector(".hw").style.transform = `scale(${(1 + 0.45 * pop).toFixed(3)})`;
+  // floating hearts from the rail on each beat (screen space, follows the edited phone)
+  HEARTS.forEach(h => h.style.display = "none");
+  if (inMain) {
+    let hi = 0;
+    beats.forEach((b, j) => { const d = r - b; if (d < 0 || d > 1.4) return;
+      const rr = rng(17 + j * 31);
+      for (let k = 0; k < 3 && hi < HEARTS.length; k++, hi++) { const h = HEARTS[hi], dd = d - k * 0.09; if (dd < 0) continue;
+        const sx = ve[0] + 182 * ve[2], sy = ve[1] - 30 * ve[2];
+        const x = sx + (rr() - 0.5) * 80 * ve[2] + Math.sin(dd * 6 + k) * 18, y = sy - dd * 360 * ve[2] * (0.8 + rr() * 0.4);
+        h.style.display = "block"; h.style.left = x.toFixed(1) + "px"; h.style.top = y.toFixed(1) + "px";
+        h.style.opacity = (clamp(dd / 0.1) * (1 - clamp((dd - 0.8) / 0.5))).toFixed(3);
+        h.style.transform = `scale(${(ve[2] * (0.8 + 0.5 * oBack(clamp(dd / 0.25)))).toFixed(3)}) rotate(${((rr() - 0.5) * 40).toFixed(1)}deg)`; }
+    });
+  }
+  // ---- hook text: centred during the intro, then a kicker line on top during the edit
+  const ia = oCubic(prog(t, 0.1, 0.5)), ib = spring(t - 0.4, 0.62, 13), it = ioCubic(prog(t, I - 0.7, 0.7));
+  const hout = t < I + D ? 1 - (t > I ? ov : 1) : 1;
+  HS.style.top = lerp(660, 205, it) + "px"; HS.style.opacity = (ia * (1 - hout) * (1 - leave)).toFixed(3);
+  HB.style.top = lerp(740, 270, it) + "px"; HB.style.fontSize = lerp(150, 92, it) + "px";
+  HB.style.transform = `translateY(${((1 - ib) * 50).toFixed(1)}px)`; HB.style.opacity = (clamp(ib * 1.3) * (1 - hout) * (1 - leave)).toFixed(3);
+  HB.style.filter = ib < 0.95 ? `blur(${((1 - clamp(ib)) * 12).toFixed(1)}px)` : "none";
+  KK.style.top = "140px"; KK.style.opacity = (oCubic(prog(t, I + 0.9, 0.5)) * (1 - leave) * ov).toFixed(3);
+  // ---- backdrop motion
+  GLOW.style.transform = `translate(${(lerp(-260, 260, clamp((ve[0] - 287) / 506)) + 40 * Math.sin(t * 0.5)).toFixed(1)}px, ${(50 * Math.cos(t * 0.4)).toFixed(1)}px)`;
+  if (GRID) GRID.style.transform = `translateY(${((t * 30) % 90).toFixed(1)}px)`;
+  // ---- outro CTA
+  const o = t - (I + D + 0.35);
+  CTA.style.top = "640px"; CTA.style.opacity = clamp(o / 0.35).toFixed(3);
+  CTA.querySelector(".h").style.transform = `scale(${spring(o, 0.45, 13).toFixed(3)})`;
+  CTA.querySelector(".t").style.transform = `translateY(${((1 - spring(o - 0.1, 0.65, 12)) * 90).toFixed(1)}px)`;
+  CTA.querySelector(".s").style.opacity = clamp((o - 0.35) / 0.3).toFixed(3);
+  CTA.querySelector(".g").style.opacity = clamp((o - 0.6) / 0.3).toFixed(3);
+  if (GRAIN) gctx.putImageData(GN[Math.round(t * 30) % 4], 0, 0);
+  await Promise.all([setVideo(IR, "raw", r), setVideo(IE, "ed", r)]);
+  await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+};
+</script></body></html>

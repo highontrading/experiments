@@ -1,0 +1,197 @@
+{
+  "name": "Scrapbook Collage",
+  "job": "woman",
+  "cuts": "hard",
+  "tail": 2.2,
+  "focus": [
+    540,
+    760
+  ],
+  "camera": [
+    [
+      0,
+      1.04
+    ],
+    [
+      "EVENING",
+      1.07
+    ],
+    [
+      "RAW-0.03",
+      1.07
+    ],
+    [
+      "RAW",
+      1.16
+    ],
+    [
+      "NOEDITS-0.03",
+      1.16
+    ],
+    [
+      "NOEDITS",
+      1.1
+    ],
+    [
+      "HAND",
+      1.06
+    ],
+    [
+      "WANT",
+      1.12
+    ],
+    [
+      13.74,
+      1.12
+    ],
+    [
+      13.78,
+      1.04
+    ],
+    [
+      "COLOR",
+      1.1
+    ],
+    [
+      18.62,
+      1.1
+    ],
+    [
+      18.66,
+      1.03
+    ],
+    [
+      "BEFORE-0.03",
+      1.03
+    ],
+    [
+      "BEFORE",
+      1.1
+    ],
+    [
+      "AFTER-0.03",
+      1.1
+    ],
+    [
+      "AFTER",
+      1.04
+    ],
+    [
+      "T",
+      1.06
+    ]
+  ],
+  "beats": [
+    "RAW",
+    "NOEDITS",
+    "CAPS",
+    "BROLL",
+    "ZOOMS",
+    "MUSIC",
+    "COLOR",
+    "VE",
+    "BEFORE"
+  ],
+  "music": {
+    "prompt": "Instrumental indie acoustic folk-pop: bright strummed acoustic guitar, hand claps, glockenspiel melody, light kick and tambourine, warm upright bass, 104 bpm, cheerful, handmade and cozy, starts immediately, no vocals, no intro silence",
+    "db": -20,
+    "duck": 0.5
+  },
+  "sfx": {
+    "tape": {
+      "prompt": "a strip of masking tape ripped quickly off the roll, short rip, close, dry",
+      "dur": 0.5,
+      "influence": 0.75
+    },
+    "stamp": {
+      "prompt": "single rubber stamp pressed firmly onto paper, soft thud, close, dry",
+      "dur": 0.5,
+      "influence": 0.75
+    },
+    "rustle": {
+      "prompt": "short paper rustle, a paper scrap handled quickly, close, dry",
+      "dur": 0.6,
+      "influence": 0.7
+    },
+    "click": {
+      "prompt": "vintage instant film camera shutter click and short film eject whir, close",
+      "dur": 1.0,
+      "influence": 0.7
+    },
+    "pencil": {
+      "prompt": "pencil scribbling quickly on paper, short, close, dry",
+      "dur": 1.0,
+      "influence": 0.7
+    },
+    "sticker": {
+      "prompt": "a paper sticker peeled off and pressed down, soft short peel, close, dry",
+      "dur": 0.5,
+      "influence": 0.7
+    }
+  },
+  "room": 0.5,
+  "wet": 0.1,
+  "compare": {
+    "template": "c02",
+    "I": 2.3,
+    "O": 2.8,
+    "texts": {
+      "hook_kicker": "MY EVENING WALK",
+      "hook_big": "raw vs.<br>scrapbooked",
+      "hook_small": "(i only sent one text)",
+      "before": "BEFORE",
+      "after": "AFTER",
+      "split": "↓ one text later ↓",
+      "margin": "WHAT CHANGED",
+      "changes": [
+        "captions",
+        "b-rolls",
+        "zooms",
+        "music",
+        "color"
+      ],
+      "before_small": "the raw one",
+      "after_small": "the after ♡",
+      "cta_kicker": "MADE BY CHATTING",
+      "cta_title": "Vibe Editor",
+      "cta_sub": "a plugin for Claude",
+      "cta_tag": "EDIT YOUR REELS BY CHATTING",
+      "cta_stamp": "MADE WITH CLAUDE"
+    },
+    "palette": {
+      "bg": "#c8a676",
+      "fg": "#2b2420",
+      "accent": "#c8372d",
+      "accent2": "#2f4f8f",
+      "tile": "#fbfaf5",
+      "display": "Kalam-Bold",
+      "body": "BebasNeue-Regular",
+      "hand": "Caveat-600",
+      "stamp": "BebasNeue-Regular"
+    },
+    "opts": {
+      "texture": "kraft",
+      "tile": "polaroid",
+      "tape": true,
+      "raw_focus": 790,
+      "hook_size": 150,
+      "stamp_rot": [
+        -8,
+        -80
+      ],
+      "change_times": [
+        14.12,
+        14.84,
+        15.48,
+        16.08,
+        16.76
+      ],
+      "snd": {
+        "hit": "rustle",
+        "stamp": "stamp",
+        "slide": "rustle",
+        "tick": "sticker"
+      }
+    }
+  }
+}

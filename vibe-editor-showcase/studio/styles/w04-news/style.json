@@ -1,0 +1,31 @@
+{
+  "name": "Breaking News Broadcast",
+  "job": "woman",
+  "cuts": "hard",
+  "tail": 2.4,
+  "focus": [540, 760],
+  "camera": [[0, 1.0], [8.2, 1.04], [13.74, 1.05], [13.78, 1.0], [18.62, 1.05], [18.66, 1.0], ["VE-0.03", 1.0], ["VE", 1.06], ["T", 1.08]],
+  "beats": ["SOCIETY", "RAW", "NOEDITS", "CLAUDE", "CAPS", "BROLL", "ZOOMS", "MUSIC", "COLOR", "VE", "BEFORE"],
+  "music": {"prompt": "Instrumental breaking news theme music: opens with a dramatic news stinger hit, then an urgent driving bed of pulsing synth strings, staccato brass stabs, ticking hi-hat clock pulse and timpani accents, serious and energetic broadcast television newsroom feel, 120 bpm, no vocals", "db": -21, "duck": 0.5},
+  "sfx": {
+    "sting": {"prompt": "dramatic television breaking news stinger, short brass and timpani hit with a whoosh, broadcast intro, 1.5 seconds", "dur": 1.6, "influence": 0.7},
+    "swoosh": {"prompt": "fast clean broadcast graphics swoosh, news lower third sliding in, short, crisp", "dur": 0.6, "influence": 0.7},
+    "hit": {"prompt": "short punchy news graphics impact hit, tight low thump with bright transient, broadcast", "dur": 0.7, "influence": 0.7},
+    "type": {"prompt": "single teletype newsroom typewriter key strike, crisp, close, dry", "dur": 0.5, "influence": 0.7},
+    "blip": {"prompt": "single short newsroom data graphic beep blip, digital, clean", "dur": 0.4, "influence": 0.7},
+    "flip": {"prompt": "short mechanical flip of a news headline board, quick rotating whoosh with a click", "dur": 0.5, "influence": 0.6}
+  },
+  "room": 0.5, "wet": 0.08,
+  "compare": {
+    "template": "c04", "I": 2.4, "O": 2.8,
+    "texts": {"hook_small": "BREAKING: SAME CLIP, TWO RESULTS", "hook_big": "BEFORE vs AFTER", "kicker": "LIVE · SIDE BY SIDE",
+              "left_user": "my.raw.walk", "right_user": "vibe24.news", "left_cap": "hi, so this is my evening walk…",
+              "right_cap": "BREAKING: editing just changed 📰", "audio_left": "Original audio", "audio_right": "Breaking News Theme",
+              "left_tag": "RAW FOOTAGE", "right_tag": "ON AIR",
+              "cta_title": "VIBE EDITOR", "cta_sub": "a plugin for Claude", "cta_tag": "edit by chatting"},
+    "palette": {"bg": "#061233", "bg2": "#12306e", "fg": "#ffffff", "accent": "#d7192a", "accent2": "#3fa9f5", "tag_fg": "#ffffff",
+                "display": "BarlowCondensed-Black", "display_weight": 400, "body": "Barlow-ExtraBold", "body_weight": 400, "ui": "Inter"},
+    "opts": {"likes_raw": 9, "likes_ed": 126000, "comments_raw": 0, "comments_ed": 3400, "tilt": 22, "backdrop": "grid", "tag_style": "bar",
+             "shots": [[0, "over"], [2.6, "ed"], ["HAND-0.6", "over"], ["CAPS-0.6", "ed"], ["VE-0.45", "hero"], ["BEFORE-0.4", "raw"], ["LAST-1.2", "ed"]]}
+  }
+}

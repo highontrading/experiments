@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- C08 "Film strip / magazine": the comparison as a printed magazine. Intro = a cover (the edit as cover photo,
+masthead, cover lines, hook headline) that page-turns into a spread: the edited reel big as the feature photo, the raw
+footage running as a 35mm contact strip down the side (the frame passing the grease-pencil marker is live), a pull
+quote of the line being said, folio. The edit takes the full page for the hero moment. Outro = page turn to the back
+cover with the CTA.
+texts:   masthead, issue, cover_lines [3], kicker, hook, spread_kicker, spread_title, raw_label, ed_label, folio,
+         cta_title, cta_sub, cta_tag
+palette: paper, ink, accent, accent2, strip (film base), edge (edge-code colour), display, body, quote (italic font),
+         cover_ink (text on the cover photo), cover_accent, quote_style ("italic" | "normal")
+opts:    hero [reelStart, reelEnd] (default VE-0.25 .. VE+2.2), cover_t (reel time of the cover photo), step (s per strip
+         frame, default 1.0), mast_size (px, default 210), title_size (px, default 88),
+         cover_src ("raw" | "ed", default raw), hook_size, cta_size; texts.contents [5] + contents_title, cta_kicker, pull -->
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #st { position: absolute; inset: 0; overflow: hidden; perspective: 2600px; perspective-origin: 0 50%; }
+  .page { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 50%; backface-visibility: hidden; }
+  .shade { position: absolute; inset: 0; pointer-events: none; }
+  .abs { position: absolute; }
+  img.v { position: absolute; display: block; }
+  .nw { white-space: nowrap; }
+</style></head>
+<body><div id="st"></div>
+<script src="../lib/cmp.js"></script>
+<script>
+const PA = P.paper || "#f4efe6", INK = P.ink || "#141210", AC = P.accent || "#c8102e", AC2 = P.accent2 || AC;
+const DF = P.display || "DMSerifDisplay-Regular", BF = P.body || "Inter", QF = P.quote || DF, QS = P.quote_style || "italic";
+const STRIP = P.strip || "#16110d", EDGE = P.edge || "#e8963a", CINK = P.cover_ink || "#ffffff";
+const OP = C.opts || {}, M = C.M;
+window.FONTS = [`400 100px ${DF}`, `400 40px ${BF}`, `${QS} 400 40px ${QF}`, "600 40px Inter"];
+const hero = OP.hero || [M.VE - 0.25, M.VE + 2.2], coverSrc = OP.cover_src || "raw", coverT = OP.cover_t ?? (coverSrc === "raw" ? 1.0 : M.VE + 0.9), STEP = OP.step || 1.0;
+const MAST = X.masthead || "VIBE", ISS = X.issue || "ISSUE 09 · DECEMBER 2026";
+const ST = $id("st");
+const caps = (sz, col, ls = 4, w = 600) => `font-family:${BF};font-weight:${w};font-size:${sz}px;letter-spacing:${ls}px;text-transform:uppercase;color:${col}`;
+
+// ---------------------------------------------------------------- back cover (outro, underneath)
+const BACK = ST.appendChild($(`<div class="page" style="background:${PA}">
+  <div class="abs nw" style="left:70px;top:110px;font-family:${DF};font-size:84px;color:${INK};line-height:1">${MAST}</div>
+  <div class="abs nw" style="right:70px;top:140px;${caps(20, INK, 4)}">${ISS}</div>
+  <div class="abs" style="left:70px;top:226px;width:940px;height:3px;background:${INK}"></div>
+  <div class="abs" style="left:70px;top:234px;width:940px;height:1px;background:${INK}"></div>
+  <div class="abs bk" style="left:0;top:430px;width:1080px;text-align:center">
+    <div style="${caps(24, AC, 8)}">${X.cta_kicker || "The tool behind the edit"}</div>
+    <div class="nw" style="font-family:${DF};font-size:${OP.cta_size || 176}px;line-height:1.05;color:${INK};margin-top:34px">${X.cta_title || "Vibe Editor"}</div>
+    <div style="width:120px;height:4px;background:${AC};margin:40px auto 38px"></div>
+    <div class="nw" style="font-family:${QF};font-style:${QS};font-size:70px;color:${AC2};line-height:1.1">${X.cta_sub || "a plugin for Claude"}</div>
+    <div style="display:inline-block;margin-top:64px;border:2.5px solid ${INK};padding:22px 42px 20px;${caps(28, INK, 6)}">${X.cta_tag || "edit your reels by chatting"}</div>
+    <div class="ct" style="width:640px;margin:90px auto 0;text-align:left">
+      <div style="${caps(18, AC, 6, 700)};border-bottom:1.5px solid ${INK};padding-bottom:12px;margin-bottom:10px">${X.contents_title || "In this issue"}</div>
+      ${(X.contents || ["Cuts", "Captions", "Zooms", "Music", "Colour grade"]).map((c, k) => `<div style="display:flex;justify-content:space-between;font-family:${QF};font-style:${QS};font-size:36px;color:${INK};padding:8px 0;border-bottom:1px solid ${INK}33"><span>${c}</span><span style="font-family:${BF};font-style:normal;font-size:20px;letter-spacing:3px;color:${AC};padding-top:12px">p. ${String(24 + k * 6).padStart(2, "0")}</span></div>`).join("")}</div></div>
+  <div class="abs" style="left:70px;top:1500px;${caps(18, INK, 3, 500)};opacity:.7">${X.folio || "THE EDIT ISSUE"}</div>
+  <svg class="abs" style="right:70px;top:1440px" width="230" height="120">${(() => { const r = rng(9); let x = 0, s = ""; while (x < 220) { const w = 1 + Math.floor(r() * 4); if (r() > .4) s += `<rect x="${x}" y="0" width="${w}" height="92" fill="${INK}"/>`; x += w + 1; } return s; })()}
+    <text x="0" y="114" font-family="JetBrains Mono" font-size="16" fill="${INK}">0 26120 60925 9</text></svg></div>`));
+
+// ---------------------------------------------------------------- the spread (main)
+const SP = ST.appendChild($(`<div class="page" style="background:${PA}"></div>`));
+SP.innerHTML = `
+  <div class="abs hd" style="left:60px;top:100px;width:960px">
+    <div class="nw" style="${caps(22, AC, 6)}">${X.spread_kicker || "Feature · The Edit"}</div>
+    <div class="nw" style="font-family:${DF};font-size:${OP.title_size || 88}px;line-height:1.02;color:${INK};margin-top:16px">${X.spread_title || "One chat, one reel."}</div>
+    <div class="abs nw" style="right:0;top:2px;${caps(18, INK, 3, 500)};opacity:.65">${ISS}</div></div>
+  <div class="abs rl" style="left:60px;top:262px;width:960px;height:2px;background:${INK}"></div>
+  <div class="abs strip" style="left:712px;top:290px;width:308px;height:1102px;background:${STRIP};overflow:hidden">
+    <div class="abs holes" style="left:0;top:0;width:308px;height:1102px"></div>
+    <div class="abs fr" style="left:0;top:0;width:308px;height:1102px"></div></div>
+  <div class="abs mk" style="left:706px;top:0;width:320px;height:0"></div>
+  <div class="abs ed" style="left:60px;top:290px;width:620px;height:1102px;overflow:hidden;background:#000"><img class="v" style="left:0;top:0;width:100%;height:100%"></div>
+  <div class="abs fig nw" style="left:60px;top:1410px;${caps(17, INK, 3, 600)}"><span style="color:${AC}">Fig. 1</span> — ${X.ed_label || "The edit"}</div>
+  <div class="abs fig2 nw" style="left:712px;top:1410px;${caps(17, INK, 3, 600)}"><span style="color:${AC}">Fig. 2</span> — ${X.raw_label || "Raw footage"}</div>
+  <div class="abs pq" style="left:60px;top:1462px;width:960px;font-family:${QF};font-style:${QS};font-size:50px;line-height:1.12;color:${INK}"></div>
+  <div class="abs" style="left:60px;top:1598px;width:960px;height:1px;background:${INK};opacity:.5"></div>
+  <div class="abs nw fo" style="left:60px;top:1612px;${caps(16, INK, 3, 500)};opacity:.7"></div>
+  <div class="abs nw" style="right:60px;top:1612px;${caps(16, INK, 3, 500)};opacity:.7">${X.folio || "The edit issue"}</div>
+  <div class="shade" style="background:linear-gradient(90deg, rgba(0,0,0,.0), rgba(0,0,0,.6));opacity:0;z-index:9"></div>`;
+const ED = SP.querySelector(".ed"), EDI = ED.querySelector("img"), STRP = SP.querySelector(".strip"), FR = SP.querySelector(".fr"), MK = SP.querySelector(".mk");
+// sprocket holes + edge codes
+SP.querySelector(".holes").innerHTML = [...Array(40)].map((_, k) => `<div class="abs" style="left:9px;top:${k * 30 + 8}px;width:16px;height:14px;border-radius:3px;background:${PA}"></div>
+  <div class="abs" style="left:283px;top:${k * 30 + 8}px;width:16px;height:14px;border-radius:3px;background:${PA}"></div>`).join("");
+const FW = 248, FH = Math.round(FW * 16 / 9), FG = FH + 26, MKY = 290 + 1102 / 2;
+const NF = 5;
+const FRS = [...Array(NF)].map(() => {
+  const d = FR.appendChild($(`<div class="abs" style="left:30px;width:${FW}px;height:${FH}px;overflow:hidden;background:#000"><img class="v" style="left:0;top:0;width:100%;height:100%"></div>`));
+  const e = FR.appendChild($(`<div class="abs nw" style="left:2px;width:20px;font-family:JetBrains Mono;font-weight:700;font-size:13px;color:${EDGE};writing-mode:vertical-rl;letter-spacing:2px"></div>`));
+  return [d, d.firstElementChild, e];
+});
+// grease pencil box around the live frame
+MK.innerHTML = `<svg class="abs" width="320" height="${FH + 60}" style="left:0;top:${MKY - (FH + 60) / 2}px;overflow:visible"><path d="M8 18 Q6 6 20 8 L300 4 Q314 6 312 20 L316 ${FH + 36} Q314 ${FH + 52} 298 ${FH + 50} L22 ${FH + 54} Q6 ${FH + 52} 8 ${FH + 38} Z" fill="none" stroke="${AC}" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/></svg>
+  <div class="abs nw lv" style="left:12px;top:${MKY - FH / 2 - 62}px;font-family:${BF};font-weight:800;font-size:18px;letter-spacing:3px;color:${PA};background:${AC};padding:6px 12px 5px">● LIVE · RAW</div>`;
+
+// ---------------------------------------------------------------- cover (intro, on top)
+const CV = ST.appendChild($(`<div class="page" style="background:#000">
+  <img class="v cvi" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="abs" style="inset:0;width:1080px;height:1920px;background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 56%, rgba(0,0,0,.72) 100%)"></div>
+  <div class="abs mast nw" style="left:0;width:1080px;text-align:center;top:92px;font-family:${DF};font-size:${OP.mast_size || 210}px;line-height:1;color:${CINK};letter-spacing:2px">${MAST}</div>
+  <div class="abs iss nw" style="left:0;width:1080px;text-align:center;top:${92 + (OP.mast_size || 210) + 6}px;${caps(20, CINK, 6)}">${ISS}</div>
+  <div class="abs cl" style="left:70px;top:820px;width:330px">${(X.cover_lines || ["No editor", "No timeline", "Just a chat"]).map(l => `<div style="border-top:3px solid ${AC};padding-top:12px;margin-bottom:34px;font-family:${BF};font-weight:700;font-size:36px;line-height:1.15;color:${CINK};text-shadow:0 2px 10px rgba(0,0,0,.5)">${l}</div>`).join("")}</div>
+  <div class="abs hk" style="left:70px;top:1250px;width:940px">
+    <div class="nw" style="${caps(24, P.cover_accent || AC, 8, 700)}">${X.kicker || "Same clip · Same phone"}</div>
+    <div style="font-family:${DF};font-size:${OP.hook_size || 132}px;line-height:.98;color:${CINK};margin-top:16px">${X.hook || "One prompt."}</div></div>
+  <div class="shade cs" style="background:linear-gradient(90deg, rgba(0,0,0,.0), rgba(0,0,0,.6))"></div></div>`));
+const CVI = CV.querySelector(".cvi");
+
+const words = C.words;
+const turn = (el, p) => {                    // page turn around the spine (left edge)
+  const a = ioCubic(clamp(p));
+  el.style.transform = `rotateY(${(-178 * a).toFixed(2)}deg)`;
+  el.style.display = a >= 0.999 ? "none" : "block";
+  el.querySelector(".shade").style.opacity = Math.min(1, a * 1.8).toFixed(3);
+};
+
+window.renderAt = async (t) => {
+  const r = reelT(t), jobs = [];
+  // ---- cover
+  const tIn = prog(t, 0, 0.5);
+  turn(CV, prog(t, I - 0.7, 0.7));
+  if (CV.style.display !== "none") {
+    jobs.push(setVideo(CVI, coverSrc, coverT));
+    CVI.style.transform = `scale(${(1.08 - 0.06 * oCubic(prog(t, 0, I))).toFixed(4)})`;
+    const m = oCubic(prog(t, 0.05, 0.6));
+    fx(CV.querySelector(".mast"), m, (1 - m) * 10, `translateY(${((1 - m) * -40).toFixed(1)}px)`);
+    fx(CV.querySelector(".iss"), oCubic(prog(t, 0.35, 0.4)), 0);
+    [...CV.querySelector(".cl").children].forEach((e, k) => { const q = oCubic(prog(t, 0.45 + k * 0.12, 0.4)); fx(e, q, 0, `translateX(${((1 - q) * -40).toFixed(1)}px)`); });
+    const h = spring(t - 0.6, 0.7, 12); fx(CV.querySelector(".hk"), clamp(h * 1.5), 0, `translateY(${((1 - h) * 60).toFixed(1)}px)`);
+  }
+  // ---- spread (turns away in the outro)
+  turn(SP, prog(t, I + D, 0.7));
+  if (SP.style.display !== "none") {
+    const hIn = ioQuint(prog(r, hero[0], 0.5)), hOut = ioQuint(prog(r, hero[1], 0.5)), H = t >= I && t < I + D ? hIn * (1 - hOut) : 0;
+    const g = [60, 290, 620, 1102].map((v, k) => lerp(v, [0, 0, 1080, 1920][k], H));
+    ED.style.left = g[0] + "px"; ED.style.top = g[1] + "px"; ED.style.width = g[2] + "px"; ED.style.height = g[3] + "px";
+    ED.style.zIndex = 5; ED.style.boxShadow = `0 ${(30 * H).toFixed(0)}px ${(80 * H).toFixed(0)}px rgba(0,0,0,${(.5 * H).toFixed(2)})`;
+    jobs.push(setVideo(EDI, "ed", r));
+    STRP.style.transform = `translateX(${(H * 380).toFixed(1)}px)`; MK.style.transform = STRP.style.transform;
+    // film strip: frame k holds raw at k*STEP; the one under the marker plays live
+    // the strip advances like a film gate: holds a frame under the marker, then pulls down to the next
+    const ph = r / STEP, ip = Math.floor(ph), off = ip + ioCubic(clamp((ph - ip - 0.72) / 0.28)), base = ip - 2;
+    FRS.forEach(([d, im, e], j) => {
+      const k = base + j, tk = k * STEP, y = MKY - FH / 2 + (k - off) * FG - 290;
+      const live = k === Math.round(off);
+      d.style.top = y.toFixed(1) + "px"; e.style.top = (y + 20).toFixed(1) + "px";
+      d.style.display = e.style.display = k < 0 || tk > D ? "none" : "block";
+      e.textContent = `VIBE 400  ▸${String(k + 1).padStart(2, "0")}A  ${String(Math.floor(tk / 60)).padStart(2, "0")}:${String(Math.floor(tk % 60)).padStart(2, "0")}`;
+      d.style.filter = live ? "none" : "brightness(.82)";
+      if (k >= 0 && tk <= D) jobs.push(setVideo(im, "raw", live ? r : tk));
+    });
+    const mk = MK.querySelector("path"), md = ioCubic(prog(t, I - 0.1, 0.6));
+    mk.style.strokeDashoffset = (1 - md).toFixed(3); MK.querySelector(".lv").style.opacity = clamp((t - I - 0.4) / 0.2) * (Math.floor(t * 1.6) % 2 ? 1 : .75);
+    // pull quote = the line being said
+    const line = words.filter(w => w.t <= r + 0.02 && w.t > r - 1.8).slice(-6).map(w => w.text).join(" ");
+    const pq = SP.querySelector(".pq"); pq.innerHTML = t >= I && line ? `<span style="color:${AC}">“</span>${line}` : `<span style="color:${AC}">“</span>${X.pull || "…"}`;
+    pq.style.opacity = 1 - H;
+    SP.querySelector(".fo").textContent = `p. ${24 + Math.floor(r / 4)} — ${String(Math.floor(r / 60)).padStart(2, "0")}:${String(Math.floor(r % 60)).padStart(2, "0")}`;
+    [".hd", ".rl", ".fig", ".fig2"].forEach(s => SP.querySelector(s).style.opacity = 1 - H);
+    // beat ticks: the accent rule pulses on the style's big moments
+    let bp = 0; (C.beats || []).forEach(b => { const d = r - b; if (d >= 0 && d < 0.35) bp = Math.max(bp, 1 - d / 0.35); });
+    SP.querySelector(".rl").style.background = bp > 0 ? AC : INK; SP.querySelector(".rl").style.height = (2 + 4 * bp).toFixed(1) + "px";
+  }
+  // ---- back cover
+  const o = t - (I + D + 0.25);
+  const bk = BACK.querySelector(".bk"); const ob = spring(o, 0.7, 11);
+  fx(bk, clamp(o / 0.3), 0, `translateY(${((1 - ob) * 50).toFixed(1)}px)`);
+  [...BACK.querySelectorAll(".ct > div")].forEach((e, k) => { const q = oCubic(prog(o, 0.4 + k * 0.07, 0.4)); fx(e, q, 0, `translateY(${((1 - q) * 14).toFixed(1)}px)`); });
+  await Promise.all(jobs);
+  await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+};
+</script></body></html>

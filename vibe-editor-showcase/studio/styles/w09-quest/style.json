@@ -1,0 +1,34 @@
+{
+  "name": "Game UI Quest",
+  "job": "woman",
+  "cuts": "hard",
+  "tail": 2.0,
+  "focus": [540, 800],
+  "camera": [[0, 1.0], ["SOCIETY-0.03", 1.0], ["SOCIETY", 1.05], ["FILMING-0.03", 1.05], ["FILMING", 1.0], ["NOEDITS-0.03", 1.0], ["NOEDITS", 1.08],
+             [8.7, 1.08], [8.73, 1.0], ["CLAUDE-0.03", 1.0], ["CLAUDE", 1.06], [11.6, 1.06], [11.63, 1.0], [13.73, 1.02], [13.79, 1.0],
+             ["TYPE-0.03", 1.0], ["TYPE", 1.06], [18.61, 1.06], [18.67, 1.0], ["VE-0.03", 1.0], ["VE", 1.1], ["PLUGIN", 1.05],
+             ["BEFORE-0.03", 1.05], ["BEFORE", 1.0], ["AFTER-0.03", 1.0], ["AFTER", 1.06], ["T", 1.06]],
+  "beats": ["FILMING", "NOEDITS", "CLAUDE", "CAPS", "COLOR", "VE", "PLUGIN", "AFTER"],
+  "music": {"prompt": "Instrumental upbeat 8-bit chiptune adventure theme, bright square-wave lead melody, bubbly arpeggios, punchy noise-channel drums, bouncy triangle bass, 140 bpm, cheerful retro video game overworld energy, starts immediately at full energy, no vocals, no intro silence", "db": -22, "duck": 0.5},
+  "sfx": {
+    "coin": {"prompt": "single retro 8-bit video game coin pickup sound, two quick bright square-wave notes, short, clean", "dur": 0.5, "influence": 0.8},
+    "powerup": {"prompt": "retro 8-bit video game power-up sound, fast rising square-wave arpeggio, short, clean", "dur": 0.9, "influence": 0.8},
+    "select": {"prompt": "single retro 8-bit menu select blip, short square-wave beep, video game menu cursor, clean", "dur": 0.5, "influence": 0.8},
+    "levelup": {"prompt": "retro 8-bit video game level up fanfare jingle, triumphant short square-wave melody, about 1.5 seconds, clean, no drums", "dur": 1.6, "influence": 0.7},
+    "achieve": {"prompt": "retro chiptune achievement unlocked jingle, short sparkly three-note square-wave chime with a shimmer, clean", "dur": 1.0, "influence": 0.7},
+    "warp": {"prompt": "retro 8-bit video game screen transition warp sound, quick descending then rising square-wave sweep, short", "dur": 0.6, "influence": 0.7}
+  },
+  "room": 0.3, "wet": 0.05,
+  "compare": {
+    "template": "c01", "I": 2.3, "O": 2.8,
+    "texts": {"hook_small": "QUEST: EDIT A REEL WITHOUT EDITING",
+              "hook_big": "<span style=\"font-size:.48em;line-height:1.3;text-shadow:0 8px 0 #FF4D6D\">LEVEL UP</span>",
+              "left": "LV 1 · RAW", "right": "LV 2 · EDITED",
+              "prompt": "captions, b-roll, zooms, music, color. go!",
+              "cta_title": "<span style=\"font-size:.4em;line-height:1.5;text-shadow:0 8px 0 #FF4D6D\">VIBE EDITOR</span>",
+              "cta_sub": "a plugin for Claude", "cta_tag": "press start · edit by chatting"},
+    "palette": {"bg": "#100F2E", "fg": "#ffffff", "accent": "#FFD23F", "accent2": "#FF4D6D",
+                "display": "PressStart2P-Regular", "body": "VT323-Regular"},
+    "opts": {"hero": [19.13, 22.52]}
+  }
+}

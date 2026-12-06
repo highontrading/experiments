@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- W09 Game UI Quest: her walk is played like a retro RPG. Her lines type into a JRPG dialogue box, a HUD (level, XP
+bar, hearts, coins) runs the whole reel, and every line is a game event: NEW QUEST banner, area title, ITEM GET (phone),
+ACHIEVEMENT UNLOCKED (no edits needed), a trade menu giving the raw clip to Claude, the quest log, inventory slots
+filling (captions, b-rolls, zooms, music, color), LEVEL UP into the new skill "Vibe Editor", save files Before / After.
+PressStart2P + VT323, pixel sprites, notched pixel windows, stepped 12 fps sprite motion, pixel-dissolve cuts. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --gold: #FFD23F; --red: #FF4D6D; --grn: #3EE07A; --cy: #4DD8FF; --nv: #1A1A5E; }
+  .abs { position: absolute; }
+  .P { font-family: "PressStart2P-Regular"; } .V { font-family: "VT323-Regular"; }
+  .win { position: absolute; background: linear-gradient(180deg, #2B2B8C 0%, #191960 100%);
+         box-shadow: inset 0 0 0 6px #fff, inset 0 0 0 12px #0b0b2a, 0 12px 0 rgba(0,0,0,.35);
+         clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)); }
+  .sh { text-shadow: 4px 4px 0 #0b0b2a; }
+  .outl { text-shadow: 4px 0 0 #0b0b2a, -4px 0 0 #0b0b2a, 0 4px 0 #0b0b2a, 0 -4px 0 #0b0b2a, 4px 4px 0 #0b0b2a, -4px 4px 0 #0b0b2a, 4px -4px 0 #0b0b2a, -4px -4px 0 #0b0b2a, 0 10px 0 #0b0b2a; }
+  .hud { position: absolute; left: 60px; top: 136px; width: 890px; height: 96px; display: flex; align-items: center; gap: 22px; padding: 0 26px; }
+  .xp { position: relative; width: 300px; height: 30px; background: #0b0b2a; box-shadow: 0 0 0 4px #fff; }
+  .xp i { position: absolute; left: 0; top: 0; bottom: 0; background: repeating-linear-gradient(90deg, #3EE07A 0 18px, #2fbf62 18px 24px); display: block; }
+  .dlg { position: absolute; left: 60px; top: 1268px; width: 960px; height: 164px; padding: 46px 48px 0 48px; }
+  .dlg .tx { font-family: "VT323-Regular"; font-size: 70px; line-height: 0.95; color: #fff; letter-spacing: 1px; white-space: pre-wrap; }
+  .dlg .tx b { color: var(--gold); font-weight: 400; }
+  .nmt { position: absolute; left: 92px; top: 1226px; height: 58px; padding: 0 24px; display: flex; align-items: center; font-family: "PressStart2P-Regular"; font-size: 24px; color: var(--gold); }
+  .slot { position: absolute; width: 132px; height: 132px; background: #0d0d36; box-shadow: inset 0 0 0 5px #6b6bd8, inset 0 0 0 9px #0b0b2a; display: flex; align-items: center; justify-content: center; }
+  .px { image-rendering: pixelated; shape-rendering: crispEdges; display: block; }
+  span.it, span.cl, span.ic, span.lk, span.cn { display: inline-block; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["400 40px PressStart2P-Regular", "400 60px VT323-Regular"];
+const GOLD = "#FFD23F", RED = "#FF4D6D", GRN = "#3EE07A", CY = "#4DD8FF", INK = "#0b0b2a";
+const tEnd = M.LAST + 0.05, CUTT = S.cuts;
+STYLE.videoFx = () => ({ filter: "contrast(1.05) saturate(1.1) brightness(1.02)" });
+const Q = (t, fps = 12) => Math.floor(t * fps) / fps;              // stepped sprite time
+const snap = (v, g = 6) => Math.round(v / g) * g;                   // pixel-grid positions
+const step = (p, n = 4) => Math.floor(clamp(p) * n) / n;            // stepped 0..1
+
+// ---------------------------------------------------------------- pixel sprites: rows of chars -> SVG rects
+const PAL = { K: INK, W: "#ffffff", G: GOLD, g: "#E0A21A", R: RED, r: "#B8264A", Y: "#FFF3A0", B: CY, b: "#2A8FD8", N: "#1A1A5E", O: "#D97757", o: "#A8502F",
+              E: GRN, e: "#22A957", S: "#9AA0C8", s: "#5D6290", P: "#C77DFF", p: "#8A3FD1", L: "#FFB3C6" };
+function spr(rows, sz) {
+  const h = rows.length, w = rows[0].length;
+  let r = ""; rows.forEach((row, y) => [...row].forEach((c, x) => { if (c !== "." && PAL[c]) r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`; }));
+  return `<svg class="px" width="${w * sz}" height="${h * sz}" viewBox="0 0 ${w} ${h}">${r}</svg>`;
+}
+const SP = {
+  heart: [".KK.KK.", "KRRKRRK", "KRWRRRK", "KRRRRRK", ".KRRRK.", "..KRK..", "...K..."],
+  coin: ["..KKKK..", ".KGGGGK.", "KGYGGgGK", "KGYGGgGK", "KGYGGgGK", "KGGGGgGK", ".KGGGgK.", "..KKKK.."],
+  phone: [".KKKKKK.", "KSSSSSSK", "KSBBBBSK", "KSBbBBSK", "KSBBBbSK", "KSBBBBSK", "KSBBBBSK", "KSBbBBSK", "KSBBBBSK", "KSSSSSSK", "KSSKKSSK", ".KKKKKK."],
+  trophy: ["KKKKKKKKKK", "KGGYGGGGgK", "GKGYGGGgKG", "GKGYGGGgKG", ".KGYGGGgK.", "..KGGGgK..", "...KGgK...", "....Kg....", "...KGGK...", "..KKKKKK.."],
+  claude: ["....O....", ".O..O..O.", "..O.O.O..", "...OOO...", "OOOOOOOOO", "...OOO...", "..O.O.O..", ".O..O..O.", "....O...."],
+  clip: ["KKKKKKKKKKKK", "KWKWKWKWKWKK", "KSSSSSSSSSSK", "KSBBBBBBBBSK", "KSBBEEBBBBSK", "KSBEEEEBBBSK", "KSEEEEEEBBSK", "KSSSSSSSSSSK", "KWKWKWKWKWKK", "KKKKKKKKKKKK"],
+  caps: ["KKKKKKKKKKKK", "KNNNNNNNNNNK", "KNWWWNNWWWNK", "KNWNNNNWNNNK", "KNWNNNNWNNNK", "KNWWWNNWWWNK", "KNNNNNNNNNNK", "KKKKKKKKKKKK"],
+  broll: ["KKKKKKKKKKKK", "KBBBBBBBBYBK", "KBBBBBBBBBBK", "KBBBBEBBBBBK", "KBBBEEEBBEBK", "KBBEEEEEEEEK", "KEEEEEEEEEEK", "KKKKKKKKKKKK"],
+  zoom: ["..KKKK....", ".KWWWWK...", "KWWBBWWK..", "KWBBBBWK..", "KWBBBBWK..", "KWWBBWWK..", ".KWWWWKK..", "..KKKKSSK.", "......KSSK", ".......KK."],
+  music: ["....KKKKKK", "....KPPPPK", "....KPKKKK", "....KK..PK", "....KK..PK", "....KK..PK", ".KKKKK.KKK", "KPPPPKKPPK", "KPPPPKKPPK", ".KKKK..KK."],
+  color: ["..KKKKKK..", ".KRRRGGGK.", "KRRRRGGGGK", "KRRKRGGKGK", "KBBBBEEEEK", "KBBBKEEEEK", ".KBBBEEEK.", "..KKKKKK.."],
+  star: ["..W..", "..W..", "WWYWW", "..W..", "..W.."],
+  sword: [".........KK", "........KWK", ".......KWK.", "......KWK..", ".K...KWK...", ".KK.KWK....", "..KKWK.....", "..KGK......", ".KGKKK.....", "KGK........", "KK........."],
+  ve: ["KKKKKKKKKK", "KPPPPPPPPK", "KPWPPPPPYK", "KPWWPPPPPK", "KPWWWPPPPK", "KPWWWWPPPK", "KPWWWPPPPK", "KPWWPPPPPK", "KPWPPPPPPK", "KKKKKKKKKK"],
+  lock: ["..KKKK..", ".KSSSSK.", ".KS..SK.", "KKKKKKKK", "KGGGGGGK", "KGGKKGGK", "KGGKKGGK", "KKKKKKKK"],
+};
+const MK = (h, layer = IF) => layer.appendChild($(h));
+// stepped pop: 0 -> 1.15 -> 1 in hard steps, like an old sprite scaler
+const popS = (s) => s <= 0 ? 0 : s < 0.05 ? 0.5 : s < 0.1 ? 1.15 : s < 0.15 ? 0.95 : 1;
+function sparks(ctx, x, y, s, seed, n = 12, R = 160, col = GOLD) {
+  if (s < 0 || s > 0.6) return;
+  const r = rng(seed), p = Q(s, 15) / 0.6;
+  for (let i = 0; i < n; i++) {
+    const a = r() * Math.PI * 2, d = (40 + R * r()) * oCubic(p), sz = snap(14 * (1 - p) + 6, 6);
+    ctx.fillStyle = i % 3 ? col : "#fff"; ctx.globalAlpha = 1 - p * 0.8;
+    ctx.fillRect(snap(x + Math.cos(a) * d, 6), snap(y + Math.sin(a) * d, 6), sz, sz);
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ---------------------------------------------------------------- HUD: level, XP, hearts, coins (whole reel)
+const XPEV = [[M.FILMING, 10], [M.NOEDITS + 0.1, 20], [M.CLAUDE + 0.3, 25], [M.WANT + 0.05, 15], [M.CAPS, 5], [M.BROLL, 5], [M.ZOOMS, 5], [M.MUSIC, 5], [M.COLOR, 5], [M.TYPE, 5]];
+const COINS = [[M.FILMING, 10], [M.NOEDITS + 0.1, 50], [M.CLAUDE + 0.3, 100], [M.CAPS, 20], [M.BROLL, 20], [M.ZOOMS, 20], [M.MUSIC, 20], [M.COLOR, 20], [M.VE, 500]];
+const HUD = MK(`<div class="hud win"><div class="P lv" style="font-size:26px;color:${GOLD};white-space:nowrap;flex:none">LV 1</div><div class="xp"><i></i></div>
+  <div class="P xpn" style="font-size:18px;color:#fff;width:100px;white-space:nowrap;flex:none">0XP</div><div class="hrt" style="display:flex;gap:6px">${spr(SP.heart, 6).repeat(3)}</div>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:12px"><span class="cn">${spr(SP.coin, 5)}</span><span class="P cc" style="font-size:24px;color:#fff">000</span></div></div>`);
+UPD.push((t) => {
+  if (!vis(HUD, t < tEnd + 0.1, "flex")) return;
+  const a = t < 0.3 ? step(t / 0.3, 3) : 1;
+  HUD.style.transform = `translateY(${snap((1 - a) * -120)}px)`; HUD.style.opacity = (1 - prog(t, tEnd - 0.1, 0.15)).toFixed(2);
+  // xp fills with each event; LEVEL UP at VE resets the bar
+  let xp = 0; for (const [tt, v] of XPEV) xp += v * step(clamp((t - tt) / 0.3), 6);
+  const lvUp = t > M.VE - 0.05;
+  const fillP = lvUp ? clamp((t - M.VE - 0.6) / 1.2) * 0.25 : clamp(xp / 100);
+  HUD.querySelector(".xp i").style.width = (snap(300 * (lvUp && t < M.VE + 0.6 ? 1 : fillP), 6)) + "px";
+  HUD.querySelector(".lv").textContent = lvUp ? "LV 2" : "LV 1";
+  HUD.querySelector(".lv").style.color = lvUp && Math.floor((t - M.VE) * 8) % 2 && t < M.VE + 1 ? "#fff" : GOLD;
+  HUD.querySelector(".xpn").textContent = (lvUp ? Math.round(100 * fillP) : Math.round(xp)) + "XP";
+  let c = 0; for (const [tt, v] of COINS) c += v * step(clamp((t - tt) / 0.35), 7);
+  HUD.querySelector(".cc").textContent = String(Math.round(c)).padStart(3, "0");
+  const lastC = COINS.filter(([tt]) => tt <= t).pop(), cs = lastC ? t - lastC[0] : 9;
+  HUD.querySelector(".cn").style.transform = `translateY(${cs < 0.25 ? -snap(Math.sin(cs / 0.25 * Math.PI) * 18, 6) : 0}px)`;
+  // hearts bob in sync with the music grid
+  [...HUD.querySelectorAll(".hrt svg")].forEach((h, k) => h.style.transform = `translateY(${(Math.floor(t * 2.33 + k * 0.33) % 2) * -4}px)`);
+});
+
+// ---------------------------------------------------------------- dialogue box captions (typed letter by letter)
+const NMT = MK(`<div class="nmt win">YOU</div>`);
+const DLG = MK(`<div class="dlg win"><div class="tx"></div><div class="abs arr" style="right:40px;bottom:22px">${spr(["KKKKKKK", ".KWWWK.", "..KWK..", "...K..."], 7)}</div></div>`);
+const GOLDW = new Set([9, 16, 18, 20, 28, 31, 36, 37, 38, 39, 40, 43, 52, 56, 60, 65]);
+const CH = chunks({ maxWords: 5, maxChars: 27, gap: 0.35 });
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.05 <= t) k = i;
+  const on = k >= 0 && t < tEnd - 0.05;
+  vis(NMT, on, "flex");
+  if (!vis(DLG, on)) return;
+  const c = CH[k], a = t < 0.45 ? step((t - 0.15) / 0.3, 3) : 1;
+  DLG.style.transform = NMT.style.transform = `translateY(${snap((1 - a) * 300)}px)`;
+  // reveal letters: each word's letters type out over its spoken duration
+  let html = "";
+  c.words.forEach((w, j) => {
+    const txt = w.text, dur = Math.max(0.08, Math.min(0.35, w.e - w.t));
+    const n = Math.floor(clamp((t - w.t + 0.05) / dur) * txt.length);
+    const part = txt.slice(0, n);
+    html += (j ? (n > 0 ? " " : "") : "") + (GOLDW.has(w.i) ? `<b>${part}</b>` : part);
+  });
+  DLG.querySelector(".tx").innerHTML = html;
+  const done = t > c.e + 0.05;
+  DLG.querySelector(".arr").style.visibility = done && Math.floor(t * 4) % 2 === 0 ? "visible" : "hidden";
+});
+
+// ---------------------------------------------------------------- hook: NEW QUEST
+const NQ = MK(`<div class="win" style="left:90px;top:262px;width:900px;height:300px;text-align:center">
+  <div class="P sh" style="font-size:26px;color:${GOLD};margin-top:44px">! NEW QUEST !</div>
+  <div class="P sh qt" style="font-size:42px;line-height:1.5;color:#fff;margin-top:24px"></div>
+  <div class="V" style="font-size:44px;color:${CY};margin-top:12px">REWARD: 1 FINISHED REEL</div></div>`);
+UPD.push((t) => {
+  const t1 = M.EVENING - 0.05;
+  if (!vis(NQ, t < t1 + 0.2)) return;
+  const a = step((t - 0.05) / 0.2, 4), o = step(prog(t, t1, 0.2), 4);
+  NQ.style.transform = `scaleY(${(a * (1 - o)).toFixed(2)})`;
+  const str = "EDIT A REEL\nWITHOUT EDITING", n = Math.floor(clamp((t - 0.3) / 0.8) * str.length);
+  NQ.querySelector(".qt").innerHTML = str.slice(0, n).replace("\n", "<br>") + (n < str.length && Math.floor(t * 8) % 2 ? "_" : "");
+  NQ.children[2].style.visibility = t > 1.15 ? "visible" : "hidden";
+  NQ.children[0].style.color = Math.floor(t * 6) % 2 ? GOLD : "#fff";
+});
+
+// ---------------------------------------------------------------- area title: MY SOCIETY
+const AR = MK(`<div class="abs" style="left:0;top:300px;width:1080px;text-align:center">
+  <div class="V outl" style="font-size:58px;color:#fff;letter-spacing:6px">— EVENING WALK —</div>
+  <div class="P outl at" style="font-size:72px;color:${GOLD};margin-top:22px;letter-spacing:2px"></div>
+  <div class="P outl" style="font-size:22px;color:${CY};margin-top:30px">AREA 1-1</div></div>`);
+UPD.push((t) => {
+  const t0 = M.EVENING - 0.05, t1 = M.FILMING - 0.12;
+  if (!vis(AR, t > t0 && t < t1)) return;
+  const str = "MY SOCIETY", n = Math.floor(clamp((t - M.SOCIETY + 0.15) / 0.4) * str.length);
+  AR.querySelector(".at").textContent = str.slice(0, n) || " ";
+  AR.children[0].style.opacity = step((t - t0) / 0.2, 3); AR.children[2].style.opacity = t > M.SOCIETY + 0.4 ? 1 : 0;
+  AR.style.opacity = t > t1 - 0.12 ? (Math.floor(t * 20) % 2 ? 0.3 : 1) : 1;
+});
+
+// ---------------------------------------------------------------- ITEM GET: phone camera (+ stats: totally raw)
+const IG = MK(`<div class="win" style="left:90px;top:262px;width:900px;height:300px">
+  <div class="abs ph" style="left:56px;top:62px;width:170px;height:176px;display:flex;align-items:center;justify-content:center;background:#0d0d36;box-shadow:inset 0 0 0 5px ${GOLD}">${spr(SP.phone, 12)}</div>
+  <div class="abs P sh" style="left:262px;top:58px;font-size:24px;color:${GOLD}">ITEM GET!</div>
+  <div class="abs P sh" style="left:262px;top:106px;font-size:34px;color:#fff">PHONE CAMERA</div>
+  <div class="abs V s1" style="left:262px;top:160px;font-size:46px;color:${CY}">QUALITY: <span style="color:${RED}">TOTALLY RAW</span></div>
+  <div class="abs V s2" style="left:262px;top:204px;font-size:46px;color:${CY}">EDITS: <span style="color:#fff">0</span></div></div>`);
+UPD.push((t) => {
+  const t0 = M.FILMING - 0.1, t1 = M.NOEDITS - 0.12;
+  if (!vis(IG, t > t0 && t < t1 + 0.15)) return;
+  IG.style.transform = `scaleY(${(step((t - t0) / 0.15, 3) * (1 - step(prog(t, t1, 0.15), 3))).toFixed(2)})`;
+  const ph = IG.querySelector(".ph svg"), s = t - t0;
+  ph.style.transform = `translateY(${s < 0.6 ? -snap(Math.abs(Math.sin(Q(s) * 9)) * 24 * (1 - s / 0.6), 6) : 0}px)`;
+  IG.querySelector(".s1").style.visibility = t > M.RAW - 0.05 ? "visible" : "hidden";
+  IG.querySelector(".s2").style.visibility = t > M.RAW + 0.25 ? "visible" : "hidden";
+  sparks(cf, 230, 410, t - t0, 4, 12, 130);
+});
+
+// ---------------------------------------------------------------- ACHIEVEMENT UNLOCKED: No edits needed
+const ACH = MK(`<div class="win" style="left:90px;top:282px;width:900px;height:200px;display:flex;align-items:center;gap:34px;padding:0 44px">
+  <div style="width:126px;height:126px;background:#0d0d36;box-shadow:inset 0 0 0 5px ${GOLD};display:flex;align-items:center;justify-content:center;flex:none">${spr(SP.trophy, 10)}</div>
+  <div><div class="P sh" style="font-size:22px;color:${GOLD}">ACHIEVEMENT UNLOCKED</div><div class="P sh" style="font-size:34px;color:#fff;margin-top:18px">No edits needed</div>
+  <div class="V" style="font-size:42px;color:${GRN};margin-top:8px">+20 XP · +50 COINS</div></div></div>`);
+UPD.push((t) => {
+  const t0 = M.NOEDITS - 0.06, t1 = 8.6;
+  if (!vis(ACH, t > t0 && t < t1 + 0.2, "flex")) return;
+  const s = t - t0, x = s < 0.3 ? snap((1 - step(s / 0.3, 5)) * -1000, 6) : 0;
+  const o = prog(t, t1, 0.2);
+  ACH.style.transform = `translateX(${x + snap(o * 1100, 6)}px)`;
+  ACH.querySelector("svg").style.transform = `rotate(${s > 0.3 && s < 0.9 ? (Math.floor(s * 12) % 2 ? -8 : 8) : 0}deg)`;
+  // shine sweep
+  const sw = (s - 0.35) / 0.4;
+  if (sw > 0 && sw < 1) { cf.fillStyle = "rgba(255,255,255,.35)"; const sx = snap(90 + 900 * sw, 6); cf.fillRect(sx, 288, 24, 188); cf.fillRect(sx + 36, 288, 12, 188); }
+  sparks(cf, 216, 382, s - 0.25, 9, 14, 140);
+});
+
+// ---------------------------------------------------------------- TRADE: give RAW CLIP to CLAUDE?  > YES  NO
+const TR = MK(`<div class="win" style="left:90px;top:262px;width:900px;height:320px">
+  <div class="abs" style="left:54px;top:50px;width:150px;height:150px;background:#0d0d36;box-shadow:inset 0 0 0 5px #6b6bd8;display:flex;align-items:center;justify-content:center"><span class="it">${spr(SP.clip, 9)}</span></div>
+  <div class="abs V" style="left:56px;top:206px;width:150px;text-align:center;font-size:36px;color:#fff">RAW CLIP</div>
+  <div class="abs P ar" style="left:262px;top:110px;font-size:40px;color:${GOLD}">&gt;&gt;</div>
+  <div class="abs" style="left:384px;top:50px;width:150px;height:150px;background:#0d0d36;box-shadow:inset 0 0 0 5px ${GOLD};display:flex;align-items:center;justify-content:center"><span class="cl">${spr(SP.claude, 14)}</span></div>
+  <div class="abs V" style="left:384px;top:206px;width:150px;text-align:center;font-size:36px;color:${GOLD}">CLAUDE</div>
+  <div class="abs P sh q" style="left:576px;top:56px;width:300px;font-size:22px;line-height:1.7;color:#fff">GIVE RAW CLIP TO CLAUDE?</div>
+  <div class="abs P sh" style="left:576px;top:210px;font-size:24px;color:#fff;white-space:nowrap"><span class="cy">&#9654;</span>YES&nbsp;&nbsp;&nbsp;&nbsp;NO</div></div>`);
+UPD.push((t) => {
+  const t0 = 8.72, t1 = M.DESCRIBE - 0.25;
+  if (!vis(TR, t > t0 && t < t1 + 0.15)) return;
+  TR.style.transform = `scaleY(${(step((t - t0) / 0.15, 3) * (1 - step(prog(t, t1, 0.15), 3))).toFixed(2)})`;
+  const sel = M.CLAUDE + 0.3, give = clamp((t - sel - 0.05) / 0.45);
+  TR.querySelector(".cy").style.visibility = t < sel ? (Math.floor(t * 4) % 2 ? "visible" : "hidden") : "visible";
+  TR.querySelector(".cy").style.color = t > sel ? GOLD : "#fff";
+  // the clip sprite hops across into Claude's slot
+  const it = TR.querySelector(".it");
+  const gx = snap(330 * step(give, 6), 6), gy = -snap(Math.sin(step(give, 6) * Math.PI) * 70, 6);
+  it.style.transform = `translate(${gx}px, ${gy}px) scale(${give >= 1 ? 0 : 1})`;
+  TR.querySelector(".cl").style.transform = `scale(${t > sel + 0.5 && t < sel + 0.75 ? 1.25 : 1}) rotate(${Q(t, 8) * 90 % 360}deg)`;
+  TR.querySelector(".ar").style.transform = `translateX(${(Math.floor(t * 4) % 2) * 12}px)`;
+  TR.querySelector(".q").innerHTML = t > sel + 0.5 ? `<span style="color:${GRN}">CLAUDE GOT<br>THE RAW CLIP!</span>` : (t > M.HAND - 0.1 ? "GIVE RAW CLIP TO CLAUDE?" : "TRADE WITH CLAUDE?");
+  sparks(cf, 549, 437, t - sel - 0.5, 21, 14, 140, "#D97757");
+});
+
+// ---------------------------------------------------------------- QUEST LOG
+const QL = MK(`<div class="win" style="left:90px;top:262px;width:900px;height:324px;padding:44px 50px">
+  <div class="P sh" style="font-size:24px;color:${GOLD}">QUEST LOG</div>
+  ${["FILM THE WALK", "GIVE CLIP TO CLAUDE", "DESCRIBE THE EDIT"].map(s => `<div class="ob" style="display:flex;align-items:center;gap:22px;margin-top:26px">
+    <div class="bx" style="width:40px;height:40px;background:#0d0d36;box-shadow:inset 0 0 0 5px #fff;display:flex;align-items:center;justify-content:center"></div>
+    <div class="P sh" style="font-size:26px;color:#fff">${s}</div></div>`).join("")}</div>`);
+UPD.push((t) => {
+  const t0 = M.DESCRIBE - 0.22, t1 = CUTT[0] - 0.1;
+  if (!vis(QL, t > t0 && t < t1 + 0.1)) return;
+  QL.style.transform = `scaleY(${(step((t - t0) / 0.15, 3) * (1 - step(prog(t, t1, 0.1), 2))).toFixed(2)})`;
+  const done = [0, 0, M.WANT + 0.02];
+  [...QL.querySelectorAll(".ob")].forEach((o, k) => {
+    const d = t - done[k] - (k < 2 ? t0 + 0.2 + k * 0.15 : 0);
+    const on = k < 2 ? t > t0 + 0.2 + k * 0.15 : t > done[2];
+    o.querySelector(".bx").innerHTML = on ? spr(["......KK", ".....KEK", "K...KEK.", "KK.KEK..", "KEKEK...", ".KEK....", "..K....."], 5) : "";
+    o.querySelector(".bx").style.transform = `scale(${on && d < 0.15 ? 1.3 : 1})`;
+    o.lastElementChild.style.color = on ? "#8f93c9" : (k === 2 && Math.floor(t * 3) % 2 ? GOLD : "#fff");
+  });
+});
+
+// ---------------------------------------------------------------- INVENTORY: captions, b-rolls, zooms, music, color
+const INV = [["CAPTIONS", "CAPS", SP.caps], ["B-ROLLS", "BROLL", SP.broll], ["ZOOMS", "ZOOMS", SP.zoom], ["MUSIC", "MUSIC", SP.music], ["COLOR", "COLOR", SP.color]];
+const IV = MK(`<div class="win" style="left:90px;top:262px;width:900px;height:330px">
+  <div class="abs P sh" style="left:50px;top:44px;font-size:24px;color:${GOLD}">INVENTORY</div><div class="abs P sh cnt" style="right:50px;top:44px;font-size:22px;color:#fff"></div>
+  ${INV.map((x, k) => `<div class="slot" style="left:${50 + k * 164}px;top:100px"><span class="ic">${spr(x[2], 9)}</span></div>`).join("")}
+  <div class="abs P sh nm" style="left:50px;top:262px;font-size:26px;color:#fff"></div></div>`);
+UPD.push((t) => {
+  const t0 = CUTT[0] + 0.04, t1 = CUTT[1] - 0.08;
+  if (!vis(IV, t > t0 && t < t1 + 0.1)) return;
+  IV.style.transform = `scaleY(${(step((t - t0) / 0.15, 3) * (1 - step(prog(t, t1, 0.1), 2))).toFixed(2)})`;
+  let n = 0, cur = -1;
+  [...IV.querySelectorAll(".slot")].forEach((sl, k) => {
+    const d = t - M[INV[k][1]] + 0.03, on = d > 0; if (on) { n++; cur = k; }
+    const ic = sl.querySelector(".ic");
+    ic.style.transform = `scale(${popS(d)})`; ic.style.display = "block";
+    sl.style.boxShadow = on && d < 0.4 ? `inset 0 0 0 5px ${GOLD}, inset 0 0 0 9px #0b0b2a` : `inset 0 0 0 5px #6b6bd8, inset 0 0 0 9px #0b0b2a`;
+    sparks(cf, 90 + 50 + k * 164 + 66, 262 + 100 + 66, d, 40 + k, 8, 90);
+  });
+  IV.querySelector(".cnt").textContent = `${n}/5`;
+  const all = t > M.TYPE - 0.1;
+  IV.querySelector(".nm").innerHTML = all ? `<span style="color:${GRN}">ALL EQUIPPED!</span> <span style="color:${GOLD}">+500 XP</span>` : cur >= 0 ? `GOT: <span style="color:${GOLD}">${INV[cur][0]}</span>` : "&nbsp;";
+  if (all) {   // the whole bar of slots flashes on "I just type it"
+    const f = Math.floor((t - M.TYPE) * 10) % 2;
+    [...IV.querySelectorAll(".slot")].forEach(sl => sl.style.boxShadow = `inset 0 0 0 5px ${f ? GRN : GOLD}, inset 0 0 0 9px #0b0b2a`);
+  }
+});
+// +XP floater on "type it"
+const XPF = MK(`<div class="abs P outl" style="left:0;width:1080px;text-align:center;font-size:44px;color:${GRN}">+500 XP</div>`);
+UPD.push((t) => {
+  const s = t - M.TYPE;
+  if (!vis(XPF, false)) return;
+  XPF.style.top = snap(620 - 160 * oCubic(clamp(s / 0.9)), 6) + "px"; XPF.style.opacity = s > 0.6 ? (Math.floor(s * 20) % 2 ? 0 : 1) : 1;
+});
+
+// ---------------------------------------------------------------- LEVEL UP -> NEW SKILL: VIBE EDITOR, a plugin for Claude
+const LU = MK(`<div class="abs" style="left:0;top:270px;width:1080px;text-align:center"><div class="P outl lu" style="font-size:84px;color:${GOLD}">LEVEL UP!</div></div>`);
+const SK = MK(`<div class="win" style="left:90px;top:262px;width:900px;height:330px;text-align:center">
+  <div class="P sh" style="font-size:22px;color:${CY};margin-top:46px">NEW SKILL UNLOCKED</div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:28px;margin-top:30px">${spr(SP.ve, 9)}<div class="P sh" style="font-size:52px;color:${GOLD}">VIBE EDITOR</div></div>
+  <div class="V pl" style="font-size:58px;color:#fff;margin-top:22px">a plugin for <span style="color:#F0A07E">Claude</span></div></div>`);
+UPD.push((t) => {
+  const t0 = CUTT[1] + 0.05, tv = M.VE - 0.04, t1 = M.BEFORE - 0.35;
+  // LEVEL UP! letters bounce in, from the cut to "Vibe Editor"
+  if (vis(LU, t > t0 && t < tv + 0.1)) {
+    const el = LU.querySelector(".lu"), str = "LEVEL UP!";
+    el.innerHTML = [...str].map((ch, k) => { const s = t - t0 - k * 0.04; const y = s < 0 ? 999 : s < 0.08 ? -36 : s < 0.16 ? 8 : 0;
+      return `<span style="display:inline-block;transform:translateY(${y}px);visibility:${s < 0 ? "hidden" : "visible"}">${ch === " " ? "&nbsp;" : ch}</span>`; }).join("");
+    el.style.color = Math.floor(t * 10) % 2 ? GOLD : "#fff";
+    sparks(cf, 540, 320, t - t0 - 0.2, 77, 22, 360);
+  }
+  if (!vis(SK, t > tv && t < t1 + 0.15)) return;
+  SK.style.transform = `scaleY(${(step((t - tv) / 0.15, 3) * (1 - step(prog(t, t1, 0.15), 3))).toFixed(2)})`;
+  SK.querySelector(".pl").style.visibility = t > M.PLUGIN - 0.05 ? "visible" : "hidden";
+  SK.children[1].lastElementChild.style.textShadow = `4px 4px 0 #0b0b2a, 0 0 ${Math.floor(t * 6) % 2 ? 24 : 0}px rgba(255,210,63,.6)`;
+  sparks(cf, 540, 420, t - tv, 88, 18, 300);
+  sparks(cf, 540, 520, t - M.CL2, 89, 12, 220, "#D97757");
+});
+
+// ---------------------------------------------------------------- SAVE FILES: before (raw) / after
+const SV = MK(`<div class="win" style="left:90px;top:262px;width:900px;height:332px;padding:40px 50px">
+  <div class="P sh" style="font-size:24px;color:${GOLD}">SELECT FILE</div>
+  <div class="f1" style="display:flex;align-items:center;gap:26px;margin-top:26px"><span class="c1 P" style="font-size:30px;color:#fff">&#9654;</span>
+    <img src="${S.src}/00700.jpg" style="width:72px;height:96px;object-fit:cover;image-rendering:pixelated;box-shadow:0 0 0 4px #fff;filter:saturate(.6)">
+    <div><div class="P sh" style="font-size:28px;color:#fff">FILE 1 · BEFORE</div><div class="V" style="font-size:40px;color:${CY};margin-top:6px">raw clip · 0 edits</div></div></div>
+  <div class="f2" style="display:flex;align-items:center;gap:26px;margin-top:20px"><span class="c2 P" style="font-size:30px;color:#fff">&#9654;</span>
+    <div style="width:72px;height:96px;background:#0d0d36;box-shadow:0 0 0 4px ${GOLD};display:flex;align-items:center;justify-content:center"><span class="lk">${spr(SP.lock, 6)}</span></div>
+    <div><div class="P sh f2t" style="font-size:28px;color:${GOLD}">FILE 2 · AFTER</div><div class="V f2s" style="font-size:40px;color:${CY};margin-top:6px">locked · stick around</div></div></div></div>`);
+UPD.push((t) => {
+  const t0 = M.BEFORE - 0.3, t1 = tEnd - 0.08;
+  if (!vis(SV, t > t0 && t < t1 + 0.1)) return;
+  SV.style.transform = `scaleY(${(step((t - t0) / 0.15, 3) * (1 - step(prog(t, t1, 0.1), 2))).toFixed(2)})`;
+  const onAfter = t > M.AFTER - 0.04, blink = Math.floor(t * 4) % 2;
+  SV.querySelector(".c1").style.visibility = !onAfter ? (blink ? "visible" : "hidden") : "hidden";
+  SV.querySelector(".c2").style.visibility = onAfter ? "visible" : "hidden";
+  SV.querySelector(".f2").style.visibility = t > M.STICK - 0.1 ? "visible" : "hidden";
+  SV.querySelector(".lk").style.transform = `translateY(${onAfter ? -snap(30 * clamp((t - M.AFTER) / 0.2), 6) : 0}px)`;
+  SV.querySelector(".lk").style.opacity = onAfter ? 1 - step(clamp((t - M.AFTER) / 0.25), 3) : 1;
+  SV.querySelector(".f2s").textContent = onAfter ? "unlocked · loading..." : "locked · stick around";
+  sparks(cf, 210, 520, t - M.AFTER, 55, 12, 120);
+});
+
+// ---------------------------------------------------------------- pixel-dissolve on the hard cuts
+UPD.push((t) => {
+  for (const c of CUTT) {
+    const d = t - c; if (d < -0.14 || d > 0.14) continue;
+    const cov = 1 - Math.abs(d) / 0.14, r = rng(Math.round(c * 100));
+    cf.fillStyle = INK;
+    for (let y = 0; y < 1920; y += 120) for (let x = 0; x < 1080; x += 120) if (r() < cov * 1.05) cf.fillRect(x, y, 120, 120);
+  }
+});
+
+// ---------------------------------------------------------------- end card: QUEST COMPLETE
+const END = MK(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="abs dim" style="inset:0;background:rgba(14,13,46,.86)"></div><canvas class="abs st" width="1080" height="1920" style="left:0;top:0"></canvas>
+  <div class="abs" style="left:0;top:620px;width:1080px;text-align:center">
+    <div class="P qc" style="font-size:30px;color:${CY}">QUEST COMPLETE</div>
+    <div style="margin-top:56px;display:flex;justify-content:center">${spr(SP.ve, 16)}</div>
+    <div class="P t" style="font-size:78px;color:${GOLD};margin-top:60px;text-shadow:0 8px 0 ${RED}, 0 14px 0 #0b0b2a">VIBE EDITOR</div>
+    <div class="V s" style="font-size:72px;color:#fff;margin-top:30px">a plugin for <span style="color:#F0A07E">Claude</span></div>
+    <div class="P b" style="font-size:30px;color:#fff;margin-top:84px">PRESS START</div>
+    <div class="V" style="font-size:44px;color:#8f93c9;margin-top:22px">edit your reels by chatting</div></div></div>`, TOP);
+UPD.push((t) => {
+  if (!vis(END, t > tEnd)) return;
+  const s = t - tEnd, k = END.children[2].children;
+  // stepped iris: rows of pixels fill in
+  END.querySelector(".dim").style.clipPath = `inset(0 0 ${snap((1 - step(s / 0.3, 8)) * 1920, 6)}px 0)`;
+  const sc = END.querySelector(".st").getContext("2d"); sc.clearRect(0, 0, 1080, 1920);
+  const r = rng(5);
+  for (let i = 0; i < 46; i++) { const x = snap(r() * 1080, 6), y = snap(r() * 1920, 6), ph = r() * 6;
+    if (Math.floor(t * 6 + ph) % 3 === 0) continue; const z = r() < 0.3 ? 12 : 6;
+    sc.fillStyle = r() < 0.5 ? "#fff" : GOLD; sc.globalAlpha = clamp(s / 0.4); sc.fillRect(x, y, z, z); }
+  const show = (el, d) => { el.style.visibility = s > d ? "visible" : "hidden"; };
+  show(k[0], 0.2); show(k[1], 0.3); show(k[2], 0.45); show(k[3], 0.65); show(k[5], 1.0);
+  k[1].style.transform = `scale(${popS(s - 0.3)})`; k[2].style.transform = `scale(${popS(s - 0.45)})`;
+  k[4].style.visibility = s > 0.9 && Math.floor(s * 2.5) % 2 === 0 ? "visible" : "hidden";
+});
+</script>
+</body></html>

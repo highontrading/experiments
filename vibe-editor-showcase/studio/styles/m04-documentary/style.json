@@ -1,0 +1,32 @@
+{
+  "name": "Cinematic Documentary",
+  "job": "man",
+  "cuts": "soft",
+  "tail": 2.4,
+  "focus": [540, 820],
+  "camera": [[0, 1.0], [7.95, 1.075], [8.32, 1.02], [12.72, 1.08], [13.1, 1.03], [18.02, 1.085], [18.4, 1.02],
+             [21.55, 1.07], [21.85, 1.03], ["T", 1.1]],
+  "beats": ["NOED", "NOTL", "CUTS", "COLOR", "ALL", "VE", "PLUGIN", "WATCH"],
+  "music": {"prompt": "Instrumental emotive cinematic documentary score: solo felt piano melody over warm sustained string ensemble (cellos and violins), gentle swelling dynamics, hopeful and reflective, 72 bpm, like a modern nature or biography documentary, starts immediately with piano, no percussion, no vocals", "db": -19, "duck": 0.5},
+  "sfx": {
+    "boom": {"prompt": "single deep low cinematic sub boom, soft attack, long warm tail, documentary trailer, no music", "dur": 2.0, "influence": 0.7},
+    "riser": {"prompt": "soft airy cinematic riser swelling up, reversed cymbal and strings, gentle, 1.5 seconds, ends cleanly", "dur": 1.6, "influence": 0.6},
+    "projector": {"prompt": "vintage 16mm film projector running, steady mechanical clatter of film through the gate, close, dry", "dur": 3.0, "influence": 0.6},
+    "reel": {"prompt": "single film reel being loaded, mechanical click and short whirr, close, dry", "dur": 0.8, "influence": 0.7},
+    "type": {"prompt": "single old manual typewriter key strike, close, dry, crisp", "dur": 0.5, "influence": 0.7},
+    "air": {"prompt": "very soft short airy swish, like silk moving, gentle, for an elegant title appearing", "dur": 0.7, "influence": 0.6}
+  },
+  "room": 0.8, "wet": 0.12,
+  "compare": {
+    "template": "c04", "I": 2.4, "O": 2.8,
+    "texts": {"hook_small": "Same walk. Same phone.", "hook_big": "One sentence apart.", "kicker": "A FILM IN TWO CUTS",
+              "left_user": "raw.footage", "right_user": "vibe.editor", "left_cap": "okay so i'm just walking around…",
+              "right_cap": "Shot on a phone. Cut by a conversation.", "audio_left": "Original audio", "audio_right": "Emotive piano · Original score",
+              "left_tag": "BEFORE", "right_tag": "AFTER",
+              "cta_title": "Vibe Editor", "cta_sub": "a plugin for Claude", "cta_tag": "edit by chatting"},
+    "palette": {"bg": "#0b0a08", "bg2": "#1d1810", "fg": "#f4ead2", "accent": "#e3c27a", "accent2": "#b5482f",
+                "display": "Fraunces", "display_style": "italic", "display_weight": 300, "body": "Inter", "body_weight": 500,
+                "ui": "Inter"},
+    "opts": {"likes_raw": 14, "likes_ed": 48200, "comments_raw": 0, "comments_ed": 1312, "tilt": 18, "grain": true}
+  }
+}

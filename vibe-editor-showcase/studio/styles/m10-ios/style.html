@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- M10 iOS UI Story: the reel is told through a phone's own interface. His lines are iMessage bubbles (blue, sent;
+Claude answers in grey), the Dynamic Island morphs into live activities, notification banners slide down, home-screen
+icons jiggle and get deleted, a share sheet hands the clip to Claude, Settings toggles switch on the edits, Spotlight
+types "Vibe Editor" and an App Store card installs it. SF-like Inter, iOS frosted glass, system colours, spring motion. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --blue: #0A84FF; --green: #34C759; --red: #FF3B30; --ink: #111114; --grey: #8A8A8E; }
+  #frame, #frame * { font-family: "Inter"; }
+  .glass { background: rgba(244,244,247,.80); backdrop-filter: blur(34px) saturate(1.9); -webkit-backdrop-filter: blur(34px) saturate(1.9);
+           box-shadow: 0 24px 60px rgba(0,0,0,.20), inset 0 0 0 1.5px rgba(255,255,255,.55); }
+  .abs { position: absolute; }
+  /* ---- iMessage thread */
+  .bub { position: absolute; max-width: 760px; padding: 20px 34px 22px; border-radius: 46px; font-size: 52px; font-weight: 600; line-height: 1.16;
+         letter-spacing: -0.6px; white-space: normal; box-shadow: 0 12px 34px rgba(0,0,0,.16); transform-origin: 100% 100%; }
+  .bub.me { background: linear-gradient(180deg, #2E9BFF 0%, #0A7CFF 100%); color: #fff; }
+  .bub.them { background: rgba(233,233,236,.96); color: #111; transform-origin: 0 100%; }
+  .bub .w { transition: none; }
+  .bub .tail { position: absolute; bottom: 0; width: 40px; height: 40px; }
+  .bub.me .tail { right: -15px; } .bub.them .tail { left: -15px; transform: scaleX(-1); }
+  .dots { display: flex; gap: 12px; padding: 8px 4px; } .dots i { width: 20px; height: 20px; border-radius: 50%; background: #8e8e93; display: block; }
+  /* ---- Dynamic Island */
+  .di { position: absolute; top: 140px; background: #000; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .di .in { position: absolute; left: 0; top: 0; width: 940px; }
+  .di .app { color: #9a9aa0; font-size: 30px; font-weight: 600; letter-spacing: -.2px; }
+  .di .big { color: #fff; font-family: "Inter Display"; font-weight: 700; font-size: 58px; line-height: 1.08; letter-spacing: -1.4px; }
+  .di .big b { color: #4CA6FF; font-weight: 700; }
+  .di .trk { position: absolute; height: 12px; border-radius: 6px; background: #2a2a2e; overflow: hidden; }
+  .di .trk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--blue); }
+  .rec { position: absolute; top: 0; height: 100%; display: flex; align-items: center; gap: 16px; color: #fff; font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .rec .dot { width: 22px; height: 22px; border-radius: 50%; background: #FF453A; }
+  .wave { position: absolute; top: 0; height: 100%; display: flex; align-items: center; gap: 7px; }
+  .wave i { display: block; width: 8px; border-radius: 4px; background: #FF9F0A; }
+  /* ---- banners / cards */
+  .ban { position: absolute; left: 70px; top: 150px; width: 940px; border-radius: 44px; padding: 28px 30px; display: flex; gap: 26px; align-items: center; }
+  .ban .meta { display: flex; justify-content: space-between; font-size: 27px; font-weight: 600; color: #6c6c70; letter-spacing: .6px; text-transform: uppercase; }
+  .ban .ttl { font-size: 44px; font-weight: 700; color: var(--ink); letter-spacing: -.8px; margin-top: 4px; }
+  .ban .bd { font-size: 33px; font-weight: 500; color: #3a3a3c; margin-top: 2px; letter-spacing: -.3px; }
+  .icn { flex: none; border-radius: 22.5%; overflow: hidden; }
+  .lbl { color: #fff; font-size: 31px; font-weight: 600; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,.75), 0 0 18px rgba(0,0,0,.55); margin-top: 12px; letter-spacing: -.2px; }
+  .minus { position: absolute; left: -18px; top: -18px; width: 58px; height: 58px; border-radius: 50%; background: rgba(120,120,128,.85);
+           backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; }
+  .minus i { width: 26px; height: 6px; border-radius: 3px; background: #fff; display: block; }
+  .toast { position: absolute; left: 540px; top: 250px; padding: 22px 40px; border-radius: 999px; font-size: 34px; font-weight: 600; color: #1c1c1e;
+           white-space: nowrap; display: flex; align-items: center; gap: 16px; }
+  .sheet { position: absolute; left: 70px; top: 150px; width: 940px; height: 372px; border-radius: 44px; overflow: hidden; }
+  .sheet .file { position: absolute; left: 32px; top: 28px; display: flex; gap: 24px; align-items: center; }
+  .sheet .thumb { width: 104px; height: 104px; border-radius: 20px; object-fit: cover; }
+  .sheet .fn { font-size: 40px; font-weight: 700; color: var(--ink); letter-spacing: -.6px; }
+  .sheet .fm { font-size: 29px; font-weight: 500; color: #6c6c70; margin-top: 4px; }
+  .sheet .x { position: absolute; right: 30px; top: 34px; width: 58px; height: 58px; border-radius: 50%; background: rgba(120,120,128,.16); display: flex; align-items: center; justify-content: center; }
+  .sheet .hr { position: absolute; left: 0; right: 0; top: 158px; height: 1.5px; background: rgba(60,60,67,.18); }
+  .sheet .row { position: absolute; left: 32px; top: 186px; display: flex; gap: 40px; }
+  .sheet .it { width: 140px; display: flex; flex-direction: column; align-items: center; }
+  .sheet .it .n { font-size: 27px; font-weight: 500; color: #1c1c1e; margin-top: 12px; white-space: nowrap; }
+  .rawtag { display: inline-block; font-size: 24px; font-weight: 800; letter-spacing: 2px; color: #fff; background: #1c1c1e; border-radius: 8px; padding: 4px 10px 3px; margin-left: 12px; vertical-align: 6px; }
+  .comp { position: absolute; left: 70px; top: 150px; width: 940px; height: 350px; border-radius: 44px; overflow: hidden; }
+  .comp .hd { position: absolute; left: 32px; top: 26px; display: flex; align-items: center; gap: 18px; font-size: 38px; font-weight: 700; color: var(--ink); }
+  .comp .con { position: absolute; right: 32px; top: 38px; font-size: 26px; font-weight: 600; color: #248A3D; display: flex; align-items: center; gap: 10px; }
+  .comp .con i { width: 14px; height: 14px; border-radius: 50%; background: var(--green); display: block; }
+  .comp .att { position: absolute; left: 32px; top: 116px; display: flex; align-items: center; gap: 16px; background: rgba(120,120,128,.14); border-radius: 22px; padding: 12px 22px 12px 12px; }
+  .comp .att img { width: 62px; height: 62px; border-radius: 12px; object-fit: cover; }
+  .comp .att span { font-size: 30px; font-weight: 600; color: #1c1c1e; }
+  .comp .fld { position: absolute; left: 32px; right: 32px; top: 222px; height: 100px; border-radius: 50px; background: #fff; border: 2px solid rgba(60,60,67,.18);
+               display: flex; align-items: center; padding: 0 12px 0 34px; }
+  .comp .ty { flex: 1; font-size: 37px; font-weight: 500; color: #1c1c1e; white-space: nowrap; overflow: hidden; letter-spacing: -.3px; }
+  .comp .snd { width: 76px; height: 76px; border-radius: 50%; background: #c7c7cc; display: flex; align-items: center; justify-content: center; }
+  .comp .sb { position: absolute; right: 32px; top: 110px; max-width: 620px; padding: 16px 28px 18px; border-radius: 34px; background: var(--blue); color: #fff; font-size: 34px; font-weight: 600; }
+  .set { position: absolute; left: 100px; top: 140px; width: 860px; }
+  .set .hdr { font-size: 25px; font-weight: 700; letter-spacing: 1.2px; color: #6c6c70; padding: 20px 0 6px 28px; text-transform: uppercase; }
+  .set .grp { border-radius: 32px; overflow: hidden; }
+  .set .r { position: relative; height: 72px; display: flex; align-items: center; padding: 0 24px; gap: 22px; }
+  .set .r + .r::before { content: ""; position: absolute; left: 92px; right: 0; top: 0; height: 1.5px; background: rgba(60,60,67,.16); }
+  .set .r .n { flex: 1; font-size: 37px; font-weight: 500; color: #111; letter-spacing: -.4px; }
+  .sw { position: relative; width: 92px; height: 56px; border-radius: 28px; background: #e3e3e8; }
+  .sw i { position: absolute; top: 4px; left: 4px; width: 48px; height: 48px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.22); display: block; }
+  .hud { position: absolute; left: 360px; top: 150px; width: 360px; height: 350px; border-radius: 52px; display: flex; flex-direction: column; align-items: center; }
+  .hud .t1 { font-family: "Inter Display"; font-size: 54px; font-weight: 700; color: #111; letter-spacing: -1.2px; margin-top: 18px; }
+  .hud .t2 { font-size: 30px; font-weight: 600; color: #6c6c70; margin-top: 4px; }
+  .spot { position: absolute; left: 80px; top: 160px; width: 920px; height: 112px; border-radius: 56px; display: flex; align-items: center; padding: 0 36px; gap: 22px; }
+  .spot .q { font-size: 48px; font-weight: 500; color: #111; letter-spacing: -.8px; white-space: nowrap; }
+  .spot .car { width: 4px; height: 56px; background: var(--blue); border-radius: 2px; }
+  .res { position: absolute; left: 80px; top: 292px; width: 920px; border-radius: 40px; padding: 22px 30px 26px; }
+  .res .th { font-size: 25px; font-weight: 700; color: #6c6c70; letter-spacing: 1px; }
+  .res .rw { display: flex; align-items: center; gap: 26px; margin-top: 14px; }
+  .res .a { font-size: 42px; font-weight: 700; color: #111; letter-spacing: -.6px; }
+  .res .b { font-size: 30px; font-weight: 500; color: #6c6c70; margin-top: 2px; }
+  .res .op { margin-left: auto; font-size: 30px; font-weight: 700; color: var(--blue); background: rgba(10,132,255,.12); padding: 14px 30px; border-radius: 999px; }
+  .store { position: absolute; left: 80px; top: 150px; width: 920px; height: 340px; border-radius: 44px; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.25); overflow: hidden; }
+  .store .k { position: absolute; left: 36px; top: 36px; }
+  .store .tt { position: absolute; left: 266px; top: 46px; font-family: "Inter Display"; font-size: 60px; font-weight: 700; color: #111; letter-spacing: -1.6px; }
+  .store .st { position: absolute; left: 268px; top: 122px; font-size: 34px; font-weight: 500; color: #6c6c70; letter-spacing: -.3px; }
+  .store .get { position: absolute; left: 268px; top: 186px; height: 64px; min-width: 150px; border-radius: 32px; background: #f0f0f5; color: var(--blue);
+                font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; letter-spacing: .5px; }
+  .store .ft { position: absolute; left: 36px; right: 36px; top: 268px; padding-top: 20px; border-top: 1.5px solid #e5e5ea; display: flex; gap: 0;
+               font-size: 25px; font-weight: 600; color: #8a8a8e; justify-content: space-between; letter-spacing: .3px; }
+  .camtop { position: absolute; left: 540px; top: 160px; height: 104px; border-radius: 52px; background: rgba(28,28,30,.72); backdrop-filter: blur(24px);
+            display: flex; align-items: center; gap: 46px; padding: 0 44px; transform: translateX(-50%); }
+  .camtop .raw { position: relative; font-size: 40px; font-weight: 800; letter-spacing: 1px; color: #fff; padding: 8px 18px; border-radius: 14px; border: 3px solid #fff; }
+  .camtop .raw .sl { position: absolute; left: -8px; top: 50%; width: calc(100% + 16px); height: 5px; background: #fff; border-radius: 3px; transform-origin: 0 50%; }
+  .camsub { position: absolute; left: 540px; top: 286px; font-size: 27px; font-weight: 700; letter-spacing: 4px; color: #FFD60A; white-space: nowrap;
+            background: rgba(28,28,30,.72); backdrop-filter: blur(24px); padding: 12px 26px; border-radius: 12px; }
+  .focus { position: absolute; border: 4px solid #FFD60A; }
+  .focus b { position: absolute; background: #FFD60A; display: block; }
+  .aeaf { position: absolute; font-size: 28px; font-weight: 800; letter-spacing: 1.5px; color: #000; background: #FFD60A; padding: 6px 14px; border-radius: 8px; white-space: nowrap; }
+  .tap { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.35); border: 3px solid rgba(255,255,255,.85); }
+  .end { position: absolute; inset: 0; overflow: hidden; }
+  .end .bg { position: absolute; inset: 0; background: rgba(242,242,247,.70); backdrop-filter: blur(46px) saturate(1.6); -webkit-backdrop-filter: blur(46px) saturate(1.6); }
+  .end .c { position: absolute; left: 0; width: 1080px; top: 560px; display: flex; flex-direction: column; align-items: center; }
+  .end .t { font-family: "Inter Display"; font-size: 132px; font-weight: 700; color: #0b0b0d; letter-spacing: -4px; margin-top: 54px; line-height: 1; }
+  .end .s { font-size: 56px; font-weight: 500; color: #6c6c70; margin-top: 22px; letter-spacing: -.8px; }
+  .end .b { margin-top: 70px; font-size: 40px; font-weight: 700; color: #fff; background: var(--blue); padding: 30px 60px; border-radius: 999px; letter-spacing: -.3px;
+            box-shadow: 0 18px 40px rgba(10,132,255,.35); }
+  .end .h { position: absolute; left: 400px; top: 1560px; width: 280px; height: 12px; border-radius: 6px; background: rgba(0,0,0,.75); }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["500 40px Inter", "600 40px Inter", "700 40px Inter", "800 40px Inter", "700 60px 'Inter Display'"];
+const BLUE = "#0A84FF", GREEN = "#34C759";
+const tEnd = M.LAST + 0.05;
+STYLE.videoFx = () => ({ filter: "contrast(1.04) saturate(1.06) brightness(1.02)" });
+const frameSrc = (k) => `${S.src}/${pad5(k)}.jpg`;
+
+// ---------------------------------------------------------------- icons (squircles)
+const sq = (s, fill, inner, id) => `<svg class="icn" width="${s}" height="${s}" viewBox="0 0 100 100"><defs>${fill.defs || ""}</defs>
+  <rect width="100" height="100" rx="22.5" fill="${fill.f}"/>${inner}</svg>`;
+const G = (id, a, b, x2 = 0, y2 = 1) => ({ defs: `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`, f: `url(#${id})` });
+let gid = 0;
+const IC = {
+  ve: (s) => sq(s, G("ve" + (++gid), "#7B61FF", "#0A84FF", 1, 1), `<path d="M38 30 L72 50 L38 70 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M74 14 l3.2 8.6 8.6 3.2 -8.6 3.2 -3.2 8.6 -3.2 -8.6 -8.6 -3.2 8.6 -3.2z" fill="#fff"/>`),
+  claude: (s) => sq(s, { f: "#D97757" }, `<g fill="#fff">${[...Array(10)].map((_, k) => `<rect x="47" y="16" width="6" height="34" rx="3" transform="rotate(${k * 36} 50 50)"/>`).join("")}</g>`),
+  maps: (s) => sq(s, { f: "#F2EFE6" }, `<path d="M0 64 L100 36 L100 54 L0 82Z" fill="#FFCC00"/><path d="M40 0 L58 0 L40 100 L22 100Z" fill="#fff"/><rect x="0" y="0" width="34" height="40" fill="#BFE3A8"/>
+      <path d="M68 18c-9 0-16 7-16 16 0 12 16 26 16 26s16-14 16-26c0-9-7-16-16-16z" fill="#FF3B30"/><circle cx="68" cy="34" r="6" fill="#fff"/>`),
+  msg: (s) => sq(s, G("mg" + (++gid), "#67E36F", "#2BC24A"), `<ellipse cx="50" cy="48" rx="32" ry="26" fill="#fff"/><path d="M30 64 L24 80 L44 70Z" fill="#fff"/>`),
+  mail: (s) => sq(s, G("ml" + (++gid), "#3FB3FF", "#1A73E8"), `<rect x="18" y="28" width="64" height="44" rx="8" fill="#fff"/><path d="M20 32 L50 54 L80 32" fill="none" stroke="#1A73E8" stroke-width="5" stroke-linejoin="round"/>`),
+  notes: (s) => sq(s, { f: "#fff" }, `<rect width="100" height="26" fill="#FFCC33"/><g stroke="#d9d9de" stroke-width="3"><line x1="12" y1="46" x2="88" y2="46"/><line x1="12" y1="62" x2="88" y2="62"/><line x1="12" y1="78" x2="70" y2="78"/></g>`),
+  airdrop: (s) => sq(s, { f: "#fff" }, `<g fill="none" stroke="#0A84FF" stroke-width="5" stroke-linecap="round"><path d="M30 66a28 28 0 1 1 40 0"/><path d="M38 58a17 17 0 1 1 24 0"/></g><circle cx="50" cy="48" r="6" fill="#0A84FF"/><path d="M50 56 L40 82 L60 82Z" fill="#0A84FF"/>`),
+  editor: (s) => sq(s, G("ed" + (++gid), "#5A3FD1", "#2A1B6E"), `<rect x="20" y="42" width="60" height="38" rx="5" fill="#fff"/><path d="M20 30 L78 22 L80 36 L22 44Z" fill="#fff"/>
+      <g fill="#2A1B6E"><path d="M30 29 L38 41 L44 40 L36 28Z"/><path d="M46 27 L54 39 L60 38 L52 26Z"/><path d="M62 25 L70 37 L76 36 L68 24Z"/></g>`),
+  timeline: (s) => sq(s, G("tl" + (++gid), "#3A3A3C", "#161618"), `<rect x="14" y="26" width="40" height="13" rx="4" fill="#FF9F0A"/><rect x="58" y="26" width="28" height="13" rx="4" fill="#64D2FF"/>
+      <rect x="14" y="45" width="26" height="13" rx="4" fill="#30D158"/><rect x="44" y="45" width="42" height="13" rx="4" fill="#BF5AF2"/><rect x="14" y="64" width="72" height="11" rx="4" fill="#5E5CE6"/>
+      <rect x="47" y="16" width="5" height="68" rx="2.5" fill="#FF453A"/>`),
+};
+const GLY = {   // settings row glyphs (white on colour)
+  cuts: `<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><circle cx="30" cy="70" r="11"/><circle cx="70" cy="70" r="11"/><path d="M38 62 L72 22 M62 62 L28 22"/></g>`,
+  caps: `<rect x="16" y="26" width="68" height="48" rx="10" fill="none" stroke="#fff" stroke-width="7"/><text x="50" y="61" text-anchor="middle" font-family="Inter" font-weight="800" font-size="28" fill="#fff">CC</text>`,
+  zooms: `<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><circle cx="44" cy="44" r="22"/><path d="M60 60 L80 80 M44 34 V54 M34 44 H54"/></g>`,
+  music: `<path d="M40 70 V26 L76 18 V62" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><circle cx="31" cy="70" r="11" fill="#fff"/><circle cx="67" cy="62" r="11" fill="#fff"/>`,
+  color: `<g><circle cx="50" cy="38" r="18" fill="#fff" opacity=".95"/><circle cx="36" cy="62" r="18" fill="#fff" opacity=".7"/><circle cx="64" cy="62" r="18" fill="#fff" opacity=".5"/></g>`,
+};
+const CHECK = (s, c = "#fff", w = 9) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><path d="M26 52 L43 69 L76 33" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const TAIL = `<svg class="tail" viewBox="0 0 40 40"><path d="M0 0 L16 0 C16 18 23 31 38 40 C21 41.5 8 37 0 31 Z" fill="currentColor"/></svg>`;
+const UP = `<svg width="38" height="38" viewBox="0 0 38 38"><path d="M19 32V7M8 17l11-11 11 11" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const MAG = `<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="20" cy="20" r="13" fill="none" stroke="#6c6c70" stroke-width="5"/><path d="M30 30 L41 41" stroke="#6c6c70" stroke-width="5" stroke-linecap="round"/></svg>`;
+
+// a little keyframe helper: spring between successive states [[t, {..}], ...]
+function keyed(t, keys, z = 0.72, w = 15) {
+  let k = 0; for (let i = 0; i < keys.length; i++) if (keys[i][0] <= t) k = i;
+  if (t < keys[0][0]) return keys[0][1];
+  const cur = keys[k][1], prev = k > 0 ? keys[k - 1][1] : cur;
+  return mix(prev, cur, spring(t - keys[k][0], z, w));
+}
+const win = (t, t0, t1, a = 0.3, b = 0.25) => clamp(Math.min((t - t0) / a, (t1 - t) / b));
+
+// ---------------------------------------------------------------- iMessage thread (captions)
+const MSGS = chunks({ maxWords: 4, maxChars: 21, gap: 0.3 }).map(c => ({ side: "me", t: c.t, e: c.e, words: c.words }));
+MSGS.push({ side: "typing", t: 12.56, e: 12.86 }, { side: "them", t: 12.86, e: 13.2, text: "On it." });
+MSGS.push({ side: "typing", t: 17.9, e: 18.16 }, { side: "them", t: 18.16, e: 18.4, text: "Done. All 5 edits applied." });
+MSGS.sort((a, b) => a.t - b.t);
+// typing bubbles only live until their reply
+const THREAD = MSGS.filter(m => m.side !== "typing");
+const POOL = [0, 1, 2].map(() => IF.appendChild($(`<div class="bub"></div>`)));
+const TYP = IF.appendChild($(`<div class="bub them"><div class="dots"><i></i><i></i><i></i></div>${TAIL}</div>`));
+const BOT = 1452, GAP = 16;
+UPD.push((t) => {
+  const on = t < tEnd + 0.15;
+  let k = -1; THREAD.forEach((m, i) => { if (m.t - 0.04 <= t) k = i; });
+  const vis3 = on && k >= 0 ? THREAD.slice(Math.max(0, k - 2), k + 1) : [];
+  const typing = MSGS.find(m => m.side === "typing" && t >= m.t && t < m.e);
+  // layout from the bottom: newest at BOT
+  const latest = vis3[vis3.length - 1];
+  POOL.forEach(el => el.style.display = "none");
+  let stack = 0;
+  const items = vis3.slice().reverse();   // newest first
+  if (typing && on) {
+    TYP.style.display = "block";
+    const s = t - typing.t, sp = spring(s, 0.6, 18);
+    TYP.style.left = "80px"; TYP.style.top = (BOT - 96) + "px"; TYP.style.color = "rgba(233,233,236,.96)";
+    TYP.style.transform = `scale(${(0.5 + 0.5 * sp).toFixed(3)})`; TYP.style.opacity = clamp(s / 0.08);
+    [...TYP.querySelectorAll("i")].forEach((d, j) => d.style.opacity = (0.35 + 0.65 * Math.max(0, Math.sin(t * 12 - j * 1.1))).toFixed(2));
+    stack = (96 + GAP) * sp;
+  } else TYP.style.display = "none";
+  // the newest bubble pushes older ones up with a spring
+  items.forEach((m, j) => {
+    const el = POOL[THREAD.indexOf(m) % 3];
+    el.style.display = "block";
+    el.className = "bub " + m.side;
+    const key = THREAD.indexOf(m) + "|" + m.side;
+    if (el.dataset.k !== key) {
+      el.dataset.k = key;
+      el.innerHTML = (m.side === "me" ? m.words.map(w => `<span class="w">${w.text}</span>`).join(" ") : m.text) + TAIL;
+    }
+    el.style.color = m.side === "me" ? "#fff" : "#111";
+    el.querySelector(".tail").style.color = m.side === "me" ? "#0A7CFF" : "rgba(233,233,236,.96)";
+    el.style.left = "0px"; el.style.transform = "none";
+    const h = el.offsetHeight, wd = el.offsetWidth;
+    el.querySelector(".tail").style.display = j === 0 || (items[j - 1] && items[j - 1].side !== m.side) ? "block" : "none";
+    const s = t - m.t + 0.04;
+    const sp = spring(s, 0.62, 17);
+    const y = BOT - h - stack;
+    if (m.side === "me") el.style.left = (950 - wd) + "px"; else el.style.left = "80px";
+    el.style.top = y.toFixed(1) + "px";
+    // newer bubble's arrival moves this one up smoothly: offset by remaining (1-sp_newer) of the newer height
+    const newer = items[j - 1];
+    let push = 0;
+    if (newer) { const ns = spring(t - newer.t + 0.04, 0.75, 16); push = (1 - ns) * (POOL[THREAD.indexOf(newer) % 3].offsetHeight + GAP); }
+    const age = j;  // 0 newest
+    const fade = age === 0 ? 1 : age === 1 ? 0.92 : 0.0;
+    let op = fade;
+    if (age === 2 && newer) op = 0.9 * (1 - clamp((t - newer.t) / 0.25));
+    // idle: older thread dims after a while
+    el.style.opacity = (op * clamp(s / 0.06) * (1 - prog(t, tEnd - 0.05, 0.2))).toFixed(3);
+    el.style.transform = age === 0 ? `translateY(${((1 - sp) * 40).toFixed(1)}px) scale(${(0.55 + 0.45 * sp).toFixed(3)})`
+                                   : `translateY(${push.toFixed(1)}px) scale(${(age === 1 ? 0.97 : 0.94)})`;
+    if (m.side === "me") [...el.querySelectorAll(".w")].forEach((w, i) => { w.style.opacity = t >= m.words[i].t - 0.03 ? 1 : 0.45; });
+    stack += h + GAP;
+  });
+});
+
+// ---------------------------------------------------------------- Dynamic Island (hook live activity + recording)
+const DI = IF.appendChild($(`<div class="di"><div class="in"></div></div>`));
+const DIN = DI.firstElementChild;
+const HOOKC = $(`<div class="abs" style="left:0;top:0;width:940px">
+  <div class="abs" style="left:36px;top:34px">${IC.ve(72)}</div>
+  <div class="abs app" style="left:128px;top:54px">Vibe Editor</div><div class="abs app" style="right:44px;top:54px;left:auto;width:200px;text-align:right">now</div>
+  <div class="abs big" style="left:38px;top:132px;width:860px">This whole reel<br>was <b>one text message.</b></div>
+  <div class="trk" style="left:38px;top:286px;width:700px"><i></i></div><div class="abs app pc" style="left:760px;top:270px;width:150px;text-align:right;color:#fff"></div></div>`);
+DIN.appendChild(HOOKC);
+const RECC = $(`<div class="abs" style="left:0;top:0;width:560px;height:88px"><div class="rec" style="left:32px"><div class="dot"></div><span class="tm">0:00</span></div>
+  <div class="wave" style="right:30px">${[...Array(7)].map(() => "<i></i>").join("")}</div></div>`);
+DIN.appendChild(RECC);
+const DIK = [[-1, { w: 250, h: 74 }], [0.06, { w: 940, h: 330 }], [2.2, { w: 250, h: 74 }],
+             [M.SHOOT - 0.05, { w: 560, h: 88 }], [M.NOED - 0.35, { w: 250, h: 74 }]];
+UPD.push((t) => {
+  const on = (t < 2.55) || (t > M.SHOOT - 0.3 && t < M.NOED - 0.05);
+  if (!vis(DI, on)) return;
+  const g = keyed(t, DIK, 0.7, 14);
+  DI.style.width = g.w.toFixed(1) + "px"; DI.style.height = g.h.toFixed(1) + "px"; DI.style.left = (540 - g.w / 2).toFixed(1) + "px";
+  DI.style.borderRadius = Math.min(g.h / 2, 64).toFixed(1) + "px";
+  // appear / disappear: the compact pill scales in/out
+  const appear = t < 1 ? 1 : (t < 3 ? 1 - prog(t, 2.32, 0.2) : clamp((t - M.SHOOT + 0.3) / 0.15) * (1 - prog(t, M.NOED - 0.25, 0.18)));
+  DI.style.opacity = appear.toFixed(3); DI.style.transform = `scale(${(0.85 + 0.15 * appear).toFixed(3)})`;
+  // hook content
+  const hk = t < 2.3;
+  HOOKC.style.display = hk ? "block" : "none"; RECC.style.display = hk ? "none" : "block";
+  if (hk) {
+    const c = clamp((t - 0.1) / 0.16) * (1 - prog(t, 2.05, 0.15));
+    HOOKC.style.opacity = c; HOOKC.style.transform = `scale(${(0.94 + 0.06 * c).toFixed(3)})`; HOOKC.style.transformOrigin = "50% 0";
+    const big = HOOKC.querySelector(".big"), bs = spring(t - 0.18, 0.7, 13);
+    big.style.transform = `translateY(${((1 - bs) * 26).toFixed(1)}px)`; big.style.opacity = clamp((t - 0.18) / 0.18);
+    const p = ioCubic(prog(t, 0.45, 1.25));
+    HOOKC.querySelector(".trk i").style.width = (p * 100).toFixed(1) + "%";
+    HOOKC.querySelector(".trk i").style.background = p >= 1 ? GREEN : BLUE;
+    HOOKC.querySelector(".pc").innerHTML = p >= 1 ? `<span style="color:#30D158">Done</span>` : Math.round(p * 100) + "%";
+  } else {
+    const c = clamp((t - M.SHOOT - 0.05) / 0.15) * (1 - prog(t, M.NOED - 0.45, 0.12));
+    RECC.style.opacity = c;
+    RECC.querySelector(".dot").style.opacity = Math.floor((t - M.SHOOT) * 2.4) % 2 ? 0.3 : 1;
+    const secs = Math.floor(t - M.SHOOT + 0.5) + 2;
+    RECC.querySelector(".tm").textContent = `0:${String(secs).padStart(2, "0")}`;
+    const lv = S.wave || [];
+    [...RECC.querySelectorAll(".wave i")].forEach((b, j) => {
+      const v = lv.length ? lv[Math.min(lv.length - 1, Math.max(0, Math.round((t - j * 0.035) * 60)))] : 0.5;
+      b.style.height = (10 + 44 * clamp(v * 3.2 * (0.6 + 0.4 * Math.abs(Math.sin(j * 1.7 + t * 9))))).toFixed(1) + "px";
+    });
+  }
+});
+
+// ---------------------------------------------------------------- Maps banner (Dubai Marina)
+const MAP = `<svg width="168" height="132" viewBox="0 0 168 132" style="border-radius:22px;flex:none"><rect width="168" height="132" fill="#EDEAE0"/>
+  <path d="M-10 92 C40 70 70 110 110 80 S160 40 180 52 L180 140 L-10 140Z" fill="#9DD2F5"/><path d="M0 40 L168 18" stroke="#fff" stroke-width="10"/>
+  <path d="M60 0 L80 132" stroke="#fff" stroke-width="8"/><path d="M120 0 L104 132" stroke="#FFD36B" stroke-width="7"/><rect x="10" y="50" width="34" height="24" rx="4" fill="#CFE8B8"/>
+  <circle class="pl" cx="88" cy="58" r="26" fill="#0A84FF" opacity=".2"/><circle cx="88" cy="58" r="12" fill="#0A84FF" stroke="#fff" stroke-width="5"/></svg>`;
+const BAN = IF.appendChild($(`<div class="ban glass">${IC.maps(104)}<div style="flex:1;min-width:0"><div class="meta"><span>Maps</span><span style="text-transform:none">now</span></div>
+  <div class="ttl">Dubai Marina</div><div class="bd">You're walking · Marina Walk, Dubai</div></div>${MAP}</div>`));
+UPD.push((t) => {
+  const t0 = M.DUBAI - 0.12, t1 = M.SHOOT - 0.2;
+  if (!vis(BAN, t > t0 && t < t1 + 0.4, "flex")) return;
+  const a = spring(t - t0, 0.72, 14), o = iCubic(prog(t, t1, 0.32));
+  BAN.style.transform = `translateY(${((1 - a) * -330 - o * 360).toFixed(1)}px) scale(${(0.96 + 0.04 * a).toFixed(3)})`;
+  BAN.style.opacity = clamp((t - t0) / 0.1);
+  const pl = BAN.querySelector(".pl"), ph = ((t - t0) % 1.1) / 1.1;
+  pl.setAttribute("r", (12 + 26 * ph).toFixed(1)); pl.setAttribute("opacity", (0.35 * (1 - ph)).toFixed(2));
+});
+
+// ---------------------------------------------------------------- camera focus square (shooting this on my phone)
+const FOC = IF.appendChild($(`<div class="focus"><b style="left:50%;top:-14px;width:4px;height:14px"></b><b style="left:50%;bottom:-14px;width:4px;height:14px"></b>
+  <b style="top:50%;left:-14px;height:4px;width:14px"></b><b style="top:50%;right:-14px;height:4px;width:14px"></b></div>`));
+const AEAF = IF.appendChild($(`<div class="aeaf">AE/AF LOCK</div>`));
+UPD.push((t) => {
+  const t0 = M.SHOOT + 0.02, t1 = M.NOED - 0.35;
+  const on = t > t0 && t < t1 + 0.2;
+  vis(FOC, on); vis(AEAF, on && t > M.PHONE - 0.02);
+  if (!on) return;
+  const cx = HEAD[0], cy = (HEAD[1] + HEAD[3]) / 2 + 10, sz = 330;
+  const a = spring(t - t0, 0.55, 18), o = prog(t, t1, 0.2);
+  FOC.style.left = (cx - sz / 2) + "px"; FOC.style.top = (cy - sz / 2) + "px"; FOC.style.width = FOC.style.height = sz + "px";
+  const blink = (t > M.PHONE - 0.02 && t < M.PHONE + 0.3) ? (Math.floor((t - M.PHONE) * 14) % 2 ? 0.35 : 1) : 1;
+  FOC.style.transform = `scale(${(1.45 - 0.45 * a).toFixed(3)})`; FOC.style.opacity = (clamp((t - t0) / 0.06) * (1 - o) * blink * (t > M.PHONE + 0.9 ? 0.75 : 1)).toFixed(3);
+  AEAF.style.left = (cx - 98) + "px"; AEAF.style.top = (cy - sz / 2 - 66) + "px";
+  const b = spring(t - M.PHONE, 0.6, 16);
+  AEAF.style.transform = `scale(${b.toFixed(3)})`; AEAF.style.opacity = (1 - o).toFixed(3);
+});
+
+// ---------------------------------------------------------------- home screen: Editor + Timeline jiggle and get deleted
+const APPS = [["Editor", IC.editor(196), M.EDITOR + 0.1, 286], ["Timeline", IC.timeline(196), M.TIMELINE + 0.1, 598]];
+const JIG = APPS.map(([n, svg, , x]) => IF.appendChild($(`<div class="abs" style="left:${x}px;top:176px;width:196px">
+  <div style="position:relative;width:196px;height:196px">${svg}<div class="minus"><i></i></div></div><div class="lbl">${n}</div></div>`)));
+const TAP = IF.appendChild($(`<div class="tap"></div>`));
+const TOAST = IF.appendChild($(`<div class="toast glass">${CHECK(40, "#34C759", 12)}<span>Removed from Home Screen</span></div>`));
+UPD.push((t) => {
+  const t0 = M.NOED - 0.06, tc = S.cuts[0];
+  const on = t > t0 && t < tc;
+  let tapOn = false;
+  JIG.forEach((el, k) => {
+    const td = APPS[k][2];
+    if (!vis(el, on && t < td + 0.35)) return;
+    const a = spring(t - t0 - k * 0.09, 0.55, 15);
+    const d = clamp((t - td) / 0.26), sc = a * (1 - iCubic(d));
+    const rot = (2.4 * Math.sin(t * 26 + k * 2.1)) * (1 - d);
+    el.style.transform = `scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`; el.style.transformOrigin = "98px 98px";
+    el.style.opacity = (clamp((t - t0 - k * 0.09) / 0.08) * (1 - d)).toFixed(3);
+    if (t > td - 0.28 && t < td + 0.05) {
+      tapOn = true; const p = clamp((t - td + 0.28) / 0.33);
+      TAP.style.left = (APPS[k][3] - 18 - 55 + 29) + "px"; TAP.style.top = (176 - 18 - 55 + 29) + "px";
+      TAP.style.transform = `scale(${(1.25 - 0.45 * oCubic(p)).toFixed(3)})`; TAP.style.opacity = (Math.sin(p * Math.PI) * 0.9).toFixed(3);
+    }
+    // poof particles
+    if (d > 0 && d < 1) {
+      const r = rng(31 + k);
+      for (let i = 0; i < 14; i++) {
+        const ang = r() * Math.PI * 2, dist = 40 + 120 * oCubic(d) * (0.5 + r()), rad = (10 + 16 * r()) * (1 - d);
+        cf.fillStyle = `rgba(255,255,255,${(0.85 * (1 - d)).toFixed(3)})`;
+        cf.beginPath(); cf.arc(APPS[k][3] + 98 + Math.cos(ang) * dist, 274 + Math.sin(ang) * dist, rad, 0, 7); cf.fill();
+      }
+    }
+  });
+  vis(TAP, tapOn);
+  if (vis(TOAST, t > M.TIMELINE + 0.36 && t < tc + 0.05, "flex")) {
+    const s = t - M.TIMELINE - 0.36, a = spring(s, 0.65, 16), o = prog(t, tc - 0.15, 0.15);
+    TOAST.style.transform = `translateX(-50%) translateY(${((1 - a) * -40).toFixed(1)}px) scale(${(0.8 + 0.2 * a).toFixed(3)})`;
+    TOAST.style.opacity = (clamp(s / 0.1) * (1 - o)).toFixed(3);
+  }
+});
+
+// ---------------------------------------------------------------- share sheet: raw clip -> Claude
+const SHEET = IF.appendChild($(`<div class="sheet glass">
+  <div class="file"><img class="thumb" src="${frameSrc(140)}"><div><div class="fn">raw_clip.MOV<span class="rawtag">RAW</span></div><div class="fm">Video · 0:25 · 4K · unedited</div></div></div>
+  <div class="x"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 4L18 18M18 4L4 18" stroke="#6c6c70" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <div class="hr"></div>
+  <div class="row">${[["AirDrop", IC.airdrop(124)], ["Claude", IC.claude(124)], ["Messages", IC.msg(124)], ["Mail", IC.mail(124)], ["Notes", IC.notes(124)]]
+    .map(([n, s]) => `<div class="it"><div style="position:relative">${s}</div><div class="n">${n}</div></div>`).join("")}</div></div>`));
+const SIT = [...SHEET.querySelectorAll(".it")];
+const REQ = "cut it, caption it, add music + color";
+const COMP = IF.appendChild($(`<div class="comp glass"><div class="hd">${IC.claude(64)}<span>Claude</span></div><div class="con"><i></i>Vibe Editor connected</div>
+  <div class="att"><img src="${frameSrc(140)}"><span>raw_clip.MOV</span></div>
+  <div class="sb"></div>
+  <div class="fld"><div class="ty"></div><div class="snd">${UP}</div></div></div>`));
+UPD.push((t) => {
+  const t0 = S.cuts[0] + 0.12, t1 = M.TELL - 0.18;
+  if (vis(SHEET, t > t0 && t < t1 + 0.3)) {
+    const a = spring(t - t0, 0.74, 13), o = prog(t, t1, 0.25);
+    SHEET.style.transform = `translateY(${((1 - a) * -420).toFixed(1)}px) scale(${(1 - 0.05 * o).toFixed(3)})`;
+    SHEET.style.opacity = (clamp((t - t0) / 0.1) * (1 - o)).toFixed(3);
+    SIT.forEach((it, k) => {
+      const s = spring(t - t0 - 0.1 - k * 0.06, 0.6, 16);
+      let sc = s;
+      if (k === 1) { const d = t - M.CLAUDE + 0.1; if (d > 0) sc *= d < 0.12 ? 1 - 0.14 * (d / 0.12) : 0.86 + 0.24 * spring(d - 0.12, 0.45, 18) - 0.1 * clamp((d - 0.5) / 0.3); }
+      it.style.transform = `translateY(${((1 - s) * 30).toFixed(1)}px) scale(${sc.toFixed(3)})`; it.style.opacity = clamp((t - t0 - 0.1 - k * 0.06) / 0.1).toFixed(3);
+    });
+    // claude highlight ring
+    const ring = SIT[1].firstElementChild, d = t - M.CLAUDE + 0.1;
+    ring.style.boxShadow = d > 0 ? `0 0 0 ${(8 * clamp(d / 0.15)).toFixed(1)}px rgba(10,132,255,.9)` : "none"; ring.style.borderRadius = "28px";
+    const tag = SHEET.querySelector(".rawtag"), rd = t - M.RAW;
+    tag.style.background = rd > 0 && rd < 0.6 ? "#FF3B30" : "#1c1c1e";
+    tag.style.display = "inline-block"; tag.style.transform = `scale(${(1 + (rd > 0 ? 0.25 * Math.exp(-rd * 8) : 0)).toFixed(3)})`;
+  }
+  // composer: the sheet becomes a message to Claude
+  const c0 = M.TELL - 0.2, c1 = S.cuts[1] - 0.04;
+  if (vis(COMP, t > c0 && t < c1 + 0.05)) {
+    const a = spring(t - c0, 0.75, 15), o = prog(t, c1 - 0.14, 0.14);
+    COMP.style.transform = `scale(${(0.94 + 0.06 * a).toFixed(3)})`; COMP.style.opacity = (clamp((t - c0) / 0.12) * (1 - o)).toFixed(3);
+    const ts = M.TELL, te = M.WANT + 0.12, sent = M.WANT + 0.22;
+    const n = Math.floor(clamp((t - ts) / (te - ts)) * REQ.length);
+    const ty = COMP.querySelector(".ty");
+    if (t < sent) { ty.textContent = REQ.slice(0, n) + (Math.floor(t * 4) % 2 ? "" : "|"); ty.style.color = "#1c1c1e"; }
+    else { ty.textContent = "iMessage"; ty.style.color = "#b0b0b5"; }
+    if (t < ts) { ty.textContent = "Tell Claude the edit…"; ty.style.color = "#b0b0b5"; }
+    const snd = COMP.querySelector(".snd"), sd = t - sent;
+    snd.style.background = n > 0 && t < sent + 0.2 ? BLUE : "#c7c7cc";
+    snd.style.transform = `scale(${(1 + (sd > -0.08 && sd < 0.2 ? -0.12 * Math.sin(clamp((sd + 0.08) / 0.28) * Math.PI) : 0)).toFixed(3)})`;
+    const sb = COMP.querySelector(".sb");
+    sb.textContent = REQ;
+    const ss = spring(sd, 0.62, 16);
+    sb.style.opacity = sd > 0 ? 1 : 0; sb.style.transform = `translateY(${((1 - ss) * 110).toFixed(1)}px) scale(${(0.7 + 0.3 * ss).toFixed(3)})`; sb.style.transformOrigin = "100% 100%";
+    COMP.querySelector(".att").style.opacity = sd > 0 ? (1 - clamp(sd / 0.15)).toFixed(2) : 1;
+  }
+});
+
+// ---------------------------------------------------------------- Settings toggles: cuts, captions, zooms, music, colour grade
+const LIST = [["Cuts", "CUTS", "#FF3B30", GLY.cuts], ["Captions", "CAPS", "#0A84FF", GLY.caps], ["Zooms", "ZOOMS", "#FF9500", GLY.zooms],
+              ["Music", "MUSIC", "#FF2D55", GLY.music], ["Color Grade", "COLOR", "#AF52DE", GLY.color]];
+const SET = IF.appendChild($(`<div class="set"><div class="grp glass"><div class="hdr">Vibe Editor · This reel</div>${LIST.map(([n, , c, g]) =>
+  `<div class="r"><svg width="50" height="50" viewBox="0 0 100 100" style="flex:none"><rect width="100" height="100" rx="24" fill="${c}"/>${g}</svg><div class="n">${n}</div><div class="sw"><i></i></div></div>`).join("")}</div></div>`));
+const ROWS = [...SET.querySelectorAll(".r")];
+UPD.push((t) => {
+  const t0 = S.cuts[1] + 0.06, t1 = M.ALL - 0.1;
+  if (!vis(SET, t > t0 && t < t1 + 0.3)) return;
+  const a = spring(t - t0, 0.75, 14), o = prog(t, t1, 0.26);
+  SET.style.transform = `translateY(${((1 - a) * -60 - 40 * iCubic(o)).toFixed(1)}px)`; SET.style.opacity = (clamp((t - t0) / 0.12) * (1 - o)).toFixed(3);
+  SET.querySelector(".hdr").style.opacity = clamp((t - t0 - 0.1) / 0.2);
+  ROWS.forEach((r, k) => {
+    const s = spring(t - t0 - 0.05 - k * 0.05, 0.75, 16);
+    r.style.transform = `translateX(${((1 - s) * 60).toFixed(1)}px)`; r.style.opacity = clamp((t - t0 - 0.05 - k * 0.05) / 0.12);
+    const tk = M[LIST[k][1]] - 0.06, d = t - tk, p = spring(d, 0.62, 20);
+    const sw = r.querySelector(".sw"), knob = sw.firstElementChild;
+    knob.style.transform = `translateX(${(36 * p).toFixed(1)}px) scaleX(${(1 + (d > 0 && d < 0.2 ? 0.18 * Math.sin(d / 0.2 * Math.PI) : 0)).toFixed(3)})`;
+    const c = clamp(d / 0.16);
+    sw.style.background = `rgb(${Math.round(lerp(227, 52, c))},${Math.round(lerp(227, 199, c))},${Math.round(lerp(232, 89, c))})`;
+    r.style.background = d > -0.05 && d < 0.3 ? `rgba(120,120,128,${(0.16 * Math.sin(clamp((d + 0.05) / 0.35) * Math.PI)).toFixed(3)})` : "transparent";
+  });
+});
+
+// ---------------------------------------------------------------- "All of it" HUD with drawn check
+const HUD = IF.appendChild($(`<div class="hud glass"><svg width="180" height="180" viewBox="0 0 180 180" style="margin-top:40px">
+  <circle cx="90" cy="90" r="80" fill="#34C759"/><path class="ck" d="M52 94 L78 120 L130 64" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="130" stroke-dashoffset="130"/></svg>
+  <div class="t1">All of it.</div><div class="t2">applied by chat</div></div>`));
+UPD.push((t) => {
+  const t0 = M.ALL - 0.06, t1 = S.cuts[2] - 0.08;
+  if (!vis(HUD, t > t0 && t < t1 + 0.12, "flex")) return;
+  const a = spring(t - t0, 0.55, 15), o = prog(t, t1 - 0.06, 0.14);
+  HUD.style.transform = `scale(${(0.6 + 0.4 * a).toFixed(3)})`; HUD.style.opacity = (clamp((t - t0) / 0.1) * (1 - o)).toFixed(3);
+  HUD.querySelector(".ck").setAttribute("stroke-dashoffset", (130 * (1 - oCubic(prog(t, t0 + 0.15, 0.3)))).toFixed(1));
+  const c2 = clamp((t - M.CHAT + 0.15) / 0.2);
+  HUD.querySelector(".t2").style.opacity = c2; HUD.querySelector(".t2").style.transform = `translateY(${((1 - c2) * 14).toFixed(1)}px)`;
+});
+
+// ---------------------------------------------------------------- Spotlight search types "Vibe Editor"
+const SPOT = IF.appendChild($(`<div class="spot glass">${MAG}<div class="q"></div><div class="car"></div></div>`));
+const RES = IF.appendChild($(`<div class="res glass"><div class="th">TOP HIT</div><div class="rw">${IC.ve(104)}<div><div class="a">Vibe Editor</div><div class="b">Plugin for Claude · Edits reels by chat</div></div></div></div>`));
+const QS = "Vibe Editor";
+UPD.push((t) => {
+  const t0 = S.cuts[2] + 0.08, t1 = M.PLUGIN - 0.2;
+  const on = t > t0 && t < t1 + 0.3;
+  if (vis(SPOT, on, "flex")) {
+    const a = spring(t - t0, 0.7, 15), o = prog(t, t1, 0.25);
+    SPOT.style.transform = `translateY(${((1 - a) * -80).toFixed(1)}px) scale(${(0.9 + 0.1 * a).toFixed(3)})`; SPOT.style.opacity = (clamp((t - t0) / 0.12) * (1 - o)).toFixed(3);
+    const ts = M.VE - 0.12, te = M.VE + 0.5;
+    const n = Math.floor(clamp((t - ts) / (te - ts)) * QS.length);
+    SPOT.querySelector(".q").textContent = t < ts ? "" : QS.slice(0, n);
+    SPOT.querySelector(".car").style.opacity = Math.floor(t * 3.5) % 2 ? 0.2 : 1;
+    if (t < ts) { SPOT.querySelector(".q").textContent = "Search"; SPOT.querySelector(".q").style.color = "#8a8a8e"; } else SPOT.querySelector(".q").style.color = "#111";
+  }
+  if (vis(RES, on && t > M.VE + 0.1)) {
+    const s = t - M.VE - 0.1, a = spring(s, 0.7, 15), o = prog(t, t1, 0.25);
+    RES.style.transform = `translateY(${((1 - a) * -40).toFixed(1)}px)`; RES.style.opacity = (clamp(s / 0.12) * (1 - o)).toFixed(3);
+  }
+});
+
+// ---------------------------------------------------------------- App Store card: GET -> installing -> OPEN
+const STORE = IF.appendChild($(`<div class="store"><div class="k">${IC.ve(200)}</div><div class="tt">Vibe Editor</div><div class="st">A plugin for Claude</div>
+  <div class="get"><span>GET</span></div>
+  <div class="ft"><span>CUTS</span><span>CAPTIONS</span><span>ZOOMS</span><span>MUSIC</span><span>COLOR</span></div></div>`));
+UPD.push((t) => {
+  const t0 = M.PLUGIN - 0.15, t1 = M.SO - 0.12;
+  if (!vis(STORE, t > t0 && t < t1 + 0.3)) return;
+  const a = spring(t - t0, 0.68, 14), o = prog(t, t1, 0.25);
+  STORE.style.transform = `translateY(${((1 - a) * 60 - 50 * iCubic(o)).toFixed(1)}px) scale(${(0.92 + 0.08 * a).toFixed(3)})`;
+  STORE.style.opacity = (clamp((t - t0) / 0.12) * (1 - o)).toFixed(3);
+  STORE.querySelector(".k").style.transform = `scale(${spring(t - t0 - 0.08, 0.55, 15).toFixed(3)})`;
+  const get = STORE.querySelector(".get"), d = t - M.CL2 + 0.05;
+  if (d < 0) { get.innerHTML = "<span>GET</span>"; get.style.background = "#f0f0f5"; get.style.color = BLUE; get.style.minWidth = "150px"; }
+  else if (d < 0.42) {
+    const p = clamp(d / 0.42);
+    get.style.background = "transparent"; get.style.minWidth = "64px";
+    get.innerHTML = `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#d1d1d6" stroke-width="5"/>
+      <circle cx="32" cy="32" r="27" fill="none" stroke="${BLUE}" stroke-width="5" stroke-dasharray="170" stroke-dashoffset="${(170 * (1 - p)).toFixed(1)}" transform="rotate(-90 32 32)"/><rect x="25" y="25" width="14" height="14" rx="2" fill="${BLUE}"/></svg>`;
+  } else { get.innerHTML = "<span>OPEN</span>"; get.style.background = BLUE; get.style.color = "#fff"; get.style.minWidth = "170px"; }
+  get.style.transform = `scale(${(1 + (d > 0.42 ? 0.12 * Math.exp(-(d - 0.42) * 9) : 0) - (d > -0.12 && d < 0 ? 0.08 : 0)).toFixed(3)})`;
+  [...STORE.querySelectorAll(".ft span")].forEach((s, k) => s.style.opacity = clamp((t - t0 - 0.3 - k * 0.06) / 0.15));
+});
+
+// ---------------------------------------------------------------- Camera RAW toggle (this is the raw version)
+const CAMT = IF.appendChild($(`<div class="camtop"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M24 4 L10 25 H21 L18 40 L34 17 H23 Z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg>
+  <div class="raw">RAW<div class="sl"></div></div>
+  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="8" fill="#fff"/><circle cx="23" cy="23" r="14" fill="none" stroke="#fff" stroke-width="3"/><circle cx="23" cy="23" r="20" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 4"/></svg>
+  <span style="font-size:34px;font-weight:700;color:#fff">4K</span></div>`));
+const CAMS = IF.appendChild($(`<div class="camsub">ORIGINAL · UNEDITED</div>`));
+UPD.push((t) => {
+  const t0 = M.SO - 0.05, t1 = M.WATCH - 0.12;
+  const on = t > t0 && t < t1 + 0.3;
+  vis(CAMS, on && t > M.RAWW);
+  if (!vis(CAMT, on, "flex")) return;
+  const a = spring(t - t0, 0.7, 15), o = prog(t, t1, 0.25);
+  CAMT.style.transform = `translateX(-50%) translateY(${((1 - a) * -50 - o * 40).toFixed(1)}px) scale(${(0.85 + 0.15 * a).toFixed(3)})`;
+  CAMT.style.opacity = (clamp((t - t0) / 0.1) * (1 - o)).toFixed(3);
+  const d = t - M.RAWW + 0.04, raw = CAMT.querySelector(".raw");
+  raw.querySelector(".sl").style.transform = `rotate(-24deg) scaleX(${(1 - oCubic(clamp(d / 0.2))).toFixed(3)})`;
+  raw.querySelector(".sl").style.top = "50%";
+  const onR = d > 0;
+  raw.style.color = onR ? "#FFD60A" : "#fff"; raw.style.borderColor = onR ? "#FFD60A" : "#fff";
+  raw.style.transform = `scale(${(1 + (onR ? 0.22 * Math.exp(-d * 7) : 0)).toFixed(3)})`;
+  if (on && t > M.RAWW) { const c = clamp((t - M.RAWW) / 0.2); CAMS.style.opacity = (c * (1 - o)).toFixed(3); CAMS.style.transform = `translateX(-50%) translateY(${((1 - c) * 10).toFixed(1)}px)`; }
+});
+
+// ---------------------------------------------------------------- notification: your edit is ready -> opens into end card
+const WB = IF.appendChild($(`<div class="ban glass">${IC.claude(104)}<div style="flex:1;min-width:0"><div class="meta"><span>Claude</span><span style="text-transform:none">now</span></div>
+  <div class="ttl">Your edit is ready</div><div class="bd">Watch what it turns into</div></div>
+  <div style="position:relative;flex:none;width:96px;height:132px;border-radius:16px;overflow:hidden"><img src="${frameSrc(400)}" style="width:100%;height:100%;object-fit:cover">
+  <svg width="44" height="44" viewBox="0 0 44 44" style="position:absolute;left:26px;top:44px"><circle cx="22" cy="22" r="22" fill="rgba(0,0,0,.45)"/><path d="M17 13 L32 22 L17 31Z" fill="#fff"/></svg></div></div>`));
+UPD.push((t) => {
+  const t0 = M.WATCH - 0.05, t1 = tEnd;
+  if (!vis(WB, t > t0 && t < t1 + 0.2, "flex")) return;
+  const a = spring(t - t0, 0.72, 14), press = t > M.TURNS + 0.1 ? Math.sin(clamp((t - M.TURNS - 0.1) / 0.35) * Math.PI) : 0;
+  WB.style.transform = `translateY(${((1 - a) * -330).toFixed(1)}px) scale(${(1 - 0.03 * press).toFixed(3)})`;
+  WB.style.opacity = (clamp((t - t0) / 0.1) * (1 - prog(t, t1 - 0.02, 0.18))).toFixed(3);
+});
+
+// ---------------------------------------------------------------- end card: the banner opens into the app page
+const END = TOP.appendChild($(`<div class="end"><div class="bg"></div><div class="c"><div class="ic">${IC.ve(270)}</div>
+  <div class="t">Vibe Editor</div><div class="s">a plugin for Claude</div><div class="b">Edit your reels by chatting</div></div><div class="h"></div></div>`));
+UPD.push((t) => {
+  if (!vis(END, t > tEnd - 0.02)) return;
+  const s = t - tEnd + 0.02, p = ioQuint(clamp(s / 0.45));
+  // clip grows from the banner rect to full frame (iOS app-open zoom)
+  const L = lerp(70, 0, p), Tt = lerp(150, 0, p), R = lerp(70, 0, p), B = lerp(1920 - 150 - 190, 0, p), rad = lerp(44, 0, p);
+  END.style.clipPath = `inset(${Tt.toFixed(1)}px ${R.toFixed(1)}px ${B.toFixed(1)}px ${L.toFixed(1)}px round ${rad.toFixed(1)}px)`;
+  const c = END.querySelector(".c").children;
+  const ic = spring(s - 0.25, 0.55, 13);
+  c[0].style.transform = `scale(${ic.toFixed(3)})`; c[0].style.opacity = clamp((s - 0.25) / 0.1);
+  c[0].firstElementChild.style.boxShadow = "none"; c[0].style.filter = "drop-shadow(0 26px 40px rgba(60,60,160,.35))";
+  [1, 2, 3].forEach((k, j) => {
+    const q = spring(s - 0.42 - j * 0.1, 0.75, 13);
+    c[k].style.transform = `translateY(${((1 - q) * 50).toFixed(1)}px)`; c[k].style.opacity = clamp((s - 0.42 - j * 0.1) / 0.15);
+  });
+  const pulse = s > 1.2 ? 1 + 0.025 * Math.sin((s - 1.2) * 5) : 1;
+  c[3].style.transform += ` scale(${pulse.toFixed(3)})`;
+  END.querySelector(".h").style.opacity = clamp((s - 0.6) / 0.3);
+});
+</script>
+</body></html>

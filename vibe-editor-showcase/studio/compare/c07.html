@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- C07 "3D card flip": one 9:16 card in perspective. Front = the edit, back = the raw take. Before each of the
+style's beats the card spins to RAW, and spins back to EDITED exactly on the beat (light sweep + particle burst), so
+every big moment of the edit lands as a reveal. A RAW / EDITED toggle tracks the visible face. Intro: hook over a
+small card showing the raw take, first flip lands on the first frame of the edit. Outro: the card flips to a CTA face.
+texts:   hook_small, hook_big, title, left (RAW), right (EDITED), foot, cta_title, cta_sub, cta_tag, raw_label, ed_label
+palette: bg, bg2, fg, ink, accent, accent2, display, body
+opts:    card "soft" | "outline" | "print", pattern "none" | "halftone" | "grain", particle "dots" | "stars" | "dust",
+         rawLen (s of raw before a beat, 0.85), gap (min s between flips, 2.4), upper (uppercase labels, true) -->
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #st { position: absolute; inset: 0; overflow: hidden; }
+  .abs { position: absolute; }
+  #persp { position: absolute; left: 160px; top: 200px; width: 760px; height: 1351px; perspective: 2400px; }
+  #card { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  .face img.v { position: absolute; object-fit: cover; }
+  .sweep { position: absolute; inset: -20%; mix-blend-mode: screen; pointer-events: none; }
+  .tg { position: absolute; display: flex; align-items: center; border-radius: 999px; padding: 6px; }
+  .tg div { position: relative; z-index: 2; width: 200px; text-align: center; padding: 14px 0 10px; font-size: 30px; letter-spacing: 4px; }
+  .tg .ind { position: absolute; z-index: 1; top: 6px; height: calc(100% - 12px); width: 200px; border-radius: 999px; padding: 0; }
+</style></head>
+<body><div id="st"></div>
+<script src="../lib/cmp.js"></script>
+<script>
+const BG = P.bg || "#101010", BG2 = P.bg2 || "#1b1b1b", FG = P.fg || "#fff", INK = P.ink || "#000", AC = P.accent || "#FFD60A", AC2 = P.accent2 || "#FF3B30";
+const DF = P.display || "Anton-Regular", BF = P.body || "Montserrat-Black";
+const OP = C.opts || {}, CARD = OP.card || "soft", PAT = OP.pattern || "none", PART = OP.particle || "dots", UPC = OP.upper !== false;
+const U = (s) => UPC ? String(s).toUpperCase() : s;
+window.FONTS = [`400 100px ${DF}`, `400 40px ${BF}`];
+const ST = $id("st");
+ST.style.background = BG;
+// ---------------------------------------------------------------- flip schedule (same rule in c07.py)
+const RL = OP.rawLen || 0.85, GAP = OP.gap || 2.4, FD = 0.36;
+const FLIPS = []; { let last = -9; (C.beats || []).slice().sort((a, b) => a - b).forEach(b => { if (b >= 2.0 && b <= D - 1.0 && b - last >= GAP) { FLIPS.push(b); last = b; } }); }
+// angle of the card at reel time r / abs time t: 0 = edited, 180 = raw
+function angleAt(t) {
+  const r = t - I;
+  if (t < I) return 180 + 180 * ioCubic(prog(t, I - FD, FD));                // intro: raw, lands on the edit at I
+  if (t > I + D + 0.1) return 360 + 180 * ioCubic(prog(t, I + D + 0.12, 0.5));     // outro: flip to the CTA face
+  let a = 360;
+  FLIPS.forEach(b => { a += 180 * ioCubic(prog(r, b - RL - FD, FD)) + 180 * ioCubic(prog(r, b - FD, FD)); });
+  return a;
+}
+const lands = () => [I].concat(FLIPS.map(b => I + b));            // edited lands (light sweep + burst)
+// ---------------------------------------------------------------- stage background
+const BGC = ST.appendChild($(`<canvas class="abs" style="left:0;top:0" width="1080" height="1920"></canvas>`)).getContext("2d");
+if (PAT === "halftone") ST.appendChild($(`<div class="abs" style="inset:0;background-image:radial-gradient(circle, ${AC2}55 0 4px, transparent 4.8px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, #000 85%)"></div>`));
+const GLOW = ST.appendChild($(`<div class="abs" style="left:-160px;top:300px;width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle, ${AC}33 0%, ${AC}00 62%)"></div>`));
+const GR = PAT === "grain" ? ST.appendChild($(`<canvas class="abs" style="left:0;top:0;mix-blend-mode:overlay;opacity:.45;z-index:30" width="1080" height="1920"></canvas>`)).getContext("2d") : null;
+const TILE = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), r = rng(9), im = x.createImageData(256, 256);
+  for (let i = 0; i < 65536; i++) { const v = 128 + (r() + r() + r() - 1.5) * 130; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); return c; })();
+// ---------------------------------------------------------------- top: title + RAW / EDITED toggle
+const TOPT = ST.appendChild($(`<div class="abs" style="left:0;width:1080px;top:70px;text-align:center;font-family:${BF};font-size:26px;letter-spacing:6px;color:${FG};opacity:.8">${U(X.title || "Before / After")}</div>`));
+const TGL = ST.appendChild($(`<div class="tg" style="left:334px;top:112px;background:${BG2};${CARD === "outline" ? `border:6px solid ${INK};box-shadow:6px 6px 0 ${INK}` : `border:2px solid ${FG}22`}">
+  <div class="ind"></div><div class="l" style="font-family:${BF}">${U(X.left || "Raw")}</div><div class="r" style="font-family:${BF}">${U(X.right || "Edited")}</div></div>`));
+const IND = TGL.querySelector(".ind"); IND.style.background = AC;
+const FOOT = ST.appendChild($(`<div class="abs" style="left:0;width:1080px;top:1574px;text-align:center;font-family:${BF};font-size:28px;letter-spacing:4px;color:${FG}"></div>`));
+// ---------------------------------------------------------------- hook (intro)
+const HK = ST.appendChild($(`<div class="abs" style="left:60px;width:960px;top:236px;text-align:center">
+  <div class="a" style="font-family:${BF};font-size:50px;color:${FG};opacity:.85">${X.hook_small || "Same clip."}</div>
+  <div class="b" style="font-family:${DF};font-size:150px;line-height:1;color:${AC};margin-top:16px">${X.hook_big || "One prompt."}</div></div>`));
+// ---------------------------------------------------------------- the card
+const SH = ST.appendChild($(`<div class="abs" style="left:240px;top:1560px;width:600px;height:70px;border-radius:50%;background:radial-gradient(ellipse, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 70%)"></div>`));
+const PER = ST.appendChild($(`<div id="persp"><div id="card"></div></div>`)), CD = PER.firstElementChild;
+const inset = CARD === "print" ? [22, 22, 22, 96] : [0, 0, 0, 0];     // l t r b
+function face(back, label) {
+  const sty = CARD === "outline" ? `border:12px solid ${INK};border-radius:22px;background:${BG2}` : CARD === "print" ? `background:${P.paper || "#F7F1E4"};border-radius:6px` : `border-radius:34px;background:${BG2};border:2px solid ${FG}26`;
+  const f = CD.appendChild($(`<div class="face" style="${sty};${back ? "transform:rotateY(180deg)" : ""}">
+    <img class="v" style="left:${inset[0]}px;top:${inset[1]}px;width:calc(100% - ${inset[0] + inset[2]}px);height:calc(100% - ${inset[1] + inset[3]}px)">
+    ${CARD === "print" ? `<div class="abs" style="left:30px;bottom:24px;font-family:${DF};font-size:46px;color:#2b2420">${label}</div><div class="abs" style="right:30px;bottom:32px;font-family:${BF};font-size:22px;letter-spacing:3px;color:${AC2}">${back ? "FRAME 00A" : "FRAME 01A"}</div>`
+      : `<div class="abs" style="left:26px;top:26px;padding:12px 20px 8px;border-radius:${CARD === "outline" ? 4 : 999}px;font-family:${BF};font-size:28px;letter-spacing:3px;background:${back ? FG : AC};color:${back ? BG : INK};${CARD === "outline" ? `border:5px solid ${INK}` : ""}">${label}</div>`}
+    <div class="cta abs" style="inset:0;display:none;background:${BG2};flex-direction:column;justify-content:center;align-items:center;text-align:center"></div>
+    <div class="sweep"></div></div>`));
+  return f;
+}
+const FF = face(false, U(X.ed_label || X.right || "Edited")), FB = face(true, U(X.raw_label || X.left || "Raw"));
+const CTA = FB.querySelector(".cta");
+CTA.innerHTML = `<div style="width:120px;height:12px;background:${AC};margin-bottom:56px"></div>
+  <div style="font-family:${DF};font-size:150px;line-height:1;color:${FG}">${X.cta_title || "Vibe Editor"}</div>
+  <div style="font-family:${BF};font-size:52px;color:${AC};margin-top:28px">${X.cta_sub || "a plugin for Claude"}</div>
+  <div style="margin-top:64px;font-family:${BF};font-size:30px;letter-spacing:4px;color:${BG};background:${AC};padding:20px 40px 16px;border-radius:${CARD === "outline" ? 6 : 999}px;${CARD === "outline" ? `border:6px solid ${INK};box-shadow:6px 6px 0 ${INK};color:${INK}` : ""}">${U(X.cta_tag || "edit by chatting")}</div>`;
+// particles
+const PC = ST.appendChild($(`<canvas class="abs" style="left:0;top:0;z-index:20" width="1080" height="1920"></canvas>`)).getContext("2d");
+function star(ctx, r) { ctx.beginPath(); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 - Math.PI / 2, rr = k % 2 ? r * 0.45 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); }
+function burst(t, t0, seed) {
+  const s = t - t0; if (s < 0 || s > 1.2) return;
+  const r = rng(seed * 97 + 13), cols = [AC, AC2, FG];
+  for (let k = 0; k < 34; k++) {
+    const side = r(), ex = side < 0.5 ? (r() < 0.5 ? 160 : 920) : 160 + r() * 760, ey = side < 0.5 ? 200 + r() * 1351 : (r() < 0.5 ? 200 : 1551);
+    const ang = Math.atan2(ey - 875, ex - 540) + (r() - 0.5) * 0.8, sp = 380 + r() * 620, life = 0.6 + r() * 0.55;
+    if (s > life) continue;
+    const x = ex + Math.cos(ang) * sp * s, y = ey + Math.sin(ang) * sp * s + 260 * s * s, a = 1 - s / life, sz = (PART === "dust" ? 3 + r() * 5 : 8 + r() * 12);
+    PC.save(); PC.translate(x, y); PC.rotate(s * 6 * (r() - 0.5)); PC.globalAlpha = a;
+    if (PART === "stars") { star(PC, sz * 1.3); PC.fillStyle = cols[k % 3]; PC.fill(); PC.lineWidth = 4; PC.strokeStyle = INK; PC.stroke(); }
+    else if (PART === "dust") { const g = PC.createRadialGradient(0, 0, 0, 0, 0, sz * 2.4); g.addColorStop(0, "rgba(255,220,160,.95)"); g.addColorStop(1, "rgba(255,160,60,0)"); PC.fillStyle = g; PC.beginPath(); PC.arc(0, 0, sz * 2.4, 0, 7); PC.fill(); }
+    else { PC.fillStyle = cols[k % 3]; PC.beginPath(); PC.arc(0, 0, sz / 2, 0, 7); PC.fill(); }
+    PC.restore();
+  }
+}
+
+window.renderAt = async (t) => {
+  const r = reelT(t);
+  // ---- background
+  BGC.clearRect(0, 0, 1080, 1920);
+  GLOW.style.transform = `translate(${(70 * Math.sin(t * 0.5)).toFixed(1)}px, ${(50 * Math.cos(t * 0.4)).toFixed(1)}px)`;
+  if (GR) { GR.clearRect(0, 0, 1080, 1920); const q = rng(Math.round(t * 30) * 7 + 3), ox = Math.floor(q() * 256), oy = Math.floor(q() * 256);
+    for (let y = -oy; y < 1920; y += 256) for (let x = -ox; x < 1080; x += 256) GR.drawImage(TILE, x, y); }
+  // ---- card pose
+  const A = angleAt(t), m = ((A % 360) + 360) % 360, edge = Math.abs(Math.sin(A * Math.PI / 180));
+  const intro = 1 - ioCubic(prog(t, I - 0.6, 0.6)), enter = spring(t - 0.05, 0.62, 10);
+  const sc = (0.66 + 0.34 * (1 - intro)) * (1 - 0.07 * edge) * (0.7 + 0.3 * enter);
+  const ty = 250 * intro + (1 - enter) * 900 - 24 * edge;
+  CD.style.transform = `translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(4)}) rotateY(${A.toFixed(2)}deg) rotateX(${(4 * edge).toFixed(2)}deg)`;
+  SH.style.opacity = (0.9 - 0.5 * edge).toFixed(3); SH.style.transform = `scaleX(${(1 - 0.55 * edge).toFixed(3)}) translateY(${(Math.max(0, ty) * 0.2).toFixed(1)}px)`;
+  const showRaw = m > 90 && m < 270, inOutro = t > I + D + 0.1;
+  // ---- toggle + foot
+  IND.style.left = (6 + 200 * (1 - (1 - Math.cos(A * Math.PI / 180)) / 2)).toFixed(1) + "px";
+  TGL.querySelector(".l").style.color = showRaw ? INK : FG; TGL.querySelector(".r").style.color = showRaw ? FG : INK;
+  TGL.style.opacity = TOPT.style.opacity = (1 - prog(t, I + D + 0.1, 0.3)) * clamp(t / 0.3);
+  const nFl = FLIPS.filter(b => r >= b - 0.01).length;
+  FOOT.textContent = t < I ? U(X.foot || "Watch it flip on the beat") : inOutro ? "" : `${U(showRaw ? (X.left || "Raw") : (X.right || "Edited"))}  ·  ${String(nFl).padStart(2, "0")} / ${String(FLIPS.length).padStart(2, "0")}`;
+  FOOT.style.opacity = 0.8 * clamp(t / 0.3);
+  // ---- hook
+  const HB = HK.querySelector(".b"); if (!HB.dataset.fit) { HB.dataset.fit = 1; HB.style.display = "inline-block"; HB.style.whiteSpace = "nowrap"; let fs = 150, n = 0; while (HB.offsetWidth > 940 && n++ < 50) { fs *= 0.95; HB.style.fontSize = fs + "px"; } }
+  HK.style.opacity = clamp((t - 0.05) / 0.2) * (1 - prog(t, I - 0.4, 0.35));
+  const hb = spring(t - 0.35, 0.5, 13); HK.querySelector(".b").style.transform = `scale(${(0.6 + 0.4 * hb).toFixed(3)})`; HK.querySelector(".b").style.opacity = clamp((t - 0.35) / 0.1);
+  HK.style.transform = `translateY(${(-60 * prog(t, I - 0.4, 0.35)).toFixed(1)}px)`;
+  // ---- CTA face for the outro
+  vis(CTA, inOutro, "flex"); FB.querySelector("img.v").style.visibility = inOutro ? "hidden" : "visible";
+  // ---- light sweep + particles on every landing
+  PC.clearRect(0, 0, 1080, 1920);
+  let sw = -1; lands().forEach((L, k) => { if (t >= L - 0.02 && t < L + 0.6) sw = (t - L + 0.02) / 0.62; burst(t, L - 0.02, k + 1); });
+  if (inOutro) { const L = I + D + 0.62; if (t >= L) { sw = Math.max(sw, (t - L) / 0.62); burst(t, L, 99); } }
+  [FF, FB].forEach(f => { const s = f.querySelector(".sweep");
+    if (sw >= 0 && sw <= 1) { const x = lerp(-60, 160, oCubic(sw)); s.style.display = "block";
+      s.style.background = `linear-gradient(115deg, rgba(255,255,255,0) ${x - 18}%, rgba(255,255,255,.55) ${x}%, rgba(255,255,255,0) ${x + 18}%)`; } else s.style.display = "none"; });
+  await Promise.all([setVideo(FF.querySelector("img.v"), "ed", r), setVideo(FB.querySelector("img.v"), "raw", r)]);
+  await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+};
+</script></body></html>

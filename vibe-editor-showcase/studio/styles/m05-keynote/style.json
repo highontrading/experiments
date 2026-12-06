@@ -1,0 +1,31 @@
+{
+  "name": "Tech Keynote Launch",
+  "job": "man",
+  "cuts": "soft",
+  "tail": 2.4,
+  "focus": [540, 800],
+  "camera": [[0, 1.03], [5.75, 1.07], [6.15, 1.15], [7.95, 1.17], [8.32, 1.04], [12.75, 1.09], [13.1, 1.05], [17.95, 1.1], [18.35, 1.02],
+             [21.6, 1.02], [22.1, 1.07], ["T", 1.1]],
+  "beats": ["NOED", "NOTL", "CUTS", "CAPS", "ZOOMS", "MUSIC", "COLOR", "VE", "TURNS"],
+  "music": {"prompt": "Instrumental ambient cinematic electronic product launch music, like a tech keynote reveal film: warm analog synth pads, soft pulsing arpeggio, airy shimmer, subtle deep sub bass and gentle modern drums entering softly, optimistic and premium, 100 bpm, starts immediately, no vocals", "db": -20, "duck": 0.5},
+  "sfx": {
+    "swell": {"prompt": "soft warm synth swell rising and blooming, airy, premium tech reveal, gentle, no drums", "dur": 1.6, "influence": 0.6},
+    "glass": {"prompt": "single soft glassy UI click, clean, crystal tap, premium interface sound", "dur": 0.5, "influence": 0.7},
+    "tap": {"prompt": "single very soft muted interface tap, subtle, short, dry", "dur": 0.5, "influence": 0.7},
+    "air": {"prompt": "soft short airy whoosh, smooth, gentle, like a card sliding on glass", "dur": 0.7, "influence": 0.6},
+    "reveal": {"prompt": "deep soft cinematic sub impact with bright glassy shimmer tail, tech product reveal, elegant", "dur": 2.2, "influence": 0.6},
+    "shimmer": {"prompt": "short bright sparkling glassy shimmer, chime-like, delicate", "dur": 1.0, "influence": 0.6}
+  },
+  "room": 0.9, "wet": 0.16,
+  "compare": {
+    "template": "c05", "I": 2.4, "O": 2.8,
+    "texts": {"comment_user": "dan.creates", "comment": "how do you edit like this?? 😮", "reply_label": "Reply to dan.creates's comment",
+              "hook_small": "Fair question. The answer:", "hook_big": "One sentence.", "before": "Before", "after": "After",
+              "prompt": "Make it look like a launch film.", "side_comments": ["that No editor. card 🔥", "wait this is one prompt??", "the feature cards!!", "looks like a launch event", "need this plugin rn"],
+              "cta_title": "Vibe Editor", "cta_sub": "a plugin for Claude", "cta_tag": "edit by chatting"},
+    "palette": {"bg": "#07070a", "bg2": "#151227", "fg": "#ffffff", "accent": "#a47bff", "accent2": "#ff6fb0",
+                "grad": "linear-gradient(90deg,#6ea8ff 0%,#a47bff 36%,#ff6fb0 70%,#ffb26b 100%)",
+                "display": "Inter Display", "display_weight": 800, "body": "Inter Display", "body_weight": 600, "sticker": "glass"},
+    "opts": {"pip": "glass", "likes": 31400}
+  }
+}

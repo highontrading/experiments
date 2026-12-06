@@ -1,0 +1,286 @@
+{
+ "name": "Kinetic Type",
+ "job": "man",
+ "cuts": "hard",
+ "tail": 2.0,
+ "focus": [
+  540,
+  820
+ ],
+ "camera": [
+  [
+   0,
+   1.0
+  ],
+  [
+   "DUBAI-0.03",
+   1.0
+  ],
+  [
+   "DUBAI",
+   1.08
+  ],
+  [
+   "SHOOT-0.03",
+   1.08
+  ],
+  [
+   "SHOOT",
+   1.02
+  ],
+  [
+   "NOED-0.03",
+   1.02
+  ],
+  [
+   "NOED",
+   1.16
+  ],
+  [
+   "NOTL-0.03",
+   1.16
+  ],
+  [
+   "NOTL",
+   1.06
+  ],
+  [
+   8.1,
+   1.08
+  ],
+  [
+   8.14,
+   1.0
+  ],
+  [
+   "RAW-0.03",
+   1.0
+  ],
+  [
+   "RAW",
+   1.08
+  ],
+  [
+   "CLAUDE-0.03",
+   1.08
+  ],
+  [
+   "CLAUDE",
+   1.14
+  ],
+  [
+   12.88,
+   1.16
+  ],
+  [
+   12.92,
+   1.02
+  ],
+  [
+   "CUTS-0.03",
+   1.02
+  ],
+  [
+   "CUTS",
+   1.12
+  ],
+  [
+   "CAPS-0.03",
+   1.12
+  ],
+  [
+   "CAPS",
+   1.04
+  ],
+  [
+   "ZOOMS-0.03",
+   1.04
+  ],
+  [
+   "ZOOMS",
+   1.2
+  ],
+  [
+   "MUSIC-0.03",
+   1.2
+  ],
+  [
+   "MUSIC",
+   1.06
+  ],
+  [
+   "COLOR-0.03",
+   1.06
+  ],
+  [
+   "COLOR",
+   1.14
+  ],
+  [
+   "ALL-0.03",
+   1.14
+  ],
+  [
+   "ALL",
+   1.04
+  ],
+  [
+   18.18,
+   1.06
+  ],
+  [
+   18.22,
+   1.0
+  ],
+  [
+   "VE-0.03",
+   1.0
+  ],
+  [
+   "VE",
+   1.1
+  ],
+  [
+   "PLUGIN-0.03",
+   1.1
+  ],
+  [
+   "PLUGIN",
+   1.04
+  ],
+  [
+   "SO-0.03",
+   1.04
+  ],
+  [
+   "SO",
+   1.0
+  ],
+  [
+   "WATCH-0.03",
+   1.0
+  ],
+  [
+   "WATCH",
+   1.08
+  ],
+  [
+   "T",
+   1.12
+  ]
+ ],
+ "beats": [
+  "NOED",
+  "NOTL",
+  "CUTS",
+  "CAPS",
+  "ZOOMS",
+  "MUSIC",
+  "COLOR",
+  "VE",
+  "WATCH"
+ ],
+ "music": {
+  "prompt": "Instrumental house / UK garage track at 124 bpm: punchy four-on-the-floor kick, shuffled swung 2-step hi-hats, crisp claps, deep rolling sub bassline, chopped organ chord stabs, clean modern club mix, full groove from the very first second, no intro, no build-up, no vocals",
+  "db": -20,
+  "duck": 0.5
+ },
+ "sfx": {
+  "hit": {
+   "prompt": "single tight dry percussive rimshot clap hit, crisp, very short, no reverb",
+   "dur": 0.5,
+   "influence": 0.75
+  },
+  "kick": {
+   "prompt": "single punchy club kick drum layered with a tight clap, dry, short",
+   "dur": 0.6,
+   "influence": 0.75
+  },
+  "hat": {
+   "prompt": "single crisp closed hi-hat tick, very short, dry",
+   "dur": 0.5,
+   "influence": 0.75
+  },
+  "sub": {
+   "prompt": "single deep 808 sub bass drop hit with short tail, clean, no distortion",
+   "dur": 1.2,
+   "influence": 0.7
+  },
+  "stab": {
+   "prompt": "single short house organ chord stab, punchy, dry, one hit",
+   "dur": 0.6,
+   "influence": 0.7
+  },
+  "rise": {
+   "prompt": "short reverse cymbal swell rising into a hit, 1 second, ends abruptly",
+   "dur": 1.2,
+   "influence": 0.6
+  }
+ },
+ "room": 0.4,
+ "wet": 0.06,
+ "page": {
+  "bpm": 123.0,
+  "phase": 0.06
+ },
+ "compare": {
+  "template": "c06",
+  "I": 2.3,
+  "O": 2.8,
+  "texts": {
+   "hook_small": "One clip. One sentence. Zero keyframes.",
+   "hook_big": "NO TIMELINE.",
+   "prompt": "make it move: kinetic type on the beat",
+   "left": "RAW",
+   "right": "KINETIC CUT",
+   "app": "Vibe Editor",
+   "project": "marina_walk.vibe",
+   "cta_title": "Vibe Editor",
+   "cta_sub": "a plugin for Claude",
+   "cta_tag": "type it, don't keyframe it",
+   "done": "Done. 124 bpm, 1080\u00d71920, exported."
+  },
+  "palette": {
+   "bg": "#000000",
+   "panel": "#0d0d0d",
+   "panel2": "#181818",
+   "line": "#2b2b2b",
+   "fg": "#ffffff",
+   "dim": "#7d7d7d",
+   "accent": "#D4FF1E",
+   "accent2": "#ffffff",
+   "display": "Archivo-Expanded-900",
+   "body": "Inter",
+   "mono": "JetBrains Mono"
+  },
+  "opts": {
+   "radius": 6,
+   "steps": [
+    [
+     0.5,
+     "Synced type to the 123 bpm grid"
+    ],
+    [
+     "NOED",
+     "Strike-through on NO EDITOR"
+    ],
+    [
+     "CUTS",
+     "Slat wipes on the 3 cuts"
+    ],
+    [
+     "ZOOMS",
+     "Beat punch-ins on the list"
+    ],
+    [
+     "VE",
+     "Name behind your head (cut-out)"
+    ],
+    [
+     "WATCH",
+     "End card locked to the beat"
+    ]
+   ]
+  }
+ }
+}

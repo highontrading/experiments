@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- W07 Watercolor / Ink Calm: pastel watercolour washes bloom open on the footage (pigment edges, granulation,
+soft bleeding fronts), ink line art draws itself (botanical sprigs, arrows, a phone, a film frame), serif italic
+captions sit on a fresh wash per phrase, script for the feeling words. Lofi piano, water drops, brush strokes. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --ink: #3a3550; --rose: #a24a64; }
+  .ser { font-family: "InstrumentSerif-Italic"; color: var(--ink); white-space: nowrap; line-height: 1; }
+  .scr { font-family: "Satisfy-Regular"; color: var(--ink); white-space: nowrap; line-height: 1.2; }
+  .hw { font-family: "Caveat-600"; color: var(--ink); white-space: nowrap; line-height: 1; }
+  .cap { position: absolute; left: 0; width: 1080px; top: 1262px; text-align: center; }
+  .cap .ln { display: inline-block; padding: 10px 20px; }
+  .cap .w { display: inline-block; margin: 0 10px; font-family: "InstrumentSerif-Italic"; font-size: 78px; color: var(--ink); line-height: 1.1; }
+  .cap .w.k { font-family: "Satisfy-Regular"; font-size: 74px; color: var(--rose); }
+  .paper { position: absolute; background-color: #fbf8f1; box-shadow: 0 24px 40px -22px rgba(40,30,40,.45);
+           clip-path: polygon(0 2%, 4% 0, 12% 1%, 24% 0, 37% 1.2%, 50% 0, 63% 1%, 76% 0, 88% 1.2%, 97% 0, 100% 3%, 99.4% 20%, 100% 40%, 99.3% 60%, 100% 80%, 99.5% 97%,
+                              96% 100%, 85% 99%, 72% 100%, 60% 98.8%, 47% 100%, 34% 99%, 21% 100%, 9% 98.8%, 2% 100%, 0 96%, .6% 78%, 0 58%, .7% 38%, 0 18%); }
+  svg.dd { position: absolute; left: 0; top: 0; overflow: visible; }
+  svg.dd path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["400 80px InstrumentSerif-Italic", "400 80px Satisfy-Regular", "400 80px Caveat-600"];
+const INK = "#3a3550", ROSE = "#a24a64", TERRA = "#c46a4b";
+const PAL = { blush: "#f0aaa3", peach: "#f6c596", sage: "#a9c79e", lav: "#bba9dc", sky: "#a6c8e8", butter: "#f3dc8c", terra: "#e39a7c" };
+const tEnd = M.LAST + 0.05;
+STYLE.videoFx = () => ({ filter: "contrast(1.02) saturate(1.04) brightness(1.03) sepia(.05)" });
+STYLE.needCut = (t) => t > M.VE - 0.5 && t < M.BEFORE - 0.3;
+
+// ---------------------------------------------------------------- watercolour engine (pre-painted washes, revealed by a bleeding front)
+const hexRGB = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function shapeR(seed, rough = 0.1) { const r = rng(seed), hs = [...Array(6)].map((_, i) => [r() * 6.28, (r() - .5) * rough * 2 / (1 + i * .35)]);
+  return (a) => { let v = 1; hs.forEach(([ph, am], i) => v += am * Math.sin(a * (i + 2) + ph)); return v; }; }
+function blobPath(x, cx, cy, rx, ry, R, n = 90) { x.beginPath(); for (let k = 0; k <= n; k++) { const a = k / n * 6.2832, v = R(a); const px = cx + Math.cos(a) * rx * v, py = cy + Math.sin(a) * ry * v; k ? x.lineTo(px, py) : x.moveTo(px, py); } x.closePath(); }
+function makeWash(w, h, col, seed, dens = 0.62) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"), r = rng(seed), [R, G, B] = hexRGB(col);
+  const R0 = shapeR(seed + 3, 0.11);
+  x.filter = "blur(3px)"; x.fillStyle = `rgba(${R},${G},${B},${dens})`; blobPath(x, w / 2, h / 2, w * .44, h * .4, R0); x.fill();
+  x.save(); blobPath(x, w / 2, h / 2, w * .44, h * .4, R0); x.clip(); x.filter = "blur(10px)";
+  for (let i = 0; i < 26; i++) { const cx = w * (.1 + .8 * r()), cy = h * (.1 + .8 * r()), rr = Math.min(w, h) * (.12 + .3 * r());
+    const lighter = r() < .35, g = x.createRadialGradient(cx, cy, 0, cx, cy, rr);
+    g.addColorStop(0, lighter ? "rgba(255,252,245,.28)" : `rgba(${R * .85 | 0},${G * .85 | 0},${B * .85 | 0},.20)`); g.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = g; x.fillRect(0, 0, w, h); }
+  x.filter = "none";
+  for (let i = 0; i < w * h / 260; i++) { x.fillStyle = `rgba(${R * .7 | 0},${G * .7 | 0},${B * .7 | 0},${(.05 + .1 * r()).toFixed(3)})`; x.fillRect(r() * w, r() * h, 1.6, 1.6); }
+  x.restore();
+  x.filter = "blur(2.2px)"; x.lineWidth = 5; x.strokeStyle = `rgba(${R * .78 | 0},${G * .78 | 0},${B * .78 | 0},.55)`; blobPath(x, w / 2, h / 2, w * .44, h * .4, R0); x.stroke();
+  x.filter = "none";
+  return c;
+}
+const TMP = document.createElement("canvas"); TMP.width = 1080; TMP.height = 1920; const tx = TMP.getContext("2d");
+// paint a wash at (x,y,w,h) on ctx; p = bloom progress 0..1 (front grows from (ox,oy) in 0..1 of the box), a = alpha
+function paint(ctx, wash, x, y, w, h, p, a = 1, seed = 1, ox = .5, oy = .5) {
+  if (p <= 0 || a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a;
+  if (p >= 1) { ctx.drawImage(wash, x, y, w, h); ctx.restore(); return; }
+  tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = "source-over"; tx.clearRect(x - 20, y - 20, w + 40, h + 40);
+  const R = shapeR(seed * 7 + 1, 0.16), cx = x + w * ox, cy = y + h * oy, maxR = Math.hypot(Math.max(ox, 1 - ox) * w, Math.max(oy, 1 - oy) * h) * 1.12;
+  tx.filter = "blur(7px)"; tx.fillStyle = "#000"; blobPath(tx, cx, cy, maxR * p, maxR * p * .92, R); tx.fill(); tx.filter = "none";
+  tx.globalCompositeOperation = "source-in"; tx.drawImage(wash, x, y, w, h); tx.globalCompositeOperation = "source-over";
+  ctx.drawImage(TMP, x - 20, y - 20, w + 40, h + 40, x - 20, y - 20, w + 40, h + 40);
+  ctx.restore();
+}
+const bloom = (t, t0, d = 0.9) => oCubic(prog(t, t0, d));
+const W_ = {};
+const wash = (k, w, h, col, seed, dens) => W_[k] || (W_[k] = makeWash(w, h, col, seed, dens));
+// paper texture
+const NZ = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), r = rng(77);
+  for (let i = 0; i < 9000; i++) { const v = 150 + r() * 80 | 0; x.fillStyle = `rgba(${v},${v - 8},${v - 20},${(.04 + r() * .06).toFixed(3)})`; x.fillRect(r() * 256, r() * 256, 1 + r() * 2, 1 + r() * 2); }
+  return c.toDataURL(); })();
+const paperBG = `background-image:url(${NZ});`;
+
+// ---------------------------------------------------------------- ink line kit
+function smooth(p) { let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+  for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+    d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`; }
+  return d; }
+function arrow(x0, y0, x1, y1, bend = .3, hl = 26) { const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+  const p = [0, .25, .5, .75, 1].map(u => [x0 + dx * u + nx * Math.sin(u * Math.PI) * bend * L, y0 + dy * u + ny * Math.sin(u * Math.PI) * bend * L]);
+  const q = p[3], an = Math.atan2(y1 - q[1], x1 - q[0]);
+  return [smooth(p), `M${(x1 - hl * Math.cos(an - .45)).toFixed(1)} ${(y1 - hl * Math.sin(an - .45)).toFixed(1)} L${x1} ${y1} L${(x1 - hl * Math.cos(an + .45)).toFixed(1)} ${(y1 - hl * Math.sin(an + .45)).toFixed(1)}`]; }
+// botanical sprig: stem through pts, almond leaves alternating; returns [stem, ...leaves]
+function sprig(pts, nLeaf, size, seed) {
+  const r = rng(seed), out = [smooth(pts)];
+  for (let i = 0; i < nLeaf; i++) {
+    const u = (i + 1) / (nLeaf + 1), k = Math.min(pts.length - 2, Math.floor(u * (pts.length - 1))), f = u * (pts.length - 1) - k;
+    const bx = lerp(pts[k][0], pts[k + 1][0], f), by = lerp(pts[k][1], pts[k + 1][1], f);
+    const ta = Math.atan2(pts[k + 1][1] - pts[k][1], pts[k + 1][0] - pts[k][0]), side = i % 2 ? 1 : -1, a = ta + side * (0.7 + r() * .3), L = size * (0.75 + r() * .45) * (1 - u * .35);
+    const tx_ = bx + Math.cos(a) * L, ty_ = by + Math.sin(a) * L, w = L * .38, pa = a + Math.PI / 2;
+    const m1 = [bx + Math.cos(a) * L * .5 + Math.cos(pa) * w, by + Math.sin(a) * L * .5 + Math.sin(pa) * w], m2 = [bx + Math.cos(a) * L * .5 - Math.cos(pa) * w, by + Math.sin(a) * L * .5 - Math.sin(pa) * w];
+    out.push(`M${bx.toFixed(1)} ${by.toFixed(1)} Q${m1[0].toFixed(1)} ${m1[1].toFixed(1)} ${tx_.toFixed(1)} ${ty_.toFixed(1)} Q${m2[0].toFixed(1)} ${m2[1].toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} M${bx.toFixed(1)} ${by.toFixed(1)} L${(bx + Math.cos(a) * L * .7).toFixed(1)} ${(by + Math.sin(a) * L * .7).toFixed(1)}`);
+  }
+  return out;
+}
+const sv = (w, h, paths, x = 0, y = 0, cls = "") => `<svg class="dd ${cls}" width="${w}" height="${h}" style="left:${x}px;top:${y}px">${paths.map(q => typeof q === "string" ? [q, INK, 3] : q).map(([d, c, sw]) => `<path d="${d}" pathLength="1" stroke="${c}" stroke-width="${sw}"/>`).join("")}</svg>`;
+const draw = (p, q) => { p.style.strokeDashoffset = (1 - clamp(q)).toFixed(4); p.style.opacity = q > .002 ? 1 : 0; };
+const drawSeq = (paths, t, t0, each, gap) => paths.forEach((p, i) => draw(p, ioSine(prog(t, t0 + i * gap, each))));
+// ink appears: fade + blur-to-sharp (ink soaking into paper)
+const inkIn = (el, t, t0, d = 0.5) => { const p = oCubic(prog(t, t0, d)); fx(el, p, (1 - p) * 6); return p; };
+const wrt = (el, p) => { el.style.clipPath = `inset(-30% ${((1 - clamp(p)) * 100).toFixed(2)}% -30% -3%)`; };
+const fade = (t, t1, d = 0.5) => 1 - ioSine(prog(t, t1, d));
+const CLAUDE = (s, c = TERRA) => `<svg width="${60 * s}" height="${60 * s}" viewBox="0 0 60 60"><g stroke="${c}" stroke-width="4.5" stroke-linecap="round">${[...Array(10)].map((_, k) => {
+  const a = k * Math.PI / 5 + .3, r2 = 23 + (k % 3) * 2.5; return `<line x1="${(30 + 5 * Math.cos(a)).toFixed(1)}" y1="${(30 + 5 * Math.sin(a)).toFixed(1)}" x2="${(30 + r2 * Math.cos(a)).toFixed(1)}" y2="${(30 + r2 * Math.sin(a)).toFixed(1)}"/>`; }).join("")}</g></svg>`;
+
+// ---------------------------------------------------------------- captions: serif italic on a fresh wash per phrase
+const CAP = IF.appendChild($(`<div class="cap"><div class="ln"></div></div>`));
+const LN = CAP.firstElementChild;
+const KW = new Set([5, 6, 9, 16, 18, 20, 25, 28, 31, 36, 37, 38, 39, 40, 43, 52, 56, 60, 65]);
+const CH = chunks({ maxWords: 3, maxChars: 18, gap: 0.3 });
+const CCOL = [PAL.blush, PAL.sage, PAL.peach, PAL.lav, PAL.sky, PAL.butter];
+let cur = -1, capW = 400;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.12 <= t) k = i;
+  const on = k >= 0 && t < tEnd - 0.1 && t < CH[k].e + 0.8;
+  if (!vis(CAP, on)) return;
+  const c = CH[k];
+  if (k !== cur) { LN.innerHTML = c.words.map(w => `<span class="w${KW.has(w.i) ? " k" : ""}">${w.text.replace(/[.,!?]$/, "")}</span>`).join(""); cur = k; capW = LN.offsetWidth; }
+  const nx = CH[k + 1], o = nx ? prog(t, nx.t - 0.2, 0.1) : prog(t, Math.min(c.e + 0.55, tEnd - 0.4), 0.25);
+  const ww = Math.max(320, capW + 150), wh = 190, wx = 540 - ww / 2, wy = 1250;
+  paint(cf, wash("cap" + (k % 6), 900, 220, CCOL[k % 6], 100 + k % 6, 0.82), wx, wy, ww, wh, bloom(t, c.t - 0.14, 0.4), 1 - o, k, 0.2, 0.5);
+  [...LN.children].forEach((el, j) => inkIn(el, t, c.words[j].t - 0.08, 0.3));
+  CAP.style.opacity = 1 - o;
+});
+
+// ---------------------------------------------------------------- hook: "I didn't edit this." / "I described it."
+const HK = IF.appendChild($(`<div class="abs" style="left:0;top:210px;width:1080px;text-align:center">
+  <div class="ser" style="font-size:86px">I didn't edit this.</div>
+  <div class="scr" style="font-size:128px;margin-top:10px;color:${ROSE}">I described it.</div>
+  ${sv(1080, 300, [[smooth([[300, 262], [450, 252], [620, 258], [790, 246]]), INK, 4]], 0, 0)}</div>`));
+UPD.push((t) => {
+  const t1 = M.EVENING - 0.35;
+  if (!vis(HK, t < t1 + 0.6)) return;
+  const a = fade(t, t1, 0.5);
+  paint(cf, wash("hook", 980, 460, PAL.blush, 11, 0.7), 50, 140, 980, 440, bloom(t, 0.0, 0.8), a, 2, .5, .4);
+  inkIn(HK.children[0], t, 0.12, 0.5); wrt(HK.children[1], ioSine(prog(t, 0.55, 0.75)));
+  draw(HK.querySelector("path"), ioSine(prog(t, 1.15, 0.45)));
+  HK.style.opacity = a;
+});
+
+// ---------------------------------------------------------------- evening walk: sage wash, sprig + setting sun drawn in ink
+const EV = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:700px">
+  ${sv(1080, 700, [...sprig([[80, 600], [92, 500], [104, 400], [140, 300]], 7, 46, 5), [`M720 330 A80 80 0 0 1 880 330 M690 330 L910 330`, INK, 3.5],
+                   ...[0, 1, 2, 3, 4].map(k => { const a = Math.PI * (1.1 + .2 * k); return [`M${(800 + 100 * Math.cos(a)).toFixed(1)} ${(330 + 100 * Math.sin(a)).toFixed(1)} L${(800 + 130 * Math.cos(a)).toFixed(1)} ${(330 + 130 * Math.sin(a)).toFixed(1)}`, INK, 3.5]; })].map((d, i) => Array.isArray(d) ? d : [d, INK, i ? 3 : 3.5]))}
+  <div class="scr" style="position:absolute;left:0;width:1080px;text-align:center;top:350px;font-size:118px">my evening walk</div>
+  <div class="ser" style="position:absolute;left:0;width:1080px;text-align:center;top:498px;font-size:58px;color:${INK}">around my society, just before sunset</div></div>`));
+UPD.push((t) => {
+  const t0 = M.EVENING - 0.35, t1 = M.FILMING - 0.35;
+  if (!vis(EV, t > t0 && t < t1 + 0.6)) return;
+  const a = fade(t, t1, 0.5);
+  paint(cf, wash("ev", 1000, 420, PAL.sage, 21, 0.66), 40, 270, 1000, 360, bloom(t, t0, 0.9), a, 3, .5, .5);
+  paint(cf, wash("sun", 300, 260, PAL.peach, 23, 0.7), 650, 170, 300, 240, bloom(t, M.WALK, 0.8), a, 4, .5, .7);
+  const ps = EV.querySelectorAll("path");
+  drawSeq([...ps].slice(0, 8), t, t0 + 0.1, 0.45, 0.12);
+  draw(ps[8], ioSine(prog(t, M.WALK + 0.05, 0.6))); drawSeq([...ps].slice(9), t, M.WALK + 0.4, 0.2, 0.07);
+  wrt(EV.children[1], ioSine(prog(t, M.EVENING - 0.05, 0.75)));
+  inkIn(EV.children[2], t, M.SOCIETY - 0.2, 0.6);
+  EV.style.opacity = a;
+});
+
+// ---------------------------------------------------------------- filmed on my phone: peach wash, ink phone
+const PH = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:700px">
+  ${sv(1080, 700, [[`M640 190 Q640 170 660 170 L800 170 Q820 170 820 190 L820 470 Q820 490 800 490 L660 490 Q640 490 640 470 Z`, INK, 4], [`M705 190 L755 190`, INK, 4],
+                   [`M678 300 L782 300 M678 360 L782 360`, INK, 2], [`M850 250 Q880 270 870 300 M880 220 Q925 255 905 315`, INK, 3.5]])}
+  <div class="abs rec" style="left:716px;top:316px;width:28px;height:28px;border-radius:50%;background:${PAL.terra}"></div>
+  <div class="hw" style="position:absolute;left:150px;top:230px;font-size:84px">filmed on</div>
+  <div class="scr" style="position:absolute;left:150px;top:310px;font-size:100px;color:${ROSE}">my phone</div></div>`));
+UPD.push((t) => {
+  const t0 = M.FILMING - 0.35, t1 = M.TOTALLY - 0.3;
+  if (!vis(PH, t > t0 && t < t1 + 0.6)) return;
+  const a = fade(t, t1, 0.45);
+  paint(cf, wash("ph", 960, 440, PAL.peach, 31, 0.68), 60, 150, 960, 400, bloom(t, t0, 0.8), a, 5, .7, .5);
+  const ps = PH.querySelectorAll("path");
+  draw(ps[0], ioSine(prog(t, t0 + 0.15, 0.7))); draw(ps[1], prog(t, t0 + 0.75, 0.2)); draw(ps[2], prog(t, t0 + 0.85, 0.3)); draw(ps[3], ioSine(prog(t, M.PHONE, 0.4)));
+  const rc = PH.querySelector(".rec"); rc.style.opacity = t > M.PHONE - 0.2 ? 0.5 + 0.5 * Math.cos((t - M.PHONE) * 5) : 0;
+  wrt(PH.children[2], ioSine(prog(t, M.FILMING - 0.05, 0.6))); wrt(PH.children[3], ioSine(prog(t, M.PHONE - 0.25, 0.6)));
+  PH.style.opacity = a;
+});
+
+// ---------------------------------------------------------------- totally raw / no edits (brush strike)
+const RW = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:700px">
+  <div class="ser" style="position:absolute;left:0;width:1080px;text-align:center;top:200px;font-size:56px;color:#5d5670">totally</div>
+  <div class="scr" style="position:absolute;left:0;width:1080px;text-align:center;top:250px;font-size:150px">raw,</div>
+  <div class="ser" style="position:absolute;left:0;width:1080px;text-align:center;top:450px;font-size:92px">no edits</div>
+  ${sv(1080, 700, [[smooth([[350, 500], [480, 488], [620, 494], [740, 482]]), ROSE, 9]])}</div>`));
+UPD.push((t) => {
+  const t0 = M.TOTALLY - 0.3, t1 = M.HAND - 0.75;
+  if (!vis(RW, t > t0 && t < t1 + 0.6)) return;
+  const a = fade(t, t1, 0.5);
+  paint(cf, wash("rw", 780, 400, PAL.lav, 41, 0.68), 150, 170, 780, 400, bloom(t, t0, 0.8), a, 6, .5, .45);
+  inkIn(RW.children[0], t, M.TOTALLY - 0.1, 0.4); wrt(RW.children[1], ioSine(prog(t, M.RAW - 0.15, 0.55))); inkIn(RW.children[2], t, M.NOEDITS - 0.1, 0.45);
+  const ps = RW.querySelectorAll("path"); draw(ps[0], ioSine(prog(t, M.NOEDITS + 0.3, 0.45))); 
+  RW.style.opacity = a;
+});
+
+// ---------------------------------------------------------------- hand it to Claude: paper card, painted clip, ink arrow, then the description written
+const HD = IF.appendChild($(`<div class="paper" style="left:80px;top:160px;width:920px;height:470px;${paperBG}">
+  <canvas class="abs" width="920" height="470" style="left:0;top:0"></canvas>
+  ${sv(920, 470, [[`M80 70 L320 70 L320 220 L80 220 Z`, INK, 3.5], [`M180 115 L235 145 L180 175 Z`, INK, 3.5], ...arrow(350, 140, 590, 140, -.25), ...sprig([[60, 440], [120, 400], [200, 385]], 4, 34, 9),
+                   [smooth([[110, 400], [330, 392], [560, 398], [800, 388]]), INK, 2]])}
+  <div class="hw" style="position:absolute;left:80px;top:236px;width:240px;text-align:center;font-size:48px">my raw clip</div>
+  <div class="abs cl" style="left:665px;top:72px">${CLAUDE(2)}</div>
+  <div class="scr" style="position:absolute;left:600px;width:250px;text-align:center;top:206px;font-size:64px">Claude</div>
+  <div class="hw ds" style="position:absolute;left:110px;top:316px;font-size:68px;color:${ROSE}">“soft, warm & dreamy, please”</div></div>`));
+UPD.push((t) => {
+  const t0 = M.HAND - 0.6, t1 = S.cuts[0] - 0.45;
+  if (!vis(HD, t > t0 && t < t1 + 0.6)) return;
+  const a = oCubic(prog(t, t0, 0.6)) * fade(t, t1, 0.45);
+  HD.style.opacity = a; HD.style.transform = `translateY(${((1 - oCubic(prog(t, t0, 0.7))) * 40).toFixed(1)}px) rotate(-1deg)`;
+  const cv = HD.querySelector("canvas").getContext("2d"); cv.clearRect(0, 0, 920, 470);
+  paint(cv, wash("clip", 280, 180, PAL.sky, 51, 0.8), 60, 55, 280, 180, bloom(t, M.HAND - 0.3, 0.7), 1, 7);
+  paint(cv, wash("cl", 260, 240, PAL.terra, 53, 0.55), 620, 30, 260, 240, bloom(t, M.CLAUDE - 0.15, 0.7), 1, 8);
+  const ps = HD.querySelectorAll("path");
+  draw(ps[0], ioSine(prog(t, M.HAND - 0.15, 0.6))); draw(ps[1], prog(t, M.HAND + 0.3, 0.25));
+  draw(ps[2], ioSine(prog(t, M.HAND + 0.1, 0.5))); draw(ps[3], prog(t, M.HAND + 0.55, 0.15));
+  drawSeq([...ps].slice(4, 9), t, t0 + 0.3, 0.4, 0.1);
+  draw(ps[9], ioSine(prog(t, M.DESCRIBE - 0.2, 0.5)));
+  inkIn(HD.querySelector(".hw"), t, M.HAND - 0.1, 0.5);
+  const cl = HD.querySelector(".cl"), cs = spring(t - M.CLAUDE + 0.1, 0.5, 12); cl.style.transform = `scale(${cs.toFixed(3)}) rotate(${(t * 18).toFixed(1)}deg)`; cl.style.opacity = t > M.CLAUDE - 0.1 ? 1 : 0;
+  wrt(HD.querySelector(".scr"), ioSine(prog(t, M.CLAUDE, 0.5)));
+  wrt(HD.querySelector(".ds"), prog(t, M.DESCRIBE - 0.05, 1.5));
+});
+
+// ---------------------------------------------------------------- the list: five pastel blooms with script words, then "I just type it."
+const LIST = [["Captions", "CAPS", PAL.blush, 235, 250], ["B-rolls", "BROLL", PAL.peach, 540, 218], ["Zooms", "ZOOMS", PAL.sage, 840, 255],
+              ["Music", "MUSIC", PAL.sky, 375, 420], ["Color", "COLOR", PAL.lav, 710, 412]];
+const LS = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:700px">
+  ${LIST.map(([w, , , x, y]) => `<div class="scr it" style="position:absolute;left:${x - 200}px;width:400px;text-align:center;top:${y - 58}px;font-size:88px">${w}</div>`).join("")}
+  <div class="ser ty" style="position:absolute;left:0;width:1080px;text-align:center;top:540px;font-size:66px">— and I just <span style="color:${ROSE}">type it.</span></div>
+  ${sv(1080, 700, [...sprig([[540, 520], [540, 440], [552, 360]], 4, 30, 17)])}</div>`));
+UPD.push((t) => {
+  const t0 = M.CAPS - 0.35, t1 = S.cuts[1] - 0.45;
+  if (!vis(LS, t > t0 && t < t1 + 0.6)) return;
+  const a = fade(t, t1, 0.45);
+  LIST.forEach(([w, m, col, x, y], k) => {
+    const tk = M[m] - 0.15;
+    paint(cf, wash("li" + k, 340, 190, col, 61 + k, 0.75), x - 170, y - 95, 340, 190, bloom(t, tk, 0.6), a, 9 + k, .5, .5);
+    const el = LS.children[k]; inkIn(el, t, tk + 0.1, 0.4); el.style.transform = `translateY(${((1 - oCubic(prog(t, tk + 0.1, 0.5))) * 12).toFixed(1)}px)`;
+  });
+  paint(cf, wash("ty", 620, 150, PAL.butter, 66, 0.8), 230, 518, 620, 120, bloom(t, M.TYPE - 0.5, 0.5), a, 31, .2, .5);
+  inkIn(LS.querySelector(".ty"), t, M.TYPE - 0.35, 0.4); wrt(LS.querySelector(".ty"), prog(t, M.TYPE - 0.35, 0.8));
+  drawSeq([...LS.querySelectorAll("path")], t, M.COLOR + 0.3, 0.35, 0.1);
+  LS.style.opacity = a;
+});
+
+// ---------------------------------------------------------------- Vibe Editor: big blooms behind her (cut-out), script title above her head
+const VE = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:800px">
+  <div class="ser" style="position:absolute;left:0;width:1080px;text-align:center;top:168px;font-size:50px;color:#5d5670">it's called</div>
+  <div class="scr" style="position:absolute;left:0;width:1080px;text-align:center;top:212px;font-size:176px">Vibe Editor</div>
+  <div class="ser" style="position:absolute;left:0;width:1080px;text-align:center;top:458px;font-size:68px">a plugin for <span style="color:${TERRA}">Claude</span></div>
+  ${sv(1080, 800, [...sprig([[110, 640], [150, 520], [200, 420], [270, 350]], 6, 54, 27), ...sprig([[970, 640], [930, 520], [880, 420], [810, 350]], 6, 54, 29)])}</div>`));
+UPD.push((t) => {
+  const t0 = M.VE - 0.45, t1 = M.BEFORE - 0.6;
+  if (!vis(VE, t > t0 && t < t1 + 0.6)) return;
+  const a = fade(t, t1, 0.5);
+  paint(cb, wash("ve1", 1100, 720, PAL.lav, 71, 0.75), -20, 90, 1100, 680, bloom(t, t0, 1.1), a, 13, .5, .45);
+  paint(cb, wash("ve2", 620, 440, PAL.blush, 73, 0.7), 40, 380, 620, 420, bloom(t, M.VE + 0.2, 1.0), a * .85, 14, .3, .4);
+  paint(cb, wash("ve3", 560, 420, PAL.peach, 75, 0.7), 500, 360, 560, 400, bloom(t, M.PLUGIN - 0.3, 1.0), a * .85, 15, .7, .4);
+  inkIn(VE.children[0], t, M.CALLED - 0.1, 0.4);
+  wrt(VE.children[1], ioSine(prog(t, M.VE - 0.05, 0.9)));
+  inkIn(VE.children[2], t, M.PLUGIN - 0.1, 0.5);
+  drawSeq([...VE.querySelectorAll("path")], t, M.VE + 0.4, 0.5, 0.08);
+  VE.style.opacity = a;
+});
+
+// ---------------------------------------------------------------- the before / stick around for the after
+const BF = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:900px">
+  <div class="ser" style="position:absolute;left:110px;top:206px;font-size:56px;color:#5d5670">this is the</div>
+  <div class="scr" style="position:absolute;left:100px;top:254px;font-size:130px">before</div>
+  ${sv(1080, 900, [...arrow(330, 440, 400, 640, .35, 24).map(d => [d, INK, 4]), ...sprig([[640, 600], [700, 500], [790, 440]], 4, 36, 33)])}
+  <div class="ser af1" style="position:absolute;left:560px;top:226px;width:440px;text-align:center;font-size:54px">stick around for</div>
+  <div class="scr af2" style="position:absolute;left:560px;top:280px;width:440px;text-align:center;font-size:120px;color:${ROSE}">the after</div></div>`));
+UPD.push((t) => {
+  const t0 = M.BEFORE - 0.45, t1 = tEnd - 0.2;
+  if (!vis(BF, t > t0 && t < t1 + 0.4)) return;
+  const a = fade(t, t1, 0.35);
+  paint(cf, wash("bf", 520, 340, PAL.sky, 81, 0.72), 50, 170, 520, 320, bloom(t, t0, 0.8), a, 16, .4, .5);
+  paint(cf, wash("af", 520, 340, PAL.blush, 83, 0.72), 520, 170, 520, 320, bloom(t, M.STICK - 0.3, 0.8), a, 17, .6, .5);
+  inkIn(BF.children[0], t, M.BEFORE - 0.3, 0.4); wrt(BF.children[1], ioSine(prog(t, M.BEFORE - 0.1, 0.6)));
+  const ps = [...BF.querySelectorAll("path")];
+  draw(ps[0], ioSine(prog(t, M.BEFORE + 0.4, 0.45))); draw(ps[1], prog(t, M.BEFORE + 0.82, 0.12));
+  drawSeq(ps.slice(2), t, M.AFTER, 0.35, 0.08);
+  inkIn(BF.querySelector(".af1"), t, M.STICK - 0.1, 0.45); wrt(BF.querySelector(".af2"), ioSine(prog(t, M.AFTER - 0.25, 0.6)));
+  BF.style.opacity = a;
+});
+
+// ---------------------------------------------------------------- end card: watercolour paper, blooms, script title
+const END = TOP.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="abs pp" style="left:0;top:0;width:1080px;height:1920px;background-color:#fbf8f1;${paperBG}"></div>
+  <canvas class="abs" width="1080" height="1920" style="left:0;top:0"></canvas>
+  ${sv(1080, 1920, [...sprig([[200, 1340], [330, 1290], [470, 1300], [540, 1250]], 7, 60, 41), ...sprig([[880, 1340], [750, 1290], [610, 1300], [540, 1250]], 7, 60, 43),
+                    [smooth([[300, 1072], [450, 1062], [630, 1068], [780, 1058]]), INK, 3]])}
+  <div class="abs ecl" style="left:504px;top:560px">${CLAUDE(1.2)}</div>
+  <div class="scr e1" style="position:absolute;left:0;width:1080px;text-align:center;top:690px;font-size:184px">Vibe Editor</div>
+  <div class="ser e2" style="position:absolute;left:0;width:1080px;text-align:center;top:940px;font-size:84px">a plugin for <span style="color:${TERRA}">Claude</span></div>
+  <div class="ser e3" style="position:absolute;left:0;width:1080px;text-align:center;top:1110px;font-size:52px;color:#5d5670">just describe the edit you want</div></div>`));
+UPD.push((t) => {
+  if (!vis(END, t > tEnd - 0.15)) return;
+  const s = t - tEnd + 0.15;
+  END.querySelector(".pp").style.opacity = ioSine(clamp(s / 0.5));
+  const cv = END.querySelector("canvas").getContext("2d"); cv.clearRect(0, 0, 1080, 1920);
+  paint(cv, wash("e1", 1000, 640, PAL.lav, 91, 0.62), 40, 560, 1000, 600, bloom(s, 0.2, 1.0), 1, 21, .5, .5);
+  paint(cv, wash("e2", 520, 420, PAL.blush, 93, 0.6), -60, 300, 520, 420, bloom(s, 0.35, 0.9), 1, 22, .2, .3);
+  paint(cv, wash("e3", 520, 420, PAL.sage, 95, 0.6), 640, 1240, 520, 420, bloom(s, 0.5, 0.9), 1, 23, .7, .6);
+  paint(cv, wash("e4", 420, 360, PAL.peach, 97, 0.6), 700, 260, 420, 360, bloom(s, 0.6, 0.9), 1, 24, .7, .3);
+  wrt(END.querySelector(".e1"), ioSine(prog(s, 0.45, 0.9)));
+  inkIn(END.querySelector(".e2"), s, 0.95, 0.5); inkIn(END.querySelector(".e3"), s, 1.3, 0.5);
+  const ps = [...END.querySelectorAll("path")]; drawSeq(ps.slice(0, 16), s, 0.6, 0.45, 0.05); draw(ps[16], ioSine(prog(s, 1.0, 0.5)));
+  const c = END.querySelector(".ecl"), cs = spring(s - 0.7, 0.5, 11); c.style.transform = `scale(${cs.toFixed(3)}) rotate(${(s * 15).toFixed(1)}deg)`;
+});
+</script>
+</body></html>

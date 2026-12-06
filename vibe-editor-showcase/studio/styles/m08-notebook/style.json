@@ -1,0 +1,96 @@
+{
+  "name": "Notebook Doodles",
+  "job": "man",
+  "cuts": "hard",
+  "tail": 2.0,
+  "focus": [540, 820],
+  "camera": [
+    [0, 1.04],
+    ["NOED-0.03", 1.04],
+    ["NOED", 1.12],
+    ["NOTL-0.03", 1.12],
+    ["NOTL", 1.18],
+    [8.1, 1.2],
+    [8.14, 1.05],
+    ["CLAUDE", 1.08],
+    ["TELL", 1.12],
+    [12.88, 1.13],
+    [12.92, 1.02],
+    ["CUTS", 1.04],
+    ["ALL-0.03", 1.06],
+    ["ALL", 1.14],
+    [18.18, 1.15],
+    [18.22, 1.03],
+    ["VE", 1.05],
+    ["PLUGIN", 1.09],
+    ["SO-0.03", 1.1],
+    ["SO", 1.0],
+    ["WATCH", 1.03],
+    ["T", 1.08]
+  ],
+  "beats": ["NOED", "NOTL", "RAW", "CUTS", "CAPS", "ZOOMS", "MUSIC", "COLOR", "ALL", "VE", "PLUGIN", "WATCH"],
+  "music": {
+    "prompt": "Instrumental acoustic lo-fi with light ukulele strums, soft fingerpicked acoustic guitar, brushed snare, gentle claps, warm upright bass, cosy and playful like a sketchbook vlog, 92 bpm, starts immediately with the full groove, no vocals, no humming, no intro silence",
+    "db": -21,
+    "duck": 0.5
+  },
+  "sfx": {
+    "scribble": {"prompt": "quick pencil scribbling on paper, close, dry, short fast strokes", "dur": 0.7, "influence": 0.75},
+    "marker": {"prompt": "single felt-tip marker squeak drawing a line on paper, close, dry", "dur": 0.5, "influence": 0.75},
+    "slap": {"prompt": "sticky note being slapped onto a desk, soft paper tap, close, dry", "dur": 0.5, "influence": 0.7},
+    "rustle": {"prompt": "single sheet of notebook paper sliding and rustling, short, close", "dur": 0.7, "influence": 0.7},
+    "flip": {"prompt": "single notebook page flip, crisp paper turn, close, dry", "dur": 0.6, "influence": 0.75},
+    "tick": {"prompt": "pen drawing a quick check mark on paper, short scratchy tick, close", "dur": 0.5, "influence": 0.75},
+    "pluck": {"prompt": "single bright ukulele pluck note with soft wooden body, short, dry", "dur": 0.8, "influence": 0.7}
+  },
+  "room": 0.4,
+  "wet": 0.06,
+  "compare": {
+    "template": "c09",
+    "I": 2.3,
+    "O": 2.8,
+    "texts": {
+      "hook_small": "raw clip vs. one chat with Claude",
+      "hook_big": "SPOT THE EDITS",
+      "raw_label": "the raw clip",
+      "tally": "edits spotted",
+      "cta_note": "all of that =",
+      "cta_title": "Vibe Editor",
+      "cta_sub": "a plugin for Claude",
+      "cta_tag": "edit reels by chatting"
+    },
+    "palette": {
+      "bg": "#fdfbf4",
+      "ink": "#e0453a",
+      "label_bg": "#ffe95c",
+      "label_fg": "#1f2b4d",
+      "accent": "#e0453a",
+      "hand": "Caveat-600",
+      "display": "PermanentMarker-Regular",
+      "body": "Inter",
+      "chrome": "paper",
+      "chrome_bg": "#fffdf6",
+      "chrome_fg": "#1f2b4d",
+      "cta_fg": "#1f2b4d", "tag_bg": "#1f2b4d", "tag_fg": "#fffdf6",
+      "bg_css": "background-image:linear-gradient(rgba(70,120,200,.16) 2px, transparent 2px), linear-gradient(90deg, rgba(70,120,200,.16) 2px, transparent 2px);background-size:34px 34px"
+    },
+    "opts": {
+      "pip": [806, 650, 210],
+      "stroke": 7,
+      "label_size": 64,
+      "cta_size": 150,
+      "callouts": [
+        {"at": 0.5, "text": "handwritten captions", "lab": [300, 1530], "to": [400, 1352], "bend": -0.2},
+        {"at": "DUBAI+0.2", "text": "location tag", "lab": [220, 720], "to": [250, 420], "bend": 0.25},
+        {"at": "NOED+0.05", "text": "punch-in zoom", "lab": [200, 780], "to": [352, 660], "bend": -0.3},
+        {"at": 8.15, "text": "jump cut + page flip", "lab": [540, 1540], "uw": 230},
+        {"at": "CLIP", "text": "doodled flowchart", "lab": [210, 740], "to": [240, 560], "bend": 0.3},
+        {"at": "CUTS+0.1", "text": "ticks itself off", "lab": [210, 770], "to": [170, 590], "bend": -0.3},
+        {"at": "MUSIC-0.4", "dur": 1.5, "text": "+ ukulele lo-fi beat", "lab": [540, 1540], "uw": 240},
+        {"at": "ALL-0.2", "text": "warm colour grade", "lab": [200, 1060], "to": [350, 960], "bend": 0.3},
+        {"at": "VE+0.1", "text": "title card", "lab": [190, 760], "to": [230, 575], "bend": -0.25},
+        {"at": "SO", "text": "a sound on every doodle", "lab": [540, 1540], "uw": 260}
+      ]
+    }
+  }
+}

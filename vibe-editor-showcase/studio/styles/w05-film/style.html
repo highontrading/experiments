@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- W05 35mm Film: the reel is a strip of 35mm film. Sprocket borders with printed edge codes and frame numbers,
+fine grain, soft drifting light leaks, an orange 7-segment date stamp '24 12 06, typewriter captions (Special Elite)
+typed in time with her words, film-lab objects as the graphics (film-can label, contact strip with grease pencil,
+lab envelope + order slip, film carton, photo print, academy leader). Cuts are film splices (frame slip + warm burn). -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --o: #FF8A1F; --cr: #F6EEDF; --ink: #2B2420; --red: #CC2A1E; }
+  #BG { background: #0c0a08; }
+  .tw { font-family: "SpecialElite-Regular"; }
+  .ec { font-family: "SpaceMono-Bold"; color: var(--o); letter-spacing: 3px; }
+  .cap { position: absolute; left: 112px; top: 1268px; width: 860px; font-family: "SpecialElite-Regular"; font-size: 62px; line-height: 1.12; color: #FFF7EA;
+         text-shadow: 0 2px 2px rgba(0,0,0,.55), 0 0 26px rgba(0,0,0,.55); }
+  .cap .k { color: #FFC27A; }
+  .cap .cur { display: inline-block; width: 30px; height: 56px; background: #FFF7EA; vertical-align: -8px; margin-left: 4px; opacity: .85; }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.26) 0, rgba(0,0,0,0) 560px, rgba(0,0,0,0) 1080px, rgba(0,0,0,.42) 1500px, rgba(0,0,0,.2) 1920px); }
+  .paper { position: absolute; background: var(--cr); color: var(--ink); box-shadow: 0 18px 40px rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.08);
+           background-image: radial-gradient(rgba(120,90,50,.08) 1px, transparent 1.4px); background-size: 7px 7px; }
+  .leak { position: absolute; border-radius: 50%; mix-blend-mode: screen; filter: blur(40px); }
+  canvas.top { position: absolute; left: 0; top: 0; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["400 60px SpecialElite-Regular", "400 30px SpaceMono-Bold"];
+const OR = "#FF8A1F", CR = "#F6EEDF", INK = "#2B2420", RED = "#CC2A1E", CLA = "#D97757";
+const CUTT = S.cuts, tEnd = M.LAST + 0.05;
+const wt = (i) => W.find(w => w.i === i).t;
+const srcAt = (r) => `${S.src}/${pad5(S.frames[Math.min(S.N - 1, Math.round(r * FPS))][0][0])}.jpg`;
+// ---------------------------------------------------------------- splice transition: frame slip + warm burn
+const slip = (t) => { for (const c of CUTT) { if (t > c - 0.09 && t < c) return 300 * iCubic(prog(t, c - 0.09, 0.09)); if (t >= c && t < c + 0.16) return -300 * (1 - oCubic(prog(t, c, 0.16))); } return 0; };
+const burn = (t) => { let b = 0; for (const c of CUTT) b = Math.max(b, Math.exp(-Math.pow((t - c) / 0.1, 2))); return b; };
+// gate weave: a pixel of drift, never more
+const weave = (t) => [0.9 * Math.sin(t * 7.3) + 0.5 * Math.sin(t * 17.1), 0.8 * Math.sin(t * 5.1 + 1) + 0.4 * Math.sin(t * 13.7)];
+STYLE.sceneFx = (t) => {
+  const [x, y] = weave(t), s = slip(t), b = Math.abs(s) > 1 ? Math.min(8, Math.abs(s) / 30) : 0;
+  return { transform: `translate(${x.toFixed(2)}px,${(y + s).toFixed(2)}px)`, filter: b ? `blur(${b.toFixed(1)}px)` : "none" };
+};
+STYLE.videoFx = (t) => ({ filter: `sepia(.14) saturate(.96) contrast(1.05) brightness(${(1.0 + 0.012 * Math.sin(t * 31) * Math.sin(t * 11.3)).toFixed(4)})` });
+
+// ---------------------------------------------------------------- frame chrome: leaks, scrim, grain, sprockets, date
+const SCRIM = IF.appendChild($(`<div class="scrim"></div>`));
+const LK1 = TOP.appendChild($(`<div class="leak" style="width:760px;height:900px;background:radial-gradient(circle, rgba(255,120,30,.75) 0%, rgba(255,60,20,.0) 68%)"></div>`));
+const LK2 = TOP.appendChild($(`<div class="leak" style="width:620px;height:760px;background:radial-gradient(circle, rgba(255,200,120,.7) 0%, rgba(255,120,40,0) 66%)"></div>`));
+const GR = TOP.appendChild($(`<canvas class="top" width="1080" height="1920" style="mix-blend-mode:overlay;opacity:.5"></canvas>`)).getContext("2d");
+const STRIP = TOP.appendChild($(`<canvas class="top" width="1080" height="1920"></canvas>`)).getContext("2d");
+const TILES = [0, 1, 2].map(k => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), r = rng(31 + k * 7), im = x.createImageData(256, 256);
+  for (let i = 0; i < 256 * 256; i++) { const v = 128 + (r() + r() + r() - 1.5) * 120; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); return c; });
+// 7-segment orange date stamp
+const SEG = { a: [[4, 0], [36, 0], [30, 6], [10, 6]], b: [[37, 2], [37, 33], [31, 30], [31, 8]], c: [[37, 37], [37, 68], [31, 62], [31, 40]], d: [[4, 70], [36, 70], [30, 64], [10, 64]],
+  e: [[3, 37], [9, 40], [9, 62], [3, 68]], f: [[3, 2], [9, 8], [9, 30], [3, 33]], g: [[5, 35], [10, 32], [30, 32], [35, 35], [30, 38], [10, 38]] };
+const DIG = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg" };
+const dateSVG = (s) => { let x = 0, out = "";
+  for (const ch of s) { if (ch === " ") { x += 22; continue; } if (ch === "'") { out += `<polygon points="${x + 4},0 ${x + 10},0 ${x + 6},14 ${x + 2},14"/>`; x += 16; continue; }
+    out += DIG[ch].split("").map(k => `<polygon points="${SEG[k].map(([a, b]) => `${a + x},${b}`).join(" ")}"/>`).join(""); x += 50; }
+  return `<svg width="${x}" height="72" viewBox="0 0 ${x} 72" style="overflow:visible;transform:skewX(-7deg)"><g fill="${OR}">${out}</g></svg>`; };
+const DATE = TOP.appendChild($(`<div class="abs" style="left:660px;top:1512px;filter:drop-shadow(0 0 6px rgba(255,120,20,.9)) drop-shadow(0 0 16px rgba(255,90,0,.5))">${dateSVG("'24 12 06")}</div>`));
+function strips(ctx, t, off) {
+  ctx.clearRect(0, 0, 1080, 1920);
+  ctx.fillStyle = "#0b0907"; ctx.fillRect(0, 0, 76, 1920); ctx.fillRect(1004, 0, 76, 1920);
+  // rounded gate corners
+  ctx.fillStyle = "#0b0907";
+  for (const [x, y, sx, sy] of [[76, 0, 1, 1], [1004, 0, -1, 1], [76, 1920, 1, -1], [1004, 1920, -1, -1]]) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 22 * sx, y); ctx.quadraticCurveTo(x, y, x, y + 22 * sy); ctx.fill(); }
+  const pitch = 96, o = ((off % pitch) + pitch) % pitch;
+  for (let y = -pitch + o; y < 1920 + pitch; y += pitch) {
+    for (const x of [21, 1025]) { ctx.fillStyle = "rgba(246,238,223,.92)"; ctx.beginPath(); ctx.roundRect(x, y + 24, 34, 46, 7); ctx.fill(); }
+  }
+  // edge print, rotated along the left strip, frame numbers on the right strip
+  ctx.save(); ctx.translate(14, 0); ctx.rotate(Math.PI / 2); ctx.font = `700 19px "SpaceMono-Bold"`; ctx.fillStyle = OR; ctx.globalAlpha = 0.95;
+  const fo = ((off % 640) + 640) % 640;
+  for (let y = -640 + fo; y < 1920 + 640; y += 640) { ctx.fillText(`VIBE 400  5219  ▸ 24`, y + 40, -2); ctx.fillText(`◂ 24A    VE-01`, y + 400, -2); }
+  ctx.restore();
+  ctx.save(); ctx.font = `700 22px "SpaceMono-Bold"`; ctx.fillStyle = OR; ctx.textAlign = "center";
+  const fr = ((off % 480) + 480) % 480;
+  for (let y = -480 + fr, k = 0; y < 1920 + 480; y += 480, k++) { ctx.fillText(String(22 + k), 1066, y + 230); ctx.fillText("▸", 1066, y + 260); }
+  ctx.restore();
+}
+UPD.push((t, f) => {
+  const s = slip(t);
+  strips(STRIP, t, s);
+  // grain: shifted tiles, new every frame (seeded)
+  GR.clearRect(0, 0, 1080, 1920); const r = rng(f * 13 + 5), tile = TILES[f % 3], ox = Math.floor(r() * 256), oy = Math.floor(r() * 256);
+  for (let y = -oy; y < 1920; y += 256) for (let x = -ox; x < 1080; x += 256) GR.drawImage(tile, x, y);
+  // leaks drift slowly; bloom on the splices and on the end card
+  const b = burn(t) + (t > tEnd - 0.25 ? Math.exp(-Math.pow((t - tEnd) / 0.18, 2)) : 0);
+  LK1.style.left = (-380 + 60 * Math.sin(t * 0.35)).toFixed(1) + "px"; LK1.style.top = (180 + 140 * Math.sin(t * 0.21)).toFixed(1) + "px";
+  LK1.style.opacity = (0.22 + 0.1 * Math.sin(t * 0.9) + 0.75 * b).toFixed(3);
+  LK2.style.left = (760 + 50 * Math.cos(t * 0.3)).toFixed(1) + "px"; LK2.style.top = (1100 - 120 * Math.sin(t * 0.27)).toFixed(1) + "px";
+  LK2.style.opacity = (0.14 + 0.08 * Math.cos(t * 1.1) + 0.6 * b).toFixed(3);
+  DATE.style.transform = `translateY(${s.toFixed(1)}px)`;
+  DATE.style.opacity = t > tEnd + 0.2 ? 0.35 : 1;
+});
+
+// ---------------------------------------------------------------- typewriter captions
+const CAP = IF.appendChild($(`<div class="cap"></div>`));
+const KEY = new Set([9, 16, 18, 20, 28, 33, 36, 37, 38, 39, 40, 52, 56, 60, 65]);
+const CH = chunks({ maxWords: 5, maxChars: 26, gap: 0.34 });
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.02 <= t) k = i;
+  if (!vis(CAP, k >= 0 && t < tEnd - 0.02 && t < CH[k].e + 0.7)) return;
+  const c = CH[k];
+  let html = "", lastOn = true;
+  c.words.forEach((w, j) => {
+    const d = Math.max(0.12, Math.min(0.3, (w.e - w.t) * 0.8)), n = Math.floor(clamp((t - w.t + 0.02) / d) * w.text.length);
+    if (n <= 0) { lastOn = false; return; }
+    html += (j ? " " : "") + `<span class="${KEY.has(w.i) ? "k" : ""}">${w.text.slice(0, n)}</span>`;
+  });
+  const blink = Math.floor(t * 2.4) % 2 === 0;
+  CAP.innerHTML = html + (blink ? `<span class="cur"></span>` : "");
+  CAP.style.transform = `translateY(${(1 - oCubic(clamp((t - c.t + 0.02) / 0.2))) * 10}px)`;
+});
+
+// typed text helper: chars appear at a steady typewriter pace
+const typed = (s, t, t0, cps = 26) => s.slice(0, Math.max(0, Math.floor((t - t0) * cps)));
+
+// ---------------------------------------------------------------- hook (typed straight onto the film)
+const HOOK = IF.appendChild($(`<div class="abs" style="left:112px;top:190px;width:860px">
+  <div class="ec" style="font-size:24px">ROLL 01 ▸ FRAME 00 ▸ VIBE 400</div>
+  <div class="tw a" style="font-size:62px;color:#FFF7EA;margin-top:18px;text-shadow:0 2px 3px rgba(0,0,0,.5),0 0 30px rgba(0,0,0,.4)"></div>
+  <div class="tw b" style="font-size:96px;line-height:1.02;color:#FFF7EA;margin-top:4px;text-shadow:0 3px 3px rgba(0,0,0,.5),0 0 36px rgba(0,0,0,.45)"></div></div>`));
+UPD.push((t) => {
+  if (!vis(HOOK, t < 1.95)) return;
+  HOOK.querySelector(".a").textContent = typed("this whole reel was", t, 0.0, 60);
+  HOOK.querySelector(".b").textContent = typed("edited in one sentence.", t, 0.36, 40);
+  HOOK.firstElementChild.style.opacity = clamp(t / 0.15);
+  HOOK.style.opacity = 1 - prog(t, 1.72, 0.2);
+});
+
+// ---------------------------------------------------------------- film-can label (evening walk around my society)
+const CAN = IF.appendChild($(`<div class="paper" style="left:112px;top:176px;width:560px;height:250px;border-radius:6px;transform-origin:0 0">
+  <div class="abs" style="left:0;top:0;width:560px;height:58px;background:${OR}"></div>
+  <div class="ec abs" style="left:24px;top:14px;font-size:24px;color:#fff">ROLL 01 · 36 EXP · 400</div>
+  <div class="tw abs l1" style="left:26px;top:78px;font-size:56px"></div>
+  <div class="tw abs l2" style="left:26px;top:150px;font-size:40px;color:#6b5a4c"></div>
+  <div class="abs" style="left:440px;top:118px;width:96px;height:96px;border-radius:50%;border:4px solid ${RED};color:${RED};font-family:SpaceMono-Bold;font-size:30px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg)">6:42<br></div></div>`));
+UPD.push((t) => {
+  const t0 = M.EVENING - 0.1, t1 = M.FILMING - 0.12;
+  if (!vis(CAN, t > t0 && t < t1 + 0.3)) return;
+  const a = spring(t - t0, 0.75, 11), o = ioCubic(prog(t, t1, 0.28));
+  CAN.style.transform = `translate(${((1 - a) * -700 - o * 760).toFixed(1)}px, 0) rotate(${(-2 + 1.5 * (1 - a)).toFixed(2)}deg)`;
+  CAN.querySelector(".l1").textContent = typed("evening walk", t, M.EVENING, 30);
+  CAN.querySelector(".l2").textContent = typed("around my society", t, M.SOCIETY - 0.3, 34);
+});
+
+// ---------------------------------------------------------------- viewfinder (filming it on my phone) + shutter flash
+const VF = IF.appendChild($(`<svg class="abs" style="left:0;top:0" width="1080" height="1920">
+  <g fill="none" stroke="#FFF7EA" stroke-width="5" opacity=".9">${[[120, 180, 1, 1], [960, 180, -1, 1], [120, 1560, 1, -1], [960, 1560, -1, -1]].map(([x, y, a, b]) => `<path d="M${x} ${y + 70 * b} V${y} H${x + 70 * a}"/>`).join("")}</g></svg>`));
+const VFL = IF.appendChild($(`<div class="abs" style="left:150px;top:214px;width:780px;display:flex;justify-content:space-between;align-items:center">
+  <div class="tw" style="font-size:60px;color:#FFF7EA;text-shadow:0 2px 3px rgba(0,0,0,.6),0 0 24px rgba(0,0,0,.5)"><span class="tl"></span></div>
+  <div class="ec" style="font-size:24px;color:#FFF7EA">f/1.8 · 1/50 · ISO 400</div></div>`));
+const FLASH = TOP.appendChild($(`<div class="abs" style="inset:0;background:#fff8ee"></div>`));
+UPD.push((t) => {
+  const t0 = M.FILMING - 0.08, t1 = M.TOTALLY - 0.15;
+  const on = t > t0 && t < t1 + 0.2; vis(VF, on); vis(VFL, on, "flex");
+  if (on) {
+    const a = oCubic(clamp((t - t0) / 0.3)), o = prog(t, t1, 0.18);
+    VF.style.opacity = a * (1 - o); VF.style.transform = `scale(${(1.06 - 0.06 * a).toFixed(3)})`; VF.style.transformOrigin = "540px 870px";
+    VFL.style.opacity = a * (1 - o);
+    VFL.querySelector(".tl").textContent = typed("shot on my phone.", t, M.FILMING + 0.1, 28);
+  }
+  const fs = t - M.PHONE; FLASH.style.opacity = (fs > 0 && fs < 0.2 ? 0.55 * Math.exp(-fs * 22) : 0).toFixed(3);
+});
+
+// ---------------------------------------------------------------- contact strip of the raw clip + grease pencil
+const FR = [1.0, 2.4, 3.6, 4.8, 0.4];
+const STRIPEL = IF.appendChild($(`<div class="abs" style="left:76px;top:190px;width:928px;height:300px;overflow:visible">
+  <div class="band abs" style="left:0;top:0;width:1300px;height:300px;background:#151210;box-shadow:0 18px 40px rgba(0,0,0,.4)">
+   ${[...Array(28)].map((_, i) => `<div class="abs" style="left:${10 + i * 46}px;top:12px;width:22px;height:26px;border-radius:4px;background:#e9dfcc"></div><div class="abs" style="left:${10 + i * 46}px;top:262px;width:22px;height:26px;border-radius:4px;background:#e9dfcc"></div>`).join("")}
+   ${FR.map((r, i) => `<img class="abs fr" style="left:${30 + i * 250}px;top:50px;width:230px;height:200px;object-fit:cover;object-position:50% 38%;filter:sepia(.25) contrast(1.05)" src="${srcAt(r)}">
+     <div class="ec abs" style="left:${30 + i * 250}px;top:250px;font-size:15px">▸ ${12 + i}  RAW</div>`).join("")}</div>
+  <svg class="gp abs" style="left:0;top:0;overflow:visible" width="928" height="300"><path class="c1" d="M392 58 C 520 20, 640 70, 628 150 C 616 240, 470 262, 404 228 C 330 190, 330 92, 420 64" fill="none" stroke="${RED}" stroke-width="9" stroke-linecap="round" pathLength="1"/></svg>
+  <div class="lab tw abs" style="left:0;top:318px;font-size:46px;color:#FFF7EA;text-shadow:0 2px 3px rgba(0,0,0,.55)"></div></div>`));
+UPD.push((t) => {
+  const t0 = M.TOTALLY - 0.12, t1 = M.HAND - 0.12;
+  if (!vis(STRIPEL, t > t0 && t < t1 + 0.4)) return;
+  const a = oCubic(clamp((t - t0) / 0.45)), o = ioCubic(prog(t, t1, 0.36));
+  const band = STRIPEL.querySelector(".band");
+  band.style.transform = `translateX(${((1 - a) * 1000 - (t - t0) * 26).toFixed(1)}px)`;
+  STRIPEL.style.transform = `translateY(${(-o * 40).toFixed(1)}px) scale(${(1 - 0.3 * o).toFixed(3)})`; STRIPEL.style.opacity = 1 - o;
+  const c1 = STRIPEL.querySelector(".c1"), d = oCubic(prog(t, M.RAW + 0.05, 0.5));
+  c1.style.strokeDasharray = "1"; c1.style.strokeDashoffset = (1 - d).toFixed(3); c1.style.opacity = d > 0 ? 1 : 0;
+  c1.setAttribute("transform", `translate(${(-(t - t0) * 26 + (1 - a) * 1000).toFixed(1)},0)`);
+  STRIPEL.querySelector(".lab").innerHTML = `<span style="color:#FFC27A">${typed("uncut.", t, M.RAW, 26)}</span> ${typed("no edits.", t, M.NOEDITS, 26)}`;
+});
+
+// ---------------------------------------------------------------- lab envelope (hand it to Claude) -> order slip
+const SPARK = (r) => `<svg width="${2 * r}" height="${2 * r}" viewBox="0 0 100 100"><g fill="${CLA}">${[...Array(8)].map((_, k) => `<rect x="45" y="4" width="10" height="44" rx="5" transform="rotate(${k * 45} 50 50)"/>`).join("")}</g></svg>`;
+const ENV = IF.appendChild($(`<div class="abs" style="left:150px;top:176px;width:780px;height:360px;transform-origin:50% 100%">
+  <div class="abs" style="inset:0;background:#C9A06E;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.4);background-image:radial-gradient(rgba(80,50,20,.12) 1px, transparent 1.5px);background-size:6px 6px"></div>
+  <div class="abs" style="left:0;top:0;width:780px;height:120px;background:#B88D5B;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0"></div>
+  <div class="paper abs" style="left:60px;top:136px;width:660px;height:196px;box-shadow:none;border:2px solid #d8ccb6">
+    <div class="ec abs" style="left:20px;top:14px;font-size:20px;color:${RED}">FILM LAB · DEVELOP &amp; EDIT · ROLL 01</div>
+    <div class="tw abs e1" style="left:22px;top:52px;font-size:58px"></div>
+    <div class="tw abs e2" style="left:22px;top:126px;font-size:38px;color:#6b5a4c"></div>
+    <div class="abs sp" style="left:556px;top:52px">${SPARK(48)}</div></div></div>`));
+const SLIP = IF.appendChild($(`<div class="paper" style="left:112px;top:166px;width:856px;height:380px;border-radius:4px;transform-origin:50% 0">
+  <div class="abs" style="left:0;top:0;width:856px;height:54px;border-bottom:3px solid ${INK}"></div>
+  <div class="ec abs" style="left:22px;top:12px;font-size:22px;color:${INK}">ORDER SLIP Nº 0612 · FOR: CLAUDE</div>
+  <div class="ec abs st" style="right:22px;top:12px;font-size:22px;color:${RED}">EDIT</div>
+  <div class="tw abs nt" style="left:26px;top:76px;font-size:36px;color:#6b5a4c"></div>
+  <div class="tw abs rq" style="left:26px;top:122px;width:800px;font-size:60px;line-height:1.08"></div>
+  <div class="ls abs" style="left:26px;top:70px;width:800px"></div>
+  <div class="stamp abs" style="left:520px;top:224px;padding:10px 22px 4px;border:6px solid ${RED};color:${RED};font-family:SpaceMono-Bold;font-size:44px;letter-spacing:4px;transform-origin:50% 50%;opacity:0">ORDER SENT</div></div>`));
+const LIST = [["captions", "CAPS"], ["b-rolls", "BROLL"], ["zooms", "ZOOMS"], ["music", "MUSIC"], ["colour", "COLOR"]];
+SLIP.querySelector(".ls").innerHTML = LIST.map(([w], k) => `<div class="tw" style="position:absolute;left:${k < 3 ? 0 : 420}px;top:${(k % 3) * 92 + 6}px;font-size:58px;white-space:nowrap">
+  <span class="bx" style="display:inline-block;width:54px;height:54px;border:4px solid ${INK};vertical-align:-6px;margin-right:16px;position:relative"></span><span class="wd"></span></div>`).join("");
+UPD.push((t) => {
+  // envelope: hand it to Claude
+  const e0 = M.HAND - 0.12, e1 = M.DESCRIBE - 0.12;
+  if (vis(ENV, t > e0 && t < e1 + 0.3)) {
+    const a = spring(t - e0, 0.72, 11), o = ioCubic(prog(t, e1, 0.28));
+    ENV.style.transform = `translateY(${((1 - a) * -560).toFixed(1)}px) rotate(${(1.5 - 1.5 * a + 0 * o).toFixed(2)}deg) scaleY(${(1 - o).toFixed(3)})`;
+    ENV.style.opacity = 1 - o * 0.5;
+    ENV.querySelector(".e1").textContent = typed("for: Claude", t, M.CLAUDE - 0.1, 26);
+    ENV.querySelector(".e2").textContent = typed("1 roll · raw · 0:25", t, M.CLAUDE + 0.5, 30);
+    const s = spring(t - (M.CLAUDE + 0.2), 0.5, 14); ENV.querySelector(".sp").style.transform = `scale(${(t > M.CLAUDE + 0.2 ? s : 0).toFixed(3)}) rotate(${(t * 20).toFixed(1)}deg)`;
+  }
+  // order slip: the request, then the processing list, then stamped
+  const s0 = M.DESCRIBE - 0.1, s1 = CUTT[1] - 0.12;
+  if (!vis(SLIP, t > s0 && t < s1 + 0.25)) return;
+  const a = oCubic(clamp((t - s0) / 0.3)), o = ioCubic(prog(t, s1, 0.22));
+  SLIP.style.transform = `scaleY(${a.toFixed(3)}) translateY(${(-o * 40).toFixed(1)}px) rotate(-1deg)`; SLIP.style.opacity = 1 - o;
+  const second = t > CUTT[0];
+  SLIP.querySelector(".st").textContent = second ? "PROCESSING" : "NOTES";
+  vis(SLIP.querySelector(".nt"), !second); vis(SLIP.querySelector(".rq"), !second); vis(SLIP.querySelector(".ls"), second);
+  if (!second) {
+    SLIP.querySelector(".nt").textContent = typed("notes:", t, M.DESCRIBE, 30);
+    SLIP.querySelector(".rq").textContent = typed("make it feel like film. warm, honest, gentle.", t, M.DESCRIBE + 0.3, 30) + (Math.floor(t * 2.4) % 2 ? "▌" : "");
+  } else {
+    // relocate for the second half (new shot after the splice)
+    [...SLIP.querySelectorAll(".ls > div")].forEach((el, k) => {
+      const tk = M[LIST[k][1]] - 0.06;
+      el.style.opacity = t > tk ? 1 : 0;
+      el.querySelector(".wd").textContent = typed(LIST[k][0], t, tk, 34);
+      const bx = el.querySelector(".bx"), on = t > tk + 0.22;
+      bx.innerHTML = on ? `<span style="position:absolute;left:4px;top:-26px;font-family:SpecialElite-Regular;font-size:84px;color:${RED};line-height:1">x</span>` : "";
+    });
+    const st = SLIP.querySelector(".stamp"), ss = t - (M.TYPE + 0.12);
+    st.style.opacity = ss > 0 ? 0.92 : 0;
+    st.style.transform = `rotate(-8deg) scale(${(ss > 0 ? (ss < 0.1 ? lerp(1.8, 1, oCubic(ss / 0.1)) : 1) : 1).toFixed(3)})`;
+  }
+});
+
+// ---------------------------------------------------------------- film carton: VIBE EDITOR / a plugin for Claude
+const BOX = IF.appendChild($(`<div class="abs" style="left:112px;top:170px;width:856px;height:380px;border-radius:8px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.45);transform-origin:50% 100%">
+  <div class="abs" style="inset:0;background:#F3E7CE"></div>
+  <div class="abs" style="left:0;top:0;width:856px;height:96px;background:#1c1714"></div>
+  <div class="ec abs" style="left:28px;top:30px;font-size:26px;color:#F3E7CE">COLOUR NEGATIVE FILM · 400 · 36 EXP</div>
+  <div class="abs" style="left:-40px;top:96px;width:940px;height:40px;background:repeating-linear-gradient(115deg, ${OR} 0 46px, #E8541E 46px 92px)"></div>
+  <div class="tw abs ti" style="left:30px;top:152px;font-size:110px;line-height:1;color:#1c1714;white-space:nowrap">Vibe Editor</div>
+  <div class="tw abs pl" style="left:34px;top:282px;font-size:54px;color:#7a4a22"></div>
+  <div class="abs" style="right:28px;top:278px;width:84px;height:84px">${SPARK(42)}</div>
+  <div class="ec abs" style="right:28px;top:34px;font-size:22px;color:${OR};text-align:right">VE-400</div></div>`));
+UPD.push((t) => {
+  const t0 = M.VE - 0.06, t1 = M.BEFORE - 0.36;
+  if (!vis(BOX, t > t0 && t < t1 + 0.3)) return;
+  const a = spring(t - t0, 0.62, 12), o = ioCubic(prog(t, t1, 0.28));
+  BOX.style.transform = `translateX(${((1 - a) * 1100 - o * 1100).toFixed(1)}px) rotate(${(3 * (1 - a) - 1).toFixed(2)}deg)`;
+  BOX.querySelector(".pl").textContent = typed("a plugin for Claude", t, M.PLUGIN - 0.06, 26);
+  BOX.lastElementChild.previousElementSibling.style.transform = `rotate(${(t * 18).toFixed(1)}deg) scale(${(t > M.CL2 - 0.1 ? 1 : 0.0001)})`;
+});
+
+// ---------------------------------------------------------------- photo print "before" + academy leader countdown
+const PRINT = IF.appendChild($(`<div class="abs" style="left:640px;top:160px;width:300px;height:430px;background:#FBF7EE;box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:50% 0">
+  <img class="abs" style="left:16px;top:16px;width:268px;height:340px;object-fit:cover;object-position:50% 38%;filter:sepia(.2)">
+  <div class="tw abs pt" style="left:18px;top:362px;font-size:50px;color:${INK}"></div>
+  <div class="ec abs" style="right:16px;top:376px;font-size:16px;color:#9a8a78">'24 12 06</div></div>`));
+PRINT.querySelector("img").src = srcAt(1.2);
+{ const _r = window.ready; window.ready = _r.then(() => Promise.all([...document.images].filter(i => i.src).map(i => i.decode().catch(() => {})))); }
+const LEADER = IF.appendChild($(`<div class="abs" style="left:120px;top:190px;width:400px;height:400px">
+  <canvas width="400" height="400"></canvas><div class="tw abs n" style="left:0;top:96px;width:400px;text-align:center;font-size:200px;line-height:1;color:#FFF7EA"></div></div>`));
+const LC = LEADER.querySelector("canvas").getContext("2d");
+UPD.push((t) => {
+  const p0 = M.BEFORE - 0.3, p1 = tEnd + 0.1;
+  if (vis(PRINT, t > p0 && t < p1)) {
+    const a = spring(t - p0, 0.6, 12), o = prog(t, tEnd - 0.1, 0.2);
+    PRINT.style.transform = `translateY(${((1 - a) * -620).toFixed(1)}px) rotate(${(5 - 3 * a).toFixed(2)}deg)`; PRINT.style.opacity = 1 - o;
+    PRINT.querySelector(".pt").textContent = typed("before.", t, M.BEFORE, 22);
+  }
+  const l0 = M.STICK - 0.05;
+  if (!vis(LEADER, t > l0 && t < tEnd + 0.05)) return;
+  const k = Math.min(2, Math.floor((t - l0) / 0.37)), ph = ((t - l0) % 0.37) / 0.37;
+  LC.clearRect(0, 0, 400, 400);
+  LC.fillStyle = "rgba(40,34,28,.72)"; LC.beginPath(); LC.arc(200, 200, 190, 0, Math.PI * 2); LC.fill();
+  LC.fillStyle = "rgba(246,238,223,.28)"; LC.beginPath(); LC.moveTo(200, 200); LC.arc(200, 200, 190, -Math.PI / 2, -Math.PI / 2 + ph * Math.PI * 2); LC.fill();
+  LC.strokeStyle = "#FFF7EA"; LC.lineWidth = 5; LC.beginPath(); LC.arc(200, 200, 190, 0, Math.PI * 2); LC.stroke(); LC.beginPath(); LC.arc(200, 200, 150, 0, Math.PI * 2); LC.stroke();
+  LC.lineWidth = 3; LC.beginPath(); LC.moveTo(0, 200); LC.lineTo(400, 200); LC.moveTo(200, 0); LC.lineTo(200, 400); LC.stroke();
+  LEADER.querySelector(".n").textContent = String(3 - k);
+  LEADER.style.opacity = clamp((t - l0) / 0.1);
+  LEADER.style.transform = `scale(${(0.9 + 0.1 * oCubic(clamp((t - l0) / 0.2))).toFixed(3)})`;
+});
+
+// ---------------------------------------------------------------- end card: end of roll
+const END = TOP.insertBefore($(`<div class="abs" style="inset:0">
+  <div class="dk abs" style="inset:0;background:#0f0c0a"></div>
+  <div class="abs" style="left:112px;top:700px;width:856px">
+    <div class="ec e0" style="font-size:26px">VIBE 400 ▸ END OF ROLL ▸ 36</div>
+    <div class="tw e1" style="font-size:136px;line-height:1.05;color:#FFF7EA;margin-top:30px;white-space:nowrap"></div>
+    <div class="tw e2" style="font-size:66px;color:#FFC27A;margin-top:14px"></div>
+    <div class="e3" style="margin-top:56px;height:4px;background:${OR};transform-origin:0 0"></div>
+    <div class="tw e4" style="font-size:40px;color:#cdbfa8;margin-top:30px"></div></div></div>`), GR.canvas);
+UPD.push((t) => {
+  if (!vis(END, t > tEnd)) return;
+  const s = t - tEnd, q = (x) => END.querySelector(x);
+  q(".dk").style.opacity = oCubic(clamp(s / 0.35));
+  q(".e0").style.opacity = clamp((s - 0.2) / 0.2);
+  q(".e1").textContent = typed("Vibe Editor", t, tEnd + 0.3, 22);
+  q(".e2").textContent = typed("a plugin for Claude", t, tEnd + 0.9, 30);
+  q(".e3").style.transform = `scaleX(${oCubic(clamp((s - 1.5) / 0.4)).toFixed(3)})`;
+  q(".e4").textContent = typed("edit your reels by describing them.", t, tEnd + 1.7, 40);
+});
+</script>
+</body></html>

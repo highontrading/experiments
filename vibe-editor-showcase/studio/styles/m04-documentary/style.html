@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- M04 Cinematic Documentary: 2.39:1 letterbox bars that close into a band for the big statements and open again,
+chapter cards (I. The walk ... Epilogue) that settle into a corner label, small centred serif subtitles (warm
+yellowish-white, no boxes), a location lower third with GPS + time, a film strip for the raw clip, the edit shown as
+film credits, an academy-leader countdown, festival-laurel end card. Film grain, soft cuts, slow push-ins. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --cr: #f4ead2; --sub: #fff1c9; --gold: #e3c27a; --mute: #c9bb95; --ink: #060504; }
+  .bar { position: absolute; left: 0; width: 1080px; background: var(--ink); overflow: hidden; }
+  .bar .in { position: absolute; left: 0; width: 1080px; }
+  .kick { font-family: "Inter"; font-weight: 500; font-size: 24px; letter-spacing: 9px; color: var(--mute); text-transform: uppercase; }
+  .ser { font-family: "Fraunces"; font-style: italic; font-weight: 300; color: var(--cr); letter-spacing: -.5px; }
+  .ctr { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .sub { position: absolute; left: 90px; width: 900px; text-align: center; font-family: "InstrumentSerif-Regular"; font-size: 58px;
+         line-height: 1.12; color: var(--sub); letter-spacing: .2px;
+         text-shadow: 0 2px 3px rgba(0,0,0,.7), 0 0 22px rgba(0,0,0,.6), 0 0 6px rgba(0,0,0,.4); }
+  .corner { position: absolute; left: 72px; top: 176px; display: flex; align-items: center; gap: 16px; white-space: nowrap;
+            text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+  .corner .n { font-family: "Fraunces"; font-style: italic; font-weight: 400; font-size: 40px; color: var(--cr); }
+  .corner .r { width: 44px; height: 2px; background: var(--gold); transform-origin: 0 50%; }
+  .corner .k { font-family: "Inter"; font-weight: 500; font-size: 21px; letter-spacing: 7px; color: var(--cr); }
+  .chap { position: absolute; left: 0; width: 1080px; top: 200px; text-align: center; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+  .chap .n { font-family: "Fraunces"; font-style: italic; font-weight: 300; font-size: 170px; line-height: 1; color: var(--cr); }
+  .chap .r { width: 120px; height: 2px; background: var(--gold); margin: 18px auto 22px; transform-origin: 50% 50%; }
+  .chap .k { font-family: "Inter"; font-weight: 500; font-size: 30px; letter-spacing: 14px; color: var(--cr); padding-left: 14px; }
+  .lt { position: absolute; left: 82px; top: 1236px; padding-left: 28px; text-shadow: 0 1px 12px rgba(0,0,0,.55); }
+  .lt .ln { position: absolute; left: 0; top: 4px; width: 3px; height: 146px; background: var(--gold); transform-origin: 50% 0; }
+  .lt .a { font-family: "Inter"; font-weight: 600; font-size: 44px; letter-spacing: 10px; color: #fff; white-space: nowrap; }
+  .lt .b { font-family: "JetBrains Mono"; font-weight: 500; font-size: 27px; letter-spacing: 1px; color: var(--sub); margin-top: 10px; white-space: pre; }
+  .lt .c { font-family: "Inter"; font-weight: 500; font-size: 22px; letter-spacing: 6px; color: var(--mute); margin-top: 12px; white-space: nowrap; }
+  .vf { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .vf .k { position: absolute; width: 70px; height: 70px; border-color: rgba(255,255,255,.88); border-style: solid; border-width: 0; }
+  .vf .hud { position: absolute; font-family: "JetBrains Mono"; font-weight: 600; font-size: 26px; color: #fff; letter-spacing: 1px;
+             display: flex; align-items: center; gap: 12px; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .vf .dot { width: 18px; height: 18px; border-radius: 50%; background: #e5432f; }
+  .strip { position: absolute; left: 150px; top: 214px; width: 780px; height: 214px; background: #0c0b09; border-radius: 6px;
+           box-shadow: 0 18px 40px rgba(0,0,0,.45); transform-origin: 0 50%; }
+  .strip .holes { position: absolute; left: 14px; right: 14px; height: 14px; display: flex; justify-content: space-between; }
+  .strip .holes i { width: 18px; height: 12px; border-radius: 3px; background: rgba(244,234,210,.5); }
+  .strip .fr { position: absolute; top: 34px; width: 236px; height: 146px; overflow: hidden; border-radius: 2px; }
+  .strip .fr img { position: absolute; left: 0; top: -150px; width: 236px; height: 420px; object-fit: cover; }
+  .strip .ed { position: absolute; right: 10px; bottom: -40px; }
+  .slab { position: absolute; left: 150px; top: 444px; font-family: "Inter"; font-weight: 500; font-size: 21px; letter-spacing: 6px; color: var(--cr);
+          text-shadow: 0 1px 10px rgba(0,0,0,.6); white-space: nowrap; }
+  .to { position: absolute; left: 680px; top: 262px; display: flex; align-items: center; gap: 16px; white-space: nowrap; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+  .to .nm { font-family: "Fraunces"; font-style: italic; font-weight: 400; font-size: 76px; color: var(--cr); }
+  .quote { position: absolute; left: 82px; top: 1226px; width: 920px; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  .quote .q { font-family: "Fraunces"; font-style: italic; font-weight: 300; font-size: 62px; color: #fff; line-height: 1.1; white-space: nowrap; }
+  .quote .q b { font-weight: 300; color: var(--gold); }
+  .cred { position: absolute; left: 0; top: 172px; width: 1080px; text-shadow: 0 2px 16px rgba(0,0,0,.7), 0 0 4px rgba(0,0,0,.3); }
+  .cred .hd { display: flex; align-items: center; justify-content: center; gap: 22px; margin-bottom: 18px; }
+  .cred .hd i { width: 70px; height: 2px; background: var(--gold); }
+  .cred .row { position: relative; height: 64px; }
+  .cred .row .r { position: absolute; right: 572px; top: 14px; font-family: "Inter"; font-weight: 500; font-size: 27px; letter-spacing: 7px; color: #e2d6b6; white-space: nowrap; }
+  .cred .row .n { position: absolute; left: 538px; top: -6px; font-family: "Fraunces"; font-style: italic; font-weight: 400; font-size: 54px; color: var(--cr); white-space: nowrap; }
+  .dir { position: absolute; left: 0; width: 1080px; top: 196px; text-align: center; text-shadow: 0 2px 20px rgba(0,0,0,.55); }
+  .dir .u { position: relative; display: inline-block; }
+  .dir .u i { position: absolute; left: 4%; right: 4%; bottom: 6px; height: 3px; background: var(--gold); transform-origin: 0 50%; }
+  .leader { position: absolute; left: 400px; top: 198px; width: 280px; height: 280px; }
+  .end { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["italic 300 80px Fraunces", "italic 400 80px Fraunces", "400 50px InstrumentSerif-Regular", "500 30px Inter", "600 30px Inter", "500 26px JetBrains Mono"];
+const GOLD = "#e3c27a", CR = "#f4ead2", CLAY = "#D97757";
+const CUTT = S.cuts, tEnd = M.LAST + 0.05;
+STYLE.videoFx = () => ({ filter: "contrast(1.05) saturate(.9) sepia(.07) brightness(.985)" });
+
+// blur-in helper: s = seconds since start, d = duration; returns progress
+function bin(el, s, d = 0.6, dy = 18, out = 0) {
+  const p = oCubic(clamp(s / d)); el.style.opacity = (p * (1 - out)).toFixed(3);
+  const b = (1 - p) * 14 + out * 10; el.style.filter = b > 0.2 ? `blur(${b.toFixed(1)}px)` : "none";
+  el.style.transform = `translateY(${((1 - p) * dy - out * dy * 0.6).toFixed(1)}px)`; return p;
+}
+const CLAUDE_MARK = (s, c = CLAY) => `<svg width="${s}" height="${s}" viewBox="0 0 52 52"><g fill="${c}">${[...Array(12)].map((_, k) => `<rect x="24" y="2" width="4" height="22" rx="2" transform="rotate(${k * 30} 26 26)"/>`).join("")}</g></svg>`;
+
+// ---------------------------------------------------------------- letterbox bars (keyframed states: top height, bottom bar top)
+const REST = [150, 1770], BAND = [470, 1010], SHUT = [962, 958];
+const BK = [[0, BAND], [2.05, BAND], [2.95, REST], [5.62, REST], [6.12, BAND], [8.02, BAND], [8.72, REST],
+            [18.22, REST], [18.78, BAND], [21.42, BAND], [22.08, REST], [tEnd, REST], [tEnd + 0.85, SHUT]];
+function bars(t) {
+  if (t <= BK[0][0]) return BK[0][1];
+  for (let i = 0; i < BK.length - 1; i++) { const [a, A] = BK[i], [b, B] = BK[i + 1];
+    if (t >= a && t <= b) { const p = ioCubic(clamp((t - a) / (b - a))); return [lerp(A[0], B[0], p), lerp(A[1], B[1], p)]; } }
+  return BK[BK.length - 1][1];
+}
+const BT = TOP.appendChild($(`<div class="bar" style="top:0"><div class="in" style="bottom:0;height:470px"></div></div>`));
+const BB = TOP.appendChild($(`<div class="bar"><div class="in" style="top:0;height:968px"></div></div>`));
+const BTI = BT.firstElementChild, BBI = BB.firstElementChild;
+let BAR = REST;
+UPD.push((t) => {
+  BAR = bars(t);
+  BT.style.height = BAR[0].toFixed(1) + "px";
+  BB.style.top = BAR[1].toFixed(1) + "px"; BB.style.height = (1920 - BAR[1] + 2).toFixed(1) + "px";
+});
+
+// film edge print along the bottom bar (visible while the band is closed)
+const EDGE = BBI.appendChild($(`<div class="ctr" style="top:420px;font-family:'JetBrains Mono';font-weight:500;font-size:22px;letter-spacing:4px;color:rgba(227,194,122,.55);white-space:pre"></div>`));
+UPD.push((t) => { if (!vis(EDGE, BAR[1] < 1500 && t < tEnd)) return;
+  EDGE.textContent = `VIBE EDITOR  ▸  REEL 01  ▸  ${fmtTC(t).slice(3)}  ▸  2.39:1`; EDGE.style.opacity = clamp((1500 - BAR[1]) / 300).toFixed(3); });
+
+// ---------------------------------------------------------------- cold open (inside the band): hook + chapter I
+const H_K = BTI.appendChild($(`<div class="ctr kick" style="top:150px">A film in five chapters</div>`));
+const H_1 = BTI.appendChild($(`<div class="ctr ser" style="top:200px;font-size:96px;line-height:1">Shot on a phone.</div>`));
+const H_2 = BTI.appendChild($(`<div class="ctr ser" style="top:310px;font-size:96px;line-height:1">Cut by a <span style="color:${GOLD}">conversation.</span></div>`));
+const C1 = BBI.appendChild($(`<div class="ctr" style="top:140px"><span class="ser" style="font-size:130px">I.</span>
+  <span class="kick" style="margin-left:22px;color:${CR};letter-spacing:14px;font-size:36px;vertical-align:30px">The walk</span></div>`));
+UPD.push((t) => {
+  if (!vis(H_K, t < 2.9)) { [H_1, H_2, C1].forEach(e => vis(e, false)); return; }
+  [H_1, H_2, C1].forEach(e => vis(e, true));
+  bin(H_K, t - 0.05, 0.6, 8); bin(H_1, t - 0.22, 0.75, 22); bin(H_2, t - 0.8, 0.75, 22); bin(C1, t - 1.05, 0.6, 14);
+});
+
+// ---------------------------------------------------------------- vignette + subtitles + grain (frame level)
+const VIG = TOP.insertBefore($(`<div class="abs" style="inset:0;background:radial-gradient(ellipse 85% 62% at 50% 46%, rgba(0,0,0,0) 58%, rgba(0,0,0,.38) 100%), linear-gradient(180deg, rgba(0,0,0,.62) 7%, rgba(0,0,0,.25) 22%, rgba(0,0,0,0) 34%), linear-gradient(0deg, rgba(0,0,0,.6) 8%, rgba(0,0,0,.2) 24%, rgba(0,0,0,0) 36%)"></div>`), TOP.firstChild);
+const SUB = TOP.appendChild($(`<div class="sub"></div>`));
+const CH = chunks({ maxWords: 7, maxChars: 30, gap: 0.34 });
+let subK = -1;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.06 <= t) k = i;
+  if (!vis(SUB, k >= 0 && t < tEnd && t < CH[k].e + 0.55)) return;
+  if (k !== subK) { SUB.textContent = CH[k].text; subK = k; }
+  const s = t - CH[k].t + 0.06, o = prog(t, CH[k].e + 0.4, 0.15);
+  SUB.style.top = Math.min(1452, BAR[1] + 24).toFixed(1) + "px";
+  SUB.style.opacity = (oCubic(clamp(s / 0.16)) * (1 - o)).toFixed(3);
+});
+
+// ---------------------------------------------------------------- corner chapter label + big chapter cards
+const CHAPS = [  // [label numeral, title, card in, card->corner, corner out, big card?]
+  ["I", "THE WALK", 2.6, 2.6, 5.5, false],
+  ["III", "THE HAND-OFF", 8.32, 9.42, 12.82, true],
+  ["", "EPILOGUE", 21.95, 22.85, tEnd - 0.05, true],
+];
+const CORN = TOP.appendChild($(`<div class="corner"><span class="n"></span><span class="r"></span><span class="k"></span></div>`));
+const CARD = TOP.appendChild($(`<div class="chap"><div class="n"></div><div class="r"></div><div class="k"></div></div>`));
+UPD.push((t) => {
+  let cur = null; for (const c of CHAPS) if (t >= c[2] && t < c[4] + 0.3) cur = c;
+  vis(CORN, false, "flex"); vis(CARD, false);
+  if (!cur) return;
+  const [n, k, tIn, tC, tOut, big] = cur;
+  if (big && t < tC + 0.35) {
+    vis(CARD, true);
+    CARD.children[0].textContent = n || "Epilogue"; CARD.children[0].style.fontSize = n ? "170px" : "150px";
+    CARD.children[2].textContent = n ? k : "THE RAW VERSION";
+    const s = t - tIn, o = prog(t, tC, 0.32);
+    bin(CARD.children[0], s, 0.7, 26, o); bin(CARD.children[2], s - 0.3, 0.6, 12, o);
+    CARD.children[1].style.transform = `scaleX(${(oExpo(clamp((s - 0.15) / 0.6)) * (1 - o)).toFixed(3)})`;
+  }
+  if (t >= tC + 0.1 && t < tOut + 0.3) {
+    vis(CORN, true, "flex");
+    CORN.children[0].textContent = n; CORN.children[0].style.display = n ? "inline" : "none"; CORN.children[2].textContent = k;
+    const s = t - tC - 0.1, o = prog(t, tOut, 0.3);
+    CORN.style.opacity = (oCubic(clamp(s / 0.5)) * (1 - o)).toFixed(3);
+    CORN.style.transform = `translateX(${((1 - oCubic(clamp(s / 0.6))) * -24).toFixed(1)}px)`;
+    CORN.children[1].style.transform = `scaleX(${oExpo(clamp((s - 0.1) / 0.6)).toFixed(3)})`;
+  }
+});
+
+// ---------------------------------------------------------------- location lower third: name + GPS + time
+const LT = TOP.appendChild($(`<div class="lt"><div class="ln"></div><div class="a">DUBAI MARINA</div><div class="b"></div><div class="c">UNITED ARAB EMIRATES · 18:42 GST</div></div>`));
+const GPS = "25.0805° N   55.1403° E";
+UPD.push((t) => {
+  const t0 = M.DUBAI - 0.12, t1 = 5.45;
+  if (!vis(LT, t > t0 && t < t1 + 0.4)) return;
+  const s = t - t0, o = prog(t, t1, 0.35);
+  LT.querySelector(".ln").style.transform = `scaleY(${oExpo(clamp(s / 0.55)).toFixed(3)})`;
+  LT.style.opacity = (1 - o).toFixed(3); LT.style.transform = `translateX(${(-30 * iCubic(o)).toFixed(1)}px)`;
+  const a = LT.querySelector(".a"), pa = oCubic(clamp((s - 0.1) / 0.6));
+  a.style.opacity = pa; a.style.letterSpacing = (10 + 10 * (1 - pa)).toFixed(1) + "px"; a.style.filter = pa < .98 ? `blur(${((1 - pa) * 8).toFixed(1)}px)` : "none";
+  // coordinates resolve digit by digit (scramble -> settle)
+  const r = rng(Math.floor(t * 30) + 5), n = Math.floor(clamp((s - 0.35) / 0.9) * GPS.length);
+  LT.querySelector(".b").textContent = s < 0.35 ? "" : GPS.split("").map((ch, i) => i < n || !/\d/.test(ch) ? ch : String(Math.floor(r() * 10))).join("");
+  const c = LT.querySelector(".c"); c.style.opacity = oCubic(clamp((s - 0.75) / 0.5)); c.style.transform = `translateY(${((1 - oCubic(clamp((s - 0.75) / 0.5))) * 10).toFixed(1)}px)`;
+});
+
+// ---------------------------------------------------------------- viewfinder: "shooting this on my phone"
+const VF = TOP.appendChild($(`<div class="vf">
+  <div class="k" style="left:84px;top:236px;border-left-width:4px;border-top-width:4px"></div>
+  <div class="k" style="left:926px;top:236px;border-right-width:4px;border-top-width:4px"></div>
+  <div class="k" style="left:84px;top:1110px;border-left-width:4px;border-bottom-width:4px"></div>
+  <div class="k" style="left:926px;top:1110px;border-right-width:4px;border-bottom-width:4px"></div>
+  <div class="hud" style="left:118px;top:268px"><div class="dot"></div><span>REC</span><span class="tc" style="margin-left:10px;font-weight:500">00:00:00:00</span></div>
+  <div class="hud" style="right:118px;top:268px;font-weight:500">PHONE · 4K · 24mm
+    <svg width="46" height="24" viewBox="0 0 46 24"><rect x="1.5" y="1.5" width="38" height="21" rx="5" fill="none" stroke="#fff" stroke-width="3"/><rect x="6" y="6" width="24" height="12" rx="2" fill="#fff"/><rect x="41" y="8" width="4" height="8" rx="1.5" fill="#fff"/></svg></div>
+  <svg class="abs" style="left:510px;top:640px" width="60" height="60" viewBox="0 0 60 60"><path d="M30 6v14M30 40v14M6 30h14M40 30h14" stroke="rgba(255,255,255,.7)" stroke-width="3"/></svg></div>`));
+UPD.push((t) => {
+  const t0 = M.SHOOT - 0.06, t1 = 5.5;
+  if (!vis(VF, t > t0 && t < t1 + 0.3)) return;
+  const s = t - t0, p = oQuint(clamp(s / 0.5)), o = prog(t, t1, 0.25);
+  VF.style.opacity = (Math.min(1, s / 0.12) * (1 - o)).toFixed(3);
+  VF.style.transform = `scale(${(1.06 - 0.06 * p).toFixed(4)})`; VF.style.transformOrigin = "540px 680px";
+  VF.querySelector(".dot").style.opacity = Math.floor(s * 2.2) % 2 ? 0.25 : 1;
+  VF.querySelector(".tc").textContent = fmtTC(t).slice(3);
+});
+
+// ---------------------------------------------------------------- II: No editor. No timeline. (inside the band)
+const N1 = BTI.appendChild($(`<div class="ctr ser" style="top:160px;font-size:128px;line-height:1">No editor.</div>`));
+const N2 = BTI.appendChild($(`<div class="ctr ser" style="top:296px;font-size:128px;line-height:1">No timeline.</div>`));
+const NK = BBI.appendChild($(`<div class="ctr kick" style="top:130px;font-size:28px">II · The old way</div>`));
+const TLW = BBI.appendChild($(`<svg class="abs" style="left:140px;top:196px" width="800" height="160" viewBox="0 0 800 160"></svg>`));
+TLW.innerHTML = [0, 1, 2].map(r => `<text x="0" y="${34 + r * 46}" font-family="JetBrains Mono" font-size="20" fill="#8f8569">${["V1", "A1", "A2"][r]}</text>
+  <line class="tr" x1="44" y1="${28 + r * 46}" x2="800" y2="${28 + r * 46}" stroke="#4a4436" stroke-width="2"/>`).join("") +
+  [[60, 170, 0], [244, 120, 0], [380, 210, 0], [604, 150, 0], [60, 260, 1], [334, 300, 1], [60, 520, 2]].map(([x, w, r]) =>
+    `<rect class="cl" x="${x}" y="${12 + r * 46}" width="${w}" height="32" rx="4" fill="none" stroke="${CR}" stroke-width="2" pathLength="1" stroke-dasharray="1 1"/>`).join("") +
+  `<line class="ph" x1="0" y1="0" x2="0" y2="150" stroke="${GOLD}" stroke-width="3"/>`;
+UPD.push((t) => {
+  const on = t > M.NOED - 0.08 && t < 8.6;
+  vis(N1, on); vis(N2, on && t > M.NOTL - 0.08); vis(NK, on); vis(TLW, on && t > M.NOTL - 0.1);
+  if (!on) return;
+  bin(N1, t - M.NOED + 0.08, 0.6, 20); N1.style.opacity = (+N1.style.opacity * (t > M.NOTL ? lerp(1, 0.42, oCubic(prog(t, M.NOTL, 0.4))) : 1)).toFixed(3);
+  if (t > M.NOTL - 0.08) bin(N2, t - M.NOTL + 0.08, 0.6, 20);
+  bin(NK, t - M.NOED - 0.15, 0.6, 8);
+  if (t > M.NOTL - 0.1) {
+    const s = t - M.NOTL + 0.1;
+    TLW.querySelectorAll(".tr").forEach((l, i) => l.setAttribute("x2", (44 + 756 * oCubic(clamp((s - i * 0.06) / 0.5))).toFixed(1)));
+    // clips draw on, then dissolve right-to-left as the playhead sweeps back: nothing left to edit
+    const er = clamp((s - 0.75) / 0.6);
+    TLW.querySelectorAll(".cl").forEach((c, i) => { const d = oCubic(clamp((s - 0.12 - i * 0.05) / 0.4));
+      c.setAttribute("stroke-dashoffset", (1 - d).toFixed(3)); const x = +c.getAttribute("x");
+      c.style.opacity = (x / 800 > 1 - er ? 0 : 1); });
+    const ph = TLW.querySelector(".ph"), px = s < 0.75 ? 44 + 700 * oCubic(clamp(s / 0.7)) : 744 - 700 * ioCubic(er);
+    ph.setAttribute("x1", px.toFixed(1)); ph.setAttribute("x2", px.toFixed(1));
+    TLW.style.opacity = (1 - 0.6 * prog(t, M.NOTL + 1.0, 0.3)).toFixed(3);
+  }
+});
+
+// ---------------------------------------------------------------- III: the raw clip on a film strip -> Claude, the prompt
+const FR = [60, 120, 200].map(k => `${S.src}/${pad5(k)}.jpg`);
+const STRIP = TOP.appendChild($(`<div class="strip"><div class="holes" style="top:9px">${"<i></i>".repeat(20)}</div>
+  <div class="holes" style="bottom:9px">${"<i></i>".repeat(20)}</div>
+  ${FR.map((s, i) => `<div class="fr" style="left:${16 + i * 252}px"><img src="${s}"></div>`).join("")}</div>`));
+const SLAB = TOP.appendChild($(`<div class="slab">RAW_CLIP.MOV · 00:25 · UNGRADED</div>`));
+const ARW = TOP.appendChild($(`<svg class="abs" style="left:0;top:0" width="1080" height="600"><path d="M560 321 L700 321" stroke="${GOLD}" stroke-width="3" fill="none" pathLength="1" stroke-dasharray="1 1"/>
+  <path d="M686 309 L702 321 L686 333" stroke="${GOLD}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`));
+const TO = TOP.appendChild($(`<div class="to">${CLAUDE_MARK(64)}<span class="nm">Claude</span></div>`));
+const QT = TOP.appendChild($(`<div class="quote"><div class="kick" style="font-size:21px;letter-spacing:8px;color:${GOLD};margin-bottom:10px">The prompt</div><div class="q"></div></div>`));
+const PROMPT = "“Make it feel like a film.”";
+UPD.push((t) => {
+  const t0 = M.RAW - 0.32, t1 = 12.8, tc = M.CLAUDE - 0.1;
+  const on = t > t0 && t < t1 + 0.4;
+  [STRIP, SLAB, ARW, TO].forEach(e => vis(e, false)); vis(QT, false);
+  if (!on) return;
+  const s = t - t0, o = prog(t, t1, 0.35);
+  vis(STRIP, true); vis(SLAB, true);
+  const a = oQuint(clamp(s / 0.8)), m = ioCubic(prog(t, tc, 0.6));
+  STRIP.style.transform = `translateX(${((1 - a) * -980 - m * 120).toFixed(1)}px) scale(${(1 - 0.42 * m).toFixed(3)})`;
+  STRIP.style.opacity = (1 - o).toFixed(3); STRIP.style.filter = o > 0.01 ? `blur(${(o * 10).toFixed(1)}px)` : "none";
+  STRIP.querySelectorAll(".fr img").forEach((im, i) => { const d = clamp((s - 0.35 - i * 0.16) / 0.5); im.style.filter = `brightness(${(0.15 + 0.85 * oCubic(d)).toFixed(3)}) sepia(${(0.6 * (1 - d)).toFixed(2)})`; });
+  SLAB.style.opacity = (oCubic(clamp((s - 0.6) / 0.4)) * (1 - Math.max(o, m))).toFixed(3);
+  if (t > tc) {
+    vis(ARW, true); vis(TO, true);
+    const q = t - tc;
+    ARW.firstElementChild.setAttribute("stroke-dashoffset", (1 - oCubic(clamp((q - 0.35) / 0.4))).toFixed(3));
+    ARW.lastElementChild.style.opacity = q > 0.7 ? 1 : 0; ARW.style.opacity = 1 - o;
+    const b = clamp((q - 0.6) / 0.6);
+    TO.style.opacity = (oCubic(b) * (1 - o)).toFixed(3); TO.style.filter = b < 1 ? `blur(${((1 - b) * 10).toFixed(1)}px)` : "none";
+    TO.style.transform = `translateX(${((1 - oCubic(b)) * 30).toFixed(1)}px)`;
+    TO.querySelector("svg").style.transform = `rotate(${(-40 * (1 - oCubic(clamp((q - 0.6) / 1.2)))).toFixed(1)}deg)`;
+  }
+  if (t > M.TELL - 0.2) {
+    vis(QT, true);
+    const q = t - M.TELL + 0.2;
+    QT.style.opacity = (oCubic(clamp(q / 0.3)) * (1 - o)).toFixed(3);
+    const n = Math.floor(clamp((q - 0.2) / 0.85) * PROMPT.length), cur = Math.floor(t * 3) % 2 ? "" : "|";
+    QT.querySelector(".q").innerHTML = PROMPT.slice(0, n).replace("film", `<b>film</b>`) + `<span style="color:${GOLD}">${n < PROMPT.length || q < 1.6 ? cur : ""}</span>`;
+  }
+});
+
+// ---------------------------------------------------------------- IV: the edit as film credits, then "Directed by a conversation"
+const ROLES = [["CUTS", "CUTS"], ["CAPTIONS", "CAPS"], ["ZOOMS", "ZOOMS"], ["MUSIC", "MUSIC"], ["COLOUR GRADE", "COLOR"]];
+const CRED = TOP.appendChild($(`<div class="cred"><div class="hd"><i></i><span class="kick" style="color:${CR}">IV · The edit</span><i></i></div>
+  ${ROLES.map(([r]) => `<div class="row"><span class="r">${r}</span><span class="n">Claude</span></div>`).join("")}</div>`));
+const DIR = TOP.appendChild($(`<div class="dir"><div class="kick" style="color:${GOLD}">Directed by</div>
+  <div class="ser" style="font-size:112px;line-height:1.05;margin-top:14px"><span class="u">a conversation.<i></i></span></div></div>`));
+UPD.push((t) => {
+  const t0 = 12.98, tA = M.ALL - 0.05, t1 = 18.05;
+  if (vis(CRED, t > t0 && t < tA + 0.6)) {
+    const o = prog(t, tA, 0.5);
+    CRED.style.transform = `translateY(${(-60 * ioCubic(o)).toFixed(1)}px)`; CRED.style.opacity = (1 - o).toFixed(3);
+    CRED.style.filter = o > 0.02 ? `blur(${(o * 8).toFixed(1)}px)` : "none";
+    const hd = CRED.firstElementChild, sh = t - t0;
+    hd.style.opacity = oCubic(clamp(sh / 0.4)); hd.querySelectorAll("i").forEach(i => i.style.transform = `scaleX(${oExpo(clamp((sh - 0.1) / 0.6)).toFixed(3)})`);
+    [...CRED.querySelectorAll(".row")].forEach((row, j) => {
+      const s = t - M[ROLES[j][1]] + 0.08;
+      const r = row.children[0], n = row.children[1];
+      const p1 = oCubic(clamp(s / 0.45)), p2 = oCubic(clamp((s - 0.16) / 0.5));
+      r.style.opacity = p1; r.style.transform = `translateX(${((1 - p1) * -26).toFixed(1)}px)`;
+      n.style.opacity = p2; n.style.filter = p2 < .98 ? `blur(${((1 - p2) * 9).toFixed(1)}px)` : "none"; n.style.transform = `translateX(${((1 - p2) * 26).toFixed(1)}px)`;
+    });
+  }
+  if (vis(DIR, t > tA + 0.15 && t < t1 + 0.35)) {
+    const s = t - tA - 0.15, o = prog(t, t1, 0.35);
+    bin(DIR.children[0], s, 0.5, 10, o); bin(DIR.children[1], s - 0.15, 0.7, 24, o);
+    DIR.querySelector(".u i").style.transform = `scaleX(${oExpo(clamp((t - M.CHAT) / 0.6)).toFixed(3)})`;
+  }
+});
+
+// ---------------------------------------------------------------- V: the name (inside the band)
+const V_K = BTI.appendChild($(`<div class="ctr kick" style="top:150px;font-size:26px">V · The name</div>`));
+const V_T = BTI.appendChild($(`<div class="ctr ser" style="top:196px;font-size:172px;line-height:1.05;letter-spacing:-1px"></div>`));
+V_T.innerHTML = "Vibe Editor".split("").map(c => `<span style="display:inline-block;white-space:pre">${c}</span>`).join("");
+const V_R = BTI.appendChild($(`<div class="abs" style="left:440px;top:408px;width:200px;height:2px;background:${GOLD}"></div>`));
+const V_P = BBI.appendChild($(`<div class="ctr" style="top:130px;display:flex;align-items:center;justify-content:center;gap:20px">
+  <span class="ser" style="font-size:66px">a plugin for</span>${CLAUDE_MARK(58)}<span class="ser u2" style="font-size:66px;font-weight:400;position:relative">Claude<i style="position:absolute;left:0;right:0;bottom:2px;height:3px;background:${GOLD};transform-origin:0 50%"></i></span></div>`));
+UPD.push((t) => {
+  const on = t > 18.3 && t < 22.1;
+  [V_K, V_T, V_R].forEach(e => vis(e, on)); vis(V_P, on && t > M.PLUGIN - 0.12, "flex");
+  if (!on) return;
+  bin(V_K, t - 18.45, 0.6, 8);
+  [...V_T.children].forEach((c, i) => { const s = t - M.VE + 0.1 - i * 0.045, p = oCubic(clamp(s / 0.55));
+    c.style.opacity = p.toFixed(3); c.style.filter = p < .98 ? `blur(${((1 - p) * 16).toFixed(1)}px)` : "none"; c.style.transform = `translateY(${((1 - p) * 24).toFixed(1)}px)`; });
+  V_R.style.transform = `scaleX(${oExpo(clamp((t - M.VE - 0.5) / 0.7)).toFixed(3)})`;
+  if (t > M.PLUGIN - 0.12) {
+    bin(V_P, t - M.PLUGIN + 0.12, 0.6, 16);
+    V_P.querySelector("svg").style.transform = `rotate(${(-60 * (1 - oCubic(clamp((t - M.CL2 + 0.1) / 1.0)))).toFixed(1)}deg)`;
+    V_P.querySelector(".u2 i").style.transform = `scaleX(${oExpo(clamp((t - M.CL2 - 0.05) / 0.5)).toFixed(3)})`;
+  }
+});
+
+// ---------------------------------------------------------------- Epilogue: raw version lower third + academy leader countdown
+const RAWL = TOP.appendChild($(`<div class="lt"><div class="ln"></div><div class="a">THE RAW VERSION</div><div class="b">no cuts · no grade · no score</div>
+  <div class="c tc2"></div></div>`));
+const LEAD = TOP.appendChild($(`<div class="leader"><svg width="280" height="280" viewBox="0 0 280 280">
+  <circle cx="140" cy="140" r="132" fill="rgba(10,9,7,.55)" stroke="${CR}" stroke-width="3"/>
+  <path class="wedge" fill="rgba(244,234,210,.22)"/>
+  <circle cx="140" cy="140" r="104" fill="none" stroke="${CR}" stroke-width="2" opacity=".8"/>
+  <circle cx="140" cy="140" r="86" fill="none" stroke="${CR}" stroke-width="2" opacity=".5"/>
+  <path d="M140 4v272M4 140h272" stroke="${CR}" stroke-width="2" opacity=".55"/>
+  <text class="num" x="140" y="183" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="300" font-size="124" fill="#fff">3</text></svg>
+  <div class="kick" style="position:absolute;left:-200px;width:680px;top:300px;text-align:center;color:${CR};font-size:22px">Watch what it turns into</div></div>`));
+UPD.push((t) => {
+  const t0 = M.RAWW - 0.1, t1 = tEnd - 0.1;
+  if (vis(RAWL, t > t0 && t < t1 + 0.35)) {
+    const s = t - t0, o = prog(t, t1, 0.3);
+    RAWL.querySelector(".ln").style.transform = `scaleY(${oExpo(clamp(s / 0.55)).toFixed(3)})`;
+    RAWL.style.opacity = (1 - o).toFixed(3);
+    bin(RAWL.querySelector(".a"), s - 0.08, 0.5, 10); bin(RAWL.querySelector(".b"), s - 0.25, 0.5, 8);
+    const c = RAWL.querySelector(".tc2"); c.textContent = "SOURCE TC " + fmtTC(t + 41.3).slice(3); bin(c, s - 0.4, 0.5, 6);
+  }
+  const l0 = M.WATCH - 0.05;
+  if (vis(LEAD, t > l0 && t < t1 + 0.35)) {
+    const s = t - l0, o = prog(t, t1, 0.3), p = oBack(clamp(s / 0.45), 1.2);
+    LEAD.style.opacity = (clamp(s / 0.2) * (1 - o)).toFixed(3); LEAD.style.transform = `scale(${(0.85 + 0.15 * p).toFixed(3)})`;
+    const step = (M.LAST - l0) / 3, k = Math.min(2, Math.floor(s / step)), f = (s - k * step) / step;
+    LEAD.querySelector(".num").textContent = String(3 - k);
+    const ang = f * Math.PI * 2, x = 140 + 132 * Math.sin(ang), y = 140 - 132 * Math.cos(ang);
+    LEAD.querySelector(".wedge").setAttribute("d", `M140 140 L140 8 A132 132 0 ${ang > Math.PI ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`);
+  }
+});
+
+// ---------------------------------------------------------------- end card: festival laurels, title, CTA (on black: bars shut)
+const LAUREL = (flip) => `<svg width="96" height="190" viewBox="0 0 96 190" style="${flip ? "transform:scaleX(-1)" : ""}">
+  <path d="M78 186 C30 150 18 90 40 20" stroke="${GOLD}" stroke-width="3" fill="none"/>
+  ${[...Array(8)].map((_, i) => { const y = 168 - i * 19, x = 60 - Math.sin(i / 7 * 2.2) * 30 + i * 0.5;
+    return `<ellipse cx="${(x - 14).toFixed(1)}" cy="${y}" rx="15" ry="6.5" fill="${GOLD}" transform="rotate(${-35 - i * 4} ${(x - 14).toFixed(1)} ${y})"/>
+            <ellipse cx="${(x + 12).toFixed(1)}" cy="${y - 6}" rx="15" ry="6.5" fill="${GOLD}" transform="rotate(${35 - i * 6} ${(x + 12).toFixed(1)} ${y - 6})"/>`; }).join("")}</svg>`;
+const END = TOP.appendChild($(`<div class="end">
+  <div class="ctr lau" style="top:560px;display:flex;justify-content:center;align-items:center;gap:26px">${LAUREL(false)}
+    <div style="text-align:center"><div class="kick" style="color:${GOLD};font-size:22px;letter-spacing:8px">Official selection</div>
+    <div class="ser" style="font-size:40px;margin-top:10px;color:${CR}">edited by chatting</div></div>${LAUREL(true)}</div>
+  <div class="ctr ttl ser" style="top:810px;font-size:184px;line-height:1">Vibe Editor</div>
+  <div class="abs rl" style="left:470px;top:1036px;width:140px;height:2px;background:${GOLD}"></div>
+  <div class="ctr sb ser" style="top:1070px;font-size:70px;color:${GOLD}">a plugin for Claude</div>
+  <div class="ctr ns kick" style="top:1230px;font-size:22px;letter-spacing:10px;color:${CR}">Now showing in Claude</div></div>`));
+UPD.push((t) => {
+  const t0 = tEnd + 0.62;
+  if (!vis(END, t > t0)) return;
+  const s = t - t0, fl = 1 - 0.035 * (0.5 + 0.5 * Math.sin(t * 37)) * (s < 1.2 ? 1 : 0.4);
+  END.style.opacity = fl.toFixed(3);
+  bin(END.querySelector(".lau"), s - 0.05, 0.8, 16); bin(END.querySelector(".ttl"), s - 0.3, 0.9, 30);
+  END.querySelector(".rl").style.transform = `scaleX(${oExpo(clamp((s - 0.8) / 0.7)).toFixed(3)})`;
+  bin(END.querySelector(".sb"), s - 0.75, 0.7, 16); bin(END.querySelector(".ns"), s - 1.15, 0.6, 8);
+});
+
+// ---------------------------------------------------------------- film grain (precomputed noise frames, chosen by frame index)
+const GR = TOP.appendChild($(`<canvas class="abs" width="540" height="960" style="left:0;top:0;width:1080px;height:1920px;opacity:.08;mix-blend-mode:overlay"></canvas>`));
+const grc = GR.getContext("2d"), GRN = [];
+for (let k = 0; k < 6; k++) { const r = rng(101 + k * 7919), im = grc.createImageData(540, 960);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 150; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  GRN.push(im); }
+UPD.push((t, f) => grc.putImageData(GRN[f % 6], 0, 0));
+</script>
+</body></html>

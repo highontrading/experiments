@@ -1,0 +1,116 @@
+{
+  "name": "iOS UI Story",
+  "job": "man",
+  "cuts": "soft",
+  "tail": 2.0,
+  "focus": [540, 760],
+  "camera": [
+    [0, 1.0],
+    [2.4, 1.05],
+    ["SHOOT-0.03", 1.05],
+    ["SHOOT", 1.1],
+    ["NOED-0.03", 1.1],
+    ["NOED", 1.02],
+    [8.1, 1.06],
+    [8.16, 1.0],
+    ["CLAUDE", 1.05],
+    ["CLAUDE+0.03", 1.09],
+    [12.88, 1.1],
+    [12.94, 1.0],
+    [16.6, 1.02],
+    ["ALL-0.03", 1.02],
+    ["ALL", 1.08],
+    [18.18, 1.09],
+    [18.24, 1.0],
+    ["VE-0.03", 1.0],
+    ["VE", 1.07],
+    ["PLUGIN", 1.07],
+    ["SO-0.03", 1.06],
+    ["SO", 1.0],
+    ["WATCH", 1.02],
+    ["T", 1.08]
+  ],
+  "beats": ["SHOOT", "NOED", "CLAUDE", "CUTS", "ALL", "VE", "PLUGIN", "RAWW"],
+  "music": {
+    "prompt": "Instrumental chill upbeat indie electronic pop, bright plucked synth arpeggio, warm round bass, soft sidechained pads, crisp claps and light shaker, 112 bpm, optimistic sleek smartphone-commercial feel, clean modern mix, energetic from the first second, no vocals, no intro silence",
+    "db": -22,
+    "duck": 0.5
+  },
+  "sfx": {
+    "ping": {
+      "prompt": "single soft smartphone notification ping, two gentle glassy bell notes, clean, modern, short, no music",
+      "dur": 0.8,
+      "influence": 0.7
+    },
+    "send": {
+      "prompt": "single short airy message send swoosh, quick soft upward whoosh, smartphone chat app, clean",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "receive": {
+      "prompt": "single soft bubbly message received pop, round glassy blip, smartphone, very short",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "poof": {
+      "prompt": "tiny soft puff of air poof, app icon deleted, gentle, very short, clean",
+      "dur": 0.5,
+      "influence": 0.6
+    },
+    "success": {
+      "prompt": "short bright success chime, two quick ascending glassy notes, payment complete sound, clean, modern",
+      "dur": 0.9,
+      "influence": 0.7
+    },
+    "expand": {
+      "prompt": "soft smooth interface expand swell, subtle airy glassy rise, very short, modern smartphone animation sound",
+      "dur": 0.6,
+      "influence": 0.6
+    }
+  },
+  "room": 0.4,
+  "wet": 0.06,
+  "compare": {
+    "template": "c10",
+    "I": 2.3,
+    "O": 2.8,
+    "texts": {
+      "name": "Rayan",
+      "handle": "@rayan.walks",
+      "initials": "R",
+      "time": "2m",
+      "post": "Shot this on my phone in Dubai Marina.<br>Then I just <b>texted Claude</b> what I wanted.",
+      "quote_name": "Rayan",
+      "quote_text": "the raw clip, straight off my phone",
+      "before": "Before",
+      "after": "After",
+      "replies": ["wait, a text did all of that??", "the bubbles as captions are so clean", "ok I'm installing this tonight"],
+      "cta_title": "Vibe Editor",
+      "cta_sub": "a plugin for Claude",
+      "cta_tag": "Edit your reels by chatting",
+      "hook": "This whole reel was <span style=\"color:#4CA6FF\">one text message.</span>"
+    },
+    "palette": {
+      "bg": "#000000",
+      "bg2": "#0d1b2e",
+      "card": "#16181c",
+      "fg": "#f5f5f7",
+      "muted": "#8b8f98",
+      "line": "#2f3336",
+      "accent": "#0A84FF",
+      "accent2": "#30D158",
+      "like": "#FF375F",
+      "display": "Inter Display",
+      "body": "Inter"
+    },
+    "opts": {
+      "flips": [
+        [0.0, 1.4],
+        [8.2, 9.6],
+        [21.75, 23.2]
+      ],
+      "hero": [18.6, 21.6],
+      "mode": "dark"
+    }
+  }
+}

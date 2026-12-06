@@ -1,0 +1,109 @@
+{
+  "name": "Notion Doc Productivity",
+  "job": "woman",
+  "cuts": "soft",
+  "tail": 2.0,
+  "focus": [540, 820],
+  "camera": [
+    [0, 1.0],
+    [5.3, 1.04],
+    ["TOTALLY", 1.04],
+    ["TOTALLY+0.35", 1.08],
+    [8.6, 1.06],
+    [8.75, 1.0],
+    [11.5, 1.04],
+    [13.72, 1.05],
+    [13.8, 1.0],
+    [18.6, 1.03],
+    [18.68, 1.0],
+    ["VE-0.2", 1.0],
+    ["VE+0.3", 1.06],
+    [22.2, 1.06],
+    ["BEFORE-0.2", 1.03],
+    ["AFTER", 1.0],
+    ["T", 1.0]
+  ],
+  "beats": ["RAW", "CLAUDE", "CAPS", "COLOR", "VE", "PLUGIN", "BEFORE", "AFTER"],
+  "music": {
+    "prompt": "Instrumental lo-fi chill hop, mellow Rhodes electric piano chords, soft vinyl crackle, dusty laid-back drums with gentle kick and brushed snare, warm round bass, 82 bpm, cozy focused study-and-work mood, starts immediately, no vocals, no intro silence",
+    "db": -21,
+    "duck": 0.5
+  },
+  "sfx": {
+    "tap": {
+      "prompt": "single soft mouse click on a trackpad, quiet, clean, close, dry",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "pop": {
+      "prompt": "single gentle soft pop, rounded, subtle, interface block appearing, quiet, clean",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "keys": {
+      "prompt": "soft laptop keyboard typing, gentle quiet low-profile keys, a short burst of six keystrokes, close, dry",
+      "dur": 1.0,
+      "influence": 0.6
+    },
+    "check": {
+      "prompt": "single soft satisfying checkbox tick sound, small wooden tock with a light click, interface, very short",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "slide": {
+      "prompt": "very soft short paper-like interface slide, gentle airy swipe, subtle, quiet, short",
+      "dur": 0.5,
+      "influence": 0.6
+    },
+    "chime": {
+      "prompt": "soft warm gentle two-note marimba chime, calm, done notification, short",
+      "dur": 1.0,
+      "influence": 0.7
+    }
+  },
+  "room": 0.45,
+  "wet": 0.07,
+  "compare": {
+    "template": "c10",
+    "I": 2.3,
+    "O": 2.8,
+    "texts": {
+      "name": "Ananya",
+      "handle": "@ananya.notes",
+      "initials": "A",
+      "time": "1h",
+      "post": "Filmed my evening walk, totally raw.<br>Typed one sentence. <b>This came back.</b>",
+      "quote_name": "Ananya",
+      "quote_text": "before: no edits, straight from my phone",
+      "before": "Before",
+      "after": "After",
+      "replies": ["the checklist ticking off is so satisfying", "you typed this?? no timeline at all?", "adding this to my workflow page"],
+      "cta_title": "Vibe Editor",
+      "cta_sub": "a plugin for Claude",
+      "cta_tag": "Edit your reels by typing",
+      "hook": "I typed <span style=\"background:#FBEFC6;color:#37352F;padding:0 8px;border-radius:8px;text-shadow:none\">one sentence.</span> This is the edit."
+    },
+    "palette": {
+      "bg": "#F1EFEA",
+      "bg2": "#E6EEF6",
+      "card": "#FFFFFF",
+      "fg": "#37352F",
+      "muted": "#787774",
+      "line": "#E9E7E2",
+      "accent": "#2383E2",
+      "accent2": "#448361",
+      "like": "#D44C47",
+      "display": "Inter",
+      "body": "Inter"
+    },
+    "opts": {
+      "flips": [
+        [0.0, 1.3],
+        [5.4, 6.9],
+        [22.3, 23.5]
+      ],
+      "hero": [19.2, 22.2],
+      "mode": "light"
+    }
+  }
+}

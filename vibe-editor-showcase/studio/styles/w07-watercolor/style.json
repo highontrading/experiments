@@ -1,0 +1,76 @@
+{
+  "name": "Watercolor / Ink Calm",
+  "job": "woman",
+  "cuts": "soft",
+  "tail": 2.0,
+  "focus": [560, 780],
+  "camera": [
+    [0, 1.0],
+    ["TOTALLY", 1.04],
+    ["HAND", 1.06],
+    [13.4, 1.09],
+    [14.1, 1.02],
+    ["COLOR", 1.05],
+    [18.3, 1.07],
+    [19.0, 1.0],
+    ["PLUGIN", 1.03],
+    ["BEFORE", 1.06],
+    ["AFTER", 1.04],
+    ["T", 1.08]
+  ],
+  "beats": ["TOTALLY", "NOEDITS", "CLAUDE", "CAPS", "BROLL", "ZOOMS", "MUSIC", "COLOR", "VE", "PLUGIN", "AFTER"],
+  "music": {
+    "prompt": "Instrumental calm lofi piano: soft felt piano chords and gentle melody, warm vinyl crackle, mellow brushed drums, soft upright bass, light rain-like texture, peaceful evening walk mood, 80 bpm, starts immediately, no vocals, no humming, no intro silence",
+    "db": -21,
+    "duck": 0.5
+  },
+  "sfx": {
+    "drop": {"prompt": "single clear water droplet falling into a small bowl of water, gentle plip, close, clean", "dur": 0.6, "influence": 0.75},
+    "brush": {"prompt": "soft wet paintbrush stroke on watercolor paper, gentle swish, close", "dur": 0.7, "influence": 0.7},
+    "chime": {"prompt": "single soft gentle wind chime tone, warm, calm, short tail", "dur": 1.4, "influence": 0.65},
+    "pen": {"prompt": "fountain pen nib writing a short word on paper, soft scratch, close", "dur": 0.7, "influence": 0.7},
+    "page": {"prompt": "soft paper sheet turning gently, calm, close, quiet", "dur": 0.7, "influence": 0.7},
+    "bloom": {"prompt": "soft airy watery swell, gentle liquid shimmer rising, calm, 1 second", "dur": 1.2, "influence": 0.55}
+  },
+  "room": 0.7,
+  "wet": 0.16,
+  "compare": {
+    "template": "c08",
+    "I": 2.4,
+    "O": 2.8,
+    "texts": {
+      "masthead": "slow days",
+      "issue": "issue 07 · the evening edition · dec 2026",
+      "cover_lines": ["my evening walk", "filmed on my phone", "no edits, just words"],
+      "kicker": "one walk · one prompt",
+      "hook": "I described it.",
+      "spread_kicker": "a quiet edit",
+      "spread_title": "From raw to dreamy.",
+      "raw_label": "the raw walk",
+      "ed_label": "the edit",
+      "folio": "slow days · the evening issue",
+      "pull": "just describe the edit you want.",
+      "contents_title": "in this issue",
+      "contents": ["Captions", "B-rolls", "Zooms", "Music", "Colour"],
+      "cta_kicker": "made with",
+      "cta_title": "Vibe Editor",
+      "cta_sub": "a plugin for Claude",
+      "cta_tag": "just describe your edit"
+    },
+    "palette": {
+      "paper": "#f8f2e8",
+      "ink": "#3a3550",
+      "accent": "#b4546e",
+      "accent2": "#7c9a72",
+      "strip": "#2b2433",
+      "edge": "#e9a77b",
+      "display": "InstrumentSerif-Regular",
+      "body": "Inter",
+      "quote": "InstrumentSerif-Italic",
+      "quote_style": "normal",
+      "cover_ink": "#fffaf2",
+      "cover_accent": "#f6c596"
+    },
+    "opts": {"mast_size": 210, "hook_size": 150, "title_size": 96, "cta_size": 190}
+  }
+}

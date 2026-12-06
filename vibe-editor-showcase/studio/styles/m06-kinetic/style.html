@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- M06 Kinetic Type: beat-synced kinetic typography. Extended (Archivo Expanded 900) + condensed (Barlow Condensed
+Black) stacks that fill the frame, justified hero stacks above his head with outline echo rows running behind him
+(cut-out), solid / outline alternation, black + white + one volt accent. Slat wipes on the cuts, beat bumps on the
+house groove (123 bpm grid measured from the music bed). -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+           background: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 1000px, rgba(0,0,0,.34) 1420px, rgba(0,0,0,.5) 1920px); }
+  canvas.top { position: absolute; left: 0; top: 0; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+const EXT = "Archivo-Expanded-900", CON = "BarlowCondensed-Black", MONO = "JetBrains Mono";
+STYLE.fonts = [`400 100px ${EXT}`, `400 100px ${CON}`, `700 30px "${MONO}"`];
+const V = "#D4FF1E", WH = "#ffffff";
+const CUTT = S.cuts, tEnd = M.LAST + 0.05;
+const wt = (i) => W.find(w => w.i === i).t;   // start time of word i
+// ---------------------------------------------------------------- beat grid (measured from the music bed)
+const BPM = (S.cfg && S.cfg.bpm) || 123, PH = (S.cfg && S.cfg.phase) || 0.06, BP = 60 / BPM;
+const beatIdx = (t) => Math.floor((t - PH) / BP);
+const sinceBeat = (t) => { const k = beatIdx(t); return t - (PH + k * BP); };
+const snap = (t) => PH + Math.round((t - PH) / BP) * BP;
+
+// ---------------------------------------------------------------- text metrics + drawing
+const MC = document.createElement("canvas").getContext("2d");
+const _m = {};
+function met(txt, f) {
+  const k = f + "|" + txt; if (_m[k]) return _m[k];
+  MC.font = `100px "${f}"`; const a = MC.measureText(txt), h = MC.measureText("H");
+  return (_m[k] = { w: a.width / 100, cap: h.actualBoundingBoxAscent / 100 });
+}
+// style: "solid" | "out" | "neon" | "dark"
+function draw(ctx, txt, f, size, x, base, st, a = 1, align = "center") {
+  if (a <= 0.003) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.font = `${size.toFixed(1)}px "${f}"`; ctx.textAlign = align; ctx.textBaseline = "alphabetic";
+  if (st === "out") {
+    ctx.fillStyle = "rgba(0,0,0,.42)"; ctx.fillText(txt, x, base);
+    ctx.lineJoin = "round"; ctx.lineWidth = Math.max(3.5, size * 0.026); ctx.strokeStyle = WH; ctx.strokeText(txt, x, base);
+  } else if (st === "ghost") {
+    ctx.lineJoin = "round"; ctx.lineWidth = 2.5; ctx.strokeStyle = WH; ctx.strokeText(txt, x, base);
+  } else {
+    ctx.shadowColor = "rgba(0,0,0,.42)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+    ctx.fillStyle = st === "neon" ? V : st === "dark" ? "#000" : WH; ctx.fillText(txt, x, base);
+  }
+  ctx.restore();
+}
+// mask-reveal of one line: slides up out of its own baseline box
+function line(ctx, L, t) {
+  const s = t - L.at; if (s < 0) return;
+  const p = oExpo(clamp(s / 0.22)), o = L.out != null ? ioCubic(prog(t, L.out, 0.18)) : 0;
+  const h = L.cap * 1.18;
+  ctx.save(); ctx.beginPath(); ctx.rect(0, L.base - L.cap - 8, 1080, h + 16); ctx.clip();
+  const dy = (1 - p) * (h + 10) - o * (h + 10);
+  const pop = 1 + 0.06 * Math.exp(-s * 10) * (s > 0.08 ? 1 : 0);
+  ctx.translate(L.x, L.base + dy); ctx.scale(pop, pop);
+  draw(ctx, L.txt, L.f, L.size, 0, 0, L.st);
+  if (L.strike != null) {                     // volt strike-through drawn across the word
+    const d = oCubic(prog(t, L.strike, 0.16));
+    if (d > 0) { ctx.fillStyle = V; ctx.fillRect(-L.w / 2 - 20, -L.cap * 0.56, (L.w + 40) * d, Math.max(14, L.cap * 0.13)); }
+  }
+  ctx.restore();
+}
+// justified stack in a box: lines [{txt, f, st, at, max}] -> sized + placed
+function stack(lines, x0, x1, y0, y1, gap = 16, align = "bottom") {
+  const w = x1 - x0;
+  let L = lines.map(l => { if (l.f === EXT && l.txt.length > 6 && !l.keep) l = { ...l, f: CON }; const m = met(l.txt, l.f); let size = Math.min(l.max || 300, (w * (l.wf || 1)) / m.w); return { ...l, size, cap: size * m.cap, m }; });
+  const tot = L.reduce((a, l) => a + l.cap, 0) + gap * (L.length - 1), avail = y1 - y0;
+  if (tot > avail) { const k = (avail - gap * (L.length - 1)) / (tot - gap * (L.length - 1)); L.forEach(l => { l.size *= k; l.cap *= k; }); }
+  const tot2 = L.reduce((a, l) => a + l.cap, 0) + gap * (L.length - 1);
+  let y = align === "bottom" ? y1 - tot2 : align === "center" ? (y0 + y1 - tot2) / 2 : y0;
+  L.forEach(l => { l.base = y + l.cap; l.w = l.m.w * l.size; l.x = (x0 + x1) / 2; y += l.cap + gap; });
+  return L;
+}
+// the highest head top over a time window (text box never reaches the face, even through zooms)
+function headTop(t0, t1) { let m = 1e9; for (let f = Math.max(0, Math.round(t0 * FPS)); f <= Math.min(S.N - 1, Math.round(t1 * FPS)); f++) m = Math.min(m, S.heads[f][1]); return m; }
+
+// ---------------------------------------------------------------- hero stacks (above his head, behind him)
+const L_ = (txt, f, st, at, o = {}) => ({ txt, f, st, at, ...o });
+const HERO = [
+  { t0: 0.0, t1: 1.74, lines: [L_("EDITED", CON, "solid", 0.04), L_("BY CHAT.", EXT, "neon", PH + BP)], tag: "THIS WHOLE REEL WAS", tagBig: true },
+  { t0: M.DUBAI - 0.03, t1: M.SHOOT - 0.06, lines: [L_("DUBAI", EXT, "solid", M.DUBAI - 0.03), L_("MARINA", EXT, "out", M.MARINA - 0.03)], echo: "DUBAI MARINA", tag: "LOC  25.08°N  55.14°E" },
+  { t0: M.SHOOT - 0.03, t1: M.NOED - 0.08, lines: [L_("SHOT ON", CON, "out", M.SHOOT - 0.03), L_("MY PHONE", EXT, "neon", M.PHONE - 0.03)], box: [330, 990], phone: true, tag: "REC  4K · 30FPS" },
+  { t0: M.NOED - 0.03, t1: M.NOTL - 0.05, lines: [L_("NO", EXT, "neon", M.NOED - 0.03, { max: 210 }), L_("EDITOR", EXT, "solid", M.EDITOR - 0.05, { strike: M.EDITOR + 0.22 })], echo: "EDITOR", caps: false },
+  { t0: M.NOTL - 0.03, t1: CUTT[0] - 0.1, lines: [L_("NO", EXT, "neon", M.NOTL - 0.03, { max: 210 }), L_("TIMELINE", EXT, "solid", M.TIMELINE - 0.01, { strike: M.TIMELINE + 0.3 })], echo: "TIMELINE", caps: false },
+  { t0: M.RAW - 0.03, t1: M.CLAUDE - 0.05, lines: [L_("RAW", EXT, "solid", M.RAW - 0.03, { max: 220 }), L_("CLIP", EXT, "out", M.CLIP - 0.03, { max: 220 })], file: true, tag: "RAW_CLIP.MOV · 0:25 · UNEDITED" },
+  { t0: M.CLAUDE - 0.03, t1: M.TELL - 0.06, lines: [L_("STRAIGHT TO", CON, "out", M.CLAUDE - 0.03), L_("CLAUDE", EXT, "neon", M.CLAUDE + 0.05)], spark: true },
+  { t0: M.TELL - 0.03, t1: CUTT[1] - 0.08, prompt: true, lines: [] },
+  { t0: M.CUTS - 0.03, t1: M.CAPS - 0.05, lines: [L_("CUTS", EXT, "solid", M.CUTS - 0.03, { max: 260 })], echo: "CUTS", n: 1, caps: false },
+  { t0: M.CAPS - 0.03, t1: M.ZOOMS - 0.05, lines: [L_("CAPTIONS", CON, "out", M.CAPS - 0.03, { max: 300 })], echo: "CAPTIONS", n: 2, caps: false },
+  { t0: M.ZOOMS - 0.03, t1: M.MUSIC - 0.05, lines: [L_("ZOOMS", EXT, "neon", M.ZOOMS - 0.03, { max: 260 })], echo: "ZOOMS", n: 3, caps: false },
+  { t0: M.MUSIC - 0.03, t1: M.COLOR - 0.05, lines: [L_("MUSIC", EXT, "solid", M.MUSIC - 0.03, { max: 260 })], echo: "MUSIC", n: 4, caps: false },
+  { t0: M.COLOR - 0.03, t1: M.ALL - 0.05, lines: [L_("COLOR", EXT, "out", M.COLOR - 0.03), L_("GRADE", EXT, "neon", wt(38) - 0.03)], echo: "COLOR GRADE", n: 5, caps: false },
+  { t0: M.ALL - 0.03, t1: wt(42) - 0.04, lines: [L_("ALL", EXT, "solid", M.ALL - 0.03, { max: 230 }), L_("OF IT.", EXT, "neon", wt(40) - 0.03)], echo: "ALL OF IT", caps: false },
+  { t0: wt(42) - 0.03, t1: CUTT[2] - 0.08, lines: [L_("JUST BY", CON, "out", wt(42) - 0.03), L_("CHATTING", EXT, "solid", M.CHAT - 0.03)], chat: true, caps: false },
+  { t0: M.VE - 0.03, t1: M.PLUGIN - 0.05, lines: [L_("VIBE", EXT, "solid", M.VE - 0.03), L_("EDITOR", EXT, "neon", snap(M.VE + 0.3))], echo: "VIBE EDITOR", caps: false, big: true },
+  { t0: M.PLUGIN - 0.03, t1: M.SO - 0.05, lines: [L_("A PLUGIN", CON, "out", M.PLUGIN - 0.03), L_("FOR CLAUDE", EXT, "neon", M.CL2 - 0.04)], echo: "VIBE EDITOR", spark: true, caps: false },
+  { t0: M.RAWW - 0.03, t1: M.WATCH - 0.05, lines: [L_("THE RAW", EXT, "out", M.RAWW - 0.03), L_("VERSION", EXT, "solid", M.VERSION - 0.02)], tag: "UNCUT · UNGRADED · UNCAPTIONED" },
+  { t0: M.WATCH - 0.03, t1: tEnd - 0.02, lines: [L_("WATCH", EXT, "solid", M.WATCH - 0.03), L_("WHAT IT", CON, "out", wt(64) - 0.03), L_("TURNS INTO", EXT, "neon", M.TURNS - 0.03)] },
+];
+HERO.forEach(h => { h.ht = headTop(h.t0, h.t1 + 0.2); });
+const heroesAt = (t) => HERO.filter(h => t >= h.t0 && t < h.t1 + 0.18);
+const heroAt = (t) => { const a = heroesAt(t); return a[a.length - 1]; };
+STYLE.needCut = (t) => t < tEnd + 0.4 && !!heroAt(t);
+STYLE.videoFx = () => ({ filter: "contrast(1.08) saturate(0.94) brightness(0.99)" });
+// a small bump of the whole scene on every beat of the bed (house groove), bigger on the downbeat
+STYLE.sceneFx = (t) => {
+  if (t > tEnd) return {};
+  const d = sinceBeat(t), down = beatIdx(t) % 4 === 0, a = (down ? 0.012 : 0.006) * Math.exp(-d * 12);
+  const s = 1 + a;
+  return { transform: `translate(${(-540 * a).toFixed(2)}px,${(-900 * a).toFixed(2)}px) scale(${s.toFixed(4)})` };
+};
+
+const SCRIM = IF.appendChild($(`<div class="scrim"></div>`));
+const TC = TOP.appendChild($(`<canvas class="top" width="1080" height="1920"></canvas>`)).getContext("2d");
+
+function mono(ctx, txt, x, y, size = 26, col = V, a = 1, align = "left") {
+  ctx.save(); ctx.globalAlpha = a; ctx.font = `700 ${size}px "${MONO}"`; ctx.letterSpacing = "4px"; ctx.textAlign = align;
+  ctx.fillStyle = col; ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 10; ctx.fillText(txt, x, y); ctx.restore();
+}
+function spark(ctx, x, y, r, rot, col = V) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = col;
+  for (let k = 0; k < 8; k++) { ctx.rotate(Math.PI / 4); ctx.beginPath(); ctx.roundRect(-r * 0.11, -r, r * 0.22, r * 0.92, r * 0.11); ctx.fill(); }
+  ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+// echo rows: the hero word repeated in thin outline, running left/right behind him (fills the frame)
+function echo(ctx, word, t, t0, a) {
+  const f = word.length > 8 ? CON : EXT, size = 150, m = met(word + "  ", f);
+  const unit = m.w * size, rows = 7;
+  for (let r = 0; r < rows; r++) {
+    const y = 300 + r * 132, dir = r % 2 ? 1 : -1, off = ((t - t0) * 110 * dir + r * 173) % unit;
+    const ap = a * clamp((t - t0 - r * 0.035) / 0.15) * (r === 0 ? 0.9 : 1);
+    ctx.save(); ctx.globalAlpha = ap * 0.2; ctx.font = `${size}px "${f}"`; ctx.lineWidth = 2.2; ctx.strokeStyle = WH; ctx.textBaseline = "alphabetic";
+    for (let x = off - unit; x < 1080 + unit; x += unit) ctx.strokeText(word + "  ", x, y);
+    ctx.restore();
+  }
+}
+
+UPD.push((t) => {
+  if (t < tEnd) { const g = cb.createLinearGradient(0, 0, 0, 620); g.addColorStop(0, "rgba(0,0,0,.34)"); g.addColorStop(1, "rgba(0,0,0,0)"); cb.fillStyle = g; cb.fillRect(0, 0, 1080, 620); }
+  const hs = heroesAt(t); if (!hs.length) return;
+  const last = hs[hs.length - 1];
+  if (last.echo) echo(cb, last.echo, t, last.t0, 1 - prog(t, last.t1, 0.18));
+  hs.forEach(h => hero(h, t));
+});
+function hero(h, t) {
+  const outA = 1 - prog(t, h.t1, 0.18);
+  // stack box: above the head
+  const bx = h.box || [90, 990], y0 = 168, y1 = Math.min(h.big ? 600 : 560, h.ht - 22);
+  if (h.prompt) return;
+  const L = stack(h.lines, bx[0], bx[1], y0 + (h.tag ? 44 : 0), y1, 18);
+  L.forEach(l => { if (t >= h.t1) l.out = h.t1; line(cb, l, t); });
+  const top = L.length ? L[0].base - L[0].cap : y1;
+  if (h.tag) { const a = clamp((t - h.t0 - 0.12) / 0.15) * outA, n = Math.floor(clamp((t - h.t0 - 0.1) / 0.45) * h.tag.length);
+    mono(cb, h.tag.slice(0, n), bx[0] === 90 ? 540 : (bx[0] + bx[1]) / 2, top - 26, h.tagBig ? 40 : 26, h.tagBig ? WH : V, a, "center"); }
+  if (h.n) {               // list counter 01/05 with five ticks
+    const a = outA * clamp((t - h.t0) / 0.1);
+    mono(cb, `0${h.n}/05`, 96, top - 26, 26, V, a);
+    for (let k = 0; k < 5; k++) { cb.save(); cb.globalAlpha = a; cb.fillStyle = k < h.n ? V : "rgba(255,255,255,.45)"; cb.fillRect(250 + k * 40, top - 44, 30, 14); cb.restore(); }
+  }
+  if (h.phone) {           // outline phone with blinking volt REC dot
+    const s = spring(t - h.t0, 0.55, 15), x = 110, yb = y1, ph = Math.min(330, y1 - y0 - 10), pw = ph * 0.52;
+    cb.save(); cb.globalAlpha = outA; cb.translate(x + pw / 2, yb - ph / 2); cb.rotate((1 - s) * -0.4 - 0.08); cb.scale(s, s);
+    cb.lineWidth = 9; cb.strokeStyle = WH; rrect(cb, -pw / 2, -ph / 2, pw, ph, 34); cb.fillStyle = "rgba(0,0,0,.25)"; cb.fill(); cb.stroke();
+    cb.fillStyle = WH; rrect(cb, -pw * 0.18, -ph / 2 + 16, pw * 0.36, 14, 7); cb.fill();
+    cb.fillStyle = (Math.floor((t - h.t0) * 3) % 2) ? "rgba(212,255,30,.25)" : V; cb.beginPath(); cb.arc(0, 0, pw * 0.16, 0, Math.PI * 2); cb.fill();
+    cb.restore();
+  }
+  if (h.spark) { const s = spring(t - (h.lines[1].at), 0.5, 14), l = L[1]; if (l && t > h.lines[1].at) spark(cb, l.x - l.w / 2 - l.cap * 0.62, l.base - l.cap / 2, l.cap * 0.42 * s, t * 1.2, V); }
+  if (h.chat) {            // chat bubble tail under "CHATTING"
+    const l = L[1]; if (l && t > h.lines[1].at) { const s = oBack(clamp((t - h.lines[1].at) / 0.25));
+      cb.save(); cb.globalAlpha = outA; cb.fillStyle = V; cb.beginPath(); const bx_ = l.x + l.w / 2 - 60, by = l.base + 6;
+      cb.moveTo(bx_, by); cb.lineTo(bx_ + 46 * s, by + 40 * s); cb.lineTo(bx_ + 40 * s, by); cb.fill(); cb.restore(); }
+  }
+}
+
+// prompt box: typed request in extended caps, volt cursor, send flash
+const REQ = "MAKE IT MOVE.";
+UPD.push((t) => {
+  const h = HERO[7]; if (t < h.t0 || t > h.t1 + 0.2) return;
+  const a = oExpo(clamp((t - h.t0) / 0.25)), o = ioCubic(prog(t, h.t1, 0.18));
+  const y1 = Math.min(560, h.ht - 30), bh = 190, y = y1 - bh, x = 90, w = 900;
+  cb.save(); cb.globalAlpha = 1 - o;
+  cb.beginPath(); cb.rect(x - 10, y - 70, (w + 20) * a, bh + 90); cb.clip();
+  mono(cb, "PROMPT ▸ CLAUDE + VIBE EDITOR", x, y - 22, 26, V);
+  const sent = t - (M.WANT + 0.3);
+  cb.lineWidth = 6; cb.strokeStyle = WH; cb.fillStyle = sent > 0 ? `rgba(212,255,30,${(0.9 * Math.exp(-sent * 3) + 0.0).toFixed(3)})` : "rgba(0,0,0,.28)";
+  rrect(cb, x, y, w, bh, 10); cb.fill(); cb.stroke();
+  const n = Math.floor(clamp((t - M.TELL) / 0.62) * REQ.length), txt = REQ.slice(0, n);
+  cb.font = `92px "${EXT}"`; const tw_ = cb.measureText(txt).width, sz = Math.min(92, 92 * 780 / Math.max(1, cb.measureText(REQ).width));
+  cb.font = `${sz}px "${EXT}"`; cb.fillStyle = sent > 0 && sent < 0.3 ? "#000" : WH; cb.textBaseline = "middle"; cb.fillText(txt, x + 40, y + bh / 2 + 4);
+  const cx = x + 40 + cb.measureText(txt).width + 10;
+  if (sinceBeat(t) < BP / 2) { cb.fillStyle = V; cb.fillRect(cx, y + bh / 2 - sz * 0.36, 16, sz * 0.72); }
+  cb.restore();
+});
+
+// ---------------------------------------------------------------- captions: stacked words, solid / outline alternate
+const CH = chunks({ maxWords: 3, maxChars: 16, gap: 0.3 });
+const KEY = new Set([6, 7, 12, 14, 16, 22, 25, 44, 51, 56, 61]);
+const clean = (s) => s.replace(/[,!?]/g, "").replace(/\.$/, "").toUpperCase();
+UPD.push((t) => {
+  if (t > tEnd - 0.02) return;
+  const h = heroAt(t); if (h && h.caps === false) return;
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.03 <= t) k = i;
+  if (k < 0 || t > CH[k].e + 0.5) return;
+  const c = CH[k];
+  const ws = c.words.map((w, j) => {
+    const txt = clean(w.text), f = txt.length <= 5 ? EXT : CON, m = met(txt, f);
+    const size = Math.min(f === EXT ? 108 : 140, 820 / m.w);
+    return { w, txt, f, size, cap: size * m.cap, wd: size * m.w, st: KEY.has(w.i) ? 2 : (w.i % 2) };
+  });
+  let y = 1190;
+  ws.forEach((o, j) => {
+    const s = t - o.w.t + 0.03, pad = 18; y += o.cap + pad; const base = y; y += pad + 8;
+    if (s < 0) return;
+    const dir = j % 2 ? 1 : -1, p = spring(s, 0.62, 22), x = 540 + dir * (1 - p) * 140;
+    const slab = [["#000", WH], [WH, "#000"], [V, "#000"]][o.st];
+    const wp = oExpo(clamp(s / 0.16)), sw = (o.wd + 44) * wp;
+    cf.save(); cf.globalAlpha = clamp(s / 0.05);
+    cf.fillStyle = slab[0]; cf.fillRect(x - sw / 2, base - o.cap - pad, sw, o.cap + pad * 2);
+    cf.beginPath(); cf.rect(x - sw / 2, base - o.cap - pad, sw, o.cap + pad * 2); cf.clip();
+    cf.font = `${o.size.toFixed(1)}px "${o.f}"`; cf.textAlign = "center"; cf.fillStyle = slab[1]; cf.fillText(o.txt, x, base);
+    cf.restore();
+  });
+});
+
+// ---------------------------------------------------------------- slat wipes on the three cuts (+ into the end card)
+function slats(ctx, t, c, endHold = false) {
+  const n = 6, hgt = 1920 / n;
+  for (let i = 0; i < n; i++) {
+    const d = 0.018 * i, a = ioQuint(prog(t, c - 0.15 + d, 0.15)), b = endHold ? 0 : ioQuint(prog(t, c + d, 0.15));
+    const L = 1080 * (1 - a) - 1080 * b, w = 1080;
+    if (a <= 0 || b >= 1) continue;
+    ctx.fillStyle = i === 2 ? V : "#000";
+    ctx.fillRect(L, i * hgt - 1, w, hgt + 2);
+  }
+}
+UPD.push((t) => {
+  TC.clearRect(0, 0, 1080, 1920);
+  for (const c of CUTT) if (t > c - 0.2 && t < c + 0.3) slats(TC, t, c);
+});
+
+// ---------------------------------------------------------------- end card: black, beat-locked type stack
+const EB = [snap(tEnd + 0.15), snap(tEnd + 0.15) + BP, snap(tEnd + 0.15) + 2 * BP, snap(tEnd + 0.15) + 3 * BP];
+UPD.push((t) => {
+  if (t < tEnd - 0.2) return;
+  slats(TC, t, tEnd, true);
+  if (t < tEnd) return;
+  TC.fillStyle = "#000"; TC.fillRect(0, 0, 1080, 1920);
+  echo(TC, "VIBE EDITOR", t, tEnd, 0.45);
+  const L = stack([L_("VIBE", EXT, "solid", EB[0], { max: 330 }), L_("EDITOR", EXT, "out", EB[1])], 110, 970, 560, 1140, 24, "bottom");
+  L.forEach(l => line(TC, l, t));
+  // EDITOR fills with volt on the third beat
+  const fz = t - EB[2];
+  if (fz > 0) { const l = L[1]; TC.save(); TC.beginPath(); TC.rect(l.x - l.w / 2 - 10, l.base - l.cap - 10, (l.w + 20) * oExpo(clamp(fz / 0.25)), l.cap + 20); TC.clip(); draw(TC, l.txt, l.f, l.size, l.x, l.base, "neon"); TC.restore(); }
+  const p = oExpo(clamp((t - EB[2]) / 0.3));
+  if (p > 0) {
+    TC.save(); TC.beginPath(); TC.rect(0, 1176, 1080 * p, 140); TC.clip();
+    TC.fillStyle = V; TC.fillRect(110, 1180, 860, 120);
+    TC.font = `84px "${CON}"`; TC.fillStyle = "#000"; TC.textAlign = "center"; TC.textBaseline = "middle"; TC.fillText("A PLUGIN FOR CLAUDE", 540, 1244);
+    TC.restore();
+  }
+  const q = clamp((t - EB[3]) / 0.2);
+  mono(TC, "EDIT YOUR REELS BY CHATTING  ▸", 540, 1400, 30, WH, q, "center");
+  for (let k = 0; k < 4; k++) { const on = beatIdx(t) % 4 === k; TC.fillStyle = on ? V : "rgba(255,255,255,.3)"; TC.fillRect(480 + k * 32, 1450, 22, 10); }
+});
+</script>
+</body></html>

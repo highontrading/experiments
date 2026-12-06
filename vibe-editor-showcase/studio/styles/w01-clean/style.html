@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- W01 Clean Girl Soft Minimal: airy, lowercase, pastel. Inter light headlines + Poppins semibold pills in blush / sage /
+butter / lavender, cocoa text, soft rounded white stickers with diffuse shadows, floating bubbles, gentle spring
+scale-ins, soft cuts, a light dreamy grade, rounded photo-card end screen. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  #scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  :root { --c: #5b4a45; --bl: #f7d3d7; --sg: #d3e4cd; --bt: #fbeebd; --lv: #e4ddf6; --pc: #fbdcc8; --cr: #fff9f3; }
+  .L { font-family: "Inter"; font-weight: 300; text-transform: lowercase; letter-spacing: -0.035em; }
+  .P { font-family: "Poppins-SemiBold"; text-transform: lowercase; letter-spacing: -0.01em; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; border-radius: 999px; padding: 16px 32px 14px; color: var(--c); white-space: nowrap; }
+  .soft { box-shadow: 0 14px 40px rgba(110,80,70,.16), 0 2px 6px rgba(110,80,70,.08); }
+  .card { position: absolute; background: rgba(255,255,255,.93); border-radius: 40px; color: var(--c); }
+  .capw { position: absolute; left: 0; top: 1290px; width: 1080px; text-align: center; }
+  .cap { display: inline-flex; flex-wrap: wrap; justify-content: center; max-width: 900px; border-radius: 999px; padding: 18px 40px 16px; font-size: 54px; line-height: 1.1;
+         color: var(--c); transform-origin: 50% 60%; }
+  .cap span { margin: 0 8px; }
+  .hk { position: absolute; left: 0; width: 1080px; text-align: center; color: var(--c); }
+  .fog { position: absolute; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,249,243,.8), rgba(255,249,243,0)); }
+  .ico { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+  .bub { padding: 18px 28px 16px; border-radius: 34px; font-size: 42px; line-height: 1.2; max-width: 640px; }
+  .dots i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #b9a9a3; margin: 0 4px; }
+  .end { position: absolute; inset: 0; background: linear-gradient(180deg, #fff9f3 0%, #fbe6e6 55%, #f3e9f7 100%); }
+  .tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(247,211,215,.14), rgba(255,249,243,0) 40%, rgba(228,221,246,.12)); }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["300 100px Inter", "400 40px Inter", "500 40px Inter", "400 50px Poppins-SemiBold"];
+const C_ = "#5b4a45", BL = "#f7d3d7", SG = "#d3e4cd", BT = "#fbeebd", LV = "#e4ddf6", PC = "#fbdcc8";
+const BLd = "#c97e88", SGd = "#7fa477", BTd = "#c9a24a", LVd = "#8f80c4";
+const tEnd = M.LAST + 0.05, CARD = tEnd + 0.15;
+STYLE.videoFx = () => ({ filter: "brightness(1.04) contrast(0.95) saturate(0.93) sepia(0.04)" });
+STYLE.needCut = (t) => t > M.VE - 0.15 && t < M.BEFORE - 0.2;
+const CR = [313, 186, 0.42];                                // rounded photo card on the end screen
+STYLE.sceneFx = (t) => {
+  if (t < tEnd) return {};
+  const p = ioCubic(clamp((t - tEnd) / 0.7));
+  const s = lerp(1, CR[2], p), x = lerp(0, CR[0], p), y = lerp(0, CR[1], p);
+  return { transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`, clip: `inset(0 round ${lerp(0, 110, p).toFixed(1)}px)` };
+};
+const STAR = (c, n = 40) => `<svg width="${n}" height="${n}" viewBox="0 0 40 40"><path d="M20 2 C21.5 13 27 18.5 38 20 C27 21.5 21.5 27 20 38 C18.5 27 13 21.5 2 20 C13 18.5 18.5 13 20 2Z" fill="${c}"/></svg>`;
+const CLAUDE = (n = 40) => `<svg width="${n}" height="${n}" viewBox="0 0 52 52"><g fill="#D97757">${[...Array(8)].map((_, k) => `<rect x="23" y="2" width="6" height="22" rx="3" transform="rotate(${k * 45} 26 26)"/>`).join("")}</g></svg>`;
+const ICO = {
+  moon: `<svg width="34" height="34" viewBox="0 0 34 34"><path d="M24 5a13 13 0 1 0 5 20A11 11 0 0 1 24 5z" fill="${BTd}"/></svg>`,
+  pin: `<svg width="26" height="32" viewBox="0 0 26 32"><path d="M13 1C6.5 1 1.5 6 1.5 12.5 1.5 21 13 31 13 31s11.5-10 11.5-18.5C24.5 6 19.5 1 13 1z" fill="${SGd}"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/></svg>`,
+  x: `<svg width="26" height="26" viewBox="0 0 26 26"><path d="M7 7l12 12M19 7L7 19" stroke="${BLd}" stroke-width="4" stroke-linecap="round"/></svg>`,
+  ck: `<svg width="28" height="28" viewBox="0 0 28 28"><path d="M7 14.5l5 5 9-10" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  cap: `<svg width="30" height="30" viewBox="0 0 30 30"><rect x="3" y="7" width="24" height="16" rx="5" fill="none" stroke="${C_}" stroke-width="3"/><path d="M8 15h6M17 15h5" stroke="${C_}" stroke-width="3" stroke-linecap="round"/></svg>`,
+  film: `<svg width="30" height="30" viewBox="0 0 30 30"><rect x="4" y="5" width="22" height="20" rx="5" fill="none" stroke="${C_}" stroke-width="3"/><path d="M12 11l7 4-7 4z" fill="${C_}"/></svg>`,
+  zoom: `<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="13" cy="13" r="8" fill="none" stroke="${C_}" stroke-width="3"/><path d="M19 19l6 6M10 13h6M13 10v6" stroke="${C_}" stroke-width="3" stroke-linecap="round"/></svg>`,
+  note: `<svg width="30" height="30" viewBox="0 0 30 30"><path d="M11 22V7l13-3v14" fill="none" stroke="${C_}" stroke-width="3" stroke-linejoin="round"/><circle cx="8" cy="22" r="4" fill="${C_}"/><circle cx="21" cy="19" r="4" fill="${C_}"/></svg>`,
+  drop: `<svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 3C15 3 6 13 6 19a9 9 0 0 0 18 0C24 13 15 3 15 3z" fill="none" stroke="${C_}" stroke-width="3"/></svg>`,
+  arrow: `<svg width="44" height="26" viewBox="0 0 44 26"><path d="M3 13h34M28 4l9 9-9 9" stroke="${C_}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+const pop = (s, z = 0.62, w = 12) => spring(s, z, w);                         // gentle scale-in
+const soft = (el, s, out = 0, base = 0.86) => { const p = pop(s); el.style.opacity = (clamp(p * 1.6) * (1 - out)).toFixed(3);
+  el.style.transform = `translateY(${((1 - p) * 26 + out * -18).toFixed(1)}px) scale(${(base + (1 - base) * p - out * 0.06).toFixed(4)})`; };
+const bob = (t, k) => 5 * Math.sin(t * 1.7 + k * 1.3);
+
+// ---------------------------------------------------------------- floating bubbles (ambient, seeded, pure function of t)
+const BUBS = (() => { const r = rng(21); return [...Array(13)].map(() => ({ x: 60 + r() * 960, r: 9 + r() * 26, sp: 40 + r() * 55, ph: r() * 2000, sw: 10 + r() * 22, a: 0.22 + r() * 0.25 })); })();
+UPD.push((t) => {
+  if (t > tEnd + 0.2) return;
+  for (const b of BUBS) {
+    const y = 1900 - ((t * b.sp + b.ph) % 2100), x = b.x + b.sw * Math.sin(t * 0.9 + b.ph);
+    if (y < 150 || y > 1750) continue;
+    const hx = (x - HEAD[0]) / (HEAD[2] + 60), hy = (y - (HEAD[1] + HEAD[3]) / 2) / ((HEAD[3] - HEAD[1]) / 2 + 60);
+    if (hx * hx + hy * hy < 1) continue;                     // never drift over her face
+    const g = cf.createRadialGradient(x - b.r * 0.35, y - b.r * 0.35, b.r * 0.1, x, y, b.r);
+    g.addColorStop(0, `rgba(255,255,255,${(b.a * 1.5).toFixed(3)})`); g.addColorStop(0.7, `rgba(255,255,255,${(b.a * 0.35).toFixed(3)})`); g.addColorStop(1, `rgba(255,255,255,${(b.a * 0.8).toFixed(3)})`);
+    cf.fillStyle = g; cf.beginPath(); cf.arc(x, y, b.r, 0, 7); cf.fill();
+  }
+});
+
+// ---------------------------------------------------------------- captions: pastel pills, lowercase
+const PAL = [[BL, BLd], [SG, SGd], [BT, BTd], [LV, LVd]];
+const KEY = new Set([6, 9, 16, 18, 20, 28, 31, 33, 36, 37, 38, 39, 40, 43, 52, 56, 60, 65]);
+const CH = chunks({ maxWords: 4, maxChars: 22, gap: 0.3 });
+const CAPW = IF.appendChild($(`<div class="capw"><div class="cap P soft"></div></div>`)), CAP = CAPW.firstElementChild;
+let cur = -1;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.06 <= t) k = i;
+  const show = k >= 0 && t < tEnd - 0.02 && t < CH[k].e + 0.6;
+  if (!vis(CAPW, show)) return;
+  const c = CH[k], pal = PAL[k % 4];
+  if (k !== cur) { cur = k; CAP.innerHTML = c.words.map(w => `<span>${w.text.replace(/[,.]$/, "").toLowerCase()}</span>`).join(""); CAP.style.background = pal[0]; }
+  const s = t - c.t + 0.06, p = pop(s, 0.6, 14), o = prog(t, c.e + 0.35, 0.25);
+  CAP.style.transform = `translateY(${((1 - p) * 18).toFixed(1)}px) scale(${(0.9 + 0.1 * p).toFixed(4)})`; CAP.style.opacity = (clamp(p * 2) * (1 - o)).toFixed(3);
+  [...CAP.children].forEach((el, j) => { const w = c.words[j], on = t >= w.t - 0.04;
+    el.style.opacity = on ? 1 : 0.38; el.style.color = KEY.has(w.i) && on ? pal[1] : C_; });
+});
+
+// ---------------------------------------------------------------- hook: i didn't edit this reel. / i just asked claude
+const HK = IF.appendChild($(`<div class="hk"><div class="fog" style="left:120px;top:210px;width:840px;height:440px"></div>
+  <div class="P pill" style="position:absolute;left:50%;top:236px;transform:translateX(-50%);background:${BT};font-size:34px;padding:12px 26px 10px">pov ${STAR(BTd, 26)}</div>
+  <div class="L l1" style="position:absolute;left:0;top:318px;width:1080px;font-size:108px;line-height:1;font-weight:400">i didn't edit</div>
+  <div class="L l2" style="position:absolute;left:0;top:428px;width:1080px;font-size:108px;line-height:1;font-weight:400">this reel.</div>
+  <div class="P pill soft l3" style="position:absolute;left:50%;top:560px;margin-left:-250px;background:${SG};font-size:42px">i just asked claude ${CLAUDE(34)}</div></div>`));
+UPD.push((t) => {
+  if (!vis(HK, t < 1.95)) return;
+  const out = ioCubic(prog(t, 1.62, 0.3)), k = HK.children;
+  k[0].style.opacity = oCubic(prog(t, 0, 0.4)) * (1 - out);
+  soft(k[1], t - 0.04, out); k[1].style.transform = `translateX(-50%) ` + k[1].style.transform;
+  soft(k[2], t - 0.12, out, 0.94); soft(k[3], t - 0.26, out, 0.94); soft(k[4], t - 0.72, out, 0.8);
+});
+
+// ---------------------------------------------------------------- evening walk sticker + location pill
+const EW = IF.appendChild($(`<div class="card soft" style="left:70px;top:250px;padding:26px 36px 26px 26px;display:flex;align-items:center;gap:22px">
+  <div class="ico" style="background:${BT};width:84px;height:84px">${ICO.moon}</div>
+  <div><div class="P" style="font-size:50px;line-height:1">evening walk</div><div class="L" style="font-weight:400;font-size:30px;margin-top:10px;letter-spacing:0">6:42 pm · golden hour</div></div></div>`));
+const LOC = IF.appendChild($(`<div class="P pill soft" style="position:absolute;left:600px;top:452px;background:${SG};font-size:38px">${ICO.pin} my society</div>`));
+UPD.push((t) => {
+  const t0 = M.EVENING - 0.1, t1 = M.FILMING - 0.1;
+  if (vis(EW, t > t0 && t < t1 + 0.35, "flex")) { soft(EW, t - t0, prog(t, t1, 0.3)); EW.style.transform += ` translateY(${bob(t, 0).toFixed(1)}px)`; }
+  const l0 = M.SOCIETY - 0.08;
+  if (vis(LOC, t > l0 && t < t1 + 0.35, "inline-flex")) { soft(LOC, t - l0, prog(t, t1 + 0.05, 0.3), 0.6); LOC.style.transform += ` translateY(${bob(t, 2).toFixed(1)}px)`; }
+});
+
+// ---------------------------------------------------------------- phone sticker + "shot on my phone"
+const PH = IF.appendChild($(`<div class="abs" style="left:720px;top:214px;width:240px;height:420px">
+  <div style="position:absolute;inset:0;border-radius:46px;background:${BL};box-shadow:0 18px 44px rgba(110,80,70,.2)"></div>
+  <div style="position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:34px;background:#fff;overflow:hidden">
+    <img src="${S.src}/00130.jpg" style="width:100%;height:100%;object-fit:cover;opacity:.9">
+    <div class="rec" style="position:absolute;left:18px;top:20px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 12px 5px">
+      <i style="width:14px;height:14px;border-radius:50%;background:#e88a94;display:block"></i><span class="P tm" style="font-size:20px;color:${C_}">0:04</span></div></div></div>`));
+const SHOT = IF.appendChild($(`<div class="P pill soft" style="position:absolute;left:120px;top:330px;background:${LV};font-size:44px">shot on my phone ${STAR(LVd, 28)}</div>`));
+UPD.push((t) => {
+  const t0 = M.FILMING - 0.08, t1 = M.TOTALLY - 0.12;
+  if (vis(PH, t > t0 && t < t1 + 0.35)) {
+    const p = pop(t - t0, 0.55, 11), o = prog(t, t1, 0.3);
+    PH.style.opacity = clamp(p * 1.6) * (1 - o);
+    PH.style.transform = `rotate(${(7 - 10 * (1 - p)).toFixed(2)}deg) scale(${(0.6 + 0.4 * p - o * 0.1).toFixed(4)}) translateY(${bob(t, 1).toFixed(1)}px)`;
+    PH.querySelector(".tm").textContent = `0:0${Math.min(9, Math.floor(t - t0 + 4))}`;
+    PH.querySelector("i").style.opacity = Math.floor(t * 2) % 2 ? 0.35 : 1;
+  }
+  const s0 = M.PHONE - 0.1;
+  if (vis(SHOT, t > s0 && t < t1 + 0.35, "inline-flex")) soft(SHOT, t - s0, prog(t, t1 + 0.04, 0.3), 0.6);
+});
+
+// ---------------------------------------------------------------- totally raw / no edits (fills the pause)
+const RAWP = IF.appendChild($(`<div class="abs" style="left:0;top:236px;width:1080px;text-align:center"><div class="fog" style="left:240px;top:-40px;width:600px;height:260px"></div>
+  <div class="L" style="position:relative;font-size:132px;line-height:1;color:${C_}">100% <span style="font-weight:500;color:${BLd}">raw</span></div></div>`));
+const NOE = IF.appendChild($(`<div class="card soft" style="left:250px;top:400px;width:580px;padding:26px 34px 22px">
+  <div class="P" style="font-size:44px;display:flex;align-items:center;justify-content:space-between">no edits <span class="P pill yet" style="background:${BT};font-size:26px;padding:8px 18px 6px">yet ${STAR(BTd, 20)}</span></div>
+  ${["no cuts", "no captions", "no music"].map(w => `<div class="r L" style="font-weight:400;letter-spacing:0;font-size:34px;display:flex;align-items:center;gap:14px;margin-top:14px">${ICO.x}${w}</div>`).join("")}</div>`));
+UPD.push((t) => {
+  const t0 = M.TOTALLY - 0.05, t1 = M.HAND - 0.55;
+  if (vis(RAWP, t > t0 && t < t1 + 0.35)) {
+    soft(RAWP, t - t0, prog(t, t1, 0.3), 0.9);
+    const w = RAWP.querySelector("span"); w.style.opacity = t > M.RAW - 0.05 ? 1 : 0;
+  }
+  const n0 = M.NOEDITS - 0.06;
+  if (vis(NOE, t > n0 && t < t1 + 0.35)) {
+    soft(NOE, t - n0, prog(t, t1 + 0.05, 0.3), 0.85); NOE.style.transform += ` translateY(${bob(t, 3).toFixed(1)}px)`;
+    NOE.querySelectorAll(".r").forEach((r, j) => soft(r, t - (M.NOEDITS + 0.55 + j * 0.45), 0, 0.9));
+    const y = NOE.querySelector(".yet"), q = pop(t - 8.25, 0.45, 13); y.style.opacity = clamp(q * 1.5); y.style.transform = `scale(${q.toFixed(3)}) rotate(-6deg)`;
+  }
+});
+
+// ---------------------------------------------------------------- hand it to claude: chat card
+const REQ = "make it soft, dreamy & aesthetic";
+const CHAT = IF.appendChild($(`<div class="card soft" style="left:70px;top:214px;width:940px;padding:26px 30px 28px">
+  <div class="P" style="display:flex;align-items:center;gap:14px;font-size:36px">${CLAUDE(40)} claude<span class="L" style="margin-left:auto;font-weight:400;font-size:26px;letter-spacing:0;color:#a8958e">vibe editor</span></div>
+  <div class="att" style="margin:22px 0 0 auto;width:420px;display:flex;align-items:center;gap:18px;background:${LV};border-radius:30px;padding:14px 18px">
+    <img src="${S.src}/00250.jpg" style="width:72px;height:120px;object-fit:cover;border-radius:16px"><div><div class="P" style="font-size:32px">evening_walk.mov</div>
+    <div class="L" style="font-weight:400;letter-spacing:0;font-size:24px;margin-top:6px">0:25 · raw</div></div></div>
+  <div class="me P bub" style="margin:16px 0 0 auto;background:${BL};width:fit-content"><span class="ty"></span></div>
+  <div class="cl bub" style="margin-top:16px;background:#f4efec;width:fit-content;display:flex;align-items:center;gap:12px">${CLAUDE(30)}<span class="dots"><i></i><i></i><i></i></span></div></div>`));
+UPD.push((t) => {
+  const t0 = M.HAND - 0.4, t1 = 13.76 - 0.1;
+  if (!vis(CHAT, t > t0 && t < t1 + 0.35)) return;
+  soft(CHAT, t - t0, prog(t, t1, 0.3), 0.92);
+  const att = CHAT.querySelector(".att"), me = CHAT.querySelector(".me"), cl = CHAT.querySelector(".cl");
+  vis(att, t > M.CLAUDE - 0.1, "flex"); soft(att, t - M.CLAUDE + 0.1, 0, 0.7); att.style.transformOrigin = "100% 50%";
+  vis(me, t > M.DESCRIBE - 0.1, "block"); soft(me, t - M.DESCRIBE + 0.1, 0, 0.7); me.style.transformOrigin = "100% 50%";
+  const n = Math.floor(clamp((t - M.DESCRIBE) / 1.2) * REQ.length);
+  me.querySelector(".ty").textContent = REQ.slice(0, Math.max(1, n)) + (n < REQ.length ? "|" : "");
+  const sd = t - (M.WANT + 0.1);
+  vis(cl, sd > 0.15, "flex"); soft(cl, sd - 0.15, 0, 0.7); cl.style.transformOrigin = "0 50%";
+  cl.querySelectorAll("i").forEach((d, j) => d.style.transform = `translateY(${(-7 * Math.max(0, Math.sin(t * 9 - j * 0.9))).toFixed(1)}px)`);
+});
+
+// ---------------------------------------------------------------- the list: pastel pills that tick
+const LIST = [["captions", "CAPS", BL, BLd, "cap"], ["b-rolls", "BROLL", SG, SGd, "film"], ["zooms", "ZOOMS", BT, BTd, "zoom"], ["music", "MUSIC", LV, LVd, "note"], ["color", "COLOR", PC, "#d98d63", "drop"]];
+const POS = [[90, 240], [470, 240], [100, 372], [420, 372], [720, 372]];
+const PILLS = LIST.map(([w, , bg, dk, ic], k) => IF.appendChild($(`<div class="P pill soft" style="position:absolute;left:${POS[k][0]}px;top:${POS[k][1]}px;background:${bg};font-size:46px;padding:14px 30px 12px 14px">
+  <span class="ico ck" style="width:58px;height:58px;background:rgba(255,255,255,.75)">${ICO[ic]}</span>${w}</div>`)));
+const TYPE = IF.appendChild($(`<div class="card soft" style="left:300px;top:506px;padding:16px 28px 14px;border-radius:999px;display:flex;align-items:center;gap:16px">
+  <span class="P" style="font-size:38px">i just type it</span><span class="dots"><i></i><i></i><i></i></span></div>`));
+UPD.push((t) => {
+  const t1 = 18.64 - 0.1;
+  PILLS.forEach((p, k) => {
+    const s = t - M[LIST[k][1]] + 0.08;
+    if (!vis(p, s > 0 && t < t1 + 0.35, "inline-flex")) return;
+    soft(p, s, prog(t, t1 - k * 0.04, 0.3), 0.55); p.style.transform += ` translateY(${bob(t, k).toFixed(1)}px)`;
+    const ck = p.querySelector(".ck"), on = s > 0.35;
+    ck.style.background = on ? LIST[k][3] : "rgba(255,255,255,.75)"; ck.innerHTML = on ? ICO.ck : ICO[LIST[k][4]];
+    ck.style.transform = `scale(${(on ? 1 + 0.25 * Math.exp(-(s - 0.35) * 8) : 1).toFixed(3)})`;
+  });
+  const y0 = M.TYPE - 0.25;
+  if (vis(TYPE, t > y0 && t < t1 + 0.35, "flex")) { soft(TYPE, t - y0, prog(t, t1, 0.3), 0.7);
+    TYPE.querySelectorAll("i").forEach((d, j) => d.style.transform = `translateY(${(-7 * Math.max(0, Math.sin(t * 9 - j * 0.9))).toFixed(1)}px)`); }
+});
+
+// ---------------------------------------------------------------- vibe editor (behind her, above the head) + plugin pill + sparkles
+const VE = IB.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:700px">
+  <div class="fog" style="left:20px;top:220px;width:1040px;height:420px"></div>
+  <div class="L w" style="position:absolute;left:0;top:316px;width:1080px;text-align:center;font-size:164px;line-height:1;font-weight:400;
+    background:linear-gradient(90deg,#c46f7c,#8a76c4);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:16px">vibe editor</div></div>`));
+const PLG = IF.appendChild($(`<div class="P pill soft" style="position:absolute;left:50%;top:516px;margin-left:-260px;background:#fff;font-size:44px">a plugin for <span style="text-transform:none">Claude</span> ${CLAUDE(36)}</div>`));
+const SPK = [[170, 300, 34, BTd], [900, 290, 26, LVd], [860, 470, 20, BLd], [210, 470, 22, SGd], [560, 250, 18, BLd]].map(([x, y, n, c]) =>
+  IF.appendChild($(`<div class="abs" style="left:${x}px;top:${y}px">${STAR(c, n)}</div>`)));
+UPD.push((t) => {
+  const t0 = M.VE - 0.08, t1 = M.BEFORE - 0.3;
+  if (vis(VE, t > t0 && t < t1 + 0.35)) {
+    const w = VE.querySelector(".w"), p = pop(t - t0, 0.7, 9), o = prog(t, t1, 0.3);
+    w.style.opacity = clamp(p * 1.4) * (1 - o); w.style.letterSpacing = `${(-0.035 + 0.05 * (1 - p)).toFixed(4)}em`;
+    w.style.filter = `blur(${((1 - clamp(p)) * 10).toFixed(2)}px)`; w.style.transform = `translateY(${((1 - p) * 30).toFixed(1)}px)`;
+    VE.querySelector(".fog").style.opacity = oCubic(prog(t, t0, 0.5)) * (1 - o);
+  }
+  const p0 = M.PLUGIN - 0.1;
+  if (vis(PLG, t > p0 && t < t1 + 0.35, "inline-flex")) { soft(PLG, t - p0, prog(t, t1, 0.3), 0.6); PLG.style.transform += ` translateY(${bob(t, 4).toFixed(1)}px)`; }
+  SPK.forEach((s, k) => { const a = t - (M.VE + 0.1 + k * 0.12);
+    if (!vis(s, a > 0 && t < t1 + 0.3)) return;
+    const tw = 0.6 + 0.4 * Math.sin(t * 5 + k * 2), p = pop(a, 0.45, 14);
+    s.style.opacity = (clamp(p) * tw * (1 - prog(t, t1, 0.3))).toFixed(3); s.style.transform = `scale(${(p * (0.85 + 0.15 * tw)).toFixed(3)}) rotate(${(t * 20 + k * 30).toFixed(1)}deg)`; });
+});
+
+// ---------------------------------------------------------------- the before / stick around for the after
+const BEF = IF.appendChild($(`<div class="P pill soft" style="position:absolute;left:80px;top:246px;background:#fff;font-size:46px">this is the <span style="color:${BLd}">before</span>
+  <svg width="40" height="30" viewBox="0 0 40 30"><path d="M10 24h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2A8 8 0 0 0 10 24z" fill="${LV}"/></svg></div>`));
+const FRM = IF.appendChild($(`<div class="abs" style="left:44px;top:200px;width:992px;height:1420px;border:4px dashed rgba(255,255,255,.75);border-radius:60px"></div>`));
+const AFT = IF.appendChild($(`<div class="P pill soft" style="position:absolute;left:460px;top:378px;background:${BT};font-size:46px">stick around for the after <span class="ar">${ICO.arrow}</span></div>`));
+UPD.push((t) => {
+  const t0 = M.BEFORE - 0.25, t1 = tEnd;
+  if (vis(BEF, t > t0 && t < t1, "inline-flex")) soft(BEF, t - t0, 0, 0.6);
+  if (vis(FRM, t > t0 && t < t1)) { const p = oCubic(prog(t, t0, 0.6)); FRM.style.opacity = p * 0.9; FRM.style.transform = `scale(${(1.04 - 0.04 * p).toFixed(4)})`; }
+  const a0 = M.STICK - 0.08;
+  if (vis(AFT, t > a0 && t < t1, "inline-flex")) {
+    soft(AFT, t - a0, 0, 0.6); AFT.style.left = "auto"; AFT.style.right = "80px";
+    AFT.querySelector(".ar").style.transform = `translateX(${(6 * Math.sin((t - a0) * 8)).toFixed(1)}px)`; AFT.querySelector(".ar").style.display = "inline-block";
+  }
+});
+
+// ---------------------------------------------------------------- end screen: soft gradient, rounded photo card, wordmark
+const END = BG.appendChild($(`<div class="end"></div>`));
+const ENDT = TOP.appendChild($(`<div class="abs" style="left:0;top:1050px;width:1080px;text-align:center">
+  <div class="L e1" style="font-size:150px;line-height:1;color:${C_}">vibe editor</div>
+  <div class="e2" style="margin-top:28px"><span class="P pill" style="background:${SG};font-size:48px">a plugin for <span style="text-transform:none">Claude</span> ${CLAUDE(38)}</span></div>
+  <div class="e3" style="margin-top:34px"><span class="P pill soft" style="background:#fff;font-size:34px">edit your reels by chatting ${STAR(BLd, 26)}</span></div></div>`));
+UPD.push((t) => {
+  vis(END, t > tEnd);
+  if (!vis(ENDT, t > tEnd + 0.3)) return;
+  [...ENDT.children].forEach((el, j) => soft(el, t - tEnd - 0.35 - j * 0.16, 0, 0.85));
+});
+const TINT = TOP.insertBefore($(`<div class="tint"></div>`), TOP.firstChild);
+UPD.push((t) => { TINT.style.opacity = 1 - prog(t, tEnd, 0.4); });
+</script>
+</body></html>

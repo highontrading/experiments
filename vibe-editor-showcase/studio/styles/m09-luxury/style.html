@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- M09 Luxury Gold Minimal: black glass and champagne gold over the Marina at golden hour. Fraunces light italic
+for the voice, wide-tracked Inter light caps for labels, gold hairlines that draw themselves, slow mask reveals,
+minimal captions, a hairline frame around the whole film. Slow, calm, expensive. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --g: #d9be8c; --g2: #b8955a; --iv: #f6f0e4; }
+  .caps { font-family: "Inter"; font-weight: 400; text-transform: uppercase; letter-spacing: .34em; color: var(--iv); white-space: nowrap; }
+  .it { font-family: "Fraunces"; font-style: italic; font-weight: 300; color: var(--iv); white-space: nowrap; line-height: 1; }
+  .gold { background: linear-gradient(100deg, #b8955a 0%, #f3dcae 38%, #d9be8c 55%, #a8834a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .glass { position: absolute; background: linear-gradient(172deg, rgba(255,240,210,.07) 0%, rgba(255,240,210,0) 38%), linear-gradient(160deg, rgba(16,14,12,.80), rgba(5,5,6,.86)); backdrop-filter: blur(22px) saturate(1.1);
+           border: 1.5px solid rgba(217,190,140,.55); border-radius: 4px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }
+  .hair { position: absolute; height: 1.5px; background: linear-gradient(90deg, rgba(217,190,140,0), #d9be8c 20%, #f0d9a8 50%, #d9be8c 80%, rgba(217,190,140,0)); }
+  .cap { position: absolute; left: 0; width: 1080px; top: 1300px; text-align: center; }
+  .cap .ln { display: inline-block; position: relative; padding: 24px 54px 30px; background: linear-gradient(160deg, rgba(18,16,14,.55), rgba(6,6,8,.66));
+            backdrop-filter: blur(16px); border-top: 1.5px solid rgba(217,190,140,.6); border-bottom: 1.5px solid rgba(217,190,140,.6); }
+  .cap .w { display: inline-block; margin: 0 .3em; font-family: "Inter"; font-weight: 400; font-size: 38px; letter-spacing: .26em; text-transform: uppercase; color: var(--iv);
+            text-shadow: 0 2px 18px rgba(0,0,0,.55); vertical-align: baseline; }
+  .cap .w.k { font-family: "Fraunces"; font-style: italic; font-weight: 400; font-size: 62px; letter-spacing: 0; text-transform: none; color: #ecd3a2; }
+  svg.dd { position: absolute; left: 0; top: 0; overflow: visible; }
+  svg.dd path, svg.dd line, svg.dd rect, svg.dd circle { fill: none; stroke-dasharray: 1 1; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["300 40px Inter", "200 40px Inter", "400 40px Inter", "italic 300 60px Fraunces", "italic 400 60px Fraunces", "400 60px Fraunces"];
+const G = "#d9be8c", IV = "#f6f0e4";
+const tEnd = M.LAST + 0.05;
+STYLE.videoFx = (t) => ({ filter: `contrast(1.07) saturate(.95) sepia(.09) brightness(${(0.97 - 0.35 * oCubic(prog(t, tEnd - 0.05, 0.8))).toFixed(3)})` });
+
+const draw = (el, p) => { el.style.strokeDashoffset = (1 - clamp(p)).toFixed(4); el.style.opacity = p > 0.002 ? 1 : 0; };
+// soft-edged mask wipe left -> right (p 0..1)
+const wipe = (el, p, soft = 18) => { const e = p * (100 + soft); const m = `linear-gradient(90deg, #000 ${(e - soft).toFixed(2)}%, transparent ${e.toFixed(2)}%)`;
+  el.style.webkitMaskImage = m; el.style.maskImage = m; };
+// elegant rise: fade + small lift + blur to sharp
+const rise = (el, t, t0, d = 0.7, dy = 18) => { const p = oCubic(prog(t, t0, d)); fx(el, p, (1 - p) * 8, `translateY(${((1 - p) * dy).toFixed(1)}px)`); return p; };
+const hairW = (el, p) => { el.style.transform = `scaleX(${oQuint(clamp(p)).toFixed(4)})`; el.style.opacity = p > 0 ? 1 : 0; };
+const out = (t, t1, d = 0.45) => 1 - ioCubic(prog(t, t1, d));
+const CL = (s = 1) => `<svg width="${56 * s}" height="${56 * s}" viewBox="0 0 56 56"><g stroke="${G}" stroke-width="3" stroke-linecap="round">${[...Array(12)].map((_, k) => {
+  const a = k * Math.PI / 6, r2 = k % 2 ? 20 : 26; return `<line x1="${(28 + 6 * Math.cos(a)).toFixed(1)}" y1="${(28 + 6 * Math.sin(a)).toFixed(1)}" x2="${(28 + r2 * Math.cos(a)).toFixed(1)}" y2="${(28 + r2 * Math.sin(a)).toFixed(1)}"/>`; }).join("")}</g></svg>`;
+
+// ---------------------------------------------------------------- frame chrome: hairline frame + corner marks, soft vignette
+const VIG = TOP.appendChild($(`<div class="abs" style="inset:0;width:1080px;height:1920px;background:radial-gradient(ellipse 90% 70% at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%), linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.12) 30%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,.45) 100%)"></div>`));
+const FR = TOP.appendChild($(`<svg class="dd" width="1080" height="1920"><rect x="44" y="44" width="992" height="1832" pathLength="1" stroke="${G}" stroke-width="1.5" opacity=".7"/>
+  ${[[44, 44, 1, 1], [1036, 44, -1, 1], [44, 1876, 1, -1], [1036, 1876, -1, -1]].map(([x, y, a, b]) => `<path d="M${x + a * 8} ${y + b * 60} L${x + a * 8} ${y + b * 8} L${x + a * 60} ${y + b * 8}" pathLength="1" stroke="${G}" stroke-width="3"/>`).join("")}</svg>`));
+UPD.push((t) => {
+  const els = FR.querySelectorAll("rect,path");
+  draw(els[0], ioCubic(prog(t, 0.0, 1.6))); els[0].style.opacity = 0.55 * (els[0].style.opacity);
+  for (let k = 1; k < 5; k++) draw(els[k], oCubic(prog(t, 0.6 + 0.08 * k, 0.5)));
+  FR.style.opacity = 1 - prog(t, tEnd - 0.1, 0.3);
+});
+
+// ---------------------------------------------------------------- captions: tracked caps, keyword in gold italic serif
+const CAP = IF.appendChild($(`<div class="cap"><div class="ln"></div></div>`));
+const LN = CAP.firstElementChild;
+const KW = new Set([6, 7, 12, 14, 16, 22, 25, 32, 39, 44, 51, 56, 61, 66]);
+const CH = chunks({ maxWords: 3, maxChars: 18, gap: 0.3 });
+let cur = -1;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.12 <= t) k = i;
+  if (!vis(CAP, k >= 0 && t < tEnd - 0.1 && t < CH[k].e + 0.7)) return;
+  const c = CH[k];
+  if (k !== cur) { LN.innerHTML = c.words.map(w => `<span class="w${KW.has(w.i) ? " k" : ""}">${w.text.replace(/[.,!?]$/, "")}</span>`).join(""); cur = k; }
+  [...LN.children].forEach((el, j) => rise(el, t, c.words[j].t - 0.14, 0.45, 14));
+  const ba = oCubic(prog(t, CH[k].t - 0.16, 0.35)); LN.style.clipPath = k > 0 && CH[k - 1].e + 0.75 > CH[k].t ? "none" : `inset(0 ${((1 - ba) * 50).toFixed(2)}% 0 ${((1 - ba) * 50).toFixed(2)}%)`;
+  const nx = CH[k + 1], o = nx ? prog(t, nx.t - 0.2, 0.08) : prog(t, c.e + 0.45, 0.25);
+  CAP.style.opacity = (1 - o) * out(t, tEnd - 0.35, 0.25);
+});
+
+// ---------------------------------------------------------------- hook: "THE NEW LUXURY" / Edited by conversation.
+const HK = IF.appendChild($(`<div class="glass" style="left:130px;top:170px;width:820px;padding:40px 0 26px;text-align:center">
+  <div class="caps" style="font-size:24px;color:${G}">The new luxury</div>
+  <div class="hair" style="left:150px;top:54px;width:130px"></div><div class="hair" style="left:540px;top:54px;width:130px"></div>
+  <div class="it gold" style="font-size:112px;margin-top:30px;padding:0 20px 14px">Edited by</div>
+  <div class="it gold" style="font-size:112px;margin-top:-8px;padding:0 20px 16px">conversation.</div></div>`));
+UPD.push((t) => {
+  const t1 = M.DUBAI - 0.55;
+  if (!vis(HK, t < t1 + 0.6)) return;
+  rise(HK.children[0], t, 0.05, 0.8);
+  hairW(HK.children[1], prog(t, 0.2, 0.9)); hairW(HK.children[2], prog(t, 0.2, 0.9));
+  HK.children[1].style.transformOrigin = "100% 50%"; HK.children[2].style.transformOrigin = "0 50%";
+  wipe(HK.children[3], ioSine(prog(t, 0.3, 0.9))); wipe(HK.children[4], ioSine(prog(t, 0.75, 1.0)));
+  const sh = prog(t, 1.4, 1.0);
+  [3, 4].forEach(i => HK.children[i].style.backgroundPosition = `${(sh * 100).toFixed(1)}% 0`);
+  const ha = oCubic(prog(t, 0, 0.6)); HK.style.opacity = ha * out(t, t1, 0.55); HK.style.transform = `translateY(${((1 - ha) * 24 - 20 * prog(t, t1, 0.55)).toFixed(1)}px)`;
+});
+
+// ---------------------------------------------------------------- location: DUBAI MARINA, coordinates, compass star
+const LOC = IF.appendChild($(`<div class="glass" style="left:150px;top:170px;width:780px;height:330px;padding-top:34px;text-align:center">
+  <svg width="54" height="54" viewBox="0 0 54 54" style="display:block;margin:0 auto 26px"><path d="M27 2 L31 23 L52 27 L31 31 L27 52 L23 31 L2 27 L23 23 Z" fill="none" stroke="${G}" stroke-width="2"/><circle cx="27" cy="27" r="3" fill="${G}"/></svg>
+  <div class="caps" style="font-size:60px;font-weight:300;letter-spacing:.3em;margin-left:.3em">Dubai Marina</div>
+  <div class="hair" style="left:140px;top:200px;width:500px"></div>
+  <div class="caps" style="font-size:24px;color:${G};margin-top:38px;letter-spacing:.4em">25.0805° N &nbsp;·&nbsp; 55.1403° E</div></div>`));
+UPD.push((t) => {
+  const t0 = M.DUBAI - 0.3, t1 = M.SHOOT - 0.35;
+  if (!vis(LOC, t > t0 && t < t1 + 0.5)) return;
+  const st = LOC.children[0]; const a = oCubic(prog(t, t0, 0.8));
+  st.style.opacity = a; st.style.transform = `rotate(${((1 - a) * -90).toFixed(1)}deg) scale(${(0.6 + 0.4 * a).toFixed(3)})`;
+  wipe(LOC.children[1], ioSine(prog(t, M.DUBAI - 0.1, 0.9)));
+  hairW(LOC.children[2], prog(t, M.MARINA, 0.8));
+  rise(LOC.children[3], t, M.MARINA + 0.2, 0.7);
+  LOC.style.opacity = oCubic(prog(t, t0, 0.5)) * out(t, t1, 0.5);
+});
+
+// ---------------------------------------------------------------- phone: gold line-art phone drawn on, "Shot on a phone"
+const PH = IF.appendChild($(`<div class="abs" style="left:0;top:170px;width:1080px;height:420px">
+  <div class="glass" style="left:130px;top:0;width:820px;height:370px"></div>
+  <svg class="dd" width="1080" height="420"><rect x="740" y="26" width="160" height="300" rx="28" pathLength="1" stroke="${G}" stroke-width="2.5"/>
+    <path d="M795 48 L845 48" pathLength="1" stroke="${G}" stroke-width="2.5" stroke-linecap="round"/><circle cx="820" cy="300" r="10" pathLength="1" stroke="${G}" stroke-width="2"/>
+    <path d="M760 120 L880 120 M760 230 L880 230" pathLength="1" stroke="${G}" stroke-width="1" opacity=".5"/></svg>
+  <div class="abs rec" style="left:792px;top:148px;width:56px;height:56px;border-radius:50%;border:2px solid ${G}"></div>
+  <div class="it sh1" style="position:absolute;left:200px;top:62px;font-size:92px">Shot on</div>
+  <div class="it gold sh2" style="position:absolute;left:200px;top:160px;font-size:92px;padding:0 6px 10px">a phone.</div>
+  <div class="caps sh3" style="position:absolute;left:204px;top:290px;font-size:19px;color:${G}">1080 × 1920 · 30 fps · handheld</div></div>`));
+UPD.push((t) => {
+  const t0 = M.SHOOT - 0.25, t1 = M.NOED - 0.5;
+  if (!vis(PH, t > t0 && t < t1 + 0.5)) return;
+  const s = PH.querySelectorAll("svg.dd > *");
+  draw(s[0], ioCubic(prog(t, t0, 1.0))); draw(s[1], prog(t, t0 + 0.7, 0.3)); draw(s[2], prog(t, t0 + 0.8, 0.3)); draw(s[3], prog(t, t0 + 0.9, 0.5));
+  const gl = PH.children[0], ga = oCubic(prog(t, t0, 0.5)); gl.style.opacity = ga;
+  const rec = PH.querySelector(".rec"); const ra = oCubic(prog(t, M.PHONE - 0.2, 0.5));
+  rec.style.opacity = ra * (0.65 + 0.35 * Math.sin((t - M.PHONE) * 4)); rec.style.transform = `scale(${(0.6 + 0.4 * ra).toFixed(3)})`;
+  wipe(PH.querySelector(".sh1"), ioSine(prog(t, M.SHOOT, 0.7))); wipe(PH.querySelector(".sh2"), ioSine(prog(t, M.PHONE - 0.45, 0.7)));
+  rise(PH.querySelector(".sh3"), t, M.PHONE, 0.6);
+  PH.style.opacity = out(t, t1, 0.5);
+});
+
+// ---------------------------------------------------------------- No editor. / No timeline.  (gold strike drawn through)
+const NO = IF.appendChild($(`<div class="glass" style="left:120px;top:160px;width:840px;height:380px">
+  <div class="caps" style="position:absolute;left:0;width:840px;text-align:center;top:36px;font-size:22px;color:${G}">What I'm not using</div>
+  <div class="it" style="position:absolute;left:0;width:840px;text-align:center;top:84px;font-size:118px;padding-bottom:20px">No editor.</div>
+  <div class="it" style="position:absolute;left:0;width:840px;text-align:center;top:214px;font-size:118px;padding-bottom:20px">No timeline.</div>
+  <div class="hair" style="left:200px;top:166px;width:460px;height:2.5px"></div><div class="hair" style="left:140px;top:296px;width:560px;height:2.5px"></div></div>`));
+UPD.push((t) => {
+  const t0 = M.NOED - 0.2, t1 = S.cuts[0] - 0.55;
+  if (!vis(NO, t > t0 && t < t1 + 0.5)) return;
+  rise(NO.children[0], t, t0, 0.6);
+  wipe(NO.children[1], ioSine(prog(t, M.NOED - 0.1, 0.8))); wipe(NO.children[2], ioSine(prog(t, M.NOTL - 0.1, 0.8)));
+  NO.children[3].style.transformOrigin = NO.children[4].style.transformOrigin = "0 50%";
+  hairW(NO.children[3], prog(t, M.EDITOR + 0.3, 0.6)); hairW(NO.children[4], prog(t, M.TIMELINE + 0.55, 0.6));
+  NO.children[1].style.color = t > M.EDITOR + 0.5 ? "rgba(246,240,228,.55)" : IV; NO.children[2].style.color = t > M.TIMELINE + 0.8 ? "rgba(246,240,228,.55)" : IV;
+  NO.style.opacity = oCubic(prog(t, t0, 0.5)) * out(t, t1, 0.5);
+});
+
+// ---------------------------------------------------------------- black-glass card: RAW CLIP → Claude, then the wish being typed
+const GV = IF.appendChild($(`<div class="glass" style="left:110px;top:170px;width:860px;height:370px">
+  <div class="caps" style="position:absolute;left:0;width:860px;text-align:center;top:34px;font-size:20px;color:${G}">The handover</div>
+  <div class="abs" style="left:80px;top:90px;width:200px;height:130px;border:1.5px solid ${G};border-radius:3px">
+    <svg width="200" height="130" viewBox="0 0 200 130"><path d="M88 46 L118 65 L88 84 Z" fill="none" stroke="${G}" stroke-width="2"/></svg>
+    <div class="caps" style="position:absolute;left:0;width:200px;text-align:center;top:148px;font-size:18px">raw_clip.mov</div></div>
+  <svg class="dd" width="860" height="370"><path d="M310 155 L540 155" pathLength="1" stroke="${G}" stroke-width="1.5"/><path d="M528 147 L540 155 L528 163" pathLength="1" stroke="${G}" stroke-width="1.5"/>
+    <circle cx="660" cy="155" r="72" pathLength="1" stroke="${G}" stroke-width="1.5"/></svg>
+  <div class="abs cl" style="left:626px;top:110px">${CL(1.2)}</div>
+  <div class="it" style="position:absolute;left:600px;width:120px;text-align:center;top:250px;font-size:44px">Claude</div>
+  <div class="caps" style="position:absolute;left:330px;top:116px;font-size:17px;color:${G}">00:25 · unedited</div>
+  <div class="it tx" style="position:absolute;left:0;width:860px;text-align:center;top:296px;font-size:44px;color:#ecd3a2"></div></div>`));
+const WISH = "“Make it feel like golden hour.”";
+UPD.push((t) => {
+  const t0 = M.GIVE - 0.15, t1 = S.cuts[1] - 0.55;
+  if (!vis(GV, t > t0 && t < t1 + 0.5)) return;
+  const a = oCubic(prog(t, t0, 0.8));
+  GV.style.opacity = a * out(t, t1, 0.5); GV.style.transform = `translateY(${((1 - a) * 30).toFixed(1)}px)`;
+  rise(GV.children[0], t, t0 + 0.2, 0.6);
+  const film = GV.children[1]; rise(film, t, M.RAW - 0.25, 0.7);
+  const s = GV.querySelectorAll("svg.dd > *");
+  draw(s[0], ioCubic(prog(t, M.CLIP, 0.7))); draw(s[1], prog(t, M.CLIP + 0.65, 0.15)); draw(s[2], ioCubic(prog(t, M.CLAUDE - 0.15, 0.9)));
+  const cl = GV.querySelector(".cl"), ca = oCubic(prog(t, M.CLAUDE, 0.7));
+  cl.style.opacity = ca; cl.style.transform = `rotate(${(t * 12 - 40 * (1 - ca)).toFixed(1)}deg) scale(${(0.7 + 0.3 * ca).toFixed(3)})`;
+  rise(GV.children[4], t, M.CLAUDE + 0.15, 0.6); rise(GV.children[5], t, M.CLIP + 0.3, 0.6);
+  // the wish replaces the label row at TELL
+  const n = Math.floor(clamp((t - M.TELL + 0.05) / 1.1) * WISH.length);
+  GV.querySelector(".tx").textContent = t < M.TELL - 0.05 ? "" : WISH.slice(0, n) + (Math.floor(t * 2.4) % 2 ? "" : "|");
+  GV.children[4].style.opacity = (+GV.children[4].style.opacity) * (1 - prog(t, M.TELL - 0.2, 0.25));
+  GV.children[1].lastElementChild.style.opacity = 1 - prog(t, M.TELL - 0.2, 0.25);
+});
+
+// ---------------------------------------------------------------- THE EDIT: a menu card, Roman numerals, then "All of it."
+const LIST = [["I", "Cuts", "CUTS"], ["II", "Captions", "CAPS"], ["III", "Zooms", "ZOOMS"], ["IV", "Music", "MUSIC"], ["V", "Colour grade", "COLOR"]];
+const MN = IF.appendChild($(`<div class="glass" style="left:170px;top:150px;width:740px;height:400px">
+  <div class="caps" style="position:absolute;left:0;width:740px;text-align:center;top:30px;font-size:20px;color:${G}">— The edit —</div>
+  ${LIST.map(([n, w], k) => `<div class="row abs" style="left:70px;top:${78 + k * 60}px;width:600px;height:56px">
+     <div class="caps" style="position:absolute;left:0;top:16px;font-size:20px;color:${G};letter-spacing:.2em">${n}</div>
+     <div class="it" style="position:absolute;left:80px;top:2px;font-size:48px">${w}</div>
+     <div class="abs ld" style="left:330px;top:34px;width:220px;border-top:1.5px dotted rgba(217,190,140,.6);transform-origin:0 0"></div>
+     <div class="caps" style="position:absolute;right:0;top:16px;font-size:18px;color:${G};letter-spacing:.2em">✓</div></div>`).join("")}
+  <div class="all abs" style="left:0;top:0;width:740px;height:400px;text-align:center">
+     <div class="it gold" style="font-size:138px;margin-top:70px;padding:0 10px 16px">All of it.</div>
+     <div class="caps" style="font-size:24px;color:${IV};margin-top:16px">— just by chatting —</div></div></div>`));
+UPD.push((t) => {
+  const t0 = M.CUTS - 0.35, t1 = S.cuts[2] - 0.55;
+  if (!vis(MN, t > t0 && t < t1 + 0.5)) return;
+  const a = oCubic(prog(t, t0, 0.7));
+  MN.style.opacity = a * out(t, t1, 0.5); MN.style.transform = `translateY(${((1 - a) * 30).toFixed(1)}px)`;
+  const ao = ioCubic(prog(t, M.ALL - 0.15, 0.45));
+  rise(MN.children[0], t, t0 + 0.15, 0.6); MN.children[0].style.opacity *= 1 - ao;
+  MN.querySelectorAll(".row").forEach((r, k) => {
+    const tk = M[LIST[k][2]] - 0.12;
+    rise(r, t, tk, 0.5, 10); r.style.opacity = (+r.style.opacity) * (1 - ao); if (ao > 0) r.style.filter = `blur(${(ao * 10).toFixed(1)}px)`;
+    hairW(r.querySelector(".ld"), prog(t, tk + 0.15, 0.5));
+    r.lastElementChild.style.opacity = oCubic(prog(t, tk + 0.45, 0.3));
+  });
+  const all = MN.querySelector(".all");
+  vis(all, t > M.ALL - 0.1);
+  wipe(all.children[0], ioSine(prog(t, M.ALL - 0.05, 0.8)));
+  rise(all.children[1], t, M.CHAT - 0.3, 0.6);
+  all.children[0].style.backgroundPosition = `${(prog(t, M.ALL + 0.4, 1.2) * 100).toFixed(1)}% 0`;
+});
+
+// ---------------------------------------------------------------- VIBE EDITOR in wide gold caps, "a plugin for Claude"
+const VE = IF.appendChild($(`<div class="glass" style="left:100px;top:160px;width:880px;height:390px;padding-top:42px;text-align:center">
+  <div class="caps" style="font-size:22px;color:${G}">Introducing</div>
+  <div class="gold" style="font-family:Inter;font-weight:200;font-size:100px;letter-spacing:.14em;margin-left:.14em;margin-top:26px;line-height:1.1;white-space:nowrap">VIBE EDITOR</div>
+  <div class="hair" style="left:120px;top:230px;width:640px"></div>
+  <div class="it" style="font-size:66px;margin-top:46px;padding-bottom:10px">a plugin for <span class="gold" style="padding:0 6px 6px 0">Claude</span></div></div>`));
+UPD.push((t) => {
+  const t0 = M.VE - 0.35, t1 = M.SO - 0.45;
+  if (!vis(VE, t > t0 && t < t1 + 0.6)) return;
+  rise(VE.children[0], t, t0, 0.6);
+  wipe(VE.children[1], ioSine(prog(t, M.VE - 0.15, 1.1)), 25);
+  VE.children[1].style.backgroundPosition = `${(prog(t, M.VE + 0.6, 1.6) * 100).toFixed(1)}% 0`;
+  hairW(VE.children[2], prog(t, M.VE + 0.5, 1.0));
+  wipe(VE.children[3], ioSine(prog(t, M.PLUGIN - 0.15, 0.9)));
+  VE.style.opacity = oCubic(prog(t, t0, 0.5)) * out(t, t1, 0.6);
+});
+
+// ---------------------------------------------------------------- the raw version: gold brackets close in; "Watch what it turns into."
+const RW = IF.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+  <svg class="dd br" width="1080" height="1920"></svg>
+  <div class="glass gw" style="left:100px;top:200px;width:880px;height:270px"></div>
+  <div class="caps lb" style="position:absolute;left:0;width:1080px;text-align:center;top:246px;font-size:24px;color:${G}">Before</div>
+  <div class="caps lb2" style="position:absolute;left:0;width:1080px;text-align:center;top:246px;font-size:24px;color:${G}">After — in one prompt</div>
+  <div class="it rv" style="position:absolute;left:0;width:1080px;text-align:center;top:306px;font-size:92px;padding-bottom:14px">The <span class="gold" style="padding-right:8px">raw</span> version.</div>
+  <div class="it wt" style="position:absolute;left:0;width:1080px;text-align:center;top:316px;font-size:72px;padding-bottom:14px">Watch what it <span class="gold" style="padding-right:8px">turns into.</span></div></div>`));
+UPD.push((t) => {
+  const t0 = M.SO - 0.2, t1 = tEnd - 0.2;
+  if (!vis(RW, t > t0 && t < t1 + 0.5)) return;
+  const c = ioQuint(prog(t, t0, 1.1));
+  const x0 = lerp(60, 200, c), x1 = lerp(1020, 880, c), y0 = lerp(60, 520, c), y1 = lerp(1860, 1260, c), L = lerp(160, 90, c);
+  RW.querySelector(".br").innerHTML = [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].map(([x, y, a, b]) =>
+    `<path d="M${x} ${y + b * L} L${x} ${y} L${x + a * L} ${y}" stroke="${G}" stroke-width="4" style="stroke-dasharray:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))" opacity="${(0.4 + 0.6 * c).toFixed(2)}"/>`).join("");
+  RW.querySelector(".gw").style.opacity = oCubic(prog(t, M.SO - 0.1, 0.6));
+  const sw = ioCubic(prog(t, M.WATCH - 0.25, 0.35));
+  rise(RW.querySelector(".lb"), t, M.SO, 0.6); RW.querySelector(".lb").style.opacity *= 1 - sw;
+  wipe(RW.querySelector(".rv"), ioSine(prog(t, M.RAWW - 0.35, 0.8))); RW.querySelector(".rv").style.opacity = 1 - sw; RW.querySelector(".rv").style.filter = `blur(${(sw * 8).toFixed(1)}px)`;
+  rise(RW.querySelector(".lb2"), t, M.WATCH, 0.6);
+  wipe(RW.querySelector(".wt"), ioSine(prog(t, M.WATCH - 0.1, 1.0)));
+  RW.style.opacity = out(t, t1, 0.4);
+});
+
+// ---------------------------------------------------------------- end card: black glass, monogram, VIBE EDITOR, a plugin for Claude
+const END = TOP.appendChild($(`<div class="abs" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="abs bgk" style="inset:0;width:1080px;height:1920px;background:radial-gradient(ellipse 70% 45% at 50% 48%, rgba(30,24,16,.78), rgba(6,6,7,.95));backdrop-filter:blur(26px)"></div>
+  <svg class="dd" width="1080" height="1920"><circle cx="540" cy="640" r="86" pathLength="1" stroke="${G}" stroke-width="2"/><circle cx="540" cy="640" r="98" pathLength="1" stroke="${G}" stroke-width="1" opacity=".5"/>
+    <rect x="70" y="70" width="940" height="1780" pathLength="1" stroke="${G}" stroke-width="1.5" opacity=".6"/></svg>
+  <div class="it gold mono" style="position:absolute;left:0;width:1080px;text-align:center;top:592px;font-size:92px;padding-bottom:10px">Ve</div>
+  <div class="gold et" style="position:absolute;left:0;width:1080px;text-align:center;top:800px;font-family:Inter;font-weight:200;font-size:100px;letter-spacing:.18em;padding-left:.18em;white-space:nowrap">VIBE EDITOR</div>
+  <div class="hair" style="left:290px;top:950px;width:500px"></div>
+  <div class="it es" style="position:absolute;left:0;width:1080px;text-align:center;top:990px;font-size:72px;padding-bottom:12px">a plugin for <span class="gold">Claude</span></div>
+  <div class="caps ec" style="position:absolute;left:0;width:1080px;text-align:center;top:1150px;font-size:24px;color:${G}">Edit your reels by conversation</div></div>`));
+UPD.push((t) => {
+  if (!vis(END, t > tEnd - 0.1)) return;
+  const s = t - tEnd + 0.1;
+  END.querySelector(".bgk").style.opacity = ioCubic(clamp(s / 0.7));
+  const sv = END.querySelectorAll("svg.dd > *");
+  draw(sv[0], ioCubic(prog(s, 0.25, 0.9))); draw(sv[1], ioCubic(prog(s, 0.4, 0.9))); draw(sv[2], ioCubic(prog(s, 0.1, 1.4)));
+  rise(END.querySelector(".mono"), s, 0.5, 0.8);
+  wipe(END.querySelector(".et"), ioSine(prog(s, 0.45, 1.0)), 25);
+  END.querySelector(".et").style.backgroundPosition = `${(prog(s, 0.9, 1.2) * 100).toFixed(1)}% 0`;
+  hairW(END.querySelector(".hair"), prog(s, 0.8, 0.8));
+  wipe(END.querySelector(".es"), ioSine(prog(s, 0.95, 0.8)));
+  rise(END.querySelector(".ec"), s, 1.35, 0.7);
+});
+</script>
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- C10 "Quote-post": the reel lives inside a social post card (avatar, name, post text, engagement row). A quote of
+the raw clip sits beside it, and a Before / After toggle switch in the card header flips the main video (a quick 3D
+flip) during opts.flips windows. Likes climb while the edit plays, replies pop in, and the edit takes over the whole
+frame for the hero range. Outro: the card drops away and a CTA post rises.
+texts: name, handle, initials, time, post (HTML), quote_name, quote_text, before, after, replies [3], cta_title, cta_sub, cta_tag
+palette: bg, bg2 (glow), card, fg, muted, line, accent, accent2, like, display (font), body (font)
+opts: flips [[r0, r1], ...] reel-time windows that show the raw clip, hero [r0, r1] (default VE-0.25 .. VE+2.6), mode "dark" | "light" -->
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #st { position: absolute; inset: 0; overflow: hidden; perspective: 2200px; }
+  .abs { position: absolute; }
+  .glow { position: absolute; width: 1500px; height: 1500px; border-radius: 50%; left: -210px; top: 200px; filter: blur(30px); }
+  .card { position: absolute; left: 40px; top: 140px; width: 1000px; height: 1462px; border-radius: 46px; transform-origin: 50% 0; }
+  .av { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; overflow: hidden; }
+  .nm { position: absolute; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .tog { position: absolute; display: flex; align-items: center; gap: 18px; }
+  .sw { position: relative; width: 116px; height: 66px; border-radius: 33px; }
+  .sw i { position: absolute; top: 6px; left: 6px; width: 54px; height: 54px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.28); display: block; }
+  .post { position: absolute; left: 40px; top: 176px; width: 920px; }
+  .media { position: absolute; left: 40px; top: 330px; width: 560px; height: 996px; border-radius: 30px; overflow: hidden; background: #111; transform-style: preserve-3d; }
+  .media img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .chipL { position: absolute; left: 22px; top: 22px; padding: 10px 20px 9px; border-radius: 999px; font-size: 26px; font-weight: 700; letter-spacing: 2px; }
+  .scrub { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.3); }
+  .scrub i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; display: block; }
+  .quote { position: absolute; left: 630px; top: 330px; width: 330px; border-radius: 30px; padding: 22px 22px 22px; }
+  .quote img { display: block; width: 286px; height: 508px; border-radius: 18px; object-fit: cover; margin-top: 16px; }
+  .rep { position: absolute; left: 630px; width: 330px; border-radius: 26px; padding: 20px 22px; }
+  .eng { position: absolute; left: 40px; top: 1366px; width: 920px; display: flex; justify-content: space-between; align-items: center; }
+  .eng .it { display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cta { position: absolute; left: 70px; top: 560px; width: 940px; border-radius: 46px; padding: 60px 56px 64px; text-align: left; }
+</style></head>
+<body><div id="st"></div>
+<script src="../lib/cmp.js"></script>
+<script>
+const BG = P.bg || "#000", BG2 = P.bg2 || "#0d1b2e", CARD = P.card || "#16181c", FG = P.fg || "#f5f5f7", MU = P.muted || "#8b8f98",
+      LN = P.line || "#2f3336", AC = P.accent || "#0A84FF", AC2 = P.accent2 || "#30D158", LK = P.like || "#FF375F";
+const DF = P.display || "Inter", BF = P.body || "Inter";
+const O_ = C.opts || {}, LIGHT = O_.mode === "light";
+window.FONTS = [`700 100px '${DF}'`, `500 40px '${BF}'`, `600 40px '${BF}'`, `700 40px '${BF}'`];
+const M = C.M, ST = $id("st");
+ST.style.background = BG;
+const FLIPS = O_.flips || [[0, 1.4]];
+const hero = O_.hero || [M.VE - 0.25, M.VE + 2.6];
+const REPL = X.replies || ["wait, how?", "this is so clean", "installing this"];
+const SH = LIGHT ? "0 2px 0 rgba(0,0,0,.02), 0 30px 80px rgba(60,50,30,.16)" : "0 30px 90px rgba(0,0,0,.6)";
+const ff = (f, w = 600) => `font-family:'${f}';font-weight:${w}`;
+const SVG = {
+  ver: `<svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 2l5 4.2 6.4-.6 1.6 6.2 5.6 3.4-2.4 6 2.4 6-5.6 3.4-1.6 6.2-6.4-.6L20 38l-5-4.2-6.4.6-1.6-6.2L1.4 25l2.4-6-2.4-6L7 9.6l1.6-6.2 6.4.6z" fill="${AC}"/><path d="M12.5 20.5l5 5 10-10.5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  rep: `<svg width="44" height="44" viewBox="0 0 44 44"><path d="M8 20c0-7 6-12 14-12s14 5 14 12-6 12-14 12c-2 0-4-.3-5.6-1L9 34l2.2-6.4C9.2 25.5 8 23 8 20z" fill="none" stroke="${MU}" stroke-width="3.4" stroke-linejoin="round"/></svg>`,
+  rt: `<svg width="46" height="44" viewBox="0 0 46 44"><path d="M10 30V14h20M24 8l7 6-7 6M36 14v16H16M22 36l-7-6 7-6" fill="none" stroke="${MU}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  heart: (c, fill) => `<svg width="46" height="44" viewBox="0 0 46 44"><path d="M23 38S6 28 6 16.5C6 10.7 10.5 6.5 15.8 6.5c3.2 0 5.8 1.6 7.2 4 1.4-2.4 4-4 7.2-4C35.5 6.5 40 10.7 40 16.5 40 28 23 38 23 38z" fill="${fill ? c : "none"}" stroke="${c}" stroke-width="3.4" stroke-linejoin="round"/></svg>`,
+  views: `<svg width="42" height="44" viewBox="0 0 42 44"><path d="M8 36V24M17 36V14M26 36V20M35 36V8" stroke="${MU}" stroke-width="3.6" stroke-linecap="round"/></svg>`,
+  play: `<svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="62" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.85)" stroke-width="4"/><path d="M52 40 L92 65 L52 90Z" fill="#fff"/></svg>`,
+  ve: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><defs><linearGradient id="cg${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${AC}"/><stop offset="1" stop-color="${AC2}"/></linearGradient></defs>
+    <rect width="100" height="100" rx="50" fill="url(#cg${s})"/><path d="M40 31 L71 50 L40 69 Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>`,
+};
+// ---------------------------------------------------------------- build
+const GLOW = ST.appendChild($(`<div class="glow" style="background:radial-gradient(circle, ${BG2} 0%, ${BG2}00 62%)"></div>`));
+const CARDE = ST.appendChild($(`<div class="card" style="background:${CARD};box-shadow:${SH};border:${LIGHT ? "1.5px solid " + LN : "1.5px solid " + LN}"></div>`));
+const AV = CARDE.appendChild($(`<div class="av" style="left:40px;top:40px;width:104px;height:104px;background:linear-gradient(135deg, ${AC}, ${AC2});${ff(DF, 700)};font-size:46px">${X.initials || "V"}</div>`));
+const NM = CARDE.appendChild($(`<div class="nm" style="left:166px;top:46px"><span style="${ff(DF, 700)};font-size:42px;color:${FG};letter-spacing:-.6px">${X.name || "Creator"}</span>${SVG.ver}</div>`));
+const HD = CARDE.appendChild($(`<div class="abs" style="left:166px;top:100px;${ff(BF, 500)};font-size:31px;color:${MU};white-space:nowrap">${X.handle || "@creator"} · ${X.time || "2m"}</div>`));
+const TOG = CARDE.appendChild($(`<div class="tog" style="right:40px;top:56px"><span class="lb" style="${ff(BF, 700)};font-size:30px">${X.before || "Before"}</span>
+  <div class="sw"><i></i></div><span class="la" style="${ff(BF, 700)};font-size:30px">${X.after || "After"}</span></div>`));
+const POST = CARDE.appendChild($(`<div class="post" style="${ff(BF, 500)};font-size:42px;line-height:1.3;color:${FG};letter-spacing:-.4px">${X.post || "I just texted Claude what I wanted."}</div>`));
+POST.querySelectorAll("b").forEach(b => { b.style.color = AC; b.style.fontWeight = 700; });
+const MED = CARDE.appendChild($(`<div class="media"><img class="mi"><div class="pl abs" style="left:215px;top:640px">${SVG.play}</div><div class="hk abs" style="left:36px;width:488px;top:250px;${ff(DF, 700)};font-size:74px;line-height:1.04;letter-spacing:-2px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5)">${X.hook || "One text message did this."}</div>
+  <div class="chipL" style="${ff(BF, 700)}"></div><div class="scrub"><i style="background:${AC}"></i></div></div>`));
+const MI = MED.querySelector(".mi");
+const QT = CARDE.appendChild($(`<div class="quote" style="border:2px solid ${LN}">
+  <div style="display:flex;align-items:center;gap:12px"><div class="av" style="position:relative;width:46px;height:46px;background:linear-gradient(135deg, ${AC}, ${AC2});font-size:22px;${ff(DF, 700)}">${X.initials || "V"}</div>
+  <span style="${ff(BF, 700)};font-size:27px;color:${FG};white-space:nowrap">${X.quote_name || X.name || "Creator"}</span><span style="${ff(BF, 500)};font-size:25px;color:${MU}">· raw</span></div>
+  <div style="${ff(BF, 500)};font-size:27px;line-height:1.3;color:${FG};margin-top:12px">${X.quote_text || "the raw clip"}</div><img class="qi"></div>`));
+const QI = QT.querySelector(".qi");
+const REPS = REPL.map((r, k) => CARDE.appendChild($(`<div class="rep" style="background:${LIGHT ? "#F7F6F3" : "rgba(255,255,255,.06)"}">
+  <div style="display:flex;align-items:center;gap:10px"><div class="av" style="position:relative;width:38px;height:38px;background:${[LK, AC2, AC][k % 3]};font-size:19px;${ff(BF, 700)}">${"MJS"[k % 3]}</div>
+  <span style="${ff(BF, 600)};font-size:24px;color:${MU}">replying</span></div><div style="${ff(BF, 600)};font-size:28px;line-height:1.28;color:${FG};margin-top:10px">${r}</div></div>`)));
+const ENG = CARDE.appendChild($(`<div class="eng" style="border-top:2px solid ${LN};padding-top:30px;${ff(BF, 600)}">
+  <div class="it" style="color:${MU}">${SVG.rep}<span class="c0"></span></div><div class="it" style="color:${MU}">${SVG.rt}<span class="c1"></span></div>
+  <div class="it lk"><span class="hh"></span><span class="c2"></span></div><div class="it" style="color:${MU}">${SVG.views}<span class="c3"></span></div></div>`));
+const BURST = CARDE.appendChild($(`<canvas class="abs" width="300" height="300" style="left:430px;top:1240px;pointer-events:none"></canvas>`));
+const bx = BURST.getContext("2d");
+const CTA = ST.appendChild($(`<div class="cta" style="background:${CARD};box-shadow:${SH};border:1.5px solid ${LN}">
+  <div style="display:flex;align-items:center;gap:26px">${SVG.ve(128)}<div><div style="display:flex;align-items:center;gap:12px"><span style="${ff(DF, 700)};font-size:46px;color:${FG}">${X.cta_title || "Vibe Editor"}</span>${SVG.ver}</div>
+  <div style="${ff(BF, 500)};font-size:32px;color:${MU};margin-top:4px">${X.cta_sub || "a plugin for Claude"}</div></div></div>
+  <div style="${ff(DF, 700)};font-size:138px;line-height:1;color:${FG};letter-spacing:-4px;margin-top:56px">${X.cta_title || "Vibe Editor"}</div>
+  <div style="${ff(BF, 600)};font-size:58px;color:${AC};margin-top:18px;letter-spacing:-1px">${X.cta_sub || "a plugin for Claude"}</div>
+  <div class="cb" style="display:inline-flex;margin-top:54px;${ff(BF, 700)};font-size:38px;color:#fff;background:${AC};padding:28px 52px;border-radius:999px">${X.cta_tag || "Edit your reels by chatting"}</div>
+  <div class="ce" style="display:flex;gap:56px;margin-top:56px;padding-top:34px;border-top:2px solid ${LN};${ff(BF, 600)};font-size:34px;color:${MU}"><span style="display:flex;gap:12px;align-items:center;color:${LK}">${SVG.heart(LK, true)}<span class="cl"></span></span><span style="display:flex;gap:12px;align-items:center">${SVG.rt}<span class="cr"></span></span><span style="display:flex;gap:12px;align-items:center">${SVG.views}<span class="cv"></span></span></div></div>`));
+
+// ---------------------------------------------------------------- helpers
+const isBefore = (r) => FLIPS.some(([a, b]) => r >= a && r < b);
+const bounds = FLIPS.flat().filter(b => b > 0.01);
+const fmt = (n) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 1 : 2).replace(/\.?0+$/, "") + "K" : String(Math.round(n));
+const hx = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const hexMix = (a, b, p) => { const A = hx(a), B = hx(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], p))).join(",")})`; };
+function rect(el, x, y, w, h, r) { el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.height = h + "px"; if (r !== undefined) el.style.borderRadius = r + "px"; }
+
+window.renderAt = async (t) => {
+  const r = reelT(t), inMain = t >= I && t < I + D, pre = t < I;
+  const before = pre ? true : isBefore(r);
+  // ---- intro: card rises with a tilt, header and post appear
+  const up = spring(t + 0.12, 0.8, 8), lv = ioCubic(prog(t, I + D + 0.02, 0.45));
+  CARDE.style.transform = `translateY(${((1 - up) * 900 + lv * 1700).toFixed(1)}px) rotateX(${((1 - up) * 24).toFixed(2)}deg) scale(${(1 - 0.06 * lv).toFixed(3)})`;
+  CARDE.style.opacity = (clamp((t + 0.05) / 0.12) * (1 - lv)).toFixed(3);
+  const a1 = spring(t - 0.06, 0.55, 14);
+  AV.style.transform = `scale(${a1.toFixed(3)})`;
+  [NM, HD].forEach((el, k) => { const s = spring(t - 0.12 - k * 0.06, 0.8, 14); el.style.opacity = clamp((t - 0.12 - k * 0.06) / 0.15); el.style.transform = `translateX(${((1 - s) * 30).toFixed(1)}px)`; });
+  for (let fs = 42; fs > 30 && POST.offsetHeight > 120; fs -= 2) POST.style.fontSize = fs - 2 + "px";   // keep the post to two lines
+  const pw = spring(t - 0.3, 0.8, 11);
+  POST.style.opacity = clamp((t - 0.3) / 0.25); POST.style.transform = `translateY(${((1 - pw) * 24).toFixed(1)}px)`;
+  // ---- toggle switch: knob springs to the current side after each boundary
+  let lastB = -9; for (const b of bounds) if (b <= r && inMain) lastB = b;
+  const prevBefore = isBefore(lastB - 0.01);
+  const target = before ? 0 : 1, from = lastB > -9 ? (prevBefore ? 0 : 1) : target;
+  const kp = lerp(from, target, spring(r - lastB, 0.6, 17));
+  const sw = TOG.querySelector(".sw");
+  sw.firstElementChild.style.transform = `translateX(${(50 * kp).toFixed(1)}px)`;
+  sw.style.background = hexMix(LIGHT ? "#d6d3cc" : "#3a3a3e", AC, clamp(kp));
+  TOG.querySelector(".lb").style.color = kp < 0.5 ? FG : MU; TOG.querySelector(".la").style.color = kp >= 0.5 ? AC : MU;
+  TOG.style.opacity = clamp((t - 0.7) / 0.2); TOG.style.transform = `scale(${spring(t - 0.7, 0.55, 15).toFixed(3)})`;
+  // ---- media: 3D flip around each switch; hero takes over the frame
+  let fl = 0; for (const b of bounds) { const d = Math.abs(r - b); if (inMain && d < 0.2) fl = Math.max(fl, 1 - d / 0.2); }
+  const H = inMain ? ioQuint(prog(r, hero[0], 0.5)) * (1 - ioQuint(prog(r, hero[1], 0.5))) : 0;
+  const mIn = ioCubic(prog(t, 0.2, 0.45));
+  const g = [lerp(40, -40, H), lerp(330, -140, H), lerp(560, 1080, H), lerp(996, 1920, H)];   // card sits at (40, 140)
+  rect(MED, g[0], g[1], g[2], g[3], lerp(30, 0, H));
+  MED.style.transform = `perspective(1800px) rotateY(${(88 * oCubic(fl)).toFixed(2)}deg) scale(${(0.9 + 0.1 * mIn).toFixed(3)})`;
+  MED.style.opacity = mIn.toFixed(3); MED.style.zIndex = 10;
+  MED.querySelector(".pl").style.display = pre ? "block" : "none";
+  const hk = MED.querySelector(".hk"), hs = spring(t - 0.5, 0.8, 12);
+  hk.style.opacity = (clamp((t - 0.5) / 0.2) * (1 - prog(t, I - 0.12, 0.2))).toFixed(3); hk.style.transform = `translateY(${((1 - hs) * 30).toFixed(1)}px)`;
+  MED.querySelector(".pl").style.transform = `scale(${(1 + 0.06 * Math.sin(t * 5)).toFixed(3)})`;
+  MI.style.filter = pre ? `blur(${(10 * (1 - prog(t, I - 0.3, 0.3))).toFixed(1)}px) brightness(.8)` : "none";
+  const chip = MED.querySelector(".chipL");
+  chip.textContent = (before ? (X.before || "Before") : (X.after || "After")).toUpperCase();
+  chip.style.background = before ? "rgba(0,0,0,.55)" : AC; chip.style.color = "#fff";
+  chip.style.opacity = (1 - H).toFixed(3);
+  MED.querySelector(".scrub").style.opacity = (pre ? 0 : 1 - H).toFixed(3);
+  MED.querySelector(".scrub i").style.width = (100 * r / D).toFixed(2) + "%";
+  // card chrome fades during the hero
+  const dim = 1 - H;
+  [QT, ENG, TOG, POST, ...REPS].forEach(el => el.style.visibility = H > 0.98 ? "hidden" : "visible");
+  CARDE.style.background = CARD;
+  // ---- quote card (raw), replies
+  const q = spring(t - 1.0, 0.75, 12);
+  QT.style.opacity = (clamp((t - 1.0) / 0.2) * dim * (before && inMain ? 0.45 : 1)).toFixed(3);
+  QT.style.transform = `translateX(${((1 - q) * 80).toFixed(1)}px)`;
+  const qh = QT.offsetHeight;
+  const rt = [D * 0.22, D * 0.5, D * 0.74];
+  let shown = -1; rt.forEach((x, k) => { if (inMain && r >= x) shown = k; });
+  REPS.forEach((el, k) => {
+    const on = k === shown;
+    el.style.display = on || (k === shown - 1 && r < rt[shown] + 0.3) ? "block" : "none";
+    if (!on) { el.style.opacity = (1 - clamp((r - rt[shown]) / 0.3)) * dim; el.style.top = (330 + qh + 24) + "px"; el.style.transform = "translateY(-30px)"; return; }
+    const s = spring(r - rt[k], 0.6, 15);
+    el.style.top = (330 + qh + 24) + "px"; el.style.opacity = (clamp((r - rt[k]) / 0.15) * dim).toFixed(3);
+    el.style.transform = `translateY(${((1 - s) * 60).toFixed(1)}px) scale(${(0.9 + 0.1 * s).toFixed(3)})`;
+  });
+  // ---- engagement: likes climb while the edit plays, stall in the raw windows
+  let after = 0; const N = 60;
+  for (let i = 0; i < N; i++) { const x = (i + 0.5) / N * Math.min(r, D); if (t >= I && !isBefore(x)) after += Math.min(r, D) / N; }
+  if (t >= I + D) after = after;
+  const prog_ = after / D;
+  const likes = 12 + 48600 * Math.pow(prog_, 1.15), views = 140 + 612000 * prog_;
+  ENG.querySelector(".c0").textContent = fmt(3 + 960 * prog_);
+  ENG.querySelector(".c1").textContent = fmt(1 + 4100 * prog_);
+  ENG.querySelector(".c2").textContent = fmt(likes);
+  ENG.querySelector(".c3").textContent = fmt(views);
+  const liked = !before && inMain || t >= I + D;
+  ENG.querySelector(".hh").innerHTML = SVG.heart(liked ? LK : MU, liked);
+  ENG.querySelector(".lk").style.color = liked ? LK : MU;
+  let pulse = 0; for (const b of (C.beats || [])) { const d = r - b; if (inMain && d >= 0 && d < 0.4 && !isBefore(b)) pulse = Math.max(pulse, 1 - d / 0.4); }
+  ENG.querySelector(".hh").style.display = "flex";
+  ENG.querySelector(".hh").style.transform = `scale(${(1 + 0.35 * oCubic(pulse)).toFixed(3)})`;
+  ENG.style.opacity = (clamp((t - 1.2) / 0.3) * dim).toFixed(3);
+  // heart burst particles on beats
+  bx.clearRect(0, 0, 300, 300);
+  for (const b of (C.beats || [])) {
+    const d = r - b; if (!inMain || d < 0 || d > 0.6 || isBefore(b)) continue;
+    const rn = rng(Math.round(b * 100) + 7), p = d / 0.6;
+    for (let i = 0; i < 10; i++) {
+      const ang = rn() * Math.PI * 2, dist = 20 + 90 * oCubic(p) * (0.6 + 0.6 * rn());
+      bx.fillStyle = i % 2 ? LK : AC; bx.globalAlpha = (1 - p) * dim;
+      bx.beginPath(); bx.arc(150 + Math.cos(ang) * dist, 150 + Math.sin(ang) * dist, 6 * (1 - p) + 2, 0, 7); bx.fill();
+    }
+  }
+  bx.globalAlpha = 1;
+  // ---- background glow drift
+  GLOW.style.transform = `translate(${(90 * Math.sin(t * 0.45)).toFixed(1)}px, ${(70 * Math.cos(t * 0.37)).toFixed(1)}px)`;
+  GLOW.style.opacity = 0.9;
+  // ---- outro CTA post
+  const o = t - (I + D + 0.3);
+  CTA.style.opacity = clamp(o / 0.3).toFixed(3);
+  CTA.style.transform = `translateY(${((1 - spring(o, 0.7, 11)) * 400).toFixed(1)}px)`;
+  CTA.querySelector(".cl").textContent = fmt(likes); CTA.querySelector(".cr").textContent = fmt(1 + 4100 * prog_); CTA.querySelector(".cv").textContent = fmt(views);
+  const ce = CTA.querySelector(".ce"); ce.style.opacity = clamp((o - 0.7) / 0.25);
+  const cb = CTA.querySelector(".cb"); cb.style.transform = `scale(${(spring(o - 0.5, 0.5, 14) * (1 + 0.025 * Math.sin(Math.max(0, o - 1) * 5))).toFixed(3)})`;
+  await Promise.all([setVideo(MI, before ? "raw" : "ed", r), setVideo(QI, "raw", r)]);
+  await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+};
+</script></body></html>

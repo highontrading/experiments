@@ -1,0 +1,178 @@
+{
+  "name": "Clean Girl Soft Minimal",
+  "job": "woman",
+  "cuts": "soft",
+  "tail": 2.2,
+  "focus": [
+    540,
+    760
+  ],
+  "camera": [
+    [
+      0,
+      1.04
+    ],
+    [
+      "EVENING",
+      1.06
+    ],
+    [
+      "TOTALLY",
+      1.1
+    ],
+    [
+      "HAND",
+      1.06
+    ],
+    [
+      "WANT",
+      1.12
+    ],
+    [
+      13.9,
+      1.04
+    ],
+    [
+      "COLOR",
+      1.1
+    ],
+    [
+      18.8,
+      1.03
+    ],
+    [
+      "PLUGIN",
+      1.08
+    ],
+    [
+      "BEFORE",
+      1.04
+    ],
+    [
+      "T",
+      1.09
+    ]
+  ],
+  "beats": [
+    "RAW",
+    "NOEDITS",
+    "CAPS",
+    "BROLL",
+    "ZOOMS",
+    "MUSIC",
+    "COLOR",
+    "VE",
+    "AFTER"
+  ],
+  "music": {
+    "prompt": "Instrumental dreamy bedroom pop: soft clean electric guitar with lush chorus, warm lo-fi drum machine, mellow synth pads, gentle round bass, light glockenspiel sparkles, 92 bpm, airy, cozy and sweet, starts immediately, no vocals, no intro silence",
+    "db": -20,
+    "duck": 0.5
+  },
+  "sfx": {
+    "pop": {
+      "prompt": "single soft gentle bubble pop, cute and light, very short, clean",
+      "dur": 0.5,
+      "influence": 0.75
+    },
+    "bubble": {
+      "prompt": "small soft water bubble bloop, gentle, round, short",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "chime": {
+      "prompt": "light soft sparkle chime, delicate glass bells, short and airy",
+      "dur": 1.0,
+      "influence": 0.7
+    },
+    "tap": {
+      "prompt": "single soft tap on a phone screen keyboard, gentle tick, dry",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "swish": {
+      "prompt": "very soft airy breathy swish, gentle and short, no whoosh rumble",
+      "dur": 0.5,
+      "influence": 0.7
+    },
+    "send": {
+      "prompt": "soft cute message sent swoop sound, gentle rising tone, short",
+      "dur": 0.6,
+      "influence": 0.7
+    }
+  },
+  "room": 0.6,
+  "wet": 0.12,
+  "compare": {
+    "template": "c03",
+    "I": 2.3,
+    "O": 2.8,
+    "texts": {
+      "hook_kicker": "before → after",
+      "hook_big": "same walk.<br>one message.",
+      "hook_small": "watch what claude did with it ♡",
+      "left": "before",
+      "right": "after",
+      "cta_kicker": "made by chatting",
+      "cta_title": "vibe editor",
+      "cta_sub": "a plugin for Claude",
+      "cta_tag": "edit your reels by chatting ♡"
+    },
+    "palette": {
+      "bg": "#fbf1ee",
+      "fg": "#5b4a45",
+      "accent": "#c97e88",
+      "accent2": "#7fa477",
+      "line": "#ffffff",
+      "handle": "#f7d3d7",
+      "handle_fg": "#5b4a45",
+      "raw_bg": "rgba(255,255,255,.9)",
+      "raw_fg": "#5b4a45",
+      "ed_bg": "#d3e4cd",
+      "ed_fg": "#5b4a45",
+      "note_bg": "#fbeebd",
+      "note_fg": "#5b4a45",
+      "dim": "rgba(255,249,243,.74)",
+      "display": "Inter",
+      "display_weight": 300,
+      "body": "Poppins-SemiBold",
+      "body_weight": 400
+    },
+    "opts": {
+      "handle": "round",
+      "cursor": "touch",
+      "labels": "pill",
+      "handle_y": 1100,
+      "label_y": 1490,
+      "rest": 0,
+      "hook_size": 124,
+      "cta_size": 150,
+      "sweeps": [
+        [
+          5.4,
+          7.2,
+          780,
+          "no edits here"
+        ],
+        [
+          9.7,
+          11.5,
+          540,
+          "the raw clip"
+        ],
+        [
+          22.3,
+          24.3,
+          860,
+          "the before"
+        ]
+      ],
+      "snd": {
+        "hit": "chime",
+        "grab": "tap",
+        "swipe": "swish",
+        "cta": "chime"
+      }
+    }
+  }
+}

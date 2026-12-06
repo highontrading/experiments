@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- W03 Y2K Chrome Bubble: Shrikhand chrome bubble letters (iridescent fill, white + pink outlines), Bungee UI type,
+early-2000s desktop windows (glossy candy title bars, jelly buttons), glossy pill buttons, sparkles, stars and
+butterflies, a flip phone, an error dialog, a file-transfer window, an instant-messenger chat. Pink / lilac / baby
+blue / chrome. Bouncy springs, pop-in windows. -->
+<link rel="stylesheet" href="../../lib/base.css">
+<style>
+  :root { --pk: #ff4fd8; --lil: #b69cff; --bl: #7fd8ff; --ink: #3b1a5c;
+          --chrome: linear-gradient(180deg,#ffffff 0%,#ffe3fa 16%,#ff9be3 38%,#a774ff 49%,#8fe3ff 56%,#e9f9ff 78%,#ffffff 100%); }
+  .chr { position: relative; display: inline-block; font-family: "Shrikhand-Regular"; line-height: 1.12; white-space: nowrap; }
+  .chr > span { display: block; padding: 0 .12em; }
+  .chr .o { color: var(--pk); -webkit-text-stroke: .30em var(--pk); paint-order: stroke fill; text-shadow: 0 .09em 0 #8a3cff, 0 .16em .3em rgba(110,30,190,.45); }
+  .chr .s { position: absolute; left: 0; top: 0; color: #fff; -webkit-text-stroke: .16em #fff; paint-order: stroke fill; }
+  .chr .f { position: absolute; left: 0; top: 0; background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cap { position: absolute; left: 0; width: 1080px; top: 1230px; text-align: center; transform-origin: 540px 60px; }
+  .cap .w { display: inline-block; margin: 0 6px; font-family: "Shrikhand-Regular"; font-size: 78px; line-height: 1.15; color: #fff;
+            -webkit-text-stroke: 14px var(--pk); paint-order: stroke fill; text-shadow: 0 7px 0 #8a3cff, 0 12px 26px rgba(90,20,160,.35); }
+  .cap .w.on { color: #bff1ff; }
+  .win { position: absolute; border-radius: 24px; background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(244,234,255,.94));
+         border: 3px solid #fff; box-shadow: 0 0 0 3px #c58bff, 0 16px 0 rgba(140,70,230,.22), 0 30px 60px rgba(80,20,140,.35); overflow: hidden; }
+  .win .tb { height: 60px; display: flex; align-items: center; padding: 0 16px 0 22px; font-family: "Bungee-Regular"; font-size: 24px; color: #fff;
+             text-shadow: 0 2px 0 rgba(120,20,110,.55); background: linear-gradient(180deg,#ffc2ec 0%,#ff7fd8 46%,#ee4cc6 54%,#ff94df 100%); position: relative; }
+  .win .tb.blue { background: linear-gradient(180deg,#c9efff 0%,#7fcfff 46%,#45a9f5 54%,#8fdcff 100%); text-shadow: 0 2px 0 rgba(20,70,140,.5); }
+  .win .tb.lil { background: linear-gradient(180deg,#e6dbff 0%,#b69cff 46%,#9373f5 54%,#c7b3ff 100%); text-shadow: 0 2px 0 rgba(60,30,140,.5); }
+  .win .tb::after { content: ""; position: absolute; left: 10px; right: 10px; top: 5px; height: 22px; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,0)); }
+  .win .bt { margin-left: auto; display: flex; gap: 9px; position: relative; z-index: 1; }
+  .win .bt i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,.9);
+               box-shadow: inset 0 -4px 6px rgba(0,0,0,.18), inset 0 4px 4px rgba(255,255,255,.7); }
+  .win .bd { padding: 24px 28px; font-family: "Poppins-Bold"; color: var(--ink); }
+  .gp { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 16px 34px 14px; border-radius: 999px; font-family: "Bungee-Regular";
+        font-size: 34px; color: #fff; border: 3px solid #fff; text-shadow: 0 2px 0 rgba(0,0,0,.2); white-space: nowrap;
+        box-shadow: 0 7px 0 rgba(90,30,160,.25), 0 14px 30px rgba(90,30,160,.3), inset 0 -8px 14px rgba(0,0,0,.14); }
+  .gp::after { content: ""; position: absolute; left: 12%; right: 12%; top: 4px; height: 40%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.08)); }
+  .bar { position: relative; height: 34px; border-radius: 18px; background: #fff; border: 3px solid #d7b8ff; overflow: hidden; box-shadow: inset 0 3px 6px rgba(90,30,160,.15); }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 16px;
+           background: repeating-linear-gradient(135deg, #ff6fd6 0 18px, #ff9be3 18px 36px); box-shadow: inset 0 6px 6px rgba(255,255,255,.55); }
+  .bf { position: absolute; width: 90px; height: 70px; }
+  .end { position: absolute; inset: 0; overflow: hidden; }
+</style></head>
+<body>
+<div id="frame"><div id="BG"></div><div id="scene"><div id="vid"></div><canvas id="cb" class="fx"></canvas><div id="IB"></div>
+<img id="CUT"><canvas id="cf" class="fx"></canvas><div id="IF"></div></div><div id="TOP"></div></div>
+<script src="../../lib/base.js"></script>
+<script>
+STYLE.fonts = ["400 100px Shrikhand-Regular", "400 40px Bungee-Regular", "400 30px Poppins-Bold"];
+const PK = "#ff4fd8", LIL = "#b69cff", BL = "#7fd8ff", INK = "#3b1a5c";
+const CUTT = S.cuts, tEnd = M.LAST + 0.05;
+STYLE.videoFx = () => ({ filter: "brightness(1.04) saturate(1.1) contrast(1.02)" });
+const CHR = (txt, size, extra = "") => `<span class="chr" style="font-size:${size}px;${extra}"><span class="o">${txt}</span><span class="s">${txt}</span><span class="f">${txt}</span></span>`;
+const WIN = (title, cls = "", btns = ["#ff9ad5", "#ffe27a", "#9dffb0"]) => `<div class="tb ${cls}"><span style="position:relative;z-index:1">${title}</span><div class="bt">${btns.map(c => `<i style="background:radial-gradient(circle at 40% 35%, #fff 0%, ${c} 45%, ${c} 100%)"></i>`).join("")}</div></div>`;
+const GP = (txt, c1, c2, extra = "") => `<div class="gp" style="background:linear-gradient(180deg, ${c1} 0%, ${c2} 100%);${extra}">${txt}</div>`;
+const STAR = (s, c = "#fff") => `<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0Z" fill="${c}"/></svg>`;
+const CLAUDE = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 52 52"><g fill="#D97757">${[...Array(10)].map((_, k) => `<rect x="23.5" y="2" width="5" height="23" rx="2.5" transform="rotate(${k * 36} 26 26)"/>`).join("")}</g></svg>`;
+// pop-in: bouncy scale with a tiny rotate; exit: shrink + fade
+function pop(el, s, o = 0, rot = 0, base = "") {
+  const a = spring(s, 0.42, 16), e = iCubic(o);
+  el.style.opacity = (clamp(s / 0.06) * (1 - e)).toFixed(3);
+  el.style.transform = `${base} scale(${(a * (1 - 0.5 * e)).toFixed(4)}) rotate(${(rot * (1 - a)).toFixed(2)}deg)`;
+  return a;
+}
+// ---------------------------------------------------------------- sparkles (canvas, in front)
+function spark(x, y, r, a = 1, col = "#fff", rot = 0) {
+  if (r <= 0.5 || a <= 0.01) return;
+  cf.save(); cf.globalAlpha = a; cf.translate(x, y); cf.rotate(rot);
+  cf.shadowColor = col === "#fff" ? "rgba(255,120,220,.9)" : col; cf.shadowBlur = r * 0.9; cf.fillStyle = col;
+  cf.beginPath(); cf.moveTo(0, -r); cf.quadraticCurveTo(r * 0.14, -r * 0.14, r, 0); cf.quadraticCurveTo(r * 0.14, r * 0.14, 0, r);
+  cf.quadraticCurveTo(-r * 0.14, r * 0.14, -r, 0); cf.quadraticCurveTo(-r * 0.14, -r * 0.14, 0, -r); cf.fill(); cf.restore();
+}
+// sparkle clusters tied to hero moments: [t0, t1, [[x, y, r], ...]]
+const SPK = [];
+function sparkles(t0, t1, pts) { SPK.push([t0, t1, pts]); }
+UPD.push((t) => {
+  for (const [t0, t1, pts] of SPK) {
+    if (t < t0 || t > t1 + 0.3) continue;
+    const fade = clamp((t - t0) / 0.25) * (1 - prog(t, t1, 0.3));
+    pts.forEach(([x, y, r], i) => { const tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 3.6 + i * 1.7));
+      spark(x, y, r * tw * fade, fade, i % 3 === 1 ? "#bff1ff" : i % 3 === 2 ? "#ffd1f4" : "#fff", t * 0.8 + i); });
+  }
+});
+// butterflies (DOM, flapping), [t0, t1, x0, y0, dir, hue]
+const BFL = [];
+function butterfly(t0, t1, x0, y0, dir, c1, c2) {
+  const el = TOP.appendChild($(`<div class="bf"><svg width="90" height="70" viewBox="-45 -35 90 70">
+    <g class="wl"><path d="M-2 -2 C-30 -40 -48 -10 -36 6 C-46 20 -22 34 -3 6Z" fill="${c1}" stroke="#fff" stroke-width="3"/></g>
+    <g class="wr"><path d="M2 -2 C30 -40 48 -10 36 6 C46 20 22 34 3 6Z" fill="${c2}" stroke="#fff" stroke-width="3"/></g>
+    <rect x="-3" y="-18" width="6" height="34" rx="3" fill="${INK}"/></svg></div>`));
+  BFL.push([el, t0, t1, x0, y0, dir]);
+}
+UPD.push((t) => {
+  for (const [el, t0, t1, x0, y0, dir] of BFL) {
+    if (!vis(el, t > t0 && t < t1)) continue;
+    const s = t - t0, f = 0.25 + 0.75 * Math.abs(Math.cos(s * 15));
+    const x = x0 + dir * s * 120 + 30 * Math.sin(s * 2.3), y = y0 - s * 70 + 26 * Math.sin(s * 3.1);
+    el.style.left = (x - 45) + "px"; el.style.top = (y - 35) + "px";
+    el.style.opacity = (clamp(s / 0.25) * (1 - prog(t, t1 - 0.3, 0.3))).toFixed(3);
+    el.style.transform = `rotate(${(dir * 18 + 8 * Math.sin(s * 4)).toFixed(1)}deg) scale(${(0.6 + 0.4 * clamp(s / 0.3)).toFixed(3)})`;
+    el.querySelector(".wl").style.transform = el.querySelector(".wr").style.transform = `scaleX(${f.toFixed(3)})`;
+  }
+});
+
+// ---------------------------------------------------------------- captions: bubble words, active word baby blue
+const CAP = IF.appendChild($(`<div class="cap"></div>`));
+const CH = chunks({ maxWords: 3, maxChars: 16, gap: 0.3 });
+let ck = -1;
+UPD.push((t) => {
+  let k = -1; for (let i = 0; i < CH.length; i++) if (CH[i].t - 0.05 <= t) k = i;
+  if (!vis(CAP, k >= 0 && t < tEnd && t < CH[k].e + 0.5)) return;
+  const c = CH[k];
+  if (k !== ck) { CAP.innerHTML = c.words.map(w => `<span class="w">${w.text.replace(/[.,]$/, "").toLowerCase()}</span>`).join(""); ck = k; }
+  const s = t - c.t + 0.05, a = spring(s, 0.4, 18);
+  CAP.style.transform = `scale(${(0.7 + 0.3 * a).toFixed(4)}) rotate(${((k % 2 ? 2 : -2) * (1 - a)).toFixed(2)}deg)`;
+  [...CAP.children].forEach((el, j) => { const w = c.words[j], on = t >= w.t - 0.03, ps = t - w.t + 0.03;
+    el.classList.toggle("on", on && ps < (w.e - w.t) + 0.12);
+    el.style.transform = `translateY(${(on ? -10 * Math.exp(-ps * 10) * (ps > 0 ? 1 : 0) : 0).toFixed(1)}px) scale(${(on ? 1 + 0.12 * Math.exp(-ps * 9) : 1).toFixed(3)})`; });
+});
+
+// ---------------------------------------------------------------- hook: "this whole edit?" + chrome "one chat ✦"
+const HOOK = IF.appendChild($(`<div class="abs" style="left:0;top:180px;width:1080px;text-align:center">
+  <div class="l1">${GP("this whole edit?", "#c9b4ff", "#9373f5", "font-size:40px")}</div><div class="l2" style="margin-top:20px">${CHR("one chat", 170)}</div></div>`));
+sparkles(0.3, 1.75, [[180, 380, 34], [900, 300, 26], [860, 520, 40], [230, 560, 22], [540, 170, 18]]);
+butterfly(0.4, 2.0, 150, 560, 1, PK, LIL);
+UPD.push((t) => {
+  if (!vis(HOOK, t < 1.95)) return;
+  const o = prog(t, 1.62, 0.25);
+  pop(HOOK.children[0], t - 0.05, o, -6); pop(HOOK.children[1], t - 0.3, o, 5);
+});
+
+// ---------------------------------------------------------------- window: my_evening_walk.exe
+const EW = IF.appendChild($(`<div class="win" style="left:80px;top:166px;width:920px;transform-origin:50% 0">${WIN("my_evening_walk.exe")}
+  <div class="bd" style="display:flex;align-items:center;gap:26px">
+    <svg width="96" height="116" viewBox="0 0 96 116"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb6ec"/><stop offset="1" stop-color="#ff3fcf"/></linearGradient></defs>
+      <path d="M48 4C24 4 6 22 6 46c0 32 42 66 42 66s42-34 42-66C90 22 72 4 48 4z" fill="url(#pg)" stroke="#fff" stroke-width="6"/><ellipse cx="34" cy="30" rx="14" ry="9" fill="#fff" opacity=".7" transform="rotate(-30 34 30)"/><circle cx="48" cy="46" r="14" fill="#fff"/></svg>
+    <div style="flex:1"><div style="font-family:Bungee-Regular;font-size:24px;color:#a35fd6;letter-spacing:1px">location:</div>
+      <div style="margin-top:2px">${CHR("my society", 74)}</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:14px"><span style="font-family:Bungee-Regular;font-size:21px;color:${INK}">walking...</span>
+        <div class="bar" style="flex:1"><i></i></div><span class="pc" style="font-family:Bungee-Regular;font-size:21px;color:${INK};width:66px">0%</span></div></div></div></div>`));
+sparkles(M.EVENING, 3.75, [[96, 170, 28], [990, 470, 32], [700, 160, 18]]);
+UPD.push((t) => {
+  const t0 = M.EVENING - 0.12, t1 = 3.72;
+  if (!vis(EW, t > t0 && t < t1 + 0.25)) return;
+  pop(EW, t - t0, prog(t, t1, 0.2), -2);
+  const p = oCubic(clamp((t - M.WALK) / 1.4));
+  EW.querySelector(".bar i").style.width = (8 + 92 * p).toFixed(1) + "%"; EW.querySelector(".bar i").style.backgroundPosition = `${(t * 60) % 51}px 0`;
+  EW.querySelector(".pc").textContent = Math.round(8 + 92 * p) + "%";
+  const l = EW.querySelector(".chr"); l.style.transform = `scale(${(t > M.SOCIETY - 0.05 ? 1 + 0.12 * Math.exp(-(t - M.SOCIETY + 0.05) * 8) : 1).toFixed(3)})`;
+});
+
+// ---------------------------------------------------------------- flip phone sticker: "filming it on my phone"
+const FP = IF.appendChild($(`<div class="abs" style="left:110px;top:170px;width:260px;height:460px;transform-origin:50% 100%">
+  <svg width="260" height="460" viewBox="0 0 260 460"><defs><linearGradient id="fpb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4ef"/><stop offset=".5" stop-color="#ff6fd6"/><stop offset="1" stop-color="#c94cff"/></linearGradient>
+    <linearGradient id="fps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f6ff"/><stop offset="1" stop-color="#8fd2ff"/></linearGradient></defs>
+    <g class="lid"><rect x="20" y="10" width="220" height="210" rx="34" fill="url(#fpb)" stroke="#fff" stroke-width="7"/>
+      <rect x="44" y="34" width="172" height="150" rx="16" fill="url(#fps)" stroke="#fff" stroke-width="4"/>
+      <circle cx="78" cy="70" r="11" fill="#ff3b6b"/><text x="96" y="80" font-family="Bungee-Regular" font-size="26" fill="${INK}">REC</text>
+      <text class="tc" x="60" y="160" font-family="Bungee-Regular" font-size="22" fill="${INK}">00:04</text>
+      <ellipse cx="80" cy="30" rx="40" ry="10" fill="#fff" opacity=".55"/></g>
+    <rect x="20" y="232" width="220" height="220" rx="34" fill="url(#fpb)" stroke="#fff" stroke-width="7"/>
+    ${[0, 1, 2].map(r => [0, 1, 2].map(c => `<rect x="${58 + c * 52}" y="${300 + r * 42}" width="40" height="28" rx="12" fill="#fff" opacity=".85"/>`).join("")).join("")}
+    <rect x="80" y="252" width="100" height="30" rx="15" fill="#fff" opacity=".9"/></svg></div>`));
+const FPL = IF.appendChild($(`<div class="abs" style="left:400px;top:300px">${GP("filming on<br>my phone ♡", "#ff9be3", "#ff3fcf", "font-size:40px;line-height:1.1;text-align:left;padding:22px 40px 18px")}</div>`));
+sparkles(M.FILMING, 5.3, [[380, 190, 30], [120, 600, 24], [940, 420, 26]]);
+butterfly(M.FILMING + 0.3, 5.4, 900, 600, -1, BL, LIL);
+UPD.push((t) => {
+  const t0 = M.FILMING - 0.08, t1 = 5.28;
+  vis(FPL, false);
+  if (!vis(FP, t > t0 && t < t1 + 0.25)) return;
+  const o = prog(t, t1, 0.2);
+  pop(FP, t - t0, o, -14, `rotate(${(-6 + 3 * Math.sin(t * 3)).toFixed(2)}deg)`);
+  const flip = oBack(clamp((t - t0 - 0.15) / 0.4), 2.2);
+  FP.querySelector(".lid").style.transform = `translateY(${(0).toFixed(1)}px) scaleY(${(0.2 + 0.8 * flip).toFixed(3)})`; FP.querySelector(".lid").style.transformOrigin = "130px 225px";
+  FP.querySelector("circle").style.opacity = Math.floor((t - t0) * 3) % 2 ? 0.3 : 1;
+  FP.querySelector(".tc").textContent = "00:0" + Math.floor(t);
+  if (vis(FPL, t > M.PHONE - 0.25)) pop(FPL.firstElementChild, t - M.PHONE + 0.25, o, 8);
+});
+
+// ---------------------------------------------------------------- error dialog: totally raw, no edits
+const ER = IF.appendChild($(`<div class="win" style="left:90px;top:160px;width:900px">${WIN("system_alert.exe", "blue", ["#9fd8ff", "#c9b4ff", "#ff9ad5"])}
+  <div class="bd" style="display:flex;gap:26px;align-items:center;padding:22px 30px 26px">
+    <svg width="120" height="110" viewBox="0 0 120 110"><path d="M60 6 L114 102 H6 Z" fill="#ffe27a" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M60 6 L114 102 H6 Z" fill="none" stroke="#ffb300" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="54" y="38" width="12" height="38" rx="6" fill="${INK}"/><circle cx="60" cy="88" r="7" fill="${INK}"/></svg>
+    <div style="flex:1"><div class="raw">${CHR("totally raw", 92)}</div>
+      <div class="ln" style="font-family:Bungee-Regular;font-size:30px;color:${INK};margin-top:6px;white-space:nowrap"></div>
+      <div class="bts" style="display:flex;gap:18px;margin-top:18px">${GP("ok", "#c9efff", "#45a9f5", "font-size:28px;padding:10px 36px 8px")}${GP("edit it?", "#ffc2ec", "#ee4cc6", "font-size:28px;padding:10px 30px 8px")}</div></div></div></div>`));
+sparkles(M.RAW, 8.2, [[110, 160, 26], [980, 520, 30], [520, 140, 16]]);
+UPD.push((t) => {
+  const t0 = M.TOTALLY - 0.08, t1 = 8.25;
+  if (!vis(ER, t > t0 && t < t1 + 0.25)) return;
+  const o = prog(t, t1, 0.22), d = t - M.NOEDITS + 0.04, sh = d > 0 && d < 0.4 ? 16 * Math.exp(-d * 9) * Math.sin(d * 70) : 0;
+  pop(ER, t - t0, o, 3, `translateX(${sh.toFixed(1)}px)`);
+  const raw = ER.querySelector(".raw"), sr = t - M.RAW + 0.04;
+  raw.style.transform = `scale(${(sr > 0 ? 1 + 0.16 * Math.exp(-sr * 8) : 1).toFixed(3)})`;
+  const msg = "error: 0 edits found", n = Math.floor(clamp((t - M.NOEDITS + 0.04) / 0.5) * msg.length);
+  ER.querySelector(".ln").textContent = msg.slice(0, n) + (n < msg.length && t > M.NOEDITS - 0.1 ? "_" : "");
+  ER.querySelector(".bts").style.opacity = clamp((t - M.NOEDITS - 0.5) / 0.2);
+  [...ER.querySelectorAll(".bts .gp")].forEach((b, i) => b.style.transform = `scale(${spring(t - M.NOEDITS - 0.5 - i * 0.12, 0.4, 18).toFixed(3)})`);
+});
+
+// ---------------------------------------------------------------- file transfer: raw_clip.mov -> Claude
+const FT = IF.appendChild($(`<div class="win" style="left:80px;top:160px;width:920px">${WIN("sending to claude...", "lil", ["#ff9ad5", "#ffe27a", "#9dffb0"])}
+  <div class="bd" style="position:relative;height:290px">
+    <div class="abs" style="left:36px;top:30px;text-align:center"><svg width="120" height="100" viewBox="0 0 120 100"><path d="M6 20h40l10 12h58v62H6z" fill="#ffe27a" stroke="#fff" stroke-width="5"/><path d="M6 36h108v58H6z" fill="#ffd24a" stroke="#fff" stroke-width="5"/></svg>
+      <div style="font-family:Bungee-Regular;font-size:18px;color:${INK}">my_videos</div></div>
+    <div class="abs dst" style="left:700px;top:22px;text-align:center"><div style="width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff 0%, #ffe9e0 30%, #ffc2a8 100%);border:5px solid #fff;box-shadow:0 8px 20px rgba(217,119,87,.4);display:flex;align-items:center;justify-content:center">${CLAUDE(78)}</div>
+      <div style="font-family:Bungee-Regular;font-size:20px;color:${INK};margin-top:6px">claude</div></div>
+    <svg class="abs" style="left:0;top:0" width="860" height="290"><path d="M270 90 Q 520 -40 740 90" fill="none" stroke="#ff9be3" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/></svg>
+    <div class="abs file" style="left:0;top:0;width:110px;text-align:center"><svg width="86" height="104" viewBox="0 0 86 104"><path d="M4 4h54l24 24v72H4z" fill="#fff" stroke="${PK}" stroke-width="5" stroke-linejoin="round"/><path d="M58 4v24h24" fill="#ffd6f2" stroke="${PK}" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="18" y="44" width="50" height="38" rx="8" fill="${PK}"/><path d="M36 54l14 9-14 9z" fill="#fff"/></svg>
+      <div style="font-family:Bungee-Regular;font-size:16px;color:${INK};white-space:nowrap;margin-left:-20px;width:150px">raw_clip.mov</div></div>
+    <svg class="abs cur" width="40" height="52" viewBox="0 0 20 26" style="left:0;top:0;image-rendering:pixelated"><path d="M1 1v20l5-5 4 9 4-2-4-8h7z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <div class="abs" style="left:36px;right:36px;bottom:20px;display:flex;align-items:center;gap:14px"><div class="bar" style="flex:1"><i></i></div>
+      <span class="st" style="font-family:Bungee-Regular;font-size:22px;color:${INK};width:150px;white-space:nowrap"></span></div></div></div>`));
+UPD.push((t) => {
+  const t0 = 8.4, t1 = 11.55;
+  if (!vis(FT, t > t0 && t < t1 + 0.25)) return;
+  pop(FT, t - t0, prog(t, t1, 0.22), -3);
+  const dp = ioCubic(clamp((t - M.HAND + 0.25) / 0.9));   // drag along an arc from folder to Claude
+  const fx_ = lerp(210, 712, dp), fy_ = 40 - Math.sin(dp * Math.PI) * 60;
+  const file = FT.querySelector(".file"); file.style.left = fx_.toFixed(1) + "px"; file.style.top = fy_.toFixed(1) + "px";
+  file.style.transform = `rotate(${(Math.sin(dp * Math.PI) * -10).toFixed(1)}deg) scale(${(dp > 0.98 ? 1 - 0.6 * clamp((t - M.HAND - 0.65) / 0.25) : 1).toFixed(3)})`;
+  file.style.opacity = dp > 0.98 ? (1 - clamp((t - M.HAND - 0.65) / 0.25)).toFixed(3) : 1;
+  const cur = FT.querySelector(".cur"); cur.style.left = (fx_ + 64).toFixed(1) + "px"; cur.style.top = (fy_ + 64).toFixed(1) + "px";
+  cur.style.opacity = t > M.HAND - 0.5 && t < M.HAND + 0.9 ? 1 : 0;
+  const dst = FT.querySelector(".dst"), sd = t - M.CLAUDE + 0.05;
+  dst.style.transform = `scale(${(sd > 0 ? 1 + 0.18 * Math.exp(-sd * 6) * Math.cos(sd * 18) : 1).toFixed(3)})`;
+  const bp = clamp((t - M.CLAUDE) / 1.3);
+  FT.querySelector(".bar i").style.width = (100 * oCubic(bp)).toFixed(1) + "%"; FT.querySelector(".bar i").style.backgroundPosition = `${(t * 60) % 51}px 0`;
+  FT.querySelector(".st").textContent = bp >= 1 ? "done! ✓" : t > M.CLAUDE ? Math.round(100 * oCubic(bp)) + "%" : "drag + drop";
+});
+sparkles(M.CLAUDE, 11.5, [[860, 170, 28], [990, 420, 22], [700, 460, 18]]);
+
+// ---------------------------------------------------------------- instant messenger: describe the edit
+const IM = IF.appendChild($(`<div class="win" style="left:80px;top:160px;width:920px">${WIN("IM with claude ✦", "", ["#ffe27a", "#9dffb0", "#9fd8ff"])}
+  <div class="bd" style="padding:18px 24px 22px">
+    <div class="log" style="height:150px;border-radius:16px;background:#fff;border:3px solid #ecdcff;padding:14px 18px;font-family:Poppins-Bold;font-size:28px;line-height:1.35;overflow:hidden">
+      <div><span style="color:#d97757">claude:</span> <span style="color:${INK}">what vibe do u want? ✧</span></div><div class="me" style="opacity:0"><span style="color:${PK}">me:</span> <span class="mt" style="color:${INK}"></span></div>
+      <div class="dots" style="opacity:0;color:#d97757">claude is typing<span class="dd"></span></div></div>
+    <div style="display:flex;gap:16px;margin-top:16px;align-items:center"><div style="flex:1;height:78px;border-radius:20px;background:#fff;border:3px solid #ffb6ec;display:flex;align-items:center;padding:0 20px;font-family:Poppins-Bold;font-size:30px;color:${INK};white-space:nowrap;overflow:hidden" class="ty"></div>
+      <div class="send">${GP("send", "#ffc2ec", "#ee4cc6", "font-size:28px;padding:16px 30px 14px")}</div></div></div></div>`));
+const MSG = "make it sparkly + cute pls ♡";
+UPD.push((t) => {
+  const t0 = 11.6, t1 = 13.62;
+  if (!vis(IM, t > t0 && t < t1 + 0.2)) return;
+  pop(IM, t - t0, prog(t, t1, 0.18), 2);
+  const ts = t - M.DESCRIBE + 0.05, n = Math.floor(clamp(ts / 1.1) * MSG.length), sent = t > M.WANT - 0.02;
+  IM.querySelector(".ty").textContent = sent ? "" : ts < 0 ? "" : MSG.slice(0, n) + (Math.floor(t * 3) % 2 ? "" : "|");
+  IM.querySelector(".me").style.opacity = sent ? 1 : 0; IM.querySelector(".mt").textContent = MSG;
+  IM.querySelector(".dots").style.opacity = t > M.WANT + 0.2 ? 1 : 0; IM.querySelector(".dd").textContent = ".".repeat(1 + Math.floor(t * 4) % 3);
+  const sb = t - M.WANT + 0.02; IM.querySelector(".send").style.transform = `scale(${(sb > 0 ? 1 - 0.15 * Math.exp(-sb * 10) : 1).toFixed(3)})`;
+});
+
+// ---------------------------------------------------------------- glossy pill buttons: captions, b-rolls, zooms, music, color -> "i just type it"
+const PL = [["captions", "CAPS", "#ff9be3", "#ff3fcf"], ["b-rolls", "BROLL", "#c9efff", "#45a9f5"], ["zooms", "ZOOMS", "#e6dbff", "#9373f5"],
+            ["music", "MUSIC", "#fff0a8", "#ffb300"], ["color", "COLOR", "#c8ffd8", "#2fcf7a"]];
+const PPOS = [[90, 170], [560, 170], [90, 300], [430, 300], [740, 300]];
+const PILLS = PL.map(([w, m, c1, c2], i) => IF.appendChild($(`<div class="abs" style="left:${PPOS[i][0]}px;top:${PPOS[i][1]}px">${GP(`${STAR(30)}${w}`, c1, c2, "font-size:46px;padding:20px 40px 16px")}</div>`)));
+const TYPE = IF.appendChild($(`<div class="abs" style="left:0;top:220px;width:1080px;text-align:center">${CHR("i just type it", 120)}<span class="cu" style="display:inline-block;width:12px;height:120px;background:${PK};border:3px solid #fff;border-radius:6px;vertical-align:-14px;margin-left:10px"></span></div>`));
+sparkles(M.CAPS, 17.4, [[70, 160, 24], [1010, 170, 28], [1000, 420, 22], [60, 450, 20]]);
+butterfly(M.MUSIC, 18.2, 980, 560, -1, PK, BL);
+UPD.push((t) => {
+  const tT = M.TYPE - 0.32;
+  PILLS.forEach((p, i) => { const ts = M[PL[i][1]] - 0.08;
+    if (!vis(p, t > ts && t < tT + 0.25)) return;
+    pop(p, t - ts, prog(t, tT + i * 0.02, 0.2), i % 2 ? 8 : -8, `translateY(${(5 * Math.sin(t * 3 + i)).toFixed(1)}px)`); });
+  if (!vis(TYPE, t > tT && t < CUTT[1] - 0.05)) return;
+  pop(TYPE.firstElementChild, t - tT, prog(t, CUTT[1] - 0.25, 0.2), -4);
+  TYPE.querySelector(".cu").style.opacity = Math.floor(t * 3) % 2 ? 0 : 1;
+});
+
+// ---------------------------------------------------------------- VIBE EDITOR + plugin pill
+const VE = IF.appendChild($(`<div class="abs" style="left:0;top:170px;width:1080px;text-align:center">
+  <div class="sm">${GP("it's called", "#c9b4ff", "#9373f5", "font-size:34px;padding:12px 30px 10px")}</div>
+  <div class="t" style="margin-top:6px">${CHR("Vibe Editor", 146)}</div>
+  <div class="pl" style="margin-top:4px">${GP(`a plugin for Claude ${CLAUDE(40)}`, "#ffc2ec", "#ee4cc6", "font-size:38px")}</div></div>`));
+sparkles(M.VE - 0.05, 22.1, [[90, 230, 40], [1000, 210, 34], [980, 470, 26], [110, 520, 30], [540, 150, 20], [760, 600, 18]]);
+butterfly(M.VE + 0.2, 22.2, 140, 640, 1, LIL, PK);
+butterfly(M.VE + 0.8, 22.2, 950, 660, -1, BL, LIL);
+UPD.push((t) => {
+  const t0 = M.CALLED - 0.1, t1 = 22.12;
+  if (!vis(VE, t > t0 && t < t1 + 0.25)) return;
+  const o = prog(t, t1, 0.22);
+  pop(VE.querySelector(".sm"), t - t0, o, -8);
+  const a = pop(VE.querySelector(".t"), t - M.VE + 0.06, o, -6);
+  VE.querySelector(".t .f").style.backgroundPosition = `0 ${(Math.sin(t * 2) * 20).toFixed(1)}px`;
+  vis(VE.querySelector(".pl"), t > M.PLUGIN - 0.1); pop(VE.querySelector(".pl"), t - M.PLUGIN + 0.1, o, 6);
+});
+
+// ---------------------------------------------------------------- before.exe: this is the before, stick around for the after
+const BA = IF.appendChild($(`<div class="win" style="left:80px;top:160px;width:920px">${WIN("before_vs_after.exe", "blue", ["#ff9ad5", "#ffe27a", "#9dffb0"])}
+  <div class="bd" style="padding:18px 30px 24px"><div style="display:flex;align-items:center;justify-content:space-between">
+    <div class="bf2">${CHR("before", 110)}</div><div style="font-family:Bungee-Regular;font-size:26px;color:#a35fd6;text-align:right;line-height:1.25">no edits<br>no sparkle</div></div>
+    <div style="display:flex;align-items:center;gap:14px;margin-top:14px"><span style="font-family:Bungee-Regular;font-size:21px;color:${INK};white-space:nowrap">loading the after</span>
+      <div class="bar" style="flex:1"><i></i></div><span class="pc" style="font-family:Bungee-Regular;font-size:21px;color:${INK};width:70px">0%</span></div></div></div>`));
+const AFT = IF.appendChild($(`<div class="abs" style="left:0;top:470px;width:1080px;text-align:center">${GP("after ▸", "#ff9be3", "#ff3fcf", "font-size:44px")}</div>`));
+UPD.push((t) => {
+  const t0 = 22.3, t1 = tEnd - 0.05;
+  vis(AFT, false);
+  if (!vis(BA, t > t0 && t < t1 + 0.25)) return;
+  const o = prog(t, t1, 0.22);
+  pop(BA, t - t0, o, -3);
+  const p = clamp((t - M.STICK + 0.1) / (M.AFTER - M.STICK + 0.1));
+  BA.querySelector(".bar i").style.width = (4 + 96 * ioCubic(p)).toFixed(1) + "%"; BA.querySelector(".bar i").style.backgroundPosition = `${(t * 60) % 51}px 0`;
+  BA.querySelector(".pc").textContent = Math.round(4 + 96 * ioCubic(p)) + "%";
+  if (vis(AFT, t > M.AFTER - 0.05)) pop(AFT.firstElementChild, t - M.AFTER + 0.05, o, 10, `translateX(${(14 * Math.sin(t * 8)).toFixed(1)}px)`);
+});
+sparkles(M.AFTER, tEnd, [[300, 600, 26], [790, 590, 30]]);
+
+// ---------------------------------------------------------------- end card: iridescent desktop
+const END = TOP.appendChild($(`<div class="end"><div class="abs bg" style="inset:-900px;background:conic-gradient(from 0deg at 50% 50%, #ffd6f2, #e6dbff, #c9efff, #fff0f9, #ffd6f2)"></div>
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(255,255,255,.65), rgba(255,255,255,0))"></div>
+  <div class="abs w1" style="left:0;top:560px;width:1080px;text-align:center"><div style="display:inline-block">${CHR("Vibe", 210)}</div></div>
+  <div class="abs w2" style="left:0;top:780px;width:1080px;text-align:center"><div style="display:inline-block">${CHR("Editor", 210)}</div></div>
+  <div class="abs pl" style="left:0;top:1060px;width:1080px;text-align:center">${GP(`a plugin for Claude ${CLAUDE(44)}`, "#ff9be3", "#ff3fcf", "font-size:44px;padding:20px 44px 16px")}</div>
+  <div class="abs tg" style="left:0;top:1210px;width:1080px;text-align:center;font-family:Bungee-Regular;font-size:34px;color:#8a3cff;letter-spacing:2px">edit by chatting ✦</div></div>`));
+const ENDSP = [[150, 520, 44], [930, 560, 36], [960, 980, 30], [120, 1000, 40], [540, 470, 22], [300, 1330, 26], [800, 1320, 30]];
+butterfly(tEnd + 0.4, T + 0.5, 160, 1450, 1, PK, LIL);
+butterfly(tEnd + 0.7, T + 0.5, 930, 1420, -1, BL, PK);
+UPD.push((t) => {
+  if (!vis(END, t > tEnd)) return;
+  const s = t - tEnd;
+  END.style.clipPath = `circle(${(1300 * oCubic(clamp(s / 0.55))).toFixed(1)}px at 540px 900px)`;
+  END.querySelector(".bg").style.transform = `rotate(${(t * 25).toFixed(1)}deg)`;
+  pop(END.querySelector(".w1 > div"), s - 0.25, 0, -8); pop(END.querySelector(".w2 > div"), s - 0.4, 0, 8);
+  pop(END.querySelector(".pl .gp"), s - 0.7, 0, -5); pop(END.querySelector(".tg"), s - 0.95, 0, 0);
+  ENDSP.forEach(([x, y, r], i) => { const a = clamp((s - 0.4 - i * 0.07) / 0.2), tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 3.4 + i * 1.3));
+    spark(x, y, r * tw * a, a, i % 2 ? "#ff7fd8" : "#a774ff", t + i); });
+});
+// canvas sparkles in front of the end card need to be drawn above it: move cf drawing onto a TOP canvas for the end
+const ECV = TOP.appendChild($(`<canvas class="abs" width="1080" height="1920" style="left:0;top:0"></canvas>`)).getContext("2d");
+UPD.push((t) => { ECV.clearRect(0, 0, 1080, 1920); if (t > tEnd) ECV.drawImage(cf.canvas, 0, 0); });
+</script>
+</body></html>
