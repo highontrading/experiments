@@ -281,17 +281,81 @@ class Static:
             rgb = rgb + rr[..., None] * np.array(b["col"], np.float32) * b.get("gain", 0.5) * near[..., None]
         return np.concatenate([rgb, rgba[..., 3:]], 2)
 
-    def frame(self, dyn, flicker=1.0, story_shift=(0, 0), story_gain=1.0, extra_shadow=None):
-        """dyn: {name: RGBA} for the 'dyn' slots. flicker scales the key (±4%)."""
+    # ------------------------------------------------------------------ fast per-frame path
+    def prepare(self, adds=None):
+        """precompute the shadow-free plate and the light that a cast shadow removes, plus the static add layer
+        (emissive, glows, motes). adds: list of (2x RGB arrays) added on top at the end."""
         r = self.rig
-        k = r.key
-        casters = [dyn[n][..., 3] for n, kd in self.order if kd == "dyn" and n in dyn and n in r.shadow.get("casters", [n])]
+        g = self.glass_b[..., None]
+        keep = (1 - g) * (1 - self.haze_a)
+        base = self.bg_amb + self.bg_key + self.bg_rest
+        base = base * (1 - g) + self.outside * g
+        base = base * (1 - self.haze_a) + r.haze_col * self.haze_a
+        if self.shafts is not None:
+            base = base + np.array([0.30, 0.42, 0.52], np.float32) * (self.shafts * 0.55)[..., None]
+        if r.beam is not None:
+            base = base + np.array(r.beam["col"], np.float32) * (r.beam["mask"] * r.beam.get("gain", 0.2))[..., None]
+        Kp = self.bg_key * keep
+        Ap = self.bg_amb * keep * r.shadow["amb"]
+        # static layers drawn before the first dynamic layer are folded into the plate (they also block bg shadows)
+        first_dyn = next(i for i, (n, k) in enumerate(self.order) if k == "dyn")
+        block = np.zeros((HH, WW, 1), np.float32)
+        for name, kind in self.order[1:first_dyn]:
+            if name in self.lit:
+                base = over(base, self.lit[name])
+                a = self.ras[name][..., 3:4]
+                block = block + a * (1 - block)
+        Kp = Kp * (1 - block)
+        Ap = Ap * (1 - block)
+        # the static shadows (set pieces + story) stay baked in except the story, which may move
+        base = base - self.static_sh[..., None] * (Ap + r.shadow["strength"] * Kp)
+        self.base = base.astype(np.float32)
+        self.Kp = Kp.astype(np.float32)
+        self.Ap = Ap.astype(np.float32)
+        self.first_dyn = first_dyn
+        add = np.zeros((HH, WW, 3), np.float32)
+        add += np.array([1.0, 0.82, 0.55], np.float32) * (self.motes_img * 0.9)[..., None]
+        for name, kind in self.order:
+            if kind == "emissive" and name in self.ras:
+                m = self.ras[name]
+                add += m[..., :3] * m[..., 3:]
+        for x in adds or []:
+            add += x
+        self.add = add
+        # static layers after the first dyn: premultiplied with bbox, items carry their contact shadow
+        self.post = []
+        for name, kind in self.order[first_dyn:]:
+            if kind in ("mid", "front", "fixture") and name in self.lit:
+                self.post.append((name, "over", _bbox_layer(self.lit[name])))
+            elif kind == "items" and name in self.lit:
+                ia = self.ras[name][..., 3]
+                kx, ky = r.shadow.get("contact", (5, 14))
+                cs = ndi.shift(gblur(ia[::2, ::2], 3), (ky, kx), order=1)
+                cs = up2(cs, ia.shape) * (1 - ia) * 0.55
+                lit = self.lit[name].copy()
+                # contact shadow as a dark translucent layer under the items
+                a = lit[..., 3]
+                rgb = lit[..., :3] * a[..., None]
+                alpha = a + cs * (1 - a)
+                rgb_p = rgb  # shadow is black: contributes no colour
+                out = np.concatenate([rgb_p / np.maximum(alpha, 1e-4)[..., None], alpha[..., None]], 2)
+                self.post.append((name, "over", _bbox_layer(out)))
+            elif kind == "dyn":
+                self.post.append((name, "dyn", None))
+
+    def frame(self, dyn, flicker=1.0, story_shift=(0, 0), story_gain=1.0, extra_shadow=None, extra_add=None):
+        """dyn: {name: RGBA 2x}. flicker scales the key light (±4%)."""
+        if not hasattr(self, "base"):
+            self.prepare()
+        r = self.rig
+        kp = np.array(r.key["pos"]) * SS
         sh = np.zeros((HH, WW), np.float32)
-        kp = np.array(k["pos"]) * SS
-        for a in casters:
-            sh = np.maximum(sh, project(a, kp, r.shadow["scale"]))
-        sh = gblur(sh, 2.0) * (1 - self.glass_b)
-        sh = np.maximum(sh, self.static_sh)
+        for n, kd in self.order:
+            if kd == "dyn" and n in dyn and n in r.shadow.get("casters", [n]):
+                sh = np.maximum(sh, project_bbox(dyn[n][..., 3], kp, r.shadow["scale"]))
+        if sh.any():
+            sh = gblur(sh[::2, ::2], 1.0)
+            sh = up2(sh, (HH, WW)) * (1 - self.glass_b)
         if self.story is not None:
             st = self.story
             if story_shift != (0, 0):
@@ -300,51 +364,103 @@ class Static:
         if extra_shadow is not None:
             sh = np.maximum(sh, extra_shadow)
         S = r.shadow["strength"]
-        img = (self.bg_amb * (1 - r.shadow["amb"] * sh[..., None]) + self.bg_key * flicker * (1 - S * sh[..., None])
-               + self.bg_rest)
-        g = self.glass_b[..., None]
-        img = img * (1 - g) + self.outside * g
-        img = img * (1 - self.haze_a) + r.haze_col * self.haze_a
-        if self.shafts is not None:
-            img = img + np.array([0.30, 0.42, 0.52], np.float32) * (self.shafts * 0.55)[..., None]
-        if r.beam is not None:
-            img = img + np.array(r.beam["col"], np.float32) * (r.beam["mask"] * r.beam.get("gain", 0.2))[..., None]
-        for name, kind in self.order:
-            if kind == "bg":
+        img = self.base + (flicker - 1.0) * self.Kp - sh[..., None] * (self.Ap + (S * flicker) * self.Kp)
+        for name, how, lay in self.post:
+            if how == "over":
+                _over_bbox(img, lay)
                 continue
-            if kind == "dyn":
-                if name not in dyn:
-                    continue
-                lay = dyn[name]
-                a = lay[..., 3]
-                # occlusion halo on what is behind, then the lit layer
-                ao = gblur(a[::2, ::2], 9 * SS)
-                ao = up2(ao, a.shape) * (1 - a)
-                img = img * (1 - r.shadow.get("halo", 0.30) * ao[..., None])
-                drop = r.shadow.get("drop", {}).get(name)
-                if drop:      # soft offset shadow of this layer onto what is under it (hands onto the set)
-                    dx, dy, amt, bl = drop
-                    hs = ndi.shift(gblur(a[::2, ::2], bl), (dy, dx), order=1)
-                    hs = up2(hs, a.shape) * (1 - a)
-                    img = img * (1 - amt * hs[..., None])
-                lit = self.light_layer(lay, name)
-                lit[..., :3] *= flicker * 0.5 + 0.5
-                img = over(img, lit)
-            elif kind == "items" and name in self.lit:
-                ia = self.ras[name][..., 3]
-                kx, ky = r.shadow.get("contact", (5, 14))
-                cs = ndi.shift(gblur(ia[::2, ::2], 3), (ky, kx), order=1)
-                cs = up2(cs, ia.shape) * (1 - ia)
-                img = img * (1 - 0.55 * cs[..., None])
-                img = over(img, self.lit[name])
-            elif kind == "emissive":
-                if name in self.ras:
-                    m = self.ras[name]
-                    img = img + m[..., :3] * m[..., 3:] * flicker
-            elif name in self.lit:
-                img = over(img, self.lit[name])
-        img = img + np.array([1.0, 0.82, 0.55], np.float32) * (self.motes_img * 0.9)[..., None]
+            if name not in dyn:
+                continue
+            L = dyn[name]
+            y0, y1, x0, x1 = _bbox(L[..., 3], 40 * SS)
+            if y1 <= y0:
+                continue
+            sub = L[y0:y1, x0:x1]
+            a = sub[..., 3]
+            ao = gblur(a[::2, ::2], 9)
+            ao = up2(ao, a.shape) * (1 - a)
+            img[y0:y1, x0:x1] *= (1 - r.shadow.get("halo", 0.30) * ao[..., None])
+            drop = r.shadow.get("drop", {}).get(name)
+            if drop:
+                dx, dy, amt, bl = drop
+                hs = ndi.shift(gblur(a[::2, ::2], bl), (dy, dx), order=1)
+                hs = up2(hs, a.shape) * (1 - a)
+                img[y0:y1, x0:x1] *= (1 - amt * hs[..., None])
+            lit = self.light_layer_box(sub, name, (y0, y1, x0, x1), flicker)
+            al = lit[..., 3:4]
+            img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - al) + lit[..., :3] * al
+        img += self.add
+        if extra_add is not None:
+            img += extra_add
         return np.clip(img, 0, 1.6)
+
+    def light_layer_box(self, rgba, name, box_, flicker=1.0):
+        y0, y1, x0, x1 = box_
+        cfg = self.rig.layer_gain.get(name, {})
+        key = self.key[y0:y1, x0:x1, None]
+        rgb = rgba[..., :3] * (self.amb * cfg.get("amb", 1.0) + self.keyc * key * cfg.get("key", 1.0) * flicker
+                               + self.spill[y0:y1, x0:x1] * cfg.get("cool", 0.9)
+                               + self.accent[y0:y1, x0:x1] * cfg.get("accent", 0.6))
+        a = rgba[..., 3]
+        for (dirv, width, col, amt) in self.rig.rims.get(name, []):
+            rr = rim(a, dirv, width * SS)
+            rgb = rgb + rr[..., None] * np.array(col, np.float32) * amt
+        b = self.rig.bounce
+        if b and name in b.get("layers", []):
+            rr = rim(a, (0.0, 1.0), -7 * SS, blur=3 * SS)
+            yy = self.yy[y0:y1, x0:x1]
+            near = np.clip(1 - (b["y"] * SS - yy) / (b.get("reach", 520) * SS), 0, 1)
+            rgb = rgb + rr[..., None] * np.array(b["col"], np.float32) * b.get("gain", 0.5) * near[..., None]
+        return np.concatenate([rgb, rgba[..., 3:]], 2)
+
+
+def _bbox(a, margin=0):
+    ys = np.where(a.max(1) > 0.002)[0]
+    xs = np.where(a.max(0) > 0.002)[0]
+    if len(ys) == 0:
+        return 0, 0, 0, 0
+    h, w = a.shape
+    return (max(0, ys[0] - margin), min(h, ys[-1] + 1 + margin), max(0, xs[0] - margin), min(w, xs[-1] + 1 + margin))
+
+
+def _bbox_layer(rgba):
+    y0, y1, x0, x1 = _bbox(rgba[..., 3], 2)
+    return (y0, y1, x0, x1, np.ascontiguousarray(rgba[y0:y1, x0:x1]))
+
+
+def _over_bbox(img, lay):
+    y0, y1, x0, x1, sub = lay
+    if y1 <= y0:
+        return
+    a = sub[..., 3:4]
+    img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - a) + sub[..., :3] * a
+
+
+def project_bbox(alpha, origin, s, f=3):
+    """cast shadow (scale about the light) computed only inside the projected bounding box, at 1/f resolution"""
+    y0, y1, x0, x1 = _bbox(alpha, 0)
+    out = np.zeros(alpha.shape, np.float32)
+    if y1 <= y0:
+        return out
+    ox, oy = origin
+    # projected box
+    X = np.array([x0, x1]) - ox
+    Y = np.array([y0, y1]) - oy
+    px0, px1 = sorted(ox + X * s)
+    py0, py1 = sorted(oy + Y * s)
+    H_, W_ = alpha.shape
+    px0, px1 = int(max(0, px0)), int(min(W_, px1 + 1))
+    py0, py1 = int(max(0, py0)), int(min(H_, py1 + 1))
+    if px1 <= px0 or py1 <= py0:
+        return out
+    a = alpha[::f, ::f]
+    yy, xx = np.mgrid[py0:py1:f, px0:px1:f].astype(np.float32)
+    sx = (ox + (xx - ox) / s) / f
+    sy = (oy + (yy - oy) / s) / f
+    sm = ndi.map_coordinates(a, [sy, sx], order=1, mode="constant", cval=0.0)
+    big = up2(sm, (py1 - py0, px1 - px0))
+    out[py0:py1, px0:px1] = big
+    return out
 
 
 def glow(img, pos, col, core=9.0, mid=60.0, far=220.0, gains=(1.2, 0.22, 0.05), mask=None):

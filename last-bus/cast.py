@@ -243,6 +243,9 @@ SLEEVE = {"kishan": (KHAKI, "short"), "tukaram": (KHAKI, "short"), "pinu": ("#DC
 ARM_LEN = {"kishan": (300, 270), "tukaram": (290, 260), "pinu": (250, 220)}
 
 
+HEAD_SCALE = {"kishan": 1.14, "tukaram": 1.12, "pinu": 1.12}
+
+
 def figure(name, ex, x, y, s=1.0, facing=-1, L=(-0.5, -0.6), pose=None, torso_rot=0.0, head_rot=0.0, head_off=(0, 0)):
     """Returns dict(char=svg, hands=svg, far=svg (far arm, behind the torso), anchors) for one character.
     pose: {"arm_n": dict(t=(lx, ly), bend=1, hand="grip", view="back", prop=None, ang=None),
@@ -252,7 +255,7 @@ def figure(name, ex, x, y, s=1.0, facing=-1, L=(-0.5, -0.6), pose=None, torso_ro
     L = np.asarray(L, float)
     L = L / (np.linalg.norm(L) + 1e-9)
     rig = Rig(x, y, s, facing, torso_rot)
-    hrig = Rig(*rig.p(head_off), s, facing, torso_rot + head_rot)
+    hrig = Rig(*rig.p(head_off), s * HEAD_SCALE.get(name, 1.1), facing, torso_rot + head_rot)
     e = expr(ex) if isinstance(ex, str) else ex
     sd = spec["seed"]
     out = {"far": "", "char": "", "hands": "", "anchors": {}}
