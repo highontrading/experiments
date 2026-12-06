@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 400; src: url(../v2/fonts/fraunces-latin-400-italic.woff2); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 500; src: url(../v2/fonts/fraunces-latin-500-italic.woff2); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 300; src: url(../v2/fonts/fraunces-latin-300-italic.woff2); }
+:root { --sans: "Inter Display", "Inter", sans-serif; --mono: "JetBrains Mono", monospace; --serif: "Fraunces", serif;
+  --or: #E07A4F; --y: #F5C842; --g: #3FCB6B; --b: #74B4FF; --p: #9D8CFF; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: #05070b; }
+#bg { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; background: url(../v5build/bg.jpg) center/cover; transform-origin: 50% 40%; }
+#world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.abs { position: absolute; }
+
+/* hater comment */
+#comment { left: 160px; top: 150px; width: 760px; height: 128px; border-radius: 20px; padding: 22px 30px 0 92px;
+  background: linear-gradient(180deg, rgba(30,34,44,.72), rgba(14,16,22,.78)); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22), 0 20px 50px rgba(0,0,0,.5);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+#comment .av { position: absolute; left: 24px; top: 26px; width: 50px; height: 50px; border-radius: 50%; background: #8d929c; overflow: hidden; }
+#comment .av::before { content: ""; position: absolute; left: 16px; top: 9px; width: 18px; height: 18px; border-radius: 50%; background: #e7e9ee; }
+#comment .av::after { content: ""; position: absolute; left: 7px; top: 31px; width: 36px; height: 30px; border-radius: 18px 18px 0 0; background: #e7e9ee; }
+#comment .n { font: 700 20px/1 var(--sans); color: #fff; } #comment .n span { font-weight: 400; color: rgba(255,255,255,.55); }
+#comment .tx { margin-top: 9px; font: 500 30px/1.1 var(--sans); color: #fff; letter-spacing: -.3px; }
+#comment .rp { margin-top: 9px; font: 600 18px/1 var(--sans); color: rgba(255,255,255,.5); }
+#comment svg { position: absolute; right: 26px; top: 38px; }
+
+/* studio window */
+#studio { left: 40px; top: 320px; width: 1000px; height: 1420px; border-radius: 22px; background: #0B0C10;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.09), 0 40px 90px rgba(0,0,0,.7); overflow: hidden; }
+.bar { left: 0; top: 0; width: 1000px; height: 52px; display: flex; align-items: center; padding: 0 20px; gap: 22px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.bar .lg { display: flex; align-items: center; gap: 9px; font: 700 21px/1 var(--sans); color: #fff; }
+.bar .lg span { font-weight: 400; color: rgba(255,255,255,.5); }
+.bar .mn { font: 500 16px/1 var(--sans); color: rgba(255,255,255,.72); }
+.bar .fn { position: absolute; left: 0; right: 0; text-align: center; font: 600 17px/1 var(--sans); color: #fff; pointer-events: none; }
+.bar .st { position: absolute; right: 16px; top: 11px; height: 30px; padding: 0 14px; border-radius: 8px; display: flex; align-items: center; gap: 7px;
+  font: 600 15px/1 var(--sans); color: var(--or); background: rgba(224,122,79,.12); box-shadow: inset 0 0 0 1px rgba(224,122,79,.55); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+.panel { position: absolute; background: #111318; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); overflow: hidden; }
+.ph { position: absolute; left: 16px; right: 16px; top: 14px; display: flex; justify-content: space-between; align-items: center; font: 600 15px/1 var(--sans); letter-spacing: .06em; color: rgba(255,255,255,.85); }
+.ph .r { font: 400 14px/1 var(--mono); letter-spacing: 0; color: rgba(255,255,255,.4); }
+.lrow { position: absolute; left: 16px; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.lrow .tm { font: 400 14px/1 var(--mono); color: rgba(255,255,255,.4); width: 34px; }
+.chip { height: 20px; min-width: 50px; padding: 0 8px; border-radius: 5px; font: 600 13px/20px var(--mono); color: #0b0c10; text-align: center; }
+.lrow .lt { font: 400 16.5px/1 var(--sans); color: rgba(255,255,255,.86); }
+.mon { position: absolute; overflow: hidden; background: #000; }
+.tag { position: absolute; left: 10px; top: 10px; height: 22px; padding: 0 8px; border-radius: 5px; font: 700 13px/22px var(--sans); letter-spacing: .08em; color: #fff; }
+
+/* timeline */
+.tc { position: absolute; font: 700 31px/1 var(--mono); color: var(--y); letter-spacing: 1px; }
+.tcs { position: absolute; font: 400 15px/1 var(--mono); color: rgba(255,255,255,.5); white-space: nowrap; }
+.tlab { position: absolute; left: 28px; font: 600 14px/1 var(--sans); letter-spacing: .05em; color: rgba(255,255,255,.55); }
+.clip { position: absolute; height: 28px; border-radius: 6px; overflow: hidden; white-space: nowrap; transform-origin: 0 50%;
+  font: 700 14px/28px var(--sans); letter-spacing: .02em; padding-left: 9px; color: #0b0c10; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), 0 2px 6px rgba(0,0,0,.35); }
+.cur { position: absolute; left: 0; top: 0; pointer-events: none; }
+.cur .lb { position: absolute; left: 14px; top: 20px; height: 20px; padding: 0 7px; border-radius: 5px; font: 600 12.5px/20px var(--sans); color: #0b0c10; white-space: nowrap; }
+.diam { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--b); transform: rotate(45deg); border-radius: 2px; box-shadow: 0 0 8px rgba(116,180,255,.6); }
+
+/* inner (program) composition, 1080x1920 units */
+#inner { position: absolute; left: 480px; top: 109px; width: 1080px; height: 1920px; transform: scale(.4166667); transform-origin: 0 0; overflow: hidden; border-radius: 22px; background: #000; }
+.il { position: absolute; inset: 0; }
+.il img.v { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+#icut { position: absolute; left: 0; top: 0; width: 540px; height: 960px; transform-origin: 0 0; display: none; }
+canvas.fx { position: absolute; left: 0; top: 0; }
+.lgl { position: absolute; background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.55)); -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 0 0 1.5px rgba(255,255,255,.6), 0 24px 60px rgba(0,0,0,.28); }
+.dgl { position: absolute; background: linear-gradient(180deg, rgba(34,36,44,.72), rgba(16,17,22,.78)); -webkit-backdrop-filter: blur(28px) saturate(150%); backdrop-filter: blur(28px) saturate(150%);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.22), inset 0 0 0 1.5px rgba(255,255,255,.12), 0 24px 60px rgba(0,0,0,.35); }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.blue { background: linear-gradient(180deg, #F4FAFF 0%, #B9DCFF 38%, #6FAEFF 70%, #2F6FE0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ltr { display: inline-block; }
+.rl { position: absolute; left: 0; top: 0; white-space: pre; transform-origin: 50% 60%; font: italic 400 80px/1 var(--serif); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="world">
+    <div id="comment" class="abs"><div class="av"></div><div class="n">reel.critic <span>· 2h</span></div><div class="tx">AI can't edit a talking-head reel.</div><div class="rp">Reply</div>
+      <svg width="30" height="28" viewBox="0 0 24 22" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 20s-8-5.1-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 5.9-8 11-8 11z"/></svg></div>
+    <div id="studio" class="abs">
+      <div class="bar abs"><div class="lg"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 0C12.9 6.6 17.4 11.1 24 12 17.4 12.9 12.9 17.4 12 24 11.1 17.4 6.6 12.9 0 12 6.6 11.1 11.1 6.6 12 0Z" fill="#E07A4F"/></svg>vibe editor <span>studio</span></div>
+        <div class="mn">File</div><div class="mn">Edit</div><div class="mn">Clip</div><div class="mn">Text</div><div class="mn">Agents</div>
+        <div class="fn">dubai_marina_raw</div><div class="st" id="state"><span class="dot"></span><span id="statet">Claude editing</span></div></div>
+      <div class="panel" id="logp" style="left:12px;top:62px;width:398px;height:408px">
+        <div class="ph"><span style="display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 0C12.9 6.6 17.4 11.1 24 12 17.4 12.9 12.9 17.4 12 24 11.1 17.4 6.6 12.9 0 12 6.6 11.1 11.1 6.6 12 0Z" fill="#E07A4F"/></svg>CLAUDE · OPUS 5.5</span>
+          <span id="work" style="font:500 14px/1 var(--sans);letter-spacing:0;color:var(--or)"></span></div>
+        <div id="logrows"></div></div>
+      <div class="panel" style="left:12px;top:482px;width:398px;height:463px">
+        <div class="ph"><span>SOURCE</span><span class="r">raw.mp4</span></div>
+        <div class="mon" style="left:92px;top:47px;width:214px;height:381px;border-radius:6px"><img id="src" style="width:214px;height:381px;object-fit:cover;filter:grayscale(1) contrast(1.06)">
+          <div class="tag" style="background:rgba(30,30,30,.85)">BEFORE</div></div></div>
+      <div class="panel" style="left:420px;top:62px;width:570px;height:883px">
+        <div class="ph"><span style="display:flex;align-items:center;gap:8px">PROGRAM <span style="color:#FF5548;display:flex;align-items:center;gap:5px"><span class="dot"></span>LIVE</span></span><span class="r" id="ptc"></span></div></div>
+      <div id="inner">
+        <div class="il" id="ivid"><img class="v" id="L0"><img class="v" id="L1"></div>
+        <div class="il" id="ibw" style="display:none"><img class="v" id="BW" style="filter:grayscale(1) contrast(1.08) brightness(.98)"></div>
+        <div class="il" id="iback"><canvas class="fx" id="cb" width="1080" height="1920"></canvas></div>
+        <img id="icut">
+        <div class="il" id="ifront"><canvas class="fx" id="cf" width="1080" height="1920"></canvas></div>
+        <div id="seam" style="position:absolute;top:0;width:6px;height:1920px;margin-left:-3px;background:#fff;box-shadow:0 0 40px 14px rgba(150,200,255,.8);display:none"></div>
+      </div>
+      <div class="tag" id="after" style="left:490px;top:119px;background:var(--or);z-index:5">AFTER</div>
+      <div class="panel" id="tlp" style="left:12px;top:960px;width:978px;height:450px"></div>
+    </div>
+  </div>
+</div>
+<script>
+const S = window.CFG, FPS = S.fps, M = S.moments, EL = S.els;
+const $ = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstElementChild; };
+const $id = (i) => document.getElementById(i);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const lerp = (a, b, p) => a + (b - a) * p;
+const oCubic = p => 1 - Math.pow(1 - p, 3), oQuint = p => 1 - Math.pow(1 - p, 5), iCubic = p => p * p * p;
+const ioCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const ioQuint = p => p < .5 ? 16 * Math.pow(p, 5) : 1 - Math.pow(-2 * p + 2, 5) / 2;
+function spring(s, z = 0.7, w = 13) { if (s <= 0) return 0; const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + (z * w / wd) * Math.sin(wd * s)); }
+function fx(el, op, blur, tf) { el.style.opacity = op.toFixed(4); el.style.filter = blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : "none"; if (tf !== undefined) el.style.transform = tf; }
+function vis(el, on, disp = "block") { el.style.display = on ? disp : "none"; return on; }
+const pad5 = (n) => String(n).padStart(5, "0");
+const img = (idx) => `${S.src}/${pad5(idx)}.jpg`;
+const dom = (ly) => (ly.length > 1 && ly[1][1] >= 0.5) ? ly[1] : ly[0];
+const TC = (t) => { const s = Math.max(0, t); const fr = Math.floor((s % 1) * 30); return `00:00:${String(Math.floor(s)).padStart(2, "0")}:${String(fr).padStart(2, "0")}`; };
+const SPARK = (s, c = "#E07A4F") => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 0C12.9 6.6 17.4 11.1 24 12 17.4 12.9 12.9 17.4 12 24 11.1 17.4 6.6 12.9 0 12 6.6 11.1 11.1 6.6 12 0Z" fill="${c}"/></svg>`;
+const TRK = { "3d": ["3D TEXT", "#74B4FF"], text: ["TEXT", "#F5C842"], ui: ["UI", "#3FCB6B"], photos: ["PHOTOS", "#ECECEC"], fx: ["FX", "#9D8CFF"],
+  matte: ["MATTE", "#D9D9DE"], video: ["VIDEO", "#F2A58E"], cam: ["CAMERA", "#74B4FF"], mix: ["MIX", "#3FCB6B"] };
+const ORDER = ["3d", "text", "ui", "photos", "fx", "matte", "video", "cam", "mix"];
+const UPD = [];
+
+// ================================================================ world camera: pull out of the program monitor, fly back in at the end
+const BOX = [520, 429, 450]; // program video box on screen at rest
+function worldAt(t) {
+  const p = ioQuint(prog(t, 0.08, 1.3)), q = ioQuint(prog(t, EL.end.fly, 1.05));
+  const k = (1 - p) + q * p;  // 1 = monitor fills the screen
+  const w = lerp(BOX[2], 1080, k), x = lerp(BOX[0], 0, k), y = lerp(BOX[1], 0, k);
+  const s = w / BOX[2];
+  return { s, tx: x - BOX[0] * s, ty: y - BOX[1] * s, k };
+}
+
+// ================================================================ agent log
+(() => {
+  const rows = $id("logrows"), work = $id("work");
+  const L = S.log.map(([at, tg, tx], k) => {
+    const r = $(`<div class="lrow" style="top:${52 + k * 23.5}px"><span class="tm">0:${String(Math.max(0, Math.floor(at + 0.9))).padStart(2, "0")}</span>
+      <span class="chip" style="background:${(TRK[tg] || TRK.cam)[1]}">${tg}</span><span class="lt"></span></div>`);
+    rows.appendChild(r); return { r, at, tx, sp: r.querySelector(".lt") };
+  });
+  UPD.push((t) => {
+    let n = 0;
+    L.forEach(o => { const s = t - o.at; if (!vis(o.r, s > 0, "flex")) return; n++;
+      const p = oCubic(clamp(s / 0.3)); o.r.style.opacity = p; o.r.style.transform = `translateX(${((1 - p) * -12).toFixed(1)}px)`;
+      o.sp.textContent = o.tx.slice(0, Math.ceil(o.tx.length * clamp(s / 0.32))); });
+    const done = t > M.LAST + 0.05;
+    work.innerHTML = done ? `<span style="color:#3FCB6B">● done · ${L.length}/${L.length}</span>` : `● working · ${n}/${L.length}`;
+    $id("statet").textContent = done ? "Final cut ready" : "Claude editing";
+    $id("state").style.color = done ? "#3FCB6B" : "";
+    $id("state").style.boxShadow = done ? "inset 0 0 0 1px rgba(63,203,107,.6)" : "";
+    $id("state").style.background = done ? "rgba(63,203,107,.12)" : "";
+  });
+})();
+
+// ================================================================ timeline
+const TL = $id("tlp"), X0 = 118, X1 = 958, KX = (X1 - X0) / S.tl_end, TY0 = 102, TST = 37.5;
+const tx = (t) => X0 + t * KX, ty = (tr) => TY0 + ORDER.indexOf(tr) * TST;
+(() => {
+  TL.insertAdjacentHTML("beforeend", `<div class="tc" style="left:22px;top:20px" id="tc"></div><div class="tcs" style="left:240px;top:30px" id="tcs"></div>
+    <div class="tcs" style="right:20px;top:30px">SNAP · RIPPLE · 1080×1920 30p</div>`);
+  let ru = `<svg style="position:absolute;left:0;top:62px" width="978" height="24">`;
+  for (let s = 0; s <= S.tl_end; s++) { const x = tx(s); ru += `<line x1="${x}" x2="${x}" y1="${s % 2 ? 14 : 6}" y2="22" stroke="rgba(255,255,255,.25)"/>`;
+    if (s % 2 === 0 && s < S.tl_end) ru += `<text x="${x + 4}" y="12" fill="rgba(255,255,255,.4)" font-family="JetBrains Mono" font-size="12">${String(s).padStart(2, "0")}:00</text>`; }
+  TL.insertAdjacentHTML("beforeend", ru + `</svg>`);
+  ORDER.forEach(k => TL.insertAdjacentHTML("beforeend", `<div class="tlab" style="top:${ty(k) + 7}px">${TRK[k][0]}</div>`));
+})();
+// grown clips (video / matte), mix waveform, camera keys, playhead
+const vclip = $(`<div class="clip" style="background:#F2A58E;top:${ty("video")}px;left:${tx(0)}px">raw.mp4 · marina</div>`);
+const mclip = $(`<div class="clip" style="background:#D9D9DE;top:${ty("matte")}px;left:${tx(0)}px">HIM · MATTE</div>`);
+TL.append(vclip, mclip);
+const wv = $(`<canvas width="978" height="40" style="position:absolute;left:0;top:${ty("mix") - 6}px"></canvas>`); TL.appendChild(wv);
+const diams = S.camkeys.map(k => { const d = $(`<div class="diam" style="left:${tx(k)}px;top:${ty("cam") + 14}px"></div>`); TL.appendChild(d); return { d, k }; });
+const clips = S.clips.map(c => {
+  const el = $(`<div class="clip" style="background:${TRK[c.track][1]};top:${ty(c.track)}px;left:${tx(c.t0)}px;${c.track === "fx" ? "color:#fff" : ""}">${c.label}</div>`);
+  TL.appendChild(el); return { ...c, el, w: Math.max(18, (c.t1 - c.t0) * KX - 3) };
+});
+const ph = $(`<div style="position:absolute;top:58px;width:2px;height:378px;margin-left:-1px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.6)">
+  <svg style="position:absolute;left:-8px;top:-2px" width="18" height="14"><path d="M1 1h16L9 12z" fill="#fff"/></svg></div>`); TL.appendChild(ph);
+// Claude's cursors, one per track
+const CURS = ["3d", "text", "ui", "photos", "fx", "cam", "mix"].map((k, i) => {
+  const name = { "3d": "3d", text: "text", ui: "tick", photos: "photos", fx: "fx", cam: "camera", mix: "mix" }[k];
+  const el = $(`<div class="cur"><svg width="22" height="26" viewBox="0 0 22 26"><path d="M2 2l17 9.5-7.4 1.6L8 21z" fill="${TRK[k][1]}" stroke="#0b0c10" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <div class="lb" style="background:${TRK[k][1]}">Claude · ${name}</div></div>`); TL.appendChild(el);
+  // keyframes [t, x, y]
+  const home = [560 + 60 * ((i * 37) % 7), ty(k) + 22];
+  const kf = [[0, ...home]];
+  if (k === "cam") S.camkeys.forEach(c => { const a = Math.max(0.5, c - 1.2); kf.push([a - 0.4, ...kf[kf.length - 1].slice(1)], [a, tx(c) - 4, ty("cam") + 10], [a + 0.7, tx(c) + 16, ty("cam") + 24]); });
+  else if (k !== "mix") clips.filter(c => c.track === k).forEach(c => {
+    const prev = kf[kf.length - 1];
+    kf.push([c.at - 0.42, prev[1], prev[2]], [c.at, tx(c.t0) - 2, ty(k) + 6], [c.at + 0.32, tx(c.t0) + c.w, ty(k) + 8], [c.at + 0.85, tx(c.t0) + c.w + 22, ty(k) + 24]);
+  });
+  kf.sort((a, b) => a[0] - b[0]);
+  return { k, el, kf };
+});
+function curPos(c, t) {
+  if (c.k === "mix") return [tx(t) + 10, ty("mix") + 14];
+  const kf = c.kf; let a = kf[0], b = kf[0];
+  for (let i = 0; i < kf.length; i++) { if (kf[i][0] <= t) a = kf[i]; else { b = kf[i]; break; } if (i === kf.length - 1) b = kf[i]; }
+  if (b === a || b[0] <= a[0]) return [a[1], a[2]];
+  const p = ioCubic(clamp((t - a[0]) / (b[0] - a[0])));
+  return [lerp(a[1], b[1], p), lerp(a[2], b[2], p)];
+}
+UPD.push((t) => {
+  $id("tc").textContent = TC(Math.min(t, S.D)); $id("tcs").textContent = `/ ${TC(S.D)}   ▶ PLAYING · FINAL CUT`;
+  $id("ptc").textContent = TC(Math.min(t, S.D));
+  const T = Math.min(t, S.D);
+  ph.style.left = tx(T) + "px";
+  vclip.style.width = (Math.min(S.D, T + 2.2) * KX) + "px"; mclip.style.width = (Math.min(S.D, T + 1.8) * KX) + "px";
+  diams.forEach(o => { const s = t - (o.k - 1.2); o.d.style.opacity = clamp(s / 0.15); o.d.style.transform = `rotate(45deg) scale(${(0.4 + 0.6 * spring(s, 0.5, 18)).toFixed(3)})`; });
+  clips.forEach(c => { const s = t - c.at; if (!vis(c.el, s > 0)) return;
+    const p = oCubic(clamp(s / 0.32)), b = spring(s, 0.5, 20);
+    c.el.style.width = (c.w * p).toFixed(1) + "px"; c.el.style.transform = `scaleY(${(0.5 + 0.5 * b).toFixed(3)})`; });
+  // waveform up to the playhead
+  const g = wv.getContext("2d"); g.clearRect(0, 0, 978, 40); g.fillStyle = "#3FCB6B";
+  for (let x = X0; x < tx(T); x += 3) { const i = Math.floor((x - X0) / KX * 60); const a = S.wave[Math.min(S.wave.length - 1, i)] || 0;
+    const h = 2 + a * 30; g.fillRect(x, 20 - h / 2, 2, h); }
+  CURS.forEach(c => { const [x, y] = curPos(c, t); const wob = Math.sin(t * 2.1 + x * 0.01) * 1.5; c.el.style.transform = `translate(${x.toFixed(1)}px,${(y + wob).toFixed(1)}px)`; });
+});
+
+// ================================================================ inner composition helpers
+const IB = $id("iback"), IF = $id("ifront"), cb = $id("cb").getContext("2d"), cf = $id("cf").getContext("2d");
+let HEAD = [540, 600, 190, 920];
+
+// ---------------------------------------------------------------- 3D text ring around his head
+(() => {
+  const e = EL.ring, txt = (e.text + e.text).split("");
+  const mk = (par) => { const box = $(`<div style="position:absolute;left:0;top:0"></div>`); par.appendChild(box);
+    return { box, ls: txt.map(ch => { const s = $(`<span class="rl blue"></span>`); s.textContent = ch; box.appendChild(s); return s; }) }; };
+  const B = mk(IB), F = mk(IF);
+  const mc = document.createElement("canvas").getContext("2d"); mc.font = 'italic 400 80px "Fraunces"';
+  let acc = 0; const pos = txt.map(ch => { const w = mc.measureText(ch).width; const c = acc + w / 2; acc += w + 4; return [c, w]; });
+  const TOT = acc;
+  UPD.push((t) => {
+    const on = t > e.t0 - 0.02 && t < e.t1 + 0.4;
+    vis(B.box, on); vis(F.box, on); if (!on) return;
+    const [hx, top, hw, chin] = HEAD, cy = chin + 40;
+    const gi = spring(t - e.t0 - 0.05, 0.62, 9), ex = ioCubic(prog(t, e.t1 - 0.05, 0.38));
+    const R = 330 * (0.3 + 0.7 * gi) * (1 + 0.5 * ex), RY = 70 * (0.3 + 0.7 * gi) * (1 + 0.5 * ex);
+    const op = clamp((t - e.t0) / 0.2) * (1 - ex), bl = ex * 18;
+    const w0 = -t * 0.9, n = txt.length;
+    [B, F].forEach(L => { L.box.style.transform = `translate(${hx}px,${cy}px) rotate(-9deg)`; });
+    for (let i = 0; i < n; i++) {
+      const ph = w0 + (pos[i][0] / TOT) * Math.PI * 2, c = Math.cos(ph), x = R * Math.sin(ph), y = RY * c;
+      const front = c > 0, el = (front ? F : B).ls[i], other = (front ? B : F).ls[i];
+      other.style.display = "none"; el.style.display = "block";
+      const d = 1 + 0.16 * c, sx = Math.max(0.06, Math.abs(c)) * Math.sign(c || 1) * d;
+      el.style.transform = `translate(${(x - pos[i][1] / 2).toFixed(1)}px,${(y - 56).toFixed(1)}px) scale(${sx.toFixed(3)},${d.toFixed(3)})`;
+      el.style.opacity = (op * (front ? 1 : 0.4) * (0.3 + 0.7 * Math.abs(c))).toFixed(3);
+      const bb = bl + (front ? 0 : 2.5);
+      el.style.filter = bb > 0.2 ? `blur(${bb.toFixed(1)}px)` : "none";
+    }
+    // glowing orbit arc + light dots (back half behind him, front half in front)
+    const RA = R * 1.14, RYA = RY * 1.3, rot = -9 * Math.PI / 180;
+    const sweep = clamp((t - e.t0 - 0.1) / 0.9) * Math.PI * 2;
+    [[cb, -1], [cf, 1]].forEach(([g, side]) => {
+      g.save(); g.translate(hx, cy); g.rotate(rot); g.globalAlpha = op;
+      g.lineCap = "round"; g.shadowColor = "rgba(120,180,255,.9)"; g.shadowBlur = 24;
+      for (let a = 0; a < sweep; a += 0.04) {
+        const ph = a - t * 1.4, c = Math.cos(ph); if (Math.sign(c) !== side) continue;
+        const x0 = RA * Math.sin(ph), y0 = RYA * c, x1 = RA * Math.sin(ph + 0.045), y1 = RYA * Math.cos(ph + 0.045);
+        g.strokeStyle = `rgba(150,200,255,${(0.35 + 0.55 * Math.abs(c)).toFixed(3)})`; g.lineWidth = 6 + 4 * c;
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+      }
+      const hp = sweep - t * 1.4; const hc = Math.cos(hp);
+      if (Math.sign(hc) === side) { g.fillStyle = "#fff"; g.shadowBlur = 30; g.beginPath(); g.arc(RA * Math.sin(hp), RYA * hc, 12 + 3 * hc, 0, 7); g.fill(); }
+      g.restore();
+    });
+  });
+})();
+
+// ---------------------------------------------------------------- "Marina" in the sky behind him
+(() => {
+  const e = EL.marina;
+  const box = $(`<div style="position:absolute;left:0;top:250px;width:1080px;text-align:center"><div class="sub" style="font:600 44px/1 var(--sans);letter-spacing:.42em;color:#fff;text-shadow:0 2px 18px rgba(0,30,80,.45);margin-left:.42em">${e.sub.toUpperCase()}</div>
+     <div class="w serif" style="font-size:250px;line-height:1.02;letter-spacing:-6px;margin-top:6px;filter:drop-shadow(0 10px 30px rgba(0,40,110,.35))"></div></div>`);
+  IB.appendChild(box);
+  const wd = box.querySelector(".w"), sub = box.querySelector(".sub");
+  const ls = [...e.word].map(ch => { const s = $(`<span class="ltr blue"></span>`); s.textContent = ch; wd.appendChild(s); return s; });
+  UPD.push((t) => {
+    if (!vis(box, t > e.t0 - 0.02 && t < e.t1 + 0.4)) return;
+    const o = ioCubic(prog(t, e.t1 - 0.1, 0.42));
+    ls.forEach((l, j) => { const s = t - e.t0 - j * 0.045, p = oQuint(clamp(s / 0.55)), b = spring(s, 0.6, 12);
+      fx(l, p * (1 - o), (1 - p) * 16 + o * 20, `translateY(${((1 - b) * 70 - o * 60).toFixed(1)}px) scale(${(1.25 - 0.25 * b + o * 0.1).toFixed(3)})`); });
+    const ps = oQuint(prog(t, e.t0 + 0.12, 0.5)); fx(sub, ps * (1 - o), (1 - ps) * 10 + o * 14, `translateY(${((1 - ps) * 20 - o * 40).toFixed(1)}px)`);
+  });
+})();
+
+// ---------------------------------------------------------------- photo cards (shot on my phone)
+(() => {
+  const e = EL.photos;
+  const cards = [["../v5build/photo1.jpg", 80, 1040, -9, 0], ["../v5build/photo2.jpg", 690, 1150, 8, 1]].map(([src, x, y, r, k]) => {
+    const c = $(`<div style="position:absolute;left:${x}px;top:${y}px;width:330px;height:420px;padding:14px 14px 56px;border-radius:20px;background:#F7F7F5;box-shadow:0 30px 60px rgba(0,0,0,.4)">
+      <div style="position:relative;width:302px;height:350px;border-radius:10px;overflow:hidden"><img src="${src}" style="width:302px;height:350px;object-fit:cover"><div class="fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div></div>
+      <div style="font:600 24px/1 var(--sans);color:#333;margin-top:16px;letter-spacing:.02em">${k ? "shot on phone" : "dubai marina"}</div></div>`);
+    IF.appendChild(c); return { c, r, k, fl: c.querySelector(".fl") };
+  });
+  UPD.push((t) => {
+    cards.forEach(o => {
+      const at = e.shutter[o.k] - 0.2, s = t - at;
+      if (!vis(o.c, s > 0 && t < e.t1 + 0.4)) return;
+      const i = spring(s, 0.6, 10), x = ioCubic(prog(t, e.t1 - 0.1 + o.k * 0.06, 0.4));
+      fx(o.c, clamp(s / 0.12) * (1 - x), x * 12, `translate(${((1 - i) * (o.k ? 500 : -500)).toFixed(1)}px, ${((1 - i) * 300 + x * 500).toFixed(1)}px) rotate(${(o.r + (1 - i) * (o.k ? 30 : -30) + x * (o.k ? 12 : -12)).toFixed(2)}deg)`);
+      const fs = t - e.shutter[o.k]; o.fl.style.opacity = fs > 0 && fs < 0.4 ? (0.85 * Math.exp(-fs * 9)).toFixed(3) : 0;
+    });
+  });
+})();
+
+// ---------------------------------------------------------------- toggles: editor / timeline switch off
+(() => {
+  const e = EL.toggles;
+  const rows = e.labels.map((lb, k) => {
+    const r = $(`<div class="lgl" style="left:220px;top:${1230 + k * 132}px;width:640px;height:110px;border-radius:30px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 40px">
+      <div style="position:relative;font:600 50px/1 var(--sans);color:#141414;letter-spacing:-.5px">${lb}<div class="st" style="position:absolute;left:-6px;top:28px;height:5px;width:0;background:#E5483B;border-radius:3px"></div></div>
+      <div class="sw" style="position:relative;width:104px;height:58px;border-radius:29px;background:#34C759"><div class="kn" style="position:absolute;left:50px;top:4px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25)"></div></div></div>`);
+    IF.appendChild(r); return { r, sw: r.querySelector(".sw"), kn: r.querySelector(".kn"), st: r.querySelector(".st"), lb: r.querySelector("div"), k };
+  });
+  UPD.push((t) => {
+    rows.forEach(o => {
+      const s = t - e.t0 - o.k * 0.12; if (!vis(o.r, s > 0 && t < e.t1 + 0.4, "flex")) return;
+      const i = spring(s, 0.62, 12), x = ioCubic(prog(t, e.t1 - 0.1 + o.k * 0.05, 0.38));
+      fx(o.r, clamp(s / 0.2) * (1 - x), (1 - clamp(s / 0.25)) * 10 + x * 14, `translateY(${((1 - i) * 80 + x * 60).toFixed(1)}px) scale(${(0.9 + 0.1 * i).toFixed(3)})`);
+      const off = oCubic(prog(t, e.off[o.k], 0.22));
+      o.kn.style.left = (50 - 46 * off).toFixed(1) + "px";
+      o.sw.style.background = `rgb(${Math.round(52 + (190 - 52) * off)},${Math.round(199 + (190 - 199) * off)},${Math.round(89 + (196 - 89) * off)})`;
+      const lbw = o.lb.firstChild ? o.lb.getBoundingClientRect().width / 0.4166667 : 0;
+      o.st.style.width = (lbw * 1.0 * oCubic(prog(t, e.off[o.k] + 0.1, 0.3)) + 12 * oCubic(prog(t, e.off[o.k] + 0.1, 0.3))).toFixed(1) + "px";
+      o.lb.style.color = off > 0.5 ? "rgba(20,20,20,.45)" : "#141414";
+    });
+  });
+})();
+
+// ---------------------------------------------------------------- search, then the Claude prompt
+(() => {
+  const e = EL.prompt;
+  const sb = $(`<div class="lgl" style="left:110px;top:1240px;width:860px;height:120px;border-radius:60px;display:flex;align-items:center;padding:0 16px 0 40px;gap:22px">
+     <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+     <div class="q" style="flex:1;font:500 50px/1 var(--sans);color:#202020"></div>
+     <div class="go" style="height:86px;padding:0 34px;border-radius:43px;background:linear-gradient(180deg,#5AA2FF,#2F74F0);font:600 36px/86px var(--sans);color:#fff">Search</div></div>`);
+  const pb = $(`<div class="dgl" style="left:60px;top:1600px;width:960px;height:132px;border-radius:66px;display:flex;align-items:center;padding:0 22px 0 40px;gap:24px">
+     ${SPARK(54)}<div class="q" style="flex:1;font:500 40px/1.1 var(--sans);color:#fff;white-space:nowrap;overflow:hidden"></div>
+     <div class="sd" style="width:90px;height:90px;border-radius:50%;background:#E07A4F;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 24V7M7.5 14 15 6.5 22.5 14"/></svg></div></div>`);
+  const at = $(`<div class="dgl" style="left:90px;top:1440px;height:124px;border-radius:26px;display:flex;align-items:center;gap:20px;padding:0 32px 0 14px">
+     <img src="${img(60)}" style="width:68px;height:96px;object-fit:cover;border-radius:12px"><div><div style="font:600 34px/1.1 var(--sans);color:#fff">raw.mp4</div><div style="font:400 26px/1.2 var(--mono);color:rgba(255,255,255,.55)">0:30 · 4K · no edits</div></div></div>`);
+  IF.append(sb, at, pb);
+  const sq = sb.querySelector(".q"), go = sb.querySelector(".go"), pq = pb.querySelector(".q"), sd = pb.querySelector(".sd");
+  const S0 = e.t0, S1 = M.RAW - 0.25;
+  UPD.push((t) => {
+    // search bar
+    if (vis(sb, t > S0 - 0.02 && t < S1 + 0.4, "flex")) {
+      const i = spring(t - S0, 0.62, 12), x = ioCubic(prog(t, S1, 0.36));
+      fx(sb, clamp((t - S0) / 0.18) * (1 - x), x * 14, `translateY(${((1 - i) * 60 - x * 40).toFixed(1)}px) scale(${(0.92 + 0.08 * i - 0.05 * x).toFixed(3)})`);
+      const q = "claude"; sq.textContent = q.slice(0, Math.round(q.length * clamp((t - S0 - 0.25) / 0.5))) + (Math.floor(t * 3) % 2 ? "|" : "");
+      const pr = Math.sin(Math.PI * clamp((t - (S1 - 0.22)) / 0.2)); go.style.transform = `scale(${(1 - 0.1 * pr).toFixed(3)})`;
+    }
+    // attachment + prompt bar
+    const P0 = M.RAW - 0.15;
+    if (vis(pb, t > P0 - 0.02 && t < e.t1 + 0.4, "flex")) {
+      const i = spring(t - P0, 0.65, 11), x = ioCubic(prog(t, e.t1 - 0.05, 0.36));
+      fx(pb, clamp((t - P0) / 0.18) * (1 - x), x * 14, `translateY(${((1 - i) * 120 + x * 80).toFixed(1)}px)`);
+      const n = Math.round(e.text.length * clamp((t - e.type_at) / (e.send_at - 0.15 - e.type_at)));
+      const sp = oCubic(prog(t, e.send_at + 0.08, 0.3));
+      pq.textContent = t < e.type_at ? "" : e.text.slice(0, n); pq.style.opacity = 1 - sp; pq.style.transform = `translateY(${(-40 * sp).toFixed(1)}px)`;
+      if (t < e.type_at) pq.innerHTML = `<span style="color:rgba(255,255,255,.4)">Message Claude…</span>`;
+      const pr = Math.sin(Math.PI * clamp((t - e.send_at) / 0.22)); sd.style.transform = `scale(${(1 - 0.14 * pr).toFixed(3)})`;
+    }
+    const A0 = e.attach_at;
+    if (vis(at, t > A0 && t < e.send_at + 0.5, "flex")) {
+      const i = spring(t - A0, 0.55, 13), x = ioCubic(prog(t, e.send_at + 0.05, 0.35));
+      fx(at, clamp((t - A0) / 0.15) * (1 - x), x * 10, `translate(${(x * 300).toFixed(1)}px,${((1 - i) * 60 + x * 120).toFixed(1)}px) scale(${(0.7 + 0.3 * i - 0.4 * x).toFixed(3)})`);
+    }
+  });
+})();
+
+// ---------------------------------------------------------------- glass ribbon spiralling around him
+(() => {
+  const e = EL.ribbon;
+  UPD.push((t) => {
+    if (t < e.t0 || t > e.t1 + 0.6) return;
+    const [hx, top, hw, chin] = HEAD;
+    const grow = ioCubic(prog(t, e.t0, 1.0)), un = ioCubic(prog(t, e.t1 - 0.1, 0.6));
+    const u0 = un, u1 = grow, turns = 2.15, R = 470, y0 = chin + 40, y1 = 1720, phase = -t * 0.85;
+    const N = 260;
+    const pts = [];
+    for (let i = 0; i <= N; i++) {
+      const u = u0 + (u1 - u0) * i / N; const th = u * turns * Math.PI * 2 + phase;
+      const z = Math.cos(th), x = hx + R * Math.sin(th) * (0.92 + 0.08 * u), y = y0 + (y1 - y0) * u + 30 * Math.sin(u * 9 + t);
+      const w = (118 + 40 * z) * (0.55 + 0.45 * Math.sin(Math.PI * clamp((u - u0) / Math.max(0.001, u1 - u0))));
+      pts.push({ x, y, z, w, f: Math.abs(Math.sin(th)) });
+    }
+    [[cb, -1], [cf, 1]].forEach(([g, side]) => {
+      g.save(); g.globalCompositeOperation = "source-over";
+      for (let i = 0; i < N; i++) {
+        const a = pts[i], b = pts[i + 1]; if (Math.sign(a.z + b.z) !== side) continue;
+        const edge = (a.f + b.f) / 2;                        // edge-on = bright rim (fresnel)
+        const al = (side > 0 ? 1 : 0.65) * (0.30 + 0.5 * Math.pow(edge, 2.5));
+        const gr = g.createLinearGradient(0, a.y - a.w / 2, 0, a.y + a.w / 2);
+        gr.addColorStop(0, `rgba(${Math.round(120 + 110 * edge)},${Math.round(185 + 50 * edge)},255,${(al * 1.1).toFixed(3)})`);
+        gr.addColorStop(0.5, `rgba(40,120,255,${(al * 0.55).toFixed(3)})`);
+        gr.addColorStop(1, `rgba(${Math.round(90 + 120 * edge)},${Math.round(160 + 60 * edge)},255,${al.toFixed(3)})`);
+        g.fillStyle = gr;
+        g.beginPath(); g.moveTo(a.x, a.y - a.w / 2); g.lineTo(b.x, b.y - b.w / 2); g.lineTo(b.x, b.y + b.w / 2); g.lineTo(a.x, a.y + a.w / 2); g.closePath(); g.fill();
+      }
+      g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.shadowColor = "rgba(130,190,255,.9)"; g.shadowBlur = 18;
+      [-0.5, 0.5].forEach(sg => { g.beginPath(); let on = false;
+        for (let i = 0; i <= N; i++) { const a = pts[i]; if (Math.sign(a.z) !== side) { on = false; continue; }
+          const y = a.y + sg * a.w; if (!on) { g.moveTo(a.x, y); on = true; } else g.lineTo(a.x, y); }
+        g.strokeStyle = `rgba(200,228,255,${side > 0 ? 0.9 : 0.45})`; g.lineWidth = 5; g.stroke(); });
+      // the travelling head of the ribbon: a soft light
+      const hd = pts[N]; if (Math.sign(hd.z) === side && grow < 1) { g.fillStyle = "#fff"; g.shadowBlur = 40; g.beginPath(); g.arc(hd.x, hd.y, 16, 0, 7); g.fill(); }
+      g.restore();
+    });
+  });
+})();
+
+// ---------------------------------------------------------------- every edit he names lands as a word
+(() => {
+  const e = EL.words;
+  const lead = $(`<div style="position:absolute;left:0;width:1080px;top:820px;text-align:center;font:600 46px/1 var(--sans);color:#fff;letter-spacing:.02em;text-shadow:0 2px 16px rgba(0,20,60,.6)">${e.lead}</div>`);
+  IF.appendChild(lead);
+  const ws = e.items.map(([at, tx], k) => { const d = $(`<div class="serif blue" style="position:absolute;left:0;width:1080px;top:880px;text-align:center;font-size:${tx.length > 8 ? 168 : 230}px;line-height:1.05;letter-spacing:-4px;filter:drop-shadow(0 6px 18px rgba(0,25,70,.55))">${tx}</div>`);
+    IF.appendChild(d); return { d, at, nx: k + 1 < e.items.length ? e.items[k + 1][0] : e.t1 }; });
+  UPD.push((t) => {
+    const t0 = e.items[0][0] - 0.15;
+    if (vis(lead, t > t0 && t < e.t1 + 0.4)) { const p = oQuint(prog(t, t0, 0.45)), o = ioCubic(prog(t, e.t1, 0.35)); fx(lead, p * (1 - o), (1 - p) * 10 + o * 12, `translateY(${((1 - p) * 24 - o * 30).toFixed(1)}px)`); }
+    ws.forEach(o => { const s = t - o.at + 0.08; if (!vis(o.d, s > 0 && t < o.nx + 0.4)) return;
+      const p = oQuint(clamp(s / 0.48)), b = spring(s, 0.62, 13), x = ioCubic(prog(t, o.nx - 0.06, 0.3));
+      fx(o.d, p * (1 - x), (1 - p) * 18 + x * 16, `translateY(${((1 - b) * 90 - x * 110).toFixed(1)}px) scale(${(0.86 + 0.14 * b + 0.08 * x).toFixed(3)})`); });
+  });
+})();
+
+// ---------------------------------------------------------------- chat card: "just by chatting"
+(() => {
+  const e = EL.chat;
+  const c = $(`<div class="lgl" style="left:110px;top:1330px;width:860px;height:390px;border-radius:44px;padding:34px 34px">
+    <div class="u" style="position:absolute;right:34px;top:34px;max-width:620px;padding:24px 32px;border-radius:34px 34px 8px 34px;background:linear-gradient(180deg,#5AA2FF,#2F74F0);font:500 40px/1.15 var(--sans);color:#fff"></div>
+    <div class="r" style="position:absolute;left:34px;top:190px;display:flex;align-items:center;gap:18px;padding:22px 30px 22px 22px;border-radius:34px 34px 34px 8px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08)">
+      ${SPARK(46)}<div class="rt" style="font:600 40px/1.1 var(--sans);color:#151515"></div></div></div>`);
+  IF.appendChild(c);
+  const u = c.querySelector(".u"), r = c.querySelector(".r"), rt = c.querySelector(".rt");
+  UPD.push((t) => {
+    if (!vis(c, t > e.t0 && t < e.t1 + 0.4)) return;
+    const i = spring(t - e.t0, 0.64, 11), x = ioCubic(prog(t, e.t1 - 0.05, 0.38));
+    fx(c, clamp((t - e.t0) / 0.18) * (1 - x), x * 14, `translateY(${((1 - i) * 160 + x * 90).toFixed(1)}px) scale(${(0.94 + 0.06 * i).toFixed(3)})`);
+    const us = t - e.t0 - 0.18, up = spring(us, 0.6, 14);
+    u.textContent = e.user; u.style.opacity = clamp(us / 0.12); u.style.transform = `scale(${(0.6 + 0.4 * up).toFixed(3)})`; u.style.transformOrigin = "100% 100%";
+    const rs = t - (e.reply_at - 0.55), rp = spring(rs, 0.6, 14);
+    r.style.opacity = clamp(rs / 0.12); r.style.transform = `scale(${(0.6 + 0.4 * rp).toFixed(3)})`; r.style.transformOrigin = "0% 100%";
+    rt.textContent = t < e.reply_at ? "•••".slice(0, 1 + Math.floor(t * 8) % 3) : e.reply.slice(0, Math.round(e.reply.length * clamp((t - e.reply_at) / 0.35)));
+  });
+})();
+
+// ---------------------------------------------------------------- fly through "it's called", then "Vibe Editor" behind him
+(() => {
+  const f = EL.fly, h = EL.hero, p = EL.plugin;
+  const fl = $(`<div class="serif" style="position:absolute;left:0;width:1080px;top:820px;text-align:center;font-size:190px;line-height:1;color:#fff;letter-spacing:-3px;text-shadow:0 8px 30px rgba(0,30,80,.5);transform-origin:50% 55%">${f.text}</div>`);
+  IF.appendChild(fl);
+  const hb = $(`<div style="position:absolute;left:0;width:1080px;top:300px;text-align:center"><div class="w serif" style="font-size:176px;line-height:1.05;letter-spacing:-4px;white-space:nowrap;filter:drop-shadow(0 10px 30px rgba(0,40,110,.4))"></div></div>`);
+  IB.appendChild(hb);
+  const hw = hb.querySelector(".w"); const hl = [..."Vibe Editor"].map(ch => { const s = $(`<span class="ltr blue"></span>`); s.textContent = ch === " " ? " " : ch; hw.appendChild(s); return s; });
+  const pc = $(`<div class="lgl" style="left:100px;top:1440px;width:880px;height:250px;border-radius:48px;display:flex;align-items:center;gap:32px;padding:0 36px">
+     <div style="width:150px;height:150px;border-radius:38px;flex:none;background:linear-gradient(155deg,#F6A27F,#E07A4F 55%,#B9532E);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 12px 30px rgba(224,122,79,.4);display:flex;align-items:center;justify-content:center">${SPARK(82, "#fff")}</div>
+     <div style="flex:1"><div style="font:700 56px/1.05 var(--sans);color:#111;letter-spacing:-1px">Vibe Editor</div><div style="font:500 36px/1.3 var(--sans);color:rgba(0,0,0,.55)">a plugin for Claude</div></div>
+     <div class="bt" style="height:92px;padding:0 38px;border-radius:46px;background:#111;font:600 36px/92px var(--sans);color:#fff;white-space:nowrap">Install</div></div>`);
+  IF.appendChild(pc);
+  const bt = pc.querySelector(".bt");
+  UPD.push((t) => {
+    if (vis(fl, t > f.t0 && t < f.t1 + 0.05)) { const s = (t - f.t0) / (f.t1 - f.t0 + 0.05), q = s * s;
+      fx(fl, clamp(s / 0.15) * (1 - ioCubic(clamp((s - 0.55) / 0.45))), q * 26, `scale(${(1 + 5.5 * q).toFixed(3)})`); }
+    if (vis(hb, t > h.t0 - 0.02 && t < h.t1 + 0.45)) {
+      const o = ioCubic(prog(t, h.t1 - 0.05, 0.42));
+      hl.forEach((l, j) => { const s = t - h.t0 - Math.abs(j - 5) * 0.035, p = oQuint(clamp(s / 0.6)), b = spring(s, 0.6, 11);
+        fx(l, p * (1 - o), (1 - p) * 20 + o * 18, `translateY(${((1 - b) * -40 - o * 50).toFixed(1)}px) scale(${(1.5 - 0.5 * b).toFixed(3)})`); });
+    }
+    if (vis(pc, t > p.t0 && t < p.t1 + 0.4, "flex")) {
+      const i = spring(t - p.t0, 0.6, 11), x = ioCubic(prog(t, p.t1 - 0.05, 0.38));
+      fx(pc, clamp((t - p.t0) / 0.18) * (1 - x), x * 14, `translateY(${((1 - i) * 200 + x * 90).toFixed(1)}px) scale(${(0.9 + 0.1 * i).toFixed(3)})`);
+      const pr = Math.sin(Math.PI * clamp((t - p.press) / 0.22)), done = t > p.press + 0.1;
+      bt.style.transform = `scale(${(1 - 0.1 * pr).toFixed(3)})`; bt.style.background = done ? "#34C759" : "#111"; bt.textContent = done ? "Installed ✓" : "Install";
+    }
+  });
+})();
+
+// ---------------------------------------------------------------- raw black & white, then the colour wipe back on "watch"
+const BWW = { a: EL.bw.t0, b: EL.bw.t1 };
+function bwState(t) {   // returns [left px of the BW region, seam visible]
+  const a = ioCubic(prog(t, BWW.a, 0.55)), b = ioCubic(prog(t, BWW.b, 0.6));
+  if (t < BWW.a) return null;
+  if (t < BWW.b) return { l: 1080 * (1 - a), r: 1080, seam: a < 1 ? 1080 * (1 - a) : null };
+  if (b >= 1) return null;
+  return { l: 1080 * b, r: 1080, seam: 1080 * b };
+}
+const rawTag = $(`<div style="position:absolute;left:0;width:1080px;top:150px;text-align:center;font:600 40px/1 var(--mono);letter-spacing:.3em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">RAW · BEFORE</div>`);
+IF.appendChild(rawTag);
+UPD.push((t) => {
+  const s = t - EL.bw.tag_at, x = prog(t, EL.bw.t1 - 0.05, 0.3);
+  if (vis(rawTag, s > 0 && x < 1)) { const p = oQuint(clamp(s / 0.4)); fx(rawTag, p * (1 - x), (1 - p) * 8, `translateY(${((1 - p) * 20).toFixed(1)}px)`); }
+});
+
+// ---------------------------------------------------------------- end card inside the monitor
+(() => {
+  const e = EL.end;
+  const c = $(`<div class="lgl" style="left:0;top:0;width:1080px;height:1920px;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(14,18,28,.30),rgba(8,10,16,.55))">
+     <div class="in" style="display:flex;flex-direction:column;align-items:center">
+     <div style="width:190px;height:190px;border-radius:50px;background:linear-gradient(155deg,#F6A27F,#E07A4F 55%,#B9532E);box-shadow:inset 0 3px 0 rgba(255,255,255,.6),0 20px 50px rgba(224,122,79,.45);display:flex;align-items:center;justify-content:center">${SPARK(104, "#fff")}</div>
+     <div class="serif blue" style="font-size:170px;line-height:1.1;letter-spacing:-4px;margin-top:40px;filter:drop-shadow(0 8px 24px rgba(0,30,90,.35))">Vibe Editor</div>
+     <div style="font:600 46px/1 var(--sans);color:#fff;margin-top:20px;text-shadow:0 2px 14px rgba(0,0,0,.35)">a plugin for Claude</div>
+     <div style="margin-top:44px;height:76px;padding:0 34px;border-radius:38px;background:rgba(17,17,17,.82);font:500 32px/76px var(--sans);color:#fff;display:flex;align-items:center;gap:14px">${SPARK(30)} edited by chatting</div></div></div>`);
+  IF.appendChild(c);
+  const inn = c.querySelector(".in");
+  UPD.push((t) => {
+    if (!vis(c, t > e.t0, "flex")) return;
+    const p = ioCubic(prog(t, e.t0, 0.6)); c.style.opacity = p;
+    const q = oQuint(prog(t, e.t0 + 0.35, 0.7)), b = spring(t - e.t0 - 0.35, 0.62, 10);
+    fx(inn, q, (1 - q) * 18, `translateY(${((1 - b) * 60).toFixed(1)}px) scale(${(0.9 + 0.1 * b).toFixed(3)})`);
+  });
+})();
+
+// ================================================================ frame render
+const L = [$id("L0"), $id("L1")], BW = $id("BW"), CUT = $id("icut");
+async function setSrc(im, src) { if (im.dataset.src !== src) { im.src = src; im.dataset.src = src; await im.decode().catch(() => {}); } }
+async function setLayer(im, ly) {
+  if (!ly) { im.style.display = "none"; return; }
+  im.style.display = "block"; await setSrc(im, img(ly[0]));
+  im.style.opacity = ly[1]; im.style.transform = `matrix(${ly[2]},0,0,${ly[2]},${ly[3]},${ly[4]})`;
+  im.style.filter = ly[5] > 0.1 ? `blur(${ly[5]}px)` : "none";
+}
+const cutSet = new Set(S.cutouts || []);
+window.renderAt = async (t) => {
+  const f = Math.min(S.N - 1, Math.max(0, Math.round(t * FPS)));
+  const ly = S.frames[f], d = dom(ly);
+  HEAD = S.heads[f];
+  const W = worldAt(t);
+  $id("world").style.transform = `matrix(${W.s},0,0,${W.s},${W.tx.toFixed(2)},${W.ty.toFixed(2)})`;
+  $id("bg").style.transform = `scale(${(1 + 0.35 * W.k).toFixed(4)})`;
+  $id("inner").style.borderRadius = (22 * (1 - W.k)).toFixed(1) + "px";
+  $id("after").style.opacity = clamp(1 - W.k * 3).toFixed(3);
+  const jobs = [setLayer(L[0], ly[0]), setLayer(L[1], ly[1]), setSrc($id("src"), img(S.raw[f]))];
+  // black & white wipe
+  const bw = bwState(t);
+  vis($id("ibw"), !!bw); vis($id("seam"), !!(bw && bw.seam !== null));
+  if (bw) { jobs.push(setSrc(BW, img(d[0]))); BW.style.transform = `matrix(${d[2]},0,0,${d[2]},${d[3]},${d[4]})`;
+    $id("ibw").style.clipPath = `inset(0 ${(1080 - bw.r).toFixed(1)}px 0 ${bw.l.toFixed(1)}px)`; if (bw.seam !== null) $id("seam").style.left = bw.seam.toFixed(1) + "px"; }
+  const raw = t > BWW.a + 0.25 && t < BWW.b + 0.3;
+  $id("after").textContent = raw ? "RAW" : "AFTER"; $id("after").style.background = raw ? "#55575e" : "";
+  // his cut-out, only while something passes behind him
+  const needCut = S.cut_windows.some(([a, b]) => t >= a && t <= b) && cutSet.has(d[0]);
+  vis(CUT, needCut);
+  if (needCut) { jobs.push(setSrc(CUT, `../v5build/cut/${pad5(d[0])}.png`)); CUT.style.transform = `matrix(${d[2] * 2},0,0,${d[2] * 2},${d[3]},${d[4]})`;
+    CUT.style.filter = bw && bw.l < 700 ? "grayscale(1) contrast(1.08)" : "none"; }
+  await Promise.all(jobs);
+  cb.clearRect(0, 0, 1080, 1920); cf.clearRect(0, 0, 1080, 1920);
+  UPD.forEach(u => u(t, f));
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.ready = (async () => {
+  await Promise.all(['italic 400 100px "Fraunces"', 'italic 500 100px "Fraunces"', '600 40px "Inter Display"', '700 20px "Inter Display"', '500 30px "Inter Display"',
+    '400 14px "JetBrains Mono"', '700 30px "JetBrains Mono"', '600 13px "JetBrains Mono"'].map(x => document.fonts.load(x)));
+  await document.fonts.ready;
+})();
+</script>
+</body>
+</html>

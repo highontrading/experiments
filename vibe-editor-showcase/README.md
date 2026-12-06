@@ -7,9 +7,37 @@ Two raw AI-generated talking-head clips (Dubai Marina man, housing-society woman
 | --- | --- |
 | `output/man-comparison.mp4` | Comparison reel: raw vs edited, pure-black stage (1080×1920, 30 fps), v4 edit |
 | `output/woman-comparison.mp4` | Same layout, woman version (v3 edit) |
+| `output/man-studio-reel.mp4` | The man's v5 "Vibe Editor studio" edit (newest, see below) |
 | `output/man-edited-reel.mp4` | The man's v4 split-flap edit on its own |
 | `output/woman-edited-reel.mp4` | The woman's v3 edit (see below) |
 | `sounds/pv-*.wav` | The premium sound kit (soft clicks, glassy pops, airy whooshes, shimmer, riser, sub thump, pad) |
+
+## v5 (man): "Vibe Editor studio", the edit that shows itself being made
+
+`output/man-studio-reel.mp4` (26.7 s, 1080×1920, 30 fps, −14 LUFS). The reel opens full-screen on him, then the
+camera pulls back to reveal a live editing app: a hater's comment on top ("AI can't edit a talking-head reel."),
+Claude's agent log ticking through 15 steps, the raw SOURCE in black and white, the PROGRAM monitor playing the
+edit, and a nine-track timeline that Claude's cursors fill clip by clip while the playhead runs. At the end the
+camera flies back into the program monitor for the end card.
+
+Inside the program monitor, every effect lands on the word he says:
+- "vibe editor ✦ claude editing" on a 3D ring orbiting his neck (back half dimmed and soft, front half crisp)
+- "DUBAI Marina" huge in the sky behind him (AI cut-out), then two marina photo cards with a shutter flash
+- editor / timeline toggles switching off, then a Claude prompt that types, attaches raw.mp4 and sends
+- a blue glass ribbon spiralling around him while "cuts · captions · zooms · music · color grade" land one by one
+- a chat card ("make it feel premium ✨" → "Done · 5 edits applied"), the camera flying through "it's called"
+- "Vibe Editor" behind him with a plugin card (Install → Installed ✓)
+- a black-and-white "RAW · BEFORE" wipe on "raw version", and the colour wipe back on "watch"
+
+**Sound: no whooshes at all.** Every sound is synthesised in D major pentatonic so it all sits in one key:
+soft mallet notes and a click each time a clip lands on the timeline (panned to where it lands), crystal ticks on
+camera keyframes, keyboard taps for the log and the prompt, a harmonica tone that pans with the ring, felt-piano
+notes and a sub thock for each big word, camera shutters, toggle switches, a bubble on send, a mallet glissando
+plus crystal dust for the ribbon, a reversed felt swell into "Vibe Editor", a notification arpeggio for the
+plugin, and a felt chord with mallet sparkle on the end card. Small room reverb, ducked under the voice.
+
+Build: `python3 v5/story5.py`, `python3 v5/assets5.py` (backdrop + AI cut-outs), `python3 v5/build5.py`
+(render + sound + encode; `--skip-render` to redo only the audio).
 
 ## v4 (man): "DEPARTURES", the split-flap edit
 
