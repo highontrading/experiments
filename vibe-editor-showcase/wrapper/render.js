@@ -13,7 +13,7 @@ const path = require("path");
   const total = Math.round(cfg.T * 30);
   const frames = only ? only.map(t => Math.round(t * 30)) : [...Array(total).keys()];
   const browser = await chromium.launch();
-  const url = "file://" + path.resolve(__dirname, "stage.html");
+  const url = "file://" + path.resolve(__dirname, cfg.html || "stage.html");  // cfg.html picks another stage (e.g. stage5.html)
   let next = 0, done = 0;
   const t0 = Date.now();
   async function worker() {

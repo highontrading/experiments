@@ -8,6 +8,7 @@ Two raw AI-generated talking-head clips (Dubai Marina man, housing-society woman
 | `output/man-comparison.mp4` | Comparison reel: raw vs edited, pure-black stage (1080×1920, 30 fps), v4 edit |
 | `output/woman-comparison.mp4` | Same layout, woman version (v3 edit) |
 | `output/man-v5-edited-reel.mp4` | The man's v5 edit on its own, full-screen (newest, see below) |
+| `output/man-v5-comparison.mp4` | Comparison reel for the v5 edit: raw vs edited on a solid black stage with immersive violet light effects (31 s) |
 | `output/man-studio-reel.mp4` | The same v5 edit shown inside an editing-studio window (not needed, kept for reference) |
 | `output/man-edited-reel.mp4` | The man's v4 split-flap edit on its own |
 | `output/woman-edited-reel.mp4` | The woman's v3 edit (see below) |
@@ -37,6 +38,15 @@ pulse; an "EDITS n/5" checklist ticking on with sparkle bursts per word; a hand-
 confetti on Install; a camera-data strip on the raw version; and on "watch what it turns into" a play button that
 morphs into a render bar, fills to 100% and lands on "final cut ready ✓". Each one has its own synthesised sound
 (pin drop, focus beeps, glass shimmer, ticks, rising crystal notes), still no whooshes.
+
+**Comparison reel** (`output/man-v5-comparison.mp4`, `python3 v5/compare5.py` after `v5/build5.py`): the same beats
+as the earlier comparisons (hater comment, "AI EDITS LOOK CHEAP" struck through, raw card scanned while Claude edits,
+edited reel beside it, a before/after slider over the ribbon words, wordmark) on `wrapper/stage5.html`, restyled in
+violet on solid black with immersive layers: a 3D star field drifting towards the viewer that warps into streaks on
+the reveal, the slider and the outro; slow violet aurora light; rotating light rays and a glow pool under the edited
+reel; a ring of light orbiting it (front half over, back half behind); floor shockwaves on the big beats; a glass shine
+across the reel; mirror reflections; faint drifting light orbs. Sound is the edit's own mix plus intro/outro cues
+synthesised in the same key (pad, mallets, felt chord, sub thock), still no whooshes.
 
 In both, every effect lands on the word he says:
 - "vibe editor ✦ claude editing" on a 3D ring orbiting his neck (back half dimmed and soft, front half crisp)

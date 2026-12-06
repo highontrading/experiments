@@ -590,12 +590,12 @@ function burst(par, cx, cy, at, o = {}) {
     const ws = c.w.map(([tx, at]) => { const s = $(`<span style="display:inline-block;margin:0 9px;transform-origin:50% 80%">${tx}</span>`); box.appendChild(s); return { s, at }; });
     UPD.push((t) => {
       if (!vis(box, t > c.t0 - 0.12 && t < endT + 0.3)) return;
-      const o = ioCubic(prog(t, endT, 0.25));
+      const o = ioCubic(prog(t, endT, 0.25)), gate = c.t0 > EL.plugin.t0 ? oCubic(prog(t, EL.plugin.t1 + 0.32, 0.25)) : 1;  // wait for the plugin card to clear
       ws.forEach((q, k) => {
         const s = t - q.at + 0.1, p = oQuint(clamp(s / 0.35)), b = spring(s, 0.55, 15);
         const act = t >= q.at - 0.04 && (k === ws.length - 1 ? t < c.t1 + 0.1 : t < ws[k + 1].at - 0.02);
         q.s.style.color = act ? VIO : INK;
-        fx(q.s, p * (1 - o), (1 - p) * 10 + o * 10, `translateY(${((1 - b) * 34 - o * 20).toFixed(1)}px) scale(${(act ? 1.06 : 1).toFixed(3)})`);
+        fx(q.s, p * (1 - o) * gate, (1 - p) * 10 + o * 10 + (1 - gate) * 8, `translateY(${((1 - b) * 34 - o * 20).toFixed(1)}px) scale(${(act ? 1.06 : 1).toFixed(3)})`);
       });
     });
   });
