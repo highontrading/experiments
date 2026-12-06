@@ -19,12 +19,12 @@ print(f\"measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['
   OUT="$EPISODE_DIR/out/${EP}_${SLUG}.mp4"
   ffmpeg -v error -y -i "$B/picture.mp4" -i "$B/mix.wav" -filter_complex \
     "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11:$M:linear=true,alimiter=limit=0.79:level=disabled,aresample=48000[au]" \
-    -map 0:v -map "[au]" -c:v libx264 -preset slow -crf "${CRF:-20}" -maxrate 12M -bufsize 24M -tune grain -pix_fmt yuv420p \
+    -map 0:v -map "[au]" -c:v libx264 -preset slow -crf "${CRF:-20}" -maxrate 7M -bufsize 14M -tune grain -pix_fmt yuv420p \
     -c:a aac -b:a 256k -shortest -movflags +faststart "$OUT"
   SZ=$(stat -c %s "$OUT")
   if [ "$SZ" -gt 100000000 ]; then
     echo "over 100 MB, re-encoding at CRF 23"
-    ffmpeg -v error -y -i "$OUT" -c:v libx264 -preset slow -crf 23 -tune grain -pix_fmt yuv420p -c:a copy -movflags +faststart "$OUT.tmp.mp4"
+    ffmpeg -v error -y -i "$OUT" -c:v libx264 -preset slow -crf 23 -maxrate 6M -bufsize 12M -tune grain -pix_fmt yuv420p -c:a copy -movflags +faststart "$OUT.tmp.mp4"
     mv "$OUT.tmp.mp4" "$OUT"
   fi
   cp "$B/contact_sheet.jpg" "$EPISODE_DIR/out/${EP}_contact_sheet.jpg" 2>/dev/null || true
