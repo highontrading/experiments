@@ -25,8 +25,9 @@ Claude's agent log ticking through 15 steps, the raw SOURCE in black and white, 
 edit, and a nine-track timeline that Claude's cursors fill clip by clip while the playhead runs. At the end the
 camera flies back into the program monitor for the end card.
 
-All the type is solid black (no glass, no gradient), and the end card sits on light frosted glass so the
-black title reads. The glass ribbon and orbit lines stay violet.
+Theme: a black-purple fusion. All type is solid ink that runs from near-black at the top into deep violet at
+the bottom; the glass ribbon has a dark black-purple core with glowing violet rims; the orbit line, buttons,
+chat bubble and pills are black-purple too. The end card sits on light frosted glass so the dark title reads.
 
 In both, every effect lands on the word he says:
 - "vibe editor ✦ claude editing" on a 3D ring orbiting his neck (back half dimmed and soft, front half crisp)
