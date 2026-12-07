@@ -1,13 +1,14 @@
 import subprocess, sys, os
 from concurrent.futures import ThreadPoolExecutor
 from timeline import *
-RAW='../raw'; OUT='../segs'; os.makedirs(OUT,exist_ok=True)
+RAW='../raw'; OUT='../segs2'; os.makedirs(OUT,exist_ok=True)
 only=set(int(a) for a in sys.argv[1:])
 def cmd(i,s):
     n=s['n']; out=f'{OUT}/seg_{i:02d}.mp4'
     if s['src']=='BLACK':
         return ['ffmpeg','-v','error','-y','-f','lavfi','-i',f'color=c=black:s=1920x1080:r=30','-frames:v',str(n),'-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
-    z=f"({s['z0']}+({s['z1']}-{s['z0']})*on/{n})*(1+{s['punch']}*exp(-on/3.5))"
+    bump='+'.join(f"if(gte(on,{k}),exp(-(on-{k})/3),0)" for k in s['kicks']) or '0'
+    z=f"({s['z0']}+({s['z1']}-{s['z0']})*on/{n})*(1+{s['punch']}*exp(-on/3.5))*(1+0.04*({bump}))"
     sh=s['shake']*28
     x=f"clip({s['cx']}*iw-iw/zoom/2+{sh}*sin(on*2.7)*exp(-on/9),0,iw-iw/zoom)"
     y=f"clip({s['cy']}*ih-ih/zoom/2+{sh}*cos(on*3.3)*exp(-on/9),0,ih-ih/zoom)"
