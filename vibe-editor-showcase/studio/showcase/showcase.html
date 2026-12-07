@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Showcase: one raw clip -> 10 edited reels on a solid-black 3D slider -> grid -> CTA. Works at 1080x1920 and 1920x1080. -->
+<link rel="stylesheet" href="../lib/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { overflow: hidden; background: #000; }
+  body { font-family: "Inter Display", "Inter", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #st { position: absolute; left: 0; top: 0; overflow: hidden; background: #000; }
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .stage { position: absolute; left: 0; top: 0; perspective: 2200px; perspective-origin: 50% 45%; }
+  .card { position: absolute; left: 0; top: 0; border-radius: 34px; overflow: hidden; background: #0d0d0d; transform-origin: 50% 50%;
+          box-shadow: 0 40px 120px rgba(0,0,0,.9); will-change: transform; }
+  .card img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .card .dim { position: absolute; inset: 0; background: #000; }
+  .card .edge { position: absolute; inset: 0; border-radius: 34px; border: 2px solid rgba(255,255,255,.13); }
+  .refl { -webkit-box-reflect: below 18px linear-gradient(transparent 76%, rgba(255,255,255,.16)); }
+  .bignum { position: absolute; font-family: "Inter Display"; font-weight: 800; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.07);
+            line-height: 1; letter-spacing: -8px; white-space: nowrap; }
+  .hd { position: absolute; display: flex; align-items: center; gap: 14px; font-weight: 600; color: rgba(255,255,255,.72); letter-spacing: .5px; }
+  .pill { border: 1.5px solid rgba(255,255,255,.22); border-radius: 999px; color: rgba(255,255,255,.8); font-weight: 600; letter-spacing: 1.5px;
+          text-transform: uppercase; white-space: nowrap; }
+  .lab { position: absolute; text-align: center; }
+  .lab .row { display: flex; align-items: baseline; justify-content: center; gap: 22px; }
+  .lab .ix { font-weight: 700; color: rgba(255,255,255,.4); font-variant-numeric: tabular-nums; }
+  .lab .nm { font-weight: 800; letter-spacing: -1.5px; white-space: nowrap; }
+  .lab .tg { color: rgba(255,255,255,.55); font-weight: 500; margin-top: 12px; white-space: nowrap; }
+  .segs { position: absolute; display: flex; gap: 10px; }
+  .segs i { display: block; height: 5px; border-radius: 3px; background: rgba(255,255,255,.16); overflow: hidden; position: relative; }
+  .segs i b { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; }
+  .head { position: absolute; left: 0; text-align: center; font-weight: 800; letter-spacing: -2.5px; line-height: 1.02; white-space: nowrap; }
+  .sub { position: absolute; left: 0; text-align: center; color: rgba(255,255,255,.6); font-weight: 500; white-space: nowrap; }
+  .rawtag { position: absolute; left: 24px; top: 24px; font-weight: 700; font-size: 22px; letter-spacing: 3px; padding: 10px 16px 8px; border-radius: 10px;
+            background: rgba(0,0,0,.55); color: #fff; }
+  .cta { position: absolute; left: 0; text-align: center; }
+  .grad { background: linear-gradient(92deg, #fff 0%, #fff 45%, #F3B6A0 70%, #D97757 100%); -webkit-background-clip: text; color: transparent; }
+</style></head>
+<body><div id="st"></div>
+<script>
+"use strict";
+const C = window.CFG, W = C.W, H = C.H, V = H > W, T = C.T, IT = C.items;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, t0, d) => clamp((t - t0) / d), lerp = (a, b, p) => a + (b - a) * p;
+const oCubic = p => 1 - Math.pow(1 - p, 3), oQuint = p => 1 - Math.pow(1 - p, 5), oExpo = p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+const ioCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, ioQuint = p => p < .5 ? 16 * p ** 5 : 1 - Math.pow(-2 * p + 2, 5) / 2;
+function spring(s, z = 0.7, w = 13) { if (s <= 0) return 0; const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + (z * w / wd) * Math.sin(wd * s)); }
+const $ = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstElementChild; };
+const pad = (n, k = 5) => String(n).padStart(k, "0");
+const ST = document.getElementById("st"); ST.style.width = W + "px"; ST.style.height = H + "px";
+document.body.style.width = W + "px"; document.body.style.height = H + "px";
+const CLAUDE = (s, c = "#D97757") => `<svg width="${s}" height="${s}" viewBox="0 0 52 52"><g fill="${c}">${[...Array(8)].map((_, k) => `<rect x="23" y="2" width="6" height="22" rx="3" transform="rotate(${k * 45} 26 26)"/>`).join("")}</g></svg>`;
+
+// ------------------------------------------------------------------ layout (per orientation)
+const L = V ? {
+  cw: 600, ch: 1067, cx: 540, cy: 850, x1: 455, x2: 215, rot: 30, z: 240, sideS: 0.80,
+  num: [540, 820, 760], hd: [60, 118, 28], lab: [1438, 30, 70, 30], segs: [140, 1650, 800],
+  head: [150, 96], sub: [270, 36], grid: { rows: [3, 4, 3], w: 236, gap: 22, top: 330 }, ctaY: 690, cta: [170, 54, 30],
+} : {
+  cw: 452, ch: 804, cx: 960, cy: 478, x1: 520, x2: 300, rot: 32, z: 260, sideS: 0.80,
+  num: [960, 470, 620], hd: [64, 52, 24], lab: [905, 24, 50, 24], segs: [660, 1040, 600],
+  head: [78, 74], sub: [168, 30], grid: { rows: [5, 5], w: 214, gap: 24, top: 210 }, ctaY: 330, cta: [150, 48, 26],
+};
+const intro = C.intro, ds = C.ds, hold = C.hold, Lk = (i) => intro + i * ds;
+const tGrid = Lk(9) + hold, tCTA = tGrid + 1.9;
+
+// ------------------------------------------------------------------ background
+const GL = ST.appendChild($(`<div class="glow"></div>`));
+GL.style.width = GL.style.height = (V ? 1500 : 1600) + "px";
+GL.style.left = (L.cx - (V ? 750 : 800)) + "px"; GL.style.top = (L.cy - (V ? 750 : 800)) + "px";
+GL.style.background = "radial-gradient(circle, rgba(255,255,255,.075) 0%, rgba(255,255,255,.025) 32%, rgba(0,0,0,0) 62%)";
+const FLOOR = ST.appendChild($(`<div class="glow" style="border-radius:0;left:0;width:${W}px;height:2px;top:${L.cy + L.ch / 2 + 2}px;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.10) 50%, rgba(255,255,255,0))"></div>`));
+const NUM = ST.appendChild($(`<div class="bignum" style="font-size:${L.num[2]}px"></div>`));
+
+// ------------------------------------------------------------------ cards
+const STAGE = ST.appendChild($(`<div class="stage" style="width:${W}px;height:${H}px"></div>`));
+const mkCard = () => { const c = STAGE.appendChild($(`<div class="card refl" style="width:${L.cw}px;height:${L.ch}px"><img><div class="dim"></div><div class="edge"></div></div>`)); return c; };
+const RAW = mkCard(); RAW.appendChild($(`<div class="rawtag">RAW · OFF THE PHONE</div>`));
+const CARDS = IT.map(() => mkCard());
+
+// ------------------------------------------------------------------ texts
+const HD = ST.appendChild($(`<div class="hd" style="left:${L.hd[0]}px;top:${L.hd[1]}px;font-size:${L.hd[2]}px">${CLAUDE(L.hd[2] + 8)}<span>Made with <b style="color:#fff">Vibe Editor</b></span></div>`));
+const HR = ST.appendChild($(`<div class="pill" style="position:absolute;right:${L.hd[0]}px;top:${L.hd[1] - 8}px;font-size:${L.hd[2] - 6}px;padding:12px 22px 10px">Edited by chatting · no timeline</div>`));
+const LAB = ST.appendChild($(`<div class="lab" style="left:0;width:${W}px;top:${L.lab[0]}px"><div class="row"><span class="ix" style="font-size:${L.lab[1]}px"></span><span class="nm" style="font-size:${L.lab[2]}px"></span></div><div class="tg" style="font-size:${L.lab[3]}px"></div></div>`));
+const SEGS = ST.appendChild($(`<div class="segs" style="left:${(W - L.segs[2]) / 2}px;top:${L.segs[1]}px;width:${L.segs[2]}px">${IT.map(() => `<i style="flex:1"><b></b></i>`).join("")}</div>`));
+const HEAD = ST.appendChild($(`<div class="head" style="width:${W}px;font-size:${L.head[1]}px;top:${L.head[0]}px"></div>`));
+const SUB = ST.appendChild($(`<div class="sub" style="width:${W}px;font-size:${L.sub[1]}px;top:${L.sub[0]}px"></div>`));
+const CTA = ST.appendChild($(`<div class="cta" style="width:${W}px;top:${L.ctaY}px">
+  <div style="display:flex;justify-content:center;margin-bottom:${V ? 44 : 30}px">${CLAUDE(V ? 92 : 76)}</div>
+  <div class="grad" style="font-weight:800;font-size:${L.cta[0]}px;letter-spacing:-6px;line-height:1">Vibe Editor</div>
+  <div style="font-weight:500;font-size:${L.cta[1]}px;color:rgba(255,255,255,.72);margin-top:${V ? 26 : 18}px">a plugin for Claude</div>
+  <div class="pill" style="display:inline-block;margin-top:${V ? 60 : 40}px;font-size:${L.cta[2]}px;padding:22px 44px 19px;border-color:rgba(255,255,255,.35)">Edit your reels by chatting</div></div>`));
+
+// ------------------------------------------------------------------ slider position f(t): holds on each card, eases to the next
+function focus(t) {
+  if (t < intro) return 0;
+  const k = Math.min(9, Math.floor((t - intro) / ds)), u = t - Lk(k);
+  if (k >= 9 || u < hold) return k;
+  return k + ioQuint(clamp((u - hold) / (ds - hold)));
+}
+// coverflow geometry for offset d (0 = centre)
+function flow(d) {
+  const a = Math.abs(d), s = Math.sign(d);
+  const x = s * (a <= 1 ? a * L.x1 : L.x1 + (a - 1) * L.x2);
+  const sc = a <= 1 ? lerp(1, L.sideS, a) : L.sideS - (a - 1) * 0.08;
+  return { x: L.cx + x, y: L.cy, s: sc, ry: -clamp(d, -1.4, 1.4) * L.rot, z: -Math.min(a, 3) * L.z, dim: clamp(a * 0.62, 0, 0.85), o: clamp(3.4 - a), zi: 100 - Math.round(a * 10) };
+}
+// grid geometry for card i
+function gridPos(i) {
+  const g = L.grid, rows = g.rows; let r = 0, k = i; while (k >= rows[r]) { k -= rows[r]; r++; }
+  const h = g.w * 16 / 9, n = rows[r], rowW = n * g.w + (n - 1) * g.gap;
+  return { x: (W - rowW) / 2 + k * (g.w + g.gap) + g.w / 2, y: g.top + r * (h + g.gap) + h / 2, s: g.w / L.cw, ry: 0, z: 0, dim: 0, o: 1, zi: 50 };
+}
+function place(el, p) {
+  el.style.transform = `translate3d(${(p.x - L.cw / 2).toFixed(2)}px, ${(p.y - L.ch / 2).toFixed(2)}px, ${p.z.toFixed(1)}px) rotateY(${p.ry.toFixed(2)}deg) scale(${p.s.toFixed(4)})`;
+  el.querySelector(".dim").style.opacity = p.dim.toFixed(3); el.style.opacity = p.o.toFixed(3); el.style.zIndex = p.zi;
+  el.style.display = p.o > 0.002 ? "block" : "none";
+}
+async function setImg(img, src) { if (img.dataset.src !== src) { img.src = src; img.dataset.src = src; await img.decode().catch(() => {}); } }
+const reelFrame = (i, t) => { const n = IT[i].n, D = n / 30; let r = IT[i].s + (t - Lk(i)); r = ((r % D) + D) % D; return Math.min(n, Math.floor(r * 30) + 1); };
+
+window.ready = new Promise(res => document.addEventListener("DOMContentLoaded", async () => {
+  await Promise.all(["800 100px 'Inter Display'", "500 40px 'Inter Display'", "600 30px 'Inter Display'"].map(f => document.fonts.load(f).catch(() => {})));
+  await document.fonts.ready; res();
+}));
+
+window.renderAt = async (t) => {
+  const jobs = [], f = focus(t);
+  // ---------- intro: the raw clip alone, then ten edits fan out of it
+  const fan = ioQuint(prog(t, 1.75, intro - 1.75));            // 0 stacked behind raw -> 1 carousel
+  const rawOut = prog(t, 2.0, 0.9);
+  const toGrid = ioQuint(prog(t, tGrid, 1.05));
+  const ctaIn = prog(t, tCTA, 0.6);
+  if (t < intro + 0.1) {
+    const e = oCubic(prog(t, 0, 0.6));
+    const p = { x: L.cx, y: L.cy + (1 - e) * 60, s: lerp(0.9, 1, e), ry: 0, z: 0, dim: 0, o: e * (1 - rawOut), zi: 200 };
+    place(RAW, p);
+    jobs.push(setImg(RAW.querySelector("img"), `frames/raw-${C.job}/${pad(Math.min(150, Math.floor(t * 30) + 1))}.jpg`));
+  } else RAW.style.display = "none";
+  CARDS.forEach((el, i) => {
+    let p = flow(i - f);
+    if (t < intro) {                                            // stacked behind the raw card, then spread
+      const st = { x: L.cx, y: L.cy, s: 0.92, ry: 0, z: -40 - i * 12, dim: 0.4, o: i < 4 ? clamp(fan * 3) : clamp(fan * 2 - 0.3), zi: 90 - i };
+      p = { x: lerp(st.x, p.x, fan), y: p.y, s: lerp(st.s, p.s, fan), ry: lerp(0, p.ry, fan), z: lerp(st.z, p.z, fan), dim: lerp(st.dim, p.dim, fan), o: Math.min(p.o, st.o), zi: p.zi };
+      if (i === 0) p.o = clamp(fan * 4);
+    }
+    if (toGrid > 0) {
+      const g = gridPos(i), a = toGrid, base = flow(i - 9);
+      const o = Math.max(base.o, 0);
+      p = { x: lerp(base.x, g.x, a), y: lerp(base.y, g.y, a), s: lerp(base.s, g.s, a), ry: lerp(base.ry, 0, a), z: lerp(base.z, 0, a), dim: lerp(base.dim, 0, a) + 0.8 * oCubic(ctaIn),
+            o: lerp(o, 1, clamp(a * 2.5)), zi: a > 0.5 ? 50 : base.zi };
+    }
+    place(el, p);
+    if (p.o > 0.002) jobs.push(setImg(el.querySelector("img"), `frames/${IT[i].id}/${pad(reelFrame(i, t))}.jpg`));
+  });
+  STAGE.querySelectorAll(".card").forEach(c => c.classList.toggle("refl", toGrid < 0.3));
+  // ---------- glow + floor + big number
+  GL.style.opacity = (1 - toGrid * 0.6).toFixed(3);
+  FLOOR.style.opacity = (clamp(fan) * (1 - toGrid)).toFixed(3);
+  const k = Math.round(f), inSl = t >= intro - 0.3 && toGrid < 0.01;
+  NUM.textContent = pad(k + 1, 2);
+  const nb = (V ? 1 : 1) * 0;
+  NUM.style.left = (L.num[0] - NUM.offsetWidth / 2 - (f - k) * 300 + nb) + "px"; NUM.style.top = (L.num[1] - L.num[2] / 2) + "px";
+  NUM.style.opacity = (inSl ? 1 - Math.abs(f - k) * 1.8 : 0).toFixed(3);
+  // ---------- header
+  const hv = oCubic(prog(t, 0.3, 0.6)) * (1 - prog(t, tCTA - 0.2, 0.4));
+  HD.style.opacity = HR.style.opacity = hv.toFixed(3);
+  // ---------- label under the centred card
+  const li = clamp(Math.round(f), 0, 9), lf = Math.abs(f - li);
+  LAB.querySelector(".ix").textContent = pad(li + 1, 2); LAB.querySelector(".nm").textContent = IT[li].name; LAB.querySelector(".tg").textContent = IT[li].tags;
+  const lt = t - Lk(li), la = t < intro ? 0 : oCubic(clamp((lt + 0.05) / 0.45));
+  LAB.style.opacity = (la * (1 - clamp(lf * 3)) * (1 - prog(t, tGrid - 0.1, 0.35))).toFixed(3);
+  LAB.style.transform = `translateY(${((1 - la) * 26 + lf * 30).toFixed(1)}px)`;
+  // ---------- progress segments
+  SEGS.style.opacity = (oCubic(prog(t, intro - 0.4, 0.5)) * (1 - prog(t, tGrid - 0.1, 0.35))).toFixed(3);
+  [...SEGS.children].forEach((s, i) => { const v = clamp((t - Lk(i)) / ds); s.firstElementChild.style.width = (100 * (i < 9 ? v : clamp((t - Lk(9)) / hold))) + "%"; });
+  // ---------- headline: intro, then outro
+  let head = "", sub = "", hop = 0, hy = 0;
+  if (t < intro + 0.2) {
+    const a = prog(t, 0.25, 0.5), sw = prog(t, 1.45, 0.25);
+    if (t < 1.58) { head = "One raw clip."; sub = "Shot on a phone. No edits."; hop = oCubic(a) * (1 - sw); hy = (1 - oCubic(a)) * 30; }
+    else { head = "Ten edits."; sub = "Every one made by chatting with Claude."; const b = prog(t, 1.58, 0.4); hop = oCubic(b) * (1 - prog(t, intro - 0.25, 0.4)); hy = (1 - oCubic(b)) * 30; }
+  } else if (t > tGrid + 0.3) {
+    head = "10 styles. 1 raw clip."; sub = "Zero timelines. Zero keyframes.";
+    const b = prog(t, tGrid + 0.35, 0.5); hop = oCubic(b) * (1 - prog(t, tCTA - 0.1, 0.35)); hy = (1 - oCubic(b)) * 30;
+  }
+  HEAD.textContent = head; SUB.textContent = sub;
+  HEAD.style.opacity = SUB.style.opacity = hop.toFixed(3);
+  HEAD.style.transform = `translateY(${hy.toFixed(1)}px)`; SUB.style.transform = `translateY(${(hy * 1.4).toFixed(1)}px)`;
+  const side = !V && t < intro + 0.2;
+  for (const el of [HEAD, SUB]) { el.style.left = side ? "120px" : "0px"; el.style.width = side ? "620px" : W + "px"; el.style.textAlign = side ? "left" : "center"; el.style.whiteSpace = side ? "normal" : "nowrap"; }
+  if (side) { HEAD.style.top = "400px"; SUB.style.top = "520px"; HEAD.style.fontSize = "92px"; SUB.style.fontSize = "32px"; }
+  else if (!V && t > tGrid) { HEAD.style.top = "70px"; SUB.style.top = "150px"; HEAD.style.fontSize = "64px"; SUB.style.fontSize = "28px"; }
+  else { HEAD.style.top = L.head[0] + "px"; SUB.style.top = L.sub[0] + "px"; HEAD.style.fontSize = L.head[1] + "px"; SUB.style.fontSize = L.sub[1] + "px"; }
+  // ---------- CTA over the dimmed grid
+  CTA.style.opacity = oCubic(ctaIn).toFixed(3);
+  CTA.style.transform = `translateY(${((1 - spring(t - tCTA, 0.75, 10)) * 60).toFixed(1)}px) scale(${(1 + 0.012 * clamp(t - tCTA - 0.6, 0, 3)).toFixed(4)})`;
+  await Promise.all(jobs);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+</script></body></html>

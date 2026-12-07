@@ -19,7 +19,7 @@ const path = require("path");
   let next = 0, done = 0, errors = 0;
   const t0 = Date.now();
   async function worker() {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: cfg.W || 1080, height: cfg.H || 1920 }, deviceScaleFactor: 1 });
     page.on("pageerror", e => { errors++; if (errors < 6) console.error("PAGE ERROR", e.message); });
     page.on("console", m => { if (m.type() === "error" && errors++ < 6) console.error("CONSOLE", m.text()); });
     await page.addInitScript(c => { window.CFG = c; }, cfg);

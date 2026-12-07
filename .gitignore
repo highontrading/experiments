@@ -13,3 +13,5 @@ vibe-editor-showcase/studio/build/
 vibe-editor-showcase/studio/cache/man/
 vibe-editor-showcase/studio/cache/woman/
 vibe-editor-showcase/studio/cache/*.log
+vibe-editor-showcase/studio/showcase/build/
+vibe-editor-showcase/studio/showcase/frames/
