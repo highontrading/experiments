@@ -52,7 +52,7 @@ SHOTS = [
     shot("stone_13", at="Milestone thirteen.", set="road", st=DRY, cam=push("road_stone", 0.12)),
     shot("soldier_stands", at="A soldier stood", set="road", st=DRY, cam=push((1.2, 600, 1000), 0.06),
          cast=[soldier_road("blank")]),
-    shot("soldier_trunk", at="A tin trunk", set="road", st=DRY, cam=push((1.9, 720, 1100), 0.06),
+    shot("soldier_trunk", at="A tin trunk", set="road", st=DRY, cam=push((1.5, 420, 1050), 0.06),
          cast=[soldier_road("blank")]),
     shot("soldier_letter", at="A letter in his hand.", set="road", st=DRY, cam=push((2.1, 520, 1300), 0.08),
          cast=[soldier_road("blank")]),
