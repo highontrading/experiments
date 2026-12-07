@@ -1,82 +1,89 @@
-// Text Inside Body: his silhouette becomes a typographic portrait. Lines of serif and condensed type,
-// scrolling in alternating directions, fill only the cut-out; the room stays real around him.
+// Text Inside Body: his silhouette becomes a typographic portrait. Dense lines of condensed and serif type,
+// drifting in alternating directions, fill only the cut-out; the letters are windows onto his own image.
 FX.def("text-inside-body", {
   name: "Text Inside Body", cat: "person",
-  desc: "The speaker's silhouette fills with drifting lines of serif and condensed type, a living typographic portrait cut exactly to his body while the room stays real.",
-  use: "Manifesto lines, brand words or a name: any beat where the person should literally be the message.",
+  desc: "The speaker turns into a typographic portrait: drifting lines of condensed and serif type fill only his silhouette, each letter a window onto his own image, while the room stays real.",
+  use: "Manifesto lines, brand words or a name: any beat where the person should literally become the message.",
   needs: ["cut", "head"],
-  params: { words: "CREATE · DIRECT · EDIT · REPEAT", accent: "Vision" },
+  params: { words: "CREATE DIRECT EDIT REPEAT", accent: "vision" },
   pre: 0.0, post: 0.1,
-  sfx: [["pv-shimmer", 0.02, -17], ["pv-whoosh", 0.05, -20, 0.2], ["pv-glass", 0.3, -21], ["pv-reverse", 0.98, -20]],
+  sfx: [["pv-shimmer", 0.02, -17], ["pv-whoosh", 0.04, -21, 0.2], ["pv-glass", 0.34, -22], ["pv-reverse", 0.96, -20]],
   setup(L) {
+    const words = ["CREATE", "DIRECT", "EDIT", "REPEAT"];
+    const specs = [];   // [kind, size, y]
+    let y = 300;
+    for (let i = 0; y < 1940; i++) {
+      const kind = i % 4 === 1 ? "serif-i" : i % 4 === 3 ? "serif" : "cond";
+      const small = y < 600;   // finer type over the head so the face still reads through the letters
+      const size = kind === "cond" ? (small ? 50 : 84) : (small ? 54 : 92);
+      specs.push([kind, size, y]); y += Math.round(size * (kind === "cond" ? 0.98 : 0.94));
+    }
+    const ACC = specs.findIndex(([kd, sz, yy]) => kd === "serif-i" && yy > 780);
+    const lineHTML = (kind, i, layer) => {
+      if (kind === "cond") return Array(14).fill(0).map((_, j) => words[(i + j) % 4]).join(" ");
+      const ph = kind === "serif-i" ? ["be the work", "make it yours", "frame by frame"] : ["the work", "the edit", "the cut"];
+      return Array(9).fill(0).map((_, j) => {
+        if (i === ACC && j === 3) return `<span class="acc" style="${layer ? "color:var(--ember)" : ""}">vision</span>`;
+        return ph[(i + j) % 3];
+      }).join(" · ");
+    };
+    const mkLayer = (parent, layer) => specs.map(([kind, size, yy], i) => {
+      const ln = el("div", "abs", parent);
+      const font = kind === "cond" ? `400 ${size}px Condensed` : `${kind === "serif-i" ? "italic " : ""}400 ${size}px var(--serif)`;
+      ln.style.cssText = `left:0;top:${yy}px;white-space:nowrap;font:${font};letter-spacing:${kind === "cond" ? ".005em" : "-.015em"};line-height:1;` +
+        `color:${layer ? "rgba(242,237,227,.15)" : "#F2EDE3"};`;
+      ln.innerHTML = lineHTML(kind, i, layer);
+      return { ln, kind, i, acc: ln.querySelector(".acc") };
+    });
     // masked group: everything inside shows only where the person cut-out is opaque
     const wrap = el("div", "abs", L.IF);
-    wrap.style.cssText = "left:0;top:0;width:1080px;height:1920px;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;";
+    wrap.style.cssText = "left:0;top:0;width:1080px;height:1920px;-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;isolation:isolate;";
     const fill = el("div", "abs", wrap);
-    fill.style.cssText = "left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#121214 0%,#0A0A0B 60%,#060607 100%);";
-    const words = ["CREATE", "DIRECT", "EDIT", "REPEAT"];
-    const lines = [];
-    const specs = [
-      // [kind, size, y]
-      ["mono", 26, 380], ["serif", 150, 420], ["cond", 132, 560], ["serif-i", 150, 690], ["mono", 26, 860],
-      ["cond", 132, 900], ["serif", 150, 1030], ["cond", 132, 1180], ["serif-i", 150, 1310], ["mono", 26, 1480],
-      ["cond", 132, 1520], ["serif", 150, 1650], ["cond", 132, 1800],
-    ];
-    specs.forEach(([kind, size, y], i) => {
-      const ln = el("div", "abs", wrap);
-      let font, col, html, ls;
-      if (kind === "mono") { font = `500 ${size}px var(--mono)`; col = "var(--muted)"; ls = ".32em";
-        html = Array(10).fill("VIBE FX · TYPOGRAPHIC PORTRAIT · 1080 × 1920 · ").join(""); }
-      else if (kind === "cond") { font = `400 ${size}px Condensed`; col = "var(--ivory)"; ls = ".01em";
-        html = Array(8).fill(0).map((_, j) => words[(i + j) % 4]).join("<span style='color:rgba(242,237,227,.22);padding:0 .25em'>/</span>"); }
-      else { font = `${kind === "serif-i" ? "italic " : ""}400 ${size}px var(--serif)`; col = "var(--bone)"; ls = "-.02em";
-        html = Array(6).fill(0).map((_, j) => (i * 3 + j) % 5 === 2 ? `<span class="acc" style="color:var(--ember);font-style:italic">Vision</span>` : (kind === "serif-i" ? "<i>be the work</i>" : "the work")).join("<span style='opacity:.35;padding:0 .3em'>—</span>"); }
-      ln.style.cssText = `left:0;top:${y}px;white-space:nowrap;font:${font};letter-spacing:${ls};color:${col};line-height:1;will-change:transform;`;
-      ln.innerHTML = html;
-      lines.push({ ln, kind, y, i });
-    });
-    // only keep one ember accent visible: hide the others
-    const accs = [...wrap.querySelectorAll(".acc")];
-    accs.forEach((a, j) => { if (j !== 3) { a.style.color = "var(--bone)"; } });
-    // soft top light inside the body (gives it volume)
-    const sheen = el("div", "abs", wrap);
-    sheen.style.cssText = "left:0;top:0;width:1080px;height:1920px;background:radial-gradient(60% 40% at 50% 30%,rgba(242,237,227,.10),transparent 70%);";
+    fill.style.cssText = "left:0;top:0;width:1080px;height:1920px;background:#09090A;";
+    const A = mkLayer(wrap, 0);
+    const img = el("div", "abs", wrap);
+    img.style.cssText = "left:0;top:0;width:1080px;height:1920px;mix-blend-mode:multiply;filter:brightness(1.55) contrast(1.08) saturate(.85);";
+    const B = mkLayer(wrap, 1);
     // scan line that reveals / hides the type
     const scan = el("div", "abs", L.IF);
-    scan.style.cssText = "left:0;width:1080px;height:2px;top:0;background:linear-gradient(90deg,transparent,rgba(242,237,227,.0) 18%,rgba(242,237,227,.9) 50%,rgba(242,237,227,0) 82%,transparent);box-shadow:0 0 24px rgba(242,237,227,.5);";
+    scan.style.cssText = "left:0;width:1080px;height:2px;top:0;background:linear-gradient(90deg,transparent 15%,rgba(242,237,227,.85) 50%,transparent 85%);box-shadow:0 0 22px rgba(242,237,227,.45);";
     const lab = el("div", "abs label", L.OV);
     lab.style.cssText += ";left:72px;top:1470px;white-space:nowrap;";
-    lab.innerHTML = `<span class="dot" style="margin-right:14px;vertical-align:2px"></span>TYPE · MASKED TO SUBJECT`;
-    return { wrap, fill, lines, scan, sheen, lab };
+    lab.innerHTML = `<span class="dot" style="margin-right:14px;vertical-align:2px"></span>TYPE MASK`;
+    return { wrap, img, lines: A.concat(B), scan, lab };
   },
   frame(k, L, s) {
     const url = L.cutUrl(k.ft); L.need(url);
     const m = `url("${url}")`;
-    if (s.wrap.dataset.m !== m) { s.wrap.style.webkitMaskImage = m; s.wrap.style.maskImage = m; s.wrap.dataset.m = m; }
-    // reveal: a horizontal wipe from the head down, exit: wipe back up
-    const top = 330, bot = 1940;
-    const rin = ioCubic(clamp(k.lt / 0.34));
-    const rout = iCubic(clamp((k.lt - (k.d - 0.22)) / 0.22));
+    if (s.wrap.dataset.m !== m) { s.wrap.style.webkitMaskImage = m; s.wrap.dataset.m = m; }
+    L.frameEl(s.img);
+    const dim = k.env(0.3, 0.2);
+    L.video({ filter: `brightness(${(1 - 0.22 * dim).toFixed(3)})` });
+    // reveal: a wipe from the crown down; exit: wipe back up from the crown
+    const top = 330, bot = 1930;
+    const rin = oQuart(clamp(k.lt / 0.3));
+    const rout = ioCubic(clamp((k.lt - (k.d - 0.2)) / 0.2));
     const yIn = lerp(top, bot, rin), yOut = lerp(top, bot, rout);
-    // visible band = [yOut, yIn]
-    const clip = `inset(${Math.max(0, yOut).toFixed(1)}px 0 ${Math.max(0, 1920 - yIn).toFixed(1)}px 0)`;
-    s.wrap.style.clipPath = clip;
+    s.wrap.style.clipPath = `inset(${Math.max(0, yOut).toFixed(1)}px 0 ${Math.max(0, 1920 - yIn).toFixed(1)}px 0)`;
     vis(s.wrap, yIn > yOut + 1);
-    // lines drift in alternating directions, with a slight ease so it feels alive, not linear
-    const drift = k.lt * 1.0 + 0.25 * oCubic(clamp(k.lt / 0.6));
-    s.lines.forEach(({ ln, kind, i }) => {
-      const dir = i % 2 ? 1 : -1, sp = kind === "mono" ? 120 : kind === "cond" ? 210 : 170;
-      const x = -600 + dir * drift * sp - (i * 137) % 400;
+    // lines drift in alternating directions (eased start so it feels alive)
+    const drift = k.lt + 0.35 * oCubic(clamp(k.lt / 0.5));
+    s.lines.forEach(({ ln, kind, i, acc }) => {
+      const dir = i % 2 ? 1 : -1, sp = kind === "cond" ? 150 : 110;
+      let x = -700 + dir * drift * sp - (i * 173) % 360;
+      if (acc) x = 545 - acc.offsetLeft - acc.offsetWidth / 2 + dir * (drift - 0.7) * sp;   // accent word crosses the chest
+
       ln.style.transform = `translateX(${x.toFixed(1)}px)`;
     });
-    // scan line rides the reveal / hide edge
-    const scanY = k.lt < k.d - 0.24 ? yIn : yOut;
-    const scanA = k.lt < k.d - 0.24 ? (1 - clamp((rin - 0.85) / 0.15)) * clamp(k.lt / 0.04) : clamp(rout * 8) * (1 - clamp((rout - 0.85) / 0.15));
+    // scan line rides the moving edge
+    const exiting = k.lt > k.d - 0.2;
+    const scanY = exiting ? yOut : yIn;
+    const scanA = exiting ? clamp(rout * 10) * (1 - clamp((rout - 0.8) / 0.2)) : clamp(k.lt / 0.03) * (1 - clamp((rin - 0.8) / 0.2));
     s.scan.style.transform = `translateY(${scanY.toFixed(1)}px)`;
     s.scan.style.opacity = scanA.toFixed(3);
-    // a subtle push-in for weight
-    const cz = Math.min(oCubic(clamp(k.lt / 0.5)), 1 - ioCubic(clamp((k.lt - (k.d - 0.25)) / 0.25)));
-    L.cam({ s: 1 + 0.025 * cz });
+    // a gentle push-in for weight, back to rest by t1
+    const cz = Math.min(oCubic(clamp(k.lt / 0.5)), 1 - ioCubic(clamp((k.lt - (k.d - 0.24)) / 0.24)));
+    L.cam({ s: 1 + 0.03 * cz });
     const lp = k.env(0.3, 0.2);
     fx(s.lab, lp * 0.95, 0, `translateY(${((1 - lp) * 16).toFixed(1)}px)`);
   },

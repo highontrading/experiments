@@ -5,7 +5,7 @@ FX.def("whip-pan", {
   use: "Fast transitions, 'meanwhile' beats or energy hits between two thoughts.",
   needs: ["plate"],
   pre: 0.0, post: 0.08,
-  sfx: [["pv-whip", 0.07, -13, -0.4], ["pv-tick", 0.4, -22, 0.3], ["pv-whip", 0.62, -13, 0.4], ["pv-thump", 0.93, -17]],
+  sfx: [["pv-whip", 0.07, -13, -0.4], ["pv-tick", 0.4, -22, 0.3], ["pv-whip", 0.57, -13, 0.4], ["pv-thump", 0.88, -17]],
   setup(L) {
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
@@ -33,7 +33,7 @@ FX.def("whip-pan", {
     }
     ticks.innerHTML = h + `<div style="position:absolute;left:-1000px;width:4000px;top:60px;height:1px;background:var(--hair)"></div>`;
     const mk = el("div", "abs", L.OV);
-    mk.style.cssText = "left:538px;top:1440px;width:3px;height:64px;margin-left:-1.5px;background:var(--ember);box-shadow:0 0 14px rgba(255,90,31,.7);border-radius:2px";
+    mk.style.cssText = "left:540px;top:1440px;width:3px;height:64px;margin-left:-1.5px;background:var(--ember);box-shadow:0 0 14px rgba(255,90,31,.7);border-radius:2px";
     const read = el("div", "abs", L.OV);
     read.style.cssText = "left:150px;width:780px;top:1396px;text-align:center;font:500 22px var(--mono);letter-spacing:.2em;color:var(--ivory);white-space:nowrap";
     return { strip, tiles, tape, ticks, mk, read, fb: svg.querySelector("#wp-mb feGaussianBlur"), fb2: svg.querySelector("#wp-mb2 feGaussianBlur") };
@@ -42,18 +42,18 @@ FX.def("whip-pan", {
     const W = 1080;
     // pan position u (in screen widths): 0 = speaker, 1 = empty set to the right
     const pos = (lt) => {
-      const a = ioQuint(clamp((lt - 0.06) / 0.34)), b = ioQuint(clamp((lt - 0.60) / 0.32));
+      const a = ioQuint(clamp((lt - 0.06) / 0.34)), b = ioQuint(clamp((lt - 0.55) / 0.32));
       let u = a - b;
       // landing overshoot + settle after each whip
-      const q1 = lt - 0.40, q2 = lt - 0.92;
-      if (q1 > 0 && lt < 0.62) u += 0.045 * Math.sin(q1 * 18) * Math.exp(-q1 * 9);
+      const q1 = lt - 0.40, q2 = lt - 0.87;
+      if (q1 > 0 && lt < 0.57) u += 0.045 * Math.sin(q1 * 18) * Math.exp(-q1 * 9);
       if (q2 > 0) u -= 0.04 * Math.sin(q2 * 18) * Math.exp(-q2 * 10);
       // slow drift while parked on the empty room
-      u += 0.03 * Math.sin(Math.PI * clamp((lt - 0.4) / 0.36));
+      u += 0.03 * Math.sin(Math.PI * clamp((lt - 0.4) / 0.31));
       return u;
     };
     const u = pos(k.lt);
-    const v = (pos(k.lt + 1 / 60) - pos(k.lt - 1 / 60)) * 30;   // widths per frame
+    const v = pos(k.lt + 1 / 60) - pos(k.lt - 1 / 60);   // widths per frame
     const speed = Math.abs(v) * W;                                // px per frame
     const moving = Math.abs(u) > 0.0005 || speed > 0.5;
     if (moving) {
@@ -81,7 +81,7 @@ FX.def("whip-pan", {
     fx(s.tape, ea, 0, `translateY(${((1 - ea) * 24).toFixed(1)}px)`);
     fx(s.mk, ea, 0, `scaleY(${(0.3 + 0.7 * ea).toFixed(3)})`);
     const hdn = ((Math.round(hd) % 360) + 360) % 360;
-    s.read.innerHTML = `<span style="color:var(--muted)">PAN</span>&nbsp;&nbsp;${String(hdn).padStart(3, "0")}°&nbsp;&nbsp;<span style="color:var(--muted)">·&nbsp;&nbsp;${Math.round(Math.abs(v) * 90 * 30)}°/S</span>`;
+    s.read.innerHTML = `<span style="color:var(--muted)">PAN</span>&nbsp;&nbsp;${String(hdn).padStart(3, "0")}°&nbsp;&nbsp;<span style="color:var(--muted)">·&nbsp;&nbsp;${String(Math.round(Math.abs(v) * 90 * 30)).padStart(3, "0")}°/S</span>`;
     fx(s.read, ea, 0, `translateY(${((1 - ea) * 16).toFixed(1)}px)`);
   },
 });

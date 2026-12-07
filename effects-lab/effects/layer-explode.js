@@ -8,7 +8,7 @@ FX.def("layer-explode", {
   params: { word: "Vibe" },
   pre: 0.0, post: 0.1,
   sfx: [["pv-whoosh", 0.0, -15], ["pv-glass", 0.14, -20, -0.3], ["pv-tick", 0.2, -22, -0.1], ["pv-tick2", 0.26, -22, 0.1], ["pv-tick", 0.32, -22, 0.3],
-    ["pv-reverse", 0.86, -19], ["pv-thump", 1.16, -12]],
+    ["pv-reverse", 0.86, -19], ["pv-thump", 1.05, -12]],
   setup(L) {
     const root = el("div", "abs", L.OV);
     root.style.cssText = "left:0;top:0;width:1080px;height:1920px;perspective:2600px;perspective-origin:540px 900px;overflow:hidden;";
@@ -29,7 +29,7 @@ FX.def("layer-explode", {
       const rim = el("div", "abs", p);
       rim.style.cssText = "inset:0;border:3px solid rgba(242,237,227,.42);pointer-events:none;";
       const lab = el("div", "abs", p);
-      lab.style.cssText = "left:0;top:-104px;display:flex;align-items:center;gap:22px;font:500 44px var(--mono);letter-spacing:.16em;color:var(--ivory);white-space:nowrap;";
+      lab.style.cssText = "right:0;top:-118px;display:flex;align-items:center;gap:24px;font:500 54px var(--mono);letter-spacing:.16em;color:var(--ivory);white-space:nowrap;transform-origin:100% 100%;";
       lab.innerHTML = `<span style="color:${accent ? "var(--ember)" : "var(--muted)"}">${n}</span><span style="width:60px;height:3px;background:${accent ? "var(--ember)" : "rgba(242,237,227,.45)"}"></span>${name}`;
       return { p, face, rim, lab };
     };
@@ -61,13 +61,15 @@ FX.def("layer-explode", {
     const e = Math.max(0, ex * (1 - sh));
     const live = e < 0.002 && lt > 0.5 || lt < 0.02;
     vis(s.root, !live);
+    // landing kick: the frame "lands" with a tiny settle (back at rest by t1)
+    const kp = clamp((lt - 1.04) / 0.18);
+    if (kp > 0 && kp < 1) L.cam({ s: 1 + 0.03 * Math.sin(kp * Math.PI) * (1 - kp) });
     if (live) return;
     L.video({ hide: true });
-    L.hud("min");
     const drift = ioSine(clamp((lt - 0.2) / 0.9));
-    const ry = -34 * e - 6 * drift * e, rx = 12 * e, sc = 1 - 0.47 * e;
-    const gap = 300 * e;
-    s.stack.style.transform = `translateY(${(40 * e).toFixed(1)}px) translateX(${(-30 * e).toFixed(1)}px) scale(${sc.toFixed(4)}) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
+    const ry = -40 * e - 7 * drift * e, rx = 14 * e, sc = 1 - 0.53 * e;
+    const gap = 400 * e;
+    s.stack.style.transform = `translateY(${(125 * e).toFixed(1)}px) translateX(${(-6 * e).toFixed(1)}px) scale(${sc.toFixed(4)}) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
     s.grid.style.opacity = (e * 0.9).toFixed(3);
     const order = [-1.5, -0.5, 0.5, 1.5];
     s.L4.forEach((l, i) => {
@@ -86,7 +88,7 @@ FX.def("layer-explode", {
     s.L4[0].face.style.filter = `brightness(${(1 - 0.25 * e).toFixed(3)})`;
     L.person(s.person);
     // type + UI layers only exist while the stack is open
-    const tv = clamp(e * 1.6) * (1 - clamp((lt - 1.02) / 0.1));
+    const tv = clamp((e - 0.35) * 2.2) * (1 - clamp((lt - 0.94) / 0.1));
     s.L4[2].p.style.opacity = s.L4[3].p.style.opacity = tv.toFixed(3);
     s.L4[1].face.style.background = `rgba(242,237,227,${(0.035 * e).toFixed(4)})`;
   },
