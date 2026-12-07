@@ -33,7 +33,7 @@ h1 em{font-style:italic}
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-block:14px}
 .bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
-.chip{font:500 14px var(--sans);color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:40px;cursor:pointer;white-space:nowrap}
+.chip{flex:none;font:500 14px var(--sans);color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:40px;cursor:pointer;white-space:nowrap}
 .chip:hover{color:var(--ink);border-color:rgba(242,237,227,.3)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip i{font-style:normal;opacity:.55;margin-left:6px}
@@ -78,7 +78,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
 .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--raise);color:var(--ink);font-size:20px;cursor:pointer}
 dialog .rel{position:relative}
 code{font-size:13px;overflow-wrap:anywhere;color:var(--mute)}
-@media(max-width:720px){.dlg{grid-template-columns:1fr;padding:16px}.dlg video{max-width:300px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile .nm{font-size:20px}.nav{display:none}.stats{gap:20px}.stat b{font-size:34px}}
+@media(max-width:720px){.dlg{grid-template-columns:1fr;padding:16px}.dlg video{max-width:300px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile .nm{font-size:20px}.nav{display:none}.stats{gap:18px;flex-wrap:nowrap}.stat b{font-size:30px}.stat span{font-size:12px}.bar .wrap{flex-direction:column;align-items:stretch;gap:10px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.chips::-webkit-scrollbar{display:none}.search{width:100%}}
 @media(prefers-reduced-motion:reduce){.tile video{transition:none}}
 </style>
 </head>
