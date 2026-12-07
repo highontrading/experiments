@@ -55,3 +55,11 @@ The annual function was called **Srishti Sutra: A Journey Through the Five Eleme
 - IMG_6444: evening finale ensemble and umbrella dance
 
 All four clips are iPhone HDR (HLG). They were tone-mapped to SDR (BT.709) and given a warm, filmic grade with highlight halation, a subtle vignette and film grain.
+
+## Revision 2: smoothness and glitch fixes
+
+- **Picture judder (from 0:15 onward, most noticeable at 0:44–0:48):** fixed a frame-timing rounding bug in assembly that repeated one frame and skipped the next, 2–9 times a second. The re-render has 0 duplicate frames.
+- **Voiceover fragments:** each narration line is now cut at the real silence before the next line. This removes a stray "Tw-" at about 0:47.6 and a "Th-" at about 0:64.1.
+- **Glitches in the original footage:** the iPhone clips contain a few spots where frames were dropped during recording. The opening Odissi shot (src 42.55s) and the Sky shot (src 128.70s) now use clean stretches of the same performances.
+- **Title audio:** the score nearly went silent under the title (0:12.5–0:15). A reversed shimmer swell now carries it into the Earth downbeat.
+- Verified: 2,640 frames, 0 duplicate frames, 0 unplanned picture jumps, 0 audio clicks, −13.8 LUFS.
