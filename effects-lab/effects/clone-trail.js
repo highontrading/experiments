@@ -41,7 +41,7 @@ FX.def("clone-trail", {
     const dt = 0.045;
     for (const d of s.clones) {
       const j = +d.dataset.j, xj = X(lt - j * dt), sep = Math.abs(x - xj);
-      const a = (j === s.N ? 0.42 : (1 - (j - 1) / s.N) * 0.62) * clamp(sep / 60) * pres;
+      const a = (j === s.N ? 0.26 : (1 - (j - 1) / s.N) * 0.62) * clamp(sep / 60) * pres;
       d.style.opacity = a.toFixed(3);
       if (a < 0.005) continue;
       d.style.transform = `translateX(${xj.toFixed(1)}px)`;
