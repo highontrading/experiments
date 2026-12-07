@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBE FX Effects Library</title>
+<meta name="claude:search" content="A dark, film-style catalog of 122 code-built video effects for vertical reels, each shown as a looping clip. Filter by category, search, hover to play, and open an effect to see what it does, when to use it, what it needs and its sound cues. Also plays the ten 15-second showcase reels. Like a motion-graphics template library or an effects lookbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium effects showroom, calm and expensive
+   IDEA a fashion lookbook crossed with a film contact sheet: every effect a 9:16 frame on black
+   PICTURE the living grid of effect clips itself, each tile playing on hover; reels in a strip below
+   COLOUR ink #0A0A0B ground, ivory #F2EDE3 type, ember #FF5A1F as the single accent (the library's own palette)
+   TYPE Instrument Serif for names and titles, Inter for everything else
+   LAYOUT modest title + filters on top, dense grid (6 cols wide, 2 on phones), reels band, detail dialog */
+:root{color-scheme:dark;--bg:#0A0A0B;--raise:#141416;--line:rgba(242,237,227,.13);--ink:#F2EDE3;--mute:rgba(242,237,227,.6);--faint:rgba(242,237,227,.38);--ember:#FF5A1F;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1480px;margin:0 auto}
+header.band{padding-bottom:12px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+h1{font:400 clamp(44px,6vw,84px)/1 var(--serif);letter-spacing:-.02em;margin:0}
+h1 em{font-style:italic}
+.lede{color:var(--mute);max-width:560px;margin:14px 0 0;font-size:17px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font:400 44px/1 var(--serif)}
+.stat span{color:var(--faint);font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-block:14px}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.chip{font:500 14px var(--sans);color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:40px;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--ink);border-color:rgba(242,237,227,.3)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.55;margin-left:6px}
+.search{height:44px;width:min(320px,100%);background:var(--raise);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:16px var(--sans);padding:0 18px}
+.search:focus,.chip:focus-visible,.tile:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:22px}
+.tile{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--raise);cursor:pointer;border:1px solid var(--line);padding:0;color:inherit;text-align:left}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile video{opacity:0;transition:opacity .2s}
+.tile.on video{opacity:1}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.tile .nm{font:400 25px/1.05 var(--serif);display:block}
+.tile .ct{font-size:12.5px;color:var(--mute);display:block;margin-top:4px}
+.tile .no{position:absolute;top:10px;left:10px;font-size:12px;font-weight:600;color:var(--ink);background:rgba(10,10,11,.6);border-radius:999px;padding:3px 9px;backdrop-filter:blur(8px)}
+.empty{color:var(--mute);padding:60px 0;text-align:center;display:none}
+h2{font:400 clamp(34px,4vw,52px)/1.05 var(--serif);margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 20px}
+.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.reel{flex:none;width:min(300px,70vw);scroll-snap-align:start}
+.reel video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block;border:1px solid var(--line)}
+.reel p{margin:10px 2px 0;font-size:14px;color:var(--mute)}
+.reel p b{color:var(--ink);font:400 22px var(--serif);margin-right:8px}
+.nav{display:flex;gap:8px;justify-content:flex-end;margin-top:-52px;margin-bottom:16px}
+.nb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--raise);color:var(--ink);font-size:18px;cursor:pointer}
+footer{color:var(--faint);font-size:14px;border-top:1px solid var(--line)}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(1040px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
+.dlg{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;background:var(--raise);border:1px solid var(--line);border-radius:22px;padding:22px;max-height:92vh;overflow:auto}
+.dlg video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
+.dt .ct{color:var(--ember);font-size:14px;font-weight:600}
+.dt h3{font:400 clamp(40px,5vw,62px)/1 var(--serif);margin:6px 0 14px;letter-spacing:-.02em}
+.dt p{margin:0 0 16px;color:var(--mute)}
+.dt p b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mute)}
+.sfx{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:18px}
+.sfx td{border-top:1px solid var(--line);padding:7px 0;color:var(--mute)}
+.sfx td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+.btn.pri{background:var(--ember);border-color:var(--ember);color:#fff}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--raise);color:var(--ink);font-size:20px;cursor:pointer}
+dialog .rel{position:relative}
+code{font-size:13px;overflow-wrap:anywhere;color:var(--mute)}
+@media(max-width:720px){.dlg{grid-template-columns:1fr;padding:16px}.dlg video{max-width:300px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile .nm{font-size:20px}.nav{display:none}.stats{gap:20px}.stat b{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.tile video{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>VIBE FX <em>Effects Library</em></h1>
+      <p class="lede">Code-built video effects for 9:16 reels, in one dark-luxury design language. Every effect is a pure function of time that any AI can place on a word of a script.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</div></header>
+
+<div class="bar band"><div class="wrap">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter by category"></div>
+  <input class="search" id="q" type="search" placeholder="Search effects" aria-label="Search effects">
+</div></div>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No effect matches that search.</p>
+</div></main>
+
+<section class="band" id="reels-band"><div class="wrap">
+  <h2>The ten showcase reels</h2>
+  <p class="sub">Each 15-second reel runs 12 or 13 effects back to back, named by the narrator as they land.</p>
+  <div class="nav"><button class="nb" id="rp" aria-label="Previous reels">←</button><button class="nb" id="rn" aria-label="Next reels">→</button></div>
+  <div class="reels" id="reels"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Footage: one AI-generated 15-second clip and its empty set. Narration: ElevenLabs. Every frame rendered in code.</div></footer>
+
+<dialog id="dlg" aria-label="Effect details"><div class="rel">
+  <div class="dlg">
+    <video id="dv" playsinline loop controls></video>
+    <div class="dt">
+      <span class="ct" id="dc"></span>
+      <h3 id="dn"></h3>
+      <p id="dd"></p>
+      <p id="du"></p>
+      <div class="tags" id="dneeds"></div>
+      <table class="sfx" id="dsfx"></table>
+      <p><b>Where it plays</b><span id="dwhere"></span></p>
+      <div class="acts">
+        <button class="btn pri" id="dcopy">Copy plan entry</button>
+        <button class="btn" id="dprev" aria-label="Previous effect">← Prev</button>
+        <button class="btn" id="dnext" aria-label="Next effect">Next →</button>
+      </div>
+      <p style="margin-top:14px"><code id="dsnip"></code></p>
+    </div>
+  </div>
+  <button class="x" id="dx" aria-label="Close">×</button>
+</div></dialog>
+
+<script>
+{
+const CAT = { person: "Person · AI cut-out", camera: "Camera & video", text: "Text & titles", ui: "UI mockups", data: "Data & infographics", decor: "Decor & graphics", frame: "Frames & transitions" };
+const NEED = { cut: "Person cut-out", plate: "Empty-set plate", head: "Head tracking" };
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let FX = [], REELS = [], cat = "all", q = "", shown = [], cur = -1;
+try { cat = localStorage.getItem("vfx-cat") || "all"; } catch (e) {}
+
+function stats() {
+  const people = FX.filter(f => (f.needs || []).includes("cut")).length;
+  $("#stats").innerHTML = [[FX.length, "effects"], [Object.keys(CAT).length, "categories"], [REELS.length, "showcase reels"], [people, "use AI cut-outs"]]
+    .map(([n, l]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+}
+function chips() {
+  const n = (c) => c === "all" ? FX.length : FX.filter(f => f.cat === c).length;
+  $("#chips").innerHTML = [["all", "All"], ...Object.entries(CAT)].map(([k, l]) =>
+    `<button class="chip" data-c="${esc(k)}" aria-pressed="${k === cat}">${esc(l)}<i>${n(k)}</i></button>`).join("");
+}
+function grid() {
+  const s = q.trim().toLowerCase();
+  shown = FX.filter(f => (cat === "all" || f.cat === cat) && (!s || (f.name + " " + f.desc + " " + f.use + " " + f.id).toLowerCase().includes(s)));
+  $("#grid").innerHTML = shown.map((f, i) => `<button class="tile" data-i="${i}" aria-label="${esc(f.name)}">
+    <img loading="lazy" src="posters/${esc(f.id)}.jpg" alt="">
+    <video muted loop playsinline preload="none" data-src="clips/${esc(f.id)}.mp4"></video>
+    <span class="no">Vol.${esc(f.reel.slice(1))} · ${String(f.pos).padStart(2, "0")}</span>
+    <span class="cap"><span class="nm">${esc(f.name)}</span><span class="ct">${esc(CAT[f.cat] || f.cat)}</span></span></button>`).join("");
+  $("#empty").style.display = shown.length ? "none" : "block";
+}
+function play(t, on) {
+  const v = t.querySelector("video");
+  if (on) { if (!v.src) v.src = v.dataset.src; v.play().then(() => t.classList.add("on")).catch(() => {}); }
+  else { t.classList.remove("on"); v.pause(); }
+}
+function open(i) {
+  cur = i; const f = shown[i]; if (!f) return;
+  $("#dc").textContent = CAT[f.cat] || f.cat;
+  $("#dn").textContent = f.name;
+  $("#dd").innerHTML = `<b>What you see</b>${esc(f.desc)}`;
+  $("#du").innerHTML = `<b>When to use it</b>${esc(f.use)}`;
+  $("#dneeds").innerHTML = (f.needs || []).length ? f.needs.map(n => `<span class="tag">${esc(NEED[n] || n)}</span>`).join("") : `<span class="tag">Works on any clip</span>`;
+  $("#dsfx").innerHTML = (f.sfx || []).map(s => `<tr><td>${esc(s[0])}</td><td class="n">+${esc(Number(s[1]).toFixed(2))} s</td><td class="n">${esc(s[2])} dB</td></tr>`).join("");
+  $("#dwhere").textContent = `Vol. ${f.reel.slice(1)}, effect ${f.pos} of ${f.of}, at ${Number(f.t0).toFixed(2)} s, window ${Number(f.t1 - f.t0).toFixed(2)} s`;
+  const snip = JSON.stringify({ effect: f.id, at: "<word or seconds>", params: f.params || {} });
+  $("#dsnip").textContent = snip; $("#dcopy").dataset.s = snip; $("#dcopy").textContent = "Copy plan entry";
+  const v = $("#dv"); v.src = `clips/${f.id}.mp4`; v.muted = false;
+  if (!$("#dlg").open) $("#dlg").showModal();
+  v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+}
+function reels() {
+  $("#reels").innerHTML = REELS.map(r => `<div class="reel"><video controls playsinline preload="none" poster="posters/${esc(r.id)}.jpg" src="reels/${esc(r.id)}.mp4"></video>
+    <p><b>Vol. ${esc(r.id.slice(1))}</b>${esc(r.names.slice(0, 3).join(", "))} and ${esc(r.names.length - 3)} more</p></div>`).join("");
+}
+
+$("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; cat = b.dataset.c;
+  try { localStorage.setItem("vfx-cat", cat); } catch (x) {} chips(); grid(); });
+$("#q").addEventListener("input", e => { q = e.target.value; grid(); });
+$("#grid").addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) open(+t.dataset.i); });
+$("#grid").addEventListener("pointerover", e => { const t = e.target.closest(".tile"); if (t && e.pointerType === "mouse") play(t, true); });
+$("#grid").addEventListener("pointerout", e => { const t = e.target.closest(".tile"); if (t && e.pointerType === "mouse" && !t.contains(e.relatedTarget)) play(t, false); });
+$("#dx").addEventListener("click", () => $("#dlg").close());
+$("#dlg").addEventListener("close", () => $("#dv").pause());
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+$("#dprev").addEventListener("click", () => open((cur - 1 + shown.length) % shown.length));
+$("#dnext").addEventListener("click", () => open((cur + 1) % shown.length));
+$("#dcopy").addEventListener("click", async (e) => { try { await navigator.clipboard.writeText(e.target.dataset.s); e.target.textContent = "Copied"; } catch (x) { e.target.textContent = "Select the line below to copy"; } });
+document.addEventListener("keydown", e => { if (!$("#dlg").open) return;
+  if (e.key === "ArrowRight") open((cur + 1) % shown.length); if (e.key === "ArrowLeft") open((cur - 1 + shown.length) % shown.length); });
+$("#rp").addEventListener("click", () => $("#reels").scrollBy({ left: -620, behavior: "smooth" }));
+$("#rn").addEventListener("click", () => $("#reels").scrollBy({ left: 620, behavior: "smooth" }));
+
+fetch("catalog.json").then(r => r.json()).then(d => { FX = d.effects; REELS = d.reels; stats(); chips(); grid(); reels(); })
+  .catch(() => { $("#grid").innerHTML = '<p class="empty" style="display:block">The catalog data did not load. Reload the page.</p>'; });
+}
+</script>
+</body>
+</html>

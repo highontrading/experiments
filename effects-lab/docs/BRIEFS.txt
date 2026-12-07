@@ -1,0 +1,122 @@
+live-cursor: (done, reference)
+clone-row: (done, reference)
+rack-focus: (done, reference)
+comment-drop: (done, reference)
+word-stamp: one heavy word (e.g. "ICONIC") slams onto the frame like an ink stamp: overshoot scale, ink-press texture, micro camera shake, a second smaller stamp.
+day-dial: a large luxury watch-style dial/rotary ring beside him spins through days (MON..SUN) with tick marks and an ember needle, settling with inertia.
+text-behind: a giant serif word sits BEHIND him (cut-out in front), rising up behind his shoulders: classic text-behind-person, perfectly readable above/around the head.
+shockwave: a radial distortion ring bursts from his chest/head: refracted ripple of the frame (canvas displacement or scaled-blurred rings), white flash core, camera kick.
+checklist: an elegant glass checklist panel at the side ticks off 4 items with drawn check marks, strike-through and ember progress.
+polaroid: the frame freezes into a polaroid photo (footage frame inside ivory paper border, hand-written caption) that drops, rotates and settles over the live shot.
+press-front: a newspaper front page (masthead, columns, headline, his photo as the lead image) slams in full-screen with a press-roll motion; hide HUD.
+impact-frame: manga-style impact: 2-frame strobing between inverted high-contrast black/white versions of the frame + speed lines + white flash, camera shake.
+blow-away: he disintegrates into drifting particles/dust (canvas particles sampled from the cut-out) blown sideways, revealing the empty set (plate) behind.
+layer-explode: the frame separates into 4-5 3D glass layers (background, person, text, UI) fanning apart in perspective with labels, then snapping back.
+predict-keys: a premium keyboard mock (keycaps) types a phrase while autocomplete predictions appear above and one is tapped.
+kinetic-type: words of a short phrase hit in rhythm around him with varied sizes/weights, tightly composed kinetic typography.
+dolly-zoom: vertigo effect: the background (plate) scales one way while he (cut-out) stays the same size, with subtle perspective warp.
+banknote: his frame turns into an engraved banknote (guilloche patterns, serial numbers, oval portrait of the live footage) sliding in.
+speed-lines: anime-style radial speed lines converge on him with a forward camera push, lines drawn crisply in ivory with motion.
+orbit-ring: a ring of text orbits around his head in 3D (passes behind him via cut-out, in front on the near side).
+post-wall: a wall of social post tiles (thumbnails from the footage) builds behind/around him while a counter runs to a big number.
+picture-dive: the camera dives into a framed picture of himself on the wall, frame-in-frame zoom-through to the full shot.
+storyboard-deck: frames of the shot laid out as storyboard cards (sketch-ish annotations, panel numbers) dealt like a deck.
+letter-dive: a big word fills the screen and the camera dives through one letter's counter into the footage; hide HUD.
+blade-slice: a diagonal blade cut slices the frame; the halves slide apart revealing ember/black, then reseal.
+punch-zoom: a hard punch-in on the face with micro-shake, motion blur and a crop-mark overlay.
+head-stack: copies of his head stack upward like a totem / multiplied heads with offsets, playful but premium.
+incoming-call: an iOS-style incoming call screen (glass) slides in, "Vibe FX" calling, slide-to-answer swipe.
+typewriter: a line types out character by character with a blinking caret and key-strike micro-bounce, monospace or serif.
+bar-chart: bars rise with springs next to him, values count up, one ember bar wins.
+arrows-circles: hand-drawn ivory/ember arrows and a circle draw on (stroke animation) pointing at his sunglasses/chain, with a handwritten note.
+background-swap: the background is swapped (cut-out stays) through 2-3 premium generated backdrops (gradient studio, city at night drawn in canvas, paper) with a wipe.
+search-suggest: a search bar types a query while suggestion rows drop in, one highlighted.
+retro-tv: the shot is shown inside a retro CRT TV (curved screen, scanlines, glass reflection) in the dark set.
+stat-bars: horizontal stat bars (like a game character card: STYLE, AURA, DRIP) fill with numbers.
+magazine-cover: a fashion magazine cover forms around him: masthead behind his head (cut-out), cover lines, barcode.
+paper-tear: the frame tears like paper revealing the next layer (ivory paper texture, torn edges with fibres).
+glow-outline: a clean light outline traces his silhouette (cut-out edge glow) with a moving highlight.
+prompt-bar: an AI prompt box (glass) types a prompt and hits send; a shimmer response.
+number-slam: a huge number (e.g. 1,000,000) slams in with digits rolling, serif/condensed numerals.
+freeze-frame: the shot freezes with a camera-shutter flash, desaturates slightly, frame border + timestamp, then resumes.
+progress-ring: an elegant circular progress ring fills to a % with a counter in the centre.
+grease-pencil: hand-drawn grease-pencil annotations scribble over the frame (arrows, underline, 'this'), like a director's markup.
+mirror-twin: a mirrored twin of him appears beside him (flipped cut-out), symmetric composition.
+notification-stack: iOS-style notification banners stack down from the top, glass, with app icons drawn in the palette.
+card-flip: the whole frame flips like a card in 3D revealing a back side (logo/text) then flips back.
+sketch-words: words appear as if being sketched in pencil strokes (stroke-dash drawing of outlined text).
+confetti: premium confetti: thin ivory/ember/gold paper strips and foil falling with 3D tumble and depth blur.
+room-doors: two doors/panels close over the frame like elevator doors and open again on the next shot.
+whip-pan: a fast whip pan with directional motion blur out and back in.
+strobe-clones: stroboscopic trail: multiple time-offset cut-outs at decreasing opacity, like a long-exposure strobe.
+dm-chat: a DM chat thread with bubbles appearing (typing indicator), glass bubbles in palette.
+neon-sign: a neon sign (tube glyphs drawn with glow in ember/ivory) flickers on on the wall behind him (cut-out in front).
+kpi-tile: a KPI tile (glass) with a big metric, delta arrow, sparkline drawing.
+sparkles: refined sparkle glints (4-point stars) twinkle around his sunglasses/chain, tasteful.
+split-screen: the frame splits into 2 panels (different time offsets / zooms), sliding apart.
+like-burst: a burst of hearts / like icons floating up with physics, drawn as clean vector glyphs in ember/ivory.
+phone-in-hand: the shot shrinks into a phone screen held in frame (phone mock with bezel), scrolling slightly.
+smoke-fog: volumetric fog/smoke drifts across the floor and behind him (canvas noise layers), moody.
+title-card-dive: a cinematic title card (serif, letterboxed black) appears and the camera dives through it into the shot.
+frame-break: the shot shrinks into a framed panel and he steps/pokes out of the frame border (cut-out overlaps frame edge).
+hologram: he turns into a hologram: cyan-free palette version (ivory/ember scanlines, flicker, chromatic edge), projected from a base.
+voice-note: a voice-note bubble with live waveform bars that animate, play button, timer.
+extruded-3d: a word in thick extruded 3D letters (layered depth) rotates into view.
+zoom-through: the camera zooms extremely fast through his sunglasses lens into black and back out (zoom transition).
+price-tag: a luxury price tag (hang tag with string) swings in from his shirt with a price, physics swing.
+burst: a radial burst of lines/shapes explodes from a point (ember/ivory), graphic pop.
+color-pop: everything goes monochrome except him... or the opposite: he stays in colour while the world desaturates, with a tint.
+file-drop: a file icon (glass) drops onto him with a drag-and-drop target outline; upload progress.
+window-frame: the shot appears inside a macOS-like window (traffic lights, title bar) that scales in.
+map-pin: a map (drawn vector streets) appears with a pin dropping on a location and a label.
+knockout-captions: captions as knock-out text: solid ivory block with the words cut out showing the footage through.
+glitch: refined digital glitch: RGB split, slice displacement bands, 4-6 frames, not cheesy.
+giant-scale: he scales up to giant size against the room (cut-out scaled up from the feet), the plate stays.
+browser-window: a browser window with a URL typing, page loading with his photo.
+glass-text: big text made of frosted glass (backdrop blur through letter shapes) over the footage.
+speed-ramp: footage speeds up then slows to slow-motion (remap footage time) with motion blur streaks and a speed readout.
+line-chart: a line chart draws on with a glowing ember head, axis labels, a peak callout.
+emoji-rain: premium version: custom-drawn glyph icons (fire, star, heart) in palette falling with depth blur.
+sticker-outline: he becomes a sticker: thick ivory outline around the cut-out, slight peel/drop shadow, sticker pop.
+poll: an Instagram-style poll sticker with two options; the bar fills to a result.
+page-curl: the frame curls like a page turning (curl with shading) to reveal the next frame.
+icon-strike: an icon (e.g. a crossed-out 'editor' icon) gets struck through with an ember slash animation.
+split-flap: a split-flap departure board flips letters into a word.
+film-burn: a warm film burn/light burn flares across the frame at the transition.
+spotlight-isolate: the room goes dark, a theatrical spotlight cone lights only him, dust in the beam.
+post-card: an Instagram post card (avatar, image from footage, likes, caption) slides up.
+outline-fill: big outline text that fills with solid colour (wipe fill) letter by letter.
+rewind: footage rewinds (time reversed) with a VHS-free premium rewind UI (<< 2x, timecode running backwards), ghosting.
+versus: a VS split comparison: left vs right panels with labels and a central VS badge.
+sticker-pack: premium die-cut stickers (shapes with white borders: star, 'NEW', arrow) slap onto the frame with rotation.
+xray-scan: a scanning band passes over him revealing an x-ray / wireframe version (edge-detected cut-out, inverted) inside the band.
+follower-counter: a follower counter rolls up fast (odometer digits) with a profile chip.
+screenplay-page: a screenplay page (Courier, scene heading, action, dialogue) fills the screen typing his 'lines'; hide HUD.
+rating-stars: five stars fill in sequence with a score.
+quote-card: a pull-quote card (big serif quote marks, attribution) appears beside him.
+letterbox-reveal: cinematic letterbox bars close in to 2.39:1 then open, with a scope title.
+text-inside-body: text fills only his silhouette (words clipped to the cut-out), like typographic portrait.
+phone-frame: the full shot appears inside a phone frame that rotates into place in 3D.
+ransom-cut: words in a ransom-note collage of cut-paper letters (varied paper/type), premium paper textures.
+camera-shake: a strong handheld/impact camera shake with motion blur, settling.
+timeline: an editing timeline (tracks, clips, playhead) slides in with the playhead scrubbing.
+light-rays: volumetric god-rays beam from behind him (behind cut-out) through haze.
+orbit-cards: small cards (thumbnails) orbit around him in 3D, passing behind.
+question-box: Instagram question sticker 'Ask me anything' with an answer typing in.
+reel-cascade: a cascade of reel thumbnails (vertical cards) tumble down in 3D behind him.
+chip-roll: a row of tag chips rolls in (pill tags) like a carousel.
+karaoke-captions: captions where each word highlights in sequence (karaoke), clean bottom-third type.
+film-strip: the shot becomes a frame in a moving film strip (sprockets), strip slides.
+triptych: the frame becomes three vertical panels with different crops/time offsets.
+push-in: a slow cinematic push-in (smooth dolly) with subtle vignette deepening.
+shadow-double: a dark shadow double of him (silhouette) offset behind him on the wall, moving with delay.
+comment-reply: a comment and a reply thread appear (creator reply with pinned badge).
+marker-highlight: a phrase where a marker highlighter (ember, translucent) swipes across key words.
+calendar: a calendar month appears and a date gets circled/ticked, days flip.
+vhs: premium take on VHS: subtle tape wobble, chroma bleed, tracking lines, REC timestamp; keep tasteful.
+particles: floating dust/bokeh particles in the light around him with depth.
+loading-bar: a sleek loading/progress bar fills with percentage and status text.
+interior-tile: the frame splits into a grid of tiles (like a gallery of interiors / thumbnails) that flip to reveal.
+cascade-type: a word cascades down in repeated stacked lines (staggered vertical repetition).
+light-leak: warm cinematic light leak sweeps across the frame.
+clone-trail: a motion trail of clones follows his movement (echo frames sliding).
