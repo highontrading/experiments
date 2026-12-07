@@ -1,0 +1,6377 @@
+{
+ "effects": [
+  {
+   "id": "live-cursor",
+   "name": "Live Cursor",
+   "cat": "ui",
+   "reel": "r01",
+   "pos": 1,
+   "of": 13,
+   "t0": 0.0,
+   "t1": 1.186,
+   "desc": "A labelled AI cursor glides in, draws a measured selection box around the speaker and drags the shot into a punch-in.",
+   "use": "Openers and 'watch this' moments, or anywhere you want the edit to feel operated live by an AI.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0.02,
+     -16,
+     0.3
+    ],
+    [
+     "mouse-click",
+     0.3,
+     -12,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -20
+    ],
+    [
+     "pv-whip",
+     0.62,
+     -17,
+     -0.1
+    ],
+    [
+     "mouse-click",
+     0.6,
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "clone-row",
+   "name": "Clone Row",
+   "cat": "person",
+   "reel": "r01",
+   "pos": 2,
+   "of": 13,
+   "t0": 1.186,
+   "t1": 2.322,
+   "desc": "Four time-offset clones of the speaker slide out on a spring to stand in a row behind them, then fold back in.",
+   "use": "Lists, 'all of these', scale or team moments: any beat that says 'more than one'.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -15
+    ],
+    [
+     "pv-pop2",
+     0.1,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-pop3",
+     0.16,
+     -19,
+     0.5
+    ],
+    [
+     "pv-pop",
+     0.24,
+     -21,
+     -0.8
+    ],
+    [
+     "pv-pop2",
+     0.3,
+     -21,
+     0.8
+    ],
+    [
+     "pv-reverse",
+     0.82,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "word-stamp",
+   "name": "Word Stamp",
+   "cat": "text",
+   "reel": "r01",
+   "pos": 3,
+   "of": 13,
+   "t0": 2.322,
+   "t1": 3.458,
+   "desc": "A heavy condensed word slams down like a rubber ink stamp in ember ink, with a press shadow, ink-grain texture and a camera jolt, then a round ivory seal stamps its corner.",
+   "use": "Verdict and label moments: 'iconic', 'approved', 'sold out': any one-word judgement that should feel final.",
+   "needs": [],
+   "params": {
+    "word": "ICONIC",
+    "top": "CERTIFIED",
+    "bottom": "No. 003 \u00b7 VIBE FX",
+    "seal": "VIBE FX \u00b7 VOL.01 \u00b7 EST. 2026 \u00b7 "
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.1,
+     -10
+    ],
+    [
+     "paper",
+     0.1,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -16,
+     0.35
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -22,
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "rack-focus",
+   "name": "Rack Focus",
+   "cat": "camera",
+   "reel": "r01",
+   "pos": 4,
+   "of": 13,
+   "t0": 3.458,
+   "t1": 4.594,
+   "desc": "A cinema focus pull: the room starts sharp and the speaker soft, then focus racks onto them and the background falls into creamy bokeh, with a focus reticle and distance readout.",
+   "use": "Reveals and 'now listen' moments: whenever attention should snap onto the speaker.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glass",
+     0.18,
+     -18
+    ],
+    [
+     "pv-riser",
+     0,
+     -26
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "day-dial",
+   "name": "Day Dial",
+   "cat": "data",
+   "reel": "r01",
+   "pos": 5,
+   "of": 13,
+   "t0": 4.594,
+   "t1": 5.73,
+   "desc": "A giant luxury watch bezel appears behind the speaker and spins through MON to SUN with fine tick marks, decelerating with real inertia until the chosen day locks under an ember index.",
+   "use": "Schedules, launches and 'every Friday' beats: any moment that names a day or a date.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "day": 4,
+    "label": "DROP DAY"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.27,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.48,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.62,
+     -13,
+     -0.4
+    ],
+    [
+     "pv-glow",
+     0.64,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "text-behind",
+   "name": "Text Behind",
+   "cat": "person",
+   "reel": "r01",
+   "pos": 6,
+   "of": 13,
+   "t0": 5.73,
+   "t1": 6.866,
+   "desc": "A giant serif masthead rises letter by letter from behind the speaker's shoulders and locks in behind his head like a fashion-magazine cover, with his soft shadow falling across the type.",
+   "use": "Titles, names and one-word themes: the classic cover look whenever the word should feel like it belongs to the shot.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "word": "MUSE",
+    "left": "N\u00ba 06|THE QUIET ISSUE",
+    "right": "SS / 27|PARIS"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.08,
+     -21
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.34,
+     -22,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -22,
+     0.6
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "comment-drop",
+   "name": "Comment Drop",
+   "cat": "ui",
+   "reel": "r01",
+   "pos": 7,
+   "of": 13,
+   "t0": 6.866,
+   "t1": 8.002,
+   "desc": "Huge serif letters drop one by one into a glass comment box, collapse into the text field, post as a comment and get an ember like.",
+   "use": "The call to action: 'comment X to get Y'. Swap the word for any keyword.",
+   "needs": [],
+   "params": {
+    "word": "EDIT",
+    "handle": "you",
+    "avatarText": "Y"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.06,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.13,
+     -16,
+     -0.1
+    ],
+    [
+     "pv-pop3",
+     0.2,
+     -16,
+     0.1
+    ],
+    [
+     "pv-pop",
+     0.27,
+     -16,
+     0.3
+    ],
+    [
+     "pv-send",
+     0.62,
+     -14
+    ],
+    [
+     "heart-pop",
+     0.84,
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "shockwave",
+   "name": "Shockwave",
+   "cat": "decor",
+   "reel": "r01",
+   "pos": 8,
+   "of": 13,
+   "t0": 8.002,
+   "t1": 9.138,
+   "desc": "Energy gathers at the speaker's glasses, then a refractive pressure ring bursts outward and bends the entire frame like glass, with a white-hot core flash, a rim of light, an ember echo and a camera kick.",
+   "use": "Drops, reveals and 'boom' moments: any beat that should physically hit the viewer.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-reverse",
+     0,
+     -20
+    ],
+    [
+     "pv-thump",
+     0.14,
+     -9
+    ],
+    [
+     "bass-drop",
+     0.14,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.16,
+     -16
+    ],
+    [
+     "pv-glass",
+     0.2,
+     -20
+    ],
+    [
+     "pv-thump",
+     0.44,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.7,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "checklist",
+   "name": "Checklist",
+   "cat": "data",
+   "reel": "r01",
+   "pos": 9,
+   "of": 13,
+   "t0": 9.138,
+   "t1": 10.274,
+   "desc": "A dark glass checklist card rises over the floor and ticks off four steps in rhythm: each box pops ivory, a check mark draws itself, the line strikes through, and an ember progress bar fills to 4/4.",
+   "use": "Tutorials, routines and 'here is the plan' beats: any list of steps the viewer should feel getting done.",
+   "needs": [],
+   "params": {
+    "title": "Tonight's edit",
+    "items": [
+     "Cut the dead air",
+     "Burn in captions",
+     "Grade it warm",
+     "Post at 6 PM"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-click",
+     0.26,
+     -15,
+     -0.2
+    ],
+    [
+     "pv-click",
+     0.4,
+     -15,
+     -0.1
+    ],
+    [
+     "pv-click",
+     0.54,
+     -15,
+     0.1
+    ],
+    [
+     "pv-click",
+     0.68,
+     -14,
+     0.2
+    ],
+    [
+     "pv-chime",
+     0.76,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "polaroid",
+   "name": "Polaroid",
+   "cat": "frame",
+   "reel": "r01",
+   "pos": 10,
+   "of": 13,
+   "t0": 10.274,
+   "t1": 11.41,
+   "desc": "A camera flash freezes the moment into an instant photo that drops onto the live shot, spins and settles with a real shadow, develops from milky white to full colour and signs itself with a handwritten caption.",
+   "use": "Memories, behind-the-scenes and 'this moment' beats: whenever a shot deserves to be kept.",
+   "needs": [],
+   "params": {
+    "caption": "the quiet one \u2014 dec '26"
+   },
+   "sfx": [
+    [
+     "camera-flash",
+     0,
+     -14
+    ],
+    [
+     "shutter",
+     0.01,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.05,
+     -20
+    ],
+    [
+     "paper",
+     0.24,
+     -15
+    ],
+    [
+     "pv-thump",
+     0.25,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "press-front",
+   "name": "Press Front",
+   "cat": "text",
+   "reel": "r01",
+   "pos": 11,
+   "of": 13,
+   "t0": 11.41,
+   "t1": 12.546,
+   "desc": "A full broadsheet front page spins in off the press and slams full-screen: masthead, rules, a giant serif headline, columns of copy and the speaker moving live in the halftone lead photo, before it whips away.",
+   "use": "Announcements, 'breaking' news, launches and big claims: whenever the moment deserves a headline.",
+   "needs": [],
+   "params": {
+    "paper": "The Vibe Times",
+    "headline": "Quiet Man|Breaks The|Internet",
+    "kicker": "EXCLUSIVE",
+    "deck": "Witnesses say he did not move for fifteen seconds. The feed has not recovered."
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -14
+    ],
+    [
+     "pv-riser",
+     0,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.31,
+     -9
+    ],
+    [
+     "paper",
+     0.3,
+     -13
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -24
+    ],
+    [
+     "pv-whip",
+     0.96,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "impact-frame",
+   "name": "Impact Frame",
+   "cat": "camera",
+   "reel": "r01",
+   "pos": 12,
+   "of": 13,
+   "t0": 12.546,
+   "t1": 13.681,
+   "desc": "A manga impact: a white flash, then the shot strobes every two frames between inked black-and-white and its inverted negative under bursting radial speed lines and hard camera shake, before freezing into a screentone panel that flashes back to colour.",
+   "use": "Punchlines, hard cuts and reveals: the single biggest hit in an edit, used once.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "transition-hit",
+     0,
+     -11
+    ],
+    [
+     "pv-thump",
+     0,
+     -10
+    ],
+    [
+     "impact",
+     0.02,
+     -15
+    ],
+    [
+     "glitch",
+     0.08,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     0.48,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "blow-away",
+   "name": "Blow Away",
+   "cat": "person",
+   "reel": "r01",
+   "pos": 13,
+   "of": 13,
+   "t0": 13.681,
+   "t1": 15.0,
+   "desc": "The speaker erodes from one shoulder with a glowing ember edge and streams off sideways as thousands of dust particles carrying his real colours, leaving the empty room and a quiet closing line.",
+   "use": "Endings, exits and 'gone' moments: the last beat of an edit, or any time someone should vanish.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "outro": "and just like that."
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.04,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.1,
+     -20
+    ],
+    [
+     "whoosh-long",
+     0.2,
+     -22,
+     0.5
+    ],
+    [
+     "pv-reverse",
+     0.55,
+     -24
+    ],
+    [
+     "pv-pad",
+     0.8,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "layer-explode",
+   "name": "Layer Explode",
+   "cat": "person",
+   "reel": "r02",
+   "pos": 1,
+   "of": 12,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "The shot splits into four labelled glass layers (set, talent, type, interface) that fan apart in 3D perspective, drift, then snap back together into the live frame.",
+   "use": "Behind-the-scenes, 'how it's made' or process beats: whenever you want to show that an edit is built in layers.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "word": "Vibe"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -15
+    ],
+    [
+     "pv-glass",
+     0.14,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-tick2",
+     0.26,
+     -22,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.32,
+     -22,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -19
+    ],
+    [
+     "pv-thump",
+     1.05,
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "predict-keys",
+   "name": "Predict Keys",
+   "cat": "ui",
+   "reel": "r02",
+   "pos": 2,
+   "of": 12,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A sculpted dark-glass keyboard rises over the floor; keycaps depress as a line types itself, autocomplete predictions slide in above and the ember one is tapped to finish the sentence.",
+   "use": "Hooks about writing, prompting or AI tools, or any line you want to feel 'typed' and completed for the viewer.",
+   "needs": [],
+   "params": {
+    "prefix": "Make it",
+    "typed": " look exp",
+    "pick": "expensive",
+    "alts": [
+     "export",
+     "expert"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-typing",
+     0.18,
+     -19
+    ],
+    [
+     "pv-pop2",
+     0.42,
+     -21,
+     0.2
+    ],
+    [
+     "pv-click",
+     0.66,
+     -14
+    ],
+    [
+     "pv-chime",
+     0.72,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "kinetic-type",
+   "name": "Kinetic Type",
+   "cat": "text",
+   "reel": "r02",
+   "pos": 3,
+   "of": 12,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A short line lands word by word on the beat, in mixed serif, heavy sans and mono, composed tightly around the speaker with some words tucked behind him and a camera kick on every hit.",
+   "use": "Punchlines, manifestos and slogans: any short sentence you want to feel designed rather than captioned.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "words": [
+     "Less",
+     "NOISE.",
+     "more",
+     "presence"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.04,
+     -14
+    ],
+    [
+     "pv-pop",
+     0.26,
+     -17,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.44,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -12
+    ],
+    [
+     "pv-whip",
+     1,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "dolly-zoom",
+   "name": "Dolly Zoom",
+   "cat": "camera",
+   "reel": "r02",
+   "pos": 4,
+   "of": 12,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "The Hitchcock vertigo move: the speaker stays locked at the same size while the room behind him swells and warps toward the lens, read out on a sliding focal-length ring.",
+   "use": "Realisations, plot twists and 'wait, what?' beats: whenever the floor should feel like it moved.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -22
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -18
+    ],
+    [
+     "pv-thump",
+     1.1,
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "banknote",
+   "name": "Banknote",
+   "cat": "data",
+   "reel": "r02",
+   "pos": 5,
+   "of": 12,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "An engraved ivory banknote glides in over the softened shot, with hand-drawn guilloche rosettes, a rolling ember serial number and an oval engraved portrait of the live footage, then a foil glint sweeps across.",
+   "use": "Money, value, pricing or 'worth it' moments: when you want a figure or a person to feel minted.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "value": "100",
+    "words": "ONE HUNDRED",
+    "serial": "VX 0247 1993"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -15
+    ],
+    [
+     "paper",
+     0.08,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "speed-lines",
+   "name": "Speed Lines",
+   "cat": "decor",
+   "reel": "r02",
+   "pos": 6,
+   "of": 12,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "Crisp ivory manga focus lines stream in from every edge and converge on the speaker as the camera punches forward, leaving a clean halo around them, then retract.",
+   "use": "Hype, intensity and 'main character' beats: when the next line should land with impact.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -14
+    ],
+    [
+     "pv-riser",
+     0.04,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -12
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "orbit-ring",
+   "name": "Orbit Ring",
+   "cat": "person",
+   "reel": "r02",
+   "pos": 7,
+   "of": 12,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A tilted ring of type spins around the speaker's head in true 3D: letters foreshorten at the sides, slip behind the head on the far side and sweep in front on the near side, with an ember satellite.",
+   "use": "Name drops, brand lines and 'all eyes on me' moments; the ring text can be a name, handle or slogan.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "text": "VIBE FX \u2014 ORBIT RING \u2014 VOL.02 \u2014 "
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -17
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -21,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "post-wall",
+   "name": "Post Wall",
+   "cat": "ui",
+   "reel": "r02",
+   "pos": 8,
+   "of": 12,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A grid of post thumbnails cut from the footage ripples into place behind the speaker and keeps scrolling, while a large serif counter races to the total posts.",
+   "use": "Consistency, volume and growth claims: '300 posts later', content libraries, portfolio moments.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "total": 1284,
+    "label": "POSTS PUBLISHED"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-pop",
+     0.06,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.12,
+     -22,
+     0.4
+    ],
+    [
+     "pv-pop3",
+     0.18,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -22
+    ],
+    [
+     "pv-chime",
+     0.78,
+     -16
+    ],
+    [
+     "pv-swipe",
+     1,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "picture-dive",
+   "name": "Picture Dive",
+   "cat": "frame",
+   "reel": "r02",
+   "pos": 9,
+   "of": 12,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "A matted, framed picture of the live shot hangs on the wall behind the speaker, then the camera dives straight into it, frame within frame, and lands back on the full shot.",
+   "use": "Transitions, 'let's go deeper' and story-within-a-story moments, or to loop a scene into itself.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "caption": "SELF-PORTRAIT, LIVE"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0.04,
+     -19
+    ],
+    [
+     "pv-riser",
+     0.18,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.5,
+     -14
+    ],
+    [
+     "pv-thump",
+     0.96,
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "storyboard-deck",
+   "name": "Storyboard Deck",
+   "cat": "decor",
+   "reel": "r02",
+   "pos": 10,
+   "of": 12,
+   "t0": 10.85,
+   "t1": 12.05,
+   "desc": "Ivory storyboard cards, each a pencil-rendered frame of the shot with panel numbers and handwritten direction, are dealt across the screen like a deck while arrows and notes draw themselves on.",
+   "use": "Planning, process and 'how I shot this' content, or any recap that walks through beats.",
+   "needs": [],
+   "params": {
+    "notes": [
+     "tilt",
+     "hand to lens",
+     "touch glasses",
+     "look off"
+    ]
+   },
+   "sfx": [
+    [
+     "paper",
+     0.02,
+     -16,
+     -0.3
+    ],
+    [
+     "paper",
+     0.11,
+     -17,
+     0.3
+    ],
+    [
+     "paper",
+     0.2,
+     -17,
+     -0.2
+    ],
+    [
+     "paper",
+     0.29,
+     -17,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.48,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "letter-dive",
+   "name": "Letter Dive",
+   "cat": "text",
+   "reel": "r02",
+   "pos": 11,
+   "of": 12,
+   "t0": 12.05,
+   "t1": 13.25,
+   "desc": "A giant serif word slams onto a black screen with the live shot glowing through one letter's counter, then the camera dives through that hole and lands back in the footage.",
+   "use": "Chapter openers and transitions: a title that literally opens into the next scene.",
+   "needs": [],
+   "params": {
+    "word": "NOW",
+    "letterIndex": 1
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -12
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -22
+    ],
+    [
+     "pv-riser",
+     0.36,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     0.66,
+     -13
+    ],
+    [
+     "pv-glass",
+     0.95,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "blade-slice",
+   "name": "Blade Slice",
+   "cat": "camera",
+   "reel": "r02",
+   "pos": 12,
+   "of": 12,
+   "t0": 13.25,
+   "t1": 15.0,
+   "desc": "A single blade of light slices the shot diagonally; the halves shear apart to reveal a black gap with a molten ember core and a running ticker, then slam shut and the seam cools away.",
+   "use": "Hard transitions, before/after splits, 'cut the noise' or end-card moments that need a decisive hit.",
+   "needs": [],
+   "params": {
+    "ticker": "FINAL CUT \u2014 VIBE FX VOL.02 \u2014 "
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -13
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -12
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -20
+    ],
+    [
+     "pv-reverse",
+     1.08,
+     -18
+    ],
+    [
+     "impact",
+     1.36,
+     -13
+    ],
+    [
+     "pv-shimmer",
+     1.4,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "punch-zoom",
+   "name": "Punch Zoom",
+   "cat": "camera",
+   "reel": "r03",
+   "pos": 1,
+   "of": 12,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "The camera slams into the face in two hard beats, with radial zoom blur, impact micro-shake and crop marks that lock tight around the face, then whips back out.",
+   "use": "Emphasis hits: the punchline, a reveal or any word that should land like a cut on the beat.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whip",
+     0.02,
+     -20,
+     -0.1
+    ],
+    [
+     "pv-thump",
+     0.08,
+     -12
+    ],
+    [
+     "pv-thump",
+     0.52,
+     -11,
+     0.1
+    ],
+    [
+     "pv-click",
+     0.52,
+     -20
+    ],
+    [
+     "pv-reverse",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "head-stack",
+   "name": "Head Stack",
+   "cat": "person",
+   "reel": "r03",
+   "pos": 2,
+   "of": 12,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "Three time-offset copies of his head pop out of the top of his head one by one and balance in a gently swaying totem, then collapse back down into him.",
+   "use": "Overthinking, 'big brain' or multiple-personality beats: anything that says 'more of me' with a wink.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pop",
+     0.05,
+     -16,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.13,
+     -16,
+     -0.2
+    ],
+    [
+     "pv-pop3",
+     0.21,
+     -15,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "incoming-call",
+   "name": "Incoming Call",
+   "cat": "ui",
+   "reel": "r03",
+   "pos": 3,
+   "of": 12,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A frosted call screen slides down over the shot with 'Vibe FX' set huge behind his head like a contact poster; ring pulses radiate, the slide-to-answer knob swipes and the call connects.",
+   "use": "Hooks and 'this is calling you' moments: announcements, drops, a brand or product 'calling'.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "caller": "Vibe FX"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.12,
+     -15
+    ],
+    [
+     "pv-chime",
+     0.52,
+     -19
+    ],
+    [
+     "pv-swipe",
+     0.58,
+     -15,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.82,
+     -14
+    ],
+    [
+     "pv-reverse",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "typewriter",
+   "name": "Typewriter",
+   "cat": "text",
+   "reel": "r03",
+   "pos": 4,
+   "of": 12,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A two-line serif statement types itself out key by key, each letter striking in with a tiny bounce behind a blinking ember caret, then backspaces away at speed.",
+   "use": "Statements, quotes and thesis lines: when the words themselves are the moment.",
+   "needs": [],
+   "params": {
+    "line1": "Quiet is",
+    "line2": "the new loud."
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0.08,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.17,
+     -21,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -21,
+     -0.1
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -20,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -21,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.66,
+     -20,
+     0.1
+    ],
+    [
+     "pv-click",
+     0.8,
+     -15
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "bar-chart",
+   "name": "Bar Chart",
+   "cat": "data",
+   "reel": "r03",
+   "pos": 5,
+   "of": 12,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A frosted glass chart card rises beside him; seven bars spring up in a wave with live-counting values, then one ember bar surges past the rest and takes the crown.",
+   "use": "Growth, results and comparison beats: any 'look at the numbers' moment with one clear winner.",
+   "needs": [],
+   "params": {
+    "values": [
+     42,
+     58,
+     51,
+     66,
+     73,
+     96,
+     61
+    ],
+    "labels": [
+     "M",
+     "T",
+     "W",
+     "T",
+     "F",
+     "S",
+     "S"
+    ],
+    "win": 5
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-pop",
+     0.16,
+     -21,
+     -0.6
+    ],
+    [
+     "pv-pop2",
+     0.22,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop3",
+     0.28,
+     -21,
+     0
+    ],
+    [
+     "pv-pop",
+     0.34,
+     -21,
+     0.3
+    ],
+    [
+     "pv-riser",
+     0.3,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -13,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -18,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "arrows-circles",
+   "name": "Arrows & Circles",
+   "cat": "decor",
+   "reel": "r03",
+   "pos": 6,
+   "of": 12,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "Marker annotations draw themselves on the shot: an ember loop circles his sunglasses, an ivory loop rings the silver chain, and curved arrows lead to handwritten notes before the ink retracts.",
+   "use": "Pointing out details (product, outfit, a feature on screen): the editor's red-pen 'look here' moment.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "note1": "the shades",
+    "note2": "real silver"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.08,
+     -19,
+     0.1
+    ],
+    [
+     "paper",
+     0.1,
+     -22,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -21,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.46,
+     -20,
+     0.2
+    ],
+    [
+     "paper",
+     0.48,
+     -23,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.72,
+     -21,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "background-swap",
+   "name": "Background Swap",
+   "cat": "person",
+   "reel": "r03",
+   "pos": 7,
+   "of": 12,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "Angled light-edge wipes swap the room behind him through a warm studio sweep, an out-of-focus night city and ivory paper, while he stays perfectly cut out in front, then the real set wipes back.",
+   "use": "Location jokes, 'wherever you are' lines, lookbooks or before/after beats: any time the setting should change but the speaker shouldn't.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     0.36,
+     -18,
+     0
+    ],
+    [
+     "pv-glass",
+     0.42,
+     -22
+    ],
+    [
+     "pv-whip",
+     0.7,
+     -18,
+     0.4
+    ],
+    [
+     "paper",
+     0.76,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "search-suggest",
+   "name": "Search Suggest",
+   "cat": "ui",
+   "reel": "r03",
+   "pos": 8,
+   "of": 12,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A frosted search bar types a query while autocomplete rows drop in beneath it; the selection glides down to one ember-marked suggestion, which is picked and fills the bar.",
+   "use": "'Everyone is searching for this' moments: hooks, FAQs, trends, or setting up the question the video answers.",
+   "needs": [],
+   "params": {
+    "query": "look expensive",
+    "pick": 2
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-tick2",
+     0.26,
+     -22,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.38,
+     -22,
+     0
+    ],
+    [
+     "pv-pop",
+     0.3,
+     -22,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -19
+    ],
+    [
+     "pv-tick2",
+     0.72,
+     -19
+    ],
+    [
+     "pv-click",
+     0.84,
+     -14
+    ],
+    [
+     "pv-reverse",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "retro-tv",
+   "name": "Retro TV",
+   "cat": "frame",
+   "reel": "r03",
+   "pos": 9,
+   "of": 12,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "The whole shot shrinks into the curved glass of a vintage CRT set standing in the empty studio, with scanlines, phosphor glow and glare; a static burst flips the channel to black-and-white before we push back through the screen.",
+   "use": "Throwbacks, 'as seen on TV', nostalgia or 'meanwhile' beats: any time the footage should feel broadcast or archival.",
+   "needs": [
+    "plate",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15
+    ],
+    [
+     "glitch",
+     0.6,
+     -22
+    ],
+    [
+     "pv-click",
+     0.6,
+     -17
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "stat-bars",
+   "name": "Stat Bars",
+   "cat": "data",
+   "reel": "r03",
+   "pos": 10,
+   "of": 12,
+   "t0": 10.85,
+   "t1": 12.05,
+   "desc": "Selection brackets lock onto his head and a glass character card slides up; segmented STYLE, AURA and DRIP bars fill in a stagger with counting values, and DRIP overflows to an ember MAX.",
+   "use": "Rating or flexing moments: outfit checks, product specs, 'stats' of a person, place or thing.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "stats": [
+     [
+      "STYLE",
+      92
+     ],
+     [
+      "AURA",
+      88
+     ],
+     [
+      "DRIP",
+      100
+     ]
+    ],
+    "name": "The Muse"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-click",
+     0.08,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.34,
+     -21,
+     0
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -21,
+     0.2
+    ],
+    [
+     "pv-riser",
+     0.36,
+     -25
+    ],
+    [
+     "pv-glow",
+     0.72,
+     -16
+    ],
+    [
+     "pv-reverse",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "magazine-cover",
+   "name": "Magazine Cover",
+   "cat": "text",
+   "reel": "r03",
+   "pos": 11,
+   "of": 12,
+   "t0": 12.05,
+   "t1": 13.25,
+   "desc": "A camera flash pops and a fashion magazine cover assembles around him: a huge Didone masthead rises behind his head, cover lines slide in, his cover-star name sets across his legs and a barcode prints in the corner.",
+   "use": "Glow-ups, launches, 'cover star' or fashion moments: whenever the person should feel like the main character.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "masthead": "VIBE",
+    "star": "The Muse",
+    "issue": "No. 03"
+   },
+   "sfx": [
+    [
+     "camera-flash",
+     0,
+     -14
+    ],
+    [
+     "pv-whoosh",
+     0.06,
+     -19
+    ],
+    [
+     "pv-pop",
+     0.22,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.3,
+     -21,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.44,
+     -16
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "paper-tear",
+   "name": "Paper Tear",
+   "cat": "camera",
+   "reel": "r03",
+   "pos": 12,
+   "of": 12,
+   "t0": 13.25,
+   "t1": 15.0,
+   "desc": "The frame rips like a printed photograph: a ragged tear runs across it, showing the white paper core and loose fibres along the edges, and the two halves pull apart to reveal an ivory paper card with a printed line underneath.",
+   "use": "Endings, reveals and chapter breaks: tearing away to a title, a CTA or the next scene.",
+   "needs": [],
+   "params": {
+    "kicker": "VIBE FX \u2014 VOL. 03",
+    "line": "Made in code.",
+    "foot": "12 EFFECTS \u00b7 ZERO STOCK"
+   },
+   "sfx": [
+    [
+     "paper",
+     0.06,
+     -13,
+     -0.4
+    ],
+    [
+     "pv-whoosh",
+     0.36,
+     -19
+    ],
+    [
+     "paper",
+     0.4,
+     -12,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -15
+    ],
+    [
+     "pv-chime",
+     0.86,
+     -17
+    ],
+    [
+     "pv-pad",
+     0.8,
+     -26
+    ]
+   ]
+  },
+  {
+   "id": "glow-outline",
+   "name": "Glow Outline",
+   "cat": "person",
+   "reel": "r04",
+   "pos": 1,
+   "of": 12,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "The room dims as a crisp ivory hairline traces outward from the head around the speaker's silhouette, with a soft bloom and an ember highlight racing along the contour.",
+   "use": "Introductions and 'this is the one' moments: whenever the speaker should feel singled out, lit and premium.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -15
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-glass",
+     0.5,
+     -21,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "prompt-bar",
+   "name": "Prompt Bar",
+   "cat": "ui",
+   "reel": "r04",
+   "pos": 2,
+   "of": 12,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A glass AI prompt box rises, types 'Give it a cinematic grade', hits an ember send button, and a shimmer of light sweeps across the shot leaving a warm film grade in its wake.",
+   "use": "AI, workflow and 'one prompt' moments: whenever the edit should feel like it was asked for and generated live.",
+   "needs": [],
+   "params": {
+    "prompt": "Give it a cinematic grade",
+    "reply": "Cinematic grade applied"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -19
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -21
+    ],
+    [
+     "pv-send",
+     0.58,
+     -15,
+     0.2
+    ],
+    [
+     "pv-shimmer",
+     0.64,
+     -17
+    ],
+    [
+     "pv-pop2",
+     0.84,
+     -21,
+     -0.2
+    ]
+   ]
+  },
+  {
+   "id": "number-slam",
+   "name": "Number Slam",
+   "cat": "text",
+   "reel": "r04",
+   "pos": 3,
+   "of": 12,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A huge serif 1,000,000 slams in from the lens with a camera jolt while each digit rolls like an odometer with vertical motion blur, locking left to right under a mono caption and an ember rule.",
+   "use": "Milestones, views, revenue or any big figure the viewer must feel: the moment the number is the story.",
+   "needs": [],
+   "params": {
+    "value": "1,000,000",
+    "caption": "VIEWS \u00b7 FIRST 24 HOURS"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.1,
+     -10
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.39,
+     -21,
+     0
+    ],
+    [
+     "pv-tick",
+     0.48,
+     -21,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.56,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "freeze-frame",
+   "name": "Freeze Frame",
+   "cat": "camera",
+   "reel": "r04",
+   "pos": 4,
+   "of": 12,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A shutter snaps and flashes, the shot freezes mid-gesture, loses a touch of colour and pulls back into an ivory-bordered print with crop marks and a live timecode, then springs back and resumes.",
+   "use": "Record-scratch beats, 'yep, that's me' intros, or any moment you want to pause and point at.",
+   "needs": [],
+   "params": {
+    "label": "FREEZE"
+   },
+   "sfx": [
+    [
+     "shutter",
+     0.01,
+     -12
+    ],
+    [
+     "pv-thump",
+     0.06,
+     -17
+    ],
+    [
+     "pv-whoosh",
+     0.12,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "progress-ring",
+   "name": "Progress Ring",
+   "cat": "data",
+   "reel": "r04",
+   "pos": 5,
+   "of": 12,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A glass dial rises over the floor and an ivory arc with a glowing ember head sweeps round to 87%, lighting the tick marks it passes while a serif counter runs in the centre, then breathes out a soft pulse.",
+   "use": "Percentages, completion, retention or progress beats: any single figure that reads best as 'how full'.",
+   "needs": [],
+   "params": {
+    "value": 87,
+    "label": "RETENTION"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -17
+    ],
+    [
+     "pv-riser",
+     0.1,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.78,
+     -17
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "grease-pencil",
+   "name": "Grease Pencil",
+   "cat": "decor",
+   "reel": "r04",
+   "pos": 6,
+   "of": 12,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A director's grease-pencil markup scribbles itself over the shot: a loose ember ring around the head, a curling arrow from a handwritten 'this', and a double-underlined note, all with waxy, rough-edged strokes that track the speaker.",
+   "use": "Breakdowns, 'look at this' callouts and behind-the-scenes beats: whenever the edit should feel annotated by hand.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "word": "this",
+    "note": "fit check"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.04,
+     -19,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.27,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.47,
+     -21,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.56,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.74,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "mirror-twin",
+   "name": "Mirror Twin",
+   "cat": "person",
+   "reel": "r04",
+   "pos": 7,
+   "of": 12,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A hairline mirror axis drops through the empty set and a flipped twin peels out of the speaker on a spring, the pair settling into perfect symmetry with mono A / A\u2032 tags, then folding back into one.",
+   "use": "Duality, comparisons and 'me vs me' beats, or any fashion moment that wants a symmetric, editorial composition.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -18
+    ],
+    [
+     "pv-whoosh",
+     0.05,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.2,
+     -22,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "notification-stack",
+   "name": "Notification Stack",
+   "cat": "ui",
+   "reel": "r04",
+   "pos": 8,
+   "of": 12,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "Frosted-glass notification banners drop in one after another with palette-drawn app icons, each new arrival pushing the pile down until the oldest tuck into a collapsed stack.",
+   "use": "Results, social proof and 'my phone won't stop' moments: payments, messages, followers or renders landing in quick succession.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pop",
+     0.04,
+     -16,
+     0.1
+    ],
+    [
+     "pv-pop2",
+     0.24,
+     -17,
+     -0.1
+    ],
+    [
+     "pv-pop3",
+     0.44,
+     -17,
+     0.15
+    ],
+    [
+     "pv-pop",
+     0.64,
+     -18,
+     -0.15
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "card-flip",
+   "name": "Card Flip",
+   "cat": "frame",
+   "reel": "r04",
+   "pos": 9,
+   "of": 12,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "The whole shot lifts off as a physical card, flips in 3D with a travelling sheen to reveal an embossed ink back with a serif wordmark, then completes the turn and lands back full-frame on the live footage.",
+   "use": "Brand reveals, chapter breaks and 'but here's the other side' moments: put a logo, title or CTA on the back of the shot.",
+   "needs": [],
+   "params": {
+    "title": "Vibe",
+    "sub": "FX",
+    "caption": "SIDE B \u00b7 VOL. 04"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -15
+    ],
+    [
+     "pv-thump",
+     0.38,
+     -15
+    ],
+    [
+     "pv-shimmer",
+     0.44,
+     -21
+    ],
+    [
+     "pv-whip",
+     0.76,
+     -16
+    ],
+    [
+     "pv-thump",
+     1.12,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "sketch-words",
+   "name": "Sketch Words",
+   "cat": "text",
+   "reel": "r04",
+   "pos": 10,
+   "of": 12,
+   "t0": 10.85,
+   "t1": 12.05,
+   "desc": "Faint layout rules are drawn in, then 'rough draft.' is sketched letter by letter in doubled, slightly wobbly pencil outlines and shaded with diagonal hatching, like a designer's first pass on paper.",
+   "use": "Ideas, drafts, plans and process beats: whenever the words should feel like they are being designed in front of you.",
+   "needs": [],
+   "params": {
+    "line1": "rough",
+    "line2": "draft."
+   },
+   "sfx": [
+    [
+     "paper",
+     0.02,
+     -21
+    ],
+    [
+     "pv-swipe",
+     0.14,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.34,
+     -24,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.56,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.74,
+     -23
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "confetti",
+   "name": "Confetti",
+   "cat": "decor",
+   "reel": "r04",
+   "pos": 11,
+   "of": 12,
+   "t0": 12.05,
+   "t1": 13.25,
+   "desc": "Two hidden cannons fire thin ivory, gold and ember paper strips and foil squares from the lower corners; they bloom across the frame and tumble down in 3D with foil glints, far pieces passing behind the speaker and near ones soft and out of focus.",
+   "use": "Wins, launches, milestones and 'we did it' beats: a celebration that still feels expensive.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "count": 130
+   },
+   "sfx": [
+    [
+     "pv-pop2",
+     0,
+     -13,
+     -0.6
+    ],
+    [
+     "pv-pop3",
+     0.05,
+     -13,
+     0.6
+    ],
+    [
+     "pv-whoosh",
+     0.03,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.16,
+     -18
+    ],
+    [
+     "sparkle",
+     0.42,
+     -26
+    ]
+   ]
+  },
+  {
+   "id": "room-doors",
+   "name": "Room Doors",
+   "cat": "camera",
+   "reel": "r04",
+   "pos": 12,
+   "of": 12,
+   "t0": 13.25,
+   "t1": 15.0,
+   "desc": "Brushed-metal elevator doors glide shut over the shot with a soft thump, ember light leaks through the seam as the floor indicator rolls to the next number with a chime, then the doors part on a new, tighter shot.",
+   "use": "Scene changes, 'next level' moments and chapter transitions: whenever the edit should step from one shot into the next.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "from": 11,
+    "to": 12
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -11
+    ],
+    [
+     "pv-chime",
+     0.56,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.86,
+     -18
+    ],
+    [
+     "pv-glow",
+     1.2,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "whip-pan",
+   "name": "Whip Pan",
+   "cat": "camera",
+   "reel": "r05",
+   "pos": 1,
+   "of": 12,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "The camera whips sideways off the speaker into the empty room with a hard horizontal motion smear, then snaps back onto them and settles, tracked by a sliding heading tape.",
+   "use": "Fast transitions, 'meanwhile' beats or energy hits between two thoughts.",
+   "needs": [
+    "plate"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whip",
+     0.07,
+     -13,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -22,
+     0.3
+    ],
+    [
+     "pv-whip",
+     0.57,
+     -13,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.88,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "strobe-clones",
+   "name": "Strobe Clones",
+   "cat": "person",
+   "reel": "r05",
+   "pos": 2,
+   "of": 12,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "The speaker glides across the room under a stroboscope: every flash freezes a sharp, time-offset copy that lingers and fades like a long-exposure strobe photograph, then the trail is reeled back in.",
+   "use": "Movement, speed and 'step by step' beats, or any moment that should feel kinetic and photographic.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "hz": 10,
+    "travel": 280
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.04,
+     -18,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.05,
+     -18,
+     -0.1
+    ],
+    [
+     "pv-tick2",
+     0.15,
+     -19,
+     0
+    ],
+    [
+     "pv-tick",
+     0.25,
+     -20,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.35,
+     -20,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.45,
+     -21,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.55,
+     -22,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.74,
+     -18,
+     0.1
+    ],
+    [
+     "pv-thump",
+     1.1,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "dm-chat",
+   "name": "DM Chat",
+   "cat": "ui",
+   "reel": "r05",
+   "pos": 3,
+   "of": 12,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A dark-glass DM thread rises over the floor: two messages land, a typing indicator bounces, an ivory reply sends and the thread scrolls up as an ember heart reacts.",
+   "use": "Social proof, quoting a follower question, or setting up a punchline as a conversation.",
+   "needs": [],
+   "params": {
+    "name": "Noa Laurent",
+    "msg1": "wait. who edited this?",
+    "msg2": "it looks so expensive",
+    "reply": "100% code. no app."
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-pop",
+     0.1,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.25,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.4,
+     -24,
+     0.3
+    ],
+    [
+     "pv-send",
+     0.64,
+     -15,
+     0.3
+    ],
+    [
+     "heart-pop",
+     0.86,
+     -17,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "neon-sign",
+   "name": "Neon Sign",
+   "cat": "text",
+   "reel": "r05",
+   "pos": 4,
+   "of": 12,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "Glass tubes on the wall behind the speaker stutter on letter by letter into a hot ember neon script, washing the concrete and his shoulders in warm light, then buzz off.",
+   "use": "Mood, nightlife or brand-name moments: any word that should feel like a place.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "left": "after",
+    "right": "dark"
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0.06,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.12,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-click",
+     0.2,
+     -19,
+     0.2
+    ],
+    [
+     "pv-glow",
+     0.24,
+     -15
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -22,
+     0.4
+    ],
+    [
+     "pv-click",
+     1.04,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "kpi-tile",
+   "name": "KPI Tile",
+   "cat": "data",
+   "reel": "r05",
+   "pos": 5,
+   "of": 12,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A dark-glass KPI tile rises over the floor: a big serif metric counts up to 2.41M while a sparkline draws across the week, ending on a pulsing ember point and a +248% delta chip.",
+   "use": "Results, growth and proof moments: any time a single number is the point.",
+   "needs": [],
+   "params": {
+    "label": "REEL VIEWS",
+    "value": 2.41,
+    "unit": "M",
+    "delta": "+248%"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-riser",
+     0.12,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.45,
+     -22
+    ],
+    [
+     "pv-chime",
+     0.74,
+     -15
+    ],
+    [
+     "pv-pop",
+     0.78,
+     -18,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "sparkles",
+   "name": "Sparkles",
+   "cat": "decor",
+   "reel": "r05",
+   "pos": 6,
+   "of": 12,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "Crisp four-point specular glints flare and rotate on the corners of his sunglasses and along the silver wallet chain, with a few tiny twinkles drifting around them: light catching jewellery, not glitter.",
+   "use": "Fashion details, 'clean' or 'fresh' moments, product close-ups: whenever something should look polished.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-shimmer",
+     0.02,
+     -16,
+     0.2
+    ],
+    [
+     "pv-glass",
+     0.16,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-glass",
+     0.5,
+     -22,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.66,
+     -21,
+     -0.1
+    ],
+    [
+     "pv-glass",
+     0.84,
+     -23,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "split-screen",
+   "name": "Split Screen",
+   "cat": "camera",
+   "reel": "r05",
+   "pos": 7,
+   "of": 12,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A hairline cracks the shot down the middle and the two halves slide apart into floating panels: a live 85 mm close-up on one side and a wide replay from 1.5 s earlier on the other, before they glide back into one frame.",
+   "use": "Before/after, two angles of one moment, or 'watch this again' beats.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "offset": 1.5
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19
+    ],
+    [
+     "pv-swipe",
+     0.06,
+     -15,
+     0
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.8,
+     -19
+    ],
+    [
+     "pv-click",
+     1.1,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "like-burst",
+   "name": "Like Burst",
+   "cat": "ui",
+   "reel": "r05",
+   "pos": 8,
+   "of": 12,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A dark-glass like button is tapped, fills ember with a shock ring, and releases a buoyant stream of clean vector hearts (ember, ivory and outline) that sway, tilt and drift up at different depths while the counter ticks.",
+   "use": "Engagement asks, reactions, or any 'the crowd loves this' moment.",
+   "needs": [],
+   "params": {
+    "count": 12480
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0.06,
+     -15,
+     0.4
+    ],
+    [
+     "heart-pop",
+     0.08,
+     -14,
+     0.4
+    ],
+    [
+     "pv-pop",
+     0.18,
+     -20,
+     0.3
+    ],
+    [
+     "pv-pop2",
+     0.26,
+     -21,
+     0.5
+    ],
+    [
+     "pv-pop3",
+     0.34,
+     -21,
+     0.3
+    ],
+    [
+     "pv-pop",
+     0.44,
+     -22,
+     0.5
+    ],
+    [
+     "pv-shimmer",
+     0.2,
+     -24,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "phone-in-hand",
+   "name": "Phone In Hand",
+   "cat": "frame",
+   "reel": "r05",
+   "pos": 9,
+   "of": 12,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "The whole shot shrinks into the screen of a dark titanium phone that tilts in 3D over a blurred copy of the room; the feed scrolls up to peek at the next reel and springs back before the screen grows to fill the frame again.",
+   "use": "Talking about social media, apps, 'on your feed' moments, or to frame the reel as content.",
+   "needs": [],
+   "params": {
+    "handle": "vibe.fx"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.26,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.44,
+     -20,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.88,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "smoke-fog",
+   "name": "Smoke & Fog",
+   "cat": "decor",
+   "reel": "r05",
+   "pos": 10,
+   "of": 12,
+   "t0": 10.85,
+   "t1": 12.05,
+   "desc": "Layers of soft volumetric fog rise from the floor and drift at different speeds behind and in front of the speaker, swallowing his legs, while a faint light shaft cuts through the haze: a moody stage-smoke look.",
+   "use": "Mood shifts, mystery or 'enter the scene' moments, or to add atmosphere to a plain room.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -15
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -24,
+     -0.6
+    ],
+    [
+     "pv-glow",
+     0.36,
+     -24,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "title-card-dive",
+   "name": "Title Card Dive",
+   "cat": "text",
+   "reel": "r05",
+   "pos": 11,
+   "of": 12,
+   "t0": 12.05,
+   "t1": 13.25,
+   "desc": "Black bars slam shut into a cinematic title card where the huge serif letters are cut-out windows onto the live shot; the camera then dives straight through one letter and lands back in the scene.",
+   "use": "Chapter openers, new sections, or the big reveal of a topic or product name.",
+   "needs": [],
+   "params": {
+    "word": "EDIT",
+    "over": "CHAPTER 11",
+    "under": "a film made in code"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.05,
+     -13
+    ],
+    [
+     "pv-shimmer",
+     0.16,
+     -22
+    ],
+    [
+     "pv-riser",
+     0.36,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.6,
+     -14
+    ],
+    [
+     "impact",
+     0.9,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "frame-break",
+   "name": "Frame Break",
+   "cat": "person",
+   "reel": "r05",
+   "pos": 12,
+   "of": 12,
+   "t0": 13.25,
+   "t1": 15.0,
+   "desc": "The shot shrinks into an ivory-bordered print floating in a darkened room, then the speaker steps forward out of it: head and shoulders break over the top edge and cast a shadow on the frame, before the print grows back into the shot.",
+   "use": "Big entrances, finales and 'breaking out' or 'beyond the template' moments.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "caption": "PL. 12"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15
+    ],
+    [
+     "pv-riser",
+     0.32,
+     -24
+    ],
+    [
+     "pv-pop2",
+     0.5,
+     -17
+    ],
+    [
+     "pv-tick",
+     0.78,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.38,
+     -18
+    ],
+    [
+     "pv-thump",
+     1.7,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "hologram",
+   "name": "Hologram",
+   "cat": "person",
+   "reel": "r06",
+   "pos": 1,
+   "of": 12,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A scan beam rises from a glass floor emitter and turns him into a warm ivory light projection with scanlines, an ember chromatic rim and flicker, then sweeps back down to flesh.",
+   "use": "Future, tech, AI or 'digital twin' beats, or any moment where the speaker should feel transmitted rather than present.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.04,
+     -17
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -18
+    ],
+    [
+     "glitch",
+     0.56,
+     -26,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     1,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "voice-note",
+   "name": "Voice Note",
+   "cat": "ui",
+   "reel": "r06",
+   "pos": 2,
+   "of": 12,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A glass voice-message bubble springs up beside him; play is pressed and a live waveform lights up bar by bar behind an ember playhead while the timer runs.",
+   "use": "Quotes, 'she sent me this', testimonials or any line that should feel like a private voice message.",
+   "needs": [],
+   "params": {
+    "from": "Maison",
+    "total": 14
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -15
+    ],
+    [
+     "pv-click",
+     0.26,
+     -14
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -22
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "extruded-3d",
+   "name": "Extruded 3D",
+   "cat": "text",
+   "reel": "r06",
+   "pos": 3,
+   "of": 12,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A heavy condensed word with real extruded depth swings up out of the floor in perspective, slowly turns to show its sculpted sides under a moving light, then tips away.",
+   "use": "One-word statements and brand names that need weight: a product name, a verdict, a big 'NEW'.",
+   "needs": [],
+   "params": {
+    "word": "ICON"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -11
+    ],
+    [
+     "pv-glass",
+     0.24,
+     -22
+    ],
+    [
+     "pv-swipe",
+     1,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "zoom-through",
+   "name": "Zoom Through",
+   "cat": "camera",
+   "reel": "r06",
+   "pos": 4,
+   "of": 12,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "The camera dives at speed into one lens of his sunglasses, a camera iris snaps shut to black and re-opens as the shot rockets back out to the wide.",
+   "use": "A transition between ideas or scenes: 'let's go deeper', chapter breaks, before-and-after reveals.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.02,
+     -14
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -12
+    ],
+    [
+     "pv-click",
+     0.52,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.56,
+     -16
+    ],
+    [
+     "pv-whip",
+     0.62,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "price-tag",
+   "name": "Price Tag",
+   "cat": "data",
+   "reel": "r06",
+   "pos": 5,
+   "of": 12,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A heavy ivory hang tag drops on its cord from his shirt hem, bounces, swings and twists like real card stock while the price rolls up on an odometer, then the cord lets go.",
+   "use": "Fashion, product and 'what it costs' moments: outfit breakdowns, drops, pricing reveals.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "brand": "MAISON",
+    "item": "Oversized Tee",
+    "price": 420,
+    "currency": "\u20ac"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-pop2",
+     0.2,
+     -15
+    ],
+    [
+     "paper",
+     0.24,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.44,
+     -22
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     1.02,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "burst",
+   "name": "Burst",
+   "cat": "decor",
+   "reel": "r06",
+   "pos": 6,
+   "of": 12,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A crisp graphic starburst detonates from his open palm: ivory rays streak outward with ember sparks, a shock ring expands, chips tumble away and a smaller echo pulse follows.",
+   "use": "Punctuation for a reveal, a 'boom' line or a big number: anywhere a beat needs an impact.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "x": 450,
+    "y": 770
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.04,
+     -11
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -18
+    ],
+    [
+     "pv-pop3",
+     0.55,
+     -17
+    ],
+    [
+     "pv-glow",
+     0.56,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "color-pop",
+   "name": "Color Pop",
+   "cat": "person",
+   "reel": "r06",
+   "pos": 7,
+   "of": 12,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A hairline ring expands from his chest and drains the room into rich black-and-white while he stays in warm full colour, lit by a soft ember gel on the wall behind him.",
+   "use": "Make the subject the only thing that matters: hero moments, product-on-person shots, 'this is the one'.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glass",
+     0.02,
+     -16
+    ],
+    [
+     "pv-pad",
+     0.06,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "file-drop",
+   "name": "File Drop",
+   "cat": "ui",
+   "reel": "r06",
+   "pos": 8,
+   "of": 12,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A cursor drags a glass video file across the frame and drops it onto him; a marching drop-target outline locks around his silhouette, the file sinks in with a ripple and an upload bar runs to done.",
+   "use": "Uploads, 'send it', submissions or 'drop your file' calls to action; any moment about sharing work.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "file": "reel_final.mov",
+    "size": "48.2 MB"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -20
+    ],
+    [
+     "mouse-click",
+     0.34,
+     -14
+    ],
+    [
+     "pv-pop",
+     0.38,
+     -16
+    ],
+    [
+     "pv-typing",
+     0.46,
+     -26
+    ],
+    [
+     "pv-chime",
+     0.9,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "window-frame",
+   "name": "Window Frame",
+   "cat": "frame",
+   "reel": "r06",
+   "pos": 9,
+   "of": 12,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "The shot shrinks from full screen into a floating dark-glass desktop window with traffic lights and a live timecode, hovering over a blurred wallpaper of itself, then expands back to full screen.",
+   "use": "Screen-recording, 'behind the edit', software or workflow moments; or to frame a clip as a file being worked on.",
+   "needs": [],
+   "params": {
+    "title": "take_03.mov"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.2,
+     -19
+    ],
+    [
+     "pv-click",
+     0.6,
+     -22
+    ],
+    [
+     "pv-whip",
+     0.96,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "map-pin",
+   "name": "Map Pin",
+   "cat": "data",
+   "reel": "r06",
+   "pos": 10,
+   "of": 12,
+   "t0": 10.85,
+   "t1": 12.05,
+   "desc": "A dark vector city map tilts up in 3D perspective below him, streets and the river draw themselves on, an ember pin drops in with a bounce and ripple, and a glass location label rises above it.",
+   "use": "Locations and travel: 'we shot this in Paris', store openings, event venues, 'where I'm from'.",
+   "needs": [],
+   "params": {
+    "place": "Maison Studio",
+    "area": "Paris \u00b7 3e",
+    "coords": "48.8625\u00b0 N  2.3622\u00b0 E"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -13
+    ],
+    [
+     "pv-pop2",
+     0.4,
+     -18
+    ],
+    [
+     "pv-pop",
+     0.5,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "knockout-captions",
+   "name": "Knockout Captions",
+   "cat": "text",
+   "reel": "r06",
+   "pos": 11,
+   "of": 12,
+   "t0": 12.05,
+   "t1": 13.25,
+   "desc": "Captions arrive word by word as solid ivory slabs with the letters cut clean out of them, so the footage shows through the type; the last word lands on an ember slab.",
+   "use": "Punchy two-beat lines and hooks where captions should feel like print design rather than subtitles.",
+   "needs": [],
+   "params": {
+    "lines": "SAY LESS. / MEAN MORE."
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.02,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.04,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.17,
+     -18
+    ],
+    [
+     "pv-whip",
+     0.52,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.58,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.71,
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "glitch",
+   "name": "Glitch",
+   "cat": "camera",
+   "reel": "r06",
+   "pos": 12,
+   "of": 12,
+   "t0": 13.25,
+   "t1": 15.0,
+   "desc": "Three short digital hits tear through the shot: true red/green/blue channel separation, sliced bands that shear sideways (one slipping back in time) and a decaying chromatic aftershock, each lasting only a few frames.",
+   "use": "Transitions, tension, 'wait, what?' beats and tech or AI topics; use it sparingly as punctuation.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "glitch",
+     0.04,
+     -16
+    ],
+    [
+     "pv-tick2",
+     0.05,
+     -20
+    ],
+    [
+     "glitch",
+     0.62,
+     -20,
+     -0.3
+    ],
+    [
+     "glitch",
+     1.16,
+     -15,
+     0.3
+    ],
+    [
+     "pv-thump",
+     1.2,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "giant-scale",
+   "name": "Giant Scale",
+   "cat": "person",
+   "reel": "r07",
+   "pos": 1,
+   "of": 12,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "The speaker swells to giant size from the floor up on a heavy spring while the empty room stays put and falls back, the camera shudders on landing and a height ruler clocks him at 13 m.",
+   "use": "Big claims, 'level up' moments and openers: whenever the subject should suddenly feel larger than the room.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {
+    "peak": 21
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.24,
+     -10
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "browser-window",
+   "name": "Browser Window",
+   "cat": "ui",
+   "reel": "r07",
+   "pos": 2,
+   "of": 12,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A dark glass browser window springs up over the softened shot, a URL types itself, an ember load bar sweeps and an editorial lookbook page with his portrait renders in.",
+   "use": "Links, launches, 'it's live on the site' moments, or any beat that sends the viewer to a page.",
+   "needs": [],
+   "params": {
+    "url": "vibefx.studio/look-07",
+    "title": "The Uniform"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -15
+    ],
+    [
+     "pv-typing",
+     0.09,
+     -21
+    ],
+    [
+     "pv-click",
+     0.34,
+     -15
+    ],
+    [
+     "pv-glow",
+     0.56,
+     -18
+    ],
+    [
+     "pv-swipe",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "glass-text",
+   "name": "Glass Text",
+   "cat": "text",
+   "reel": "r07",
+   "pos": 3,
+   "of": 12,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "Giant serif letters made of frosted glass rise out of a hairline over his chest: the shot blurs and refracts through each letter, edges catch the light and a specular sweep glides across.",
+   "use": "Premium title moments and single-word statements that should feel like an object in the scene rather than a caption.",
+   "needs": [],
+   "params": {
+    "word": "Glass"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0.03,
+     -14
+    ],
+    [
+     "pv-shimmer",
+     0.4,
+     -19
+    ],
+    [
+     "pv-swipe",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "speed-ramp",
+   "name": "Speed Ramp",
+   "cat": "camera",
+   "reel": "r07",
+   "pos": 4,
+   "of": 12,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "The shot rushes forward at 3\u00d7 with motion trails and streaks, then slams into silky frame-blended slow motion before easing back to real time, with a live speed curve and readout.",
+   "use": "Emphasis beats and reveals: hit the fast part on the build-up and land the slow-mo on the moment that matters.",
+   "needs": [],
+   "params": {
+    "fast": 3.2
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -15
+    ],
+    [
+     "pv-whip",
+     0.2,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -12
+    ],
+    [
+     "pv-pad",
+     0.32,
+     -21
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "line-chart",
+   "name": "Line Chart",
+   "cat": "data",
+   "reel": "r07",
+   "pos": 5,
+   "of": 12,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A dark glass analytics card rises in; a smooth ivory line draws itself across the grid behind a glowing ember head, the total counts up live and the peak pops a callout.",
+   "use": "Growth, results and 'the numbers went up' moments: any claim that is stronger with a trend line behind it.",
+   "needs": [],
+   "params": {
+    "label": "Reach \u00b7 6 months",
+    "total": 2.4,
+    "unit": "M",
+    "peakLabel": "+248%"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-riser",
+     0.08,
+     -23
+    ],
+    [
+     "pv-pop2",
+     0.66,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.7,
+     -21
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "emoji-rain",
+   "name": "Emoji Rain",
+   "cat": "decor",
+   "reel": "r07",
+   "pos": 6,
+   "of": 12,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "Custom-drawn glossy chips (ivory hearts, gold stars, ember flames) tumble down in three planes of depth: soft and tiny behind him, crisp mid-air, huge and out of focus right in front of the lens.",
+   "use": "Celebration, hype and 'the comments went crazy' beats: the tasteful replacement for a stock emoji shower.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "glyphs": [
+     "heart",
+     "star",
+     "flame"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -17
+    ],
+    [
+     "pv-pop3",
+     0.1,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-pop",
+     0.22,
+     -25,
+     0.4
+    ],
+    [
+     "pv-glow",
+     0.24,
+     -22
+    ],
+    [
+     "pv-pop2",
+     0.38,
+     -25,
+     -0.2
+    ],
+    [
+     "pv-pop3",
+     0.54,
+     -26,
+     0.3
+    ],
+    [
+     "pv-pop",
+     0.7,
+     -27,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sticker-outline",
+   "name": "Sticker Outline",
+   "cat": "person",
+   "reel": "r07",
+   "pos": 7,
+   "of": 12,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "The speaker pops into a die-cut vinyl sticker: a thick rounded ivory border grows around the cut-out, a glossy highlight travels along its edge and the sticker peels up off the shot on a deep soft shadow, then smooths back down.",
+   "use": "Playful brand moments, merch and 'stick with me' beats, or to make the speaker feel like a collectible.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {
+    "border": 16
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.03,
+     -13
+    ],
+    [
+     "paper",
+     0.05,
+     -21
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -22
+    ],
+    [
+     "paper",
+     0.98,
+     -24
+    ],
+    [
+     "pv-pop2",
+     1.06,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "poll",
+   "name": "Poll",
+   "cat": "ui",
+   "reel": "r07",
+   "pos": 8,
+   "of": 12,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A dark glass poll sticker springs up asking 'Sunglasses indoors?'; a fingertip taps 'Always' and both bars sweep to the live result as the percentages and vote count roll.",
+   "use": "Engagement beats and rhetorical questions: invite the viewer to pick a side, then reveal the crowd's answer.",
+   "needs": [],
+   "params": {
+    "question": "Sunglasses indoors?",
+    "a": "Always",
+    "b": "Never",
+    "pa": 78,
+    "votes": 12408
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -15
+    ],
+    [
+     "pv-click",
+     0.34,
+     -13
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.52,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.74,
+     -18
+    ],
+    [
+     "pv-swipe",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "page-curl",
+   "name": "Page Curl",
+   "cat": "frame",
+   "reel": "r07",
+   "pos": 9,
+   "of": 12,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "The shot becomes a printed page: its corner lifts with a teasing peek, then the whole page turns away on a shaded ivory back with real cast shadows, revealing a tight close-up beneath.",
+   "use": "Chapter changes and 'next' moments: a tactile, editorial transition from a wide to a detail shot.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "zoom": 1.32
+   },
+   "sfx": [
+    [
+     "paper",
+     0.02,
+     -17
+    ],
+    [
+     "pv-swipe",
+     0.22,
+     -15
+    ],
+    [
+     "paper",
+     0.36,
+     -21
+    ],
+    [
+     "pv-thump",
+     0.66,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "icon-strike",
+   "name": "Icon Strike",
+   "cat": "decor",
+   "reel": "r07",
+   "pos": 10,
+   "of": 12,
+   "t0": 10.85,
+   "t1": 12.05,
+   "desc": "A glossy dark app icon for 'Editor' springs up, then an ember slash carves diagonally through it: the tile shudders and dims, a shock ring ripples out and its name is struck through.",
+   "use": "'You don't need X anymore' beats: cancel a tool, habit or old way of doing things with one decisive stroke.",
+   "needs": [],
+   "params": {
+    "label": "Editor",
+    "note": "No longer needed"
+   },
+   "sfx": [
+    [
+     "pv-pop2",
+     0.02,
+     -15
+    ],
+    [
+     "pv-whip",
+     0.32,
+     -14
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -12
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -21
+    ],
+    [
+     "pv-swipe",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "split-flap",
+   "name": "Split Flap",
+   "cat": "text",
+   "reel": "r07",
+   "pos": 11,
+   "of": 12,
+   "t0": 12.05,
+   "t1": 13.25,
+   "desc": "A graphite departure-board panel rises in and each tile rattles through letters on real hinged flaps, left to right, before clacking down on the word ICONIC with a little bounce and an ember 'now boarding' status.",
+   "use": "Reveals of a key word, destination or launch: anything that should feel announced, mechanical and inevitable.",
+   "needs": [],
+   "params": {
+    "word": "ICONIC",
+    "status": "Now boarding"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.1,
+     -25,
+     -0.30000000000000004
+    ],
+    [
+     "pv-tick",
+     0.15,
+     -25,
+     -0.25
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -25,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.25,
+     -25,
+     -0.15000000000000002
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -25,
+     -0.10000000000000003
+    ],
+    [
+     "pv-tick",
+     0.35,
+     -25,
+     -0.050000000000000044
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -25,
+     -5.551115123125783e-17
+    ],
+    [
+     "pv-tick",
+     0.45,
+     -25,
+     0.04999999999999993
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -25,
+     0.09999999999999992
+    ],
+    [
+     "pv-tick",
+     0.55,
+     -25,
+     0.1499999999999999
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -25,
+     0.19999999999999996
+    ],
+    [
+     "pv-tick",
+     0.65,
+     -27,
+     0.25
+    ],
+    [
+     "pv-tick2",
+     0.7,
+     -27,
+     0.30000000000000004
+    ],
+    [
+     "pv-tick",
+     0.75,
+     -27,
+     0.3500000000000001
+    ],
+    [
+     "pv-tick2",
+     0.8,
+     -27,
+     0.40000000000000013
+    ],
+    [
+     "pv-tick",
+     0.85,
+     -27,
+     0.4500000000000002
+    ],
+    [
+     "pv-click",
+     0.86,
+     -15
+    ],
+    [
+     "pv-chime",
+     0.9,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "film-burn",
+   "name": "Film Burn",
+   "cat": "camera",
+   "reel": "r07",
+   "pos": 12,
+   "of": 12,
+   "t0": 13.25,
+   "t1": 15.0,
+   "desc": "A warm film burn blooms in from the right edge: ember and amber light leaks roll across the frame, flare white-hot with flicker, gate weave and dust, then burn away to leave the shot clean.",
+   "use": "Transitions, finales and nostalgic beats: a warm analogue flare that hides a cut or closes a story.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.14,
+     -17
+    ],
+    [
+     "pv-glow",
+     0.4,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -21
+    ],
+    [
+     "pv-reverse",
+     1.15,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "spotlight-isolate",
+   "name": "Spotlight",
+   "cat": "person",
+   "reel": "r08",
+   "pos": 1,
+   "of": 12,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "The room falls to black as a theatrical follow-spot swings down from above, lands on the speaker with a soft overshoot and holds him in a hazy cone of light full of drifting dust.",
+   "use": "Hero intros and 'all eyes on me' beats: whenever one person should own the frame.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-thump",
+     0.02,
+     -13
+    ],
+    [
+     "pv-glow",
+     0.08,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.34,
+     -24,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "post-card",
+   "name": "Post Card",
+   "cat": "ui",
+   "reel": "r08",
+   "pos": 2,
+   "of": 12,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "The shot dollies aside as a dark-glass Instagram post springs up beside the speaker, showing a black-and-white still of him; a double-tap blooms an ember heart and the like count rolls up.",
+   "use": "Social proof, 'this post did numbers', or teasing a feed post or carousel from the same shoot.",
+   "needs": [],
+   "params": {
+    "handle": "vibe.fx",
+    "likes": 12480,
+    "caption": "off-white, on purpose."
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -15,
+     0.3
+    ],
+    [
+     "pv-pop",
+     0.2,
+     -22,
+     0.3
+    ],
+    [
+     "heart-pop",
+     0.44,
+     -13,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -22,
+     0.3
+    ],
+    [
+     "pv-whip",
+     1,
+     -19,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "outline-fill",
+   "name": "Outline Fill",
+   "cat": "text",
+   "reel": "r08",
+   "pos": 3,
+   "of": 12,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A huge hollow condensed word rises in over the lower frame, then each letter floods solid ivory from the bottom with a rolling liquid edge, sealed by an ember full stop.",
+   "use": "Punchy one-word statements ('ICON', 'DROP', 'SOLD') where the word should feel like it is being charged up.",
+   "needs": [],
+   "params": {
+    "word": "ICON"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-riser",
+     0.18,
+     -22
+    ],
+    [
+     "pv-pop",
+     0.3,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.4,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-pop3",
+     0.5,
+     -22,
+     0.1
+    ],
+    [
+     "pv-pop",
+     0.6,
+     -22,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.8,
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "rewind",
+   "name": "Rewind",
+   "cat": "camera",
+   "reel": "r08",
+   "pos": 4,
+   "of": 12,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "The footage brakes and runs backwards at 3x, trailing soft motion ghosts, while a glass transport panel shows an ember rewind glyph, a backwards-running timecode and a scrolling scrub track, then whips forward to the live moment.",
+   "use": "'Wait, go back' moments, replays and before/after beats: whenever the edit should revisit the last second.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "reverse-whoosh",
+     0,
+     -14
+    ],
+    [
+     "pv-click",
+     0.02,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -24
+    ],
+    [
+     "pv-whip",
+     0.92,
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "versus",
+   "name": "Versus",
+   "cat": "data",
+   "reel": "r08",
+   "pos": 5,
+   "of": 12,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A glowing hairline splits the frame down his centre (one half drained to monochrome), stat cards glide in from each side with counters and bars racing, and a glass 'vs' badge lands on the seam before the winner lights up in ember.",
+   "use": "This-or-that comparisons, before/after claims and myth-vs-fact beats where two options need a clear winner.",
+   "needs": [],
+   "params": {
+    "left": "Loud",
+    "leftVal": 24,
+    "right": "Quiet",
+    "rightVal": 76,
+    "metric": "RE-WEAR RATE"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.06,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.1,
+     -20,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -12
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.55,
+     -22
+    ],
+    [
+     "pv-chime",
+     0.8,
+     -16,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "sticker-pack",
+   "name": "Sticker Pack",
+   "cat": "decor",
+   "reel": "r08",
+   "pos": 6,
+   "of": 12,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "Four premium die-cut vinyl stickers (an ember NEW starburst, a hand-cut arrow, a LIMITED pill and a round 240 GSM seal) fall from above the lens and slap onto the frame with squash, tightening shadows and a gloss sheen, then whip away.",
+   "use": "Drops, launches and merch moments, or anywhere the frame should feel tagged, scrapbooked and collectable.",
+   "needs": [],
+   "params": {
+    "star": "NEW",
+    "pill": "LIMITED \u00b7 08",
+    "seal": "240 GSM"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.12,
+     -14,
+     0.3
+    ],
+    [
+     "pv-pop2",
+     0.23,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-pop3",
+     0.34,
+     -15,
+     -0.2
+    ],
+    [
+     "pv-pop",
+     0.45,
+     -15,
+     0.35
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "xray-scan",
+   "name": "X-Ray Scan",
+   "cat": "person",
+   "reel": "r08",
+   "pos": 7,
+   "of": 12,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A glass scanning band led by an ember laser line sweeps head to toe; inside it the speaker becomes a luminous edge-detected x-ray (inverted, ivory on ink) over a fine measurement grid, with live depth readouts riding the band.",
+   "use": "Breakdowns and 'what's underneath' moments: fabric, fit, tech specs, or any reveal of what something is made of.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -16
+    ],
+    [
+     "pv-riser",
+     0.08,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -24
+    ],
+    [
+     "pv-glass",
+     0.96,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "follower-counter",
+   "name": "Follower Counter",
+   "cat": "ui",
+   "reel": "r08",
+   "pos": 8,
+   "of": 12,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A dark-glass profile card rises with avatar, handle and verified mark; its odometer digits spin up with directional motion blur, carry over column by column and lock on 1,000,000 as an ember milestone bar completes.",
+   "use": "Growth and milestone moments: follower counts, subscribers, sales or views ticking past a big round number.",
+   "needs": [],
+   "params": {
+    "handle": "vibe.fx",
+    "from": 986400,
+    "to": 1000000
+   },
+   "sfx": [
+    [
+     "pv-pop2",
+     0.02,
+     -16
+    ],
+    [
+     "pv-typing",
+     0.14,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.45,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -22
+    ],
+    [
+     "pv-chime",
+     0.74,
+     -14
+    ],
+    [
+     "pv-whoosh",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "screenplay-page",
+   "name": "Screenplay Page",
+   "cat": "frame",
+   "reel": "r08",
+   "pos": 9,
+   "of": 12,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "A three-hole-punched ivory screenplay page glides up over the softened shot and types the scene in real script format (scene heading, action, character, parenthetical, dialogue), then an ember highlighter swipes across his line before the page lifts away.",
+   "use": "Storytelling beats, 'POV:' setups and behind-the-scenes moments that frame the speaker as the lead of their own film.",
+   "needs": [],
+   "params": {
+    "heading": "INT. CONCRETE STUDIO \u2014 NIGHT",
+    "character": "THE MODEL",
+    "line": "Don't speak. Just look."
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -12
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -20
+    ],
+    [
+     "pv-typing",
+     0.14,
+     -15
+    ],
+    [
+     "pv-typing",
+     0.46,
+     -17
+    ],
+    [
+     "pv-swipe",
+     0.84,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "rating-stars",
+   "name": "Rating Stars",
+   "cat": "data",
+   "reel": "r08",
+   "pos": 10,
+   "of": 12,
+   "t0": 10.85,
+   "t1": 12.05,
+   "desc": "A dark-glass review card rises; five hairline stars sweep-fill with ivory one after another, each landing with a spring pop and a tiny spark, while a large serif score counts up to 4.9 and the last star stops just short of full.",
+   "use": "Reviews, verdicts and 'would I recommend it?' moments for products, places or anything being rated.",
+   "needs": [],
+   "params": {
+    "score": 4.8,
+    "reviews": "2,481",
+    "product": "THE TEE \u2014 OFF-WHITE"
+   },
+   "sfx": [
+    [
+     "pv-pop2",
+     0.02,
+     -17
+    ],
+    [
+     "pv-pop3",
+     0.3,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-pop3",
+     0.39,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-pop3",
+     0.48,
+     -20,
+     0
+    ],
+    [
+     "pv-pop3",
+     0.57,
+     -20,
+     0.2
+    ],
+    [
+     "pv-pop3",
+     0.66,
+     -21,
+     0.4
+    ],
+    [
+     "pv-chime",
+     0.74,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "quote-card",
+   "name": "Quote Card",
+   "cat": "text",
+   "reel": "r08",
+   "pos": 11,
+   "of": 12,
+   "t0": 12.05,
+   "t1": 13.25,
+   "desc": "The shot eases aside and an ivory paper pull-quote card swings in beside the speaker: an oversized ember quote mark drops in, the serif words rise into place one by one and a hairline attribution draws itself underneath.",
+   "use": "Pull-quotes, testimonials and mantra lines: whenever a sentence deserves to be framed like print.",
+   "needs": [],
+   "params": {
+    "quote": "Quiet clothes. Loud *presence.*",
+    "by": "STUDIO NOTES \u2014 VOL. 08"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.4
+    ],
+    [
+     "paper",
+     0.06,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.12,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.29,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.38,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.47,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1,
+     -19,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "letterbox-reveal",
+   "name": "Letterbox Reveal",
+   "cat": "camera",
+   "reel": "r08",
+   "pos": 12,
+   "of": 12,
+   "t0": 13.25,
+   "t1": 15.0,
+   "desc": "Pure black bars glide in to a 2.39:1 anamorphic frame while the camera tilts up to hold his face in scope, a widely tracked serif film title sets in letter by letter in the lower bar, an anamorphic light streak drifts across, then the bars part to reveal the full frame again.",
+   "use": "Openers, closers and 'main character' moments: any time the edit should suddenly feel like a film.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "title": "The Quiet *One*",
+    "kicker": "A VIBE FX PICTURE"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -12
+    ],
+    [
+     "pv-pad",
+     0.45,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.7,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1.22,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "text-inside-body",
+   "name": "Text Inside Body",
+   "cat": "person",
+   "reel": "r09",
+   "pos": 1,
+   "of": 13,
+   "t0": 0.0,
+   "t1": 1.193,
+   "desc": "The speaker turns into a typographic portrait: drifting lines of condensed and serif type fill only his silhouette, each letter a window onto his own image, while the room stays real.",
+   "use": "Manifesto lines, brand words or a name: any beat where the person should literally become the message.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "words": "CREATE DIRECT EDIT REPEAT",
+    "accent": "vision"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0.02,
+     -17
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -21,
+     0.2
+    ],
+    [
+     "pv-glass",
+     0.34,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "phone-frame",
+   "name": "Phone Frame",
+   "cat": "ui",
+   "reel": "r09",
+   "pos": 2,
+   "of": 13,
+   "t0": 1.193,
+   "t1": 2.337,
+   "desc": "The whole shot pulls back into a titanium phone that swings through 3D and settles front-on, plays as a reel with a live like, then pushes back through the glass to full frame.",
+   "use": "'Posted this', app demos, or any beat about content on a feed: it turns the footage into a phone screen and back.",
+   "needs": [
+    "plate"
+   ],
+   "params": {
+    "handle": "@vibe.fx",
+    "likes": "24.8K"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16,
+     -0.2
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -17
+    ],
+    [
+     "heart-pop",
+     0.62,
+     -18,
+     0.3
+    ],
+    [
+     "pv-whip",
+     0.88,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "ransom-cut",
+   "name": "Ransom Cut",
+   "cat": "text",
+   "reel": "r09",
+   "pos": 3,
+   "of": 13,
+   "t0": 2.337,
+   "t1": 3.48,
+   "desc": "A headline assembles from torn cut-paper letters in mixed stocks and typefaces, each slapped down with a paper shadow, boiling like stop-motion before it is ripped away.",
+   "use": "Punchy, rebellious or 'breaking the rules' statements: zine energy that still looks art-directed.",
+   "needs": [],
+   "params": {
+    "line1": "CUT",
+    "line2": "THE NOISE"
+   },
+   "sfx": [
+    [
+     "paper",
+     0.02,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-pop",
+     0.08,
+     -20,
+     0.2
+    ],
+    [
+     "paper",
+     0.16,
+     -19,
+     -0.1
+    ],
+    [
+     "pv-pop2",
+     0.24,
+     -21,
+     0.3
+    ],
+    [
+     "pv-pop3",
+     0.32,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-thump",
+     0.44,
+     -17
+    ],
+    [
+     "pv-swipe",
+     0.92,
+     -17,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "camera-shake",
+   "name": "Camera Shake",
+   "cat": "camera",
+   "reel": "r09",
+   "pos": 4,
+   "of": 13,
+   "t0": 3.48,
+   "t1": 4.623,
+   "desc": "An impact punches the lens in and throws the shot into a heavy, damped shake with true shutter motion blur, an aftershock, then settles back to a locked-off frame.",
+   "use": "Drops, reveals, bold claims or any hit on the beat: it gives a static shot physical weight.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "intensity": 1
+   },
+   "sfx": [
+    [
+     "impact",
+     0.04,
+     -12
+    ],
+    [
+     "pv-thump",
+     0.05,
+     -14
+    ],
+    [
+     "kick",
+     0.47,
+     -17
+    ],
+    [
+     "pv-tick",
+     0.47,
+     -24,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "timeline",
+   "name": "Timeline",
+   "cat": "data",
+   "reel": "r09",
+   "pos": 5,
+   "of": 13,
+   "t0": 4.623,
+   "t1": 5.767,
+   "desc": "A glass editing timeline rises in: clips with real filmstrip thumbnails snap onto their tracks, a waveform draws on, and an ember playhead scrubs across as the timecode runs.",
+   "use": "Behind-the-scenes, 'how I edit', process or 'in the edit' moments: it makes the cut itself visible.",
+   "needs": [],
+   "params": {
+    "seq": "SEQ 01 \u00b7 VIBE"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-pop2",
+     0.12,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop3",
+     0.18,
+     -22,
+     0
+    ],
+    [
+     "pv-pop",
+     0.24,
+     -22,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -22
+    ],
+    [
+     "pv-typing",
+     0.36,
+     -26
+    ],
+    [
+     "pv-click",
+     0.86,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "light-rays",
+   "name": "Light Rays",
+   "cat": "decor",
+   "reel": "r09",
+   "pos": 6,
+   "of": 13,
+   "t0": 5.767,
+   "t1": 6.91,
+   "desc": "A light ignites behind the speaker and volumetric god-rays fan out through haze around his silhouette, slowly turning and breathing, with dust drifting in the beams.",
+   "use": "Reveals, 'the moment' beats, product or person hero shots: it turns a plain wall into a lit stage.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "warmth": 0.5
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22
+    ],
+    [
+     "pv-glow",
+     0.06,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -21
+    ],
+    [
+     "pv-pad",
+     0.1,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "orbit-cards",
+   "name": "Orbit Cards",
+   "cat": "person",
+   "reel": "r09",
+   "pos": 7,
+   "of": 13,
+   "t0": 6.91,
+   "t1": 8.053,
+   "desc": "Vertical thumbnail cards spin in on a tilted 3D orbit around the speaker, passing behind his body and sweeping in front with real depth of field, then fling out.",
+   "use": "Portfolios, 'my work', series or content-library moments: anything that orbits around the person.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "cards": 6
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-shimmer",
+     0.1,
+     -21,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.45,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     0.92,
+     -17,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "question-box",
+   "name": "Question Box",
+   "cat": "ui",
+   "reel": "r09",
+   "pos": 8,
+   "of": 13,
+   "t0": 8.053,
+   "t1": 9.196,
+   "desc": "A glass 'Ask me anything' question sticker springs on with the creator's avatar, an answer types into the field with a live caret, then sends with an ember press.",
+   "use": "Q&A, FAQ or 'you asked' beats: tee up the question the video answers.",
+   "needs": [],
+   "params": {
+    "prompt": "Ask me anything",
+    "answer": "How do you edit this fast?"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -15
+    ],
+    [
+     "pv-glass",
+     0.06,
+     -22
+    ],
+    [
+     "pv-typing",
+     0.24,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -26
+    ],
+    [
+     "pv-send",
+     0.84,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "reel-cascade",
+   "name": "Reel Cascade",
+   "cat": "frame",
+   "reel": "r09",
+   "pos": 9,
+   "of": 13,
+   "t0": 9.196,
+   "t1": 10.34,
+   "desc": "A waterfall of vertical reel thumbnails tumbles through 3D space behind the speaker, layered in depth with soft far cards and huge out-of-focus foreground cards sweeping past.",
+   "use": "Content volume, 'I post every day', back-catalogue or viral-run moments: show the feed raining down.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "count": 22
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.12,
+     -21,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.2,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.5,
+     -21,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "chip-roll",
+   "name": "Chip Roll",
+   "cat": "decor",
+   "reel": "r09",
+   "pos": 10,
+   "of": 13,
+   "t0": 10.34,
+   "t1": 11.483,
+   "desc": "Two rows of glass tag chips roll in on 3D carousel drums in opposite directions, settle with a spring, and one tag locks centre-front and lights up as selected.",
+   "use": "Topics, skills, features or hashtags: list the themes of a video in a tactile, premium way.",
+   "needs": [],
+   "params": {
+    "tags": "Color grade, Sound design, Motion, Typography, AI cut-out, Pacing, Story, Lighting",
+    "pick": "Motion"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.08,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -24,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-click",
+     0.5,
+     -16
+    ],
+    [
+     "pv-glow",
+     0.52,
+     -21
+    ],
+    [
+     "pv-whoosh",
+     0.96,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "karaoke-captions",
+   "name": "Karaoke Captions",
+   "cat": "text",
+   "reel": "r09",
+   "pos": 11,
+   "of": 13,
+   "t0": 11.483,
+   "t1": 12.626,
+   "desc": "Clean bottom-third captions where an ember highlight glides from word to word in time, each word lifting as it is spoken and settling to ivory, with one serif-italic emphasis word.",
+   "use": "Any spoken line you want to land word by word: hooks, quotes and punchlines.",
+   "needs": [],
+   "params": {
+    "text": "Every word lands | exactly on the *beat.*"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -25
+    ],
+    [
+     "pv-tick",
+     0.28,
+     -26
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -25
+    ],
+    [
+     "pv-tick",
+     0.52,
+     -26
+    ],
+    [
+     "pv-tick2",
+     0.64,
+     -25
+    ],
+    [
+     "pv-tick",
+     0.76,
+     -26
+    ],
+    [
+     "pv-pop",
+     0.86,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "film-strip",
+   "name": "Film Strip",
+   "cat": "decor",
+   "reel": "r09",
+   "pos": 12,
+   "of": 13,
+   "t0": 12.626,
+   "t1": 13.77,
+   "desc": "The shot pulls back to become one frame of a vertical 35 mm film strip on a lightbox, with glowing perforations and edge codes; the strip advances two frames, then pushes back into full frame.",
+   "use": "Nostalgia, 'behind the scenes', analog or cinematic moments, and as a stylish transition between beats.",
+   "needs": [
+    "plate"
+   ],
+   "params": {
+    "stock": "VIBE 5219"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "record-stop",
+     0.02,
+     -30
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.34,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.82,
+     -19
+    ],
+    [
+     "pv-whip",
+     0.9,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "triptych",
+   "name": "Triptych",
+   "cat": "camera",
+   "reel": "r09",
+   "pos": 13,
+   "of": 13,
+   "t0": 13.77,
+   "t1": 15.0,
+   "desc": "Ink gutters slice the shot into three tall gallery panels that each reframe on their own spring (face close-up, full figure, detail), a few frames apart in time, then fuse back into one shot.",
+   "use": "Fashion, product or portrait beats: show the look, the face and the detail at once, like an editorial spread.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "labels": "Face, Figure, Detail"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -17
+    ],
+    [
+     "pv-click",
+     0.05,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.09,
+     -19,
+     0.4
+    ],
+    [
+     "pv-pop2",
+     0.24,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-pop3",
+     0.32,
+     -21,
+     0.5
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -19
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "push-in",
+   "name": "Push In",
+   "cat": "camera",
+   "reel": "r10",
+   "pos": 1,
+   "of": 12,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A smooth cinematic dolly-in with true parallax: the speaker grows faster than the room behind him while the vignette deepens and a lens readout counts the focal length.",
+   "use": "Openers and emphasis beats: whenever the next line deserves the audience's full attention.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {
+    "from": 35,
+    "to": 50
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22
+    ],
+    [
+     "pv-pad",
+     0.02,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.9,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "shadow-double",
+   "name": "Shadow Double",
+   "cat": "person",
+   "reel": "r10",
+   "pos": 2,
+   "of": 12,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A key light clicks on and casts an oversized shadow double of the speaker on the wall behind him; it moves a beat late, like it has a mind of its own.",
+   "use": "Alter-ego, inner-voice or 'the other side of me' beats; any moment that should feel noir and a little uncanny.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "delayFrames": 6
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -14,
+     -0.3
+    ],
+    [
+     "pv-pad",
+     0.04,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.08,
+     -22,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -22,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "comment-reply",
+   "name": "Comment Reply",
+   "cat": "ui",
+   "reel": "r10",
+   "pos": 3,
+   "of": 12,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A glass comment card rises in, a creator reply types itself out along a drawn thread line, and an ember Pinned badge snaps onto it as the likes tick up.",
+   "use": "Answering a viewer question on screen, FAQ beats, or social proof: 'you asked, here's the answer'.",
+   "needs": [],
+   "params": {
+    "handle": "mara.studio",
+    "comment": "the lighting in this is unreal. setup?",
+    "creator": "vibe.fx",
+    "reply": "one key light, one black flag. zero spill."
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0.2
+    ],
+    [
+     "pv-pop2",
+     0.06,
+     -20
+    ],
+    [
+     "pv-typing",
+     0.32,
+     -22
+    ],
+    [
+     "pv-pop",
+     0.72,
+     -15,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.86,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "marker-highlight",
+   "name": "Marker Highlight",
+   "cat": "text",
+   "reel": "r10",
+   "pos": 4,
+   "of": 12,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "An ivory paper note lands on screen and a translucent ember highlighter swipes across the key words in two quick, chisel-edged strokes.",
+   "use": "The one line you want remembered: a thesis, a rule, a quote. Highlight the words the narrator stresses.",
+   "needs": [],
+   "params": {
+    "line1": "Good design is",
+    "line2": "mostly restraint.",
+    "mark1": "design",
+    "mark2": "mostly restraint."
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.26,
+     -16,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.5,
+     -14,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.78,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar",
+   "cat": "data",
+   "reel": "r10",
+   "pos": 5,
+   "of": 12,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A glass month calendar rises in, its days flip down into place, the days count off one by one and the key date is circled in a hand-drawn ember ring.",
+   "use": "Launch dates, deadlines, 'mark your calendar', countdowns and 'day 17 of\u2026' series.",
+   "needs": [],
+   "params": {
+    "month": "December",
+    "year": 2026,
+    "firstWeekday": 1,
+    "days": 31,
+    "target": 18,
+    "tag": "LAUNCH"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.18,
+     -24,
+     0.3
+    ],
+    [
+     "pv-typing",
+     0.38,
+     -24
+    ],
+    [
+     "pv-shimmer",
+     0.74,
+     -18
+    ],
+    [
+     "pv-pop",
+     0.88,
+     -18,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "vhs",
+   "name": "VHS",
+   "cat": "camera",
+   "reel": "r10",
+   "pos": 6,
+   "of": 12,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "The shot drops onto worn tape: subtle line wobble, red and blue chroma bleed, a rolling tracking band, faint scanlines and a blinking REC counter, all kept restrained.",
+   "use": "Throwbacks, behind-the-scenes, 'back in the day' or home-video moments; a nostalgic texture change without going cheap.",
+   "needs": [],
+   "params": {
+    "date": "DEC 07 2026"
+   },
+   "sfx": [
+    [
+     "glitch",
+     0,
+     -20
+    ],
+    [
+     "pv-click",
+     0.02,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ],
+    [
+     "glitch",
+     1.08,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "particles",
+   "name": "Particles",
+   "cat": "decor",
+   "reel": "r10",
+   "pos": 7,
+   "of": 12,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A warm shaft of light falls through the studio and the air fills with drifting dust in three depths: fine motes behind him, glinting specks around him and soft bokeh discs passing the lens.",
+   "use": "Atmosphere and pause beats: reveals, calm statements, product moments; whenever the shot should feel expensive and still.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "density": 1
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -20,
+     0.3
+    ],
+    [
+     "pv-pad",
+     0.1,
+     -24
+    ],
+    [
+     "pv-shimmer",
+     0.6,
+     -26,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "loading-bar",
+   "name": "Loading Bar",
+   "cat": "ui",
+   "reel": "r10",
+   "pos": 8,
+   "of": 12,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A glass export panel slides up; a big serif percentage races, stalls and finishes as a hairline bar fills behind a glowing ember head, the status steps through its stages and lands on a drawn check.",
+   "use": "Build-ups, 'loading\u2026' jokes, glow-ups and transformations, or any 'wait for it' beat before a reveal.",
+   "needs": [],
+   "params": {
+    "file": "VIBE_FX_V10.MOV",
+    "stages": [
+     "Grading footage",
+     "Rendering frames",
+     "Encoding",
+     "Ready"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.74,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.9,
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "interior-tile",
+   "name": "Interior Tile",
+   "cat": "frame",
+   "reel": "r10",
+   "pos": 9,
+   "of": 12,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "The shot splits into a grid of fifteen tiles that separate and flip in a diagonal wave, revealing a gallery of thumbnails and details, then flip back and seal into the live frame.",
+   "use": "Moodboards, 'the collection', series recaps or portfolio moments; any beat that should show many looks at once.",
+   "needs": [
+    "plate"
+   ],
+   "params": {
+    "cols": 3,
+    "rows": 5
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.12,
+     -18,
+     -0.4
+    ],
+    [
+     "paper",
+     0.18,
+     -20,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.24,
+     -20,
+     0.4
+    ],
+    [
+     "pv-pop",
+     0.62,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.8,
+     -20
+    ],
+    [
+     "pv-thump",
+     1.1,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "cascade-type",
+   "name": "Cascade Type",
+   "cat": "text",
+   "reel": "r10",
+   "pos": 10,
+   "of": 12,
+   "t0": 10.85,
+   "t1": 12.05,
+   "desc": "A giant italic serif word drops in and cascades down his torso in six stacked repeats, each leaving an outlined echo, landing on a solid line with an ember full stop.",
+   "use": "Repetition and rhythm beats: 'again', 'more', 'every day', loops and habits; words the narrator repeats or stresses.",
+   "needs": [],
+   "params": {
+    "word": "again",
+    "lines": 6
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.11,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.18,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-tick",
+     0.25,
+     -22,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -22,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -15
+    ],
+    [
+     "pv-pop",
+     0.5,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "light-leak",
+   "name": "Light Leak",
+   "cat": "camera",
+   "reel": "r10",
+   "pos": 11,
+   "of": 12,
+   "t0": 12.05,
+   "t1": 13.25,
+   "desc": "A warm film light leak blooms in from the edge of frame, burns across the shot with a hot cream core, amber body and ember fringe, and flares out the other side.",
+   "use": "Transitions, memories, dreamy or golden-hour moments; a warm wipe between two beats.",
+   "needs": [],
+   "params": {
+    "warmth": 1
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -22,
+     -0.6
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -20,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -24,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "clone-trail",
+   "name": "Clone Trail",
+   "cat": "person",
+   "reel": "r10",
+   "pos": 12,
+   "of": 12,
+   "t0": 13.25,
+   "t1": 15.0,
+   "desc": "The speaker dashes across the frame and back, leaving a trail of fading, time-delayed echo clones (the last one glowing ember) that snap back into him as he lands on his mark.",
+   "use": "Speed, energy and 'moving fast' beats, transitions between ideas, or a stylish closer.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "echoes": 6
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0.04,
+     -15,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.52,
+     -16,
+     0.5
+    ],
+    [
+     "pv-whip",
+     1.06,
+     -17,
+     0
+    ],
+    [
+     "pv-thump",
+     1.32,
+     -16
+    ]
+   ]
+  }
+ ],
+ "reels": [
+  {
+   "id": "r01",
+   "names": [
+    "Live Cursor",
+    "Clone Row",
+    "Word Stamp",
+    "Rack Focus",
+    "Day Dial",
+    "Text Behind",
+    "Comment Drop",
+    "Shockwave",
+    "Checklist",
+    "Polaroid",
+    "Press Front",
+    "Impact Frame",
+    "Blow Away"
+   ]
+  },
+  {
+   "id": "r02",
+   "names": [
+    "Layer Explode",
+    "Predict Keys",
+    "Kinetic Type",
+    "Dolly Zoom",
+    "Banknote",
+    "Speed Lines",
+    "Orbit Ring",
+    "Post Wall",
+    "Picture Dive",
+    "Storyboard Deck",
+    "Letter Dive",
+    "Blade Slice"
+   ]
+  },
+  {
+   "id": "r03",
+   "names": [
+    "Punch Zoom",
+    "Head Stack",
+    "Incoming Call",
+    "Typewriter",
+    "Bar Chart",
+    "Arrows & Circles",
+    "Background Swap",
+    "Search Suggest",
+    "Retro TV",
+    "Stat Bars",
+    "Magazine Cover",
+    "Paper Tear"
+   ]
+  },
+  {
+   "id": "r04",
+   "names": [
+    "Glow Outline",
+    "Prompt Bar",
+    "Number Slam",
+    "Freeze Frame",
+    "Progress Ring",
+    "Grease Pencil",
+    "Mirror Twin",
+    "Notification Stack",
+    "Card Flip",
+    "Sketch Words",
+    "Confetti",
+    "Room Doors"
+   ]
+  },
+  {
+   "id": "r05",
+   "names": [
+    "Whip Pan",
+    "Strobe Clones",
+    "DM Chat",
+    "Neon Sign",
+    "KPI Tile",
+    "Sparkles",
+    "Split Screen",
+    "Like Burst",
+    "Phone In Hand",
+    "Smoke & Fog",
+    "Title Card Dive",
+    "Frame Break"
+   ]
+  },
+  {
+   "id": "r06",
+   "names": [
+    "Hologram",
+    "Voice Note",
+    "Extruded 3D",
+    "Zoom Through",
+    "Price Tag",
+    "Burst",
+    "Color Pop",
+    "File Drop",
+    "Window Frame",
+    "Map Pin",
+    "Knockout Captions",
+    "Glitch"
+   ]
+  },
+  {
+   "id": "r07",
+   "names": [
+    "Giant Scale",
+    "Browser Window",
+    "Glass Text",
+    "Speed Ramp",
+    "Line Chart",
+    "Emoji Rain",
+    "Sticker Outline",
+    "Poll",
+    "Page Curl",
+    "Icon Strike",
+    "Split Flap",
+    "Film Burn"
+   ]
+  },
+  {
+   "id": "r08",
+   "names": [
+    "Spotlight",
+    "Post Card",
+    "Outline Fill",
+    "Rewind",
+    "Versus",
+    "Sticker Pack",
+    "X-Ray Scan",
+    "Follower Counter",
+    "Screenplay Page",
+    "Rating Stars",
+    "Quote Card",
+    "Letterbox Reveal"
+   ]
+  },
+  {
+   "id": "r09",
+   "names": [
+    "Text Inside Body",
+    "Phone Frame",
+    "Ransom Cut",
+    "Camera Shake",
+    "Timeline",
+    "Light Rays",
+    "Orbit Cards",
+    "Question Box",
+    "Reel Cascade",
+    "Chip Roll",
+    "Karaoke Captions",
+    "Film Strip",
+    "Triptych"
+   ]
+  },
+  {
+   "id": "r10",
+   "names": [
+    "Push In",
+    "Shadow Double",
+    "Comment Reply",
+    "Marker Highlight",
+    "Calendar",
+    "VHS",
+    "Particles",
+    "Loading Bar",
+    "Interior Tile",
+    "Cascade Type",
+    "Light Leak",
+    "Clone Trail"
+   ]
+  }
+ ]
+}
