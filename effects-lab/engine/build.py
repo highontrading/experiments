@@ -268,8 +268,8 @@ def main():
     os.makedirs(os.path.join(ROOT, "out", "reels"), exist_ok=True)
     mp4 = os.path.join(ROOT, "out", "reels", f"{reel['id']}.mp4")
     sh(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(frames, "%05d.jpg"), "-i", wav,
-        "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-profile:v", "high",
-        "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", mp4])
+        "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "16M", "-bufsize", "32M", "-pix_fmt", "yuv420p", "-profile:v", "high",
+        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", mp4])
     if a.sheet or True:
         files = sorted(glob.glob(os.path.join(frames, "*.jpg")))[::3]
         for k in range(0, len(files), 30):
