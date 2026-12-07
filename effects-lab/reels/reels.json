@@ -1,0 +1,65 @@
+{
+  "categories": {
+    "person": "Person · AI cut-out",
+    "camera": "Camera & video",
+    "text": "Text & titles",
+    "ui": "UI mockups",
+    "data": "Data & infographics",
+    "decor": "Decor & graphics",
+    "frame": "Frames & transitions"
+  },
+  "reels": [
+    {"id": "r01", "effects": [
+      ["live-cursor", "Live Cursor", "ui"], ["clone-row", "Clone Row", "person"], ["word-stamp", "Word Stamp", "text"],
+      ["rack-focus", "Rack Focus", "camera"], ["day-dial", "Day Dial", "data"], ["text-behind", "Text Behind", "person"],
+      ["comment-drop", "Comment Drop", "ui"], ["shockwave", "Shockwave", "decor"], ["checklist", "Checklist", "data"],
+      ["polaroid", "Polaroid", "frame"], ["press-front", "Press Front", "text"], ["impact-frame", "Impact Frame", "camera"],
+      ["blow-away", "Blow Away", "person"]]},
+    {"id": "r02", "effects": [
+      ["layer-explode", "Layer Explode", "person"], ["predict-keys", "Predict Keys", "ui"], ["kinetic-type", "Kinetic Type", "text"],
+      ["dolly-zoom", "Dolly Zoom", "camera"], ["banknote", "Banknote", "data"], ["speed-lines", "Speed Lines", "decor"],
+      ["orbit-ring", "Orbit Ring", "person"], ["post-wall", "Post Wall", "ui"], ["picture-dive", "Picture Dive", "frame"],
+      ["storyboard-deck", "Storyboard Deck", "decor"], ["letter-dive", "Letter Dive", "text"], ["blade-slice", "Blade Slice", "camera"]]},
+    {"id": "r03", "effects": [
+      ["punch-zoom", "Punch Zoom", "camera"], ["head-stack", "Head Stack", "person"], ["incoming-call", "Incoming Call", "ui"],
+      ["typewriter", "Typewriter", "text"], ["bar-chart", "Bar Chart", "data"], ["arrows-circles", "Arrows & Circles", "decor"],
+      ["background-swap", "Background Swap", "person"], ["search-suggest", "Search Suggest", "ui"], ["retro-tv", "Retro TV", "frame"],
+      ["stat-bars", "Stat Bars", "data"], ["magazine-cover", "Magazine Cover", "text"], ["paper-tear", "Paper Tear", "camera"]]},
+    {"id": "r04", "effects": [
+      ["glow-outline", "Glow Outline", "person"], ["prompt-bar", "Prompt Bar", "ui"], ["number-slam", "Number Slam", "text"],
+      ["freeze-frame", "Freeze Frame", "camera"], ["progress-ring", "Progress Ring", "data"], ["grease-pencil", "Grease Pencil", "decor"],
+      ["mirror-twin", "Mirror Twin", "person"], ["notification-stack", "Notification Stack", "ui"], ["card-flip", "Card Flip", "frame"],
+      ["sketch-words", "Sketch Words", "text"], ["confetti", "Confetti", "decor"], ["room-doors", "Room Doors", "camera"]]},
+    {"id": "r05", "effects": [
+      ["whip-pan", "Whip Pan", "camera"], ["strobe-clones", "Strobe Clones", "person"], ["dm-chat", "DM Chat", "ui"],
+      ["neon-sign", "Neon Sign", "text"], ["kpi-tile", "KPI Tile", "data"], ["sparkles", "Sparkles", "decor"],
+      ["split-screen", "Split Screen", "camera"], ["like-burst", "Like Burst", "ui"], ["phone-in-hand", "Phone In Hand", "frame"],
+      ["smoke-fog", "Smoke & Fog", "decor"], ["title-card-dive", "Title Card Dive", "text"], ["frame-break", "Frame Break", "person"]]},
+    {"id": "r06", "effects": [
+      ["hologram", "Hologram", "person"], ["voice-note", "Voice Note", "ui"], ["extruded-3d", "Extruded 3D", "text"],
+      ["zoom-through", "Zoom Through", "camera"], ["price-tag", "Price Tag", "data"], ["burst", "Burst", "decor"],
+      ["color-pop", "Color Pop", "person"], ["file-drop", "File Drop", "ui"], ["window-frame", "Window Frame", "frame"],
+      ["map-pin", "Map Pin", "data"], ["knockout-captions", "Knockout Captions", "text"], ["glitch", "Glitch", "camera"]]},
+    {"id": "r07", "effects": [
+      ["giant-scale", "Giant Scale", "person"], ["browser-window", "Browser Window", "ui"], ["glass-text", "Glass Text", "text"],
+      ["speed-ramp", "Speed Ramp", "camera"], ["line-chart", "Line Chart", "data"], ["emoji-rain", "Emoji Rain", "decor"],
+      ["sticker-outline", "Sticker Outline", "person"], ["poll", "Poll", "ui"], ["page-curl", "Page Curl", "frame"],
+      ["icon-strike", "Icon Strike", "decor"], ["split-flap", "Split Flap", "text"], ["film-burn", "Film Burn", "camera"]]},
+    {"id": "r08", "effects": [
+      ["spotlight-isolate", "Spotlight", "person"], ["post-card", "Post Card", "ui"], ["outline-fill", "Outline Fill", "text"],
+      ["rewind", "Rewind", "camera"], ["versus", "Versus", "data"], ["sticker-pack", "Sticker Pack", "decor"],
+      ["xray-scan", "X-Ray Scan", "person"], ["follower-counter", "Follower Counter", "ui"], ["screenplay-page", "Screenplay Page", "frame"],
+      ["rating-stars", "Rating Stars", "data"], ["quote-card", "Quote Card", "text"], ["letterbox-reveal", "Letterbox Reveal", "camera"]]},
+    {"id": "r09", "effects": [
+      ["text-inside-body", "Text Inside Body", "person"], ["phone-frame", "Phone Frame", "ui"], ["ransom-cut", "Ransom Cut", "text"],
+      ["camera-shake", "Camera Shake", "camera"], ["timeline", "Timeline", "data"], ["light-rays", "Light Rays", "decor"],
+      ["orbit-cards", "Orbit Cards", "person"], ["question-box", "Question Box", "ui"], ["reel-cascade", "Reel Cascade", "frame"],
+      ["chip-roll", "Chip Roll", "decor"], ["karaoke-captions", "Karaoke Captions", "text"], ["film-strip", "Film Strip", "decor"],
+      ["triptych", "Triptych", "camera"]]},
+    {"id": "r10", "effects": [
+      ["push-in", "Push In", "camera"], ["shadow-double", "Shadow Double", "person"], ["comment-reply", "Comment Reply", "ui"],
+      ["marker-highlight", "Marker Highlight", "text"], ["calendar", "Calendar", "data"], ["vhs", "VHS", "camera"],
+      ["particles", "Particles", "decor"], ["loading-bar", "Loading Bar", "ui"], ["interior-tile", "Interior Tile", "frame"],
+      ["cascade-type", "Cascade Type", "text"], ["light-leak", "Light Leak", "camera"], ["clone-trail", "Clone Trail", "person"]]}
+  ]
+}
