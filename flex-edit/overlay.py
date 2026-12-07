@@ -122,9 +122,8 @@ fly=[sg for sg in S if sg['src']=='DJI_0293' and abs(sg['sin']-31.3)<0.01][0]
 FLICK=[1,0,0,1,1,0,1,1,1,0,1,1,1,1,0.5,1]
 def frame(f):
     t=f/FPS; fr=Image.new('RGBA',(W,Hh),(0,0,0,0))
-    if t<7.2: place(fr,LEAK,200+t*180,300,1.2,0.18)
     for t0,a in LEAKS:
-        if t0<=t<t0+0.6: u=(t-t0)/0.6; place(fr,LEAK,-400+u*2700,540,1.4,a*math.sin(math.pi*u))
+        pass
     # neon line on the fly-off
     if fly['t']+0.15<=t<fly['end']-0.05:
         lt=t-fly['t']-0.15; k=int(lt*FPS); a=FLICK[k] if k<len(FLICK) else 1.0
@@ -133,7 +132,7 @@ def frame(f):
     for t0,sv in FLASH:
         if t0<=t<t0+0.2:
             al=sv*math.exp(-(t-t0)/0.05)
-            col=(255,190,120) if round(t0,3) in WARM else (255,240,250)
+            col=(255,255,255)
             fr.alpha_composite(Image.new('RGBA',(W,Hh),col+(int(255*al),)))
     bh=0
     if t<DROP: bh=138
@@ -148,7 +147,7 @@ if __name__=='__main__':
         for t in map(float,sys.argv[2:]): frame(round(t*FPS)).save(f'../ovtest_{t}.png')
         sys.exit()
     N=round(TOTAL*FPS)
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',f'{W}x{Hh}','-r','30','-i','-','-c:v','qtrle','../overlay2.mov'],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',f'{W}x{Hh}','-r','30','-i','-','-c:v','qtrle','../overlay3.mov'],stdin=subprocess.PIPE)
     for f in range(N):
         p.stdin.write(frame(f).tobytes())
         if f%100==0: print(f,flush=True)
