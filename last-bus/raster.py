@@ -25,8 +25,9 @@ def rasterize(body, name, ss=SS):
     if not os.path.exists(png):
         with open(svg, "w") as f:
             f.write(doc)
-        subprocess.run(["rsvg-convert", svg, "-o", png + ".tmp"], check=True)
-        os.replace(png + ".tmp", png)
+        tmp = f"{png}.{os.getpid()}.tmp"      # per-process temp name: parallel workers may build the same plate
+        subprocess.run(["rsvg-convert", svg, "-o", tmp], check=True)
+        os.replace(tmp, png)
         os.remove(svg)
     im = Image.open(png).convert("RGBA")
     return np.asarray(im, np.float32) / 255.0
