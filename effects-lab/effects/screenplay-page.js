@@ -56,7 +56,7 @@ FX.def("screenplay-page", {
     const ex = k.out(0.2, iCubic);
     const y = (1 - up) * 1900 - ex * 2000, rot = (1 - up) * -5 - 0.8 * up + ex * 3;
     const covered = up > 0.35 && ex < 0.55;
-    L.hud(covered ? false : "min");
+    L.hud(covered ? false : "full");
     s.page.style.transform = `translateY(${y.toFixed(1)}px) rotate(${rot.toFixed(3)}deg)`;
     s.page.style.filter = ex > 0.01 ? `blur(${(ex * 10).toFixed(1)}px)` : "none";
     vis(s.page, lt > -0.01);
