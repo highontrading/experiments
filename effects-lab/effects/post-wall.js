@@ -50,9 +50,9 @@ FX.def("post-wall", {
     // the wall drifts upward and leans back slightly
     s.grid.style.transform = `rotateX(${(6 + 4 * (1 - k.inn(0.5, oCubic))).toFixed(2)}deg) translateY(${(-lt * 70).toFixed(1)}px)`;
     for (const T of s.tiles) {
-      const st = 0.02 + T.d / 1300 * 0.42 + T.j * 0.05;
+      const st = 0.0 + T.d / 1300 * 0.24 + T.j * 0.04;
       const sp = spring(lt - st, 0.66, 15);
-      const outp = iCubic(clamp((lt - (k.d - 0.2) - (1 - T.d / 1300) * 0.06) / 0.14));
+      const outp = iCubic(clamp((lt - (k.d - 0.27) - (1 - T.d / 1300) * 0.06) / 0.18));
       const vis1 = sp > 0.001 && outp < 0.999;
       T.t.style.display = vis1 ? "block" : "none";
       if (!vis1) continue;

@@ -31,7 +31,9 @@ FX.def("confetti", {
         A: 14 + r() * 30, wob: 3 + r() * 4, wph: r() * 6.28,
       });
     }
-    return { P };
+    // near, out-of-focus pieces go on their own canvas, blurred once by CSS (much cheaper than per-piece filters)
+    const near = el("canvas", "", L.IF); near.width = 1080; near.height = 1920; near.style.filter = "blur(6px)";
+    return { P, near, nctx: near.getContext("2d") };
   },
   frame(k, L, s) {
     const lt = k.lt;
@@ -40,6 +42,7 @@ FX.def("confetti", {
     const g = 1700;
     const COL = { ivory: [242, 237, 227], gold: [201, 164, 106], ember: [255, 90, 31] };
     L.cut(true);
+    s.nctx.setTransform(1, 0, 0, 1, 0, 0); s.nctx.clearRect(0, 0, 1080, 1920);
     // sort far -> near so near pieces overlap far ones
     const list = [];
     for (const p of s.P) {
@@ -61,7 +64,7 @@ FX.def("confetti", {
     list.sort((a, b) => a.p.z - b.p.z);
     for (const it of list) {
       const { p, x, y, t, zs } = it;
-      const ctx = p.z < 0.55 ? L.cb : L.cf;
+      const ctx = p.z < 0.55 ? L.cb : p.z > 0.84 ? s.nctx : L.cf;
       const th = p.th0 + p.om * t;
       const ph = p.ph0 + p.fl * t;
       const cf = Math.cos(ph);
@@ -73,10 +76,8 @@ FX.def("confetti", {
       const depthDim = 0.6 + 0.4 * p.z;
       const m = lum * depthDim;
       R = Math.min(255, R * m + (lum > 1 ? (lum - 1) * 255 : 0)); G = Math.min(255, G * m + (lum > 1 ? (lum - 1) * 255 : 0)); B = Math.min(255, B * m + (lum > 1 ? (lum - 1) * 230 : 0));
-      const blur = p.z > 0.82 ? (p.z - 0.82) * 50 : p.z < 0.15 ? 1.2 : 0;
       ctx.save();
       ctx.globalAlpha = fade * clamp(t / 0.05);
-      ctx.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : "none";
       ctx.translate(x, y);
       ctx.rotate(th);
       const w = p.w * zs, h = p.h * zs;
