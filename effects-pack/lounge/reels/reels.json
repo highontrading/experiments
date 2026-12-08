@@ -1,0 +1,573 @@
+{
+ "categories": {
+  "person": "Person \u00b7 AI cut-out",
+  "camera": "Camera & video",
+  "text": "Text & titles",
+  "ui": "UI mockups",
+  "data": "Data & infographics",
+  "decor": "Decor & graphics",
+  "frame": "Frames & transitions"
+ },
+ "reels": [
+  {
+   "id": "ls_r01",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_frame-hop",
+     "Frame Hop",
+     "person"
+    ],
+    [
+     "ls_shelf-letters",
+     "Shelf Letters",
+     "text"
+    ],
+    [
+     "ls_podcast-player",
+     "Podcast Player",
+     "ui"
+    ],
+    [
+     "ls_pin-and-string",
+     "Pin and String",
+     "data"
+    ],
+    [
+     "ls_radio-tuner",
+     "Radio Tuner",
+     "decor"
+    ],
+    [
+     "ls_salon-grid",
+     "Salon Grid",
+     "frame"
+    ],
+    [
+     "ls_darkroom",
+     "Darkroom",
+     "person"
+    ],
+    [
+     "ls_library-card",
+     "Library Card",
+     "text"
+    ],
+    [
+     "ls_skip-intro",
+     "Skip Intro",
+     "ui"
+    ],
+    [
+     "ls_arc-diagram",
+     "Arc Diagram",
+     "data"
+    ]
+   ]
+  },
+  {
+   "id": "ls_r02",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_living-frames",
+     "Living Frames",
+     "person"
+    ],
+    [
+     "ls_cushion-stitch",
+     "Cushion Stitch",
+     "text"
+    ],
+    [
+     "ls_memories",
+     "Memories",
+     "ui"
+    ],
+    [
+     "ls_stack-chart",
+     "Stack Chart",
+     "data"
+    ],
+    [
+     "ls_chess-move",
+     "Chess Move",
+     "decor"
+    ],
+    [
+     "ls_bead-curtain",
+     "Bead Curtain",
+     "frame"
+    ],
+    [
+     "ls_oil-study",
+     "Oil Study",
+     "person"
+    ],
+    [
+     "ls_napkin-sketch",
+     "Napkin Sketch",
+     "text"
+    ],
+    [
+     "ls_up-next",
+     "Up Next",
+     "ui"
+    ],
+    [
+     "ls_hex-map",
+     "Hex Map",
+     "data"
+    ]
+   ]
+  },
+  {
+   "id": "ls_r03",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_seat-shift",
+     "Seat Shift",
+     "person"
+    ],
+    [
+     "ls_matchbook",
+     "Matchbook",
+     "text"
+    ],
+    [
+     "ls_live-photo",
+     "Live Photo",
+     "ui"
+    ],
+    [
+     "ls_floor-plan",
+     "Floor Plan",
+     "data"
+    ],
+    [
+     "ls_drawer-reveal",
+     "Drawer Reveal",
+     "decor"
+    ],
+    [
+     "ls_throw-blanket",
+     "Throw Blanket",
+     "frame"
+    ],
+    [
+     "ls_string-art",
+     "String Art",
+     "person"
+    ],
+    [
+     "ls_wine-label",
+     "Wine Label",
+     "text"
+    ],
+    [
+     "ls_whos-watching",
+     "Who's Watching",
+     "ui"
+    ],
+    [
+     "ls_parliament-chart",
+     "Parliament Chart",
+     "data"
+    ]
+   ]
+  },
+  {
+   "id": "ls_r04",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_cushion-bounce",
+     "Cushion Bounce",
+     "person"
+    ],
+    [
+     "ls_cocktail-menu",
+     "Cocktail Menu",
+     "text"
+    ],
+    [
+     "ls_look-up",
+     "Look Up",
+     "ui"
+    ],
+    [
+     "ls_spinning-globe",
+     "Spinning Globe",
+     "data"
+    ],
+    [
+     "ls_reupholster",
+     "Reupholster",
+     "decor"
+    ],
+    [
+     "ls_pillow-toss",
+     "Pillow Toss",
+     "frame"
+    ],
+    [
+     "ls_pattern-repeat",
+     "Pattern Repeat",
+     "person"
+    ],
+    [
+     "ls_recipe-card",
+     "Recipe Card",
+     "text"
+    ],
+    [
+     "ls_software-update",
+     "Software Update",
+     "ui"
+    ],
+    [
+     "ls_sheet-music",
+     "Sheet Music",
+     "data"
+    ]
+   ]
+  },
+  {
+   "id": "ls_r05",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_synonyms",
+     "Synonyms",
+     "text"
+    ],
+    [
+     "ls_magic-eraser",
+     "Magic Eraser",
+     "ui"
+    ],
+    [
+     "ls_shadow-puppet",
+     "Shadow Puppet",
+     "person"
+    ],
+    [
+     "ls_waveform-print",
+     "Waveform Print",
+     "data"
+    ],
+    [
+     "ls_velvet-rope",
+     "Velvet Rope",
+     "decor"
+    ],
+    [
+     "ls_gallery-split",
+     "Gallery Split",
+     "frame"
+    ],
+    [
+     "ls_sofa-sink",
+     "Sofa Sink",
+     "person"
+    ],
+    [
+     "ls_drop-request",
+     "Drop Request",
+     "ui"
+    ],
+    [
+     "ls_salon-hang",
+     "Salon Hang",
+     "decor"
+    ],
+    [
+     "ls_cookie-banner",
+     "Cookie Banner",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "ls_r06",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_picture-lights",
+     "Picture Lights",
+     "text"
+    ],
+    [
+     "ls_smart-home",
+     "Smart Home",
+     "ui"
+    ],
+    [
+     "ls_light-painting",
+     "Light Painting",
+     "person"
+    ],
+    [
+     "ls_candle-timer",
+     "Candle Timer",
+     "data"
+    ],
+    [
+     "ls_applause-sign",
+     "Applause Sign",
+     "decor"
+    ],
+    [
+     "ls_golden-ratio",
+     "Golden Ratio",
+     "frame"
+    ],
+    [
+     "ls_ampersand",
+     "Ampersand",
+     "text"
+    ],
+    [
+     "ls_context-menu",
+     "Context Menu",
+     "ui"
+    ],
+    [
+     "ls_crooked-frames",
+     "Crooked Frames",
+     "decor"
+    ],
+    [
+     "ls_password-strength",
+     "Password Strength",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "ls_r07",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_velvet-script",
+     "Velvet Script",
+     "text"
+    ],
+    [
+     "ls_doorbell",
+     "Doorbell",
+     "ui"
+    ],
+    [
+     "ls_palm-orb",
+     "Palm Orb",
+     "person"
+    ],
+    [
+     "ls_sunburst",
+     "Sunburst",
+     "data"
+    ],
+    [
+     "ls_dominoes",
+     "Dominoes",
+     "decor"
+    ],
+    [
+     "ls_velvet-wipe",
+     "Velvet Wipe",
+     "frame"
+    ],
+    [
+     "ls_lamp-bloom",
+     "Lamp Bloom",
+     "camera"
+    ],
+    [
+     "ls_ex-libris",
+     "Ex Libris",
+     "text"
+    ],
+    [
+     "ls_rsvp",
+     "RSVP",
+     "ui"
+    ],
+    [
+     "ls_pull-to-refresh",
+     "Pull to Refresh",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "ls_r08",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_voice-ripples",
+     "Voice Ripples",
+     "person"
+    ],
+    [
+     "ls_steam-script",
+     "Steam Script",
+     "text"
+    ],
+    [
+     "ls_screen-time",
+     "Screen Time",
+     "ui"
+    ],
+    [
+     "ls_chord-diagram",
+     "Chord Diagram",
+     "data"
+    ],
+    [
+     "ls_reserved-sign",
+     "Reserved Sign",
+     "decor"
+    ],
+    [
+     "ls_hardcover",
+     "Hardcover",
+     "frame"
+    ],
+    [
+     "ls_lamp-beam",
+     "Lamp Beam",
+     "camera"
+    ],
+    [
+     "ls_wall-decal",
+     "Wall Decal",
+     "text"
+    ],
+    [
+     "ls_calculator",
+     "Calculator",
+     "ui"
+    ],
+    [
+     "ls_app-switcher",
+     "App Switcher",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "ls_r09",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_stained-glass",
+     "Stained Glass",
+     "person"
+    ],
+    [
+     "ls_shade-type",
+     "Shade Type",
+     "text"
+    ],
+    [
+     "ls_focus-mode",
+     "Focus Mode",
+     "ui"
+    ],
+    [
+     "ls_network-graph",
+     "Network Graph",
+     "data"
+    ],
+    [
+     "ls_ice-cube",
+     "Ice Cube",
+     "decor"
+    ],
+    [
+     "ls_wallpaper",
+     "Wallpaper",
+     "frame"
+    ],
+    [
+     "ls_candlelight",
+     "Candlelight",
+     "camera"
+    ],
+    [
+     "ls_fortune-cookie",
+     "Fortune Cookie",
+     "text"
+    ],
+    [
+     "ls_audio-guide",
+     "Audio Guide",
+     "ui"
+    ],
+    [
+     "ls_split-the-bill",
+     "Split the Bill",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "ls_r10",
+   "bg": "lounge",
+   "effects": [
+    [
+     "ls_pyrography",
+     "Pyrography",
+     "person"
+    ],
+    [
+     "ls_book-spines",
+     "Book Spines",
+     "text"
+    ],
+    [
+     "ls_wifi-card",
+     "Wi-Fi Card",
+     "ui"
+    ],
+    [
+     "ls_frame-bars",
+     "Frame Bars",
+     "data"
+    ],
+    [
+     "ls_rotary-dial",
+     "Rotary Dial",
+     "decor"
+    ],
+    [
+     "ls_bevel-mat",
+     "Bevel Mat",
+     "frame"
+    ],
+    [
+     "ls_paper-diorama",
+     "Paper Diorama",
+     "camera"
+    ],
+    [
+     "ls_telegram",
+     "Telegram",
+     "text"
+    ],
+    [
+     "ls_pop-quiz",
+     "Pop Quiz",
+     "ui"
+    ],
+    [
+     "ls_marimekko",
+     "Marimekko",
+     "data"
+    ]
+   ]
+  }
+ ]
+}
