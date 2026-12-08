@@ -111,6 +111,35 @@ readability and moves it in front if the person would hide it), `position` (top/
 | `frame_break` | AI: you inside a frame with your head breaking out of it. frame_top, frame_color, bg |
 | `outline` | AI: glowing/solid outline traced around you. color, width, glow |
 
+## Effects: VIBE FX premium pack (Vibe Editor Pro only)
+
+122 cinematic "dark luxury" effects (glass, serif type, ember accent, film grain feel) rendered frame by frame on
+top of the creator's own footage. One event type, `fx`:
+
+```json
+{"type": "fx", "effect": "text-behind", "at": "nobody tells you", "dur": 1.4, "params": {"word": "EDIT"}}
+```
+
+| key | values |
+|---|---|
+| `effect` | effect id, see **`reference/vibe-fx.md`** (all 122, grouped, with params) or `list fx` / `list fx --id <id>` |
+| `at`, `dur` / `until` | window; designed for **1.2 s** (default), good from 0.9 to 3 s |
+| `params` | the effect's own text/numbers (e.g. `word`, `title`, `value`, `items`); omitted keys keep the defaults. `check` flags unknown keys |
+| `accent` | `"brand"` (brand accent colour) or `"#RRGGBB"`; default is the VIBE FX ember `#FF5A1F` |
+| `sfx` | `false` = no sounds for this effect (each effect has its own designed sound cue) · `sfx_volume` 0–2 (1 = designed level) |
+
+Top level: `"fx": {"accent": "brand", "sfx_volume": 0.8}` sets defaults for every fx event.
+
+How they behave:
+- An fx window **replaces the whole picture** for its duration (footage + effect, graded with the edit's look), so
+  other video effects and graphics in that window are covered; captions hide automatically. One fx at a time.
+- `needs` in the catalog: `cut` (AI person cut-out), `head` (follows the head), `plate` (rebuilds the empty set
+  behind the person). These want the person clearly visible, roughly framed head-to-waist like a talking head.
+  `needs: []` effects work on any shot (b-roll, screen recordings, products).
+- Vertical **9:16 only**; skipped (with a note) in 16:9 / 1:1 / 4:5 versions.
+- Cost: each fx adds roughly 15–40 s to a preview and a bit more to the final (browser render + AI cut-out).
+- Standard edition: fx events are skipped with a note "part of Vibe Editor Pro".
+
 ## Effects: UI & social mockups
 
 | type | what / options |
@@ -291,10 +320,12 @@ All fonts render at the same visual size for the same `size` (auto-normalised). 
 | "music too loud" | `music.volume` 0.08 |
 | "noisy audio" | `audio.denoise: true` |
 | "no sounds" | `auto_sfx: false` |
+| "make it cinematic / premium / luxury" (Pro) | 2–5 VIBE FX moments: `rack-focus`, `glass-text`, `text-behind`, `dolly-zoom`, `light-leak`, `magazine-cover`… |
+| "VIBE FX in my brand colour" (Pro) | `"fx": {"accent": "brand"}` |
 
 ## Engine commands
 ```
-install · doctor · init "<folder>" · fonts · list [captions|looks|sounds|fonts|effects|presets]
+install · doctor · init "<folder>" · fonts · list [captions|looks|sounds|fonts|effects|presets|fx] · list fx [--cat ui] [--find word] [--id <effect>]
 prep <video> [--lang hi] [--name x] [--model medium] [--format 16:9] [--reset]
 fix <job> '{"12":"word","3-4":"merged"}' · timeline <job>
 check <job> [--edit plan.json] · render <job> [--preview] [--format 16:9] [--edit plan.json]

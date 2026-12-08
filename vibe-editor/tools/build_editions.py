@@ -37,7 +37,7 @@ def copy_tree(dst, with_fx):
         rel = os.path.relpath(root, PLUG)
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not (not with_fx and d == "vibe_fx")]
         for f in files:
-            if f in SKIP_FILES or f.endswith(".pyc"):
+            if f in SKIP_FILES or f.endswith(".pyc") or (not with_fx and f == "vibe-fx.md"):
                 continue
             os.makedirs(os.path.join(dst, rel), exist_ok=True)
             shutil.copy2(os.path.join(root, f), os.path.join(dst, rel, f))
@@ -85,6 +85,32 @@ def read_catalog(web):
     return bridge.build_catalog(web)
 
 
+CATS = [("person", "Person · AI cut-out"), ("camera", "Camera & video"), ("text", "Text & titles"), ("ui", "UI mockups"),
+        ("data", "Data & infographics"), ("decor", "Decor & graphics"), ("frame", "Frames & transitions")]
+
+
+def fx_reference(meta, path):
+    """reference/vibe-fx.md: every effect with when to use it, what it needs and its params (read by the edit skill)."""
+    L = ["# VIBE FX catalog (Vibe Editor Pro)", "",
+         f"{len(meta)} premium effects. Event: `{{\"type\": \"fx\", \"effect\": \"<id>\", \"at\": \"<phrase>\", \"dur\": 1.2, "
+         "\"params\": {…}}`. Rules and options: `edit-plan.md` → *VIBE FX premium pack*.", "",
+         "**needs**: `cut` AI person cut-out · `head` follows the head · `plate` rebuilds the empty set behind the person · "
+         "— = works on any shot. **params**: change only what the video needs; omitted keys keep the defaults shown.", ""]
+    for c, title in CATS:
+        rows = sorted((k, m) for k, m in meta.items() if m["cat"] == c)
+        if not rows:
+            continue
+        L += [f"## {title} ({len(rows)})", "", "| effect | what the viewer sees · when to use | needs | params (defaults) |", "|---|---|---|---|"]
+        for k, m in rows:
+            desc = (m["desc"] + " · *" + m["use"] + "*").replace("|", "/").replace("\n", " ")
+            pr = json.dumps(m.get("params") or {}, ensure_ascii=False).replace("|", "\\|") if m.get("params") else "—"
+            L.append(f"| `{k}` | **{m['name']}**: {desc} | {', '.join(m.get('needs') or []) or '—'} | `{pr}` |"
+                     if pr != "—" else f"| `{k}` | **{m['name']}**: {desc} | {', '.join(m.get('needs') or []) or '—'} | — |")
+        L.append("")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(L))
+
+
 def zip_dir(src, out):
     if os.path.exists(out):
         os.remove(out)
@@ -100,6 +126,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fx-src", default=os.path.normpath(os.path.join(PLUG, "..", "effects-lab")))
     ap.add_argument("--only", choices=["pro", "standard"])
+    ap.add_argument("--license", choices=["lemonsqueezy", "gumroad"], help="require a licence key from this store (Pro)")
+    ap.add_argument("--store-id", help="Lemon Squeezy store id")
+    ap.add_argument("--product-id", help="Lemon Squeezy product id (number) or Gumroad product id")
+    ap.add_argument("--buy-url", help="product page shown when a key is missing or invalid")
+    ap.add_argument("--max-devices", type=int, help="Gumroad: computers per key (Lemon Squeezy: set the limit in the store)")
     a = ap.parse_args()
     manifest = json.load(open(os.path.join(PLUG, ".claude-plugin", "plugin.json")))
     v = manifest["version"]
@@ -119,6 +150,22 @@ def main():
         n_fx, n_snd = fx_web(a.fx_src, web)
         meta = read_catalog(web)
         json.dump(meta, open(os.path.join(web, "catalog.json"), "w"), indent=1)
+        ref = os.path.join(PLUG, "skills", "edit", "reference", "vibe-fx.md")
+        fx_reference(meta, ref)                                   # keep the source tree's copy current
+        shutil.copy2(ref, os.path.join(d, "skills", "edit", "reference", "vibe-fx.md"))
+        lic = os.path.join(d, "skills", "edit", "scripts", "vibe_fx", "license.json")
+        if a.license:
+            if not a.product_id:
+                sys.exit("--license needs --product-id")
+            cfg = {"provider": a.license, "product_id": a.product_id, "buy_url": a.buy_url or ""}
+            if a.store_id:
+                cfg["store_id"] = a.store_id
+            if a.max_devices:
+                cfg["max_devices"] = a.max_devices
+            json.dump(cfg, open(lic, "w"), indent=1)
+            print(f"  licence: {a.license} product {a.product_id} (buyers run `activate <key>`)")
+        else:
+            print("  ! no --license given: this Pro zip works without a key (fine for testing, not for selling)")
         m = dict(manifest)
         m["displayName"] = manifest.get("displayName", "Vibe Editor") + " Pro"
         json.dump(m, open(os.path.join(d, ".claude-plugin", "plugin.json"), "w"), indent=2)

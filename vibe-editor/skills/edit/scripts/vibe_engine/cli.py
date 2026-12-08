@@ -371,6 +371,15 @@ def list_fx(a):
         info(f"  {k:20s} {m['use'][:96]}" + (f"  [params: {p}]" if p else ""))
 
 
+def cmd_activate(a):
+    if not render.vibe_fx:
+        die("This is the standard edition: licence keys are for Vibe Editor Pro.")
+    from vibe_fx import license
+    ok, msg = license.deactivate() if a.remove else license.activate(a.key)
+    info(("✅ " if ok else "❌ ") + msg)
+    sys.exit(0 if ok else 1)
+
+
 def cmd_save(a):
     """Save a caption style / look / effect preset into the workspace's styles/ folder."""
     ws = find_ws(a.ws)
@@ -501,6 +510,11 @@ def main(argv=None):
     p.add_argument("--find", help="fx: search name / description")
     p.add_argument("--id", help="fx: full details of one effect")
     p.set_defaults(fn=cmd_list)
+
+    p = sp.add_parser("activate")
+    p.add_argument("key", nargs="?", default="")
+    p.add_argument("--remove", action="store_true", help="forget the key on this computer")
+    p.set_defaults(fn=cmd_activate)
 
     p = sp.add_parser("save")
     p.add_argument("kind", choices=["caption", "look", "effect"])

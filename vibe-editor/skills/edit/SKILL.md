@@ -15,6 +15,8 @@ Run `python3 "<ENGINE>" <command> …` (Windows: `python` or `py` if `python3` i
 
 **Before writing your first edit plan in a session, read `${CLAUDE_SKILL_DIR}/reference/edit-plan.md`** (every effect, option and preset). `python3 "<ENGINE>" list` shows the live library incl. the user's own items (★).
 
+**Vibe Editor Pro**: if `${CLAUDE_SKILL_DIR}/reference/vibe-fx.md` exists, this is the Pro edition with the **VIBE FX** premium pack (122 cinematic effects, event type `fx`). Read that file too before planning. In the standard edition (file missing) don't plan `fx` events; if the user asks for VIBE FX, tell them in one line that it comes with Vibe Editor Pro.
+
 ## Golden rules
 
 - **Talk like an editor, not a programmer.** No JSON, commands, paths or tracebacks in chat unless asked. "Cut the pauses: your 34s take is now 22s."
@@ -58,6 +60,7 @@ Taste rules (what makes it look pro):
 - **Hook 0–2s**: big claim title + zoom + whoosh (or a preset like `hook-slam`, `cover-story`, `breaking-news`). First frame must already be interesting.
 - **Something changes every 2–4s**, but **one hero graphic at a time**. Don't stack two big graphics in the same place; the `check` command flags overlaps.
 - **Visualise the words**: list → `checklist`/`list_panel`; numbers/money → `counter`/`kpi`/`bar_chart`/`line_chart`; tips → `card`; myths → `card` myth/fact; apps/search/DMs/calls/comments → UI mockups (`search`, `chat`, `call`, `comment`, `notification`, `phone`, `keyboard`, `prompt`, `browser`); "look at this" → `cursor`, `arrow`, `circle_highlight`; hype → `impact`, `speed_lines`, `burst`, `shockwave`; premium → `frame`, `text_mask`, `serif` titles, AI `cutout`, text `behind`.
+- **VIBE FX (Pro)** are the most premium moments: pick **2–5 per reel**, each 1–2 s on the phrase it illustrates (a number → `number-slam`/`follower-counter`, an app → `prompt-bar`/`search-suggest`/`dm-chat`, a list → `checklist`/`cascade-type`, a big word → `glass-text`/`text-behind`/`word-stamp`, a reveal → `rack-focus`/`light-leak`/`page-curl`, an ending → `blow-away`). Put the creator's own words in `params` (titles, numbers, app text), keep the rest default. An fx window covers the whole picture: no other graphic in the same seconds; space them ≥1.5 s apart. Effects that need `cut`/`head`/`plate` want the person clearly visible.
 - **AI effects** (`behind:true` on titles/typewall/captions, `cutout`, `outline`, `background`, `clone`, `dolly`, `frame_break`) are the wow moments. Use 1–3 per reel; they need the person clearly visible. Text *behind* the person goes in the upper area around/behind the head (e.g. `position 0.2–0.3`, huge serif/condensed). The engine auto-moves it in front if it would be hidden.
 - **Sound on every visual entrance** (most effects add one automatically). Music 0.10–0.15, ducked.
 - **Captions**: brand style; `emphasis` words (money, numbers, key nouns). Captions auto-dodge graphics; big panels hide them.
@@ -81,7 +84,7 @@ Show the user a short **storyboard** in plain words:
 
 ## Step 5: Preview → self-check → final
 
-1. `python3 "<ENGINE>" render <job> --preview` (half-res, fast; AI effects add ~1s per second of effect).
+1. `python3 "<ENGINE>" render <job> --preview` (half-res, fast; AI effects add ~1s per second of effect; each VIBE FX adds ~15–40 s, tell the user it's rendering the premium effects).
 2. `python3 "<ENGINE>" stills <job>` (or `--times 1.2,4.5,…` incl. mid-animation moments) → open `storyboard.jpg`, inspect, fix, re-preview if needed.
 3. Read the render's notes: if it says something was skipped or moved in front (readability check), adjust the plan (position, size, timing) and re-preview.
 4. Final: `python3 "<ENGINE>" render <job>` → `output/<name>.mp4` (1080×1920, 30fps, −14 LUFS).
@@ -98,7 +101,7 @@ The engine never hands back a broken video: a broken effect is skipped with a no
 
 ## Notes loop
 
-Map each note to an `edit.json` change (cheat sheet in the reference), `check`, `render --preview`, `stills`, then final. Re-run `timeline` after changing cuts. Reply with a mini changelog: "Title bigger ✓ · Laugh at 0:12 removed ✓". If they like something, offer to save it (`save caption|look|effect`, brand.json).
+Map each note to an `edit.json` change (cheat sheet in the reference), `check`, `render --preview`, `stills` (include a moment inside each VIBE FX window), then final. Re-run `timeline` after changing cuts. Reply with a mini changelog: "Title bigger ✓ · Laugh at 0:12 removed ✓". If they like something, offer to save it (`save caption|look|effect`, brand.json).
 
 ## Batch mode
 

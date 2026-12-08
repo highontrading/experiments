@@ -175,7 +175,8 @@ def available():
         import onnxruntime  # noqa: F401
     except Exception:
         return False, "VIBE FX needs opencv + onnxruntime: run `python3 vibe.py install`"
-    return True, ""
+    from . import license
+    return license.status()
 
 
 # --------------------------------------------------------------------------- local web server

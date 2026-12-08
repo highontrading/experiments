@@ -34,6 +34,11 @@ Start with `python3 "<ENGINE>" doctor` (add `--ws "<workspace>"` if you know it)
 | "Rendered in safe mode" | an advanced effect broke ffmpeg; the video is fine without it. Check the named effect's options (see reference) and re-render |
 | A custom look/filter "rejected" | the ffmpeg filter string is invalid; fix or remove it (it never breaks the render) |
 | Own font not used | file must be .ttf/.otf in fonts/ or brand/; run `fonts` to see its key; `install` adds fonttools for exact sizing |
+| "VIBE FX effects are part of Vibe Editor Pro" | standard edition: the premium `fx` effects need the Pro plugin zip from their purchase email |
+| "VIBE FX … needs the browser renderer" / "no usable browser" | `install` (adds playwright + opencv and finds Chrome/Edge or downloads Chromium). Corporate laptops that block downloads: install Google Chrome, or set env var `VIBE_CHROME=/path/to/chrome` |
+| "VIBE FX could not render" | the video is fine without them; run `check <job>` (wrong effect id or params), retry with `VIBE_DEBUG=1` to see the error |
+| VIBE FX slow | normal: each effect ~15–40 s (AI cut-out + frame-by-frame render). Use `--preview` while iterating; fewer `cut`/`plate` effects render faster |
+| VIBE FX person cut-out looks off | needs the person clearly visible and separated from the background; use a `needs: []` effect for busy shots |
 | Effect "could not be built and was skipped" | run `check <job>`; fix that effect's options; set `VIBE_DEBUG=1` to see the full error |
 
 If you can't fix it, collect: the doctor output, the exact command, and the last lines of the error, and tell the user to send those to the Vibe Editor support contact from their purchase email.

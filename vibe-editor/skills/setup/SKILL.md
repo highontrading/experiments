@@ -18,8 +18,9 @@ Be warm and quick. The user should be editing within ~10 minutes. Explain in pla
 ## 1. Install the engine (one time)
 
 1. `python3 "<ENGINE>" doctor --no-render-test`
-2. If anything fails: tell the user "Setting up your editor, this takes a few minutes the first time ☕", then run `python3 "<ENGINE>" install`. (It installs the speech engine, ffmpeg, font tools and the AI cut-out runtime via pip, and downloads the speech model and the AI cut-out model. If they mainly speak Hindi or another Indian language and have a decent laptop, use `install --model medium` and remember to pass `--model medium` to `prep` later.)
+2. If anything fails: tell the user "Setting up your editor, this takes a few minutes the first time ☕", then run `python3 "<ENGINE>" install`. (It installs the speech engine, ffmpeg, font tools and the AI cut-out runtime via pip, and downloads the speech model and the AI cut-out model. In **Vibe Editor Pro** it also sets up the VIBE FX renderer: it uses Google Chrome / Edge if installed, otherwise downloads a private browser once, ~150 MB. If they mainly speak Hindi or another Indian language and have a decent laptop, use `install --model medium` and remember to pass `--model medium` to `prep` later.)
 3. Re-run `doctor` until everything is ✅. If something keeps failing, follow the **doctor** skill.
+4. **Vibe Editor Pro only** (doctor shows a "VIBE FX (Pro)" line): if it says a licence key is needed, ask the user for the key from their purchase email and run `python3 "<ENGINE>" activate <key>`. Wrong key / refunded / used on too many computers → say so plainly and point them to the link it prints. Never guess or reuse a key.
 
 ## 2. Create the workspace
 
