@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIBE FX Caption Library</title>
-<meta name="claude:search" content="A dark, film-style catalog of code-built caption and typography styles for vertical reels, across five backgrounds (living room, chair studio, blush pink, rouge red, violet), each shown as a looping clip with voiceover. Filter by background and caption family, search, hover to play, and open a style to see what it does, when to use it and its fonts. Also plays the showcase reels. Like a subtitle template library or a kinetic typography lookbook.">
+<title>VIBE FX Typography Library</title>
+<meta name="claude:search" content="A dark, film-style catalog of code-built caption and poster-typography styles for vertical reels, in two collections (clean captions and Pinterest-style poster typography), across five backgrounds (living room, chair studio, blush pink, rouge red, violet), each shown as a looping clip with voiceover. Filter by background and caption family, search, hover to play, and open a style to see what it does, when to use it and its fonts. Also plays the showcase reels. Like a subtitle template library or a kinetic typography lookbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -89,14 +89,15 @@ code{font-size:13px;overflow-wrap:anywhere;color:var(--mute)}
 <header class="band"><div class="wrap">
   <div class="top">
     <div>
-      <h1>VIBE FX <em>Caption Library</em></h1>
-      <p class="lede">Code-built caption and typography styles for 9:16 reels. Every style is a pure function of time driven by word timings, so it works on any script or voiceover.</p>
+      <h1>VIBE FX <em>Typography Library</em></h1>
+      <p class="lede">Code-built caption and poster-typography styles for 9:16 reels, in two collections. Every style is a pure function of time driven by word timings, so it works on any script or voiceover.</p>
     </div>
     <div class="stats" id="stats"></div>
   </div>
 </div></header>
 
 <div class="bar band"><div class="wrap">
+  <div class="chips bgs" id="colls" role="toolbar" aria-label="Choose a collection"></div>
   <div class="chips bgs" id="bgs" role="toolbar" aria-label="Filter by background"></div>
   <div class="chips" id="chips" role="toolbar" aria-label="Filter by caption family"></div>
   <input class="search" id="q" type="search" placeholder="Search styles or fonts" aria-label="Search caption styles">
@@ -146,34 +147,43 @@ const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const BG = { "living-room": ["Living room", "#b9824a"], "chair-studio": ["Chair studio", "#c9d3d8"], "blush-pink": ["Blush pink", "#E8A7B4"], "rouge-red": ["Rouge red", "#9E1B2B"], violet: ["Violet", "#4B3A9A"] };
 const bgOf = (x) => x.bg;
-let bg = "all";
+let bg = "all", coll = "all";
+const COLL = { captions: "Clean captions", poster: "Poster typography" };
+const inColl = (x) => coll === "all" || (x.coll || "captions") === coll;
 const spStyle = (x) => { if (!x.sp) return ""; const [src, i, rows] = x.sp, col = i % 10, row = Math.floor(i / 10);
   return `background-image:url('${src}');background-size:1000% ${rows * 100}%;background-position:${col / 9 * 100}% ${rows > 1 ? row / (rows - 1) * 100 : 0}%;background-repeat:no-repeat`; };
 let FX = [], REELS = [], cat = "all", q = "", shown = [], cur = -1;
-try { cat = localStorage.getItem("vcap-cat") || "all"; bg = localStorage.getItem("vcap-bg") || "all"; } catch (e) {}
+try { cat = localStorage.getItem("vcap-cat") || "all"; bg = localStorage.getItem("vcap-bg") || "all"; coll = localStorage.getItem("vcap-coll") || "all"; } catch (e) {}
+function colls() {
+  const present = Object.keys(COLL).filter(k => FX.some(f => (f.coll || "captions") === k));
+  if (!present.includes(coll) && coll !== "all") coll = "all";
+  const n = (k) => k === "all" ? FX.length : FX.filter(f => (f.coll || "captions") === k).length;
+  $("#colls").innerHTML = [["all", "Both collections"], ...present.map(k => [k, COLL[k]])].map(([k, l]) =>
+    `<button class="chip" data-k="${esc(k)}" aria-pressed="${k === coll}">${esc(l)}<i>${n(k)}</i></button>`).join("");
+}
 
 function stats() {
   const people = FX.filter(f => (f.needs || []).includes("cut")).length;
   const fonts = new Set(FX.flatMap(f => f.fonts || [])).size;
-  $("#stats").innerHTML = [[FX.length, "caption styles"], [new Set(FX.map(bgOf)).size, "backgrounds"], [REELS.length, "showcase reels"], [fonts, "font families"]]
+  $("#stats").innerHTML = [[FX.length, "styles"], [new Set(FX.map(bgOf)).size, "backgrounds"], [REELS.length, "showcase reels"], [fonts, "font families"]]
     .map(([n, l]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
 }
 function bgs() {
   const present = Object.keys(BG).filter(k => FX.some(f => bgOf(f) === k));
   if (!present.includes(bg) && bg !== "all") bg = "all";
-  const n = (k) => k === "all" ? FX.length : FX.filter(f => bgOf(f) === k).length;
+  const n = (k) => FX.filter(f => inColl(f) && (k === "all" || bgOf(f) === k)).length;
   $("#bgs").innerHTML = [["all", "All backgrounds", ""], ...present.map(k => [k, BG[k][0], BG[k][1]])].map(([k, l, c]) =>
     `<button class="chip" data-b="${esc(k)}" aria-pressed="${k === bg}">${c ? `<span class="sw" style="background:${esc(c)}"></span>` : ""}${esc(l)}<i>${n(k)}</i></button>`).join("");
 }
 function chips() {
-  const inBg = FX.filter(f => bg === "all" || bgOf(f) === bg);
+  const inBg = FX.filter(f => inColl(f) && (bg === "all" || bgOf(f) === bg));
   const n = (c) => c === "all" ? inBg.length : inBg.filter(f => f.cat === c).length;
   $("#chips").innerHTML = [["all", "All"], ...Object.entries(CAT)].map(([k, l]) =>
     `<button class="chip" data-c="${esc(k)}" aria-pressed="${k === cat}">${esc(l)}<i>${n(k)}</i></button>`).join("");
 }
 function grid() {
   const s = q.trim().toLowerCase();
-  shown = FX.filter(f => (bg === "all" || bgOf(f) === bg) && (cat === "all" || f.cat === cat) && (!s || (f.name + " " + f.desc + " " + f.use + " " + f.id + " " + (f.fonts || []).join(" ")).toLowerCase().includes(s)));
+  shown = FX.filter(f => inColl(f) && (bg === "all" || bgOf(f) === bg) && (cat === "all" || f.cat === cat) && (!s || (f.name + " " + f.desc + " " + f.use + " " + f.id + " " + (f.fonts || []).join(" ")).toLowerCase().includes(s)));
   $("#grid").innerHTML = shown.map((f, i) => `<button class="tile" data-i="${i}" aria-label="${esc(f.name)}">
     <span class="pv" style="${spStyle(f)}"></span>
     <video muted loop playsinline preload="none" data-src="clips/${esc(f.id)}.mp4"></video>
@@ -188,7 +198,7 @@ function play(t, on) {
 }
 function open(i) {
   cur = i; const f = shown[i]; if (!f) return;
-  $("#dc").textContent = CAT[f.cat] || f.cat;
+  $("#dc").textContent = `${COLL[f.coll || "captions"]} · ${CAT[f.cat] || f.cat}`;
   $("#dn").textContent = f.name;
   $("#dd").innerHTML = `<b>What you see</b>${esc(f.desc)}`;
   $("#du").innerHTML = `<b>When to use it</b>${esc(f.use)}`;
@@ -203,7 +213,7 @@ function open(i) {
   v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
 }
 function reels() {
-  const rs = REELS.filter(r => bg === "all" || bgOf(r) === bg);
+  const rs = REELS.filter(r => inColl(r) && (bg === "all" || bgOf(r) === bg));
   $("#rh").textContent = `${rs.length} showcase reels`;
   $("#reels").scrollLeft = 0;
   $("#reels").innerHTML = rs.map(r => `<div class="reel"><video controls playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="${spStyle(r)}" src="reels/${esc(r.id)}.mp4"></video>
@@ -214,6 +224,8 @@ $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip")
   try { localStorage.setItem("vcap-cat", cat); } catch (x) {} chips(); grid(); });
 $("#bgs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; bg = b.dataset.b;
   try { localStorage.setItem("vcap-bg", bg); } catch (x) {} bgs(); chips(); grid(); reels(); });
+$("#colls").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; coll = b.dataset.k;
+  try { localStorage.setItem("vcap-coll", coll); } catch (x) {} colls(); bgs(); chips(); grid(); reels(); });
 $("#q").addEventListener("input", e => { q = e.target.value; grid(); });
 $("#grid").addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) open(+t.dataset.i); });
 $("#grid").addEventListener("pointerover", e => { const t = e.target.closest(".tile"); if (t && e.pointerType === "mouse") play(t, true); });
@@ -229,7 +241,7 @@ document.addEventListener("keydown", e => { if (!$("#dlg").open) return;
 $("#rp").addEventListener("click", () => $("#reels").scrollBy({ left: -620, behavior: "smooth" }));
 $("#rn").addEventListener("click", () => $("#reels").scrollBy({ left: 620, behavior: "smooth" }));
 
-fetch("catalog.json").then(r => r.json()).then(d => { FX = d.styles; REELS = d.reels; stats(); bgs(); chips(); grid(); reels(); })
+fetch("catalog.json").then(r => r.json()).then(d => { FX = d.styles; REELS = d.reels; stats(); colls(); bgs(); chips(); grid(); reels(); })
   .catch(() => { $("#grid").innerHTML = '<p class="empty" style="display:block">The catalog data did not load. Reload the page.</p>'; });
 }
 </script>

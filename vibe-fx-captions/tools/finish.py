@@ -38,32 +38,35 @@ def finish(rid):
 def catalog():
     styles = {m["id"]: m for m in json.load(open(f"{B}/styles.json"))}
     reels, entries = [], []
-    for bg in BG_ORDER:
-        for f in sorted(glob.glob(f"{B}/reels/{bg}-*.json")):
-            r = json.load(open(f))
-            if not os.path.exists(f"{SITE}/reels/{r['id']}.mp4"): continue
-            names = [styles[s["style"]]["name"] for s in r["segments"] if s["style"] in styles]
-            theme = r.get("theme") or r["id"]
-            reels.append({"id": r["id"], "bg": bg, "title": theme[:1].upper() + theme[1:], "names": names})
-            for k, s in enumerate(r["segments"]):
-                m = styles.get(s["style"])
-                if not m: continue
-                entries.append({"id": m["id"], "name": m["name"], "cat": m["family"], "bg": bg, "fonts": m["fonts"], "desc": m["desc"], "use": m["use"],
-                                "needs": m["needs"], "reel": r["id"], "pos": k + 1, "of": len(r["segments"]), "t0": s["t0"], "t1": s["t1"]})
-    # sprites: one sheet per background (styles), one for reels; 10 per row
+    for coll, pre in (("captions", ""), ("poster", "poster-")):
+        for bg in BG_ORDER:
+            for f in sorted(glob.glob(f"{B}/reels/{pre}{bg}-*.json")):
+                r = json.load(open(f))
+                if r.get("collection", "captions") != coll or not os.path.exists(f"{SITE}/reels/{r['id']}.mp4"): continue
+                names = [styles[s["style"]]["name"] for s in r["segments"] if s["style"] in styles]
+                theme = r.get("theme") or r["id"]
+                reels.append({"id": r["id"], "bg": bg, "coll": coll, "title": theme[:1].upper() + theme[1:], "names": names})
+                for k, s in enumerate(r["segments"]):
+                    m = styles.get(s["style"])
+                    if not m: continue
+                    entries.append({"id": m["id"], "name": m["name"], "cat": m["family"], "bg": bg, "coll": coll, "fonts": m["fonts"], "desc": m["desc"],
+                                    "use": m["use"], "needs": m["needs"], "reel": r["id"], "pos": k + 1, "of": len(r["segments"]), "t0": s["t0"], "t1": s["t1"]})
     def sheet(name, ids):
         rows = (len(ids) + 9) // 10
-        files = [f"{B}/posters/{i}.jpg" for i in ids]
-        run("montage", *files, "-tile", f"10x{rows}", "-geometry", "216x384+0+0", "-background", "#000", "-quality", "82", f"{SITE}/sprites/{name}.jpg")
+        run("montage", *[f"{B}/posters/{i}.jpg" for i in ids], "-tile", f"10x{rows}", "-geometry", "216x384+0+0", "-background", "#000", "-quality", "82", f"{SITE}/sprites/{name}.jpg")
         return rows
-    for bg in BG_ORDER:
-        es = [e for e in entries if e["bg"] == bg]
-        if not es: continue
-        rows = sheet(bg, [e["id"] for e in es])
-        for i, e in enumerate(es): e["sp"] = [f"sprites/{bg}.jpg", i, rows]
-    if reels:
-        rows = sheet("reels", [f"reel_{r['id']}" for r in reels])
-        for i, r in enumerate(reels): r["sp"] = ["sprites/reels.jpg", i, rows]
+    for coll in ("captions", "poster"):
+        for bg in BG_ORDER:
+            es = [e for e in entries if e["bg"] == bg and e["coll"] == coll]
+            if not es: continue
+            name = bg if coll == "captions" else f"poster-{bg}"
+            rows = sheet(name, [e["id"] for e in es])
+            for i, e in enumerate(es): e["sp"] = [f"sprites/{name}.jpg", i, rows]
+        rs = [r for r in reels if r["coll"] == coll]
+        if rs:
+            name = "reels" if coll == "captions" else "poster-reels"
+            rows = sheet(name, [f"reel_{r['id']}" for r in rs])
+            for i, r in enumerate(rs): r["sp"] = [f"sprites/{name}.jpg", i, rows]
     json.dump({"styles": entries, "reels": reels}, open(f"{SITE}/catalog.json", "w"), separators=(",", ":"))
     print(len(entries), "styles,", len(reels), "reels in catalog")
 

@@ -13,7 +13,7 @@ const ROOT = path.join(__dirname, "..");
   const b = await chromium.launch(); const pg = await b.newPage();
   await pg.goto(`http://127.0.0.1:${srv.address().port}/engine/stage.html`);
   for (const f of files) await pg.addScriptTag({ url: f }).catch(e => console.error("load fail", f, e.message));
-  const meta = await pg.evaluate(() => Object.values(VFX.STYLES).map(s => ({ id: s.id, name: s.name, bg: s.bg, family: s.family, fonts: s.fonts || [], desc: s.desc, use: s.use, needs: s.needs || [] })));
+  const meta = await pg.evaluate(() => Object.values(VFX.STYLES).map(s => ({ id: s.id, name: s.name, bg: s.bg, collection: s.collection || 'captions', family: s.family, fonts: s.fonts || [], desc: s.desc, use: s.use, needs: s.needs || [] })));
   fs.writeFileSync(path.join(ROOT, "build", "styles.json"), JSON.stringify(meta, null, 1));
   const by = {}; meta.forEach(m => { by[m.bg] = (by[m.bg] || 0) + 1; });
   console.log(meta.length, "styles", JSON.stringify(by));

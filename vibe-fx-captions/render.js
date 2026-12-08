@@ -32,6 +32,7 @@ function styleFiles(filter) {
 }
 const BG_OF = {};   // style id -> bg (from file path)
 for (const f of styleFiles()) { const [, , bg, file] = f.split("/"); if (!file.startsWith("_")) BG_OF[file.replace(/\.js$/, "")] = bg; }
+const FOOT = folder => folder.replace(/^poster-/, "");   // style folder -> footage background
 
 // synthetic word timings for tests: ~2.7 words/s from 0.25 s
 function fakeWords(text, t0 = 0.25, rate = 0.37) {
@@ -66,7 +67,7 @@ async function main() {
   if (mode === "still" || mode === "clip") {
     const ids = args[1].split(",");
     const text = opt("text", "This is how your *captions* should look on every single reel");
-    const bg = opt("bg", BG_OF[ids[0]] || "violet");
+    const bg = FOOT(opt("bg", BG_OF[ids[0]] || "violet"));
     const dur = Number(opt("dur", 4));
     const segments = ids.map((id, k) => ({ style: id, t0: k * dur, t1: (k + 1) * dur, seed: k, src: SRC(opt("src")) || { off: k * 3.1, zoom: 1, fx: 0.5, fy: 0.4 }, words: fakeWords(text, k * dur + 0.25) }));
     const config = { bg, fps: 30, segments, watermark: "@ideabro.studio", styleFiles: styleFiles((b, f) => ids.includes(f.replace(/\.js$/, ""))) };
@@ -78,7 +79,7 @@ async function main() {
         const f = path.join(ROOT, "build", "stills", `${id}_${j + 1}.jpg`); await grab(page, k * dur + tt, f); outs.push(f);
       }
       await close();
-      const strip = path.join(ROOT, "build", "stills", `${ids.length > 1 ? "multi" : ids[0]}_strip.jpg`);
+      const strip = path.join(ROOT, "build", "stills", `${ids.length > 1 ? ids[0] + "_plus" + (ids.length - 1) : ids[0]}_strip.jpg`);
       execSync(`montage ${outs.join(" ")} -tile ${times.length}x${ids.length} -geometry 360x640+4+4 -background "#222" ${strip}`);
       console.log(strip);
     } else {
@@ -93,7 +94,7 @@ async function main() {
     const files = styleFiles(b => b === bg); const ids = files.map(f => path.basename(f, ".js")).filter(id => !id.startsWith("_") && BG_OF[id] === bg);
     const text = opt("text", "This is how your *captions* should look on every single reel");
     const segments = ids.map((id, k) => ({ style: id, t0: k * 4, t1: k * 4 + 4, seed: k, src: { off: (k * 3.1) % 14, zoom: 1, fx: 0.5, fy: 0.4 }, words: fakeWords(text, k * 4 + 0.25) }));
-    const { page, close } = await open({ bg, fps: 30, segments, watermark: "@ideabro.studio", styleFiles: files });
+    const { page, close } = await open({ bg: FOOT(bg), fps: 30, segments, watermark: "@ideabro.studio", styleFiles: files });
     const outs = [];
     for (const [k, id] of ids.entries()) { const f = path.join(ROOT, "build", "stills", `sheet_${bg}_${k}.jpg`); await grab(page, k * 4 + tt, f); outs.push(f); }
     await close();

@@ -89,7 +89,8 @@ def build(bg, k, reel, dry=False):
 
     # layout: each line gets LEAD + speech + TAIL, clamped
     T, out_segs, pieces = 0.0, [], []
-    frames = FRAMES.get(bg, FRAMES["standing"])
+    fbg = bg.replace("poster-", "")                     # footage background
+    frames = FRAMES.get(fbg, FRAMES["standing"])
     offs = [(1.3 + j * 4.7 + k * 2.3) % 12.5 for j in range(len(groups))]
     for j, g in enumerate(groups):
         s0, s1 = g[0]["a"], g[-1]["b"]
@@ -139,7 +140,7 @@ def build(bg, k, reel, dry=False):
     env = np.clip(rms / (np.percentile(rms[rms > 0.01], 95) if np.any(rms > 0.01) else 1), 0, 1)
     env = np.convolve(env, [0.25, 0.5, 0.25], "same")
 
-    reel_json = {"id": rid, "bg": bg, "theme": reel.get("theme", ""), "fps": FPS, "dur": total,
+    reel_json = {"id": rid, "bg": fbg, "collection": "poster" if bg.startswith("poster-") else "captions", "theme": reel.get("theme", ""), "fps": FPS, "dur": total,
                  "segments": out_segs, "cta": cta_seg, "watermark": "@ideabro.studio",
                  "env": [round(float(x), 3) for x in env], "envFps": FPS, "label": True}
     os.makedirs(f"{ROOT}/build/reels", exist_ok=True)

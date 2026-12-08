@@ -15,11 +15,12 @@
 
   let cfg = null, meta = null, canvas = null, ctx = null;
   const imgCache = new Map();
+  const IMG = {}; VFX.IMG = IMG;
   function loadImg(src) {
     if (imgCache.has(src)) return imgCache.get(src);
     const p = new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("img " + src)); im.src = src; });
     imgCache.set(src, p);
-    if (imgCache.size > 24) imgCache.delete(imgCache.keys().next().value);
+    if (imgCache.size > 24) { const k = imgCache.keys().next().value; if (!k.includes("/assets/")) imgCache.delete(k); }
     return p;
   }
   function loadScript(src) {
@@ -30,6 +31,9 @@
     cfg = config;
     canvas = document.getElementById("c"); ctx = canvas.getContext("2d");
     for (const f of cfg.styleFiles || []) await loadScript(f);
+    // images a style declares in assets: ["assets/tex/...png"] (paths from the project root)
+    const urls = new Set(); Object.values(STYLES).forEach(st => (st.assets || []).forEach(a => urls.add(a)));
+    await Promise.all([...urls].map(a => loadImg("../" + a).then(im => { IMG[a] = im; }).catch(() => console.error("asset " + a))));
     const faces = []; document.fonts.forEach(f => faces.push(f.load().catch(() => null)));
     await Promise.all(faces); await document.fonts.ready;
     try { meta = await (await fetch(`../footage/${cfg.bg}/meta.json`)).json(); } catch (e) { meta = null; }
@@ -109,6 +113,7 @@
       seed: (seg.seed || 0) + 1, head, body,
       amp: (tt = t) => voiceAmp(tt), fps: cfg.fps || 30, index: segs.indexOf(seg),
       footage: F.cv, zoom: X.z,
+      img: (a) => IMG[a] || null,          // a declared asset image (or null)
       map: (x, y) => X.map(x, y),          // source-frame coords (1080x1920 of the raw clip) -> screen coords
       get matte() { const m = getMatte(); return m && m.cv; },
       person(c, alpha = 1) { const p = getPerson(); c.save(); c.globalAlpha = alpha; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(p.cv, 0, 0); c.restore(); },
