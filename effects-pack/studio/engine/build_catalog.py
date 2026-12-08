@@ -9,7 +9,7 @@ import os
 import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-C = os.path.join(ROOT, "batch-01")   # purple pack: one batch with all 100 effects + 10 reels
+C = os.path.join(ROOT, "batch-01")
 
 
 def ff(*a):
@@ -33,7 +33,7 @@ def main():
         ff("-i", mp4, "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-crf", "24", "-preset", "slow",
            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", os.path.join(C, "reels", f"{rid}.mp4"))
         ff("-ss", "0.6", "-i", mp4, "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "4", os.path.join(C, "posters", f"{rid}.jpg"))
-        reels.append({"id": rid, "bg": "purple", "names": [it["name"] for it in tl]})
+        reels.append({"id": rid, "bg": "studio-chair", "names": [it["name"] for it in tl]})
         for i, it in enumerate(tl):
             m = meta.get(it["id"], {})
             t0, t1 = it["t0"], it["t1"]
@@ -44,7 +44,7 @@ def main():
                "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", os.path.join(C, "clips", f"{it['id']}.mp4"))
             ff("-ss", f"{t0 + (t1 - t0) * 0.55:.3f}", "-i", mp4, "-frames:v", "1", "-vf", "scale=540:960",
                "-q:v", "4", os.path.join(C, "posters", f"{it['id']}.jpg"))
-            effects.append({"id": it["id"], "name": it["name"], "cat": it["cat"], "bg": "purple", "reel": rid, "pos": i + 1, "of": len(tl),
+            effects.append({"id": it["id"], "name": it["name"], "cat": it["cat"], "bg": "studio-chair", "reel": rid, "pos": i + 1, "of": len(tl),
                             "t0": t0, "t1": t1, "desc": m.get("desc", ""), "use": m.get("use", ""), "needs": m.get("needs", []),
                             "params": m.get("params", {}), "sfx": m.get("sfx", [])})
         print("catalogued", rid, len(tl))

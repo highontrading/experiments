@@ -1,0 +1,6287 @@
+{
+ "effects": [
+  {
+   "id": "sc_glass-vitrine",
+   "name": "Glass Vitrine",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.209,
+   "desc": "A museum glass vitrine drops over him and the walnut chair, lands on the floor with a soft contact shadow, slow reflections glide across the panes and a gallery wall label slides in beside him.",
+   "use": "Openers, 'collector's item' moments, fashion or product reels where the person should feel displayed like a precious exhibit.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "no": "EXHIBIT N\u00b0 01",
+    "title": "The Sitter",
+    "meta": "2026 \u00b7 Walnut, linen, cotton"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     0
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -12,
+     0
+    ],
+    [
+     "pv-glass",
+     0.24,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-pop2",
+     0.36,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -23,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     1,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_teleprompter",
+   "name": "Teleprompter",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.209,
+   "t1": 2.367,
+   "desc": "A tinted teleprompter glass rises in front of the lens with its hood and readouts; his script scrolls up in big serif type, mirrored at first like a real prompter, then flips to read correctly as a copper marker tracks the live line.",
+   "use": "Behind-the-scenes, public-speaking or 'what I tell myself before I hit record' moments; any time a line should read like a script.",
+   "needs": [],
+   "params": {
+    "lines": [
+     "Talk to one",
+     "person, <i>not</i>",
+     "a crowd.",
+     "Slow down.",
+     "Let it land."
+    ],
+    "wpm": "128 WPM"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0
+    ],
+    [
+     "pv-thump",
+     0.12,
+     -19,
+     0
+    ],
+    [
+     "pv-whip",
+     0.3,
+     -18,
+     0
+    ],
+    [
+     "pv-typing",
+     0.42,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.86,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_waffle-chart",
+   "name": "Waffle Chart",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.367,
+   "t1": 3.526,
+   "desc": "A wall-hung walnut rack with a 10x10 grid of recessed cells lands beside him and 72 slate tiles drop into it with gravity and tiny bounces, filling from the bottom row up while a serif counter rolls to 72 %, the last tile landing in copper.",
+   "use": "Any single share or percentage: survey results, 'X out of 100 people', completion, retention or capacity stats.",
+   "needs": [],
+   "params": {
+    "value": 72,
+    "label": "watch to the end",
+    "kicker": "PER 100 VIEWERS"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.14,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.8,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.84,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     1,
+     -22,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_seamless-swap",
+   "name": "Paper Roll",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.526,
+   "t1": 4.684,
+   "desc": "A fresh roll of warm sand seamless paper unrolls down behind him and across the floor, its curled edge and soft shadow travelling with it while the studio light stays real, then it rolls back up to reveal the grey-blue.",
+   "use": "Scene or mood changes, 'new chapter' beats, before/after set changes, or switching the vibe of a talking-head reel.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "colour": "#D8BE98",
+    "name": "Desert Sand",
+    "code": "N\u00b0 26"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -20,
+     0
+    ],
+    [
+     "pv-thump",
+     0.38,
+     -18,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.44,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.84,
+     -19,
+     0
+    ],
+    [
+     "paper",
+     0.9,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_speech-trail",
+   "name": "Speech Trail",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.684,
+   "t1": 5.843,
+   "desc": "Words leave his lips one at a time, growing as they glide along a soft dotted curve into the empty backdrop and settle into a curved serif sentence ending at a copper point, then drift on and dissolve.",
+   "use": "Quotes, key lines and mantras: when what he says should visibly travel out into the frame.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "words": [
+     "Say",
+     "what",
+     "you",
+     "mean."
+    ],
+    "em": 3
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-pop3",
+     0.04,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-pop3",
+     0.16,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop3",
+     0.28,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.4,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-shimmer",
+     0.6,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -22,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "sc_coverage",
+   "name": "Coverage",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.843,
+   "t1": 7.002,
+   "desc": "Three crisp hard cuts walk through camera coverage (wide, medium, close-up) under monitor frame lines with WS / MS / CU slates, lens readouts and running timecode, then cut back to the wide.",
+   "use": "Film-making and editing content, 'how a scene is covered', or simply to punch into a key line with three decisive beats.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -16,
+     0
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15,
+     0
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -13,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -22,
+     0
+    ],
+    [
+     "pv-whip",
+     0.9,
+     -18,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_calder-mobile",
+   "name": "Hanging Mobile",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.002,
+   "t1": 8.16,
+   "desc": "A balanced kinetic mobile of walnut and slate discs on fine black wire drops in on its string above his head, bounces gently and slowly turns in 3D, its discs foreshortening as they rotate and casting faint shadows on the backdrop.",
+   "use": "Calm, design-led or 'balance' moments: interiors, architecture, art-direction and slow-living reels that need a sculptural accent.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22,
+     0.2
+    ],
+    [
+     "pv-glass",
+     0.18,
+     -19,
+     0.2
+    ],
+    [
+     "pv-chime",
+     0.3,
+     -21,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.6,
+     -24,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "sc_seat-map",
+   "name": "Seat Map",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.16,
+   "t1": 9.319,
+   "desc": "A light glass cinema-booking card rises beside him: the screen arc draws, seats ripple in row by row, booked ones fill graphite, then the front-row aisle seat snaps to copper with a 'Row A \u00b7 Seat 01' ticket pill.",
+   "use": "Reserving a spot, 'front row' or 'saved you a seat' moments, event announcements, launches and limited-place offers.",
+   "needs": [],
+   "params": {
+    "title": "The Sitter",
+    "meta": "SCREEN 1 \u00b7 20:30",
+    "row": "A",
+    "seat": "01"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.14,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.62,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.66,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.74,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     1,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_bayer-dither",
+   "name": "Bayer Dither",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.319,
+   "t1": 10.477,
+   "desc": "He and the walnut chair dissolve through an 8x8 Bayer pattern into a crisp 1-bit print in graphite on paper white, the dot pitch refining in three steps like a printer warming up, then the pattern dissolves back to video.",
+   "use": "Retro-tech, print, zine or 'lo-fi' moments, music and design reels, or a stylish beat to reset attention.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "steps": "7 5 3"
+   },
+   "sfx": [
+    [
+     "glitch",
+     0,
+     -24,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.02,
+     -18,
+     0
+    ],
+    [
+     "pv-tick",
+     0.38,
+     -19,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -18,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.64,
+     -24,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_hairline-border",
+   "name": "Hairline Border",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r01",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.477,
+   "t1": 11.9333,
+   "desc": "A thin graphite hairline draws itself clockwise around the picture like a magazine plate, crop marks snap onto each corner, an italic editorial caption and folio set in, then the line retracts the way it came.",
+   "use": "Closers, quotes and 'this is the shot' moments: whenever the frame should feel like a printed editorial page.",
+   "needs": [],
+   "params": {
+    "fig": "Fig. 10",
+    "caption": "Seated study in walnut & linen",
+    "folio": "PL. 10 / 10"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.24,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.5,
+     -24,
+     0.2
+    ],
+    [
+     "pv-chime",
+     0.86,
+     -21,
+     0.1
+    ],
+    [
+     "pv-reverse",
+     1.18,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_low-poly",
+   "name": "Low Poly",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.233,
+   "desc": "He and the walnut chair rebuild as flat-shaded triangles sampled from the footage, coarse facets first, then a finer mesh with crisp light edges, before the facets fall away top to bottom and the smooth video returns.",
+   "use": "3D, gaming, AI or 'building the look' moments; a sharp stylised beat for tech, design and fashion reels.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "coarse": 66,
+    "fine": 34
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-pop3",
+     0.06,
+     -21,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.44,
+     -18,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.48,
+     -23,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_video-call",
+   "name": "Video Call",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.233,
+   "t1": 2.416,
+   "desc": "The whole shot shrinks into the active-speaker tile of a calm, light video-call layout with a name tag, live mic meter and copper speaking ring, while three soft slate tiles and a control bar settle around it, then it expands back to full frame.",
+   "use": "Remote work, interviews, coaching calls or 'when the meeting could have been an email' moments.",
+   "needs": [],
+   "params": {
+    "name": "Leo Hart",
+    "role": "Host",
+    "others": [
+     [
+      "MR",
+      "Maya"
+     ],
+     [
+      "JO",
+      "Jon"
+     ],
+     [
+      "IN",
+      "Ines"
+     ]
+    ],
+    "title": "Weekly review"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-pop",
+     0.18,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.24,
+     -21,
+     0
+    ],
+    [
+     "pv-pop3",
+     0.3,
+     -21,
+     0.3
+    ],
+    [
+     "notification",
+     0.42,
+     -24,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -19,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_lollipop",
+   "name": "Lollipop Chart",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.416,
+   "t1": 3.599,
+   "desc": "Thin graphite stems rise out of the studio floor behind him like real objects, each topped by a dot with a soft contact shadow; the tallest dot turns copper and a value tag pops above it before the stems sink back into the floor.",
+   "use": "Comparing a handful of values with one clear winner: best week, top product, peak month, most-used tool.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "values": [
+     38,
+     55,
+     47,
+     72,
+     96,
+     81
+    ],
+    "label": "96K",
+    "title": "Saves per week",
+    "sub": "W1 \u2014 W6"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-pop3",
+     0.08,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-pop3",
+     0.18,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-pop3",
+     0.28,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.4,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_morse",
+   "name": "Morse Code",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.599,
+   "t1": 4.781,
+   "desc": "Graphite dots and dashes tap across the backdrop in real Morse rhythm with a blinking copper signal lamp, then each letter group collapses and decodes, one by one, into a big serif word with its transcription beneath.",
+   "use": "Hidden messages, 'reading between the lines', teasers and reveals, or any single word that should feel like a signal.",
+   "needs": [],
+   "params": {
+    "word": "CALM"
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0.08,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.15,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.38,
+     -23,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-pop3",
+     0.58,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop3",
+     0.64,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop3",
+     0.7,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-chime",
+     0.76,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     1,
+     -22,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_softbox",
+   "name": "Softbox Flash",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.781,
+   "t1": 5.964,
+   "desc": "Two studio softboxes on light stands glide into the set from both sides, angled in toward him with foreshortened fabric bodies and glowing diffusers, then fire a crisp strobe that spikes the exposure with soft spill from both sides before they glide back out.",
+   "use": "Photoshoot, behind-the-scenes, 'lights, camera' or glow-up moments; a punchy accent for a reveal or a key line.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "readout": "1/250 \u00b7 f/8 \u00b7 ISO 100"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     0
+    ],
+    [
+     "pv-thump",
+     0.26,
+     -20,
+     0
+    ],
+    [
+     "pv-riser",
+     0.22,
+     -26,
+     0
+    ],
+    [
+     "camera-flash",
+     0.46,
+     -13,
+     0
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -21,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.94,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_boomerang",
+   "name": "Boomerang",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.964,
+   "t1": 7.147,
+   "desc": "His head-turn ping-pongs forward, backward and forward again like a boomerang clip, easing at every turnaround with a tiny punch-in, while a loop badge and a scrub bar with a copper playhead swing along with it.",
+   "use": "Playful repeats of a gesture, a look or a smile; loops, 'wait, watch that again' moments and rhythmic beats.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.27,
+     -18,
+     0
+    ],
+    [
+     "pv-whip",
+     0.54,
+     -19,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.81,
+     -20,
+     0
+    ],
+    [
+     "pv-pop2",
+     1.08,
+     -22,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_spec-sheet",
+   "name": "Spec Sheet",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.147,
+   "t1": 8.33,
+   "desc": "A furniture-catalogue spec card for the walnut side chair lands beside him while architectural dimension lines draw out and snap onto the real chair (overall height, seat height, seat depth) with endpoint ticks and measured labels.",
+   "use": "Product breakdowns, interiors and furniture, 'the details matter' moments, or any object in shot that deserves its measurements.",
+   "needs": [],
+   "params": {
+    "name": "Side Chair",
+    "model": "MODEL 01 \u00b7 WALNUT",
+    "rows": [
+     [
+      "Seat height",
+      "45 cm"
+     ],
+     [
+      "Width",
+      "48 cm"
+     ],
+     [
+      "Depth",
+      "52 cm"
+     ],
+     [
+      "Height",
+      "81 cm"
+     ]
+    ],
+    "material": "Solid American walnut, oiled"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -21,
+     0.5
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -21,
+     0.2
+    ],
+    [
+     "pv-pop3",
+     0.5,
+     -22,
+     0.4
+    ],
+    [
+     "pv-glass",
+     0.6,
+     -22,
+     0
+    ],
+    [
+     "pv-swipe",
+     1,
+     -22,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_bento-grid",
+   "name": "Bento Grid",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.33,
+   "t1": 9.513,
+   "desc": "The frame rearranges into a crisp bento-box layout on paper white: the live shot settles into the big tile while smaller tiles spring in around it (a big stat, an italic word, a walnut swatch with its hex, a mini bar chart), then everything folds back to full frame.",
+   "use": "Recaps, creator intros, product or brand summaries, 'everything you need to know' moments and portfolio-style showcases.",
+   "needs": [],
+   "params": {
+    "stat": "2.4M",
+    "statLabel": "Monthly views",
+    "word": "Calm",
+    "wordSub": "is the brand",
+    "swatch": "#6E4126",
+    "swatchName": "Walnut"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-pop",
+     0.2,
+     -21,
+     0.3
+    ],
+    [
+     "pv-pop2",
+     0.26,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop3",
+     0.32,
+     -21,
+     0.3
+    ],
+    [
+     "pv-pop2",
+     0.38,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -23,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -19,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_rug-unroll",
+   "name": "Rug Unroll",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.513,
+   "t1": 10.696,
+   "desc": "A woven oatmeal flat-weave rug with graphite borders and walnut stripes rolls in and unrolls across the studio floor in true perspective, sliding under the chair legs and his sandal with fringe and a soft contact shadow, then rolls back up and away.",
+   "use": "Interiors, home and lifestyle content, 'setting the scene', or any moment where the set should feel styled and lived-in.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "tag": "Flat-weave wool \u00b7 200 \u00d7 300"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -21,
+     -0.4
+    ],
+    [
+     "paper",
+     0.08,
+     -18,
+     -0.2
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -19,
+     0.3
+    ],
+    [
+     "pv-pop3",
+     0.56,
+     -23,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.82,
+     -20,
+     0.2
+    ],
+    [
+     "paper",
+     0.86,
+     -21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_word-ladder",
+   "name": "Word Ladder",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r02",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.696,
+   "t1": 11.9333,
+   "desc": "Two graphite hairline rails draw up beside him and words climb from the bottom like rungs of a ladder, each dropping onto its rung with a soft click and a step number, until the top word lands on a graphite plate in copper.",
+   "use": "Progressions and step-by-step journeys: 'idea to launch', levelling up, career paths or any list that builds to a payoff.",
+   "needs": [],
+   "params": {
+    "words": [
+     "Idea",
+     "Draft",
+     "Shoot",
+     "Edit",
+     "Post"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.14,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.25,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.36,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.47,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.64,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-whoosh",
+     1.06,
+     -22,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_cross-stitch",
+   "name": "Cross Stitch",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.225,
+   "desc": "The frame turns into oatmeal Aida linen and he and the walnut chair are re-stitched as hand-made cross-stitch X's in fourteen thread colours as a stitch counter climbs, then every stitch unpicks and the video returns.",
+   "use": "Handmade, craft, 'made with care' or slow-living moments: when the person should feel crafted rather than filmed.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "count": "AIDA 14 CT"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.08,
+     -22,
+     0
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -24,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -19,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "sc_layers-panel",
+   "name": "Layers Panel",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.225,
+   "t1": 2.399,
+   "desc": "A frosted design-app layers panel slides in listing Man, Chair and two seamless layers; a cursor clicks the eye on the Sky layer, the backdrop behind him drops to deep slate, then it clicks again and the studio comes back.",
+   "use": "Behind-the-scenes, design, editing or 'it's all layers' moments: show that the shot is built and can be changed.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "top": "Seamless \u00b7 Sky",
+    "under": "Seamless \u00b7 Slate"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.48,
+     -14,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -18,
+     0
+    ],
+    [
+     "pv-click",
+     0.84,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1,
+     -21,
+     -0.2
+    ]
+   ]
+  },
+  {
+   "id": "sc_bump-chart",
+   "name": "Bump Chart",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.399,
+   "t1": 3.574,
+   "desc": "A frosted ranking card springs in beside him; five lines weave across five weeks, crossing over each other, while the copper line climbs from fifth place to N\u00b01 and lands with a ring and a label.",
+   "use": "Climbing the charts, beating competitors, 'from last to first' growth stories and leaderboards.",
+   "needs": [],
+   "params": {
+    "title": "Top woods",
+    "winner": "Walnut",
+    "weeks": 5
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -25,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.34,
+     -25,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.48,
+     -25,
+     -0.3
+    ],
+    [
+     "pv-riser",
+     0.36,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.68,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-chime",
+     0.72,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_picture-in-picture",
+   "name": "Picture in Picture",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.574,
+   "t1": 4.749,
+   "desc": "A live close-up of his face springs into the top corner as a rounded picture-in-picture window with a CAM 2 tag and running timecode, while corner brackets on the wide shot show exactly what it is framing.",
+   "use": "Interviews, reactions and product talks: show the face and the full shot at the same time, or cut to a second camera without a cut.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "tag": "CAM 2 \u00b7 CU",
+    "zoom": 1.85
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.5
+    ],
+    [
+     "pv-pop",
+     0.12,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -25,
+     0.25
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -20,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "sc_arc-lamp",
+   "name": "Arc Lamp",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.749,
+   "t1": 5.924,
+   "desc": "A slim graphite arc floor lamp draws itself up from a marble base behind the chair and curves over his head; the dome shade settles, clicks on, and a soft warm pool of light falls over him and the floor, then it switches off and retracts.",
+   "use": "Interiors, mood, 'set the scene' or cosy lifestyle moments: add a designer light source that changes the feel of the shot.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     0.5
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -22,
+     0.2
+    ],
+    [
+     "pv-click",
+     0.5,
+     -13,
+     0.1
+    ],
+    [
+     "pv-glow",
+     0.52,
+     -18,
+     0
+    ],
+    [
+     "pv-click",
+     0.94,
+     -18,
+     0.1
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_zebras",
+   "name": "Zebra Stripes",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.924,
+   "t1": 7.098,
+   "desc": "The shot becomes a camera monitor: frame brackets snap in, the zebra threshold dials down to 95 IRE and crawling diagonal zebra stripes spread over the brightest areas, his white tee, with a callout and exposure readouts.",
+   "use": "Filmmaking, gear, exposure or 'shot on' content: show that something is bright, hot or overexposed, the way a camera operator sees it.",
+   "needs": [],
+   "params": {
+    "ire": 95,
+    "specs": "F2.8 \u00b7 1/50 \u00b7 ISO 400"
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -16,
+     0
+    ],
+    [
+     "pv-tick",
+     0.1,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.18,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-shimmer",
+     0.2,
+     -21,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.94,
+     -22,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "sc_interview-qa",
+   "name": "Interview Q&A",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.098,
+   "t1": 8.273,
+   "desc": "A magazine-style Q and A typesets on the backdrop beside him: a copper Q, the question rising line by line in italic serif, a hairline rule drawing across, then the answer setting word by word in clean sans.",
+   "use": "Interviews, podcasts, FAQs and opinion clips: frame what he is answering like a printed editorial spread.",
+   "needs": [],
+   "params": {
+    "kicker": "IN CONVERSATION \u00b7 N\u00ba 07",
+    "q": [
+     "What makes",
+     "a room feel",
+     "calm?"
+    ],
+    "a": "Fewer things, better light, and one chair you really love sitting in."
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-pop3",
+     0.08,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.38,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_thermostat",
+   "name": "Thermostat",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.273,
+   "t1": 9.448,
+   "desc": "A round smart thermostat with a knurled steel ring appears on the wall beside him; the ring turns, the set point rolls down from 22 to 17 degrees as ice-blue ticks light up, and the whole shot cools with it before returning.",
+   "use": "Mood shifts, 'cool it down', calm-down or temperature-of-the-room moments, smart-home and product talk.",
+   "needs": [],
+   "params": {
+    "from": 22,
+    "to": 17,
+    "unit": "\u00b0C"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.18,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.25,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.32,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.39,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.52,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_quadrant",
+   "name": "Quadrant",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.448,
+   "t1": 10.622,
+   "desc": "A 2x2 positioning matrix draws out from its centre across the backdrop behind him, axis labels and italic quadrant titles set in, the top-right quadrant lights up and a copper dot lands on him with a 'You' tag.",
+   "use": "Positioning, strategy, 'where do you stand' and comparison talks: place the speaker (or the product) in the winning quadrant.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "up": "CALM",
+    "down": "LOUD",
+    "left": "CLASSIC",
+    "right": "MODERN",
+    "titles": [
+     "Quiet classics",
+     "Modern calm",
+     "Loud classics",
+     "Loud & new"
+    ],
+    "tag": "YOU"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -21,
+     0
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -24,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.34,
+     -22,
+     0.2
+    ],
+    [
+     "pv-pop2",
+     0.48,
+     -15,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_mask-morph",
+   "name": "Mask Morph",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r03",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.622,
+   "t1": 11.9333,
+   "desc": "A soft paper matte closes in around him and the window morphs fluidly from a rounded square to a circle to a gallery arch, casting a soft shadow into the shot, with a small shape caption, before opening back to full frame.",
+   "use": "Section changes, mood shifts and editorial intros: reframe the speaker in elegant shapes without cutting away.",
+   "needs": [],
+   "params": {
+    "labels": [
+     "SQUARE",
+     "CIRCLE",
+     "ARCH"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-glass",
+     0.34,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-glass",
+     0.62,
+     -21,
+     0.2
+    ],
+    [
+     "pv-whoosh",
+     0.92,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_line-relief",
+   "name": "Line Relief",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.224,
+   "desc": "The frame turns into a paper print of fine graphite ridge lines; where he and the walnut chair sit, the lines swell up into a living relief of his shape, a single copper line running through his eyes, then they flatten and the video returns.",
+   "use": "Artful intros, music, data or 'signal' moments: turn the speaker into a printed relief-map portrait for a beat.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "label": "RELIEF \u00b7 88 LINES"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19,
+     0
+    ],
+    [
+     "pv-riser",
+     0.04,
+     -24,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.2,
+     -20,
+     0.1
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_ruler-guides",
+   "name": "Ruler Guides",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.224,
+   "t1": 2.397,
+   "desc": "Frosted design-app rulers slide in along the top and left edges; a cursor drags a copper guide down to his eye line and a graphite guide to the seat line, each snapping with its pixel value, then the gap between them is measured.",
+   "use": "Composition, design, 'everything is intentional' or rule-of-thirds talk: show the alignment behind the shot.",
+   "needs": [],
+   "params": {
+    "eye": "EYE LINE",
+    "seat": "SEAT"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.18,
+     -18,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-click",
+     0.46,
+     -18,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.72,
+     -20,
+     0.1
+    ],
+    [
+     "pv-pop3",
+     0.78,
+     -21,
+     0
+    ],
+    [
+     "pv-whip",
+     1,
+     -21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_gantt",
+   "name": "Gantt Bars",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.397,
+   "t1": 3.571,
+   "desc": "A frosted project-plan card springs in beside him; Gantt bars stagger in week by week, a TODAY line sweeps across filling everything behind it in graphite, and the copper bar completes with a check.",
+   "use": "Plans, timelines, 'here is how we got here' or deadline talk: show progress across weeks and the milestone that just shipped.",
+   "needs": [],
+   "params": {
+    "title": "Launch plan",
+    "tasks": [
+     "Brief",
+     "Moodboard",
+     "Shoot",
+     "Edit",
+     "Publish"
+    ],
+    "hero": 3
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -25,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.17,
+     -25,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -25,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.27,
+     -25,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.8,
+     -16,
+     -0.2
+    ],
+    [
+     "pv-whip",
+     1,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_bird-perch",
+   "name": "Bird Perch",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.571,
+   "t1": 4.745,
+   "desc": "A small minimal graphite bird with a walnut-copper breast flaps in from the right, lands on the walnut chair back beside him with a soft bounce, cocks its head, hop-turns to look around, then flies off.",
+   "use": "Light, charming or 'a little visitor' moments, nature or calm-morning content, and playful pauses in a talk.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22,
+     0.6
+    ],
+    [
+     "pv-pop3",
+     0.36,
+     -19,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.52,
+     -24,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -23,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.86,
+     -20,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "sc_focus-peaking",
+   "name": "Focus Peaking",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.745,
+   "t1": 5.919,
+   "desc": "A manual-focus monitor overlay: the shot starts soft, the focus scale racks to 1.2 m, the image snaps sharp and copper peaking shimmer crawls along every in-focus edge of him and the walnut chair, with an MF readout.",
+   "use": "Filmmaking, gear or 'getting it sharp' content, and moments about focus, clarity or attention to detail.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "dist": "1.2 m",
+    "lens": "50 mm \u00b7 F1.8"
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -17,
+     0
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -25,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.14,
+     -25,
+     -0.25
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -25,
+     -0.2
+    ],
+    [
+     "pv-shimmer",
+     0.26,
+     -18,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.96,
+     -22,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "sc_contour-type",
+   "name": "Contour Type",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.919,
+   "t1": 7.092,
+   "desc": "A fine hairline traces the outline of the walnut chair, along the underside of the seat, round the rear leg and up the back panel, and a mono sentence flows along it like a ticker, letters travelling around the chair, before it runs off and the line retracts.",
+   "use": "Product, furniture and design talk, captions that should feel physically attached to an object, or credits that wrap the scene.",
+   "needs": [],
+   "params": {
+    "text": "WALNUT SIDE CHAIR \u00b7 SOLID JOINERY \u00b7 HAND-OILED FINISH \u00b7 SEAT 45 CM \u00b7 BACK 82 CM \u00b7 DESIGNED TO LAST \u00b7 "
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19,
+     0.2
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -21,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -25,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_carousel-slide",
+   "name": "Carousel Slide",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.092,
+   "t1": 8.266,
+   "desc": "The shot swipes left like a carousel post: the slide dips back with rounded corners, a tighter live crop of him glides in, the pagination dots and 2/3 counter update, then it swipes back to the wide shot.",
+   "use": "Before/after, 'swipe for more', multi-angle reveals or a close-up beat without a hard cut.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "zoom": 1.6,
+    "pages": 3
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.04,
+     -16,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -22,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.72,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     1.1,
+     -23,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_marching-ants",
+   "name": "Marching Ants",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.266,
+   "t1": 9.44,
+   "desc": "A lasso cursor sweeps around him and the walnut chair, leaving a crawling marching-ants selection; a small Layer from Selection chip appears and the selection lifts off the backdrop with a soft drop shadow before settling back.",
+   "use": "Editing, AI cut-out and 'pick this out' moments, design tutorials, or any beat where the subject is singled out from the scene.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "chip": "Layer from selection"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-typing",
+     0.06,
+     -24,
+     0
+    ],
+    [
+     "pv-click",
+     0.48,
+     -17,
+     0.1
+    ],
+    [
+     "pv-pop2",
+     0.56,
+     -18,
+     0.1
+    ],
+    [
+     "pv-glass",
+     0.62,
+     -21,
+     0
+    ],
+    [
+     "pv-thump",
+     0.96,
+     -21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_waterfall",
+   "name": "Waterfall Chart",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.44,
+   "t1": 10.614,
+   "desc": "A frosted card springs in beside him; a waterfall chart builds step by step, floating graphite gains and hollow losses hanging off dashed connectors, until the total bar rises from the baseline in copper and its value counts up.",
+   "use": "Budgets, revenue bridges, 'where the time went' or any breakdown of how you got from a start number to a final one.",
+   "needs": [],
+   "params": {
+    "title": "Studio year",
+    "unit": "k",
+    "steps": [
+     [
+      "Start",
+      40
+     ],
+     [
+      "Clients",
+      28
+     ],
+     [
+      "Gear",
+      -14
+     ],
+     [
+      "Brand",
+      22
+     ],
+     [
+      "Rent",
+      -10
+     ]
+    ],
+    "total": "Total"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.22,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.38,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-pop2",
+     0.6,
+     -16,
+     -0.2
+    ],
+    [
+     "pv-whip",
+     1,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_wall-clock",
+   "name": "Wall Clock",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r04",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.614,
+   "t1": 11.9333,
+   "desc": "A minimal wall clock with a walnut rim and paper face fades onto the backdrop behind him, casting a soft shadow; its hands race through the hours with motion trails, a copper second hand sweeping, then settle with a tick and it fades away.",
+   "use": "Time passing, 'hours later', deadlines, routines or patience: a calm designer object that tells time in the scene.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -20,
+     -0.3
+    ],
+    [
+     "tick-tock",
+     0.12,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-whoosh",
+     0.2,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.86,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-pad",
+     0.9,
+     -26,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_spirit-lift",
+   "name": "Spirit Lift",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.218,
+   "desc": "A pale, translucent copy of him lifts up out of his seated body, trailing soft echoes, hovers weightlessly above the chair and then sinks back down into him with a gentle pulse of light.",
+   "use": "Out-of-body, daydream, 'my mind left the room' or calm-reflection moments in a talking-head reel.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "lift": 150
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -18,
+     -0.1
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -23
+    ],
+    [
+     "pv-reverse",
+     0.74,
+     -20,
+     0.1
+    ],
+    [
+     "pv-glass",
+     1.06,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "sc_light-meter",
+   "name": "Light Meter",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.218,
+   "t1": 2.387,
+   "desc": "A graphite handheld light meter with a white incident dome rises beside him, takes a reading off his face, the copper needle swings across the EV dial and the readouts roll through the stops before locking on f/2.8, 1/125, ISO 100.",
+   "use": "Photography, lighting or 'getting the exposure right' moments, or any reel about measuring and dialling something in.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "f": "2.8",
+    "shutter": "125",
+    "iso": "100"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.16,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.66,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -20,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_beeswarm",
+   "name": "Beeswarm",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.387,
+   "t1": 3.555,
+   "desc": "A loose swarm of graphite dots buzzes in on a frosted card beside him and settles, dot by dot, into a beeswarm distribution along a clean axis, with one copper dot landing far out in the tail labelled You.",
+   "use": "Showing where someone stands against everyone else: rankings, percentiles, 'you vs the average' comparisons.",
+   "needs": [],
+   "params": {
+    "title": "Deep-work hours / week",
+    "you": 35,
+    "label": "TOP 8%"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.18,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.62,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     1,
+     -20,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_gaffer-marks",
+   "name": "Gaffer Marks",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.555,
+   "t1": 4.723,
+   "desc": "Matte gaffer-tape T-marks slap down on the studio floor around the chair legs, in true floor perspective and tucked behind the legs, then a strip of paper tape lands in front and a marker hand-writes the mark on it.",
+   "use": "Behind-the-scenes, 'hit your mark', set-up or production-process moments, or to make a sit-down feel like a real shoot.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "MARK 1"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.04,
+     -16,
+     0
+    ],
+    [
+     "pv-thump",
+     0.12,
+     -18,
+     0.2
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -18,
+     0.3
+    ],
+    [
+     "paper",
+     0.34,
+     -16,
+     0.4
+    ],
+    [
+     "pv-typing",
+     0.46,
+     -22,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     1,
+     -20,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "sc_aspect-switch",
+   "name": "Aspect Switch",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.723,
+   "t1": 5.892,
+   "desc": "Paper-white gallery mats glide in and reshape the frame from 9:16 to 4:5 to 1:1 and back, with crisp crop brackets, a thirds grid flashing during each move and a serif ratio label rolling to the new format.",
+   "use": "Talking about formats, cropping for different platforms, or as a stylish reframing beat between sections.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0.08,
+     -18
+    ],
+    [
+     "pv-click",
+     0.3,
+     -18
+    ],
+    [
+     "pv-swipe",
+     0.44,
+     -19
+    ],
+    [
+     "pv-click",
+     0.64,
+     -18
+    ],
+    [
+     "pv-whip",
+     0.82,
+     -18
+    ],
+    [
+     "pv-tick",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "sc_footnote",
+   "name": "Footnote",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.892,
+   "t1": 7.06,
+   "desc": "A copper serif superscript numeral springs up beside his head like a reference mark, then a hairline rule draws near the bottom of the frame and the matching footnote types itself in, in small editorial serif, before both fold away.",
+   "use": "Adding a dry aside, a source, a disclaimer or a punchline to what the speaker just said, magazine style.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "note": [
+     "Shot in one take.",
+     "Nothing was retouched."
+    ],
+    "source": "Studio notes, p. 12"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -15,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.28,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-typing",
+     0.34,
+     -19,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.78,
+     -22
+    ],
+    [
+     "pv-swipe",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "sc_matte-box",
+   "name": "Matte Flags",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.06,
+   "t1": 8.228,
+   "desc": "Anodised graphite matte-box flags swing in from all four edges with soft out-of-focus edges, as if mounted right in front of the lens, cropping the shot into a cinema window, then hinge open again.",
+   "use": "Cinematic beats, 'let's get serious' moments, or to frame the speaker tighter for a punchline.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.12,
+     -15
+    ],
+    [
+     "pv-click",
+     0.2,
+     -19,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -19
+    ],
+    [
+     "pv-click",
+     1.04,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_posture",
+   "name": "Posture Check",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.228,
+   "t1": 9.397,
+   "desc": "A crisp pose-estimation skeleton traces his seated pose bone by bone, then joint-angle arcs sweep open at the hip and knee with counting values (back 104\u00b0, knee 92\u00b0) while a small glass report card scores the posture.",
+   "use": "Fitness, ergonomics, body-language or 'AI analysis' moments, or whenever you talk about how someone sits or stands.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "back": 104,
+    "knee": 92,
+    "score": "Upright \u00b7 8.6"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.1,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -23
+    ],
+    [
+     "pv-click",
+     0.46,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.72,
+     -19
+    ],
+    [
+     "pv-swipe",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "sc_boom-mic",
+   "name": "Boom Mic",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.397,
+   "t1": 10.565,
+   "desc": "A graphite shotgun microphone with a grey foam windshield, hung in a suspension mount on a carbon boom pole, swings in from the side and settles just above his head with a soft shadow on the backdrop, while a graphite level meter pulses with his voice.",
+   "use": "Podcasts, interviews, behind-the-scenes or 'mic check' moments, or to make a talking-head clip feel like a real production.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "channel": "CH 1"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.22,
+     -18,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.3,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -20,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_zoom-knob",
+   "name": "Zoom Knob",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r05",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.565,
+   "t1": 11.9333,
+   "desc": "A brushed-aluminium knob with a knurled rim and a copper index mark appears beside him and clicks through three detents; the camera punches in step with every click (100% to 180%), then the knob spins back and the shot eases out to wide.",
+   "use": "Emphasis punch-ins, 'let's zoom in on this', or any moment where turning something up should feel tactile.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "steps": [
+     1,
+     1.22,
+     1.48,
+     1.8
+    ]
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.22,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.4,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.58,
+     -14,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     1.18,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "sc_throne",
+   "name": "Throne Rise",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.219,
+   "desc": "A tall carved walnut throne back with turned finial posts and a small copper medallion rises from behind his chair, tucked behind him, lands with a heavy settle and turns the studio chair into a throne, then sinks away.",
+   "use": "Boss moves, 'king of the niche', confidence or tongue-in-cheek status moments.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.34,
+     -12
+    ],
+    [
+     "pv-chime",
+     0.42,
+     -19
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "sc_flowchart",
+   "name": "Flowchart",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.219,
+   "t1": 2.388,
+   "desc": "A clean decision flowchart draws itself on the backdrop beside him: a start pill, a decision diamond, a dashed No loop back to the top, a Yes arrow down to a graphite result box, and finally a copper arrow that points straight at him.",
+   "use": "Explaining a decision, a process or a 'should you do this?' joke where the answer is the speaker.",
+   "needs": [],
+   "params": {
+    "start": "Need a fresh look?",
+    "ask": "Short on time?",
+    "result": "Ask <i>him.</i>"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.28,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.42,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-pop3",
+     0.6,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-send",
+     0.72,
+     -18,
+     0
+    ],
+    [
+     "pv-swipe",
+     1,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_bar-reveal",
+   "name": "Bar Reveal",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.388,
+   "t1": 3.557,
+   "desc": "Solid slate bars sweep across the backdrop line by line and, as they pull away, leave a big editorial serif title behind them; at the end the bars sweep back over the words and wipe them clean.",
+   "use": "Chapter titles, key statements or a punchy one-liner that should land with editorial weight.",
+   "needs": [],
+   "params": {
+    "lines": [
+     "Less,",
+     "but",
+     "<i>better</i><span class='copper'>.</span>"
+    ],
+    "kicker": "CHAPTER 03 \u00b7 THE EDIT"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.08,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.16,
+     -19,
+     -0.2
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -17
+    ],
+    [
+     "pv-whip",
+     0.82,
+     -17,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_camera-back",
+   "name": "Camera Back",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.557,
+   "t1": 4.726,
+   "desc": "The shot pulls back to reveal it is playing on the rear screen of a graphite mirrorless camera held upright in the same soft-focus studio, with live exposure settings, a running timecode and a focus box on his face, then pushes back into the screen.",
+   "use": "Behind-the-scenes reveals, 'this is how we shot it' beats, or creator and photography content.",
+   "needs": [
+    "plate",
+    "head"
+   ],
+   "params": {
+    "shutter": "1/125",
+    "f": "F2.8",
+    "iso": "ISO 100"
+   },
+   "sfx": [
+    [
+     "pv-reverse",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.32,
+     -16
+    ],
+    [
+     "pv-click",
+     0.4,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -23
+    ],
+    [
+     "pv-whoosh",
+     0.84,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "sc_plant-grow",
+   "name": "Plant Grow",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.726,
+   "t1": 5.896,
+   "desc": "A matte paper-white ceramic pot with a copper rim lands on the floor beside the chair, and a fiddle-leaf plant grows out of it behind him: stems rise on soft curves and broad muted-green leaves unfurl one after another, swaying gently.",
+   "use": "Growth, progress, 'it takes time' or calm lifestyle moments; also simply to dress an empty set.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-thump",
+     0.02,
+     -17,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -20,
+     0.4
+    ],
+    [
+     "pv-pop",
+     0.3,
+     -22,
+     0.4
+    ],
+    [
+     "pv-pop2",
+     0.44,
+     -22,
+     0.5
+    ],
+    [
+     "pv-pop3",
+     0.58,
+     -21,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -21,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_light-switch",
+   "name": "Light Switch",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.896,
+   "t1": 7.065,
+   "desc": "A paper-white wall switch mounts itself on the backdrop beside him; the toggle flips on its own and the whole studio drops into a moody blue night with a soft cool key light on him and a glowing copper locator dot, then flips back to daylight.",
+   "use": "Mood changes, 'lights out', before/after lighting comparisons or a dramatic beat in the middle of a talk.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.28,
+     -12,
+     -0.4
+    ],
+    [
+     "pv-pad",
+     0.32,
+     -20
+    ],
+    [
+     "pv-click",
+     0.8,
+     -13,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.84,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "sc_diagonal-split",
+   "name": "Diagonal Split",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.065,
+   "t1": 8.234,
+   "desc": "The frame splits along a crisp paper-white diagonal seam: the wide shot holds on one side while a tight close-up of his face slides in on the other like a second camera angle, each side tagged with its lens, then the seam closes again.",
+   "use": "Multi-cam feel in a single-camera clip: reactions, emphasis, or showing detail and context at once.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "zoom": 2.5
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -16,
+     0.3
+    ],
+    [
+     "pv-glass",
+     0.18,
+     -20,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -23
+    ],
+    [
+     "pv-whip",
+     0.92,
+     -18,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_org-chart",
+   "name": "Org Chart",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.234,
+   "t1": 9.403,
+   "desc": "A copper root node lands on him and a hairline connector runs out across the backdrop, then a team tree grows down from it, level by level: soft avatar circles with serif initials and mono role labels springing in on clean right-angled branches.",
+   "use": "Introducing a team, 'who does what', agency or company structure, or showing the speaker at the top of something.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "root": "FOUNDER",
+    "l1": [
+     [
+      "AL",
+      "DESIGN"
+     ],
+     [
+      "MK",
+      "EDIT"
+     ],
+     [
+      "JR",
+      "SOUND"
+     ]
+    ],
+    "l2": [
+     [
+      "SO",
+      "COLOUR"
+     ],
+     [
+      "TE",
+      "MOTION"
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -17,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.08,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-pop2",
+     0.32,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-pop2",
+     0.38,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.44,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-pop3",
+     0.6,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-pop3",
+     0.66,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "sc_ink-bleed-type",
+   "name": "Ink Bleed Type",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.403,
+   "t1": 10.572,
+   "desc": "Ink drops land on the backdrop and bleed outward like wet ink on paper, spreading into a big serif word with fibrous edges and a soft wet halo, before the ink dries and tightens into crisp, sharp type, then dissolves away.",
+   "use": "Poetic or emotional keywords, brand words, chapter titles; anything that should feel handmade and analogue.",
+   "needs": [],
+   "params": {
+    "word": "Timeless"
+   },
+   "sfx": [
+    [
+     "pv-pop3",
+     0,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-glow",
+     0.06,
+     -19
+    ],
+    [
+     "pv-shimmer",
+     0.2,
+     -22,
+     0.2
+    ],
+    [
+     "pv-glass",
+     0.56,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "sc_paper-shred",
+   "name": "Paper Shred",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r06",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.572,
+   "t1": 11.9333,
+   "desc": "He and the chair are sliced into even vertical paper strips that separate and slide down in a staggered wave, each with a paper-white cut edge, a slight twist and a soft shadow on the backdrop, before they slide back up in order and re-form him.",
+   "use": "Ideas that fall apart, 'scrap that', deleting a plan, or as a playful break-and-rebuild beat for the speaker.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "strips": 26
+   },
+   "sfx": [
+    [
+     "paper",
+     0.02,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.06,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.1,
+     -22
+    ],
+    [
+     "paper",
+     0.7,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.72,
+     -20,
+     0.3
+    ],
+    [
+     "pv-thump",
+     1.08,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "sc_colour-checker",
+   "name": "Colour Checker",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.216,
+   "desc": "A graphite 24-patch colour-checker card tips in beside him; a crosshair ticks across the set and throws chips of the backdrop, his ivory tee and the walnut chair into the card, where three patches flip over to the sampled colours with their hex codes.",
+   "use": "Colour-grading, palette and styling content, or any moment that breaks down the look and tones of a shot.",
+   "needs": [],
+   "params": {
+    "samples": [
+     [
+      "Backdrop",
+      "#B4C4C8",
+      [
+       884,
+       520
+      ]
+     ],
+     [
+      "Ivory tee",
+      "#F1EFEA",
+      [
+       652,
+       884
+      ]
+     ],
+     [
+      "Walnut",
+      "#6B4530",
+      [
+       642,
+       1226
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.06,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.3,
+     -18,
+     0.4
+    ],
+    [
+     "pv-pop3",
+     0.42,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.5,
+     -18,
+     0.2
+    ],
+    [
+     "pv-pop3",
+     0.62,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.7,
+     -17,
+     0.3
+    ],
+    [
+     "pv-pop2",
+     0.82,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1.02,
+     -20,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_radial-bars",
+   "name": "Radial Bars",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.216,
+   "t1": 2.382,
+   "desc": "A ring of slim graphite bars sweeps outward around his head like a radial bar chart, sitting behind him on the backdrop, and one long copper bar earns a big serif value label.",
+   "use": "Show a stat that belongs to the speaker (a score, share or rating) with a halo-like chart framing the face.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "value": 92,
+    "label": "Retention",
+    "n": 48
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -19,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.42,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_gallery-print",
+   "name": "Gallery Print",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.382,
+   "t1": 3.548,
+   "desc": "The whole shot pulls back into a mat-mounted print in a slim walnut frame, hanging on a picture wire against the grey seamless wall under a soft gallery light with a museum label beneath, then pushes back in to full frame.",
+   "use": "Frame a moment as a finished piece of art: portfolio reveals, 'this is the shot' beats, or a classy transition.",
+   "needs": [
+    "plate"
+   ],
+   "params": {
+    "title": "Seated Figure, <i>Walnut</i>",
+    "meta": "Pigment print \u00b7 2026",
+    "ed": "Ed. 1/10"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16,
+     0
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15,
+     0
+    ],
+    [
+     "pv-glass",
+     0.34,
+     -24,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -22,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -18,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_hang-art",
+   "name": "Hang Art",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.548,
+   "t1": 4.715,
+   "desc": "A gallery rail draws in under the title, two fine steel cords drop and a mid-century abstract on stretched canvas, in a slim graphite float frame, lands beside him and swings on the cords until it settles, its shadow breathing on the wall.",
+   "use": "Dress an empty wall for interiors, design or art talk, or to signal taste and curation behind the speaker.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-whoosh",
+     0.06,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.24,
+     -13,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -25,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -27,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -19,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_rotate-reframe",
+   "name": "Rotate Reframe",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.715,
+   "t1": 5.881,
+   "desc": "The vertical frame rolls 90 degrees into a landscape 16:9 window between graphite letterbox bars, the picture levelling itself upright like a gimbal, then rolls back to full vertical.",
+   "use": "Switch to a cinematic widescreen moment, flag 'landscape version', or add a physical camera move between beats.",
+   "needs": [],
+   "params": {
+    "label": "16 : 9  \u00b7  Landscape"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -16,
+     0
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15,
+     0
+    ],
+    [
+     "pv-click",
+     0.42,
+     -21,
+     0.2
+    ],
+    [
+     "pv-whip",
+     0.9,
+     -17,
+     0
+    ],
+    [
+     "pv-thump",
+     1.12,
+     -18,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_call-sheet",
+   "name": "Call Sheet",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.881,
+   "t1": 7.047,
+   "desc": "A crisp paper production call sheet with a graphite bulldog clip slides in beside him and types itself in field by field: scene, take, location, wardrobe, and the talent line with his name in copper.",
+   "use": "Introduce the speaker or a shoot with film-set flavour: behind-the-scenes, crew intros, 'day in the life' on set.",
+   "needs": [],
+   "params": {
+    "talent": "Idea Bro",
+    "rows": [
+     [
+      "Scene",
+      "07"
+     ],
+     [
+      "Take",
+      "03"
+     ],
+     [
+      "Location",
+      "Studio B"
+     ],
+     [
+      "Wardrobe",
+      "Ivory tee, stone"
+     ],
+     [
+      "Props",
+      "Walnut chair"
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.4
+    ],
+    [
+     "paper",
+     0.04,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.2,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.5,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.74,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -19,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_stepper",
+   "name": "Stepper",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.047,
+   "t1": 8.213,
+   "desc": "A light glass onboarding card with a vertical 1-2-3-4 stepper lands beside him; a graphite progress line runs down the rail and each step fills and checks off in turn, finishing on a copper fourth step.",
+   "use": "Walk through a process, a tutorial's steps or a checklist of what is coming, with a satisfying sense of completion.",
+   "needs": [],
+   "params": {
+    "steps": [
+     [
+      "Set the scene",
+      "Seamless, one chair"
+     ],
+     [
+      "Light it",
+      "Soft key, screen left"
+     ],
+     [
+      "Roll camera",
+      "24 fps, locked off"
+     ],
+     [
+      "Publish",
+      "Reel goes live"
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.58,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.76,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     1,
+     -20,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_dumbbell",
+   "name": "Dumbbell Chart",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.213,
+   "t1": 9.379,
+   "desc": "A light glass card of before/after dumbbells: each row's pair of dots starts together and the gap stretches open one row at a time, a graphite bar drawing between steel and ink dots, the biggest jump landing in copper with its delta.",
+   "use": "Before/after comparisons: results of a change, growth per metric, then vs now, A vs B.",
+   "needs": [],
+   "params": {
+    "rows": [
+     [
+      "Watch time",
+      34,
+      61
+     ],
+     [
+      "Saves",
+      22,
+      48
+     ],
+     [
+      "Shares",
+      18,
+      39
+     ],
+     [
+      "Follows",
+      12,
+      74
+     ],
+     [
+      "Comments",
+      28,
+      44
+     ]
+    ],
+    "hi": 3
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.22,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.6,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     1,
+     -20,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_aperture",
+   "name": "Aperture Ring",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.379,
+   "t1": 10.545,
+   "desc": "A graphite lens aperture ring slides in above him and turns from f/16 to f/1.4 under a copper index while an iris opens; the backdrop melts into creamy blur behind him and he stays tack sharp.",
+   "use": "Isolate the speaker for an important line, explain depth of field, or add a cinematic shallow-focus beat.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "stops": [
+     "22",
+     "16",
+     "11",
+     "8",
+     "5.6",
+     "4",
+     "2.8",
+     "2",
+     "1.4",
+     "1.2"
+    ],
+    "from": 1,
+    "to": 8
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.34,
+     -23,
+     -0.1
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -22,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.54,
+     -23,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.64,
+     -22,
+     0.2
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -20,
+     0
+    ],
+    [
+     "pv-click",
+     0.74,
+     -18,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_watercolour",
+   "name": "Watercolour",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r07",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.545,
+   "t1": 11.9333,
+   "desc": "A wet bloom spreads from his chest and repaints him and the walnut chair as a soft watercolour: transparent washes, pigment pooling at the edges, granulation, a bleeding halo on cold-press paper and a painted floor shadow, before the bloom recedes to video.",
+   "use": "Turn the speaker into art for a softer, crafted or nostalgic moment, or as a signature style beat in a creative reel.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.05,
+     -21,
+     0.2
+    ],
+    [
+     "bubble",
+     0.1,
+     -26,
+     -0.2
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -24,
+     0
+    ],
+    [
+     "pv-reverse",
+     1.12,
+     -19,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_pressure-map",
+   "name": "Pressure Map",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.219,
+   "desc": "A banded pressure heat map glows on where he meets the chair, seat, thighs and backrest, from cool steel to warm copper in soft contour bands, while a slim scale bar slides in beside the chair and the peak reading counts up.",
+   "use": "Ergonomics, comfort, product or sports-science content, or a playful 'where the pressure is' data moment.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "peak": 38,
+    "unit": "kPa"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -16,
+     0.2
+    ],
+    [
+     "pv-riser",
+     0.04,
+     -22,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.2,
+     -20,
+     0.5
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -21,
+     0.5
+    ],
+    [
+     "pv-pop2",
+     0.72,
+     -18,
+     0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_stabilise",
+   "name": "Stabilise",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.219,
+   "t1": 2.388,
+   "desc": "The shot shakes like a handheld camera while fixed corner brackets, a gimbal crosshair on his face and a graphite Stabilising pill appear; the progress ring fills and the picture locks rock steady with a crisp snap.",
+   "use": "Fix-it moments, 'before and after' of a gimbal or editing trick, or to signal control and calm after chaos.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22,
+     0
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -22,
+     0
+    ],
+    [
+     "pv-typing",
+     0.22,
+     -26,
+     0
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -13,
+     0
+    ],
+    [
+     "pv-click",
+     0.62,
+     -17,
+     0
+    ],
+    [
+     "pv-chime",
+     0.66,
+     -22,
+     0
+    ],
+    [
+     "pv-whip",
+     1,
+     -21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_timecode-jog",
+   "name": "Timecode Jog",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.388,
+   "t1": 3.558,
+   "desc": "A graphite edit console with a knurled jog wheel and a strip of frame thumbnails slides in beside him while a burnt-in timecode appears above his head; the wheel turns and the footage steps back frame by frame, then shuttles forward, the counter ticking every frame.",
+   "use": "Editing tutorials, 'watch that again' moments, replays of a tiny detail, or any behind-the-edit beat.",
+   "needs": [],
+   "params": {
+    "back": 8
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.27,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.31,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.45,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.49,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.56,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-click",
+     0.9,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_alt-text",
+   "name": "Alt Text",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.558,
+   "t1": 4.727,
+   "desc": "A hairline subject box locks onto him and the chair while a light glass alt-text bubble with an ALT badge types out a plain description of the shot, 'A man in sunglasses sits on a walnut chair.', behind a copper caret.",
+   "use": "Accessibility and inclusive-design content, describing a scene in words, or a dry, witty caption beat.",
+   "needs": [],
+   "params": {
+    "text": "A man in sunglasses sits on a walnut chair."
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -22,
+     0.2
+    ],
+    [
+     "pv-typing",
+     0.2,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.5,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.82,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     1,
+     -20,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_upload-queue",
+   "name": "Upload Queue",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.727,
+   "t1": 5.896,
+   "desc": "A light glass upload panel stacks four file rows beside him; progress bars race at different speeds with live percentages, each row ticks to done, and the final reel file completes in copper as the header counter reaches 4 of 4.",
+   "use": "Publishing, shipping or 'files are going out' moments: launches, deliveries, backups, behind-the-scenes of posting.",
+   "needs": [],
+   "params": {
+    "files": [
+     [
+      "MOV",
+      "chair_wide.mov",
+      "2.4 GB"
+     ],
+     [
+      "MOV",
+      "portrait_cu.mov",
+      "860 MB"
+     ],
+     [
+      "ZIP",
+      "bts_stills.zip",
+      "312 MB"
+     ],
+     [
+      "MP4",
+      "reel_final.mp4",
+      "96 MB"
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.06,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-send",
+     0.18,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.52,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.64,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.74,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.84,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     1,
+     -20,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_misprint",
+   "name": "Misprint",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.896,
+   "t1": 7.065,
+   "desc": "A huge word stamps onto the wall behind him in two riso ink layers, steel and copper, misregistered and overprinting darker where they cross, then the plates slide into perfect registration with a snap as the crop-mark targets close into one.",
+   "use": "Print, zine and editorial flavour for a key word; a tactile title or a 'getting it right' beat.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "INK",
+    "sub": "Riso \u00b7 2 inks"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -13,
+     -0.3
+    ],
+    [
+     "paper",
+     0.02,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.08,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.5,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.62,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1,
+     -20,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "sc_lantern",
+   "name": "Paper Lantern",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.065,
+   "t1": 8.235,
+   "desc": "A round rice-paper lantern lowers on its cord beside him, unfolding accordion-style as it drops, then flickers on and glows warm from within, its wire ribs silhouetted through the fibrous paper and a soft halo blooming on the wall.",
+   "use": "Warm, cosy or idea moments: interiors, slow-living and design content, or a gentle 'lightbulb' beat.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -21,
+     -0.4
+    ],
+    [
+     "paper",
+     0.08,
+     -18,
+     -0.4
+    ],
+    [
+     "paper",
+     0.3,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.5,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-glow",
+     0.52,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-pad",
+     0.6,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_film-gate",
+   "name": "Film Gate",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.235,
+   "t1": 9.404,
+   "desc": "The frame closes into a 16 mm film gate with rounded corners and soft gate edges on black, perforations and edge-print running in the margins; the picture weaves, flickers and catches dust like projected film, then the gate opens back to digital.",
+   "use": "Nostalgia, 'shot on film' looks, memories, or to give a moment an analogue cinematic texture.",
+   "needs": [],
+   "params": {
+    "stock": "VIBE 7219"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -16,
+     0
+    ],
+    [
+     "record-stop",
+     0.02,
+     -26,
+     0
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -26,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.55,
+     -24,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_box-plot",
+   "name": "Box Plot",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.404,
+   "t1": 10.573,
+   "desc": "Four box-and-whisker plots build on a light glass card beside him: each median line lands, the box springs open from it, the whiskers extend out to their caps and outliers pop in, one plot carrying a copper median with its value.",
+   "use": "Show spread and consistency (watch time per format, prices, times, scores) in a way that looks considered and expert.",
+   "needs": [],
+   "params": {
+    "label": "Watch time \u00b7 s",
+    "plots": [
+     [
+      "Hook",
+      8,
+      16,
+      22,
+      30,
+      41,
+      [
+       49
+      ]
+     ],
+     [
+      "Story",
+      12,
+      22,
+      29,
+      36,
+      47,
+      []
+     ],
+     [
+      "Demo",
+      20,
+      33,
+      41,
+      47,
+      56,
+      [
+       9
+      ]
+     ],
+     [
+      "CTA",
+      6,
+      11,
+      15,
+      21,
+      28,
+      [
+       37
+      ]
+     ]
+    ],
+    "hi": 2
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.14,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-pop3",
+     0.38,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.62,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     1,
+     -20,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_drag-drop",
+   "name": "Drag and Drop",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r08",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.573,
+   "t1": 11.9333,
+   "desc": "A design-app selection box snaps around him and the chair, a cursor grabs the pair and drags them across the empty set while a translucent ghost holds their spot, then a copper drop zone lights up and they are dropped back into place with a soft settle.",
+   "use": "Editing, design-tool and 'move things around' moments, or a playful way to reposition the speaker before a point.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "label": "Man + Chair",
+    "dx": -240
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22,
+     0.4
+    ],
+    [
+     "pv-click",
+     0.12,
+     -20,
+     0.2
+    ],
+    [
+     "mouse-click",
+     0.3,
+     -16,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.34,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.72,
+     -21,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.84,
+     -19,
+     0.2
+    ],
+    [
+     "pv-thump",
+     1.08,
+     -14,
+     0
+    ],
+    [
+     "pv-click",
+     1.1,
+     -19,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_thirds-snap",
+   "name": "Thirds Snap",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.191,
+   "desc": "A hairline rule-of-thirds grid draws across the frame, the shot drifts off-balance, then snaps with a spring so his eyes sit exactly on the upper third line while a copper ring locks onto the intersection.",
+   "use": "Intros, framing tips, photography and filmmaking content, or any beat that should feel deliberately composed.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "label": "Eyes on the upper third"
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-whoosh",
+     0.06,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -13,
+     0.2
+    ],
+    [
+     "pv-click",
+     0.32,
+     -17,
+     0.25
+    ],
+    [
+     "pv-chime",
+     0.42,
+     -22,
+     0.25
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_nd-filter",
+   "name": "ND Filter",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.191,
+   "t1": 2.333,
+   "desc": "A square smoked-glass ND filter glides across the lens, the whole shot darkens in third-stop clicks to minus two stops while a camera meter and a big stop counter follow it, then the glass slides off and the light comes back.",
+   "use": "Filmmaking tips, moody beats, 'turn it down' moments or any time you want to dim the scene with real-camera flavour.",
+   "needs": [],
+   "params": {
+    "stops": 2,
+    "label": "ND 0.6"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0.5
+    ],
+    [
+     "pv-glass",
+     0.14,
+     -19,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.39,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-click",
+     0.57,
+     -16,
+     -0.1
+    ],
+    [
+     "pv-whip",
+     0.9,
+     -18,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_cassette",
+   "name": "Mixtape",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.333,
+   "t1": 3.474,
+   "desc": "A paper cassette J-card slides onto the backdrop, a handwritten track list writes itself in line by line, and a graphite tape lands across its corner with its reels turning while a copper marker shows the track that is playing.",
+   "use": "Playlists, 'songs I edit to', favourite things, nostalgic beats, or any short list that should feel personal and hand-made.",
+   "needs": [],
+   "params": {
+    "title": "Studio Sessions",
+    "tracks": [
+     "slow mornings",
+     "walnut & smoke",
+     "grey-blue hour",
+     "sit with it",
+     "the long take"
+    ],
+    "playing": 1
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "paper",
+     0.04,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.2,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.26,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.62,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     0.96,
+     -18,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "sc_number-line",
+   "name": "Number Line",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.474,
+   "t1": 4.616,
+   "desc": "A hairline 0-to-10 number line draws across the top of the frame with ticks popping in, then a copper marker glides along it and lands on the value with a soft overshoot while a big serif readout counts up beside him.",
+   "use": "Ratings, scores, 'where I land on this' opinions, progress or any single value that sits on a scale.",
+   "needs": [],
+   "params": {
+    "value": 7.6,
+    "min": 0,
+    "max": 10,
+    "label": "Studio rating",
+    "meta": "Out of 10 \u00b7 2,418 votes"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -23,
+     0
+    ],
+    [
+     "pv-tick",
+     0.28,
+     -23,
+     0.4
+    ],
+    [
+     "pv-riser",
+     0.3,
+     -24,
+     0
+    ],
+    [
+     "pv-pop",
+     0.72,
+     -15,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.76,
+     -21,
+     0.3
+    ],
+    [
+     "pv-whip",
+     0.96,
+     -19,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_walnut-type",
+   "name": "Walnut Type",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.616,
+   "t1": 5.757,
+   "desc": "A big word appears behind him in letters cut from walnut veneer that matches the chair, each letter rising onto the backdrop with visible grain, a dark cut edge and a warm highlight, while a soft light glides across the wood.",
+   "use": "Titles about craft, design, furniture, handmade work or slow living; any single word that should feel tactile and expensive.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "Craft",
+    "caption": "Black walnut veneer"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.02,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.14,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -22,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.26,
+     -22,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -23,
+     0
+    ],
+    [
+     "paper",
+     0.6,
+     -24,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.95,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_chair-wipe",
+   "name": "Chair Wipe",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.757,
+   "t1": 6.898,
+   "desc": "A giant walnut chair silhouette in real wood grain sweeps through the frame as a shaped wipe, cutting to a close-up behind its rear leg, then sweeps back the other way and the wide shot returns behind it.",
+   "use": "Scene changes, punch-ins to a close-up, furniture and interior content, or any cut that should feel branded and physical.",
+   "needs": [],
+   "params": {
+    "punch": 1.6
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -14,
+     0.5
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -15,
+     0
+    ],
+    [
+     "pv-glass",
+     0.36,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-whoosh",
+     0.74,
+     -15,
+     -0.5
+    ],
+    [
+     "pv-thump",
+     0.96,
+     -16,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_subtext",
+   "name": "Subtext",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.898,
+   "t1": 8.04,
+   "desc": "His line pops in as a bold caption beside him, then a copper strike-through draws across it and a smaller italic serif line rises underneath with what he actually means.",
+   "use": "Comedy beats, honest confessions, 'what I said vs what I meant', sarcasm and any punchline that lives in the gap between words and meaning.",
+   "needs": [],
+   "params": {
+    "says": "Honestly, I love a tight deadline.",
+    "means": "I haven't started."
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.1,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.18,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.44,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-pop3",
+     0.56,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -19,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_dust-sheet",
+   "name": "Dust Sheet",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.04,
+   "t1": 9.181,
+   "desc": "A white linen dust sheet drops over him and the chair like covered gallery furniture, folds catching the soft side light, then it is whipped off toward the top corner to unveil him.",
+   "use": "Reveals, launches, 'unveiling the new me', before/after and big announcements: any moment that should feel like a premiere.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     0
+    ],
+    [
+     "paper",
+     0.06,
+     -18,
+     0
+    ],
+    [
+     "pv-thump",
+     0.24,
+     -17,
+     0
+    ],
+    [
+     "pv-whip",
+     0.5,
+     -13,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     0.54,
+     -17,
+     0.5
+    ],
+    [
+     "pv-shimmer",
+     0.78,
+     -21,
+     0
+    ],
+    [
+     "pv-chime",
+     0.8,
+     -22,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_bullet-graph",
+   "name": "Bullet Graph",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.181,
+   "t1": 10.322,
+   "desc": "A frosted glass card slides in beside him with a bullet graph: an ink bar fills across three grey performance bands, passes the target tick with a pulse and a copper over-target badge, while two smaller bullets fill beneath.",
+   "use": "Goals, targets, KPIs, sales or growth results: any number that should be judged against a target, not just shown.",
+   "needs": [],
+   "params": {
+    "title": "Bookings vs target",
+    "label": "Q4 \u00b7 Studio",
+    "value": 1240,
+    "target": 1100,
+    "max": 1600,
+    "unit": "bookings"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.06,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-riser",
+     0.2,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.64,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-chime",
+     0.68,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     0.96,
+     -19,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "sc_lighting-diagram",
+   "name": "Lighting Diagram",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r09",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.322,
+   "t1": 11.9333,
+   "desc": "A frosted card draws an overhead lighting plan line by line: the seamless, his chair, the camera, a key softbox and a fill panel, then a copper key beam and a soft fill beam sweep onto him while the real shot brightens as each light lands.",
+   "use": "Behind-the-scenes, photography and filmmaking tutorials, studio setups, or any 'how this shot was lit' moment.",
+   "needs": [],
+   "params": {
+    "title": "Lighting plan",
+    "label": "Set 04 \u00b7 Key + fill"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.06,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.16,
+     -25,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.42,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-glow",
+     0.56,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.74,
+     -20,
+     0.2
+    ],
+    [
+     "pv-shimmer",
+     0.86,
+     -22,
+     0.2
+    ],
+    [
+     "pv-whip",
+     1.42,
+     -19,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "sc_floating-shelf",
+   "name": "Floating Shelf",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.199,
+   "desc": "A walnut floating shelf glides onto the wall beside him, casting a soft shadow, and books, a bone ceramic vase and a little copper sphere drop onto it one by one with a satisfying bounce.",
+   "use": "Interiors, 'things on my shelf', favourite books or products, home and lifestyle content, or a calm decorative opener.",
+   "needs": [],
+   "params": {
+    "books": [
+     "SLOW",
+     "FORM",
+     "LIGHT"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.48,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-pop",
+     0.58,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-pop3",
+     0.68,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -19,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "sc_headline-stack",
+   "name": "Headline Stack",
+   "cat": "text",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.199,
+   "t1": 2.348,
+   "desc": "Big condensed headlines, each justified to the full column width like a newspaper front page, rise in one after another beside him and push the earlier ones up the column, finished with a serif deck line.",
+   "use": "Lists of rules or takeaways, punchy openers, manifestos, 'news' style announcements and quick-fire statements.",
+   "needs": [],
+   "params": {
+    "lines": [
+     "Sit down.",
+     "Slow down.",
+     "Look up.",
+     "Stay a while."
+    ],
+    "deck": "From the studio chair",
+    "dateline": "Morning edition"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.32,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.48,
+     -14,
+     -0.3
+    ],
+    [
+     "paper",
+     0.6,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     0.97,
+     -19,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_pan-scan",
+   "name": "Pan and Scan",
+   "cat": "camera",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.348,
+   "t1": 3.496,
+   "desc": "Graphite letterbox bars slide in to a 2.39:1 scope band and the shot glides sideways like a widescreen film being scanned, with a copper scan window tracking the move on a mini map and a running timecode, then the bars open back up.",
+   "use": "Cinematic beats, film references, 'widescreen moment' reveals, or to add a deliberate camera move to a static talking shot.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "ratio": "1.85 : 1"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0
+    ],
+    [
+     "pv-thump",
+     0.18,
+     -15,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.3,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -23,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -19,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "sc_side-table",
+   "name": "Side Table",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.496,
+   "t1": 4.645,
+   "desc": "A small mid-century walnut side table sketches itself in behind his chair, fills with real walnut tones, then a ceramic cup lands on it and soft steam curls up into the light.",
+   "use": "Coffee, morning routines, slow living, cosy interiors or any calm beat that needs a little lived-in detail.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-typing",
+     0,
+     -24,
+     0.6
+    ],
+    [
+     "pv-glow",
+     0.24,
+     -22,
+     0.6
+    ],
+    [
+     "pv-pop",
+     0.46,
+     -18,
+     0.6
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -22,
+     0.6
+    ],
+    [
+     "pv-shimmer",
+     0.6,
+     -24,
+     0.6
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "sc_plinth",
+   "name": "Plinth",
+   "cat": "decor",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.645,
+   "t1": 5.794,
+   "desc": "A tall white gallery plinth rises out of the floor beside the chair with soft side light and shadow, then a bone arch sculpture lands on top and a little copper sphere drops in and rolls to rest, like a museum piece.",
+   "use": "Showcasing a product or idea as 'a work of art', gallery and design content, premium launches, or a witty 'masterpiece' moment.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "placard": "N\u00ba 05 \u2014 Untitled"
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22,
+     -0.6
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -14,
+     -0.6
+    ],
+    [
+     "pv-pop2",
+     0.5,
+     -18,
+     -0.6
+    ],
+    [
+     "pv-pop",
+     0.66,
+     -18,
+     -0.6
+    ],
+    [
+     "pv-tick",
+     0.76,
+     -23,
+     -0.6
+    ],
+    [
+     "pv-reverse",
+     0.95,
+     -20,
+     -0.6
+    ]
+   ]
+  },
+  {
+   "id": "sc_float-card",
+   "name": "Float Card",
+   "cat": "frame",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.794,
+   "t1": 6.943,
+   "desc": "The entire shot lifts off the studio like a floating card: it shrinks, tilts in 3D with rounded corners, a soft cool shadow and a glass sheen sliding across it, drifts for a beat, then settles back flat and seamless.",
+   "use": "Transitions, 'step back and look at this' moments, showcasing a clip as an object, portfolio and app-preview vibes.",
+   "needs": [
+    "plate"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-glass",
+     0.1,
+     -20,
+     0.2
+    ],
+    [
+     "pv-pad",
+     0.2,
+     -25,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -23,
+     -0.2
+    ],
+    [
+     "pv-thump",
+     0.98,
+     -15,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_ridgeline",
+   "name": "Ridgeline",
+   "cat": "data",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.943,
+   "t1": 8.092,
+   "desc": "A frosted card fills with stacked distribution curves that rise one behind another like layered mountain ridges, inked on paper white, with one ridge in walnut copper and a median marker that lands on it.",
+   "use": "Comparing distributions over days, groups or time: habits, session lengths, sleep, prices, anything with a 'shape' worth seeing.",
+   "needs": [],
+   "params": {
+    "title": "Session length",
+    "label": "Hours \u00b7 by weekday",
+    "highlight": 5
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-glow",
+     0.46,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.66,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     0.97,
+     -19,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "sc_pin-art",
+   "name": "Pin Art",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.092,
+   "t1": 9.24,
+   "desc": "The shot turns into a steel pin-art toy and he pushes up through it: rows of shaded pins rise from the bottom in his and the chair's exact shape, catching a passing light, before they sink back and the video returns.",
+   "use": "Playful reveals, tactile 'impression' moments, toys and design content, or a striking way to reintroduce the speaker.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "pitch": 15
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19,
+     0
+    ],
+    [
+     "pv-riser",
+     0.1,
+     -22,
+     0
+    ],
+    [
+     "pv-typing",
+     0.16,
+     -18,
+     0
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -15,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.6,
+     -22,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -19,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_point-cloud",
+   "name": "Point Cloud",
+   "cat": "person",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.24,
+   "t1": 10.389,
+   "desc": "He and the chair dissolve into thousands of coloured points that lift into 3D and turn slightly like a LiDAR scan, with a scan line and a point counter, before snapping back together into the live shot.",
+   "use": "Tech, AI, 3D and 'digital twin' themes, glitchy transitions, or any moment that should feel scanned and futuristic.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "step": 5
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -19,
+     0
+    ],
+    [
+     "pv-riser",
+     0.04,
+     -22,
+     0
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -21,
+     0
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -23,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.76,
+     -18,
+     0
+    ],
+    [
+     "pv-thump",
+     0.98,
+     -16,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "sc_studio-booking",
+   "name": "Studio Booking",
+   "cat": "ui",
+   "bg": "studio-chair",
+   "reel": "sc_r10",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.389,
+   "t1": 11.9333,
+   "desc": "A frosted booking card slides in beside him, a date is picked from the week strip, a cursor taps a time slot that fills walnut copper, and the confirm button morphs into a booked state with a check that draws itself.",
+   "use": "Calls to action for bookings, appointments, consultations, classes or launches: 'book your session' moments.",
+   "needs": [],
+   "params": {
+    "title": "Book the studio",
+    "place": "Studio Chair \u00b7 Room 2",
+    "day": 3,
+    "slot": 4
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.06,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.34,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.66,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.7,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.98,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-chime",
+     1.06,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1.42,
+     -19,
+     -0.5
+    ]
+   ]
+  }
+ ],
+ "reels": [
+  {
+   "id": "sc_r01",
+   "bg": "studio-chair",
+   "names": [
+    "Glass Vitrine",
+    "Teleprompter",
+    "Waffle Chart",
+    "Paper Roll",
+    "Speech Trail",
+    "Coverage",
+    "Hanging Mobile",
+    "Seat Map",
+    "Bayer Dither",
+    "Hairline Border"
+   ]
+  },
+  {
+   "id": "sc_r02",
+   "bg": "studio-chair",
+   "names": [
+    "Low Poly",
+    "Video Call",
+    "Lollipop Chart",
+    "Morse Code",
+    "Softbox Flash",
+    "Boomerang",
+    "Spec Sheet",
+    "Bento Grid",
+    "Rug Unroll",
+    "Word Ladder"
+   ]
+  },
+  {
+   "id": "sc_r03",
+   "bg": "studio-chair",
+   "names": [
+    "Cross Stitch",
+    "Layers Panel",
+    "Bump Chart",
+    "Picture in Picture",
+    "Arc Lamp",
+    "Zebra Stripes",
+    "Interview Q&A",
+    "Thermostat",
+    "Quadrant",
+    "Mask Morph"
+   ]
+  },
+  {
+   "id": "sc_r04",
+   "bg": "studio-chair",
+   "names": [
+    "Line Relief",
+    "Ruler Guides",
+    "Gantt Bars",
+    "Bird Perch",
+    "Focus Peaking",
+    "Contour Type",
+    "Carousel Slide",
+    "Marching Ants",
+    "Waterfall Chart",
+    "Wall Clock"
+   ]
+  },
+  {
+   "id": "sc_r05",
+   "bg": "studio-chair",
+   "names": [
+    "Spirit Lift",
+    "Light Meter",
+    "Beeswarm",
+    "Gaffer Marks",
+    "Aspect Switch",
+    "Footnote",
+    "Matte Flags",
+    "Posture Check",
+    "Boom Mic",
+    "Zoom Knob"
+   ]
+  },
+  {
+   "id": "sc_r06",
+   "bg": "studio-chair",
+   "names": [
+    "Throne Rise",
+    "Flowchart",
+    "Bar Reveal",
+    "Camera Back",
+    "Plant Grow",
+    "Light Switch",
+    "Diagonal Split",
+    "Org Chart",
+    "Ink Bleed Type",
+    "Paper Shred"
+   ]
+  },
+  {
+   "id": "sc_r07",
+   "bg": "studio-chair",
+   "names": [
+    "Colour Checker",
+    "Radial Bars",
+    "Gallery Print",
+    "Hang Art",
+    "Rotate Reframe",
+    "Call Sheet",
+    "Stepper",
+    "Dumbbell Chart",
+    "Aperture Ring",
+    "Watercolour"
+   ]
+  },
+  {
+   "id": "sc_r08",
+   "bg": "studio-chair",
+   "names": [
+    "Pressure Map",
+    "Stabilise",
+    "Timecode Jog",
+    "Alt Text",
+    "Upload Queue",
+    "Misprint",
+    "Paper Lantern",
+    "Film Gate",
+    "Box Plot",
+    "Drag and Drop"
+   ]
+  },
+  {
+   "id": "sc_r09",
+   "bg": "studio-chair",
+   "names": [
+    "Thirds Snap",
+    "ND Filter",
+    "Mixtape",
+    "Number Line",
+    "Walnut Type",
+    "Chair Wipe",
+    "Subtext",
+    "Dust Sheet",
+    "Bullet Graph",
+    "Lighting Diagram"
+   ]
+  },
+  {
+   "id": "sc_r10",
+   "bg": "studio-chair",
+   "names": [
+    "Floating Shelf",
+    "Headline Stack",
+    "Pan and Scan",
+    "Side Table",
+    "Plinth",
+    "Float Card",
+    "Ridgeline",
+    "Pin Art",
+    "Point Cloud",
+    "Studio Booking"
+   ]
+  }
+ ]
+}
