@@ -1,0 +1,189 @@
+{
+  "bg": "blush-pink",
+  "reels": [
+    {
+      "id": "blush-pink-a",
+      "theme": "beauty captions with a soft luxury finish",
+      "segments": [
+        {
+          "style": "bp-lipstick-mirror",
+          "text": "Plain white captions are killing your *beauty* videos."
+        },
+        {
+          "style": "bp-nail-lacquer",
+          "text": "Nail lacquer. Every word is painted on in *glossy* coats."
+        },
+        {
+          "style": "bp-compact-mirror",
+          "text": "A powder compact that clicks open and *reflects* your face."
+        },
+        {
+          "style": "bp-beauty-label",
+          "text": "Beauty label type, set just like your favourite *serum*."
+        },
+        {
+          "style": "bp-kiss-stamp",
+          "text": "Kiss stamp. The best word gets sealed with a *kiss*."
+        },
+        {
+          "style": "bp-glitter-script",
+          "text": "Glitter script, made for party looks and *sparkle* launches."
+        },
+        {
+          "style": "bp-soft-focus",
+          "text": "Soft focus, for the slow and *dreamy* routine shots."
+        },
+        {
+          "style": "bp-pearl-type",
+          "text": "Pearl type. Every letter is strung from tiny *pearls*."
+        },
+        {
+          "style": "bp-lipstick-circle",
+          "text": "Lipstick circle, so your viewer sees the *takeaway* first."
+        },
+        {
+          "style": "bp-frosted-cut",
+          "text": "Frosted glass, with every single word cut *clean* through."
+        }
+      ]
+    },
+    {
+      "id": "blush-pink-b",
+      "theme": "playful, sweet captions that bounce",
+      "segments": [
+        {
+          "style": "bp-sticker-me",
+          "text": "I turned myself into a *sticker*, and it actually works."
+        },
+        {
+          "style": "bp-sticker-slap",
+          "text": "Sticker slap. Every word lands like *vinyl* on glass."
+        },
+        {
+          "style": "bp-squash-pop",
+          "text": "Squash pop. The words drop in and *bounce* to the beat."
+        },
+        {
+          "style": "bp-jelly-wobble",
+          "text": "Jelly wobble. Gummy letters for the silly, *sweet* stuff."
+        },
+        {
+          "style": "bp-candy-stripe",
+          "text": "Candy stripe letters that unwrap like a little *treat*."
+        },
+        {
+          "style": "bp-bubble-gum",
+          "text": "Bubble gum. The louder I talk, the *bigger* it gets."
+        },
+        {
+          "style": "bp-foil-balloon",
+          "text": "Foil balloons for birthdays, launches and *milestones*."
+        },
+        {
+          "style": "bp-icon-pop",
+          "text": "Emoji pop. Every *caption* gets its own little wink."
+        },
+        {
+          "style": "bp-heart-burst",
+          "text": "Heart burst, for all the things you are *obsessed* with."
+        },
+        {
+          "style": "bp-soap-bubbles",
+          "text": "Soap bubbles. Light and airy, and then they *pop* away."
+        }
+      ]
+    },
+    {
+      "id": "blush-pink-c",
+      "theme": "captions that feel handwritten and personal",
+      "segments": [
+        {
+          "style": "bp-love-letter",
+          "text": "Write your next caption like a *love* letter to your viewers."
+        },
+        {
+          "style": "bp-ink-script",
+          "text": "Ink script. Real calligraphy that writes *itself* on screen."
+        },
+        {
+          "style": "bp-signature",
+          "text": "Signature swash, for the lines you want to *sign* off on."
+        },
+        {
+          "style": "bp-text-bubbles",
+          "text": "Text bubbles turn any storytime into a real *chat*."
+        },
+        {
+          "style": "bp-lock-notif",
+          "text": "Lock screen. Every hot take lands like a *notification*."
+        },
+        {
+          "style": "bp-speech-bubble",
+          "text": "A speech bubble that follows your *mouth* around the frame."
+        },
+        {
+          "style": "bp-washi-tape",
+          "text": "Washi tape, for lists, weekly recaps and *diary* vibes."
+        },
+        {
+          "style": "bp-gift-tag",
+          "text": "Gift tag. Perfect for gift guides and little *thank* yous."
+        },
+        {
+          "style": "bp-embroidered-patch",
+          "text": "Embroidered patch, stitched into your brand *forever*."
+        },
+        {
+          "style": "bp-pearl-wave",
+          "text": "Pearl wave. The whole strand ripples with your *voice*."
+        }
+      ]
+    },
+    {
+      "id": "blush-pink-d",
+      "theme": "fashion-campaign captions for your outfits",
+      "segments": [
+        {
+          "style": "bp-cover-star",
+          "text": "This is how you make every reel look like a *cover*."
+        },
+        {
+          "style": "bp-parfum",
+          "text": "Parfum. Big Didone capitals with a *signature* script."
+        },
+        {
+          "style": "bp-satin-banner",
+          "text": "Satin banner, for launches, new drops and *birthdays*."
+        },
+        {
+          "style": "bp-ribbon-wrap",
+          "text": "A lilac satin ribbon that wraps right *around* you."
+        },
+        {
+          "style": "bp-garment-tag",
+          "text": "Swing tag. Pin the price right onto your *outfit*."
+        },
+        {
+          "style": "bp-rosette-badge",
+          "text": "Rosette badge. Every word gets stamped like a *sale*."
+        },
+        {
+          "style": "bp-orbit-ring",
+          "text": "Halo orbit. Your words circle you like a *crown*."
+        },
+        {
+          "style": "bp-dream-aura",
+          "text": "Dream aura, made for affirmations and *manifesting*."
+        },
+        {
+          "style": "bp-script-swap",
+          "text": "Script swap. Your key word melts into flowing *script*."
+        },
+        {
+          "style": "bp-petal-drift",
+          "text": "Petal drift. Soft words carried in on *rose* petals."
+        }
+      ]
+    }
+  ]
+}

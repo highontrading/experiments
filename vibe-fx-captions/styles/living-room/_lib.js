@@ -148,29 +148,55 @@
     c.drawImage(L.cv, 0, 0);
   };
 
-  // Balanced caption pages: as few pages as the limits allow, split evenly, breaking on sentence ends.
+  // Balanced caption pages: split at sentence ends first, then split long sentences into
+  // evenly sized pages (DP), avoiding page ends on little words like "a", "the", "your".
+  const STOP = new Set(["a", "an", "the", "of", "to", "in", "on", "and", "or", "but", "your", "my", "our", "his", "her", "their", "its", "for", "with", "at", "by", "from", "is", "it", "i", "you", "we", "that", "this", "as", "so", "if", "be", "like"]);
   LR.pages = (words, { chars = 30, max = 8, punct = true } = {}) => {
     if (!words.length) return [];
-    const total = words.reduce((n, w) => n + w.w.length + 1, -1);
-    const n = Math.max(Math.ceil(total / chars), Math.ceil(words.length / max));
-    const target = total / n;
-    const pages = []; let cur = [], len = 0;
-    const flush = () => { if (cur.length) pages.push(cur); cur = []; len = 0; };
-    words.forEach((w, i) => {
-      const add = (cur.length ? 1 : 0) + w.w.length;
-      if (cur.length && (len + add > chars || cur.length >= max || (len + add / 2 > target && pages.length < n - 1))) flush();
-      cur.push(w); len += add;
-      const left = words.length - 1 - i;
-      if (punct && left >= 2 && cur.length >= 2 && (/[.!?:;]$/.test(w.w) || (/,$/.test(w.w) && len > target * 0.75))) flush();
+    const L = w => w.w.length;
+    // 1. sentence chunks
+    const chunks = []; let cur = [];
+    words.forEach((w, i) => { cur.push(w); if (punct && /[.!?:;]["']?$/.test(w.w) && i < words.length - 1) { chunks.push(cur); cur = []; } });
+    if (cur.length) chunks.push(cur);
+    // 2. split each chunk into the fewest balanced pages
+    const out = [];
+    const lenOf = (ws, a, b) => { let n = -1; for (let k = a; k < b; k++) n += ws[k].w.length + 1; return n; };
+    chunks.forEach(ws => {
+      const N = ws.length, tot = lenOf(ws, 0, N);
+      let parts = Math.max(Math.ceil(tot / (chars * 1.08)), Math.ceil(N / max));
+      for (; parts <= N; parts++) {
+        const tgt = tot / parts;
+        // dp[k][i]: best cost to cover first i words with k pages
+        const INF = 1e9, dp = [], from = [];
+        for (let k = 0; k <= parts; k++) { dp.push(new Array(N + 1).fill(INF)); from.push(new Array(N + 1).fill(-1)); }
+        dp[0][0] = 0;
+        for (let k = 1; k <= parts; k++) for (let i = 1; i <= N; i++) for (let j = k - 1; j < i; j++) {
+          if (dp[k - 1][j] >= INF) continue;
+          const len = lenOf(ws, j, i), cnt = i - j;
+          if (len > chars * 1.08 && cnt > 1) continue;
+          if (cnt > max) continue;
+          let cost = (len - tgt) * (len - tgt);
+          const last = ws[i - 1].w.toLowerCase().replace(/[^a-z']/g, "");
+          if (i < N && STOP.has(last)) cost += 60 + tgt * 2;
+          if (i < N && /,$/.test(ws[i - 1].w)) cost -= tgt * 1.5;
+          if (cnt === 1 && N > 1) cost += tgt * 2;
+          const v = dp[k - 1][j] + cost;
+          if (v < dp[k][i]) { dp[k][i] = v; from[k][i] = j; }
+        }
+        if (dp[parts][N] >= INF) continue;
+        const cuts = []; let i = N;
+        for (let k = parts; k > 0; k--) { const j = from[k][i]; cuts.unshift([j, i]); i = j; }
+        cuts.forEach(([j, i2]) => out.push(ws.slice(j, i2)));
+        return;
+      }
+      out.push(ws);
     });
-    flush();
-    // never leave a lonely last word if it fits on the previous page
-    if (pages.length > 1 && pages[pages.length - 1].length === 1) {
-      const a = pages[pages.length - 2], b = pages[pages.length - 1];
-      const l = a.concat(b).reduce((n, w) => n + w.w.length + 1, -1);
-      if (l <= chars * 1.15 && a.length < max + 1) { pages.pop(); pages[pages.length - 1] = a.concat(b); }
+    // 3. glue a lonely final word onto the previous page if it still fits
+    if (out.length > 1 && out[out.length - 1].length === 1) {
+      const a2 = out[out.length - 2], b2 = out[out.length - 1];
+      if (lenOf(a2.concat(b2), 0, a2.length + 1) <= chars * 1.12 && a2.length < max) { out.pop(); out[out.length - 1] = a2.concat(b2); }
     }
-    return pages.map((ws, i) => ({ i, words: ws, t0: ws[0].t0, t1: ws[ws.length - 1].t1 }));
+    return out.map((ws, i) => ({ i, words: ws, t0: ws[0].t0, t1: ws[ws.length - 1].t1 }));
   };
   LR.pageAt = (pages, lt, lead = 0.04) => { let p = pages[0]; for (const q of pages) if (lt >= q.t0 - lead) p = q; return p; };
 

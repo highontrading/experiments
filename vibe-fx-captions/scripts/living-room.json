@@ -1,0 +1,189 @@
+{
+  "bg": "living-room",
+  "reels": [
+    {
+      "id": "living-room-a",
+      "theme": "editorial magazine typography for talking heads",
+      "segments": [
+        {
+          "style": "lr-cover-story",
+          "text": "Your talking head video could be a *magazine* cover."
+        },
+        {
+          "style": "lr-pull-quote",
+          "text": "Pull quote. The one line you want people to *screenshot*."
+        },
+        {
+          "style": "lr-editorial-stack",
+          "text": "Editorial stack. Every line set like a printed *headline*."
+        },
+        {
+          "style": "lr-drop-cap",
+          "text": "Drop cap. Open your story like the first page of a *novel*."
+        },
+        {
+          "style": "lr-interview",
+          "text": "Get asked the same thing a lot? Answer it like an *interview*."
+        },
+        {
+          "style": "lr-amber-italic",
+          "text": "Amber italic. Each spoken word leans into *warm* emphasis."
+        },
+        {
+          "style": "lr-tracking-in",
+          "text": "Small caps that tighten as they land, like a book *jacket*."
+        },
+        {
+          "style": "lr-speech-marks",
+          "text": "Quoting someone? Let the quote marks *chase* your words."
+        },
+        {
+          "style": "lr-mono-room",
+          "text": "Silver print. The room goes monochrome, you stay in *colour*."
+        },
+        {
+          "style": "lr-ink-underline",
+          "text": "And an ink underline that follows your voice along the *line*."
+        }
+      ]
+    },
+    {
+      "id": "living-room-b",
+      "theme": "make a sofa talking head feel like cinema",
+      "segments": [
+        {
+          "style": "lr-behind-word",
+          "text": "One giant word behind your head changes *everything*."
+        },
+        {
+          "style": "lr-cinema-subs",
+          "text": "Cinema subs. Letterbox bars turn your sofa into a *scene*."
+        },
+        {
+          "style": "lr-yellow-subs",
+          "text": "Yellow subtitles, like a film you found at a *festival*."
+        },
+        {
+          "style": "lr-rack-focus",
+          "text": "Rack focus. Each word pulls sharp like a real *lens*."
+        },
+        {
+          "style": "lr-film-strip",
+          "text": "A film strip that glides to every single word you *say*."
+        },
+        {
+          "style": "lr-film-title",
+          "text": "Grainy film titles for your best *throwback* stories."
+        },
+        {
+          "style": "lr-wall-shadow",
+          "text": "Lamp shadow. Words on the wall, your *shadow* across them."
+        },
+        {
+          "style": "lr-closed-captions",
+          "text": "Closed captions with sound tags, for the *deadpan* moments."
+        },
+        {
+          "style": "lr-rim-light",
+          "text": "Rim light. A warm golden glow traces you on every *word*."
+        },
+        {
+          "style": "lr-fade-serif",
+          "text": "And a soft serif, for the lines that should feel *gentle*."
+        }
+      ]
+    },
+    {
+      "id": "living-room-c",
+      "theme": "cosy captions that light up the room",
+      "segments": [
+        {
+          "style": "lr-gallery-wall",
+          "text": "Look closely. My words are hanging in the frames *behind* me."
+        },
+        {
+          "style": "lr-lamp-glow",
+          "text": "Lamp glow. Every word switches on like a warm *bulb*."
+        },
+        {
+          "style": "lr-lamp-trail",
+          "text": "Watch each word fly straight out of that orange *lamp*."
+        },
+        {
+          "style": "lr-silhouette-glow",
+          "text": "Light pool. Dark ink words standing in warm *lamplight*."
+        },
+        {
+          "style": "lr-hanging-frame",
+          "text": "A little framed motto that swings gently on its *nail*."
+        },
+        {
+          "style": "lr-letter-board",
+          "text": "Letter board captions, pressed in one letter at a *time*."
+        },
+        {
+          "style": "lr-cross-stitch",
+          "text": "Cross stitch, for the advice that belongs on your *wall*."
+        },
+        {
+          "style": "lr-steam-rise",
+          "text": "Slow thoughts rising like steam off your morning *coffee*."
+        },
+        {
+          "style": "lr-now-playing",
+          "text": "Now playing. Your sentence becomes the *track* title."
+        },
+        {
+          "style": "lr-podcast-wave",
+          "text": "And a podcast lower third that breathes with your *voice*."
+        }
+      ]
+    },
+    {
+      "id": "living-room-d",
+      "theme": "handmade paper and ink captions",
+      "segments": [
+        {
+          "style": "lr-depth-weave",
+          "text": "What if your captions could weave right *through* you?"
+        },
+        {
+          "style": "lr-typewriter",
+          "text": "Typewriter. Every letter struck onto a little index *card*."
+        },
+        {
+          "style": "lr-notebook",
+          "text": "Notebook. Your words written in blue pen as you *speak*."
+        },
+        {
+          "style": "lr-margin-notes",
+          "text": "Margin notes. Scribble a side comment and point at *me*."
+        },
+        {
+          "style": "lr-polaroid",
+          "text": "A polaroid of the moment that develops while you *talk*."
+        },
+        {
+          "style": "lr-novel-page",
+          "text": "Novel page, for stories that deserve to read like a *book*."
+        },
+        {
+          "style": "lr-letterpress",
+          "text": "Letterpress. Each word stamped deep into cotton *paper*."
+        },
+        {
+          "style": "lr-gold-foil",
+          "text": "Gold foil on green cloth, for your most *premium* moments."
+        },
+        {
+          "style": "lr-book-stack",
+          "text": "Every word you say lands on a growing stack of *books*."
+        },
+        {
+          "style": "lr-voice-weight",
+          "text": "Voice weight. Say it louder and the letters get *bolder*."
+        }
+      ]
+    }
+  ]
+}
