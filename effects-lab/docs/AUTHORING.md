@@ -93,6 +93,16 @@ FX.def("<id>", {
 - **Only touch your own files** (`effects/<id>.js`). Never edit `engine/`, `theme.css`, `reels.json` or other effects. If you
   truly need an engine feature, work around it inside your effect (you have full DOM and canvas).
 
+## End card (`engine/outro.js`)
+
+Every reel closes on a ~3 s end card after the last effect (the reel runs 15 s of effects, then the card: about 18 s in all).
+The reel's last frame blurs back, the headline "Want all N in your DMs?" rises in, the keyword `VIBE` types into a glass
+comment box and posts, the comment gets a heart, a "VIBE FX sent you a message" DM arrives and a "Follow for Vol. NN" pill lands.
+The narrator says "Comment vibe, and I'll send you all N effects." The card's length follows that line (at least 3 s).
+To change the keyword, edit `KEY` in `engine/build.py`, and the spoken line in `outro()` beside it. Cards stay inside
+x 84–920 and above y 1520, clear of Instagram's right-hand buttons and caption.
+`python3 engine/build.py rNN --outro` redraws only the card and re-encodes; the 15 s of effect frames are kept.
+
 ## Sound kit (`assets/sfx/<name>.wav`)
 Every visual entrance gets a sound. Keep levels between −10 dB (big hits) and −26 dB (ticks), and avoid stacking whooshes.
 The engine adds the narration, a ducked music bed and a soft tick on every effect change.

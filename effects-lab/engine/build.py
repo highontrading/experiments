@@ -7,10 +7,12 @@
   python3 engine/build.py r03 --sheet             whole reel, every 3rd frame -> build/r03/sheet_*.jpg (one per 2 s)
   python3 engine/build.py r03 --skip-render       redo sound + encode from existing frames
   python3 engine/build.py r03 --timeline          print the effect windows (t0..t1, frames)
+  python3 engine/build.py r03 --outro             re-render only the end card, then sound + encode (keeps the 15 s of frames)
   options: --workers N (default 2)
 
 Narration: one ElevenLabs TTS clip per effect name (voice "Brian"), cached in build/tts/<id>.mp3, placed on an even
 rhythm. Effect i runs from t0 = onset_i - 0.05 s to the next effect's t0 (the last one to the end, T = 15 s).
+After the effects an end card (engine/outro.js, ~3 s) asks viewers to comment KEY to get the pack in their DMs.
 """
 import argparse
 import base64
@@ -34,6 +36,9 @@ FPS = 30
 VOICE = "nPczCjzI2devNBz1zQrb"   # Brian: deep, resonant
 LEAD = 0.10                      # first onset
 TAILPAD = 0.55                   # last onset leaves at least this much + clip length before T
+KEY = "VIBE"                     # end card: the word viewers comment to get the pack in their DMs
+OUTRO_VO = 0.15                  # narrator starts this long into the end card
+WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen"]
 
 
 def sh(cmd, quiet=True):
@@ -128,6 +133,22 @@ def write_page(reel, R, items):
     return f"build/{reel['id']}/page.html"
 
 
+def outro(reel, items):
+    """end card page + its narrator line; returns (page, duration, vo_path)"""
+    n = len(items)
+    vo = tts(f"outro-{n}", f"Comment vibe, and I'll send you all {WORDS[n]} effects")
+    dur = max(3.0, math.ceil((OUTRO_VO + len(decode(vo)) / SR + 0.4) * FPS) / FPS)
+    vol = reel["id"][1:]
+    cfg = {"fps": FPS, "T": dur, "vol": vol, "n": n, "next": f"{int(vol) + 1:02d}", "key": KEY,
+           "bg": f"/build/{reel['id']}/frames/{int(T * FPS):05d}.jpg"}
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/engine/theme.css"></head><body>
+<script>window.CFG = {json.dumps(cfg)};</script>
+<script src="/engine/outro.js"></script>
+</body></html>"""
+    open(os.path.join(B, reel["id"], "outro.html"), "w").write(html)
+    return f"build/{reel['id']}/outro.html", dur, vo
+
+
 def render(page, out, spec, workers):
     os.makedirs(out, exist_ok=True)
     r = subprocess.run(["node", os.path.join(ROOT, "engine", "render.js"), page, out, spec, str(workers)], cwd=ROOT,
@@ -184,8 +205,9 @@ def place(buf, s, at, db=0.0, pan=0.0):
     buf[i:i + n, 1] += s[:n, 1] * g * r
 
 
-def sound(reel, items, meta, out_wav):
-    N = int(T * SR) + SR // 2
+def sound(reel, items, meta, out_wav, odur=0.0, ovo=None):
+    TT = T + odur
+    N = int(TT * SR) + SR // 2
     vo, fxb = np.zeros((N, 2), np.float32), np.zeros((N, 2), np.float32)
     for it in items:
         place(vo, decode(tts(it["id"], it["name"])), it["onset"], 0)
@@ -193,6 +215,13 @@ def sound(reel, items, meta, out_wav):
         for c in m.get("sfx", []):
             place(fxb, kit(c[0]), it["t0"] + c[1], c[2] if len(c) > 2 else -16, c[3] if len(c) > 3 else 0)
         place(fxb, kit("pv-tick"), it["t0"], -27, 0)         # house tick on every change (HUD)
+    if ovo:   # end card: voice + its cues (times match engine/outro.js)
+        o = T
+        place(vo, decode(ovo), o + OUTRO_VO, 0)
+        for name, at, db in [("pv-whoosh", -0.04, -15), ("pv-glass", 0.55, -21),
+                             ("pv-tick2", 0.95, -19), ("pv-tick2", 1.05, -20), ("pv-tick2", 1.15, -19), ("pv-tick2", 1.25, -20),
+                             ("pv-send", 1.5, -15), ("heart-pop", 1.86, -17), ("notification", 2.02, -17), ("pv-pop", 2.28, -22)]:
+            place(fxb, kit(name), o + at, db)
     # music bed, ducked under the voice
     mu = decode(os.path.join(ROOT, "assets", "music", "bed.mp3"))[:N]
     mus = np.zeros((N, 2), np.float32)
@@ -203,10 +232,11 @@ def sound(reel, items, meta, out_wav):
     duck = 1 - 0.45 * np.clip(env / 0.05, 0, 1)
     fade = np.ones(N, np.float32)
     fo = int(0.6 * SR)
-    fade[int(T * SR) - fo:int(T * SR)] = np.linspace(1, 0, fo)
-    fade[int(T * SR):] = 0
+    fo = int((0.9 if odur else 0.6) * SR)
+    fade[int(TT * SR) - fo:int(TT * SR)] = np.linspace(1, 0, fo)
+    fade[int(TT * SR):] = 0
     mix = vo * 1.0 + fxb * 0.85 + mus * (10 ** (-17 / 20)) * duck[:, None] * fade[:, None]
-    mix = mix[:int(T * SR)]
+    mix = mix[:int(TT * SR)]
     tmp = out_wav + ".raw.wav"
     import wave
     pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
@@ -226,6 +256,7 @@ def main():
     ap.add_argument("--sheet", action="store_true")
     ap.add_argument("--skip-render", action="store_true")
     ap.add_argument("--timeline", action="store_true")
+    ap.add_argument("--outro", action="store_true")
     ap.add_argument("--workers", type=int, default=2)
     a = ap.parse_args()
     R = reels()
@@ -259,18 +290,33 @@ def main():
                               labels=[f"{t:.2f}s f{f}" for t, f in zip(ts, fr)]))
         return
     frames = os.path.join(d, "frames")
-    if not a.skip_render:
+    if not a.skip_render and not a.outro:
         shutil.rmtree(frames, ignore_errors=True)
         render(page, frames, "all", a.workers)
+    # end card, drawn after the reel's last frame exists (it starts from that frame)
+    opage, odur, ovo = outro(reel, items)
+    oframes = os.path.join(d, "outro")
+    if not a.skip_render or not os.path.isdir(oframes):
+        shutil.rmtree(oframes, ignore_errors=True)
+        render(opage, oframes, "all", a.workers)
+    # one numbered sequence for the encoder: reel frames, then end-card frames
+    seq = os.path.join(d, "seq")
+    shutil.rmtree(seq, ignore_errors=True)
+    os.makedirs(seq)
+    main_f = sorted(glob.glob(os.path.join(frames, "*.jpg")))[:int(T * FPS)]
+    out_f = sorted(glob.glob(os.path.join(oframes, "*.jpg")))[:round(odur * FPS)]
+    for k, f in enumerate(main_f + out_f):
+        os.symlink(f, os.path.join(seq, f"{k + 1:05d}.jpg"))
     meta = json.load(open(os.path.join(d, "meta.json"))) if os.path.exists(os.path.join(d, "meta.json")) else {}
     wav = os.path.join(d, "mix.wav")
-    sound(reel, items, meta, wav)
+    sound(reel, items, meta, wav, odur, ovo)
     os.makedirs(os.path.join(ROOT, "out", "reels"), exist_ok=True)
     mp4 = os.path.join(ROOT, "out", "reels", f"{reel['id']}.mp4")
-    sh(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(frames, "%05d.jpg"), "-i", wav,
+    sh(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.jpg"), "-i", wav,
         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "16M", "-bufsize", "32M", "-pix_fmt", "yuv420p", "-profile:v", "high",
         "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", mp4])
-    if a.sheet or True:
+    sheet(out_f[::3], os.path.join(d, "sheet_outro.jpg"), labels=[f"+{k * 3 / FPS:.2f}s" for k in range(len(out_f[::3]))])
+    if not a.outro:
         files = sorted(glob.glob(os.path.join(frames, "*.jpg")))[::3]
         for k in range(0, len(files), 30):
             sheet(files[k:k + 30], os.path.join(d, f"sheet_{k // 30:02d}.jpg"),
