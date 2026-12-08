@@ -23,8 +23,8 @@ def finish(rid):
     full = f"{OUT}/reels/{rid}.mp4"
     run("ffmpeg", "-v", "error", "-y", "-i", v, "-i", a, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "19",
         "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", full)
-    run("ffmpeg", "-v", "error", "-y", "-i", full, "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "26",
-        "-maxrate", "1.6M", "-bufsize", "3.2M", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", f"{SITE}/reels/{rid}.mp4")
+    run("ffmpeg", "-v", "error", "-y", "-i", full, "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-b:v", "520k",
+        "-maxrate", "750k", "-bufsize", "1.5M", "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", f"{SITE}/reels/{rid}.mp4")  # artifact cap: 256 MiB total
     for k, s in enumerate(reel["segments"]):
         t0, t1 = s["t0"], s["t1"]
         run("ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.3f}", "-i", full, "-t", f"{t1 - t0:.3f}", "-vf", "scale=540:960:flags=lanczos",
