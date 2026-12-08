@@ -32,14 +32,11 @@ VFX.style({
       g.globalAlpha = 1;
     }
     g.globalCompositeOperation = "destination-in"; g.drawImage(S.matte, 0, 0);
-    c.save(); c.globalAlpha = on; c.drawImage(L.cv, 0, 0); c.restore();
-    // keep the head readable: put the real head back on top, faded in from the neck
+    // keep the real head: erase the fill above the neck with a soft edge
     const hy = S.head.y1 + 10;
-    const H2 = U.layer("rr-silhead"), h = H2.c;
-    h.drawImage(S.personCanvas, 0, 0);
-    h.globalCompositeOperation = "destination-in";
-    const gr = h.createLinearGradient(0, hy - 30, 0, hy + 20); gr.addColorStop(0, "#000"); gr.addColorStop(1, "rgba(0,0,0,0)");
-    h.fillStyle = gr; h.fillRect(0, 0, S.W, S.H);
-    c.drawImage(H2.cv, 0, 0);
+    g.globalCompositeOperation = "destination-out";
+    const gr = g.createLinearGradient(0, hy - 30, 0, hy + 20); gr.addColorStop(0, "#000"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, S.W, hy + 20);
+    c.save(); c.globalAlpha = on; c.drawImage(L.cv, 0, 0); c.restore();
   },
 });

@@ -1,0 +1,189 @@
+{
+  "bg": "rouge-red",
+  "reels": [
+    {
+      "id": "rouge-red-a",
+      "theme": "bold captions that stop the scroll",
+      "segments": [
+        {
+          "style": "rr-window-type",
+          "text": "Nobody reads *boring* captions. So stop writing them."
+        },
+        {
+          "style": "rr-inverse-bars",
+          "text": "Inverse bars. The word you say flips to *solid* red."
+        },
+        {
+          "style": "rr-knockout-bar",
+          "text": "Knockout bar. Your words cut straight *through* the slab."
+        },
+        {
+          "style": "rr-block-stack",
+          "text": "Block stack gives every single word its own *weight*."
+        },
+        {
+          "style": "rr-flip-tiles",
+          "text": "Flip tiles turn over the moment each word is *spoken*."
+        },
+        {
+          "style": "rr-jump-box",
+          "text": "The jump box follows your voice from word to *word*."
+        },
+        {
+          "style": "rr-karaoke-fill",
+          "text": "Karaoke fill. Gold pours in exactly as you *talk*."
+        },
+        {
+          "style": "rr-impact-shake",
+          "text": "Drop a stat like *ninety* percent and shake the frame."
+        },
+        {
+          "style": "rr-front-page",
+          "text": "Front page style for your hottest *breaking* takes."
+        },
+        {
+          "style": "rr-strike-replace",
+          "text": "Strike out the old *idea* and replace it on the beat."
+        }
+      ]
+    },
+    {
+      "id": "rouge-red-b",
+      "theme": "turn your reel into a film",
+      "segments": [
+        {
+          "style": "rr-noir-grade",
+          "text": "Your reel deserves to look like a *movie*. Watch this."
+        },
+        {
+          "style": "rr-cinema-title",
+          "text": "Cinema title. Letterbox bars and a slow *opening* line."
+        },
+        {
+          "style": "rr-opening-credits",
+          "text": "Opening credits for the moment you *introduce* yourself."
+        },
+        {
+          "style": "rr-clapper-slate",
+          "text": "The clapper slate snaps shut on every new *take*."
+        },
+        {
+          "style": "rr-marquee",
+          "text": "Cinema marquee puts your words up in *lights*."
+        },
+        {
+          "style": "rr-rack-focus",
+          "text": "Rack focus pulls the room soft and your words *sharp*."
+        },
+        {
+          "style": "rr-shutter",
+          "text": "Shutter split reveals each word like a *premiere*."
+        },
+        {
+          "style": "rr-zoom-through",
+          "text": "Zoom through. Every word flies straight *past* the lens."
+        },
+        {
+          "style": "rr-waveform",
+          "text": "The waveform rule proves a real voice is *speaking*."
+        },
+        {
+          "style": "rr-spotlight",
+          "text": "And the spotlight finds every word you *say*."
+        }
+      ]
+    },
+    {
+      "id": "rouge-red-c",
+      "theme": "luxury typography for fashion and brands",
+      "segments": [
+        {
+          "style": "rr-giant-behind",
+          "text": "Want your brand to feel *expensive*? Start with the type."
+        },
+        {
+          "style": "rr-champagne-foil",
+          "text": "Champagne foil. Gold capitals with a *glint* on every word."
+        },
+        {
+          "style": "rr-black-lacquer",
+          "text": "Black lacquer letters, glossy like *patent* leather."
+        },
+        {
+          "style": "rr-red-carpet",
+          "text": "Red carpet mode. A camera *flash* on every single word."
+        },
+        {
+          "style": "rr-step-repeat",
+          "text": "Step and repeat turns your wall into a *press* backdrop."
+        },
+        {
+          "style": "rr-mask-rise",
+          "text": "Mask rise is quiet, slow, and very *luxurious*."
+        },
+        {
+          "style": "rr-poster-stack",
+          "text": "Poster stack sets your line like a *campaign* poster."
+        },
+        {
+          "style": "rr-headline-deck",
+          "text": "Headline deck lets one *idea* dominate the sentence."
+        },
+        {
+          "style": "rr-stencil-spray",
+          "text": "Stencil spray prints the words right onto your *shirt*."
+        },
+        {
+          "style": "rr-difference",
+          "text": "Difference type inverts every *colour* underneath it."
+        }
+      ]
+    },
+    {
+      "id": "rouge-red-d",
+      "theme": "putting yourself inside the typography",
+      "segments": [
+        {
+          "style": "rr-silhouette-fill",
+          "text": "What if your *body* was made of the words you say?"
+        },
+        {
+          "style": "rr-chest-wipe",
+          "text": "Chest wipe. The band runs *behind* you, not over you."
+        },
+        {
+          "style": "rr-paper-cutout",
+          "text": "Paper cutout turns the studio into a magazine *page*."
+        },
+        {
+          "style": "rr-eyeline-crawl",
+          "text": "Eye line crawl slides your words *behind* your head."
+        },
+        {
+          "style": "rr-orbit-ring",
+          "text": "Orbit ring wraps the whole sentence right *around* you."
+        },
+        {
+          "style": "rr-impact-slam",
+          "text": "Need a hook? Slam it in *one* word at a time."
+        },
+        {
+          "style": "rr-split-lock",
+          "text": "Split lock snaps each word together on a red *seam*."
+        },
+        {
+          "style": "rr-word-reel",
+          "text": "Word reel rolls your tips up like a *slot* machine."
+        },
+        {
+          "style": "rr-diagonal",
+          "text": "Diagonal cascade walks the viewer *forward*, step by step."
+        },
+        {
+          "style": "rr-volume-weight",
+          "text": "Volume weight gets *bolder* the louder you speak."
+        }
+      ]
+    }
+  ]
+}

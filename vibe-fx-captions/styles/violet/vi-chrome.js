@@ -9,7 +9,7 @@ VFX.style({
     const { pg } = VI.page(S, { max: 3, chars: 14 });
     if (!pg) return;
     const F = s => U.font(s, "Unbounded", 900);
-    const b = VI.block(c, pg.words, { font: F, size: 118, maxW: 900, maxLines: 2, lh: 1.08, cy: 1240, upper: true });
+    const b = VI.block(c, pg.words, { font: F, size: 118, maxW: 900, maxLines: 2, lh: 1.08, cy: VI.capY(S, 1240), upper: true });
     const out = 1 - S.outP, sz = b.size;
     const L = U.layer("vi-chrome");
     const lc = L.c; lc.font = F(sz); lc.textBaseline = "alphabetic";

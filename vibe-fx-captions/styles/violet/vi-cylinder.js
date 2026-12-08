@@ -9,9 +9,9 @@ VFX.style({
     const { pg } = VI.page(S, { max: 5, chars: 24 });
     if (!pg) return;
     const out = 1 - S.outP, inK = U.outCubic(U.inv(0, 0.4, S.lt));
-    const size = 64, F = U.font(size, "Syncopate", 700);
+    const size = 76, F = U.font(size, "Syncopate", 700);
     c.font = F;
-    const R = 360, cy = 1215, tilt = 46, track = size * 0.12, wordGap = size * 0.9;
+    const R = 400, cy = VI.capY(S, 1225), tilt = 50, track = size * 0.12, wordGap = size * 0.9;
     // place characters along the circumference (arc length = width)
     const chars = []; let s = 0;
     pg.words.forEach((w, wi) => {

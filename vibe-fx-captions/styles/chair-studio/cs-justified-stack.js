@@ -8,11 +8,11 @@ VFX.style({
   render(c, S) {
     const pg = CS.page(S, 6, 26); if (!pg) return;
     const ex = CS.exit(S), edge = CS.edge(S), x0 = 80, top = 400;
-    const bw = Math.min(520, edge(top, top + 600) - 46 - x0);
+    const bw = Math.min(560, edge(top, top + 230) - 46 - x0);
     // group into lines of >= 7 letters
     const groups = []; let cur = [];
     pg.words.forEach((w, i) => { cur.push(w); const len = cur.map(q => q.w).join(" ").length; if (len >= 7 || i === pg.words.length - 1) { groups.push(cur); cur = []; } });
-    let y = top; c.textBaseline = "alphabetic"; c.textAlign = "left";
+    let y = top, yShown = top; c.textBaseline = "alphabetic"; c.textAlign = "left";
     groups.forEach((g, gi) => {
       const wt = gi % 2 ? 200 : 800, txt = g.map(q => q.w.toUpperCase()).join(" ");
       c.letterSpacing = (gi % 2 ? 2 : -2) + "px";
@@ -36,11 +36,11 @@ VFX.style({
         }
         x += ww;
       });
-      y += size * 0.11 + 6;
+      y += size * 0.11 + 6; if (CS.seen(g[0], S, 0.08)) yShown = y;
     });
     c.letterSpacing = "0px";
     // hairline measure under the block
     const a = U.smooth(pg.t0, pg.t0 + 0.4, S.lt) * ex;
-    CS.hair(c, x0, y + 14, x0 + bw * a, y + 14, 2, CS.ink, 0.8);
+    CS.hair(c, x0, yShown + 14, x0 + bw * a, yShown + 14, 2, CS.ink, 0.8);
   },
 });

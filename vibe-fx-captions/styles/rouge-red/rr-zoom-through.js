@@ -11,6 +11,7 @@ VFX.style({
     const fontFn = s => U.font(s, "Bebas Neue", 400);
     const cy = 1250;
     c.textAlign = "center"; c.textBaseline = "middle";
+    RR.scrim(c, S.W / 2, cy, 620, 200, 0.38 * a * U.smooth(0.1, 0.4, lt));
     const draw = (w, sc, al, blur) => {
       const tx = w.w.toUpperCase();
       const size = U.fit(c, tx, 820, 300, fontFn, 90);

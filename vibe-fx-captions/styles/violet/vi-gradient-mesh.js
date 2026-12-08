@@ -9,7 +9,7 @@ VFX.style({
     const { pg } = VI.page(S, { max: 3, chars: 14 });
     if (!pg) return;
     const F = s => U.font(s, "Sora", 800);
-    const b = VI.block(c, pg.words.map(w => ({ ...w, w: w.w.toLowerCase() })), { font: F, size: 150, maxW: 920, maxLines: 2, lh: 0.95, cy: 1215, gap: 0.24 });
+    const b = VI.block(c, pg.words.map(w => ({ ...w, w: w.w.toLowerCase() })), { font: F, size: 150, maxW: 920, maxLines: 2, lh: 0.95, cy: VI.capY(S, 1215), gap: 0.24 });
     const sz = b.size, out = 1 - S.outP;
     const T = U.layer("vi-mesh-t"); const tc = T.c; tc.font = F(sz); tc.textBaseline = "alphabetic"; tc.letterSpacing = (-0.03 * sz) + "px";
     VI.allWords(b).forEach(w => {

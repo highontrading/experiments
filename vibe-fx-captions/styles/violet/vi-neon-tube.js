@@ -9,7 +9,7 @@ VFX.style({
     const { pg } = VI.page(S, { max: 4, chars: 20 });
     if (!pg) return;
     const F = s => U.font(s, "Comfortaa", 700);
-    const b = VI.block(c, pg.words, { font: F, size: 150, maxW: 920, maxLines: 2, lh: 1.1, cy: 1235 });
+    const b = VI.block(c, pg.words, { font: F, size: 150, maxW: 920, maxLines: 2, lh: 1.1, cy: VI.capY(S, 1235) });
     const out = 1 - S.outP;
     // flicker state of a word: 0..1
     const lit = (w) => {

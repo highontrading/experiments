@@ -20,7 +20,7 @@ VFX.style({
       return cv;
     });
     const pat = c.createPattern(stripe, "repeat");
-    pat.setTransform(new DOMMatrix().translate((S.t * 60) % 64, 0).scale(1.4, 1.4));
+    pat.setTransform(new DOMMatrix().translate((S.t * 60) % 64, 0).scale(2.0, 2.0));
     c.font = F(size); c.textBaseline = "alphabetic"; c.lineJoin = "round";
     for (const w of L.items) {
       const dt = lt - w.t0 + 0.05; if (dt <= 0) continue;

@@ -9,7 +9,7 @@ VFX.style({
     const { pg } = VI.page(S, { max: 3, chars: 15 });
     if (!pg) return;
     const F = s => U.font(s, "Michroma", 400);
-    const b = VI.block(c, pg.words, { font: F, size: 76, maxW: 900, maxLines: 2, lh: 1.45, cy: 1235, upper: true, track: 0.06, gap: 0.55 });
+    const b = VI.block(c, pg.words, { font: F, size: 76, maxW: 900, maxLines: 2, lh: 1.45, cy: VI.capY(S, 1235), upper: true, track: 0.06, gap: 0.55 });
     const sz = b.size, out = 1 - S.outP, sp = sz * 0.06;
     c.save(); c.globalAlpha = out; c.textBaseline = "alphabetic"; c.textAlign = "center";
     // dark soft band for legibility

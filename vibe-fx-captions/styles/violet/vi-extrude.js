@@ -9,7 +9,7 @@ VFX.style({
     const { pg } = VI.page(S, { max: 3, chars: 13 });
     if (!pg) return;
     const F = s => U.font(s, "Rubik Mono One", 400);
-    const b = VI.block(c, pg.words, { font: F, size: 104, maxW: 860, maxLines: 2, lh: 1.25, cy: 1210, upper: true });
+    const b = VI.block(c, pg.words, { font: F, size: 104, maxW: 860, maxLines: 2, lh: 1.25, cy: VI.capY(S, 1210), upper: true });
     const sz = b.size, out = 1 - S.outP;
     // vanishing point drifts slowly
     const vpx = 540 + Math.sin(S.t * 0.6) * 420, vpy = 760 + Math.cos(S.t * 0.45) * 140;

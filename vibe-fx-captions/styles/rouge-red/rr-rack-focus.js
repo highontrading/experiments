@@ -10,7 +10,11 @@ VFX.style({
     // background goes soft
     const fb = U.smooth(0.0, 0.6, lt) * (1 - U.smooth(S.dur - 0.3, S.dur, lt));
     if (fb > 0.02) {
-      c.save(); c.filter = `blur(${(fb * 9).toFixed(1)}px) brightness(${(1 - fb * 0.22).toFixed(3)})`; c.drawImage(S.footage, 0, 0); c.restore();
+      // blur at half resolution (cheaper), then scale back up
+      const L = U.layer("rr-rack", 540, 960);
+      L.c.filter = `blur(${(fb * 4.5).toFixed(1)}px) brightness(${(1 - fb * 0.22).toFixed(3)})`;
+      L.c.drawImage(S.footage, -12, -12, 564, 984);
+      c.save(); c.imageSmoothingQuality = "high"; c.drawImage(L.cv, 0, 0, S.W, S.H); c.restore();
     }
     const pages = U.pages(S.words, { max: 5, chars: 24 });
     const pg = U.pageAt(pages, lt); if (!pg) return;
@@ -20,6 +24,7 @@ VFX.style({
     const cap = RR.cap(c), lh = fit.size * 1.08;
     const yTop = 1280 - (fit.lines.length - 1) * lh / 2 + cap / 2;
     c.textBaseline = "alphabetic";
+    RR.scrimLines(c, S, fit.lines, S.W / 2, yTop, lh, cap, 0.4, S.words[0].t0);
     fit.lines.forEach((ln, li) => {
       const x0 = S.W / 2 - ln.width / 2, y = yTop + li * lh;
       ln.words.forEach(w => {

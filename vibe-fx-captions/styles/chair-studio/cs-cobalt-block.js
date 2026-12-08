@@ -8,8 +8,13 @@ VFX.style({
   render(c, S) {
     const pages = CS.pages(S, 4, 18), pg = U.pageAt(pages, S.lt); if (!pg) return;
     const ex = CS.exit(S), edge = CS.edge(S);
-    const bx = 70, by = 420, size = 70, lh = size * 1.1, pad = 40;
+    const bx = 70, by = 420, pad = 40;
     const bw = Math.min(560, edge(by, by + 420) - 40 - bx);
+    // size so that the longest single word still fits inside the block
+    let size = 72; c.font = U.font(100, "Inter", 700);
+    const longest = Math.max(...S.words.map(w => c.measureText(w.w).width)) / 100;
+    size = Math.max(40, Math.min(size, (bw - pad * 2) / longest));
+    const lh = size * 1.1;
     const font = w => U.font(size, "Inter", w.emph ? 700 : 500);
     // block height fits the longest page
     let maxLines = 1; pages.forEach(p => { c.font = font({}); maxLines = Math.max(maxLines, U.lines(c, p.words, bw - pad * 2, size * 0.26, font).length); });

@@ -144,5 +144,16 @@
     return out;
   };
 
+  // inner bevel rim on a text layer. T: layer {cv,c} to shade (already has content), shape: canvas of the glyph mask.
+  // shades the part of the shape NOT covered by the shape shifted by (dx,dy): i.e. the rim on the opposite side.
+  CS.rim = (T, shape, dx, dy, color, alpha = 0.6, blur = 1.5) => {
+    const E = U.layer("cs-rim", shape.width, shape.height);
+    E.c.fillStyle = color; E.c.fillRect(0, 0, E.cv.width, E.cv.height);
+    E.c.globalCompositeOperation = "destination-out"; E.c.drawImage(shape, dx, dy);
+    T.c.save(); T.c.globalCompositeOperation = "source-atop"; T.c.globalAlpha = alpha;
+    if (blur) T.c.filter = `blur(${blur}px)`;
+    T.c.drawImage(E.cv, 0, 0); T.c.restore();
+  };
+
   window.CS = CS;
 })();

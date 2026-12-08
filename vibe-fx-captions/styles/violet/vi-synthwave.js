@@ -40,7 +40,7 @@ VFX.style({
     const { pg } = VI.page(S, { max: 3, chars: 16 });
     if (!pg) return;
     const F = s => U.font(s, "Audiowide", 400);
-    const b = VI.block(c, pg.words, { font: F, size: 120, maxW: 860, maxLines: 2, lh: 1.05, cy: 1290, upper: true });
+    const b = VI.block(c, pg.words, { font: F, size: 120, maxW: 860, maxLines: 2, lh: 1.05, cy: VI.capY(S, 1290), upper: true });
     const sz = b.size;
     c.save(); c.globalAlpha = out; c.font = F(sz); c.textBaseline = "alphabetic";
     VI.allWords(b).forEach(w => {

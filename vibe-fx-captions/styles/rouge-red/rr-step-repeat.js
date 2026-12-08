@@ -32,7 +32,7 @@ VFX.style({
     const pg = U.pageAt(pages, lt); if (!pg) return;
     const fontFn = s => U.font(s, "Cinzel", 800);
     c.letterSpacing = "4px";
-    const fit = RR.fitLines(c, RR.up(pg.words), 820, 2, 74, fontFn, 40, 0.4);
+    const fit = RR.fitLines(c, RR.up(pg.words), 860, 2, 92, fontFn, 40, 0.4);
     c.font = fontFn(fit.size);
     const cap = RR.cap(c), lh = cap * 1.9;
     const nL = fit.lines.length, ph = nL * lh + 40, pw = Math.max(...fit.lines.map(l => l.width)) + 100;

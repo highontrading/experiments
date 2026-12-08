@@ -10,7 +10,7 @@ VFX.style({
     const out = 1 - S.outP, inK = U.outCubic(U.inv(0, 0.35, S.lt));
     let pos = -1;
     ws.forEach(w => { pos += U.outBack(U.inv(w.t0 - 0.08, w.t0 + 0.24, S.lt), 1.3); });
-    const cy = 1230, R = 300, step = 0.42;        // radians per word
+    const cy = VI.capY(S, 1230), R = 300, step = 0.42;        // radians per word
     const F = s => U.font(s, "Space Grotesk", 700);
     c.save(); c.globalAlpha = out * inK;
     // selection band

@@ -9,7 +9,7 @@ VFX.style({
     const { pg } = VI.page(S, { max: 4, chars: 18 });
     if (!pg) return;
     const F = s => U.font(s, "Syne", 800);
-    const b = VI.block(c, pg.words, { font: F, size: 124, maxW: 900, maxLines: 2, lh: 1.0, cy: 1230, upper: true });
+    const b = VI.block(c, pg.words, { font: F, size: 124, maxW: 900, maxLines: 2, lh: 1.0, cy: VI.capY(S, 1230), upper: true });
     const out = 1 - S.outP, sz = b.size;
     const bandY = Math.floor(b.top - 60), bandH = Math.ceil(b.bottom - b.top + 120);
     const ws = VI.allWords(b).filter(w => S.lt >= w.t0 - 0.02);

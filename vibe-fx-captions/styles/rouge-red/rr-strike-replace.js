@@ -11,6 +11,7 @@ VFX.style({
     const a = RR.out(S), base = 1250;
     const fontFn = s => U.font(s, "Abril Fatface", 400);
     c.textAlign = "center"; c.textBaseline = "alphabetic";
+    RR.scrim(c, S.W / 2, base + 30, 640, 240, 0.4 * RR.out(S) * U.smooth(0.1, 0.4, lt));
     // previous words (up to 2) stacked above, struck
     for (let back = 2; back >= 1; back--) {
       const j = act - back; if (j < 0) continue;

@@ -8,13 +8,13 @@ VFX.style({
   render(c, S) {
     const K = RR.C, lt = S.lt, a = RR.out(S);
     const fontFn = s => U.font(s, "Anton", 400);
-    const size = 230; c.font = fontFn(size);
+    const size = 200; c.font = fontFn(size);
     const cap = RR.cap(c), gap = size * 0.24;
     const ws = RR.up(S.words);
     let x = 0; const pos = ws.map(w => { const wd = c.measureText(w.w).width; const p = { w, x, wd }; x += wd + gap; return p; });
     // scroll so the latest word's right edge sits at the frame edge when spoken (smoothed)
-    const target = t => { let off = 0; pos.forEach(p => { const k = U.inOut(U.inv(p.w.t0 - 0.1, p.w.t0 + 0.25, t)); off = Math.max(off, (p.x + p.wd - 990) * k); }); return off; };
-    const drift = lt * 60;
+    const target = t => { let off = pos[0].x + pos[0].wd - 990; pos.forEach((p, i) => { if (!i) return; const k = U.inOut(U.inv(p.w.t0 - 0.1, p.w.t0 + 0.25, t)); off = U.lerp(off, p.x + p.wd - 990, k); }); return off; };
+    const drift = lt * 18;
     const off = target(lt) + drift;
     const base = U.clamp(S.head.cy + cap / 2, 330 + cap, 900);
     c.textBaseline = "alphabetic";
@@ -22,7 +22,7 @@ VFX.style({
     pos.forEach(p => {
       if (!RR.on(p.w, lt, 0.1)) return;
       const k = U.outCubic(U.inv(p.w.t0 - 0.1, p.w.t0 + 0.15, lt));
-      const px = p.x - off;
+      const px = p.x - off + (1 - k) * 160;
       if (px > S.W || px + p.wd < 0) return;
       c.globalAlpha = a * k;
       c.fillStyle = p.w.emph ? K.champ : K.cream;

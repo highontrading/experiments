@@ -9,7 +9,7 @@ VFX.style({
     const { pg } = VI.page(S, { max: 3, chars: 15 });
     if (!pg) return;
     const F = s => U.font(s, "Tilt Warp", 400);
-    const b = VI.block(c, pg.words, { font: F, size: 138, maxW: 900, maxLines: 2, lh: 1.0, cy: 1225 });
+    const b = VI.block(c, pg.words, { font: F, size: 138, maxW: 900, maxLines: 2, lh: 1.0, cy: VI.capY(S, 1225) });
     const sz = b.size, out = 1 - S.outP;
     const L = U.layer("vi-holo"); const lc = L.c; lc.font = F(sz); lc.textBaseline = "alphabetic";
     const ws = VI.allWords(b).filter(w => S.lt >= w.t0 - 0.04);

@@ -11,12 +11,12 @@ VFX.style({
     const pages = U.pages(S.words, { max: 3, chars: 13 });
     const pg = U.pageAt(pages, lt);
     const g = 15;                                     // pearl grid pitch (px)
-    const key = "pearl:" + pg.words.map(w => w.w).join(" ");
+    const key = "pearl:" + pg.words[0].i + ":" + pg.words.map(w => w.w).join(" ");
     const lay = BP.memo(key, () => {
       // lay out at full res on a scratch canvas, then sample at grid pitch
       const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 600; const x = cv.getContext("2d");
       const F = s => U.font(s, "Titan One", 400);
-      let size = 170;
+      let size = 190;
       const words = pg.words.map(w => ({ ...w, w: w.w.toUpperCase() }));
       size = BP.fitWords(x, words, 900, size, F, 70);
       x.font = F(size);

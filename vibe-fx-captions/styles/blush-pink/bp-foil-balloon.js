@@ -2,13 +2,13 @@
 // strings, each letter on its own float.
 VFX.style({
   id: "bp-foil-balloon", name: "Foil Balloons", bg: "blush-pink", family: "material",
-  fonts: ["Rubik Bubbles"],
+  fonts: ["Modak"],
   desc: "Each letter is a puffy rose-gold foil balloon that inflates on its word and bobs on a curly string with its own lazy float.",
   use: "Birthdays, milestones, celebrations and party energy.",
   needs: [],
   render(c, S) {
     const lt = S.lt, out = BP.out(S);
-    const F = s => U.font(s, "Rubik Bubbles", 400);
+    const F = s => U.font(s, "Modak", 400);
     const size = BP.fitWords(c, S.words.map(w => ({ w: w.w.toUpperCase() })), 900, 168, F, 70);
     const L = BP.page(c, S, { max: 2, chars: 11, font: F(size), maxW: 920, lh: size * 1.25, cy: 700, upper: true, gap: size * 0.3 });
     if (!L) return;
@@ -31,7 +31,7 @@ VFX.style({
       const sway = Math.sin(S.t * 1.6 + ph * 1.3) * 0.06;
       return { inf, bob, sway, cx: l.x + l.cw / 2, cy: l.y - size * 0.36 + bob };
     };
-    c.save(); c.globalAlpha = out * 0.8; c.lineWidth = 2; c.strokeStyle = "rgba(201,162,79,0.9)";
+    c.save(); c.globalAlpha = out * 0.8; c.lineWidth = 2.5; c.strokeStyle = "rgba(160,120,50,0.95)";
     for (const l of letters) {
       const p = pos(l); if (p.inf <= 0.05) continue;
       const sx = p.cx, sy = p.cy + size * 0.38 * U.clamp(p.inf);
@@ -48,13 +48,13 @@ VFX.style({
       const x = -l.cw / 2, y = size * 0.36;
       // foil gradient
       const g = c.createLinearGradient(-l.cw / 2, -size * 0.6, l.cw / 2, size * 0.4);
-      g.addColorStop(0, "#ffe3ea"); g.addColorStop(0.25, "#f2a7bb"); g.addColorStop(0.5, "#d4708f");
-      g.addColorStop(0.68, "#ffd6e1"); g.addColorStop(1, "#b9516f");
+      g.addColorStop(0, "#ffd0de"); g.addColorStop(0.22, "#ef6f9b"); g.addColorStop(0.45, "#c2185b");
+      g.addColorStop(0.62, "#ff9cc0"); g.addColorStop(0.8, "#d42a6c"); g.addColorStop(1, "#8e0f42");
       c.shadowColor = "rgba(74,16,38,0.3)"; c.shadowBlur = 22; c.shadowOffsetY = 14;
       c.fillStyle = g; c.fillText(l.ch, x, y);
       c.shadowColor = "transparent";
       // crinkle rim + highlight
-      c.lineWidth = 2.5; c.strokeStyle = "rgba(150,40,75,0.55)"; c.strokeText(l.ch, x, y);
+      c.lineWidth = 3; c.strokeStyle = "rgba(110,10,50,0.7)"; c.strokeText(l.ch, x, y);
       c.save(); c.translate(-3, -4); c.globalAlpha *= 0.55; c.lineWidth = 3; c.strokeStyle = "rgba(255,255,255,0.9)";
       c.beginPath(); c.rect(-l.cw / 2 - 10, -size, l.cw * 0.6, size * 0.75); c.clip(); c.strokeText(l.ch, x, y); c.restore();
       c.restore();

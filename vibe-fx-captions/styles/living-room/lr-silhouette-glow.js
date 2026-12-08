@@ -1,6 +1,6 @@
 // Lamp Silhouette: a pool of warm lamplight blooms on screen and the words stand in it as dark ink silhouettes.
 VFX.style({
-  id: "lr-silhouette-glow", name: "Lamp Silhouette", bg: "living-room", family: "inverse",
+  id: "lr-silhouette-glow", name: "Light Pool", bg: "living-room", family: "inverse",
   fonts: ["Gloock", "DM Sans"],
   desc: "A soft pool of amber lamplight swells behind the line and the words appear inside it as dark ink silhouettes, the hot spot following the spoken word.",
   use: "Evening, cosy or intimate topics where you want warmth instead of a hard caption box.",

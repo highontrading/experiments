@@ -9,7 +9,7 @@ VFX.style({
     const { pg } = VI.page(S, { max: 4, chars: 20 });
     if (!pg) return;
     const F = s => U.font(s, "Krona One", 400);
-    const b = VI.block(c, pg.words, { font: F, size: 82, maxW: 900, maxLines: 2, lh: 1.5, cy: 1225, upper: true });
+    const b = VI.block(c, pg.words, { font: F, size: 82, maxW: 900, maxLines: 2, lh: 1.5, cy: VI.capY(S, 1225), upper: true });
     const sz = b.size, out = 1 - S.outP;
     const ws = VI.allWords(b);
     // beam x on each word: from left edge at t0 to right edge at t0 + span

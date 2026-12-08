@@ -18,6 +18,7 @@ VFX.style({
     const cap = RR.cap(c), lh = cap + size * 0.62;
     const yTop = 1320 - (lines.length - 1) * lh / 2 + cap / 2;
     c.textBaseline = "alphabetic";
+    RR.scrimLines(c, S, lines, S.W / 2, yTop, lh, cap, 0.42, S.words[0].t0);
     lines.forEach((ln, li) => {
       const x0 = S.W / 2 - ln.width / 2, y = yTop + li * lh;
       // hairline

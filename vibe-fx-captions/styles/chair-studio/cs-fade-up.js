@@ -6,7 +6,7 @@ VFX.style({
   use: "Reflective, calm talking points where the words should feel considered, not shouted.",
   needs: [],
   render(c, S) {
-    const x0 = 84, size = 80, lh = size * 1.16;
+    const x0 = 84, size = S.words.length > 9 ? 70 : 80, lh = size * 1.16;
     const font = w => U.font(size, "Inter", w.emph ? 600 : 300);
     const lines = CS.flow(c, S, S.words, { x0, y0: 470, lh, maxW: 700, size, gap: 46, font, space: size * 0.26 });
     const ex = CS.exit(S);

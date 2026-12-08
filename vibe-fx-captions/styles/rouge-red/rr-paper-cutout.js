@@ -19,27 +19,40 @@ VFX.style({
     g.save(); g.filter = "blur(6px)"; g.globalAlpha = 0.35; g.drawImage(S.matte, 22, 16); g.restore();
     g.globalCompositeOperation = "source-in"; // keep shadow tint dark: draw shadow colour where alpha
     g.globalCompositeOperation = "source-over";
-    c.save(); c.beginPath(); c.rect(0, 0, S.W, S.H * on); c.clip(); c.drawImage(L.cv, 0, 0); c.restore();
+    const pTop = 322, pBot = 1500;
+    c.save(); c.beginPath(); c.rect(0, 0, S.W, S.H * on); c.clip(); c.drawImage(L.cv, 0, 0);
+    // oxblood margins keep the label and watermark legible: a printed sheet in a dark frame
+    c.fillStyle = "#3a0710"; c.fillRect(0, 0, S.W, pTop); c.fillRect(0, pBot, S.W, S.H - pBot);
+    c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(0, pTop, S.W, 6);
+    c.restore();
     RR.grain(c, S, 0.05);
     S.person(c);
-    // type
-    const pages = U.pages(S.words, { max: 4, chars: 18 });
+    // type: each word on its own torn cream paper strip, pasted on as spoken
+    const pages = U.pages(S.words, { max: 4, chars: 20 });
     const pg = U.pageAt(pages, lt); if (!pg) return;
     const fontFn = s => U.font(s, "DM Serif Display", 400);
-    const fit = RR.fitLines(c, pg.words, 880, 2, 150, fontFn, 60);
+    const fit = RR.fitLines(c, pg.words, 820, 2, 140, fontFn, 56, 0.34);
     c.font = fontFn(fit.size);
-    const cap = RR.cap(c), lh = fit.size * 0.98;
+    const cap = RR.cap(c, "Hd"), lh = cap + fit.size * 0.5, padX = fit.size * 0.14;
     const act = U.activeIdx(S.words, lt);
-    const y0 = 1460 - (fit.lines.length - 1) * lh;
+    const y0 = 1430 - (fit.lines.length - 1) * lh;
     c.textBaseline = "alphabetic";
     fit.lines.forEach((ln, li) => {
-      const x0 = 90, y = y0 + li * lh;
+      const x0 = S.W / 2 - ln.width / 2, y = y0 + li * lh;
       ln.words.forEach(w => {
         if (!RR.on(w, lt)) return;
-        const k = U.outCubic(U.inv(w.t0 - 0.04, w.t0 + 0.14, lt));
-        c.globalAlpha = on * k;
-        c.fillStyle = w.i === act ? K.blood : "#140608";
-        c.fillText(w.w, x0 + w.x, y + (1 - k) * 18);
+        const k = U.outBack(U.inv(w.t0 - 0.04, w.t0 + 0.16, lt), 2);
+        const rot = (U.rnd(w.i * 13 + S.seed) - 0.5) * 0.07;
+        c.save(); c.globalAlpha = on * U.clamp(k * 2);
+        c.translate(x0 + w.x + w.width / 2, y - cap / 2); c.rotate(rot); c.scale(U.lerp(1.15, 1, U.clamp(k)), U.lerp(1.15, 1, U.clamp(k)));
+        c.shadowColor = "rgba(30,5,8,0.45)"; c.shadowBlur = 14; c.shadowOffsetY = 6;
+        c.fillStyle = w.i === act ? "#141012" : "#f6ecdd";
+        const top = -cap / 2 - fit.size * 0.2, hh = cap + fit.size * 0.42;
+        c.beginPath(); c.moveTo(-w.width / 2 - padX, top + 3); c.lineTo(w.width / 2 + padX, top); c.lineTo(w.width / 2 + padX - 3, top + hh); c.lineTo(-w.width / 2 - padX + 2, top + hh - 2); c.closePath(); c.fill();
+        c.shadowColor = "transparent";
+        c.fillStyle = w.i === act ? "#f6ecdd" : (w.emph ? K.blood : "#141012");
+        c.fillText(w.w, -w.width / 2, cap / 2);
+        c.restore();
       });
     });
     c.globalAlpha = 1;

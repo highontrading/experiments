@@ -11,10 +11,10 @@ VFX.style({
     const pg = U.pageAt(pages, lt); if (!pg) return;
     const fontFn = s => U.font(s, "Barlow Condensed", 800, "italic");
     const words = RR.up(pg.words);
-    const size = U.fit(c, words.map(w => w.w).join("  "), 900, 190, fontFn, 70);
+    const size = U.fit(c, words.map(w => w.w).join("   "), 900, 190, fontFn, 70);
     c.font = fontFn(size);
     const cap = RR.cap(c);
-    const ln = U.lines(c, words, 940, size * 0.24)[0];
+    const ln = U.lines(c, words, 2000, size * 0.34)[0];
     const cy = U.clamp(S.body.y0 + S.body.h * 0.27, 600, 1200);
     const bh = cap + 70;
     const wipe = U.inOut(U.inv(0.0, 0.4, lt));
@@ -31,7 +31,7 @@ VFX.style({
         if (!RR.on(w, lt)) return;
         const k = U.outQuint(U.inv(w.t0 - 0.04, w.t0 + 0.2, lt));
         g.globalAlpha = a * U.clamp(k * 2);
-        g.fillText(w.w, x0 + w.x - (1 - k) * 80, base);
+        g.fillText(w.w, x0 + w.x + (1 - k) * 36, base);
       });
       g.globalAlpha = 1;
     };

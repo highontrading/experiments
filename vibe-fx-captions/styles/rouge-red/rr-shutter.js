@@ -15,6 +15,7 @@ VFX.style({
     const cap = RR.cap(c), lh = cap * 2.0, pad = fit.size * 0.22;
     const yTop = 1270 - (fit.lines.length - 1) * lh / 2 + cap / 2;
     c.textBaseline = "alphabetic";
+    RR.scrimLines(c, S, fit.lines, S.W / 2, yTop, lh, cap, 0.4, S.words[0].t0);
     fit.lines.forEach((ln, li) => {
       const x0 = S.W / 2 - ln.width / 2, y = yTop + li * lh;
       ln.words.forEach(w => {

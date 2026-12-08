@@ -63,8 +63,23 @@
       if ((lines.length <= maxLines && widest <= maxW) || size <= (o.min || 30)) break;
       size -= 4;
     }
-    const lh = size * lhK, n = lines.length;
-    const cx = o.cx != null ? o.cx : 540, cy = o.cy != null ? o.cy : 1200;
+    let lh = size * lhK, n = lines.length;
+    const cx = o.cx != null ? o.cx : 540;
+    let cy = o.cy != null ? o.cy : 1200;
+    const cap = VI._cap;
+    if (cap && o.cy === cap.v && o.hemFit !== false) {
+      const minTop = cap.hem + 14, maxBot = 1474, size0 = size;
+      for (let it = 0; it < 12; it++) {
+        const top = cy - (n - 1) * lh / 2 - size * 0.8, bot = cy + (n - 1) * lh / 2 + size * 0.25;
+        if (top >= minTop) break;
+        const room = maxBot - bot;
+        if (room > 0) { cy += Math.min(room, minTop - top); continue; }
+        if (size <= size0 * 0.72) break;
+        size -= 6; c.font = o.font(size); if (o.track) c.letterSpacing = (o.track * size) + "px";
+        lines = U.lines(c, ws, maxW, gapK != null ? gapK * size : null, o.wordFont ? (w => o.wordFont(w, size)) : null);
+        lh = size * lhK; n = lines.length;
+      }
+    }
     const align = o.align || "center";
     const out = lines.map((l, i) => {
       const y = cy - (n - 1) * lh / 2 + i * lh;
@@ -133,3 +148,12 @@
 
   window.VI = VI;
 })();
+// Caption baseline that follows the shirt hem: the default spot (over the dark trousers) at zoom 1.0,
+// pushed down when the engine punches in so white type never lands on the white tee.
+window.VI.capY = (S, base = 1230) => {
+  // the shirt hem sits at y ~1095 of the raw clip (he stands in place); map it through the engine zoom
+  const hem = S.map(540, 1095)[1];
+  const v = base + U.clamp(hem - 1105, -60, 120);
+  window.VI._cap = { v, hem };
+  return v;
+};

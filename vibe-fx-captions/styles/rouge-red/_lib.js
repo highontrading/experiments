@@ -86,5 +86,20 @@
     });
   };
 
+  // soft dark elliptical scrim behind a text block (keeps light type legible over the white tee)
+  R.scrim = (c, cx, cy, w, h, a = 0.5) => {
+    if (a <= 0.01) return;
+    c.save(); c.translate(cx, cy); c.scale((w / 2 + 150) / 100, (h / 2 + 110) / 100);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 100);
+    g.addColorStop(0, `rgba(14,2,5,${a})`); g.addColorStop(0.55, `rgba(14,2,5,${a * 0.7})`); g.addColorStop(1, "rgba(14,2,5,0)");
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, 100, 0, Math.PI * 2); c.fill(); c.restore();
+  };
+  // scrim for a U.lines block: first baseline y0, line height lh
+  R.scrimLines = (c, S, lines, cx, y0, lh, cap, a = 0.5, t0 = null) => {
+    const w = Math.max(...lines.map(l => l.width)), top = y0 - cap, bot = y0 + (lines.length - 1) * lh;
+    const k = t0 == null ? 1 : U.smooth(t0 - 0.15, t0 + 0.2, S.lt);
+    R.scrim(c, cx, (top + bot) / 2, w, bot - top, a * k * R.out(S));
+  };
+
   window.RR = R;
 })();

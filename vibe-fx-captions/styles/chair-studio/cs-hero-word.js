@@ -22,12 +22,14 @@ VFX.style({
       return size;
     };
     const w = S.words[ai], pw = S.words[ai - 1];
-    const k = U.outCubic(U.inv(w.t0 - 0.06, w.t0 + 0.2, S.lt));
+    const k = U.outQuint(U.inv(w.t0 - 0.05, w.t0 + 0.22, S.lt));
     c.textBaseline = "alphabetic";
-    if (pw && k < 1) draw(pw, 1 - k, -k * 20);
-    const sz = draw(w, k, (1 - k) * 24);
+    c.save(); c.beginPath(); c.rect(0, top - 20, S.W, 330); c.clip();
+    if (pw && k < 1) draw(pw, 1, -k * 330);
+    const sz = draw(w, 1, (1 - k) * 330);
+    c.restore();
     // running line, small
-    const ry = top + 300 + 70, size = 34;
+    const ry = top + 300 + 70, size = 38;
     c.font = U.font(size, "Inter", 500);
     const said = S.words.filter(q => CS.seen(q, S, 0.02));
     const lines = U.lines(c, said, Math.min(520, edge(ry - 40, ry + 120) - 40 - x0), size * 0.28);

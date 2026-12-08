@@ -15,6 +15,7 @@ VFX.style({
     const cap = RR.cap(c), lh = fit.size * 0.98, padX = fit.size * 0.1, padY = fit.size * 0.15;
     const yTop = 1250 - (fit.lines.length - 1) * lh / 2 + cap / 2;
     const rects = [];
+    RR.scrimLines(c, S, fit.lines, S.W / 2, yTop, lh, cap, 0.38, S.words[0].t0);
     fit.lines.forEach((ln, li) => { const x0 = S.W / 2 - ln.width / 2, y = yTop + li * lh; ln.words.forEach(w => rects.push({ w, x: x0 + w.x, y, wd: w.width })); });
     const a = RR.out(S); c.globalAlpha = a;
     // which rect is active, and spring from the previous one

@@ -7,19 +7,19 @@ VFX.style({
   needs: [],
   render(c, S) {
     const ex = CS.exit(S), edge = CS.edge(S), head = CS.head(S);
-    const size = 62, colW = 84, top = 400;
-    const colLen = Math.min(820, S.H - 440 - top);
+    const size = 62, colW = 82, top = 400;
+    const colLen = 600;
     const font = w => U.font(size, "Space Grotesk", w.emph ? 700 : 400);
     // wrap words into columns
     const cols = U.lines(c, S.words, colLen, size * 0.3, font);
-    const right = Math.min(edge(top, top + colLen) - 50, 600);
+    const right = Math.max(330, Math.min(edge(top, top + colLen) - 110, 420));
     c.textBaseline = "alphabetic";
     cols.forEach((col, ci) => {
       const cx = right - ci * colW;        // baseline x of this column (text hangs to the left)
       const first = col.words[0]; if (!CS.seen(first, S, 0.1)) return;
       const la = U.outCubic(U.inv(first.t0 - 0.15, first.t0 + 0.3, S.lt));
       c.save(); c.globalAlpha = ex;
-      CS.hair(c, cx + 16, top - 20, cx + 16, top - 20 + (colLen + 30) * la, 1.5, CS.ink, 0.5);
+      if (ci === 0) CS.hair(c, cx + 64, top - 20, cx + 64, top - 20 + (colLen + 30) * la, 1.5, CS.ink, 0.6);
       c.translate(cx, top); c.rotate(Math.PI / 2);
       col.words.forEach(w => {
         const e = U.outQuint(U.inv(w.t0 - 0.08, w.t0 + 0.35, S.lt)); if (e <= 0) return;
@@ -29,6 +29,6 @@ VFX.style({
       c.restore();
     });
     // meta at the foot of the first column
-    if (cols.length) CS.meta(c, "VOL. " + (S.index + 1), right + 30, top - 30, { size: 15, a: 0.55 * U.smooth(0, 0.4, S.lt) * ex, align: "left" });
+    if (cols.length) CS.meta(c, "VOL. " + (S.index + 1), right + 72, top - 2, { size: 15, a: 0.55 * U.smooth(0, 0.4, S.lt) * ex, align: "left" });
   },
 });
