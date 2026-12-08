@@ -5,12 +5,12 @@ FX.def("reel-cascade", {
   desc: "A waterfall of vertical reel thumbnails tumbles through 3D space behind the speaker, layered in depth with soft far cards and huge out-of-focus foreground cards sweeping past.",
   use: "Content volume, 'I post every day', back-catalogue or viral-run moments: show the feed raining down.",
   needs: ["cut", "plate"],
-  params: { count: 22 },
+  params: { count: 24 },   // number of falling thumbnails (1-60)
   pre: 0.02, post: 0.1,
   sfx: [["pv-whoosh", 0.0, -17, -0.2], ["pv-swipe", 0.12, -21, 0.4], ["pv-swipe", 0.3, -22, -0.4], ["pv-shimmer", 0.2, -22], ["pv-whoosh", 0.5, -21, 0.3]],
   setup(L) {
     L.IB.style.isolation = "isolate";
-    const r = rng(5150), N = 24;
+    const r = rng(5150), N = Math.round(clamp(+this.params.count || 0, 1, 60));
     const mkCard = (parent, i, big) => { const c = el("div", "abs", parent);
       c.style.cssText = `left:-110px;top:-196px;width:220px;height:392px;border-radius:20px;overflow:hidden;background:#111;border:1px solid rgba(242,237,227,.28);box-shadow:0 30px 60px rgba(0,0,0,.6);backface-visibility:visible;`;
       const img = el("div", "abs", c); const zm = 1 + (i * 37 % 5) * 0.35;

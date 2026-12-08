@@ -5,10 +5,11 @@ FX.def("room-doors", {
   desc: "Brushed-metal elevator doors glide shut over the shot with a soft thump, ember light leaks through the seam as the floor indicator rolls to the next number with a chime, then the doors part on a new, tighter shot.",
   use: "Scene changes, 'next level' moments and chapter transitions: whenever the edit should step from one shot into the next.",
   needs: ["head"],
-  params: { from: 11, to: 12 },
+  params: { from: 11, to: 12, label: "NEXT SHOT" },   // floor indicator rolls from -> to; the end pill reads "SCENE <to> · <label>"
   pre: 0.02, post: 0.0,
   sfx: [["pv-whoosh", 0.0, -16], ["pv-thump", 0.36, -11], ["pv-chime", 0.56, -16], ["pv-whoosh", 0.86, -18], ["pv-glow", 1.2, -22]],
   setup(L) {
+    const P = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const mk = (side) => {
       const d = el("div", "abs", L.OV);
       const left = side < 0;
@@ -36,14 +37,20 @@ FX.def("room-doors", {
     ind.style.cssText += ";left:430px;top:372px;width:220px;height:86px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(10,10,12,.78);";
     ind.innerHTML = `<svg width="22" height="18" viewBox="0 0 22 18"><path d="M11 1 L21 17 H1 Z" fill="#FF5A1F"/></svg>
       <div style="position:relative;width:86px;height:56px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)">
-        <div class="roll" style="position:absolute;left:0;top:0;width:86px;font:700 46px var(--mono);letter-spacing:.06em;color:var(--ivory);text-align:center;line-height:56px"><div>11</div><div>12</div></div></div>`;
+        <div class="roll" style="position:absolute;left:0;top:0;width:86px;font:700 46px var(--mono);letter-spacing:.06em;color:var(--ivory);text-align:center;line-height:56px"><div style="white-space:nowrap">${esc(P.from)}</div><div style="white-space:nowrap">${esc(P.to)}</div></div></div>`;
     const lab = el("div", "abs label", L.OV);
     lab.style.cssText += ";left:50%;top:1470px;transform-origin:0 0;color:var(--ivory);white-space:nowrap;padding:16px 28px;border-radius:999px;background:rgba(10,10,12,.62);border:1px solid var(--hair);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);";
-    lab.innerHTML = `<span style="color:var(--muted)">SCENE</span>&nbsp;&nbsp;12&nbsp;&nbsp;<span style="color:var(--muted)">· NEXT SHOT</span>`;
-    return { A, B, seam, ind, roll: ind.querySelector(".roll"), lab, sA: A.querySelector(".sheen"), sB: B.querySelector(".sheen") };
+    lab.innerHTML = `<span style="color:var(--muted)">SCENE</span>&nbsp;&nbsp;${esc(P.to)}&nbsp;&nbsp;<span style="color:var(--muted)">· ${esc(P.label)}</span>`;
+    return { fit: 0, A, B, seam, ind, roll: ind.querySelector(".roll"), lab, sA: A.querySelector(".sheen"), sB: B.querySelector(".sheen") };
   },
   frame(k, L, s) {
     const lt = k.lt;
+    if (!s.fit && s.ind.offsetWidth) {   // longer floor numbers shrink to fit the indicator (once fonts are loaded); defaults untouched
+      s.fit = 1;
+      const c = [...s.roll.children]; c.forEach(e => { e.style.display = "inline-block"; });
+      const w = Math.max(...c.map(e => e.offsetWidth)); c.forEach(e => { e.style.display = ""; });
+      if (w > 84) s.roll.style.fontSize = `${(46 * 84 / w).toFixed(1)}px`;
+    }
     // doors: glide shut (0 -> 0.36), tiny rebound, hold, part (0.86 -> 1.26)
     const cl = ioCubic(clamp(lt / 0.36));
     const reb = lt > 0.36 ? Math.sin((lt - 0.36) * 40) * Math.exp(-(lt - 0.36) * 16) * 6 : 0;
