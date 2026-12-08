@@ -5,13 +5,20 @@ FX.def("chip-roll", {
   desc: "Two rows of glass tag chips roll in on 3D carousel drums in opposite directions, settle with a spring, and one tag locks centre-front and lights up as selected.",
   use: "Topics, skills, features or hashtags: list the themes of a video in a tactile, premium way.",
   needs: [],
-  params: { tags: "Color grade, Sound design, Motion, Typography, AI cut-out, Pacing, Story, Lighting", pick: "Motion" },
+  // tags / hashtags: list (or comma-separated text), about 5-12 each; pick: the top-row tag that gets selected (none if not in tags)
+  params: { tags: ["Color grade", "Sound design", "Motion", "Typography", "AI cut-out", "Pacing", "Story", "Lighting", "Framing", "Rhythm"], pick: "Motion",
+    hashtags: ["#reels", "#edit", "#vibefx", "#motion", "#studio", "#cinematic", "#type", "#grade", "#sound", "#cut"] },
   pre: 0.02, post: 0.1,
   sfx: [["pv-swipe", 0.0, -16, 0.4], ["pv-swipe", 0.08, -19, -0.4], ["pv-tick", 0.22, -24, 0.2], ["pv-tick2", 0.3, -24, -0.2], ["pv-click", 0.5, -16], ["pv-glow", 0.52, -21], ["pv-whoosh", 0.96, -20]],
   setup(L) {
+    const P = this.params;
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const list = (v) => (Array.isArray(v) ? v : String(v).split(",")).map(t => String(t).trim()).filter(Boolean);
+    const tags = list(P.tags), hashtags = list(P.hashtags);
+    const pk = String(P.pick).trim().toLowerCase();
     const rows = [
-      { y: 1320, tags: ["Color grade", "Sound design", "Motion", "Typography", "AI cut-out", "Pacing", "Story", "Lighting", "Framing", "Rhythm"], dir: 1, pick: 2 },
-      { y: 1456, tags: ["#reels", "#edit", "#vibefx", "#motion", "#studio", "#cinematic", "#type", "#grade", "#sound", "#cut"], dir: -1, pick: -1 },
+      { y: 1320, tags, dir: 1, pick: tags.findIndex(t => t.toLowerCase() === pk) },
+      { y: 1456, tags: hashtags, dir: -1, pick: -1 },
     ];
     const R = 560;
     rows.forEach((row, ri) => {
@@ -27,7 +34,7 @@ FX.def("chip-roll", {
         c.style.cssText = `left:0;top:0;white-space:nowrap;display:flex;align-items:center;gap:12px;border-radius:999px;backface-visibility:hidden;` +
           `padding:${big ? "20px 34px" : "14px 26px"};font:${big ? "600 38px var(--sans)" : "500 26px var(--mono)"};letter-spacing:${big ? "-.005em" : ".06em"};` +
           `color:${big ? "var(--ivory)" : "var(--muted)"};background:rgba(18,18,20,.66);border:1px solid var(--hair);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(0,0,0,.45);`;
-        c.innerHTML = (i === row.pick ? `<span class="pk" style="width:12px;height:12px;border-radius:50%;background:var(--ember);box-shadow:0 0 14px var(--ember);display:none"></span>` : "") + `<span>${t}</span>`;
+        c.innerHTML = (i === row.pick ? `<span class="pk" style="width:12px;height:12px;border-radius:50%;background:var(--ember);box-shadow:0 0 14px var(--ember);display:none"></span>` : "") + `<span>${esc(t)}</span>`;
         return { c, t, i };
       });
       row.R = R - ri * 30;
@@ -42,7 +49,7 @@ FX.def("chip-roll", {
       // roll in on a spring from far round the drum, slow drift, spin away at the end
       const sp = spring(lt - ri * 0.05, 0.6, 13);
       const ex = iCubic(clamp((lt - (d - 0.24)) / 0.24));
-      const pick = row.pick >= 0 ? row.pick : 4;
+      const pick = row.pick >= 0 ? row.pick : Math.floor((row.chips.length - 1) / 2);   // no pick: centre the middle chip (4 of 10)
       const base = -row.ang[pick];                                   // puts the picked chip front-centre
       const phi = base + row.dir * ((1 - sp) * 2.2 + (lt - 0.6) * 0.14 + ex * 1.6);
       row.chips.forEach(({ c, i }) => {

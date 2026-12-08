@@ -101,7 +101,7 @@ const DEFS = {};
 const FX = { def(id, d) { d.id = id; DEFS[id] = d; } };
 window.FX = FX;
 window.FX_META = () => Object.fromEntries(Object.values(DEFS).map(d => [d.id, { name: d.name, cat: d.cat, desc: d.desc || "", use: d.use || "",
-  needs: d.needs || [], sfx: d.sfx || [], params: d.params || {} }]));
+  needs: d.needs || [], sfx: d.sfx || [], params: d.params || {}, pre: d.pre ?? 0.06, post: d.post ?? 0.08 }]));
 
 let R;            // per-frame state
 let NEED = [];    // urls to have decoded before the screenshot

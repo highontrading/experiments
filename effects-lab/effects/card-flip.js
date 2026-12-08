@@ -5,10 +5,12 @@ FX.def("card-flip", {
   desc: "The whole shot lifts off as a physical card, flips in 3D with a travelling sheen to reveal an embossed ink back with a serif wordmark, then completes the turn and lands back full-frame on the live footage.",
   use: "Brand reveals, chapter breaks and 'but here's the other side' moments: put a logo, title or CTA on the back of the shot.",
   needs: [],
-  params: { title: "Vibe", sub: "FX", caption: "SIDE B · VOL. 04" },
+  params: { title: "Vibe", sub: "FX", caption: "SIDE B · VOL. 04", brand: "VIBE FX", number: "N° 09" },   // sub is the italic second line
   pre: 0.02, post: 0.08,
   sfx: [["pv-whip", 0.0, -15], ["pv-thump", 0.38, -15], ["pv-shimmer", 0.44, -21], ["pv-whip", 0.76, -16], ["pv-thump", 1.12, -18]],
   setup(L) {
+    const P = this.params;
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const bd = el("div", "abs", L.OV);
     bd.style.cssText = "inset:0;background:radial-gradient(60% 45% at 50% 46%, #2A2A2E 0%, #141416 55%, #060607 100%);";
     const stage = el("div", "abs", L.OV);
@@ -26,19 +28,32 @@ FX.def("card-flip", {
       <div style="position:absolute;inset:44px;border:1.5px solid rgba(242,237,227,.22);border-radius:22px"></div>
       <div style="position:absolute;inset:60px;border:1px solid rgba(242,237,227,.08);border-radius:14px"></div>
       <div class="tp" style="position:absolute;left:100px;right:100px;top:420px;display:flex;justify-content:space-between;font:500 24px var(--mono);letter-spacing:.26em;color:var(--muted)">
-        <span><span class="dot" style="margin-right:14px;vertical-align:3px"></span>VIBE FX</span><span>N°&nbsp;09</span></div>
+        <span class="br"><span class="dot" style="margin-right:14px;vertical-align:3px"></span>${esc(P.brand)}</span><span class="no" style="white-space:nowrap">${esc(P.number).replace(/ /g, "&nbsp;")}</span></div>
       <div class="wm" style="position:absolute;left:0;right:0;top:620px;text-align:center;font-family:var(--serif);color:var(--ivory);line-height:.9;letter-spacing:-.02em">
-        <div class="w1" style="font-size:300px">Vibe</div><div class="w2" style="font-size:300px;font-style:italic;margin-top:-10px">FX</div></div>
+        <div class="w1" style="font-size:300px;white-space:nowrap">${esc(P.title)}</div><div class="w2" style="font-size:300px;font-style:italic;margin-top:-10px;white-space:nowrap">${esc(P.sub)}</div></div>
       <div class="rl" style="position:absolute;left:290px;width:500px;top:1270px;height:1.5px;background:rgba(242,237,227,.45);transform-origin:50% 50%"></div>
-      <div class="cp" style="position:absolute;left:0;right:0;top:1310px;text-align:center;font:500 24px var(--mono);letter-spacing:.32em;color:var(--bone)">SIDE B · VOL. 04</div>
+      <div class="cp" style="position:absolute;left:0;right:0;top:1310px;text-align:center;font:500 24px var(--mono);letter-spacing:.32em;color:var(--bone);white-space:nowrap">${esc(P.caption)}</div>
       <div class="bSheen" style="position:absolute;inset:0"></div>`;
     const shadow = el("div", "abs", stage);
     shadow.style.cssText = "left:140px;top:1700px;width:800px;height:120px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.7), rgba(0,0,0,0));";
     stage.insertBefore(shadow, card);
-    return { bd, stage, card, front, fSheen, back, shadow, tp: back.querySelector(".tp"), w1: back.querySelector(".w1"), w2: back.querySelector(".w2"),
+    // longer texts shrink to fit (factor exactly 1 when no wider than the default); measured in frame() as fonts load after setup()
+    const cx2 = document.createElement("canvas").getContext("2d");
+    const tw = (font, t, ls) => { cx2.font = font; return cx2.measureText(t).width + [...t].length * ls; };
+    const fit = (e, base, w, wDef, maxW) => { const lim = Math.max(maxW, wDef); e.style.fontSize = w <= lim ? base + "px" : (base * lim / w).toFixed(2) + "px"; };
+    const q = (c) => back.querySelector(c), br = q(".br"), no = q(".no");
+    const fitAll = () => {
+      fit(q(".w1"), 300, tw("400 300px Serif", String(P.title), -6), tw("400 300px Serif", "Vibe", -6), 900);
+      fit(q(".w2"), 300, tw("italic 400 300px Serif", String(P.sub), -6), tw("italic 400 300px Serif", "FX", -6), 900);
+      fit(q(".cp"), 24, tw("500 24px Mono", String(P.caption), 7.68), tw("500 24px Mono", "SIDE B · VOL. 04", 7.68), 860);
+      fit(br, 24, tw("500 24px Mono", String(P.brand), 6.24), tw("500 24px Mono", "VIBE FX", 6.24), 480);
+      fit(no, 24, tw("500 24px Mono", String(P.number), 6.24), tw("500 24px Mono", "N° 09", 6.24), 300);
+    };
+    return { fitAll, bd, stage, card, front, fSheen, back, shadow, tp: back.querySelector(".tp"), w1: back.querySelector(".w1"), w2: back.querySelector(".w2"),
       rl: back.querySelector(".rl"), cp: back.querySelector(".cp"), bSheen: back.querySelector(".bSheen") };
   },
   frame(k, L, s) {
+    s.fitAll();
     const lt = k.lt, d = k.d;
     // flip 1: 0 -> 180 ; flip 2: 180 -> 360, landing exactly at t1
     const f1 = clamp(lt / 0.42), f2 = clamp((lt - 0.76) / (d - 0.76));

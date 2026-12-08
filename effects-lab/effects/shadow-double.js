@@ -5,7 +5,7 @@ FX.def("shadow-double", {
   desc: "A key light clicks on and casts an oversized shadow double of the speaker on the wall behind him; it moves a beat late, like it has a mind of its own.",
   use: "Alter-ego, inner-voice or 'the other side of me' beats; any moment that should feel noir and a little uncanny.",
   needs: ["cut", "plate"],
-  params: { delayFrames: 6 },
+  params: { delayFrames: 9 },   // how many footage frames (24 fps) the shadow lags behind him at full extension
   pre: 0.02, post: 0.1,
   sfx: [["pv-click", 0.0, -14, -0.3], ["pv-pad", 0.04, -22], ["pv-whoosh", 0.08, -22, 0.4], ["pv-reverse", 0.92, -22, 0.3]],
   setup(L) {
@@ -17,7 +17,7 @@ FX.def("shadow-double", {
     const lab = el("div", "abs label", L.OV);
     lab.style.cssText += ";left:72px;top:1468px;display:flex;align-items:center;gap:14px;white-space:nowrap;";
     lab.innerHTML = `<span class="dot"></span><span style="color:var(--ivory)">KEY LIGHT</span><span>· SHADOW</span><span class="dl" style="color:var(--ivory)">+0F</span>`;
-    return { wrap, soft, core, lab, dl: lab.querySelector(".dl") };
+    return { wrap, soft, core, lab, dl: lab.querySelector(".dl"), delay: Math.max(0, +this.params.delayFrames || 0) };
   },
   frame(k, L, s) {
     L.cut(true);
@@ -29,7 +29,7 @@ FX.def("shadow-double", {
     // the light drifts a little to camera-left, so the shadow keeps travelling right while held
     const drift = ioSine(clamp((k.lt - 0.2) / 0.8));
     const dx = (150 + 46 * drift) * off, dy = (-24 - 10 * drift) * off, sc = 1 + 0.065 * off;
-    const lagF = Math.round(9 * clamp(off * 1.4));
+    const lagF = Math.round(s.delay * clamp(off * 1.4));
     const f = Math.max(0, k.ft - lagF);
     // light pool on the wall (behind him) + the shadow cutting through it
     const c = L.cb;

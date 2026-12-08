@@ -5,11 +5,23 @@ FX.def("stat-bars", {
   desc: "Selection brackets lock onto his head and a glass character card slides up; segmented STYLE, AURA and DRIP bars fill in a stagger with counting values, and DRIP overflows to an ember MAX.",
   use: "Rating or flexing moments: outfit checks, product specs, 'stats' of a person, place or thing.",
   needs: ["head"],
-  params: { stats: [["STYLE", 92], ["AURA", 88], ["DRIP", 100]], name: "The Muse" },
+  // stats: 1-5 [label, value 0..100] rows; a value of 100 overflows to an ember MAX. level: the LEVEL counter's final value
+  params: { stats: [["STYLE", 92], ["AURA", 88], ["DRIP", 100]], name: "The Muse", level: 99 },
   pre: 0.02, post: 0.1,
   sfx: [["pv-swipe", 0.0, -18], ["pv-click", 0.08, -19], ["pv-tick", 0.24, -21, -0.2], ["pv-tick2", 0.34, -21, 0], ["pv-tick", 0.44, -21, 0.2], ["pv-riser", 0.36, -25], ["pv-glow", 0.72, -16], ["pv-reverse", 1.0, -21]],
   setup(L) {
-    const stats = [["STYLE", 92], ["AURA", 88], ["DRIP", 100]], NSEG = 20;
+    const P = this.params, NSEG = 20;
+    const stats = P.stats.slice(0, 5).map(([nm, v]) => [String(nm), clamp(+v || 0, 0, 100)]);
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    // name: last word in italic (as in the HUD); shrink only if wider than the space left of LEVEL
+    const nw = String(P.name).trim().split(/\s+/), nLast = nw.pop(), nHead = nw.join(" ");
+    const g = document.createElement("canvas").getContext("2d");
+    const mw = (t, f) => { g.font = f; return g.measureText(t).width; };
+    const nameW = (nHead ? mw(nHead + " ", "400 76px Serif") : 0) + mw(nLast, "italic 400 76px Serif");
+    const nameFS = nameW > 600 ? 76 * 600 / nameW : 76;
+    // stat labels: the label column widens (up to 260 px) before the type shrinks
+    const labW = Math.max(...stats.map(([nm]) => mw(nm, "500 24px Mono") + 4.8 * nm.length));
+    const labCol = Math.min(260, Math.max(120, labW)), labFS = labW > 260 ? 24 * 260 / labW : 24;
     // head brackets
     const br = el("div", "abs", L.OV);
     br.style.cssText = "left:0;top:0;width:0;height:0;";
@@ -22,23 +34,23 @@ FX.def("stat-bars", {
     lead.style.cssText = "left:0;top:0;width:2px;background:linear-gradient(180deg,rgba(242,237,227,.6),rgba(242,237,227,.15));transform-origin:0 0;";
     // card
     const card = el("div", "abs glass", L.OV);
-    card.style.cssText += ";left:90px;top:1150px;width:870px;height:384px;border-radius:30px;background:rgba(14,14,16,.7);padding:34px 40px;";
+    card.style.cssText += `;left:90px;top:1150px;width:870px;height:${384 + (stats.length - 3) * 56}px;border-radius:30px;background:rgba(14,14,16,.7);padding:34px 40px;`;
     card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div><div style="font:500 22px var(--mono);letter-spacing:.2em;color:var(--muted);display:flex;align-items:center;gap:12px"><span class="dot" style="width:9px;height:9px"></span>CHARACTER · 01</div>
-        <div style="font:400 76px/1.05 var(--serif);color:var(--ivory);margin-top:6px">The <i>Muse</i></div></div>
+        <div style="font:400 ${nameFS}px/1.05 var(--serif);color:var(--ivory);margin-top:6px;white-space:nowrap">${nHead ? esc(nHead) + " " : ""}<i>${esc(nLast)}</i></div></div>
         <div style="text-align:right"><div style="font:500 20px var(--mono);letter-spacing:.2em;color:var(--muted)">LEVEL</div>
         <div class="lv" style="font:400 88px/1 var(--serif);color:var(--ivory);letter-spacing:-.02em">1</div></div></div>
       <div class="rows" style="margin-top:26px;display:flex;flex-direction:column;gap:26px"></div>`;
     const rowsEl = card.querySelector(".rows");
     const rows = stats.map(([nm, v], r) => { const row = el("div", "", rowsEl);
       row.style.cssText = "display:flex;align-items:center;gap:22px;height:30px;";
-      row.innerHTML = `<div style="width:120px;font:500 24px var(--mono);letter-spacing:.2em;color:var(--bone)">${nm}</div>
+      row.innerHTML = `<div style="width:${labCol}px;font:500 ${labFS}px var(--mono);letter-spacing:.2em;color:var(--bone);white-space:nowrap">${esc(nm)}</div>
         <div class="seg" style="flex:1;display:flex;gap:6px;height:22px"></div>
         <div class="num" style="width:90px;text-align:right;font:700 28px var(--mono);letter-spacing:.04em;color:var(--ivory)">0</div>`;
       const sg = row.querySelector(".seg");
       const segs = [...Array(NSEG)].map(() => { const d = el("div", "", sg); d.style.cssText = "flex:1;border-radius:3px;background:rgba(242,237,227,.1);"; return d; });
-      return { row, segs, num: row.querySelector(".num"), v, drip: nm === "DRIP" }; });
-    return { br, cs, tag, lead, card, rows, lv: card.querySelector(".lv"), NSEG };
+      return { row, segs, num: row.querySelector(".num"), v, drip: v >= 100 }; });
+    return { br, cs, tag, lead, card, rows, lv: card.querySelector(".lv"), NSEG, level: Math.max(1, Math.round(+P.level || 1)) };
   },
   frame(k, L, s) {
     const lt = k.lt, [hx, ht, hw, chin] = k.head;
@@ -63,7 +75,7 @@ FX.def("stat-bars", {
     // bars
     let tot = 0;
     s.rows.forEach((r, i) => {
-      const t0 = 0.22 + i * 0.12;
+      const t0 = 0.22 + i * (s.rows.length > 3 ? 0.24 / (s.rows.length - 1) : 0.12);
       const f = r.drip ? ioCubic(clamp((lt - t0) / 0.44)) : oCubic(clamp((lt - t0) / 0.36));
       const val = r.v * f;
       tot += val;
@@ -78,6 +90,6 @@ FX.def("stat-bars", {
       r.num.style.color = max ? "var(--ember)" : "var(--ivory)";
       r.num.style.transform = `scale(${(1 + 0.25 * flash).toFixed(3)})`;
     });
-    txt(s.lv, String(Math.max(1, Math.round(99 * ioCubic(clamp((lt - 0.16) / 0.6))))));
+    txt(s.lv, String(Math.max(1, Math.round(s.level * ioCubic(clamp((lt - 0.16) / 0.6))))));
   },
 });

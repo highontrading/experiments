@@ -5,10 +5,13 @@ FX.def("banknote", {
   desc: "An engraved ivory banknote glides in over the softened shot, with hand-drawn guilloche rosettes, a rolling ember serial number and an oval engraved portrait of the live footage, then a foil glint sweeps across.",
   use: "Money, value, pricing or 'worth it' moments: when you want a figure or a person to feel minted.",
   needs: ["head"],
-  params: { value: "100", words: "ONE HUNDRED", serial: "VX 0247 1993" },
+  // words: *…* is set in italic; serial: digits roll before locking
+  params: { value: "100", words: "ONE *Hundred* VIBES", serial: "VX 0247 1993", bank: "RESERVE OF VIBE", signature: "J. Vibe" },
   pre: 0.02, post: 0.1,
   sfx: [["pv-swipe", 0.0, -15], ["paper", 0.08, -18], ["pv-tick2", 0.36, -22], ["pv-shimmer", 0.5, -19], ["pv-whoosh", 0.98, -18]],
   setup(L) {
+    const P = this.params;
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const NW = 600, NH = 1170;
     const wrap = el("div", "abs", L.OV);
     wrap.style.cssText = `left:240px;top:392px;width:${NW}px;height:${NH}px;perspective:1600px;`;
@@ -53,15 +56,17 @@ FX.def("banknote", {
     const pring = el("div", "abs", por); pring.style.cssText = "inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(28,26,24,.7), inset 0 0 30px rgba(60,48,30,.35);";
     // type
     const T = (css, html) => { const d = el("div", "abs", note, html); d.style.cssText = "white-space:nowrap;color:#1C1A18;" + css; return d; };
-    T("left:0;width:600px;text-align:center;top:52px;font:700 20px var(--mono);letter-spacing:.42em;text-indent:.42em", "RESERVE OF VIBE");
+    const bank = T("left:0;width:600px;text-align:center;top:52px;font:700 20px var(--mono);letter-spacing:.42em;text-indent:.42em", esc(P.bank));
     T("left:0;width:600px;text-align:center;top:82px;font:500 14px var(--mono);letter-spacing:.3em;text-indent:.3em;color:rgba(28,26,24,.6)", "LEGAL TENDER FOR ALL CONTENT");
-    T("left:52px;top:112px;font:400 84px/1 var(--serif);letter-spacing:-.02em", "100");
-    T("left:0;width:600px;text-align:center;top:712px;font:400 48px/1 var(--serif);letter-spacing:.12em;text-indent:.12em", "ONE <i style='letter-spacing:.02em'>Hundred</i> VIBES");
+    const val1 = T("left:52px;top:112px;font:400 84px/1 var(--serif);letter-spacing:-.02em", esc(P.value));
+    const wparts = String(P.words).split("*");   // odd parts are italic
+    const words = T("left:0;width:600px;text-align:center;top:712px;font:400 48px/1 var(--serif);letter-spacing:.12em;text-indent:.12em",
+      wparts.map((t, i) => i % 2 ? `<i style='letter-spacing:.02em'>${esc(t)}</i>` : esc(t)).join(""));
     T("left:0;width:600px;text-align:center;top:770px;font:500 15px var(--mono);letter-spacing:.34em;text-indent:.34em;color:rgba(28,26,24,.6)", "SERIES MMXXVI · ENGRAVED IN CODE");
-    const sig = T("left:62px;top:1040px;font:400 46px Hand;color:rgba(28,26,24,.82)", "J. Vibe");
+    const sig = T("left:62px;top:1040px;font:400 46px Hand;color:rgba(28,26,24,.82)", esc(P.signature));
     T("left:62px;top:1098px;width:170px;height:1px;background:rgba(28,26,24,.5)", "");
     T("left:62px;top:1106px;font:500 13px var(--mono);letter-spacing:.24em;color:rgba(28,26,24,.6)", "CHIEF CASHIER");
-    T("right:52px;bottom:48px;font:400 120px/1 var(--serif);letter-spacing:-.03em", "100");
+    const val2 = T("right:52px;bottom:48px;font:400 120px/1 var(--serif);letter-spacing:-.03em", esc(P.value));
     const serA = T("right:56px;top:126px;font:700 24px var(--mono);letter-spacing:.14em;color:#FF5A1F", "");
     const serB = T("left:0;width:600px;text-align:center;top:1012px;font:700 18px var(--mono);letter-spacing:.2em;color:rgba(28,26,24,.7)", "");
     // foil glint
@@ -69,9 +74,26 @@ FX.def("banknote", {
     foil.style.cssText = "left:-300px;top:-100px;width:300px;height:1700px;background:linear-gradient(90deg, transparent, rgba(255,255,255,.0) 20%, rgba(255,250,235,.55) 50%, rgba(255,255,255,0) 80%, transparent);mix-blend-mode:soft-light;transform:rotate(18deg);";
     const foil2 = el("div", "abs", note);
     foil2.style.cssText = "left:-300px;top:-100px;width:110px;height:1700px;background:linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);mix-blend-mode:overlay;transform:rotate(18deg);";
-    return { wrap, note, pf, serA, serB, foil, foil2 };
+    // longer texts shrink to fit (factor exactly 1 when no wider than the default); measured in frame() as fonts load after setup()
+    const cx2 = document.createElement("canvas").getContext("2d");
+    const tw = (font, t, ls) => { cx2.font = font; return cx2.measureText(t).width + [...t].length * ls; };
+    const wtw = (t, ls) => t.split("*").reduce((a, p, i) => a + (i % 2 ? tw("italic 400 48px Serif", p, 0.96) : tw("400 48px Serif", p, ls)), 0);
+    const fit = (e, base, w, wDef, maxW) => { const lim = Math.max(maxW, wDef); e.style.fontSize = w <= lim ? base + "px" : (base * lim / w).toFixed(2) + "px"; };
+    const serial = String(P.serial);
+    const fitAll = () => {
+      const v = String(P.value);
+      fit(val1, 84, tw("400 84px Serif", v, -1.68), tw("400 84px Serif", "100", -1.68), 250);
+      fit(val2, 120, tw("400 120px Serif", v, -3.6), tw("400 120px Serif", "100", -3.6), 0);   // no wider than "100": the lower serial sits to its left
+      fit(words, 48, wtw(String(P.words), 5.76), wtw("ONE *Hundred* VIBES", 5.76), 500);
+      fit(bank, 20, tw("700 20px Mono", String(P.bank), 8.4), tw("700 20px Mono", "RESERVE OF VIBE", 8.4), 500);
+      fit(sig, 46, tw("400 46px Hand", String(P.signature), 0), tw("400 46px Hand", "J. Vibe", 0), 210);
+      fit(serA, 24, tw("700 24px Mono", serial, 3.36), tw("700 24px Mono", "VX 0247 1993", 3.36), 250);
+      fit(serB, 18, tw("700 18px Mono", serial, 3.6), tw("700 18px Mono", "VX 0247 1993", 3.6), 460);
+    };
+    return { wrap, note, pf, serA, serB, foil, foil2, fitAll, serial };
   },
   frame(k, L, s) {
+    s.fitAll();
     const lt = k.lt;
     const env = k.env(0.25, 0.2);
     L.video({ blur: 16 * env, filter: `brightness(${(1 - 0.45 * env).toFixed(3)})` });
@@ -91,7 +113,7 @@ FX.def("banknote", {
     s.pf.style.backgroundPosition = `${(196 - cx / 1080 * bw).toFixed(1)}px ${(252 - cy / 1920 * bh).toFixed(1)}px`;
     // serial rolls then locks
     const roll = clamp((lt - 0.2) / 0.45), r = rng(Math.floor(lt * 30) + 7);
-    const target = "VX 0247 1993";
+    const target = s.serial;
     const ser = [...target].map((c, i) => (/\d/.test(c) && roll < 1 && i / target.length >= roll * 0.9) ? String(Math.floor(r() * 10)) : c).join("");
     txt(s.serA, ser); txt(s.serB, ser);
     // foil glint passes

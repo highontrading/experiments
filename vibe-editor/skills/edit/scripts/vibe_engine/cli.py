@@ -13,6 +13,7 @@ from .core import (DEFAULT_BRAND, LIB, VERSION, WS_DIRS, VibeError, build_segmen
                    sounds_reg, timeline_text, transcribe, TimeMap, ws_paths)
 
 PIP_PKGS = ["faster-whisper", "imageio-ffmpeg", "fonttools", "onnxruntime", "numpy"]
+FX_PKGS = ["playwright", "opencv-python-headless"]   # Vibe Editor Pro: VIBE FX browser renderer + image tools
 
 
 def pip_install(pkgs):
@@ -51,7 +52,43 @@ def cmd_install(a):
                 info("✅ AI cut-out model ready")
             except VibeError as e:
                 info(f"⚠️  {e}")
+    if render.vibe_fx:
+        install_fx()
     info("\n🎉 Vibe Editor is installed. Run `doctor` to double-check.")
+
+
+def fx_browser_ok():
+    import asyncio
+    from vibe_fx import bridge
+
+    async def go():
+        from playwright.async_api import async_playwright
+        async with async_playwright() as pw:
+            b = await bridge._launch(pw)
+            await b.close()
+    try:
+        asyncio.run(go())
+        return True, ""
+    except Exception as e:
+        return False, str(e).splitlines()[0][:300]
+
+
+def install_fx():
+    info("Installing the VIBE FX renderer (Pro)…")
+    ok, err = pip_install(FX_PKGS)
+    if not ok:
+        info("⚠️  VIBE FX packages could not be installed — premium effects will be skipped:\n" + err)
+        return
+    ok, why = fx_browser_ok()
+    if not ok:
+        info("Downloading the VIBE FX browser (one time, ~150 MB)…")
+        p = subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"], capture_output=True, text=True)
+        ok, why = fx_browser_ok()
+        if not ok:
+            info("⚠️  No browser for VIBE FX: " + (p.stderr[-400:] or why) +
+                 "\n   Installing Google Chrome also works (it is found automatically).")
+            return
+    info("✅ VIBE FX ready (122 premium effects)")
 
 
 def cmd_doctor(a):
@@ -82,6 +119,14 @@ def cmd_doctor(a):
             ("" if os.path.exists(mp) else " — model downloads on first use"), "python3 vibe.py install", soft=True)
     else:
         row(False, "AI cut-out runtime missing (text-behind / cut-out effects disabled)", "python3 vibe.py install", soft=True)
+    if render.vibe_fx:
+        fok, why = render.vibe_fx.available()
+        if fok:
+            fok, why = fx_browser_ok()
+        row(fok, f"VIBE FX (Pro): {len(render.vibe_fx.catalog())} premium effects" + ("" if fok else f" — {why}"),
+            "python3 vibe.py install", soft=True)
+    else:
+        info("ℹ️  Standard edition (VIBE FX premium effects come with Vibe Editor Pro)")
     ws = find_ws(a.ws)
     set_ws(ws)
     fonts = fonts_reg()
@@ -282,11 +327,48 @@ def cmd_list(a):
         info(f"\nEFFECTS ({len(docs)} types; full options in reference/edit-plan.md)")
         for k in sorted(docs):
             info(f"  {k:16s} {docs[k]}")
+    if what in ("fx", "all"):
+        list_fx(a)
     if what in ("presets", "all"):
         reg = presets_reg()
         info(f"\nPRESET COMBOS ({len(reg)})  — use {{\"type\": \"<name>\", \"at\": …, \"text\": …}}")
         for k, v in reg.items():
             info(f"  {k:18s} {v.get('desc', '')}{mark(v)}")
+
+
+FX_CATS = {"person": "Person · AI cut-out", "camera": "Camera & video", "text": "Text & titles", "ui": "UI mockups",
+           "data": "Data & infographics", "decor": "Decor & graphics", "frame": "Frames & transitions"}
+
+
+def list_fx(a):
+    vf = render.vibe_fx
+    if not vf:
+        info("\nVIBE FX: 122 premium cinematic effects come with Vibe Editor Pro.")
+        return
+    cat = vf.catalog()
+    if getattr(a, "id", None):
+        m = cat.get(a.id)
+        if not m:
+            die(f"No VIBE FX effect '{a.id}'. Run `list fx`.")
+        info(f"{a.id} — {m['name']}  [{FX_CATS.get(m['cat'], m['cat'])}]\n  {m['desc']}\n  Use: {m['use']}")
+        info(f"  Needs: {', '.join(m.get('needs') or []) or 'nothing (works on any shot)'}")
+        info(f"  Params: {json.dumps(m.get('params') or {}, ensure_ascii=False)}")
+        info(f'  Event: {{"type": "fx", "effect": "{a.id}", "at": "<phrase>", "dur": {m.get("dur", 1.2)}'
+             + (f', "params": {json.dumps(m.get("params"), ensure_ascii=False)}' if m.get("params") else "") + "}")
+        return
+    q = (getattr(a, "find", None) or "").lower()
+    rows = [(k, m) for k, m in sorted(cat.items(), key=lambda x: (x[1]["cat"], x[0]))
+            if (not getattr(a, "cat", None) or m["cat"] == a.cat)
+            and (not q or q in (k + " " + m["name"] + " " + m["desc"] + " " + m["use"]).lower())]
+    info(f"\nVIBE FX — PREMIUM EFFECTS ({len(rows)} of {len(cat)}) — "
+         f"use {{\"type\": \"fx\", \"effect\": \"<id>\", \"at\": …}}; `list fx --id <id>` for params")
+    last = None
+    for k, m in rows:
+        if m["cat"] != last:
+            last = m["cat"]
+            info(f"  — {FX_CATS.get(last, last)}")
+        p = ", ".join(m.get("params") or {})
+        info(f"  {k:20s} {m['use'][:96]}" + (f"  [params: {p}]" if p else ""))
 
 
 def cmd_save(a):
@@ -413,8 +495,11 @@ def main(argv=None):
 
     p = sp.add_parser("list")
     p.add_argument("what", nargs="?", default="all",
-                   choices=["all", "captions", "looks", "sfx", "sounds", "fonts", "effects", "presets"])
+                   choices=["all", "captions", "looks", "sfx", "sounds", "fonts", "effects", "presets", "fx"])
     p.add_argument("--ws")
+    p.add_argument("--cat", help="fx: only this category (person, camera, text, ui, data, decor, frame)")
+    p.add_argument("--find", help="fx: search name / description")
+    p.add_argument("--id", help="fx: full details of one effect")
     p.set_defaults(fn=cmd_list)
 
     p = sp.add_parser("save")

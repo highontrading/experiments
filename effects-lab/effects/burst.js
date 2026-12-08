@@ -4,7 +4,7 @@ FX.def("burst", {
   desc: "A crisp graphic starburst detonates from his open palm: ivory rays streak outward with ember sparks, a shock ring expands, chips tumble away and a smaller echo pulse follows.",
   use: "Punctuation for a reveal, a 'boom' line or a big number: anywhere a beat needs an impact.",
   needs: ["head"],
-  params: { x: 450, y: 770 },
+  params: { x: 450, y: 770 },   // burst origin in frame px (1080x1920), e.g. on the open palm
   pre: 0.02, post: 0.08,
   sfx: [["pv-thump", 0.04, -11], ["pv-shimmer", 0.06, -18], ["pv-pop3", 0.55, -17], ["pv-glow", 0.56, -24]],
   setup(L) {
@@ -14,12 +14,12 @@ FX.def("burst", {
     const chips = [...Array(22)].map((_, i) => ({ a: r() * Math.PI * 2, R: 220 + r() * 380, kind: i % 3, s: 6 + r() * 8, spin: (r() - 0.5) * 10,
       del: 0.02 + r() * 0.06, ember: i === 5 || i === 16 }));
     const echo = [...Array(20)].map((_, i) => ({ a: (i + 0.5) / 20 * Math.PI * 2, R: 200 + r() * 140 }));
-    return { rays, chips, echo };
+    return { rays, chips, echo, ox: +this.params.x, oy: +this.params.y };
   },
   frame(k, L, s) {
     const lt = k.lt, d = k.d; let g = L.cb;
     L.cut(true);
-    const ox = 450, oy = 770;
+    const ox = s.ox, oy = s.oy;
     const fade = 1 - k.out(0.2, iCubic);
     // tiny camera kick on impact
     const kick = Math.exp(-9 * Math.max(0, lt - 0.04)) * Math.sin(Math.max(0, lt - 0.04) * 30) * (lt > 0.04 ? 1 : 0);

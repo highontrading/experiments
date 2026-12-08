@@ -5,10 +5,17 @@ FX.def("phone-frame", {
   desc: "The whole shot pulls back into a titanium phone that swings through 3D and settles front-on, plays as a reel with a live like, then pushes back through the glass to full frame.",
   use: "'Posted this', app demos, or any beat about content on a feed: it turns the footage into a phone screen and back.",
   needs: ["plate"],
-  params: { handle: "@vibe.fx", likes: "24.8K" },
+  params: { handle: "@vibe.fx", likes: "24.8K", comments: "1,204", caption: "Shot on nothing but code." },   // likes ticks up by one step when liked
   pre: 0.0, post: 0.08,
   sfx: [["pv-whoosh", 0.0, -16, -0.2], ["pv-thump", 0.3, -17], ["heart-pop", 0.62, -18, 0.3], ["pv-whip", 0.88, -17]],
   setup(L) {
+    const P = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const likes = String(P.likes), ini = (String(P.handle).match(/[A-Za-z0-9]/) || ["V"])[0].toUpperCase();
+    // the like adds one step in the last shown digit: "24.8K" -> "24.9K", "1,204" -> "1,205"
+    const m = likes.match(/^([\d,]*\.?\d+)(\D*)$/);
+    let liked = likes;
+    if (m) { const dec = (m[1].split(".")[1] || "").length, n = parseFloat(m[1].replace(/,/g, "")) + Math.pow(10, -dec);
+      liked = n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: m[1].includes(",") }) + m[2]; }
     const stage = el("div", "abs", L.OV);
     stage.style.cssText = "left:0;top:0;width:1080px;height:1920px;perspective:2600px;perspective-origin:540px 900px;";
     const shadow = el("div", "abs", stage);
@@ -40,23 +47,29 @@ FX.def("phone-frame", {
         <div style="width:78px;height:38px;border-radius:12px;border:3px solid rgba(242,237,227,.55);padding:4px"><div style="width:72%;height:100%;border-radius:6px;background:#F2EDE3"></div></div></div>
       <div style="position:absolute;left:84px;top:196px;font:600 60px var(--sans);letter-spacing:-.01em">Reels</div>
       <div style="position:absolute;right:70px;top:1180px;display:flex;flex-direction:column;align-items:center;gap:22px;font:500 34px var(--mono);letter-spacing:.04em">
-        <div class="hw" style="display:flex;flex-direction:column;align-items:center;gap:10px">${heart}<span class="lk">24.8K</span></div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px">${bubble}<span>1,204</span></div>
+        <div class="hw" style="display:flex;flex-direction:column;align-items:center;gap:10px">${heart}<span class="lk">${esc(likes)}</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px">${bubble}<span>${esc(P.comments)}</span></div>
         <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px">${send}<span>Share</span></div></div>
       <div style="position:absolute;left:84px;bottom:250px;display:flex;align-items:center;gap:26px">
-        <div style="width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#2c2c30,#151517);border:3px solid #F2EDE3;display:flex;align-items:center;justify-content:center;font:italic 400 58px var(--serif)">V</div>
-        <div style="font:600 50px var(--sans)">@vibe.fx</div>
+        <div style="width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#2c2c30,#151517);border:3px solid #F2EDE3;display:flex;align-items:center;justify-content:center;font:italic 400 58px var(--serif)">${esc(ini)}</div>
+        <div class="hd" style="font:600 50px var(--sans)">${esc(P.handle)}</div>
         <div style="padding:14px 34px;border-radius:999px;border:2px solid rgba(242,237,227,.6);font:600 40px var(--sans)">Follow</div></div>
-      <div style="position:absolute;left:84px;bottom:160px;font:500 44px var(--sans);color:rgba(242,237,227,.82)">Shot on nothing but code. <span style="color:rgba(242,237,227,.5)">more</span></div>
+      <div class="cp" style="position:absolute;left:84px;bottom:160px;font:500 44px var(--sans);color:rgba(242,237,227,.82)">${esc(P.caption)} <span style="color:rgba(242,237,227,.5)">more</span></div>
       <div style="position:absolute;left:84px;right:84px;bottom:110px;height:6px;border-radius:3px;background:rgba(242,237,227,.25)"><div class="pr" style="width:30%;height:100%;border-radius:3px;background:#F2EDE3"></div></div>`;
     const glare = el("div", "abs", screen);
     glare.style.cssText = "left:-1080px;top:0;width:3240px;height:1920px;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.10) 47%,rgba(255,255,255,.02) 52%,transparent 60%);";
     const rim = el("div", "abs", phone);
     rim.style.cssText = "left:0;top:0;width:1080px;height:1920px;pointer-events:none;";
-    return { stage, shadow, phone, slabs, bezel, btns, screen, foot, ui, glare, rim, hrt: ui.querySelector(".hrt path"), hw: ui.querySelector(".hw svg"), lk: ui.querySelector(".lk"), pr: ui.querySelector(".pr") };
+    return { stage, shadow, phone, slabs, bezel, btns, screen, foot, ui, glare, rim, hrt: ui.querySelector(".hrt path"), hw: ui.querySelector(".hw svg"), lk: ui.querySelector(".lk"), pr: ui.querySelector(".pr"),
+      hd: ui.querySelector(".hd"), cp: ui.querySelector(".cp"), likes, liked, fit: 0 };
   },
   frame(k, L, s) {
     const lt = k.lt, d = k.d;
+    if (!s.fit) {   // a long handle or caption shrinks to fit the screen (measured once fonts are loaded); defaults untouched
+      s.fit = 1;
+      const fit = (e, maxW, px) => { e.style.whiteSpace = "nowrap"; const w = e.offsetWidth; if (w > maxW) e.style.fontSize = `${(px * maxW / w).toFixed(1)}px`; };
+      fit(s.hd, 440, 50); fit(s.cp, 900, 44);
+    }
     // pull back (spring), then push back in through the glass at the end
     const pull = spring(lt, 0.78, 12);
     const push = ioCubic(clamp((lt - (d - 0.26)) / 0.26));
@@ -93,7 +106,7 @@ FX.def("phone-frame", {
     const lk = lt > 0.62;
     s.hrt.setAttribute("fill", lk ? "#FF5A1F" : "none"); s.hrt.setAttribute("stroke", lk ? "#FF5A1F" : "#F2EDE3");
     s.hw.style.transform = `scale(${(1 + 0.4 * Math.sin(clamp((lt - 0.62) / 0.16) * Math.PI)).toFixed(3)})`;
-    txt(s.lk, lk ? "24.9K" : "24.8K");
+    txt(s.lk, lk ? s.liked : s.likes);
     // glare slides with the rotation
     s.glare.style.transform = `translateX(${(ry * 22 + 260 * drift).toFixed(1)}px)`;
     s.glare.style.opacity = g.toFixed(3);

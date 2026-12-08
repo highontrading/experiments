@@ -8,7 +8,7 @@ FX.def("outline-fill", {
   pre: 0.02, post: 0.1,
   sfx: [["pv-whoosh", 0.0, -16], ["pv-riser", 0.18, -22], ["pv-pop", 0.3, -22, -0.3], ["pv-pop2", 0.4, -22, -0.1], ["pv-pop3", 0.5, -22, 0.1], ["pv-pop", 0.6, -22, 0.3], ["pv-thump", 0.8, -13]],
   setup(L) {
-    const word = "ICON";
+    const P = this.params, word = String(P.word);
     const shade = el("div", "abs", L.OV);
     shade.style.cssText = "left:0;top:980px;width:1080px;height:940px;background:linear-gradient(180deg,rgba(10,10,11,0),rgba(10,10,11,.55) 45%,rgba(10,10,11,.7));";
     const wrap = el("div", "abs", L.OV);
@@ -29,10 +29,22 @@ FX.def("outline-fill", {
     lab.innerHTML = `OUTLINE <span style="color:var(--faint)">→</span> SOLID`;
     const pct = el("div", "abs label", L.OV);
     pct.style.cssText += ";right:120px;top:1050px;text-align:right;font-variant-numeric:tabular-nums;";
-    return { shade, wrap, letters, dot, lab, pct };
+    return { shade, wrap, letters, dot, lab, pct, word, fit: 0,
+      stg: letters.length <= 4 ? 0.1 : 0.3 / (letters.length - 1) };   // longer words fill faster, finishing on time
   },
   frame(k, L, s) {
     const lt = k.lt;
+    if (!s.fit) {   // longer words shrink to fit (measured here: web fonts are loaded by the first frame); default stays 410px
+      s.fit = 1;
+      const g = document.createElement("canvas").getContext("2d"); g.font = "400 410px Condensed";
+      const w = g.measureText(s.word).width + 12 * [...s.word].length, sc = w > 760 ? 760 / w : 1;
+      if (sc < 1) {
+        s.wrap.style.top = `${(1090 + 410 * (1 - sc) * 0.6).toFixed(1)}px`;
+        s.letters.forEach(o => { o.sp.style.fontSize = `${(410 * sc).toFixed(1)}px`; o.sp.style.margin = `0 ${(6 * sc).toFixed(2)}px`; });
+        s.dot.style.right = `${(-78 * sc).toFixed(1)}px`; s.dot.style.bottom = `${(62 * sc).toFixed(1)}px`;
+        s.dot.style.width = s.dot.style.height = `${(58 * Math.max(sc, 0.6)).toFixed(1)}px`;
+      }
+    }
     const ex = k.out(0.18, iCubic);
     const ea = k.env(0.2, 0.18);
     fx(s.shade, ea, 0);
@@ -41,7 +53,7 @@ FX.def("outline-fill", {
       const a = oExpo(clamp((lt - i * 0.035) / 0.34));
       fx(o.sp, Math.min(clamp(a * 1.5), 1), (1 - a) * 14, `translateY(${((1 - a) * 160).toFixed(1)}px)`);
       // liquid fill, bottom to top, with a rolling wave front
-      const fp = ioCubic(clamp((lt - 0.24 - i * 0.1) / 0.26));
+      const fp = ioCubic(clamp((lt - 0.24 - i * s.stg) / 0.26));
       const lvl = 100 * (1 - fp);                               // % from top where the fill surface sits
       const amp = 2.6 * Math.sin(fp * Math.PI);                // wave only while moving
       const pts = [];

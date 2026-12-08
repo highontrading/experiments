@@ -9,9 +9,16 @@ FX.def("sketch-words", {
   pre: 0.02, post: 0.1,
   sfx: [["paper", 0.02, -21], ["pv-swipe", 0.14, -24, -0.3], ["pv-swipe", 0.34, -24, 0.3], ["pv-shimmer", 0.56, -24], ["pv-tick", 0.74, -23], ["pv-reverse", 1.0, -23]],
   setup(L) {
-    const lines = [{ w: "rough", x: 96, y: 1372, it: false }, { w: "draft.", x: 330, y: 1556, it: true }];
-    const FS = 214;
-    const span = (w) => [...w].map(c => `<tspan>${c}</tspan>`).join("");
+    const P = this.params;
+    const lines = [{ w: String(P.line1), x: 96, y: 1372, it: false }, { w: String(P.line2), x: 330, y: 1556, it: true }];
+    // longer words: shrink both lines together to fit the 96..1000 px column; line 2 slides left before anything shrinks
+    const g = document.createElement("canvas").getContext("2d");
+    const mw = (l) => { g.font = `${l.it ? "italic " : ""}400 214px Serif`; return g.measureText(l.w).width - 2 * [...l.w].length; };
+    const K = Math.min(1, ...lines.map(l => 904 / mw(l)));
+    const FS = K < 1 ? 214 * K : 214;
+    lines[1].x = Math.max(96, Math.min(330, 1000 - mw(lines[1]) * K));
+    const esc = (c) => c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : c;
+    const span = (w) => [...w].map(c => `<tspan>${esc(c)}</tspan>`).join("");
     const T = (cls, extra) => lines.map((l, i) =>
       `<text class="${cls} l${i}" x="${l.x}" y="${l.y}" style="font-family:var(--serif);font-size:${FS}px;${l.it ? "font-style:italic;" : ""}letter-spacing:-2px" ${extra}>${span(l.w)}</text>`).join("");
     const scrim = el("div", "abs", L.OV);
@@ -33,9 +40,9 @@ FX.def("sketch-words", {
       </defs>
       <g class="guides" stroke="#F2EDE3" stroke-width="1.5" fill="none">
         <path class="g0" pathLength="1" stroke-dasharray="1 1" opacity=".22" d="M 60 1372 H 1000"/>
-        <path class="g1" pathLength="1" stroke-dasharray="1 1" opacity=".14" d="M 60 1274 H 1000"/>
+        <path class="g1" pathLength="1" stroke-dasharray="1 1" opacity=".14" d="M 60 ${1372 - 98 * K} H 1000"/>
         <path class="g2" pathLength="1" stroke-dasharray="1 1" opacity=".22" d="M 60 1556 H 1000"/>
-        <path class="g3" pathLength="1" stroke-dasharray="1 1" opacity=".14" d="M 60 1458 H 1000"/>
+        <path class="g3" pathLength="1" stroke-dasharray="1 1" opacity=".14" d="M 60 ${1556 - 98 * K} H 1000"/>
         <path class="g4" pathLength="1" stroke-dasharray="1 1" opacity=".18" d="M 96 1190 V 1600"/>
       </g>
       <g filter="url(#sk-sh)">
@@ -46,7 +53,7 @@ FX.def("sketch-words", {
         </g>
       </g>
       <g class="lab" style="font:500 20px var(--mono);letter-spacing:.2em" fill="rgba(242,237,227,.5)">
-        <text x="1000" y="1360" text-anchor="end">BASELINE</text><text x="1000" y="1262" text-anchor="end">X-HEIGHT</text></g>
+        <text x="1000" y="1360" text-anchor="end">BASELINE</text><text x="1000" y="${1360 - 98 * K}" text-anchor="end">X-HEIGHT</text></g>
     </svg>`;
     const q = (sel) => [...root.querySelectorAll(sel)];
     const o1 = q(".o1 tspan"), o2 = q(".o2 tspan");
@@ -67,8 +74,9 @@ FX.def("sketch-words", {
     // letters: each glyph outline draws in ~0.3 s, staggered; the second pencil pass lags behind
     const D = 1700;
     const n = s.o1.length;
+    const sg = n > 11 ? 0.45 / (n - 1) : 0.045;   // long copy: tighter stagger so the last letter still lands in time
     s.o1.forEach((t, i) => {
-      const st = 0.04 + i * 0.045;
+      const st = 0.04 + i * sg;
       const v = ioSine(clamp((lt - st) / 0.3));
       const v2 = ioSine(clamp((lt - st - 0.07) / 0.3));
       t.setAttribute("stroke-dasharray", `${(v * D).toFixed(1)} ${D * 2}`);

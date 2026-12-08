@@ -5,11 +5,12 @@ FX.def("clone-trail", {
   desc: "The speaker dashes across the frame and back, leaving a trail of fading, time-delayed echo clones (the last one glowing ember) that snap back into him as he lands on his mark.",
   use: "Speed, energy and 'moving fast' beats, transitions between ideas, or a stylish closer.",
   needs: ["cut", "plate"],
-  params: { echoes: 6 },
+  params: { echoes: 6, label: "TRAIL" },   // echoes: number of clones, 1-12
   pre: 0.02, post: 0.1,
   sfx: [["pv-whip", 0.04, -15, -0.5], ["pv-whoosh", 0.52, -16, 0.5], ["pv-whip", 1.06, -17, 0], ["pv-thump", 1.32, -16]],
   setup(L) {
-    const N = 6;
+    const P = this.params;
+    const N = Math.max(1, Math.min(12, Math.round(+P.echoes) || 6));
     const ns = "http://www.w3.org/2000/svg";
     const holder = document.createElementNS(ns, "svg");
     holder.setAttribute("width", "0"); holder.setAttribute("height", "0");
@@ -21,7 +22,8 @@ FX.def("clone-trail", {
     for (let j = N; j >= 1; j--) { const d = el("div", "person", L.IB); d.dataset.j = j; clones.push(d); }
     const lab = el("div", "abs label", L.OV);
     lab.style.cssText += ";left:72px;top:1470px;display:flex;align-items:center;gap:14px;white-space:nowrap;";
-    lab.innerHTML = `<span class="dot"></span><span style="color:var(--ivory)">TRAIL</span><span>· ${String(N).padStart(2, "0")} ECHOES · 45 MS</span>`;
+    lab.innerHTML = `<span class="dot"></span><span class="nm" style="color:var(--ivory)"></span><span>· ${String(N).padStart(2, "0")} ECHO${N === 1 ? "" : "ES"} · 45 MS</span>`;
+    lab.querySelector(".nm").textContent = String(P.label);
     return { clones, N, lab };
   },
   frame(k, L, s) {

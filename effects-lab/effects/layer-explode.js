@@ -5,11 +5,12 @@ FX.def("layer-explode", {
   desc: "The shot splits into four labelled glass layers (set, talent, type, interface) that fan apart in 3D perspective, drift, then snap back together into the live frame.",
   use: "Behind-the-scenes, 'how it's made' or process beats: whenever you want to show that an edit is built in layers.",
   needs: ["cut", "plate"],
-  params: { word: "Vibe" },
+  params: { word: "Vibe", caption: "Built in layers" },
   pre: 0.0, post: 0.1,
   sfx: [["pv-whoosh", 0.0, -15], ["pv-glass", 0.14, -20, -0.3], ["pv-tick", 0.2, -22, -0.1], ["pv-tick2", 0.26, -22, 0.1], ["pv-tick", 0.32, -22, 0.3],
     ["pv-reverse", 0.86, -19], ["pv-thump", 1.05, -12]],
   setup(L) {
+    const P = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const root = el("div", "abs", L.OV);
     root.style.cssText = "left:0;top:0;width:1080px;height:1920px;perspective:2600px;perspective-origin:540px 900px;overflow:hidden;";
     const bg = el("div", "abs", root);
@@ -40,18 +41,18 @@ FX.def("layer-explode", {
     tal.face.style.background = "rgba(242,237,227,.035)";
     // type layer: big serif word sitting behind the head
     const word = el("div", "abs serif", typ.face);
-    word.style.cssText = "left:0;width:1080px;top:560px;text-align:center;font-size:330px;line-height:1;color:var(--ivory);letter-spacing:-.03em;";
-    word.innerHTML = "<i>Vibe</i>";
+    word.style.cssText = "left:0;width:1080px;top:560px;text-align:center;font-size:330px;line-height:1;color:var(--ivory);letter-spacing:-.03em;white-space:nowrap;";
+    word.innerHTML = `<i>${esc(P.word)}</i>`;
     typ.face.style.background = "rgba(242,237,227,.025)";
     // interface layer: caption + meta pills over the legs
     ui.face.style.background = "rgba(242,237,227,.025)";
     const cap = el("div", "abs glass", ui.face);
     cap.style.cssText += ";left:120px;width:840px;top:1360px;height:150px;border-radius:999px;display:flex;align-items:center;gap:26px;padding:0 40px;";
-    cap.innerHTML = `<span class="dot" style="width:18px;height:18px"></span><span style="font:700 52px var(--sans);color:var(--ivory)">Built in layers</span><span style="margin-left:auto;font:500 34px var(--mono);letter-spacing:.14em;color:var(--muted)">00:01</span>`;
+    cap.innerHTML = `<span class="dot" style="width:18px;height:18px"></span><span class="ct" style="font:700 52px var(--sans);color:var(--ivory);white-space:nowrap">${esc(P.caption)}</span><span style="margin-left:auto;font:500 34px var(--mono);letter-spacing:.14em;color:var(--muted)">00:01</span>`;
     const chip = el("div", "abs", ui.face);
     chip.style.cssText = "left:120px;top:1550px;font:500 34px var(--mono);letter-spacing:.18em;color:var(--muted);";
     chip.textContent = "REC · 4K · 24FPS";
-    return { root, stack, grid, L4: [set, tal, typ, ui], person, word, cap, chip };
+    return { root, stack, grid, L4: [set, tal, typ, ui], person, word, cap, chip, ct: cap.querySelector(".ct") };
   },
   frame(k, L, s) {
     const lt = k.lt;
@@ -65,6 +66,12 @@ FX.def("layer-explode", {
     const kp = clamp((lt - 1.04) / 0.18);
     if (kp > 0 && kp < 1) L.cam({ s: 1 + 0.03 * Math.sin(kp * Math.PI) * (1 - kp) });
     if (live) return;
+    if (!s.fit) {  // long word / caption: shrink to fit the frame and the caption pill (defaults are narrower: unchanged)
+      const ww = s.word.firstChild.offsetWidth, cw = s.ct.offsetWidth;
+      if (ww > 0) { s.fit = 1;
+        if (ww > 980) s.word.style.fontSize = (330 * 980 / ww).toFixed(2) + "px";
+        if (cw > 560) s.ct.style.fontSize = (52 * 560 / cw).toFixed(2) + "px"; }
+    }
     L.video({ hide: true });
     const drift = ioSine(clamp((lt - 0.2) / 0.9));
     const ry = -40 * e - 7 * drift * e, rx = 14 * e, sc = 1 - 0.53 * e;

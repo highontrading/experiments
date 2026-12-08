@@ -9,6 +9,7 @@ FX.def("arrows-circles", {
   pre: 0.02, post: 0.08,
   sfx: [["pv-swipe", 0.08, -19, 0.1], ["paper", 0.1, -22, 0.1], ["pv-tick", 0.36, -21, 0.4], ["pv-swipe", 0.46, -20, 0.2], ["paper", 0.48, -23, 0.2], ["pv-tick2", 0.72, -21, 0.3], ["pv-reverse", 1.0, -22]],
   setup(L) {
+    const P = this.params;
     const R = rng(4242);
     const NS = "http://www.w3.org/2000/svg";
     // rough loop: >1 turn, slight spiral, wobbling radius
@@ -45,11 +46,17 @@ FX.def("arrows-circles", {
     const note = (x, y, t, rot) => { const n = el("div", "abs", L.OV);
       n.style.cssText = `left:${x}px;top:${y}px;font:400 76px/1 Hand;color:var(--ivory);white-space:nowrap;transform-origin:0 50%;text-shadow:0 3px 10px rgba(0,0,0,.5);`;
       n.dataset.rot = rot; n.textContent = t; return n; };
-    const n1 = note(668, 340, "the shades", -5);
-    const n2 = note(650, 1474, "real silver", -4);
-    return { svg, gHead, gBody, c1, s1, h1, c2, s2, h2, n1, n2, G };
+    const n1 = note(668, 340, String(P.note1), -5);
+    const n2 = note(650, 1474, String(P.note2), -4);
+    // longer notes shrink to fit the frame (factor is exactly 1 for the defaults); measured per frame since fonts load after setup
+    const cv = document.createElement("canvas").getContext("2d"); cv.font = "400 76px Hand";
+    const fit = (n, t, def, maxW) => { const w = cv.measureText(t).width, lim = Math.max(maxW, cv.measureText(def).width);
+      n.style.fontSize = w <= lim ? "76px" : (76 * lim / w).toFixed(2) + "px"; };
+    const fitAll = () => { cv.font = "400 76px Hand"; fit(n1, String(P.note1), "the shades", 340); fit(n2, String(P.note2), "real silver", 370); };
+    return { svg, gHead, gBody, c1, s1, h1, c2, s2, h2, n1, n2, G, fitAll };
   },
   frame(k, L, s) {
+    s.fitAll();
     const lt = k.lt, [hx, ht, hw, chin] = k.head;
     // head group follows the head (reference head at frame ~150)
     const dx = hx - 553, dy = ht - 356;

@@ -5,13 +5,13 @@ FX.def("karaoke-captions", {
   desc: "Clean bottom-third captions where an ember highlight glides from word to word in time, each word lifting as it is spoken and settling to ivory, with one serif-italic emphasis word.",
   use: "Any spoken line you want to land word by word: hooks, quotes and punchlines.",
   needs: [],
-  params: { text: "Every word lands | exactly on the *beat.*" },
+  params: { text: "Every word lands | exactly on the *beat.*" },   // "|" breaks the line, *word* = serif italic emphasis
   pre: 0.02, post: 0.1,
   sfx: [["pv-swipe", 0.0, -19], ["pv-tick", 0.16, -25], ["pv-tick", 0.28, -26], ["pv-tick", 0.4, -25], ["pv-tick", 0.52, -26], ["pv-tick2", 0.64, -25], ["pv-tick", 0.76, -26], ["pv-pop", 0.86, -18]],
   setup(L) {
-    const lines = [["Every", "word", "lands"], ["exactly", "on", "the", "*beat.*"]];
+    const lines = String(this.params.text).split("|").map(l => l.trim().split(/\s+/).filter(Boolean)).filter(l => l.length);
     const box = el("div", "abs", L.OV);
-    box.style.cssText = "left:60px;top:1318px;width:900px;text-align:center;";
+    box.style.cssText = `left:60px;top:${1318 - Math.max(0, lines.length - 2) * 114}px;width:900px;text-align:center;`;   // extra lines grow upward
     const pill = el("div", "abs", box);
     pill.style.cssText = "left:0;top:0;height:104px;border-radius:20px;background:var(--ember);box-shadow:0 14px 36px rgba(255,90,31,.32);";
     const words = [];
@@ -24,14 +24,22 @@ FX.def("karaoke-captions", {
         sp.style.cssText = `display:inline-block;position:relative;margin:0 1px;padding:0 11px;transform-origin:50% 70%;` +
           (it ? "font:italic 400 108px var(--serif);letter-spacing:-.01em;" : "font:800 82px 'Inter Display';letter-spacing:-.02em;");
         sp.textContent = it ? w.replace(/\*/g, "") : w;
-        words.push({ sp, li });
+        words.push({ sp, li, it });
       });
     });
-    return { box, pill, words };
+    return { box, pill, words, lines: [...box.children].slice(1) };
   },
   frame(k, L, s) {
+    if (!s.fit) {  // a line wider than the 900px caption box: shrink its words to fit (the default lines fit: unchanged)
+      s.fit = 1;
+      s.lines.forEach((ln, li) => {
+        const ws = s.words.filter(w => w.li === li), pad = ws.length * 24;
+        const tw = ws.reduce((a, w) => a + w.sp.offsetWidth + 2, 0);
+        if (tw > 900) { const f = (900 - pad) / (tw - pad); ws.forEach(w => { w.sp.style.fontSize = ((w.it ? 108 : 82) * f).toFixed(2) + "px"; }); }
+      });
+    }
     const lt = k.lt, d = k.d;
-    const N = s.words.length, T0 = 0.14, STEP = 0.12;
+    const N = s.words.length, T0 = 0.14, STEP = N > 7 ? 0.84 / N : 0.12;   // more than 7 words: the highlight speeds up to finish in time
     const u = (lt - T0) / STEP;                         // continuous word index
     const ex = iCubic(clamp((lt - (d - 0.18)) / 0.18));
     // block entrance: words rise in staggered with focus pull

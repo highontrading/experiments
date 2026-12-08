@@ -5,10 +5,13 @@ FX.def("kinetic-type", {
   desc: "A short line lands word by word on the beat, in mixed serif, heavy sans and mono, composed tightly around the speaker with some words tucked behind him and a camera kick on every hit.",
   use: "Punchlines, manifestos and slogans: any short sentence you want to feel designed rather than captioned.",
   needs: ["cut", "head"],
+  // exactly four words, one per slot: big serif italic (behind him), vertical heavy sans, small mono label, big serif + ember dot
   params: { words: ["Less", "NOISE.", "more", "presence"] },
   pre: 0.02, post: 0.1,
   sfx: [["pv-thump", 0.04, -14], ["pv-pop", 0.26, -17, 0.4], ["pv-tick2", 0.44, -18, -0.4], ["pv-thump", 0.6, -12], ["pv-whip", 1.0, -18]],
   setup(L) {
+    const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const W4 = this.params.words || [];
     const mk = (parent, x, y, html, css, pad = 40) => {
       const m = el("div", "abs", parent);
       m.style.cssText = `left:${x - pad}px;top:${y}px;overflow:hidden;padding:0 ${pad}px;white-space:nowrap;`;
@@ -16,18 +19,25 @@ FX.def("kinetic-type", {
       i.style.cssText = css + ";transform-origin:50% 80%;will-change:transform;";
       return { m, i };
     };
-    const w0 = mk(L.IB, 62, 420, "<i>Less</i>", "font:400 250px/1.08 var(--serif);color:var(--ivory);letter-spacing:-.03em;");
-    const w1 = mk(L.IB, 866, 590, "NOISE.", "font:800 140px/1.02 var(--sans);color:var(--ivory);letter-spacing:-.02em;", 0);
+    const w0 = mk(L.IB, 62, 420, `<i>${esc(W4[0])}</i>`, "font:400 250px/1.08 var(--serif);color:var(--ivory);letter-spacing:-.03em;");
+    const w1 = mk(L.IB, 866, 590, esc(W4[1]), "font:800 140px/1.02 var(--sans);color:var(--ivory);letter-spacing:-.02em;", 0);
     w1.m.style.writingMode = "vertical-rl"; w1.m.style.padding = "0";
     const w2 = mk(L.IF, 96, 1170, "", "font:500 40px/1.3 var(--mono);color:var(--bone);letter-spacing:.42em;text-transform:uppercase;");
-    w2.i.innerHTML = "<span style='color:var(--faint)'>—</span>&nbsp;MORE";
+    w2.i.innerHTML = `<span style='color:var(--faint)'>—</span>&nbsp;${esc(String(W4[2] ?? "").toUpperCase())}`;
     const w3 = mk(L.IF, 70, 1240, "<span>presence</span><span style='color:var(--ember)'>.</span>", "font:400 236px/1.12 var(--serif);color:var(--ivory);letter-spacing:-.035em;");
-    const w3c = splitChars(w3.i.firstChild, "presence");
+    const w3c = splitChars(w3.i.firstChild, String(W4[3] ?? ""));
     const rule = el("div", "abs", L.IF);
     rule.style.cssText = "left:96px;top:1225px;width:300px;height:2px;background:var(--hair);transform-origin:0 50%;";
     return { w: [w0, w1, w2, w3], w3c, rule };
   },
   frame(k, L, s) {
+    if (!s.fit) {  // longer words: shrink each slot's font to fit its space (the defaults are all smaller: unchanged)
+      s.fit = 1;
+      [[0, 250, 900], [1, 140, 560], [2, 40, 880], [3, 236, 920]].forEach(([i, fs, max]) => {   // word 1 runs vertically
+        const e = s.w[i].i, v = i === 1 ? s.w[i].m.offsetHeight : e.offsetWidth;
+        if (v > max) e.style.fontSize = (fs * max / v).toFixed(2) + "px";
+      });
+    }
     L.cut(true);
     const lt = k.lt, beats = [0.04, 0.26, 0.44, 0.6];
     // exit: every mask wipes its word upward, staggered

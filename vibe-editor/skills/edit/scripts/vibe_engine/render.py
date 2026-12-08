@@ -12,6 +12,12 @@ from .core import (FPS, SR, WARNINGS, VibeError, build_segments, die, ensure_fon
                    load_json, probe, resolve_job, run_ff, save_json, set_ws, slug, sound_path, TimeMap, warn, ws_paths)
 from .text import Ctx, ass_header, ass_time, ev_window
 
+try:  # VIBE FX premium pack (Vibe Editor Pro only)
+    import vibe_fx
+except Exception:  # standard edition, or a broken install: fx events are skipped with a note
+    vibe_fx = None
+FX_DUR = vibe_fx.FX_DEFAULT_DUR if vibe_fx else 1.2
+
 FORMATS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
 
 _MODULES = [fx_text, presets]
@@ -28,16 +34,16 @@ HIDE_CAPTIONS = set()
 for _m in _MODULES:
     ASS_HANDLERS.update(getattr(_m, "EVENTS", {}))
     HIDE_CAPTIONS |= set(getattr(_m, "HIDE_CAPTIONS", set()))
-HIDE_CAPTIONS |= fx_video.HIDE_CAPTIONS | {"cutout", "sticker", "frame_break"}
-KNOWN = set(ASS_HANDLERS) | set(fx_video.ASS_EVENTS) | fx_video.VIDEO_TYPES | ai.AI_TYPES | {"sfx", "preset"}
+HIDE_CAPTIONS |= fx_video.HIDE_CAPTIONS | {"cutout", "sticker", "frame_break", "fx"}
+KNOWN = set(ASS_HANDLERS) | set(fx_video.ASS_EVENTS) | fx_video.VIDEO_TYPES | ai.AI_TYPES | {"sfx", "preset", "fx"}
 
 _VIDEO_ALL = set(fx_video.VIDEO_TYPES) - {"broll", "image", "overlay"}
 SAFE_LEVELS = [
     set(),
     {"filter", "ass", "frame", "pullback", "layout", "text_mask", "slice", "double_exposure"},
     {"filter", "ass", "frame", "pullback", "layout", "text_mask", "slice", "double_exposure"} | ai.AI_TYPES | {"__behind__", "freeze",
-                                                                                                             "spotlight", "__blur__"},
-    _VIDEO_ALL | ai.AI_TYPES | {"__behind__", "__blur__", "ass", "filter"},
+                                                                                                             "spotlight", "__blur__", "fx"},
+    _VIDEO_ALL | ai.AI_TYPES | {"__behind__", "__blur__", "ass", "filter", "fx"},
     {"__captions_only__"},
 ]
 
@@ -90,7 +96,7 @@ def build_plan(ws, jd, edit, fmt, preview, force_front=None, drop_types=()):
                 r = ASS_HANDLERS[typ](ctx, e)
             if e.get("hide_captions", typ in HIDE_CAPTIONS):
                 if not r:  # video/AI effects have no ASS part: hide captions for their whole window
-                    r = ev_window(ctx, e, {"freeze": 1.2, "impact": 0.9, "dolly": 1.6}.get(typ, 2.0))
+                    r = ev_window(ctx, e, {"freeze": 1.2, "impact": 0.9, "dolly": 1.6, "fx": FX_DUR}.get(typ, 2.0))
                 hide.append(r)
             if e.get("sfx") and typ in ASS_HANDLERS and typ not in ("checklist", "counter", "countdown", "cta", "tag", "lower_third"):
                 at = r[0] if r else ctx.t(e.get("at"), 0.0)
@@ -247,7 +253,20 @@ def audio_graph(G, plan, edit, audio_idx, ws, ctx):
     return n
 
 
-def build_graph(plan, edit, ws, jd, preview, drop, base_path=None, mask_path=None):
+def fx_overlays(G, clips):
+    """Lay each rendered VIBE FX window (a JPG sequence of whole frames) over the graded video."""
+    for c in clips:
+        idx = G.add_input(["-framerate", str(FPS), "-start_number", str(c.n0 + 1), "-i",
+                           os.path.join(c.frames_dir, "%05d.jpg")])
+        lab = G.lab("fx")
+        G.push(f"[{idx}:v]scale={G.RW}:{G.RH},setsar=1,setpts=PTS-STARTPTS+{c.n0}/{FPS}/TB[{lab}]")
+        new = G.lab("v")
+        G.push(f"[{G.cur}][{lab}]overlay=eof_action=pass:repeatlast=0:"
+               f"enable='between(t,{(c.n0 - 0.4) / FPS:.4f},{(c.n1 + 0.4) / FPS:.4f})'[{new}]")
+        G.cur = new
+
+
+def build_graph(plan, edit, ws, jd, preview, drop, base_path=None, mask_path=None, fx_clips=()):
     ctx, events = plan["ctx"], plan["events"]
     G = fx_video.Graph(plan["RW"], plan["RH"], plan["tm"].duration, jd, preview)
     src = plan["job"]["source"]
@@ -275,6 +294,8 @@ def build_graph(plan, edit, ws, jd, preview, drop, base_path=None, mask_path=Non
         ai.apply_ai(G, ctx, events, pool, ws)
         if os.path.exists(os.path.join(jd, "behind.ass")) and "__behind__" not in drop:
             ai.apply_behind(G, "behind.ass", pool)
+    if fx_clips:
+        fx_overlays(G, fx_clips)
     fx_video.overlays(G, ctx, events, ws, look)
     fx_video.frames_layouts(G, ctx, events, ws)
     if "spotlight" not in drop:
@@ -350,13 +371,26 @@ def _render_once(ws, jd, edit, fmt, preview, drop, a, wd):
     tm = plan["tm"]
     need_ai = any(e.get("type") in ai.AI_TYPES for e in plan["events"]) or any(l[6] for l in ctx.lines)
     base_path = mask_path = None
+    fx_clips = []
+    need_fx = any(e.get("type") == "fx" for e in plan["events"])
+    if need_fx:
+        ok, why = vibe_fx.available() if vibe_fx else (False, "")
+        if not ok:
+            if not vibe_fx:
+                warn("✨ VIBE FX effects are part of Vibe Editor Pro — they were skipped in this video.")
+            else:
+                warn(f"✨ VIBE FX effects were skipped: {why}.")
+            need_fx = False
+            drop = set(drop) | {"fx"}
+            plan = build_plan(ws, jd, edit, fmt, preview, drop_types=drop)
+            ctx = plan["ctx"]
     if need_ai and not ai.available():
         warn("AI cut-out needs onnxruntime (`python3 vibe.py install`). Text-behind and cut-out effects were shown in front / skipped.")
         need_ai = False
         drop = set(drop) | set(ai.AI_TYPES) | {"__behind__"}
         plan = build_plan(ws, jd, edit, fmt, preview, drop_types=drop)
         ctx = plan["ctx"]
-    if need_ai:
+    if need_ai or need_fx:
         base_path = os.path.join(wd, "base.mp4")
         G0 = fx_video.Graph(plan["RW"], plan["RH"], tm.duration, wd, preview)
         sidx = G0.add_input(["-i", plan["job"]["source"]])
@@ -368,6 +402,9 @@ def _render_once(ws, jd, edit, fmt, preview, drop, a, wd):
                             "-preset", "ultrafast" if preview else "veryfast", "-crf", "16" if preview else "10",
                             "-r", str(FPS), "-pix_fmt", "yuv420p", "-t", f"{tm.duration:.3f}", base_path], cwd=wd,
                desc="base render")
+    if need_fx:
+        fx_clips = render_fx(plan, edit, wd, base_path, preview)
+    if need_ai:
         mask_path = os.path.join(wd, "mask.mkv")
         bg = behind_groups(ctx)
         wins = ai.ai_windows(ctx, plan["events"], bg)
@@ -400,7 +437,9 @@ def _render_once(ws, jd, edit, fmt, preview, drop, a, wd):
             # no AI available: draw behind-lines in front instead
             ctx.lines = [l[:6] + (False,) for l in ctx.lines]
             write_ass(ctx, os.path.join(wd, "overlay.ass"), behind=False)
-    G, n_sfx = build_graph(plan, edit, ws, wd, preview, drop, base_path, mask_path)
+    for c in fx_clips:  # after any plan rebuild above, so the sounds are not lost
+        plan["ctx"].extra_sfx += c.sounds
+    G, n_sfx = build_graph(plan, edit, ws, wd, preview, drop, base_path, mask_path, fx_clips)
     job = plan["job"]
     out_name = slug((edit.get("output") or {}).get("name") or job["name"])
     suffix = "" if fmt == "9:16" else "-" + fmt.replace(":", "x")
@@ -424,6 +463,81 @@ def _render_once(ws, jd, edit, fmt, preview, drop, a, wd):
         "events": [{"type": e.get("type"), "at": round(ctx.t(e.get("at"), 0.0), 2)} for e in plan["events"]],
         "warnings": list(WARNINGS)})
     return out
+
+
+def render_fx(plan, edit, wd, base_path, preview):
+    """Render the VIBE FX windows over base.mp4 (graded like the final video); adds their sounds to the mix."""
+    ctx, tm = plan["ctx"], plan["tm"]
+    if plan["fmt"] != "9:16":
+        warn(f"✨ VIBE FX effects are made for vertical 9:16 video — skipped in the {plan['fmt']} version.")
+        return []
+    look = edit.get("look", plan["brand"].get("look", "punchy"))
+    fxo = edit.get("fx") or {}
+    specs = []
+    for e in plan["events"]:
+        if e.get("type") != "fx":
+            continue
+        a, b = ev_window(ctx, e, FX_DUR)
+        acc = str(e.get("accent") or fxo.get("accent") or "").strip()
+        if acc.lower() == "brand":
+            acc = str(plan["brand"].get("colors", {}).get("accent", ""))
+        acc = acc.lstrip("#")
+        specs.append({"effect": str(e.get("effect") or e.get("name") or ""), "a": a, "b": b,
+                      "params": e.get("params") or {}, "accent": acc if len(acc) == 6 else "",
+                      "sfx_gain": num(e.get("sfx_volume"), num(fxo.get("sfx_volume"), 1.0)), "sfx": e.get("sfx", True)})
+    try:
+        clips = vibe_fx.prepare(specs, base_path, fx_video.look_chain(look, wd), wd, plan["RW"], plan["RH"],
+                                int(round(tm.duration * FPS)), preview, log=info)
+    except Exception as ex:  # the pack must never stop the video
+        warn(f"✨ VIBE FX could not render ({type(ex).__name__}: {str(ex).splitlines()[0][:200]}) — effects skipped.")
+        if os.environ.get("VIBE_DEBUG"):
+            traceback.print_exc()
+        return []
+    want = {(s["effect"], round(s["a"], 3)): s for s in specs}
+    for c in clips:
+        s = want.get((c.eid, round(c.a, 3)))
+        if not s or s["sfx"] is False:
+            c.sounds = []
+    return clips
+
+
+def check_fx(plan):
+    """VIBE FX events: edition, effect ids, param names, window length, overlaps between fx windows."""
+    fxe = [e for e in plan["events"] if e.get("type") == "fx"]
+    if not fxe:
+        return 0
+    if not vibe_fx:
+        info(f"⚠️  {len(fxe)} VIBE FX effect(s) need Vibe Editor Pro — they will be skipped.")
+        return 1
+    ok, why = vibe_fx.available()
+    if not ok:
+        info(f"⚠️  VIBE FX not ready: {why}.")
+    cat, ctx, issues, wins = vibe_fx.catalog(), plan["ctx"], 0, []
+    for i, e in enumerate(fxe):
+        eid = str(e.get("effect") or "")
+        a_, b_ = ev_window(ctx, e, FX_DUR)
+        m = cat.get(eid)
+        if cat and not m:
+            near = [k for k in cat if eid and (eid in k or k in eid)][:4]
+            info(f"⚠️  fx '{eid}' is not a VIBE FX effect" + (f" (did you mean {', '.join(near)}?)" if near else
+                                                            " — run `list fx`."))
+            issues += 1
+            continue
+        if m:
+            extra = sorted(set(e.get("params") or {}) - set(m.get("params") or {}))
+            if extra:
+                info(f"⚠️  fx {eid} at {a_:.1f}s: unknown param(s) {', '.join(extra)} — it takes "
+                     f"{', '.join(m.get('params') or {}) or 'no params'}.")
+                issues += 1
+        if b_ - a_ > 3.2:
+            info(f"⚠️  fx {eid} at {a_:.1f}s runs {b_ - a_:.1f}s — the effects are designed for 1–3 s.")
+            issues += 1
+        for (pa, pb, pid) in wins:
+            if a_ < pb and b_ > pa:
+                info(f"⚠️  fx {eid} ({a_:.1f}–{b_:.1f}s) overlaps fx {pid} — only the later one will show there.")
+                issues += 1
+        wins.append((a_, b_, eid))
+    return issues
 
 
 def check_job(a):
@@ -450,6 +564,7 @@ def check_job(a):
         if b[3] < -5 or b[5] > ctx.H + 5 or b[2] < -5 or b[4] > ctx.W + 5:
             info(f"⚠️  Effect #{(b[7] or 0) + 1} goes off-screen at {b[0]:.1f}s.")
             issues += 1
+    issues += check_fx(plan)
     for e in plan["events"]:
         a_, b_ = ev_window(ctx, e, 1.0)
         if a_ >= plan["tm"].duration - 0.05:

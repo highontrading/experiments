@@ -42,7 +42,7 @@ FX.def("calendar", {
     head.style.position = "relative";
     const tag = el("div", "abs", head);
     tag.style.cssText = `right:0;bottom:4px;font:600 19px var(--mono);letter-spacing:.18em;color:var(--ink);background:var(--ember);padding:7px 11px 6px;border-radius:6px;white-space:nowrap;transform-origin:100% 50%;box-shadow:0 8px 24px rgba(255,90,31,.3)`;
-    tag.textContent = `${P.target} DEC · ${P.tag}`;
+    tag.textContent = `${P.target} ${String(P.month).slice(0, 3).toUpperCase()} · ${P.tag}`;
     const ring = svg.querySelector(".ring");
     return { card, cells, cnt: head.querySelector(".cnt"), ring, rlen: 0, tag, target: P.target };
   },

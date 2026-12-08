@@ -8,6 +8,7 @@ FX.def("icon-strike", {
   pre: 0.02, post: 0.1,
   sfx: [["pv-pop2", 0.02, -15], ["pv-whip", 0.32, -14], ["pv-thump", 0.4, -12], ["pv-tick2", 0.56, -21], ["pv-swipe", 1.0, -23]],
   setup(L) {
+    const P = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const wrap = el("div", "abs", L.OV);
     wrap.style.cssText = "left:320px;top:660px;width:440px;height:560px;";
     wrap.innerHTML = `
@@ -27,16 +28,21 @@ FX.def("icon-strike", {
       <svg class="sl" width="440" height="420" style="position:absolute;left:0;top:0;overflow:visible">
         <line class="emb" x1="36" y1="26" x2="404" y2="394" stroke="#FF5A1F" stroke-width="19" stroke-linecap="round"/>
       </svg>
-      <div class="lab" style="position:absolute;left:0;width:440px;top:404px;text-align:center">
-        <span class="nm pill" style="padding:14px 34px;background:rgba(14,14,16,.8);box-shadow:var(--shadow-sm)"><span style="position:relative;display:inline-block;font:600 40px var(--sans);color:inherit;letter-spacing:-.005em">Editor<span class="st" style="position:absolute;left:-8px;right:-8px;top:54%;height:3px;background:var(--ivory);transform-origin:0 50%"></span></span></span>
-        <div><span class="note label pill" style="margin-top:12px;font-size:20px;padding:10px 20px;background:rgba(14,14,16,.8);color:var(--bone)">No longer needed</span></div>
+      <div class="lab" style="position:absolute;left:0;width:440px;top:404px;text-align:center;white-space:nowrap">
+        <span class="nm pill" style="padding:14px 34px;background:rgba(14,14,16,.8);box-shadow:var(--shadow-sm)"><span style="position:relative;display:inline-block;font:600 40px var(--sans);color:inherit;letter-spacing:-.005em">${esc(P.label)}<span class="st" style="position:absolute;left:-8px;right:-8px;top:54%;height:3px;background:var(--ivory);transform-origin:0 50%"></span></span></span>
+        <div><span class="note label pill" style="margin-top:12px;font-size:20px;padding:10px 20px;background:rgba(14,14,16,.8);color:var(--bone)">${esc(P.note)}</span></div>
       </div>`;
     const q = (c) => wrap.querySelector("." + c);
     const LEN = Math.hypot(368, 368);
     [q("cutl"), q("emb")].forEach(l => { l.setAttribute("stroke-dasharray", `${LEN} ${LEN}`); });
-    return { wrap, tile: q("tile"), gl: q("gl"), ring: q("ring"), cutl: q("cutl"), emb: q("emb"), sl: q("sl"), lab: q("lab"), nm: q("nm"), st: q("st"), note: q("note"), LEN };
+    return { wrap, tile: q("tile"), gl: q("gl"), ring: q("ring"), cutl: q("cutl"), emb: q("emb"), sl: q("sl"), lab: q("lab"), nm: q("nm"), nmT: q("st").parentNode, st: q("st"), note: q("note"), LEN };
   },
   frame(k, L, s) {
+    if (!s.fit) {  // long label / note: shrink the font to fit the 440px icon column (defaults are far narrower: unchanged)
+      s.fit = 1;
+      const fit = (e, max) => { const w = e.offsetWidth; if (w > max) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * max / w).toFixed(2) + "px"; };
+      fit(s.nmT, 372); fit(s.note, 440);
+    }
     const lt = k.lt;
     const ex = iCubic(clamp((k.t - (k.t1 - 0.2)) / 0.18));
     const sp = spring(lt, 0.55, 15);

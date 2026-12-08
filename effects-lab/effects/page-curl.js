@@ -5,7 +5,7 @@ FX.def("page-curl", {
   desc: "The shot becomes a printed page: its corner lifts with a teasing peek, then the whole page turns away on a shaded ivory back with real cast shadows, revealing a tight close-up beneath.",
   use: "Chapter changes and 'next' moments: a tactile, editorial transition from a wide to a detail shot.",
   needs: ["head"],
-  params: { zoom: 1.32 },
+  params: { zoom: 1.42 },   // scale of the close-up revealed under the page (1 = no zoom)
   pre: 0.0, post: 0.08,
   sfx: [["paper", 0.02, -17], ["pv-swipe", 0.22, -15], ["paper", 0.36, -21], ["pv-thump", 0.66, -18]],
   setup(L) {
@@ -34,7 +34,7 @@ FX.def("page-curl", {
       <line class="ed" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.5"/>`;
     L.OV.appendChild(svg);
     const q = (c) => svg.querySelector("." + c);
-    return { svg, kp: q("kp"), rv: q("rv"), us: q("us"), im: q("im"), fs: q("fs"), fl: q("fl"), ed: q("ed"),
+    return { zoom: +this.params.zoom, svg, kp: q("kp"), rv: q("rv"), us: q("us"), im: q("im"), fs: q("fs"), fl: q("fl"), ed: q("ed"),
       gus: svg.querySelector("#pc-us"), gb: svg.querySelector("#pc-back"), gbe: svg.querySelector("#pc-bend") };
   },
   frame(k, L, s) {
@@ -43,7 +43,7 @@ FX.def("page-curl", {
     vis(s.svg, true);
     // the "next frame" underneath: a close-up with a slow push
     const push = clamp((lt - 0.2) / (k.d - 0.2));
-    L.cam({ s: 1.42 + 0.05 * ioSine(push), y: 185 });
+    L.cam({ s: s.zoom + 0.05 * ioSine(push), y: 185 });
     // fold geometry: corner C travels along u; fold line = perpendicular bisector of C and P = C + D u
     const C = [1080, 1920], ul = Math.hypot(0.55, 0.835), u = [-0.55 / ul, -0.835 / ul];
     const peek = 300 * oCubic(clamp((lt - 0.02) / 0.18));

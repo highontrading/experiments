@@ -4,22 +4,23 @@ FX.def("letterbox-reveal", {
   desc: "Pure black bars glide in to a 2.39:1 anamorphic frame while the camera tilts up to hold his face in scope, a widely tracked serif film title sets in letter by letter in the lower bar, an anamorphic light streak drifts across, then the bars part to reveal the full frame again.",
   use: "Openers, closers and 'main character' moments: any time the edit should suddenly feel like a film.",
   needs: ["head"],
-  params: { title: "The Quiet *One*", kicker: "A VIBE FX PICTURE" },
+  params: { title: "The Quiet *One*", kicker: "A VIBE FX PICTURE" },   // *word* = italic
   pre: 0.02, post: 0.0,
   sfx: [["pv-whoosh", 0.0, -16], ["pv-thump", 0.4, -12], ["pv-pad", 0.45, -20], ["pv-shimmer", 0.7, -24], ["pv-reverse", 1.22, -19]],
   setup(L) {
     const top = el("div", "abs", L.OV), bot = el("div", "abs", L.OV);
     [top, bot].forEach(b => b.style.cssText = "left:-20px;width:1120px;height:900px;background:#000;");
     top.style.top = "-900px"; bot.style.top = "1920px";
-    const kick = el("div", "abs", L.OV, "A VIBE FX PICTURE");
+    const P = this.params;
+    const kick = el("div", "abs", L.OV); kick.textContent = P.kicker;
     kick.style.cssText = "left:0;width:1080px;top:1262px;text-align:center;font:500 22px var(--mono);letter-spacing:.5em;color:var(--muted);white-space:nowrap";
     const title = el("div", "abs serif", L.OV);
     title.style.cssText = "left:0;width:1080px;top:1300px;text-align:center;font-size:124px;line-height:1.1;letter-spacing:.06em;color:var(--ivory);white-space:nowrap";
     const chars = [];
-    "The Quiet *One*".split(" ").forEach((w, wi) => {
+    String(P.title).trim().split(/\s+/).forEach((w, wi) => {
       const it = w.startsWith("*"); const t = w.replace(/\*/g, "");
       if (wi) { const sp = el("span", "", title); sp.innerHTML = "&nbsp;"; sp.style.display = "inline-block"; }
-      [...t].forEach(c => { const s = el("span", "", title, c); s.style.display = "inline-block"; if (it) s.style.fontStyle = "italic"; chars.push(s); });
+      [...t].forEach(c => { const s = el("span", "", title); s.textContent = c; s.style.display = "inline-block"; if (it) s.style.fontStyle = "italic"; chars.push(s); });
     });
     const meta = el("div", "abs", L.OV);
     meta.style.cssText = "left:72px;right:72px;top:650px;display:flex;justify-content:space-between;align-items:center;font:500 22px var(--mono);letter-spacing:.22em;color:var(--muted);white-space:nowrap";
@@ -31,7 +32,15 @@ FX.def("letterbox-reveal", {
     return { top, bot, kick, title, chars, meta, flare };
   },
   frame(k, L, s) {
+    if (!s.fit) {  // long title / kicker: shrink to fit the frame width (the defaults are narrower: unchanged)
+      const tw = [...s.title.children].reduce((a, c) => a + c.offsetWidth, 0), kr = document.createRange();
+      kr.selectNodeContents(s.kick); const kw = kr.getBoundingClientRect().width;   // OV is not scaled by the camera
+      if (tw > 0) { s.fit = 1;
+        if (tw > 960) s.title.style.fontSize = (124 * 960 / tw).toFixed(2) + "px";
+        if (kw > 1000) s.kick.style.fontSize = (22 * 1000 / kw).toFixed(2) + "px"; }
+    }
     const lt = k.lt, d = k.d;
+    const stp = s.chars.length > 11 ? 0.35 / (s.chars.length - 1) : 0.035;   // long titles set in faster, same overall timing
     const close = ioQuint(clamp(lt / 0.5));
     const open = ioCubic(clamp((lt - (d - 0.46)) / 0.42));
     const b = close * (1 - open);                                  // 0 = full frame, 1 = scope
@@ -48,7 +57,7 @@ FX.def("letterbox-reveal", {
     // title sets in the lower bar, letter by letter
     const ta = 1 - iCubic(clamp((lt - (d - 0.5)) / 0.25));
     s.chars.forEach((c, i) => {
-      const a = oQuint(clamp((lt - 0.42 - i * 0.035) / 0.4));
+      const a = oQuint(clamp((lt - 0.42 - i * stp) / 0.4));
       fx(c, a * ta, (1 - a) * 10, `translateY(${((1 - a) * 28).toFixed(1)}px)`);
     });
     // the title block rides with the bottom bar edge

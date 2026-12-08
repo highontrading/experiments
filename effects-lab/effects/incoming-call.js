@@ -9,6 +9,7 @@ FX.def("incoming-call", {
   pre: 0.02, post: 0.1,
   sfx: [["pv-whoosh", 0.0, -18], ["pv-chime", 0.12, -15], ["pv-chime", 0.52, -19], ["pv-swipe", 0.58, -15, 0.3], ["pv-click", 0.82, -14], ["pv-reverse", 1.0, -21]],
   setup(L) {
+    const P = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     // wallpaper: the empty set, frosted (using the plate avoids a halo of the blurred speaker around him)
     const wall = el("div", "abs", L.IB);
     wall.style.cssText = "left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#0A0A0B;";
@@ -20,7 +21,8 @@ FX.def("incoming-call", {
       r.style.cssText = "width:400px;height:400px;margin:-200px 0 0 -200px;border-radius:50%;border:2px solid rgba(242,237,227,.5);"; return r; });
     const name = el("div", "abs", L.IB);
     name.style.cssText = "left:0;width:1080px;top:250px;text-align:center;font:400 210px/1 var(--serif);letter-spacing:-.02em;color:var(--ivory);white-space:nowrap;";
-    name.innerHTML = `Vibe <i>FX</i>`;
+    const cw = String(P.caller).trim().split(/\s+/).map(esc);   // the last word is set in italic
+    name.innerHTML = `<span>${cw.length > 1 ? `${cw.slice(0, -1).join(" ")} <i>${cw[cw.length - 1]}</i>` : cw[0]}</span>`;
     const sub = el("div", "abs", L.OV);
     sub.style.cssText = "left:0;width:1080px;top:226px;text-align:center;font:500 22px var(--mono);letter-spacing:.32em;color:var(--muted);white-space:nowrap;";
     // action buttons
@@ -46,6 +48,10 @@ FX.def("incoming-call", {
     return { wall, rings, name, sub, btns, track, fill, label, knob, ksvg: knob.querySelector("path") };
   },
   frame(k, L, s) {
+    if (!s.fit) {  // long caller names: shrink the poster type to fit the frame (the default is far narrower: unchanged)
+      s.fit = 1; const nw = s.name.firstChild.offsetWidth;
+      if (nw > 980) s.name.style.fontSize = (210 * 980 / nw).toFixed(2) + "px";
+    }
     L.cut(true);
     L.hud("min");
     L.need(L.plateUrl);

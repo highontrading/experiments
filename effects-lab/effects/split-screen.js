@@ -4,10 +4,17 @@ FX.def("split-screen", {
   desc: "A hairline cracks the shot down the middle and the two halves slide apart into floating panels: a live 85 mm close-up on one side and a wide replay from 1.5 s earlier on the other, before they glide back into one frame.",
   use: "Before/after, two angles of one moment, or 'watch this again' beats.",
   needs: ["head"],
-  params: { offset: 1.5 },
+  params: { offset: 1.5, labelA: "85 MM · LIVE", labelB: "WIDE" },   // offset: seconds the wide replay lags (0.25..3)
   pre: 0.02, post: 0.08,
   sfx: [["pv-glass", 0.0, -19], ["pv-swipe", 0.06, -15, 0], ["pv-thump", 0.3, -17], ["pv-tick2", 0.5, -24, 0.4], ["pv-reverse", 0.8, -19], ["pv-click", 1.1, -18]],
   setup(L) {
+    const P = this.params;
+    const off = clamp(+P.offset || 0, 0.25, 3);
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const texts = [`A · ${P.labelA}`, `B${P.labelB} · −${+off.toFixed(2)} S`];
+    // pill labels: shrink the type only when wider than the panel allows (default copy is untouched)
+    const g = document.createElement("canvas").getContext("2d"); g.font = "500 20px Mono";
+    const fs = texts.map((t, i) => { const w = g.measureText(t).width + 3.2 * t.length + (i ? 0 : 21); return w > 380 ? 20 * 380 / w : 20; });
     const mk = (side) => {
       const p = el("div", "abs", L.OV);
       p.style.cssText = `top:0;height:1920px;overflow:hidden;background:#0A0A0B;transform-origin:${side ? "0%" : "100%"} 50%;`;
@@ -15,14 +22,15 @@ FX.def("split-screen", {
       inner.style.cssText = "left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background-size:100% 100%";
       const lab = el("div", "abs", p);
       lab.style.cssText = "left:36px;bottom:400px;display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;background:rgba(10,10,11,.55);border:1px solid var(--hair);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:500 20px var(--mono);letter-spacing:.16em;color:var(--ivory);white-space:nowrap";
-      lab.innerHTML = side ? `<span style="color:var(--muted)">B</span>WIDE · −1.5 S`
-        : `<span style="width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember)"></span>A&nbsp;·&nbsp;85 MM · LIVE`;
+      if (fs[side] !== 20) lab.style.fontSize = fs[side].toFixed(1) + "px";
+      lab.innerHTML = side ? `<span style="color:var(--muted)">B</span>${esc(P.labelB)} · −${+off.toFixed(2)} S`
+        : `<span style="width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember)"></span>A&nbsp;·&nbsp;${esc(P.labelA)}`;
       return { p, inner, lab };
     };
     const A = mk(0), B = mk(1);
     const crack = el("div", "abs", L.OV);
     crack.style.cssText = "left:539px;top:0;width:2px;height:1920px;background:linear-gradient(180deg,transparent,rgba(242,237,227,.95) 30%,rgba(242,237,227,.95) 70%,transparent);box-shadow:0 0 18px rgba(242,237,227,.5);transform-origin:50% 50%";
-    return { A, B, crack };
+    return { A, B, crack, offF: off * SF };
   },
   frame(k, L, s) {
     const lt = k.lt;
@@ -58,7 +66,7 @@ FX.def("split-screen", {
     L.frameEl(A.inner, k.ft);
     A.inner.style.transform = `translate(${(pAx - ZA * hx).toFixed(2)}px,${(pAy - ZA * faceY).toFixed(2)}px) scale(${ZA.toFixed(4)})`;
     // B content: wide replay from earlier (catches up as the panels rejoin), pulled back to show the full figure
-    const off = Math.round(36 * ioSine(clamp((a - 0.35) / 0.65)));
+    const off = Math.round(s.offF * ioSine(clamp((a - 0.35) / 0.65)));
     const fB = clamp(k.ft - off, 0, SN1);
     L.frameEl(B.inner, fB);
     const ZB = 1 + 0.04 * a, bx = 560, by = 980;

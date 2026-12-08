@@ -5,7 +5,7 @@ FX.def("camera-shake", {
   desc: "An impact punches the lens in and throws the shot into a heavy, damped shake with true shutter motion blur, an aftershock, then settles back to a locked-off frame.",
   use: "Drops, reveals, bold claims or any hit on the beat: it gives a static shot physical weight.",
   needs: ["head"],
-  params: { intensity: 1 },
+  params: { intensity: 1, label: "IMPACT" },   // intensity scales shake, punch, blur and the G readout (0.5 = gentle, 2 = violent)
   pre: 0.0, post: 0.06,
   sfx: [["impact", 0.04, -12], ["pv-thump", 0.05, -14], ["kick", 0.47, -17], ["pv-tick", 0.47, -24, 0.3]],
   setup(L) {
@@ -13,14 +13,15 @@ FX.def("camera-shake", {
     const taps = [1, 2, 3, 4].map(() => { const d = el("div", "abs", L.OV); d.style.cssText = "left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;"; return d; });
     const lab = el("div", "abs label", L.OV);
     lab.style.cssText += ";left:72px;top:1480px;white-space:nowrap;";
-    lab.innerHTML = `<span class="dot" style="margin-right:14px;vertical-align:2px"></span><span class="v">IMPACT</span>`;
+    lab.innerHTML = `<span class="dot" style="margin-right:14px;vertical-align:2px"></span><span class="v"></span>`;
+    lab.querySelector(".v").textContent = String(this.params.label);
     const tick = el("div", "abs", L.OV);
     tick.style.cssText = "left:72px;top:1530px;width:300px;height:2px;background:var(--hair);";
     tick.innerHTML = `<div style="position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ivory);transform-origin:0 50%" class="b"></div>`;
-    return { taps, lab, v: lab.querySelector(".v"), bar: tick.querySelector(".b"), tick };
+    return { taps, lab, v: lab.querySelector(".v"), bar: tick.querySelector(".b"), tick, I: +this.params.intensity, label: String(this.params.label) };
   },
   frame(k, L, s) {
-    const d = k.d;
+    const d = k.d, I = s.I;
     const T0 = 0.04, T1 = 0.47;              // impact, aftershock
     const fade = 1 - ioCubic(clamp((k.lt - (d - 0.3)) / 0.3));   // everything returns to rest by t1
     const shake = (lt) => {
@@ -37,7 +38,7 @@ FX.def("camera-shake", {
       // the lens punch: in hard on impact, relaxing to a slight push
       const pin = a < 0 ? 0 : oExpo(clamp(a / 0.05));
       const sc = 1 + pin * (0.06 + 0.085 * Math.exp(-Math.max(0, a) * 4)) + 0.03 * e2;
-      return { x: x * fade, y: y * fade, r: r * fade, s: 1 + (sc - 1) * fade };
+      return { x: x * fade * I, y: y * fade * I, r: r * fade * I, s: 1 + (sc - 1) * fade * I };
     };
     const c = shake(k.lt);
     const [hx, ht, , chin] = k.head, ox = hx, oy = (ht + chin) / 2;
@@ -54,11 +55,11 @@ FX.def("camera-shake", {
     });
     // a light lens blur right on the hit
     const hit = Math.exp(-Math.max(0, k.lt - T0) * 18) * (k.lt > T0 ? 1 : 0);
-    L.cam({ blur: 2.2 * hit });
+    L.cam({ blur: 2.2 * hit * I });
     // label: g-force readout
     const lp = k.env(0.12, 0.18);
-    const g = 1 + 5.6 * Math.exp(-Math.max(0, k.lt - T0) * 4) * (k.lt > T0 ? 1 : 0) + 2.1 * Math.exp(-Math.max(0, k.lt - T1) * 6) * (k.lt > T1 ? 1 : 0);
-    txt(s.v, `IMPACT · ${g.toFixed(1)} G`);
+    const g = 1 + I * (5.6 * Math.exp(-Math.max(0, k.lt - T0) * 4) * (k.lt > T0 ? 1 : 0)) + I * (2.1 * Math.exp(-Math.max(0, k.lt - T1) * 6) * (k.lt > T1 ? 1 : 0));
+    txt(s.v, `${s.label} · ${g.toFixed(1)} G`);
     fx(s.lab, lp * 0.95, 0, `translate(${(c.x * 0.15).toFixed(1)}px,${((1 - lp) * 14).toFixed(1)}px)`);
     s.bar.style.transform = `scaleX(${clamp((g - 1) / 5.6).toFixed(4)})`;
     s.bar.style.background = g > 4 ? "var(--ember)" : "var(--ivory)";

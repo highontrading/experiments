@@ -1,35 +1,38 @@
 // Speed Ramp: the footage rushes forward with motion trails and streaks, then slams into frame-blended slow motion.
 // Footage time is remapped with an integrated speed curve that ends exactly on real time, so the exit is seamless.
 (() => {
-  const FAST = 3.2;
-  // speed curve segments [t start, t end, v start, v end]; "S" = the solved slow-mo speed
-  const SEG = [[0, 0.06, 1, FAST], [0.06, 0.24, FAST, FAST], [0.24, 0.38, FAST, "S"], [0.38, 0.95, "S", "S"], [0.95, 1.2, "S", 1]];
-  const vAt = (lt, vs) => {
-    for (const [a, b, v0, v1] of SEG) if (lt < b || b === 1.2) {
-      const u = clamp((lt - a) / (b - a)); const A = v0 === "S" ? vs : v0, B = v1 === "S" ? vs : v1;
-      return lerp(A, B, ioSine(u));
-    }
-    return 1;
-  };
-  // exact integral of the piecewise ioSine-ramped curve from 0 to lt
-  const integ = (lt, vs) => {
-    let I = 0;
-    for (const [a, b, v0, v1] of SEG) {
-      if (lt <= a) break;
-      const A = v0 === "S" ? vs : v0, B = v1 === "S" ? vs : v1, d = b - a, u = clamp((lt - a) / d);
-      I += d * (A * u + (B - A) * (u / 2 - Math.sin(Math.PI * u) / (2 * Math.PI)));
-    }
-    return I;
+  // the speed curve for a given rush speed FAST (built per use, from params.fast)
+  const curve = (FAST) => {
+    // speed curve segments [t start, t end, v start, v end]; "S" = the solved slow-mo speed
+    const SEG = [[0, 0.06, 1, FAST], [0.06, 0.24, FAST, FAST], [0.24, 0.38, FAST, "S"], [0.38, 0.95, "S", "S"], [0.95, 1.2, "S", 1]];
+    const vAt = (lt, vs) => {
+      for (const [a, b, v0, v1] of SEG) if (lt < b || b === 1.2) {
+        const u = clamp((lt - a) / (b - a)); const A = v0 === "S" ? vs : v0, B = v1 === "S" ? vs : v1;
+        return lerp(A, B, ioSine(u));
+      }
+      return 1;
+    };
+    // exact integral of the piecewise ioSine-ramped curve from 0 to lt
+    const integ = (lt, vs) => {
+      let I = 0;
+      for (const [a, b, v0, v1] of SEG) {
+        if (lt <= a) break;
+        const A = v0 === "S" ? vs : v0, B = v1 === "S" ? vs : v1, d = b - a, u = clamp((lt - a) / d);
+        I += d * (A * u + (B - A) * (u / 2 - Math.sin(Math.PI * u) / (2 * Math.PI)));
+      }
+      return I;
+    };
+    const VS = (D - integ(D, 0)) / (integ(D, 1) - integ(D, 0));   // linear in vs -> solve so the ramp ends on real time
+    return { FAST, vAt, integ, VS };
   };
   const D = 1.2;
-  const VS = (D - integ(D, 0)) / (integ(D, 1) - integ(D, 0));   // linear in vs -> solve so the ramp ends on real time
 
   FX.def("speed-ramp", {
     name: "Speed Ramp", cat: "camera",
     desc: "The shot rushes forward at 3× with motion trails and streaks, then slams into silky frame-blended slow motion before easing back to real time, with a live speed curve and readout.",
     use: "Emphasis beats and reveals: hit the fast part on the build-up and land the slow-mo on the moment that matters.",
     needs: [],
-    params: { fast: FAST },
+    params: { fast: 3.2 },   // peak rush speed (×), 1.25..3.5 (the slow-mo that follows is solved so it ends back on real time)
     pre: 0.0, post: 0.08,
     sfx: [["pv-whoosh", 0.0, -15], ["pv-whip", 0.2, -17], ["pv-thump", 0.3, -12], ["pv-pad", 0.32, -21], ["pv-swipe", 1.02, -22]],
     setup(L) {
@@ -42,9 +45,10 @@
         <div class="tag" style="position:absolute;left:36px;top:150px;font:500 20px var(--mono);letter-spacing:.18em;color:var(--ember)"></div>
         <div class="num" style="position:absolute;left:32px;top:58px;font:400 96px/1 var(--serif);color:var(--ivory);letter-spacing:-.02em"></div>
         <canvas class="cv" width="560" height="170" style="position:absolute;left:316px;top:20px;width:560px;height:170px"></canvas>`;
-      return { blend, e1, e2, card, num: card.querySelector(".num"), tag: card.querySelector(".tag"), cv: card.querySelector(".cv") };
+      return { ...curve(clamp(+this.params.fast || 3.2, 1.25, 3.5)), blend, e1, e2, card, num: card.querySelector(".num"), tag: card.querySelector(".tag"), cv: card.querySelector(".cv") };
     },
     frame(k, L, s) {
+      const { FAST, vAt, integ, VS } = s;
       const lt = clamp(k.lt, 0, D);
       const v = vAt(lt, VS);
       const ft = (k.t0 + integ(lt, VS)) * SF;

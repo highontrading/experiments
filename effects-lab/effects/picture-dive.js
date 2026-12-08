@@ -25,11 +25,15 @@ FX.def("picture-dive", {
     const per = el("div", "person", box);
     const cap = el("div", "abs", box);
     cap.style.cssText = "font:500 20px var(--mono);letter-spacing:.18em;color:var(--bone);white-space:nowrap;";
-    cap.textContent = "SELF-PORTRAIT, LIVE";
-    return { P, box, foot, pic, mat, ap, inner, mini, miniIn, glare, per, cap };
+    cap.textContent = String(this.params.caption);
+    return { P, box, foot, pic, mat, ap, inner, mini, miniIn, glare, per, cap, fit: 0 };
   },
   frame(k, L, s) {
     const lt = k.lt, P = s.P;
+    if (!s.fit && s.cap.offsetWidth) {   // a longer caption shrinks to sit under the frame (measured once fonts are loaded); default untouched
+      s.fit = 1; const w = s.cap.offsetWidth;
+      if (w > 320) s.cap.style.fontSize = `${(20 * 320 / w).toFixed(2)}px`;
+    }
     const D0 = 0.24, D1 = 0.94;
     const landed = lt >= D1;
     if (landed) {

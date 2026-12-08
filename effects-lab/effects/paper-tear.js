@@ -9,6 +9,9 @@ FX.def("paper-tear", {
   pre: 0.0, post: 0.0,
   sfx: [["paper", 0.06, -13, -0.4], ["pv-whoosh", 0.36, -19], ["paper", 0.4, -12, 0.3], ["pv-thump", 0.5, -15], ["pv-chime", 0.86, -17], ["pv-pad", 0.8, -26]],
   setup(L) {
+    const PR = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const lw = String(PR.line).split(" ");   // the last word of the line is set in italic
+    const line = lw.length > 1 ? `${esc(lw.slice(0, -1).join(" "))} <i>${esc(lw[lw.length - 1])}</i>` : `<i>${esc(PR.line)}</i>`;
     // ---- the ivory card underneath
     const card = el("div", "abs", L.OV);
     card.style.cssText = "left:0;top:0;width:1080px;height:1920px;overflow:hidden;";
@@ -24,10 +27,10 @@ FX.def("paper-tear", {
       g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); }
     const txtb = el("div", "abs", card);
     txtb.style.cssText = "left:0;width:1080px;top:1096px;text-align:center;color:var(--ink);";
-    txtb.innerHTML = `<div class="k" style="font:500 22px var(--mono);letter-spacing:.32em;color:rgba(10,10,11,.6)">VIBE FX — VOL. 03</div>
-      <div class="h" style="font:400 168px/1 var(--serif);letter-spacing:-.025em;margin-top:26px">Made in <i>code.</i></div>
+    txtb.innerHTML = `<div class="k" style="font:500 22px var(--mono);letter-spacing:.32em;color:rgba(10,10,11,.6)">${esc(PR.kicker)}</div>
+      <div class="h" style="font:400 168px/1 var(--serif);letter-spacing:-.025em;margin-top:26px">${line}</div>
       <div class="u" style="width:220px;height:4px;border-radius:2px;background:var(--ember);margin:34px auto 0;transform-origin:0 50%"></div>
-      <div class="f" style="font:500 22px var(--mono);letter-spacing:.32em;color:rgba(10,10,11,.6);margin-top:32px">12 EFFECTS · ZERO STOCK</div>`;
+      <div class="f" style="font:500 22px var(--mono);letter-spacing:.32em;color:rgba(10,10,11,.6);margin-top:32px">${esc(PR.foot)}</div>`;
     // ---- the tear line (jagged, multi-octave)
     const R = rng(2718), N = 118, P = [];
     const coarse = [...Array(12)].map(() => (R() - 0.5) * 70), mid = [...Array(40)].map(() => (R() - 0.5) * 22);
@@ -58,10 +61,16 @@ FX.def("paper-tear", {
         return poly(isTop ? topPts(off) : botPts(off)); };
       return { w, img, fib, clipAt }; };
     const bot = piece(false), top = piece(true);
-    return { card, txtb, k: txtb.querySelector(".k"), h: txtb.querySelector(".h"), u: txtb.querySelector(".u"), f: txtb.querySelector(".f"), top, bot };
+    return { card, txtb, k: txtb.querySelector(".k"), h: txtb.querySelector(".h"), u: txtb.querySelector(".u"), f: txtb.querySelector(".f"), top, bot, fit: 0 };
   },
   frame(k, L, s) {
     const lt = k.lt;
+    if (!s.fit) {   // longer text shrinks to fit one line (measured once fonts are loaded); defaults are untouched
+      s.fit = 1;
+      const fit = (e, maxW, px) => { e.style.whiteSpace = "nowrap"; e.style.display = "inline-block"; const w = e.offsetWidth;
+        e.style.whiteSpace = e.style.display = ""; if (w > maxW) e.style.fontSize = `${(px * maxW / w).toFixed(1)}px`; };
+      fit(s.k, 920, 22); fit(s.h, 900, 168); fit(s.f, 920, 22);
+    }
     L.frameEl(s.top.img); L.frameEl(s.bot.img);
     // phase 1 (0.06 - 0.42): the rip runs left -> right: the top half hinges up around the far-right end of the tear
     const p1 = ioCubic(clamp((lt - 0.06) / 0.36));

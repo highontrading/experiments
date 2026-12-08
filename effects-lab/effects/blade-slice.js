@@ -5,16 +5,18 @@ FX.def("blade-slice", {
   desc: "A single blade of light slices the shot diagonally; the halves shear apart to reveal a black gap with a molten ember core and a running ticker, then slam shut and the seam cools away.",
   use: "Hard transitions, before/after splits, 'cut the noise' or end-card moments that need a decisive hit.",
   needs: [],
-  params: { ticker: "FINAL CUT — VIBE FX VOL.02 — " },
+  params: { ticker: "FINAL CUT — VIBE FX VOL.02 — " },   // repeated along the seam (" — " is appended if it doesn't end in a space)
   pre: 0.02, post: 0.0,
   sfx: [["pv-whip", 0.0, -13], ["pv-thump", 0.16, -12], ["pv-glow", 0.3, -20], ["pv-reverse", 1.08, -18], ["impact", 1.36, -13], ["pv-shimmer", 1.4, -21]],
   setup(L) {
+    const P = this.params;
     const root = el("div", "abs", L.OV); root.style.cssText = "left:0;top:0;width:1080px;height:1920px;overflow:hidden;";
     const ink = el("div", "abs", root); ink.style.cssText = "inset:0;background:#0A0A0B;";
     const gcv = el("canvas", "", root); gcv.width = 1080; gcv.height = 1920;
     const tick = el("div", "abs", root);
     tick.style.cssText = "left:0;top:0;width:4000px;height:40px;margin:-20px 0 0 -2000px;font:500 26px/40px var(--mono);letter-spacing:.34em;color:var(--ivory);white-space:nowrap;text-align:center;transform-origin:2000px 20px;";
-    tick.textContent = "FINAL CUT — VIBE FX VOL.02 — ".repeat(10);
+    let tk = String(P.ticker); if (!/\s$/.test(tk)) tk += " — ";
+    tick.textContent = tk.repeat(Math.max(10, Math.ceil(290 / Math.max(1, [...tk].length))));   // enough repeats to span the seam
     const half = () => { const w = el("div", "abs", root); w.style.cssText = "left:0;top:0;width:1080px;height:1920px;filter:drop-shadow(0 0 40px rgba(0,0,0,.85));";
       const f = el("div", "abs", w); f.style.cssText = "left:0;top:0;width:1080px;height:1920px;"; return { w, f }; };
     const A = half(), B = half();

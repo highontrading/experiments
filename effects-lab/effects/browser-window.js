@@ -4,11 +4,16 @@ FX.def("browser-window", {
   desc: "A dark glass browser window springs up over the softened shot, a URL types itself, an ember load bar sweeps and an editorial lookbook page with his portrait renders in.",
   use: "Links, launches, 'it's live on the site' moments, or any beat that sends the viewer to a page.",
   needs: [],
-  params: { url: "vibefx.studio/look-07", title: "The Uniform" },
+  // title: *…* is set in italic
+  params: { url: "vibefx.studio/look-07", label: "Look 07 · Menswear", title: "The *Uniform*", caption: "Oversized tee · Wide trouser · Chain",
+    button: "Shop →", tag: "SS27 — 07 / 24" },
   pre: 0.02, post: 0.1,
   sfx: [["pv-pop", 0.0, -15], ["pv-typing", 0.09, -21], ["pv-click", 0.34, -15], ["pv-glow", 0.56, -18], ["pv-swipe", 1.0, -22]],
   setup(L) {
-    const URL_ = "vibefx.studio/look-07";
+    const P = this.params;
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const URL_ = String(P.url);
+    const title = String(P.title).split("*").map((t, i) => i % 2 ? `<i>${esc(t)}</i>` : esc(t)).join("");
     const win = el("div", "abs", L.OV);
     win.style.cssText = "left:100px;top:450px;width:880px;height:1030px;border-radius:30px;overflow:hidden;background:rgba(15,15,17,.95);border:1px solid var(--hair);backdrop-filter:blur(30px) saturate(1.2);-webkit-backdrop-filter:blur(30px) saturate(1.2);box-shadow:0 50px 120px rgba(0,0,0,.7),0 12px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);transform-origin:50% 60%;";
     win.innerHTML = `
@@ -32,23 +37,38 @@ FX.def("browser-window", {
         <div class="ph" style="position:relative;height:600px;border-radius:18px;overflow:hidden;background:#111">
           <div class="pi" style="position:absolute;left:-122px;top:-290px;width:1080px;height:1920px;background-size:100% 100%;transform-origin:540px 600px"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,0) 55%,rgba(10,10,11,.55))"></div>
-          <div style="position:absolute;left:26px;bottom:22px;font:500 20px var(--mono);letter-spacing:.2em;color:var(--ivory)">SS27 — 07 / 24</div>
+          <div class="tg" style="position:absolute;left:26px;bottom:22px;font:500 20px var(--mono);letter-spacing:.2em;color:var(--ivory)">${esc(P.tag)}</div>
           <div style="position:absolute;right:24px;bottom:18px;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(242,237,227,.7);display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:var(--ivory)"></span></div>
         </div>
         <div class="tx" style="margin-top:30px;position:relative">
-          <div class="t1 label" style="font-size:21px">Look 07 · Menswear</div>
-          <div class="t2 serif" style="font-size:112px;line-height:1.02;margin-top:8px;color:var(--ivory)">The <i>Uniform</i></div>
+          <div class="t1 label" style="font-size:21px">${esc(P.label)}</div>
+          <div class="t2 serif" style="font-size:112px;line-height:1.02;margin-top:8px;color:var(--ivory)">${title}</div>
           <div class="t3" style="display:flex;justify-content:space-between;align-items:center;margin-top:20px">
-            <span style="font:500 27px var(--sans);color:var(--muted)">Oversized tee · Wide trouser · Chain</span>
-            <span style="padding:16px 28px;border-radius:999px;background:var(--ivory);color:var(--ink);font:700 25px var(--sans);white-space:nowrap">Shop →</span>
+            <span class="cap" style="font:500 27px var(--sans);color:var(--muted)">${esc(P.caption)}</span>
+            <span class="btn" style="padding:16px 28px;border-radius:999px;background:var(--ivory);color:var(--ink);font:700 25px var(--sans);white-space:nowrap">${esc(P.button)}</span>
           </div>
         </div>
       </div>`;
     const q = (c) => win.querySelector(c);
-    return { win, url: q(".url"), car: q(".car"), bar: q(".bar"), sk: q(".sk"), shim: q(".shim"), ph: q(".ph"), pi: q(".pi"),
-      t: [q(".t1"), q(".t2"), q(".t3")], URL_ };
+    // longer texts shrink to fit (factor exactly 1 when no wider than the default); measured in frame() as fonts load after setup()
+    const cx2 = document.createElement("canvas").getContext("2d");
+    const tw = (font, t, ls) => { cx2.font = font; return cx2.measureText(t).width + [...t].length * ls; };
+    const ttw = (t) => t.split("*").reduce((a, p, i) => a + tw((i % 2 ? "italic " : "") + "400 112px Serif", p, -1.12), 0);
+    const fit = (e, base, w, wDef, maxW) => { const lim = Math.max(maxW, wDef); e.style.fontSize = w <= lim ? base + "px" : (base * lim / w).toFixed(2) + "px"; };
+    const urlE = q(".url"), t1 = q(".t1"), t2 = q(".t2"), cap = q(".cap"), btn = q(".btn"), tg = q(".tg");
+    const fitAll = () => {
+      fit(urlE, 25, tw("500 25px 'Inter Display'", URL_, 0.125), tw("500 25px 'Inter Display'", "vibefx.studio/look-07", 0.125), 530);
+      fit(t1, 21, tw("500 21px Mono", String(P.label).toUpperCase(), 3.36), tw("500 21px Mono", "LOOK 07 · MENSWEAR", 3.36), 820);
+      fit(t2, 112, ttw(String(P.title)), ttw("The *Uniform*"), 820);
+      fit(btn, 25, tw("700 25px 'Inter Display'", String(P.button), 0), tw("700 25px 'Inter Display'", "Shop →", 0), 200);
+      fit(cap, 27, tw("500 27px 'Inter Display'", String(P.caption), 0), tw("500 27px 'Inter Display'", "Oversized tee · Wide trouser · Chain", 0), 600);
+      fit(tg, 20, tw("500 20px Mono", String(P.tag), 4), tw("500 20px Mono", "SS27 — 07 / 24", 4), 700);
+    };
+    return { win, url: urlE, car: q(".car"), bar: q(".bar"), sk: q(".sk"), shim: q(".shim"), ph: q(".ph"), pi: q(".pi"),
+      t: [t1, t2, q(".t3")], URL_, fitAll };
   },
   frame(k, L, s) {
+    s.fitAll();
     const lt = k.lt;
     const ex = iCubic(clamp((k.t - (k.t1 - 0.21)) / 0.19));   // done just before t1
     const sp = spring(lt, 0.72, 16);

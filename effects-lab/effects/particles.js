@@ -5,11 +5,12 @@ FX.def("particles", {
   desc: "A warm shaft of light falls through the studio and the air fills with drifting dust in three depths: fine motes behind him, glinting specks around him and soft bokeh discs passing the lens.",
   use: "Atmosphere and pause beats: reveals, calm statements, product moments; whenever the shot should feel expensive and still.",
   needs: ["cut"],
-  params: { density: 1 },
+  params: { density: 1 },   // dust amount multiplier (0.5 = half as many motes, 2 = twice as many)
   pre: 0.02, post: 0.12,
   sfx: [["pv-glow", 0.0, -18], ["pv-shimmer", 0.06, -20, 0.3], ["pv-pad", 0.1, -24], ["pv-shimmer", 0.6, -26, -0.4]],
   setup(L) {
-    const mk = (n, seed, f) => { const r = rng(seed); return [...Array(n)].map(() => f(r)); };
+    const dn = Math.max(0, +this.params.density || 0);
+    const mk = (n, seed, f) => { const r = rng(seed); return [...Array(Math.round(n * dn))].map(() => f(r)); };
     // most of the dust sits in the light shaft (that's where you see it); the rest anywhere
     const S = [60, -260], Tt = [780, 1800], al = Math.hypot(Tt[0] - S[0], Tt[1] - S[1]), ux = (Tt[0] - S[0]) / al, uy = (Tt[1] - S[1]) / al;
     const place = (r) => { if (r() < 0.65) { const a = 500 + r() * 1700, w = 46 + a * 0.1, q = (r() + r() + r() - 1.5) * w * 1.2;
