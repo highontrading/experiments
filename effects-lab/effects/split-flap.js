@@ -28,15 +28,11 @@
       const board = el("div", "abs", L.OV);
       const n = WORD.length, Z = Math.min(1, 940 / (n * 124 + (n - 1) * 12));   // tile scale: 1 up to 7 tiles
       const TW = 124 * Z, TH = 178 * Z, GAP = 12 * Z;
-      // the board is as wide as its tiles, or as its label rows need (short words with long labels)
-      const g = document.createElement("canvas").getContext("2d"); g.font = "500 20px Mono";
-      const lw = (t) => g.measureText(String(t).toUpperCase()).width + 3.2 * String(t).length;
-      const need = Math.max(lw("Departures") + lw(P.flight), lw(P.destination) + lw(P.status) + 21) + 40;
-      const tilesW = n * TW + (n - 1) * GAP, BW = Math.min(940, Math.max(tilesW, need)) + 68;
+      const tilesW = n * TW + (n - 1) * GAP, BW = tilesW + 68;
       board.style.cssText = `left:${(1080 - BW) / 2}px;top:1150px;width:${BW}px;padding:30px 34px 28px;border-radius:30px;background:linear-gradient(180deg,#19191C,#0F0F11);border:1px solid var(--hair);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.06);`;
       board.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px">
           <span class="label" style="font-size:20px;color:var(--bone)">Departures</span><span class="label" style="font-size:20px">${esc(P.flight)}</span></div>
-        <div class="row" style="display:flex;gap:${GAP}px${BW - 68 > tilesW ? ";justify-content:center" : ""}"></div>
+        <div class="row" style="display:flex;gap:${GAP}px"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px">
           <span class="label" style="font-size:20px">${esc(P.destination)}</span>
           <span class="st label" style="font-size:20px;display:flex;align-items:center;gap:12px;color:var(--ember)"><span class="dot" style="width:9px;height:9px"></span>${esc(P.status)}</span></div>`;
@@ -54,9 +50,19 @@
         const q = (c) => t.querySelector(c);
         return { ht: q(".ht .g"), hb: q(".hb .g"), ft: q(".ft"), fb: q(".fb"), ftg: q(".ft .g"), fbg: q(".fb .g"), fts: q(".ft .sh"), fbs: q(".fb .sh") };
       });
-      return { board, tiles, st: board.querySelector(".st"), seqs, START, n };
+      // the board is as wide as its tiles, or as its label rows need (short words with long labels).
+      // Measured on the first frame: the mono web font is not loaded yet during setup
+      const fit = () => {
+        const g = document.createElement("canvas").getContext("2d"); g.font = '500 20px "Mono"';
+        const lw = (t) => g.measureText(String(t).toUpperCase()).width + 3.2 * String(t).length;
+        const need = Math.max(lw("Departures") + lw(P.flight), lw(P.destination) + lw(P.status) + 21) + 40;
+        if (need > tilesW) { const bw = Math.min(940, need) + 68;
+          board.style.width = bw + "px"; board.style.left = (1080 - bw) / 2 + "px"; row.style.justifyContent = "center"; }
+      };
+      return { fit, board, tiles, st: board.querySelector(".st"), seqs, START, n };
     },
     frame(k, L, s) {
+      if (s.fit) { s.fit(); s.fit = null; }
       const lt = k.lt;
       const ex = iCubic(clamp((k.t - (k.t1 - 0.2)) / 0.18));
       const sp = spring(lt, 0.7, 15);

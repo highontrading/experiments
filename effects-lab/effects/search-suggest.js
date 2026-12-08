@@ -14,16 +14,10 @@ FX.def("search-suggest", {
     const q = String(P.query), sugg = P.suggestions.map(([c, n]) => [String(c), String(n)]);
     const pick = clamp(Math.round(P.pick), 0, sugg.length - 1);
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    // shrink the type only when the text is wider than its slot (always 1 for the default copy)
-    const g = document.createElement("canvas").getContext("2d");
-    const mw = (t, f) => { g.font = f; return g.measureText(t).width; };
-    const barK = Math.min(1, 690 / mw(q + "\u00a0" + sugg[pick][0], "700 42px 'Inter Display'"));
-    const rowK = Math.min(1, ...sugg.map(([c, n]) => (690 - mw("↗ " + n, "500 20px Mono") - 2.8 * (n.length + 2)) /
-      (mw(q + " ", "400 36px 'Inter Display'") + mw(c, "700 36px 'Inter Display'"))));
     const ico = (c, w = 34) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`;
     const bar = el("div", "abs glass", L.OV);
     bar.style.cssText += ";left:90px;top:1112px;width:870px;height:112px;border-radius:999px;display:flex;align-items:center;gap:22px;padding:0 34px;background:rgba(18,18,20,.66);";
-    bar.innerHTML = `${ico("#F2EDE3", 38)}<div class="q" style="flex:1;font:500 ${barK < 1 ? (42 * barK).toFixed(1) : 42}px var(--sans);color:var(--ivory);white-space:nowrap;overflow:hidden;letter-spacing:-.005em;display:flex;align-items:center"><span class="qt"></span><span class="qc" style="font-weight:700"></span><span class="car" style="display:inline-block;width:3px;height:48px;background:var(--ivory);margin-left:4px;border-radius:2px"></span></div>
+    bar.innerHTML = `${ico("#F2EDE3", 38)}<div class="q" style="flex:1;font:500 42px var(--sans);color:var(--ivory);white-space:nowrap;overflow:hidden;letter-spacing:-.005em;display:flex;align-items:center"><span class="qt"></span><span class="qc" style="font-weight:700"></span><span class="car" style="display:inline-block;width:3px;height:48px;background:var(--ivory);margin-left:4px;border-radius:2px"></span></div>
       <div class="ph" style="position:absolute;left:96px;font:500 42px var(--sans);color:var(--faint)">Search</div>`;
     const list = el("div", "abs glass", L.OV);
     list.style.cssText += `;left:90px;top:1240px;width:870px;height:${30 + sugg.length * 80}px;border-radius:30px;background:rgba(18,18,20,.7);overflow:hidden;transform-origin:50% 0;`;
@@ -32,15 +26,27 @@ FX.def("search-suggest", {
     hl.innerHTML = `<div style="position:absolute;left:0;top:19px;width:4px;height:40px;border-radius:2px;background:var(--ember);box-shadow:0 0 14px rgba(255,90,31,.6)"></div>`;
     const rows = sugg.map(([c, n], i) => { const r = el("div", "abs", list);
       r.style.cssText = `left:0;top:${16 + i * 80}px;width:870px;height:78px;display:flex;align-items:center;gap:22px;padding:0 34px 0 40px;`;
-      r.innerHTML = `${ico("rgba(242,237,227,.45)", 30)}<div style="flex:1;font:400 ${rowK < 1 ? (36 * rowK).toFixed(1) : 36}px var(--sans);color:var(--muted);white-space:nowrap">${esc(q)} <b style="font-weight:700;color:var(--ivory)">${esc(c)}</b></div>
+      r.innerHTML = `${ico("rgba(242,237,227,.45)", 30)}<div class="rt" style="flex:1;font:400 36px var(--sans);color:var(--muted);white-space:nowrap">${esc(q)} <b style="font-weight:700;color:var(--ivory)">${esc(c)}</b></div>
         <div class="ct" style="font:500 20px var(--mono);letter-spacing:.14em;color:var(--faint)">↗ ${esc(n)}</div>`;
       return r; });
     const enter = el("div", "abs", list);
     enter.style.cssText = "right:30px;padding:8px 14px;border-radius:10px;background:var(--ivory);color:var(--ink);font:700 20px var(--mono);letter-spacing:.1em;";
     enter.textContent = "↵ ENTER";
-    return { bar, list, hl, rows, enter, q, sugg, pick, qt: bar.querySelector(".qt"), qc: bar.querySelector(".qc"), car: bar.querySelector(".car"), ph: bar.querySelector(".ph") };
+    // shrink the type only when the text is wider than its slot (never for the default copy).
+    // Measured on the first frame: the web fonts are not loaded yet during setup
+    const fit = () => {
+      const g = document.createElement("canvas").getContext("2d");
+      const mw = (t, f) => { g.font = f; return g.measureText(t).width; };
+      const barK = Math.min(1, 690 / mw(q + "\u00a0" + sugg[pick][0], "700 42px 'Inter Display'"));
+      const rowK = Math.min(1, ...sugg.map(([c, n]) => (690 - mw("↗ " + n, '500 20px "Mono"') - 2.8 * (n.length + 2)) /
+        (mw(q + " ", "400 36px 'Inter Display'") + mw(c, "700 36px 'Inter Display'"))));
+      if (barK < 1) bar.querySelector(".q").style.fontSize = (42 * barK).toFixed(1) + "px";
+      if (rowK < 1) rows.forEach(r => { r.querySelector(".rt").style.fontSize = (36 * rowK).toFixed(1) + "px"; });
+    };
+    return { fit, bar, list, hl, rows, enter, q, sugg, pick, qt: bar.querySelector(".qt"), qc: bar.querySelector(".qc"), car: bar.querySelector(".car"), ph: bar.querySelector(".ph") };
   },
   frame(k, L, s) {
+    if (s.fit) { s.fit(); s.fit = null; }
     const lt = k.lt, out = k.out(0.2, iCubic);
     // bar
     const bi = spring(lt, 0.72, 15);

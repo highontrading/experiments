@@ -5,7 +5,7 @@ FX.def("emoji-rain", {
   desc: "Custom-drawn glossy chips (ivory hearts, gold stars, ember flames) tumble down in three planes of depth: soft and tiny behind him, crisp mid-air, huge and out of focus right in front of the lens.",
   use: "Celebration, hype and 'the comments went crazy' beats: the tasteful replacement for a stock emoji shower.",
   needs: ["cut"],
-  params: { glyphs: ["heart", "star", "flame"] },
+  params: { glyphs: ["heart", "star", "flame"] },   // any of "heart", "star", "flame" (unknown names are ignored)
   pre: 0.0, post: 0.1,
   sfx: [["pv-shimmer", 0.0, -17], ["pv-pop3", 0.1, -24, -0.4], ["pv-pop", 0.22, -25, 0.4], ["pv-glow", 0.24, -22], ["pv-pop2", 0.38, -25, -0.2], ["pv-pop3", 0.54, -26, 0.3], ["pv-pop", 0.7, -27, -0.3]],
   setup(L) {
@@ -41,7 +41,9 @@ FX.def("emoji-rain", {
     };
     const SP = {}; for (const [n, kd] of Object.entries(kinds)) SP[n] = { b: BL.map(b => sprite(kd, b, false)), d: BL.map(b => sprite(kd, b, true)) };
     // particles in three planes
-    const names = ["heart", "star", "heart", "flame", "star", "heart", "flame"];
+    const gl = (Array.isArray(this.params.glyphs) ? this.params.glyphs : String(this.params.glyphs).split(",")).map(g => String(g).trim().toLowerCase());
+    const mixAll = ["heart", "star", "heart", "flame", "star", "heart", "flame"];   // weighted mix
+    const names = mixAll.filter(n => gl.includes(n)).length ? mixAll.filter(n => gl.includes(n)) : mixAll;
     const parts = [];
     const add = (plane, n, seed) => { const r = rng(seed);
       for (let i = 0; i < n; i++) {

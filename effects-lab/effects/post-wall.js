@@ -5,10 +5,11 @@ FX.def("post-wall", {
   desc: "A grid of post thumbnails cut from the footage ripples into place behind the speaker and keeps scrolling, while a large serif counter races to the total posts.",
   use: "Consistency, volume and growth claims: '300 posts later', content libraries, portfolio moments.",
   needs: ["cut"],
-  params: { total: 1284, label: "POSTS PUBLISHED" },
+  params: { total: 1284, label: "POSTS PUBLISHED", weekLabel: "THIS WEEK", week: "+38" },
   pre: 0.02, post: 0.1,
   sfx: [["pv-whoosh", 0.0, -16], ["pv-pop", 0.06, -22, -0.4], ["pv-pop2", 0.12, -22, 0.4], ["pv-pop3", 0.18, -22, -0.2], ["pv-tick", 0.3, -22], ["pv-tick2", 0.5, -22], ["pv-chime", 0.78, -16], ["pv-swipe", 1.0, -19]],
   setup(L) {
+    const P = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const wall = el("div", "abs", L.IB);
     wall.style.cssText = "left:0;top:0;width:1080px;height:1920px;perspective:2200px;";
     const grid = el("div", "abs", wall);
@@ -38,14 +39,20 @@ FX.def("post-wall", {
     cnt.style.cssText = "left:66px;top:1318px;font:400 220px/1 var(--serif);letter-spacing:-.035em;color:var(--ivory);white-space:nowrap;font-variant-numeric:tabular-nums;";
     const lab = el("div", "abs", L.OV);
     lab.style.cssText = "left:76px;top:1282px;font:500 24px var(--mono);letter-spacing:.2em;color:var(--muted);white-space:nowrap;";
-    lab.innerHTML = "POSTS PUBLISHED";
+    lab.innerHTML = esc(P.label);
     const side = el("div", "abs", L.OV);
     side.style.cssText = "right:132px;top:1470px;font:500 24px var(--mono);letter-spacing:.16em;color:var(--ivory);white-space:nowrap;text-align:right;";
-    side.innerHTML = "<span style='color:var(--muted)'>THIS WEEK</span>&nbsp;&nbsp;+38";
-    return { wall, grid, tiles, shade, cnt, lab, side };
+    side.innerHTML = `<span style='color:var(--muted)'>${esc(P.weekLabel)}</span>&nbsp;&nbsp;${esc(P.week)}`;
+    return { wall, grid, tiles, shade, cnt, lab, side, total: Math.round(+P.total) || 0, fit: 0 };
   },
   frame(k, L, s) {
     L.cut(true);
+    if (!s.fit && s.cnt.offsetParent) {   // big totals / long labels shrink to fit (measured at the final value once fonts are loaded)
+      s.fit = 1;
+      const was = s.cnt.textContent; s.cnt.textContent = fmt(s.total); const w = s.cnt.offsetWidth; s.cnt.textContent = was;
+      if (w > 600) s.cnt.style.fontSize = `${(220 * 600 / w).toFixed(1)}px`;
+      const lw = s.lab.offsetWidth; if (lw > 600) s.lab.style.fontSize = `${(24 * 600 / lw).toFixed(1)}px`;
+    }
     const lt = k.lt, ex = k.out(0.2, iCubic);
     // the wall drifts upward and leans back slightly
     s.grid.style.transform = `rotateX(${(6 + 4 * (1 - k.inn(0.5, oCubic))).toFixed(2)}deg) translateY(${(-lt * 70).toFixed(1)}px)`;
@@ -69,7 +76,7 @@ FX.def("post-wall", {
     s.shade.style.opacity = k.env(0.25, 0.2).toFixed(3);
     // counter
     const cp = oQuart(clamp((lt - 0.08) / 0.7));
-    const n = Math.round(1284 * cp);
+    const n = Math.round(s.total * cp);
     txt(s.cnt, fmt(n));
     const ea = k.env(0.25, 0.2);
     fx(s.cnt, ea, (1 - ea) * 8, `translateY(${((1 - k.inn(0.35, oExpo)) * 60 + ex * 40).toFixed(1)}px)`);

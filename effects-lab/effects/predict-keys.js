@@ -4,11 +4,13 @@ FX.def("predict-keys", {
   desc: "A sculpted dark-glass keyboard rises over the floor; keycaps depress as a line types itself, autocomplete predictions slide in above and the ember one is tapped to finish the sentence.",
   use: "Hooks about writing, prompting or AI tools, or any line you want to feel 'typed' and completed for the viewer.",
   needs: [],
+  // typed = what gets typed after prefix (the last word is the partial that pick completes); alts = the 2 side predictions
   params: { prefix: "Make it", typed: " look exp", pick: "expensive", alts: ["export", "expert"] },
   pre: 0.02, post: 0.1,
   sfx: [["pv-swipe", 0.0, -17], ["pv-typing", 0.18, -19], ["pv-pop2", 0.42, -21, 0.2], ["pv-click", 0.66, -14], ["pv-chime", 0.72, -17]],
   setup(L) {
-    const P = { prefix: "Make it", typed: " look exp", pick: "expensive", alts: ["export", "expert"] };
+    const Q = this.params, alts = Array.isArray(Q.alts) ? Q.alts : [];
+    const P = { prefix: String(Q.prefix), typed: String(Q.typed), pick: String(Q.pick), alts: [String(alts[0] ?? ""), String(alts[1] ?? "")] };
     const card = el("div", "abs glass", L.OV);
     card.style.cssText += ";left:70px;top:930px;width:880px;height:640px;border-radius:44px;background:rgba(18,18,20,.74);padding:28px 22px 0;";
     // input line
@@ -28,7 +30,7 @@ FX.def("predict-keys", {
       const c = el("div", "", bar);
       c.style.cssText = `flex:1;display:flex;align-items:center;justify-content:center;border-radius:20px;font:${i === 1 ? 700 : 500} 34px var(--sans);color:${i === 1 ? "var(--ivory)" : "var(--muted)"};` +
         (i === 1 ? "background:rgba(242,237,227,.08);border:1px solid var(--hair);" : "");
-      c.textContent = w; return c; });
+      el("span", "", c).textContent = w; c.style.whiteSpace = "nowrap"; return c; });
     // keys
     const rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"], keys = {};
     const kb = el("div", "abs", card); kb.style.cssText = "left:22px;right:22px;top:256px;";
@@ -49,15 +51,23 @@ FX.def("predict-keys", {
     cap(686, 3 * (kh + 12), 150, "RETURN", true);
     const touch = el("div", "abs", card);
     touch.style.cssText = "width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid var(--ivory);left:440px;top:196px;";
-    return { ul, P, card, tx, done, caret, chips, bar, keys, touch, lab };
+    return { ul, P, card, tx, done, caret, chips, bar, keys, touch, lab, inp, fit: 0 };
   },
   frame(k, L, s) {
     const P = s.P, lt = k.lt;
+    if (!s.fit && s.inp.offsetWidth) {   // a long line / long predictions shrink to fit (measured once fonts are loaded); defaults untouched
+      s.fit = 1;
+      const f = P.prefix + P.typed, a = f.lastIndexOf(" ");
+      s.tx.textContent = f.slice(0, a + 1).replace(/ /g, "\u00a0"); s.done.textContent = P.pick;
+      const w = s.tx.offsetWidth + s.done.offsetWidth + 10;
+      if (w > 800) { const sc = 800 / w; s.inp.style.fontSize = `${(66 * sc).toFixed(1)}px`; s.caret.style.height = `${(62 * sc).toFixed(1)}px`; }
+      s.chips.forEach((c, i) => { const cw = c.firstChild.offsetWidth; if (cw > 248) c.style.fontSize = `${(34 * 248 / cw).toFixed(1)}px`; });
+    }
     const rise = spring(lt - 0.01, 0.72, 13), ex = k.out(0.2, iCubic);
     fx(s.card, clamp(rise * 2.2) * (1 - ex), ex * 10,
       `translateY(${((1 - rise) * 520 + ex * 260).toFixed(1)}px) scale(${(0.96 + 0.04 * clamp(rise) - 0.04 * ex).toFixed(4)})`);
     // typing: one char every 42 ms from 0.2 s
-    const T0 = 0.2, dt = 0.042, n = P.typed.length;
+    const n = P.typed.length, T0 = 0.2, dt = n > 9 ? 0.336 / (n - 1) : 0.042;   // longer lines type faster, done before the tap
     const typedN = clamp(Math.floor((lt - T0) / dt) + 1, 0, n);
     const tap = 0.66, commit = lt >= tap + 0.05;
     const full = P.prefix + P.typed.slice(0, typedN);

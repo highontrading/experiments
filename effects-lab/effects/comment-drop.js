@@ -50,12 +50,13 @@ FX.def("comment-drop", {
     fx(s.box, ea, 0, `translateY(${((1 - k.inn(0.3, oExpo)) * 80 + k.out(0.2) * 40).toFixed(1)}px)`);
     // letters drop with springs, then collapse into the field
     const col = ioCubic(clamp((k.lt - 0.44) / 0.16));
-    const n = s.letters.length, shift = (n - 4) * 82 * s.bk;   // keeps the collapse aimed at the field for other word lengths (0 for 4 letters)
+    const n = s.letters.length, stg = n > 4 ? 0.21 / (n - 1) : 0.07;   // longer words drop faster so all land before the collapse
+    const shift = (n - 4) * 82 * s.bk;   // keeps the collapse aimed at the field for other word lengths (0 for 4 letters)
     s.letters.forEach((c, i) => {
-      const sp = spring(k.lt - 0.06 - i * 0.07, 0.55, 18);
+      const sp = spring(k.lt - 0.06 - i * stg, 0.55, 18);
       const y = (1 - sp) * -900 + col * 390, sc = 1 - col * 0.82, x = col * (-260 - i * 40 + i * 52 * 0.18 + shift);
       c.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${((1 - sp) * (i % 2 ? 8 : -8)).toFixed(2)}deg)`;
-      c.style.opacity = (k.lt < 0.06 + i * 0.07 ? 0 : 1 - col).toFixed(3);
+      c.style.opacity = (k.lt < 0.06 + i * stg ? 0 : 1 - col).toFixed(3);
     });
     // field text appears as the letters land in it
     const typed = k.lt > 0.56;

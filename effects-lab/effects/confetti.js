@@ -6,11 +6,11 @@ FX.def("confetti", {
   desc: "Two hidden cannons fire thin ivory, gold and ember paper strips and foil squares from the lower corners; they bloom across the frame and tumble down in 3D with foil glints, far pieces passing behind the speaker and near ones soft and out of focus.",
   use: "Wins, launches, milestones and 'we did it' beats: a celebration that still feels expensive.",
   needs: ["cut"],
-  params: { count: 130 },
+  params: { count: 130 },   // number of pieces, 0-400
   pre: 0.0, post: 0.1,
   sfx: [["pv-pop2", 0.0, -13, -0.6], ["pv-pop3", 0.05, -13, 0.6], ["pv-whoosh", 0.03, -21], ["pv-shimmer", 0.16, -18], ["sparkle", 0.42, -26]],
   setup(L) {
-    const r = rng(4242), N = 130;
+    const r = rng(4242), N = Math.max(0, Math.min(400, Math.round(+this.params.count) || 0));
     const cols = [];
     const P = [];
     for (let i = 0; i < N; i++) {

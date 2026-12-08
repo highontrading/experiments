@@ -11,10 +11,6 @@ FX.def("split-screen", {
     const P = this.params;
     const off = clamp(+P.offset || 0, 0.25, 3);
     const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const texts = [`A · ${P.labelA}`, `B${P.labelB} · −${+off.toFixed(2)} S`];
-    // pill labels: shrink the type only when wider than the panel allows (default copy is untouched)
-    const g = document.createElement("canvas").getContext("2d"); g.font = "500 20px Mono";
-    const fs = texts.map((t, i) => { const w = g.measureText(t).width + 3.2 * t.length + (i ? 0 : 21); return w > 380 ? 20 * 380 / w : 20; });
     const mk = (side) => {
       const p = el("div", "abs", L.OV);
       p.style.cssText = `top:0;height:1920px;overflow:hidden;background:#0A0A0B;transform-origin:${side ? "0%" : "100%"} 50%;`;
@@ -22,7 +18,6 @@ FX.def("split-screen", {
       inner.style.cssText = "left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background-size:100% 100%";
       const lab = el("div", "abs", p);
       lab.style.cssText = "left:36px;bottom:400px;display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;background:rgba(10,10,11,.55);border:1px solid var(--hair);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:500 20px var(--mono);letter-spacing:.16em;color:var(--ivory);white-space:nowrap";
-      if (fs[side] !== 20) lab.style.fontSize = fs[side].toFixed(1) + "px";
       lab.innerHTML = side ? `<span style="color:var(--muted)">B</span>${esc(P.labelB)} · −${+off.toFixed(2)} S`
         : `<span style="width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember)"></span>A&nbsp;·&nbsp;${esc(P.labelA)}`;
       return { p, inner, lab };
@@ -30,9 +25,18 @@ FX.def("split-screen", {
     const A = mk(0), B = mk(1);
     const crack = el("div", "abs", L.OV);
     crack.style.cssText = "left:539px;top:0;width:2px;height:1920px;background:linear-gradient(180deg,transparent,rgba(242,237,227,.95) 30%,rgba(242,237,227,.95) 70%,transparent);box-shadow:0 0 18px rgba(242,237,227,.5);transform-origin:50% 50%";
-    return { A, B, crack, offF: off * SF };
+    // pill labels: shrink the type only when wider than the panel allows (default copy is untouched).
+    // Measured on the first frame: the mono web font is not loaded yet during setup
+    const fit = () => {
+      const g = document.createElement("canvas").getContext("2d"); g.font = '500 20px "Mono"';
+      [[A.lab, `A · ${P.labelA}`, 21], [B.lab, `B${P.labelB} · −${+off.toFixed(2)} S`, 0]].forEach(([lab, t, extra]) => {
+        const w = g.measureText(t).width + 3.2 * t.length + extra;
+        if (w > 380) lab.style.fontSize = (20 * 380 / w).toFixed(1) + "px"; });
+    };
+    return { fit, A, B, crack, offF: off * SF };
   },
   frame(k, L, s) {
+    if (s.fit) { s.fit(); s.fit = null; }
     const lt = k.lt;
     // open amount: spring out, glide back
     const open = clamp(spring(lt - 0.06, 0.72, 13), 0, 1.15) * (1 - ioQuint(clamp((lt - 0.8) / 0.36)));

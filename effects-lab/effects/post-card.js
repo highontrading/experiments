@@ -4,11 +4,13 @@ FX.def("post-card", {
   desc: "The shot dollies aside as a dark-glass Instagram post springs up beside the speaker, showing a black-and-white still of him; a double-tap blooms an ember heart and the like count rolls up.",
   use: "Social proof, 'this post did numbers', or teasing a feed post or carousel from the same shoot.",
   needs: [],
-  params: { handle: "vibe.fx", likes: 12480, caption: "off-white, on purpose." },
+  params: { handle: "vibe.fx", location: "Studio 04 · Berlin", likes: 12480, caption: "off-white, on purpose." },
   pre: 0.02, post: 0.1,
   sfx: [["pv-swipe", 0.0, -15, 0.3], ["pv-pop", 0.2, -22, 0.3], ["heart-pop", 0.44, -13, 0.3], ["pv-tick2", 0.56, -22, 0.3], ["pv-whip", 1.0, -19, 0.3]],
   setup(L) {
-    const P = { handle: "vibe.fx", likes: 12480, caption: "off-white, on purpose." };
+    const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const P = { handle: esc(this.params.handle), location: esc(this.params.location), likes: Math.round(+this.params.likes) || 0, caption: esc(this.params.caption) };
+    const ini = esc((String(this.params.handle).match(/[^@\s]/) || ["v"])[0]);
     // the room continues past the right edge (mirrored plate) so the dolly never reveals black
     const ext = el("div", "abs", L.BG);
     ext.style.cssText = `left:1080px;top:0;width:1080px;height:1920px;background:url("${L.plateUrl}") 0 0/1080px 1920px;transform:scaleX(-1);transform-origin:50% 50%`;
@@ -19,9 +21,9 @@ FX.def("post-card", {
     card.innerHTML = `
       <div style="display:flex;align-items:center;gap:16px;padding:20px 22px">
         <div style="width:58px;height:58px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#FF5A1F,#C9A46A,#FF5A1F)">
-          <div style="width:100%;height:100%;border-radius:50%;border:3px solid #111;background:linear-gradient(140deg,#2B2B2F,#151517);display:flex;align-items:center;justify-content:center;font:italic 400 30px var(--serif);color:var(--ivory)">v</div></div>
-        <div style="flex:1;line-height:1.15"><div style="font:600 26px var(--sans);color:var(--ivory)">${P.handle}</div>
-          <div style="font:500 20px var(--sans);color:var(--muted)">Studio 04 · Berlin</div></div>
+          <div style="width:100%;height:100%;border-radius:50%;border:3px solid #111;background:linear-gradient(140deg,#2B2B2F,#151517);display:flex;align-items:center;justify-content:center;font:italic 400 30px var(--serif);color:var(--ivory)">${ini}</div></div>
+        <div style="flex:1;line-height:1.15;min-width:0"><div class="hd" style="font:600 26px var(--sans);color:var(--ivory);white-space:nowrap">${P.handle}</div>
+          <div class="lc" style="font:500 20px var(--sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${P.location}</div></div>
         <div style="font:700 26px var(--sans);color:var(--muted);letter-spacing:.1em">···</div></div>
       <div class="img" style="position:relative;width:490px;height:580px;overflow:hidden;background:#111">
         <div class="ph" style="position:absolute;left:0;top:0;width:490px;height:580px;background-repeat:no-repeat"></div>
@@ -37,14 +39,22 @@ FX.def("post-card", {
         <div style="flex:1"></div>
         ${ic('<path d="M6 3h12v18l-6-4.5L6 21z"/>')}</div>
       <div style="padding:8px 24px 26px">
-        <div style="font:600 25px var(--sans);color:var(--ivory)"><span class="lk" style="font-variant-numeric:tabular-nums">12,480</span> likes</div>
-        <div style="font:500 24px var(--sans);color:var(--bone);margin-top:8px;white-space:nowrap"><b style="font-weight:700;color:var(--ivory)">${P.handle}</b>&nbsp; ${P.caption}</div>
+        <div style="font:600 25px var(--sans);color:var(--ivory)"><span class="lk" style="font-variant-numeric:tabular-nums">${fmt(P.likes)}</span> likes</div>
+        <div class="cp" style="font:500 24px var(--sans);color:var(--bone);margin-top:8px;white-space:nowrap"><b style="font-weight:700;color:var(--ivory)">${P.handle}</b>&nbsp; ${P.caption}</div>
         <div style="font:500 20px var(--mono);letter-spacing:.14em;color:var(--faint);margin-top:12px">2 MINUTES AGO</div></div>`;
     return { card, ph: card.querySelector(".ph"), big: card.querySelector(".big"), hk: card.querySelector(".hk"), hp: card.querySelector(".hp"),
-      lk: card.querySelector(".lk"), P };
+      lk: card.querySelector(".lk"), P, hd: card.querySelector(".hd"), cp: card.querySelector(".cp"), fit: 0 };
   },
   frame(k, L, s) {
     const lt = k.lt;
+    if (!s.fit && s.cp.offsetWidth) {   // long handle / caption shrink (caption then ellipsizes) once fonts are loaded; defaults untouched
+      s.fit = 1;
+      const hw = s.hd.scrollWidth, hmax = s.hd.offsetWidth;
+      if (hw > hmax) s.hd.style.fontSize = `${Math.max(18, 26 * hmax / hw).toFixed(1)}px`;
+      if (hw > hmax * 26 / 18) { s.hd.style.overflow = "hidden"; s.hd.style.textOverflow = "ellipsis"; }
+      const cw = s.cp.scrollWidth;
+      if (cw > 442) { s.cp.style.fontSize = `${Math.max(19, 24 * 442 / cw).toFixed(1)}px`; s.cp.style.overflow = "hidden"; s.cp.style.textOverflow = "ellipsis"; }
+    }
     // camera dollies left to make room, returns before t1
     const dol = Math.min(oExpo(clamp(lt / 0.42)), 1 - ioCubic(clamp((k.t - (k.t1 - 0.26)) / 0.26)));
     L.cam({ x: -190 * dol, s: 1 + 0.03 * dol });

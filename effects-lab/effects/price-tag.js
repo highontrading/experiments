@@ -4,10 +4,11 @@ FX.def("price-tag", {
   desc: "A heavy ivory hang tag drops on its cord from his shirt hem, bounces, swings and twists like real card stock while the price rolls up on an odometer, then the cord lets go.",
   use: "Fashion, product and 'what it costs' moments: outfit breakdowns, drops, pricing reveals.",
   needs: ["head"],
-  params: { brand: "MAISON", item: "Oversized Tee", price: 420, currency: "€" },
+  params: { brand: "MAISON", item: "Oversized Tee", detail: "IVORY · 280 GSM", price: 420, currency: "€", season: "FW26" },   // price: digits roll, other characters (e.g. ".") stay put
   pre: 0.02, post: 0.12,
   sfx: [["pv-swipe", 0.0, -18], ["pv-pop2", 0.2, -15], ["paper", 0.24, -20], ["pv-tick", 0.3, -22], ["pv-tick2", 0.44, -22], ["pv-chime", 0.62, -19], ["pv-whoosh", 1.02, -20]],
   setup(L) {
+    const P = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const rig = el("div", "abs", L.IF);
     rig.style.cssText = "left:0;top:0;width:0;height:0;transform-origin:0 0;";
     const knot = el("div", "abs", L.IF);
@@ -23,14 +24,14 @@ FX.def("price-tag", {
       <div class="face" style="position:absolute;left:0;top:0;width:${W0}px;height:${H0}px;clip-path:${clip};
         background:linear-gradient(160deg,#FBF7EF 0%,#F2EDE3 45%,#E3DCCF 100%);color:#0A0A0B;">
         <div class="lit" style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.0) 30%,rgba(255,255,255,.45) 48%,rgba(255,255,255,0) 62%);"></div>
-        <div style="position:absolute;left:0;right:0;top:58px;text-align:center;font:700 20px var(--mono);letter-spacing:.42em;padding-left:.42em">MAISON</div>
+        <div style="position:absolute;left:0;right:0;top:58px;text-align:center;font:700 20px var(--mono);letter-spacing:.42em;padding-left:.42em"><span class="fb" style="white-space:nowrap">${esc(P.brand)}</span></div>
         <div style="position:absolute;left:28px;right:28px;top:94px;height:1px;background:rgba(10,10,11,.22)"></div>
-        <div style="position:absolute;left:0;right:0;top:108px;text-align:center;font:italic 400 34px var(--serif);color:#2a2826">Oversized Tee</div>
-        <div style="position:absolute;left:0;right:0;top:150px;text-align:center;font:500 20px var(--mono);letter-spacing:.14em;color:rgba(10,10,11,.5)">IVORY · 280 GSM</div>
-        <div style="position:absolute;left:0;right:0;top:192px;height:96px;display:flex;justify-content:center;align-items:flex-start;font:400 92px/96px var(--serif);letter-spacing:-.01em">
-          <span style="font-size:52px;line-height:70px;margin-right:6px">€</span><div class="od" style="position:relative;display:flex;height:96px;overflow:hidden;clip-path:inset(0);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)"></div></div>
+        <div style="position:absolute;left:0;right:0;top:108px;text-align:center;font:italic 400 34px var(--serif);color:#2a2826"><span class="fi" style="white-space:nowrap">${esc(P.item)}</span></div>
+        <div style="position:absolute;left:0;right:0;top:150px;text-align:center;font:500 20px var(--mono);letter-spacing:.14em;color:rgba(10,10,11,.5)"><span class="fd" style="white-space:nowrap">${esc(P.detail)}</span></div>
+        <div class="pr" style="position:absolute;left:0;right:0;top:192px;height:96px;display:flex;justify-content:center;align-items:flex-start;font:400 92px/96px var(--serif);letter-spacing:-.01em">
+          <span class="cu" style="font-size:52px;line-height:70px;margin-right:6px">${esc(P.currency)}</span><div class="od" style="position:relative;display:flex;height:96px;overflow:hidden;clip-path:inset(0);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)"></div></div>
         <div style="position:absolute;left:28px;right:28px;top:304px;display:flex;justify-content:space-between;align-items:center;font:500 20px var(--mono);letter-spacing:.12em;color:rgba(10,10,11,.55)">
-          <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF5A1F;margin-right:8px;vertical-align:1px"></span>FW26</span>
+          <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF5A1F;margin-right:8px;vertical-align:1px"></span>${esc(P.season)}</span>
           <span class="bc" style="display:flex;gap:2px;height:24px;align-items:stretch"></span></div>
       </div>
       <div style="position:absolute;left:${W0 / 2 - 15}px;top:7px;width:30px;height:30px;border-radius:50%;
@@ -38,14 +39,22 @@ FX.def("price-tag", {
     // barcode
     const bc = tag.querySelector(".bc"), r = rng(77);
     for (let i = 0; i < 18; i++) { const b = el("i", "", bc); b.style.cssText = `display:block;width:${1 + Math.floor(r() * 3)}px;background:#0A0A0B;opacity:.8`; }
-    // odometer digits for 420
-    const od = tag.querySelector(".od"), digits = "420".split("").map(Number);
-    const cols = digits.map(() => { const col = el("div", "", od); col.style.cssText = "display:flex;flex-direction:column;flex:none;height:96px;";
+    // odometer digits for the price (non-digits are static characters)
+    const od = tag.querySelector(".od"), chars = [...String(P.price)], digits = chars.map(ch => /[0-9]/.test(ch) ? +ch : null);
+    const cols = digits.map((dg, i) => { const col = el("div", "", od); col.style.cssText = "display:flex;flex-direction:column;flex:none;height:96px;";
+      if (dg === null) { const s = el("div", "", col); s.textContent = chars[i]; s.style.cssText = "height:96px;line-height:96px;text-align:center;white-space:pre"; return col; }
       for (let n = 0; n <= 19; n++) { const s = el("div", "", col, String(n % 10)); s.style.cssText = "height:96px;line-height:96px;text-align:center;width:.56em"; } return col; });
-    return { rig, knot, cord, tag, face: tag.querySelector(".face"), sh: tag.querySelector(".sh"), lit: tag.querySelector(".lit"), cols, digits };
+    return { rig, knot, cord, tag, face: tag.querySelector(".face"), sh: tag.querySelector(".sh"), lit: tag.querySelector(".lit"), cols, digits,
+      od, pr: tag.querySelector(".pr"), cu: tag.querySelector(".cu"), fits: [[".fb", 20], [".fi", 34], [".fd", 20]].map(([c, px]) => [tag.querySelector(c), px]), fit: 0 };
   },
   frame(k, L, s) {
     const lt = k.lt, d = k.d;
+    if (!s.fit && s.od.offsetWidth) {   // long text / long prices shrink to fit the tag (measured once fonts are loaded); defaults untouched
+      s.fit = 1;
+      s.fits.forEach(([e, px]) => { const w = e.offsetWidth; if (w > 216) e.style.fontSize = `${(px * 216 / w).toFixed(1)}px`; });
+      const pw = s.cu.offsetWidth + 6 + s.od.offsetWidth;
+      if (pw > 224) { s.pr.style.transformOrigin = "50% 0"; s.pr.style.transform = `scale(${(224 / pw).toFixed(4)})`; }
+    }
     const [cx] = k.head;
     const ax = cx + 128, ay = 1208;            // attach point on the shirt hem
     // cord length: drops with an elastic bounce
@@ -75,6 +84,7 @@ FX.def("price-tag", {
     s.knot.style.opacity = (Math.min(clamp(lt / 0.06), 1 - fall)).toFixed(3);
     // odometer: digits roll from 0 to the price, staggered, landing with a soft overshoot
     s.cols.forEach((col, i) => {
+      if (s.digits[i] === null) return;
       const p = clamp((lt - 0.2 - i * 0.07) / 0.32);
       const e = oBack(p, 1.2);
       const target = 10 + s.digits[i];
