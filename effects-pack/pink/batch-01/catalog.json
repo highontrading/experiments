@@ -1,0 +1,5642 @@
+{
+ "effects": [
+  {
+   "id": "pk_marble-statue",
+   "name": "Marble Statue",
+   "cat": "person",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "Stone creeps up from his feet and turns him into blush-veined white marble under a slow raking gallery light, a museum placard slides in beside him, then the marble drains away and he warms back to life.",
+   "use": "Icon, timeless or 'frozen in the moment' beats: when a look or a pose deserves to be treated like a sculpture.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "title": "Figure in Ivory",
+    "meta": "Carrara \u00b7 2026"
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -24
+    ],
+    [
+     "pv-glass",
+     0.05,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.28,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_cloud-drift",
+   "name": "Cloud Drift",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "Soft volumetric cumulus in cream and blush drift through the set in parallax: far clouds float behind him, a cloud bank rolls in around his feet and a big out-of-focus cloud sails past the lens.",
+   "use": "Dreamy, 'head in the clouds', soft-launch or daydream moments: whenever the mood should float.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.02,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.18,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     0.9,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pk_elastic-type",
+   "name": "Elastic Type",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A big wine serif word lands across his torso, an ember handle pulls its last letter until the whole word stretches thin, then lets go and the letters snap back with spring physics, overshooting in a wave before settling.",
+   "use": "Words about flexibility, tension, 'stretch goals', limits or bouncing back: any beat that wants type with a physical personality.",
+   "needs": [],
+   "params": {
+    "word": "stretch"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.22,
+     -22
+    ],
+    [
+     "pv-riser",
+     0.18,
+     -24
+    ],
+    [
+     "pv-whip",
+     0.52,
+     -15
+    ],
+    [
+     "pv-thump",
+     0.56,
+     -16
+    ],
+    [
+     "pv-pop3",
+     1.04,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_add-to-bag",
+   "name": "Add to Bag",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A shop hotspot pins his tee and a cream product card springs in beside him with a live crop of the tee, a touch selects size L and taps 'Add to bag', the button confirms and the bag counter pops from 0 to 1 in ember.",
+   "use": "Outfit links, merch drops, 'shop the look' and affiliate moments: whenever what he is wearing is for sale.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "title": "Boxy Tee",
+    "colour": "Ivory",
+    "price": "\u20ac 85"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-pop2",
+     0.08,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -19
+    ],
+    [
+     "pv-click",
+     0.62,
+     -16
+    ],
+    [
+     "pv-pop",
+     0.72,
+     -15
+    ],
+    [
+     "pv-chime",
+     0.76,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_petal-fall",
+   "name": "Petal Fall",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "Shaded rose petals in blush, rose and claret tumble through the shot in three dimensions, with real depth of field: soft oversized petals drift past the lens, crisp ones swirl around him and small ones fall behind him, until a gust sweeps them away.",
+   "use": "Romance, celebration, launches, 'flowers for you' or Valentine beats: a premium alternative to confetti.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.02,
+     -23
+    ],
+    [
+     "pv-pad",
+     0.1,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     0.94,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pk_tilt-shift-miniature",
+   "name": "Tilt-Shift Miniature",
+   "cat": "camera",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "Graduated tilt-shift blur closes in from the top and bottom, colours lift like a hand-painted model and the footage steps at a toy-timelapse cadence, so he reads as a 1:87 scale figurine, with a model-railway scale bar to prove it.",
+   "use": "Playful 'small world', 'main character in a tiny set' or behind-the-scenes moments: whenever the shot should feel like a model.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -22
+    ],
+    [
+     "pv-pop3",
+     0.3,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pk_nutrition-label",
+   "name": "Nutrition Label",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A crisp FDA-style 'Style Facts' panel in cream and bordeaux ink slides in beside him, its heavy rules draw on, the percent daily values count up row by row and the over-the-limit 'Main character' line lands in ember.",
+   "use": "Breakdowns, 'what's in this look', ingredient or recipe-style lists, and tongue-in-cheek stats about a person or product.",
+   "needs": [],
+   "params": {
+    "title": "Style Facts",
+    "serving": "1 fit (head to toe)",
+    "kcal": 100
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "paper",
+     0.04,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -23
+    ],
+    [
+     "pv-pop",
+     0.62,
+     -17
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_keyhole",
+   "name": "Keyhole",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "The camera pulls back through an ornate keyhole: the shot shrinks into a champagne-gold escutcheon set in a cream lacquered door, we peek at him through it for a beat, then push back through the keyhole into the full frame.",
+   "use": "Secrets, sneak peeks, behind-closed-doors and 'exclusive access' moments: whenever the viewer should feel let in on something.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.34,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.84,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     0.96,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pk_colourway",
+   "name": "Colourway",
+   "cat": "person",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "His ivory tee is re-dyed live through three colourways, claret, sage and noir, each washing down from collar to hem with the fabric's own folds and shading kept, while a swatch card beside him tracks the active colour.",
+   "use": "Product variants, 'available in three colours', merch drops and styling options: whenever one garment comes in several colours.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "colours": "Claret #8A2440, Sage #9AA889, Noir #2A2628"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19
+    ],
+    [
+     "pv-pop2",
+     0.14,
+     -19
+    ],
+    [
+     "pv-pop3",
+     0.44,
+     -19
+    ],
+    [
+     "pv-pop2",
+     0.74,
+     -19
+    ],
+    [
+     "pv-reverse",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pk_wax-seal",
+   "name": "Wax Seal",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r01",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.3667,
+   "desc": "A glossy claret wax seal drops onto his chest, squashes and spreads on impact, a signet presses an embossed 'VF' monogram into it, champagne satin ribbons slide out from beneath and a raking light rolls across the wax.",
+   "use": "Finales, approvals, 'official', limited editions, invitations and signature moments: the luxurious way to say 'sealed'.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "mono": "VF",
+    "ring": "VIBE FX \u00b7 BLUSH ATELIER \u00b7 EST. 2026 \u00b7 ",
+    "caption": "SEALED|N\u00ba 01 / 100"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.23,
+     -12
+    ],
+    [
+     "paper",
+     0.24,
+     -20
+    ],
+    [
+     "pv-glass",
+     0.4,
+     -20
+    ],
+    [
+     "pv-swipe",
+     0.46,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.7,
+     -23
+    ],
+    [
+     "pv-reverse",
+     1.3,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_halftone-portrait",
+   "name": "Halftone Portrait",
+   "cat": "person",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A print roller sweeps down and turns him into a two-plate halftone (wine dots over a rose plate on cream stock) with crop marks and a colour bar; the dot screen refines from coarse to fine, then the sheet is pulled away to the live shot.",
+   "use": "Editorial or magazine beats, 'in print', press and campaign moments: when the shot should feel like a page.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "BLUSH 02 \u00b7 PLATE A"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.8,
+     -24
+    ],
+    [
+     "paper",
+     1.04,
+     -15
+    ],
+    [
+     "pv-whoosh",
+     1.06,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_settings-toggle",
+   "name": "Settings Toggle",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A frosted cream settings group rises over the shot and three switches flip on one after another (Fit check, Soft daylight, Main character), with stretchy knobs, claret tracks and a final ember switch.",
+   "use": "Glow-up, 'mode on', mindset or preference beats: whenever a creator switches something on.",
+   "needs": [],
+   "params": {
+    "rows": [
+     "Fit check",
+     "Soft daylight",
+     "Main character"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "toggle",
+     0.32,
+     -16
+    ],
+    [
+     "toggle",
+     0.48,
+     -16
+    ],
+    [
+     "toggle",
+     0.64,
+     -14
+    ],
+    [
+     "pv-chime",
+     0.7,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_fabric-flag",
+   "name": "Fabric Flag",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A gold flagpole rises and a claret satin banner printed with a cream serif word unfurls across the shot, rippling in the wind with travelling satin highlights and soft claret shadows, then furls away.",
+   "use": "Manifesto words, slogans, brand names or a 'flag this' beat: any word that should feel like a statement.",
+   "needs": [],
+   "params": {
+    "word": "Soft",
+    "word2": "power",
+    "tag": "VIBE FX \u00b7 SS27"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "swish",
+     0.1,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.42,
+     -24
+    ],
+    [
+     "swish",
+     0.98,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pk_gift-box",
+   "name": "Gift Box",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A tall cream gift box tied with a claret satin ribbon and bow drops over him and lands with a squash; the lid pops off, the front panel falls forward and he is revealed standing inside a claret-lined box.",
+   "use": "Reveals, drops, launches, 'a gift for you' and unboxing beats: when the person is the present.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "tag": "for you"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -12
+    ],
+    [
+     "paper",
+     0.21,
+     -18
+    ],
+    [
+     "pv-pop",
+     0.34,
+     -15
+    ],
+    [
+     "swish",
+     0.36,
+     -20
+    ],
+    [
+     "pv-thump",
+     0.7,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.72,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_donut-split",
+   "name": "Donut Split",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A cream data card rises with a donut chart that sweeps on and then splits: each segment springs outward, the ember slice pops furthest, the centre percentage counts up and the legend bars fill.",
+   "use": "Breakdowns, splits and 'where it goes' beats: budgets, time, wardrobe, audience mix.",
+   "needs": [],
+   "params": {
+    "title": "Wardrobe",
+    "data": [
+     [
+      "Neutrals",
+      42
+     ],
+     [
+      "Tailoring",
+      26
+     ],
+     [
+      "Denim",
+      18
+     ],
+     [
+      "Statement",
+      14
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-riser",
+     0.04,
+     -24
+    ],
+    [
+     "pv-pop",
+     0.4,
+     -17
+    ],
+    [
+     "pv-pop2",
+     0.45,
+     -18
+    ],
+    [
+     "pv-pop3",
+     0.5,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_dutch-angle",
+   "name": "Dutch Angle",
+   "cat": "camera",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "The camera rolls into a dramatic dutch tilt with motion blur and a slight push-in, while an electronic level and a dial readout track the angle live; then it rolls back and clicks level.",
+   "use": "Tension, attitude, 'something is off' or a confident pose: any beat that wants a tilted, editorial frame.",
+   "needs": [],
+   "params": {
+    "angle": -8
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -16
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -26
+    ],
+    [
+     "pv-whoosh",
+     0.9,
+     -20
+    ],
+    [
+     "pv-click",
+     1.14,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pk_vanity-mirror",
+   "name": "Vanity Mirror",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A claret-lacquer Hollywood dressing-room mirror frames him while the set outside dims; warm globe bulbs light up one by one up both sides and across the top, the glass warms and glints, then the lights cut and the mirror lifts away.",
+   "use": "Getting-ready, glam, backstage and 'mirror check' beats: the moment before the outfit goes out.",
+   "needs": [],
+   "params": {
+    "plaque": "DRESSING ROOM \u00b7 N\u00ba 2"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-glass",
+     0.16,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.64,
+     -22
+    ],
+    [
+     "pv-glow",
+     0.66,
+     -18
+    ],
+    [
+     "click",
+     1.02,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "pk_diary-entry",
+   "name": "Diary Entry",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A lined cream diary page with a serif date header rises into the shot; two handwritten lines write themselves in wine ink, an ember pen stroke underlines the last words, and a pressed rose is taped to the corner.",
+   "use": "Personal, confessional or 'dear diary' beats: inner thoughts, notes to self, a quiet caption with feeling.",
+   "needs": [],
+   "params": {
+    "day": "Tuesday",
+    "date": "08 \u00b7 12 \u00b7 26",
+    "line1": "wore the cream tee again,",
+    "line2": "felt like the main character."
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -22
+    ],
+    [
+     "pv-typing",
+     0.18,
+     -26
+    ],
+    [
+     "pv-typing",
+     0.5,
+     -26
+    ],
+    [
+     "pv-tick",
+     0.86,
+     -22
+    ],
+    [
+     "paper",
+     1,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pk_butterflies",
+   "name": "Butterflies",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "Four illustrated butterflies in claret, wine and cream with champagne veins flutter around him, some behind and some in front, wings folding in 3D; one glides in and lands on his shoulder, breathes its wings, then they all lift away.",
+   "use": "Soft, romantic or 'butterflies in my stomach' beats, spring drops, glow-ups and anything delicate.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -20
+    ],
+    [
+     "swish",
+     0.06,
+     -24
+    ],
+    [
+     "swish",
+     0.2,
+     -24
+    ],
+    [
+     "pv-glow",
+     0.62,
+     -20
+    ],
+    [
+     "pv-pop3",
+     0.66,
+     -24
+    ],
+    [
+     "swish",
+     0.96,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_iris-out",
+   "name": "Iris Out",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r02",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.3667,
+   "desc": "A silent-film iris closes on his face through a soft blush paper matte edged with a champagne ring and a warm lens falloff, holds on the face with a small serif intertitle, then irises back open to the full shot.",
+   "use": "Endings, punchlines, 'and that's the look' or any beat that wants an old-cinema spotlight on the face.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "title": "the close-up",
+    "slate": "REEL 02 \u00b7 SCENE 10"
+   },
+   "sfx": [
+    [
+     "pv-reverse",
+     0,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.44,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     1.06,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_ink-line-art",
+   "name": "Ink Line Art",
+   "cat": "person",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.234,
+   "desc": "A soft ink wash travels down the frame and redraws the speaker as a fine bordeaux pen-and-ink drawing on cream cotton paper, with a hand-ruled floor line, a pencilled plate number and the colour bleeding back in at the end.",
+   "use": "Openers, 'the sketch / the blueprint / the idea' beats, or any moment that should feel hand-made and editorial.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "plate": "PLATE I \u2014 INK ON COTTON",
+    "sign": "vibe, dec \u201926"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.1,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.58,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pk_not-a-robot",
+   "name": "Not a Robot",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.234,
+   "t1": 2.419,
+   "desc": "A cream verification card rises over the frame, a cursor glides in and clicks the checkbox, the box turns into a claret spinner and resolves into a hand-drawn ember tick, then a wine 'Verified human' chip slides out.",
+   "use": "Jokes about being 'too real', authenticity, proof or human-made content; any 'verified / approved' beat.",
+   "needs": [],
+   "params": {
+    "label": "I\u2019m not a robot",
+    "chip": "Verified human",
+    "brand": "VIBE CHECK"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-pop2",
+     0.06,
+     -20
+    ],
+    [
+     "pv-swipe",
+     0.16,
+     -24
+    ],
+    [
+     "mouse-click",
+     0.44,
+     -14
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.66,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.8,
+     -15
+    ],
+    [
+     "pv-pop",
+     0.9,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_gold-signature",
+   "name": "Gold Signature",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.419,
+   "t1": 3.603,
+   "desc": "A champagne-gold foil signature writes itself across the lower frame with real pen pressure (thick downstrokes, hairline upstrokes) and a sweeping underline, the i is dotted in ember, then a bright foil glint travels the whole autograph.",
+   "use": "Sign-offs, 'approved by', personal brand moments, signature looks or anything that should feel authored and luxurious.",
+   "needs": [],
+   "params": {
+    "label": "AUTHENTIC|N\u00ba 0326 \u00b7 BLUSH"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -20
+    ],
+    [
+     "pv-typing",
+     0.04,
+     -27
+    ],
+    [
+     "pv-swipe",
+     0.08,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.46,
+     -22
+    ],
+    [
+     "pv-pop3",
+     0.5,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.7,
+     -17
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_champagne",
+   "name": "Champagne",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.603,
+   "t1": 4.788,
+   "desc": "A claret-and-gold bottle neck leans into frame and pops its cork with a fine spray, a crystal coupe springs up on the floor, fills with champagne gold under a cream mousse, and a stream of bubbles rises up the side column to a 'Cuv\u00e9e Blush' label.",
+   "use": "Celebrations, wins, launches, milestones and 'cheers to that' moments.",
+   "needs": [],
+   "params": {
+    "title": "Cuv\u00e9e <i>Blush</i>",
+    "sub": "BRUT \u00b7 MMXXVI"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.1,
+     -10
+    ],
+    [
+     "pv-shimmer",
+     0.14,
+     -18
+    ],
+    [
+     "pv-glass",
+     0.32,
+     -16
+    ],
+    [
+     "bubble",
+     0.42,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_slope-chart",
+   "name": "Slope Chart",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.788,
+   "t1": 5.972,
+   "desc": "A cream data card rises and draws an editorial two-point slope chart from 2025 to 2026: quiet claret lines settle first, then a single ember line climbs steeply past them all while its percentage counts up.",
+   "use": "Before/after growth, year-on-year results, 'this one metric changed everything' moments.",
+   "needs": [],
+   "params": {
+    "title": "Engagement, <i>year on year</i>",
+    "unit": "PER POST \u00b7 INDEX",
+    "a": "2025",
+    "b": "2026",
+    "series": [
+     [
+      "Reach",
+      78,
+      66
+     ],
+     [
+      "Likes",
+      52,
+      54
+     ],
+     [
+      "Shares",
+      34,
+      24
+     ],
+     [
+      "Saves",
+      16,
+      88
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-pop2",
+     0.06,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.28,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.34,
+     -24
+    ],
+    [
+     "pv-riser",
+     0.44,
+     -22
+    ],
+    [
+     "pv-chime",
+     0.76,
+     -16
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_pop-up-card",
+   "name": "Pop-up Card",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.972,
+   "t1": 7.157,
+   "desc": "A cream greeting card with a gold-foil border and claret seal rises into frame, tilts back and opens on its spine; a paper cut-out of the speaker folds up out of the crease on a spring while the live shot dissolves to the empty set, then the card drops away.",
+   "use": "Birthdays, thank-yous, invitations, 'this one's for you' beats, or any reveal that should feel handmade and charming.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "cover": "for <i>you</i>",
+    "inside": "You, <i>unfolded</i>",
+    "note": "with love, the studio"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.18,
+     -14
+    ],
+    [
+     "pv-swipe",
+     0.22,
+     -22
+    ],
+    [
+     "paper",
+     0.34,
+     -18
+    ],
+    [
+     "pv-pop2",
+     0.44,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_golden-hour",
+   "name": "Golden Hour",
+   "cat": "camera",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.157,
+   "t1": 8.341,
+   "desc": "A low sunset light slants across the blush wall in a soft warm beam, his long claret shadow stretches out on the paper beside him, the grade warms to apricot and a small sun-path dial counts down to sunset, then the light passes and the room cools back.",
+   "use": "Mood shifts, 'magic hour' outfits, romance, nostalgia or end-of-day moments; any beat that wants warmth without a cut.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "GOLDEN HOUR",
+    "from": [
+     18,
+     12
+    ],
+    "to": [
+     18,
+     47
+    ]
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -16
+    ],
+    [
+     "pv-pad",
+     0.04,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -25
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pk_washi-tape",
+   "name": "Washi Tape",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.341,
+   "t1": 9.526,
+   "desc": "Three torn strips of patterned washi tape (claret polka, blush gingham, champagne pinstripe) unroll diagonally across the sides of the frame and press flat with a satin sheen, each carrying a word, then peel off one by one.",
+   "use": "Scrapbook-style captions, outfit notes, lists of three words or any soft, handmade label moment.",
+   "needs": [],
+   "params": {
+    "words": [
+     "soft power",
+     "QUIET LUXURY",
+     "VOL. 03 \u2014 EST. 2026"
+    ]
+   },
+   "sfx": [
+    [
+     "paper",
+     0.02,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.04,
+     -22
+    ],
+    [
+     "paper",
+     0.16,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.18,
+     -22
+    ],
+    [
+     "paper",
+     0.3,
+     -16
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pk_sequin-shimmer",
+   "name": "Sequin Shimmer",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.526,
+   "t1": 10.71,
+   "desc": "The blush paper behind him turns into a wall of thousands of tiny rose sequins; a diagonal wave rolls across it, tilting each disc so it catches champagne light, with fine star glints sparkling on the crest, then the wall settles back to paper.",
+   "use": "Party looks, glam reveals, 'main character' energy, launches or any moment that should sparkle without glitter overload.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "8,200 SEQUINS"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.08,
+     -22
+    ],
+    [
+     "sparkle",
+     0.3,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.55,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "pk_story-highlights",
+   "name": "Story Highlights",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r03",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.71,
+   "t1": 12.3667,
+   "desc": "A cream tray of profile story-highlight circles slides up, each ringed in claret-to-champagne and filled with a different moment of the speaker; a tap blooms one circle into a rounded story card with segmented progress bars and a reply bar, then it folds back into its now-seen circle.",
+   "use": "Pointing to highlights, series, 'more in my stories', archives or categories of content.",
+   "needs": [],
+   "params": {
+    "items": [
+     "Looks",
+     "Studio",
+     "Paris",
+     "Press"
+    ],
+    "handle": "vibe.fx",
+    "tapped": 1
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-pop",
+     0.08,
+     -22
+    ],
+    [
+     "pv-pop2",
+     0.14,
+     -22
+    ],
+    [
+     "pv-pop3",
+     0.2,
+     -22
+    ],
+    [
+     "pv-pop",
+     0.26,
+     -22
+    ],
+    [
+     "pv-pop2",
+     0.32,
+     -24
+    ],
+    [
+     "tap",
+     0.44,
+     -14
+    ],
+    [
+     "pv-swipe",
+     0.5,
+     -18
+    ],
+    [
+     "pv-glow",
+     0.56,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.2,
+     -20
+    ],
+    [
+     "pv-tick2",
+     1.44,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pk_cardboard-standee",
+   "name": "Cardboard Standee",
+   "cat": "person",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "He becomes a life-size die-cut cardboard standee: a cream die-cut border snaps around his silhouette, the board rocks on its base so its kraft edge and easel leg show, an ember 'life size' sticker lands, then it settles and he is real again.",
+   "use": "Merch, launches and tongue-in-cheek 'cut-out' moments: whenever the person should feel like a shop-floor promo display.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "sticker": "LIFE|SIZE"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -14
+    ],
+    [
+     "pv-thump",
+     0.05,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.22,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.34,
+     -17
+    ],
+    [
+     "pv-swipe",
+     0.56,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_comic-bubble",
+   "name": "Comic Bubble",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A hand-inked cream speech bubble with a claret print offset and halftone shading springs out of his mouth, the word punches in letter by letter, the tail follows his head as he tilts, then it snaps back into his mouth.",
+   "use": "One-liners, reactions and inner monologue: whenever the person should 'say' something without speaking.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "word": "SAY|LESS"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.03,
+     -13
+    ],
+    [
+     "pv-pop2",
+     0.16,
+     -19
+    ],
+    [
+     "pv-pop3",
+     0.24,
+     -19
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_postage-stamp",
+   "name": "Postage Stamp",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "The live shot shrinks into a perforated postage stamp with a printed value and caption, lying on a cream airmail envelope, then a wine-ink postmark with wavy cancellation lines thumps across its corner before the stamp opens back out to full frame.",
+   "use": "Travel, 'greetings from', drops and announcements: whenever a moment should feel sent, collected or official.",
+   "needs": [],
+   "params": {
+    "value": "1,20",
+    "caption": "Blush Atelier",
+    "city": "PARIS \u00b7 VIBE FX \u00b7 08 DEC 2026 \u00b7"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "paper",
+     0.16,
+     -15
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -11
+    ],
+    [
+     "paper",
+     0.52,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_peony-bloom",
+   "name": "Peony Bloom",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A huge drawn peony blooms open behind him: ruffled petals unfold ring by ring from pale blush to a deep claret heart with champagne stamens, breathes as it turns, then folds shut and sinks away.",
+   "use": "Beauty, spring drops, romance and 'glow-up' beats: whenever the frame should feel soft, lush and editorial.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "Paeonia",
+    "sub": "PEONY \u00b7 N\u00ba 04"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.08,
+     -20
+    ],
+    [
+     "paper",
+     0.14,
+     -24
+    ],
+    [
+     "paper",
+     0.26,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.42,
+     -21
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_streak-grid",
+   "name": "Streak Grid",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A cream calendar card rises over his legs and a contribution grid fills week by week in blush-to-claret shades while a serif counter climbs to '48 day streak', ending on today's ember square with a soft pulse.",
+   "use": "Consistency, habits, 'day 48' posts and progress recaps: whenever showing up every day is the point.",
+   "needs": [],
+   "params": {
+    "days": 48,
+    "label": "day streak",
+    "month": "DEC 2026"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-typing",
+     0.14,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.76,
+     -17
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "pk_star-filter",
+   "name": "Star Filter",
+   "cat": "camera",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A cross-star lens filter turns on: warm 6-point and 4-point glints flare and twinkle on the sunglasses and the silver chain, their rays rotating as a cream filter ring beside him dials round, with a soft daylight bloom on the shot.",
+   "use": "Jewellery, eyewear, shine and 'main character' moments: whenever a detail deserves a little sparkle without glitter overload.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "label": "STAR \u00d7 6",
+    "sub": "CROSS FILTER \u00b7 45\u00b0"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0.02,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -19
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.42,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.72,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pk_reaction-bar",
+   "name": "Reaction Bar",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A chat message is long-pressed, the shot softens behind it and a cream glass reaction bar springs out with six hand-drawn ink glyphs; the highlight glides to the flame, which swells with a 'Fire' label, turns ember and drops onto the message as a reaction.",
+   "use": "Reacting to a fit, a take or a comment: any 'how would you react?' or social-proof beat.",
+   "needs": [],
+   "params": {
+    "message": "fit check. thoughts?",
+    "from": "maya",
+    "pick": 1,
+    "label": "Fire"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -18
+    ],
+    [
+     "pv-click",
+     0.18,
+     -20
+    ],
+    [
+     "pv-swipe",
+     0.26,
+     -22
+    ],
+    [
+     "pv-pop2",
+     0.3,
+     -22
+    ],
+    [
+     "pv-pop3",
+     0.36,
+     -22
+    ],
+    [
+     "pv-pop2",
+     0.42,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -22
+    ],
+    [
+     "pv-glow",
+     0.6,
+     -19
+    ],
+    [
+     "heart-pop",
+     0.8,
+     -16
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pk_cast-shadow-type",
+   "name": "Cast Shadow Type",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A giant cream serif word rises out of the floor behind him and casts a long, soft claret shadow up the paper wall; as a warm sun arcs across, the shadow swings from one side to the other and the light warms, then the word sinks back into the floor.",
+   "use": "Golden hour, time passing, 'all day' and mood titles: whenever a word should feel physically lit inside the set.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "SOLEIL",
+    "from": [
+     16,
+     40
+    ],
+    "to": [
+     19,
+     52
+    ]
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.14,
+     -14
+    ],
+    [
+     "pv-glow",
+     0.24,
+     -20
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pk_lace-frame",
+   "name": "Lace Frame",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "Cream lace medallions bloom in the four corners and a scalloped lace border with cut-work flowers, tulle mesh and eyelet holes stitches itself along every edge, lifted off the pink by a soft claret shadow and a champagne hairline, then lifts away.",
+   "use": "Romantic, bridal, vintage and soft-luxury moments: whenever the whole frame should feel trimmed and precious.",
+   "needs": [],
+   "params": {
+    "tag": "CALAIS LACE"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -19
+    ],
+    [
+     "pv-pop",
+     0.04,
+     -22
+    ],
+    [
+     "pv-pop2",
+     0.07,
+     -22
+    ],
+    [
+     "paper",
+     0.14,
+     -21
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -21
+    ],
+    [
+     "pv-chime",
+     0.56,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "pk_prize-rosette",
+   "name": "Prize Rosette",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r04",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.3667,
+   "desc": "A pleated claret satin prize rosette with a blush inner ruffle, champagne-gold rim and a cream 'Best Dressed N\u00ba1' centre spins in from the corner, pins itself to his chest with a squash and a gold glint, and its V-cut ribbon tails swing to rest as satin light travels round the pleats.",
+   "use": "Wins, awards, 'best dressed', first place and compliments: whenever someone deserves a ribbon.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "top": "BEST",
+    "bottom": "DRESSED"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-whip",
+     0.12,
+     -20
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -12
+    ],
+    [
+     "pv-click",
+     0.37,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.44,
+     -20
+    ],
+    [
+     "pv-chime",
+     0.6,
+     -21
+    ],
+    [
+     "pv-reverse",
+     1.3,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_jigsaw",
+   "name": "Jigsaw",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "Hairline cuts trace interlocking puzzle pieces across the live shot; the pieces lift off a claret felt board on soft shadows, drift apart, then snap back one by one until the final piece swings in and clicks home with an ember flash.",
+   "use": "Openers, 'it all comes together' and 'the missing piece' moments: any beat about assembling a look, a plan or a team.",
+   "needs": [],
+   "params": {
+    "cols": 4,
+    "rows": 7,
+    "last": "3,1"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -23
+    ],
+    [
+     "pv-whoosh",
+     0.07,
+     -17
+    ],
+    [
+     "paper",
+     0.1,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.68,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.76,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.84,
+     -23
+    ],
+    [
+     "pv-whip",
+     0.86,
+     -21
+    ],
+    [
+     "snap",
+     0.99,
+     -14
+    ],
+    [
+     "pv-thump",
+     1,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pk_story-frame",
+   "name": "Story Frame",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "The live shot glides back into a rounded story card on cream paper with segmented progress bars, a champagne-ringed avatar, a tilted 'fit check' sticker and a reply bar, then the heart is tapped in ember before it all expands back to full frame.",
+   "use": "Reposts, 'as seen on my story', behind-the-scenes and anything you want to frame as social-native content.",
+   "needs": [],
+   "params": {
+    "handle": "vibe.fx",
+    "time": "2h",
+    "sticker": "fit check"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-glass",
+     0.16,
+     -22
+    ],
+    [
+     "pv-pop2",
+     0.34,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -20
+    ],
+    [
+     "heart-pop",
+     0.72,
+     -16
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_envelope",
+   "name": "Envelope",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A cream laid-paper envelope rises in front of him; the wax-sealed flap swings open in 3D to reveal a patterned claret liner and a wine letterpress card slides out carrying a cream serif word and a champagne-foil line.",
+   "use": "Invitations, launches, 'you're in', reveals and announcements: any moment that should feel like opening something personal.",
+   "needs": [],
+   "params": {
+    "label": "ADMIT ONE \u00b7 SS27",
+    "word": "you're <i>in.</i>"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.12,
+     -17
+    ],
+    [
+     "pv-click",
+     0.28,
+     -21
+    ],
+    [
+     "paper",
+     0.32,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.5,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.66,
+     -21
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_brush-stroke",
+   "name": "Brush Stroke",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A single loaded dry-brush stroke of claret paint sweeps across the set behind his legs, with real bristle streaks and dry broken edges, and a cream serif word is revealed by the same ragged front before the paint lifts away.",
+   "use": "Taglines, moods and one-word themes: the hand-made, editorial alternative to a lower third.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "effortless",
+    "label": "N\u00ba 04 \u00b7 CLARET"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.02,
+     -15
+    ],
+    [
+     "paper",
+     0.05,
+     -20
+    ],
+    [
+     "swish",
+     0.12,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "pk_ripple-drop",
+   "name": "Ripple Drop",
+   "cat": "camera",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A glossy water droplet falls onto the frame and lands on his chest as if the shot were a water surface: concentric ripples refract the live image outward with real light and claret shading on every crest, a fine ember ring leads the first wave and the surface stills again.",
+   "use": "Soft transitions, 'let that sink in', calm resets and dreamy beats: a gentle, physical way to punctuate a moment.",
+   "needs": [],
+   "params": {
+    "x": 540,
+    "y": 1010
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -24
+    ],
+    [
+     "bubble",
+     0.19,
+     -16
+    ],
+    [
+     "pv-glass",
+     0.2,
+     -21
+    ],
+    [
+     "pv-pad",
+     0.22,
+     -24
+    ],
+    [
+     "bubble-pop",
+     0.42,
+     -26
+    ]
+   ]
+  },
+  {
+   "id": "pk_compare-table",
+   "name": "Compare Table",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A wine glass comparison card rises over the torso: hairline rows rule in, the 'Them' column collects fine crosses while a lifted cream 'Us' column draws wine ticks one by one, the last landing in ember.",
+   "use": "Before/after, them vs us, old way vs new way: any quick side-by-side where your side should obviously win.",
+   "needs": [],
+   "params": {
+    "them": "Templates",
+    "us": "Vibe FX",
+    "rows": [
+     "Custom motion",
+     "On-palette colour",
+     "Frame-exact timing",
+     "Looks expensive"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-glass",
+     0.1,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.32,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.68,
+     -23
+    ],
+    [
+     "pv-pop2",
+     0.74,
+     -16
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "pk_foil-balloons",
+   "name": "Foil Balloons",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "Puffy rose-gold foil letter balloons float up on curling cream ribbons and bob in a loose row in front of him, spelling a word, with inflated-foil lighting, fine crinkles and a glint that travels across the metal; one ribbon is tied in ember.",
+   "use": "Celebrations, launches, milestones and birthdays: any word that deserves a party without going cheap.",
+   "needs": [],
+   "params": {
+    "word": "ICON"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-pop",
+     0.08,
+     -20
+    ],
+    [
+     "pv-pop2",
+     0.14,
+     -20
+    ],
+    [
+     "pv-pop3",
+     0.2,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.26,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -20
+    ],
+    [
+     "swoosh-up",
+     1,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_lens-reflection",
+   "name": "Lens Reflection",
+   "cat": "person",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A whip-zoom lands on his sunglasses and a Riviera sunset appears reflected in both lenses: bowed horizon, ember sun sinking into a glittering claret sea and a cream serif word, all bent by the convex glass with a glint sliding across before the camera whips back out.",
+   "use": "Destinations, dreams, 'what he's seeing' and mood beats: a cinematic way to put a place or a word in the subject's eyes.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "word": "Riviera",
+    "foot": 18
+   },
+   "sfx": [
+    [
+     "whoosh-fast",
+     0,
+     -15
+    ],
+    [
+     "zoom",
+     0.06,
+     -20
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -20
+    ],
+    [
+     "pv-pad",
+     0.5,
+     -25
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -18
+    ],
+    [
+     "whoosh-fast",
+     1.04,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pk_punch-card",
+   "name": "Punch Card",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "A cream letterpress caf\u00e9 loyalty card flicks up in front of him and gets punched five times in rhythm: real holes open through the card to the shot behind, paper chads tumble away, and the sixth slot springs in as an ember 'free' seal.",
+   "use": "Loyalty, rewards, streaks, 'fifth time's the charm' and freebie announcements: any count-up that ends in a payoff.",
+   "needs": [],
+   "params": {
+    "brand": "Maison <i>Blush</i>",
+    "sub": "CAF\u00c9 \u00b7 LOYALTY CARD",
+    "line": "Buy five, the sixth is on us."
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.06,
+     -18
+    ],
+    [
+     "click",
+     0.28,
+     -15
+    ],
+    [
+     "click",
+     0.38,
+     -15
+    ],
+    [
+     "click",
+     0.48,
+     -15
+    ],
+    [
+     "click",
+     0.58,
+     -15
+    ],
+    [
+     "click",
+     0.68,
+     -14
+    ],
+    [
+     "pv-pop",
+     0.82,
+     -15
+    ],
+    [
+     "pv-shimmer",
+     0.86,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "pk_pro-mist",
+   "name": "Pro-Mist",
+   "cat": "camera",
+   "bg": "pink",
+   "reel": "pk_r05",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.3667,
+   "desc": "A claret lens-filter dial turns from 1/8 to 1/2 and the shot blooms like a Black Pro-Mist: only the highlights (the tee, the skin) halate into a warm cream glow, blacks lift a touch and the image turns dreamy before clearing back to crisp.",
+   "use": "Dreamy, nostalgic and romantic beats, beauty and fashion close-outs: the in-camera diffusion look without a filter.",
+   "needs": [],
+   "params": {
+    "steps": [
+     "1/8",
+     "1/4",
+     "1/2"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -20
+    ],
+    [
+     "pv-glow",
+     0.06,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.38,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -18
+    ],
+    [
+     "pv-pad",
+     0.4,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.72,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.26,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_portrait-lighting",
+   "name": "Portrait Lighting",
+   "cat": "camera",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A frosted-wine portrait-lighting dial clicks through Natural, Studio, Contour and Stage light: the face brightens, the contours deepen, then the blush set drops away into a deep claret stage with a soft spotlight.",
+   "use": "Openers and 'glow up' beats: when the look of the shot itself is the point.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "modes": "Natural, Studio, Contour, Stage"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0.02,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -16
+    ],
+    [
+     "pv-tick2",
+     0.52,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.74,
+     -14
+    ],
+    [
+     "pv-pad",
+     0.74,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_photo-picker",
+   "name": "Photo Picker",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A frosted-wine photo picker slides up over the shot with a grid of his own frames from the clip; three are tapped in turn, shrink into place and get numbered ember checks while the Add button wakes up.",
+   "use": "Choosing, shortlisting and 'pick your favourite' moments, or any beat about selecting the best shots.",
+   "needs": [],
+   "params": {
+    "title": "Recents",
+    "picks": "3"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-pop",
+     0.36,
+     -16
+    ],
+    [
+     "pv-pop2",
+     0.52,
+     -16
+    ],
+    [
+     "pv-pop3",
+     0.68,
+     -16
+    ],
+    [
+     "pv-click",
+     0.86,
+     -18
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_paint-drip",
+   "name": "Paint Drip",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "Thick glossy paint pours over the frame from the top: a blush-rose coat races ahead, a claret coat follows with fat, beaded drips and wet highlights, 'Wet paint' sets in cream type, then the whole coat slides off the bottom.",
+   "use": "Transitions, reveals and 'fresh drop' moments: a tactile wipe between two beats.",
+   "needs": [],
+   "params": {
+    "word": "Wet paint",
+    "label": "Do not touch"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-riser",
+     0.05,
+     -26
+    ],
+    [
+     "bubble",
+     0.14,
+     -24
+    ],
+    [
+     "bubble-pop",
+     0.26,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -14
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     0.72,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_shop-window",
+   "name": "Shop Window",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "The camera settles back to find him standing in a boutique window: a lacquered claret frame, a striped scalloped awning, gold-leaf lettering that catches the light on the glass, soft street reflections and a little 'Open' tag swinging on its string.",
+   "use": "Fashion, product and 'now in store' beats: when the look should feel like a display you'd stop for.",
+   "needs": [],
+   "params": {
+    "shop": "Maison Blush",
+    "line": "Pr\u00eat-\u00e0-porter \u00b7 No. 06"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.02,
+     -22
+    ],
+    [
+     "paper",
+     0.16,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.34,
+     -20
+    ],
+    [
+     "pv-chime",
+     0.5,
+     -22
+    ],
+    [
+     "pv-whip",
+     1,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_balance-scale",
+   "name": "Balance Scale",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A polished champagne-brass balance rises into frame; a pale porcelain 'Hype' block drops onto one pan and tips it, then a heavy brass 'Taste' weight lands on the other, swings the beam past level and settles it with an ember needle reading the verdict.",
+   "use": "Comparisons, trade-offs and 'what really matters' beats: any A-versus-B where one side clearly wins.",
+   "needs": [],
+   "params": {
+    "left": "Hype",
+    "right": "Taste"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.44,
+     -12
+    ],
+    [
+     "coin",
+     0.46,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.78,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_sticky-note",
+   "name": "Sticky Note",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A pale-blush sticky note slaps onto the wall beside him with a squash and a claret shadow, a handwritten 'note to self' writes itself with an ember underline, then the corner curls up and the note peels away.",
+   "use": "Reminders, tips and asides: a quick handwritten thought that should feel personal and offhand.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "line1": "note to self:",
+    "line2": "stay",
+    "line3": "iconic."
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22
+    ],
+    [
+     "paper",
+     0.1,
+     -12
+    ],
+    [
+     "pv-thump",
+     0.11,
+     -18
+    ],
+    [
+     "pv-typing",
+     0.26,
+     -26
+    ],
+    [
+     "pv-tick",
+     0.66,
+     -20
+    ],
+    [
+     "paper",
+     0.92,
+     -16
+    ],
+    [
+     "pv-swipe",
+     1.04,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_bobblehead",
+   "name": "Bobblehead",
+   "cat": "person",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "His head swells to collectible-toy size and bobbles on a damped spring (tapped once more mid-way), casting a soft claret shadow on his shoulders, while a lacquered claret plaque engraved in gold rises beneath him like a limited-edition figure.",
+   "use": "Playful, self-aware and 'main character' beats: a wink of humour that still looks collectible.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "title": "Collector's Edition",
+    "edition": "No. 07 / 100"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22
+    ],
+    [
+     "pv-pop",
+     0.06,
+     -14
+    ],
+    [
+     "boing",
+     0.1,
+     -26
+    ],
+    [
+     "pv-tick2",
+     0.52,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_fluted-glass",
+   "name": "Fluted Glass",
+   "cat": "camera",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A tall pane of reeded glass with polished champagne edges glides in from the right, parks over him and drifts while every rib refracts the shot into soft compressed vertical slivers, then sweeps out to the left.",
+   "use": "Elegant transitions, teasers and 'almost revealed' moments: when a shot should feel designed, interior and expensive.",
+   "needs": [],
+   "params": {
+    "ribs": 22
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0.02,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.4,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.96,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pk_coupon",
+   "name": "Coupon",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "A cream letterpress voucher printed on blush paper slides up; champagne-gold scissors with claret handles snip along the dashed cut line, the offcut curls away, the coupon pops free of the sheet and an ember 'Claimed' stamp thumps onto it.",
+   "use": "Offers, discounts, drops and promo codes: any 'here's a deal' moment that should feel boutique, not bargain-bin.",
+   "needs": [],
+   "params": {
+    "amount": "20%",
+    "code": "BLUSH20"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.14,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.24,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.78,
+     -15
+    ],
+    [
+     "pv-thump",
+     0.88,
+     -13
+    ]
+   ]
+  },
+  {
+   "id": "pk_profile-card",
+   "name": "Profile Card",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r06",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.3667,
+   "desc": "A cream profile header card rises in front of his legs: his live face in a champagne-and-claret story ring, a gold verified seal, posts / followers / following counts and an ember Follow button that gets tapped, morphs to Following and rolls the follower count up by one.",
+   "use": "Follow calls-to-action, creator intros and 'who is this' moments: put a name and a follow button on the person.",
+   "needs": [],
+   "params": {
+    "name": "Blush Atelier",
+    "handle": "@blush.atelier",
+    "followers": 1204311
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-pop2",
+     0.16,
+     -20
+    ],
+    [
+     "pv-click",
+     0.62,
+     -14
+    ],
+    [
+     "pv-chime",
+     0.68,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.78,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     1.32,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_plane-window",
+   "name": "Plane Window",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A cream cabin wall closes around the shot with a deep rounded aeroplane window; the ribbed blind glides up to reveal him on the blush set, the glass catches a sheen, then the camera pushes straight through the window back to full frame.",
+   "use": "Openers, travel and 'next destination' beats: any moment that should feel like a view arriving.",
+   "needs": [],
+   "params": {
+    "seat": "07A",
+    "label": "WINDOW \u00b7 BLUSH AIR"
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.16,
+     -15
+    ],
+    [
+     "pv-click",
+     0.6,
+     -18
+    ],
+    [
+     "pv-whoosh",
+     0.96,
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "pk_pricing-tiers",
+   "name": "Pricing Tiers",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "Three letterpress plan cards spring up across his legs; the middle wine 'Pro' card lifts forward, its price counts up, an ember 'Most popular' badge stamps onto its top edge and a satin sheen slides across it.",
+   "use": "Offers, memberships and product launches: whenever you pitch a price or want one option to win.",
+   "needs": [],
+   "params": {
+    "tiers": "Essential $0 | Pro $19 | Atelier $49",
+    "badge": "MOST POPULAR"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-pop",
+     0.08,
+     -20
+    ],
+    [
+     "pv-pop2",
+     0.14,
+     -20
+    ],
+    [
+     "pv-pop3",
+     0.2,
+     -20
+    ],
+    [
+     "pv-glow",
+     0.32,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.44,
+     -14
+    ],
+    [
+     "pv-shimmer",
+     0.58,
+     -22
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_icing-script",
+   "name": "Icing Script",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A piping bag with a champagne nozzle sweeps in and pipes the word 'love' in thick glossy buttercream, the bead texture rippling along the stroke with soft claret shadows, finished with a single ember sugar pearl.",
+   "use": "Sweet, celebratory or handmade moments: birthdays, launches, 'made with love' and anything that should feel crafted.",
+   "needs": [],
+   "params": {
+    "word": "love"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -24
+    ],
+    [
+     "pv-pad",
+     0.14,
+     -24
+    ],
+    [
+     "pv-pop",
+     0.84,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.88,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_crossword",
+   "name": "Crossword",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A cream newsprint crossword springs up over his legs, a wine clue tab slides in, an ember cursor hops across the row filling B-L-U-S-H letter by letter, and the solved row flips cell by cell into claret with cream letters.",
+   "use": "Puzzles, reveals and 'guess the word' hooks: when the answer should land one letter at a time.",
+   "needs": [],
+   "params": {
+    "word": "BLUSH",
+    "clue": "a warm, shy pink",
+    "num": "7 ACROSS"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.04,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.39,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.48,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.57,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.66,
+     -20
+    ],
+    [
+     "pv-chime",
+     0.78,
+     -18
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_mind-map",
+   "name": "Mind Map",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A fine claret orbit draws around his head like a halo, six curved branches grow from behind him to cream idea pills in the side columns, sparks of thought travel along the lines and one ember node pulses.",
+   "use": "Brainstorms, frameworks and 'what goes into it' explainers: whenever one idea splits into several.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "left": "TASTE|COLOUR|FORM",
+    "right": "LIGHT|MOOD|CRAFT",
+    "hot": "MOOD"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.08,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.26,
+     -21
+    ],
+    [
+     "pv-pop2",
+     0.3,
+     -21
+    ],
+    [
+     "pv-pop3",
+     0.35,
+     -21
+    ],
+    [
+     "pv-pop",
+     0.4,
+     -21
+    ],
+    [
+     "pv-pop2",
+     0.45,
+     -21
+    ],
+    [
+     "pv-pop3",
+     0.5,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.6,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_pyramid",
+   "name": "Pyramid",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A dimensional pyramid builds itself slab by slab in front of him, wine, claret and rose tiers dropping onto the stack, then the champagne-foil capstone lifts, catches a sheen and is called out with an ember-dotted serif label.",
+   "use": "Hierarchies, priorities and 'what matters most' frameworks: whenever one layer sits on top of everything else.",
+   "needs": [],
+   "params": {
+    "tiers": "FUNDAMENTALS|PRACTICE|CRAFT",
+    "top": "Vision"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-thump",
+     0.1,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -19
+    ],
+    [
+     "pv-glass",
+     0.42,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.52,
+     -21
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_pull-cord",
+   "name": "Pull Cord",
+   "cat": "camera",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A glossy wine pendant lamp drops in on its wire as the set dims; its bead pull-cord is tugged, the bulb flickers on and the whole set warms to 2700K under a soft pool of light, then the lamp rises away and the grade eases back.",
+   "use": "Mood switches, 'lights on' reveals and ideas arriving: whenever the vibe should visibly change.",
+   "needs": [],
+   "params": {
+    "kelvin": "2700"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -21
+    ],
+    [
+     "pv-click",
+     0.32,
+     -12
+    ],
+    [
+     "pv-glow",
+     0.34,
+     -16
+    ],
+    [
+     "pv-tick2",
+     0.39,
+     -22
+    ],
+    [
+     "pv-pad",
+     0.36,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_fitting-room",
+   "name": "Fitting Room",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "The camera pulls back and the shot becomes the centre glass of a gilt three-way fitting-room mirror on a blush atelier wall; the angled wings swing open on their hinges, each reflecting him, then fold shut as we push back in.",
+   "use": "Outfit checks, styling and 'every angle' moments: fashion content where the look deserves a second and third view.",
+   "needs": [],
+   "params": {
+    "plaque": "ATELIER \u00b7 FITTING N\u00ba 07"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-glass",
+     0.2,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.26,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -23
+    ],
+    [
+     "pv-reverse",
+     0.88,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_lipstick-script",
+   "name": "Lipstick Script",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "The frame turns to mirror glass and a gold-cased claret lipstick hand-writes 'ciao' across his chest in one waxy stroke, dragged streaks and broken edges included, dots the i, then a cloth wipe clears the glass.",
+   "use": "Greetings, sign-offs and flirty one-word hooks: beauty, fashion and any message that should feel personal and handwritten.",
+   "needs": [],
+   "params": {
+    "word": "ciao",
+    "shade": "ROUGE N\u00ba 07 \u00b7 CLARET"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-glass",
+     0.04,
+     -22
+    ],
+    [
+     "swish",
+     0.14,
+     -22
+    ],
+    [
+     "swish",
+     0.42,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.8,
+     -18
+    ],
+    [
+     "pv-swipe",
+     1,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pk_verified",
+   "name": "Verified",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r07",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.3667,
+   "desc": "A frosted cream name chip with his live face as the avatar settles above his head; a scalloped ember verified seal drops in from the lens and stamps beside the name with a claret shockwave and champagne glints, then a satin shine sweeps the chip.",
+   "use": "Credibility beats, intros and 'the real one' moments: when a name or brand should feel official.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "name": "vibe.fx",
+    "sub": "OFFICIAL ACCOUNT"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -18
+    ],
+    [
+     "pv-whoosh",
+     0.3,
+     -21
+    ],
+    [
+     "pv-thump",
+     0.44,
+     -12
+    ],
+    [
+     "pv-chime",
+     0.47,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1.3,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_floor-gloss",
+   "name": "Floor Gloss",
+   "cat": "person",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.243,
+   "desc": "A clear lacquer front sweeps across the blush paper floor, leaving a deep mirror gloss that reflects the wall sweep and his feet, with a slow daylight sheen gliding over it.",
+   "use": "Openers, product-style fit checks and luxe moments: whenever the set should suddenly feel like a polished showroom.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "label": "High-gloss lacquer",
+    "floorY": 1524
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.16,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_filter-carousel",
+   "name": "Filter Carousel",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.243,
+   "t1": 2.436,
+   "desc": "A camera-app filter carousel rises under him; three swipes snap Ros\u00e9, Champagne and Claret into the capture ring and the live shot re-grades with each one before snapping back to clean.",
+   "use": "Editing, colour-grade and 'which version?' beats: show a look change the way people actually try them on their phone.",
+   "needs": [],
+   "params": {
+    "filters": "Original|Ros\u00e9|Champagne|Claret|Velvet"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.82,
+     -19
+    ],
+    [
+     "pv-pop3",
+     0.86,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_anagram",
+   "name": "Anagram",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.436,
+   "t1": 3.629,
+   "desc": "Five cream porcelain letter tiles drop in spelling EARTH; the H lifts off and arcs over the row while the others slide along beneath it, and they click down as HEART.",
+   "use": "Wordplay, reveals and 'look closer' beats: when the same ingredients make a different meaning.",
+   "needs": [],
+   "params": {
+    "from": "EARTH",
+    "to": "HEART"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -20
+    ],
+    [
+     "pv-pop2",
+     0.06,
+     -21
+    ],
+    [
+     "pv-pop3",
+     0.1,
+     -21
+    ],
+    [
+     "pv-pop",
+     0.14,
+     -21
+    ],
+    [
+     "pv-pop2",
+     0.18,
+     -21
+    ],
+    [
+     "pv-whoosh",
+     0.34,
+     -22
+    ],
+    [
+     "pv-click",
+     0.72,
+     -16
+    ],
+    [
+     "pv-tick2",
+     0.76,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.82,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pk_gum-pop",
+   "name": "Gum Pop",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.629,
+   "t1": 4.822,
+   "desc": "A glossy rose bubblegum bubble puffs out from the side of frame in three breaths, wobbling as it stretches, then pops into flying shreds and the word springs out of the burst in claret italic.",
+   "use": "Playful punchlines, 'sweet' moments and cheeky reveals: a pop of fun that still looks like a campaign.",
+   "needs": [],
+   "params": {
+    "word": "Sweet"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0.04,
+     -22
+    ],
+    [
+     "bubble",
+     0.2,
+     -20
+    ],
+    [
+     "bubble",
+     0.4,
+     -21
+    ],
+    [
+     "pv-pop2",
+     0.66,
+     -12
+    ],
+    [
+     "pv-thump",
+     0.7,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.76,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_tally-marks",
+   "name": "Tally Marks",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.822,
+   "t1": 6.014,
+   "desc": "A cotton-paper card tips in beside him and bordeaux ink tally marks scratch themselves on in gates of five while a serif counter keeps pace; the final slash lands in ember.",
+   "use": "Streaks, counts, 'day 15' updates and habit content: any number that feels earned one mark at a time.",
+   "needs": [],
+   "params": {
+    "title": "Fit streak",
+    "count": 15,
+    "unit": "days"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.58,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -23
+    ],
+    [
+     "pv-thump",
+     0.86,
+     -15
+    ],
+    [
+     "pv-pop3",
+     0.87,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_business-card",
+   "name": "Business Card",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.014,
+   "t1": 7.207,
+   "desc": "A claret business card with a champagne-foil monogram is flicked into frame, spins to a stop under him, then flips over to reveal his name letterpressed into thick cream cotton stock.",
+   "use": "Introductions, name drops and 'who is this?' openers: a quiet, expensive way to say who he is.",
+   "needs": [],
+   "params": {
+    "name": "Milo Ardent",
+    "role": "Creative Director",
+    "handle": "@vibe.fx",
+    "mono": "MA"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -16
+    ],
+    [
+     "paper",
+     0.16,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.44,
+     -19
+    ],
+    [
+     "pv-click",
+     0.66,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.72,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_shadow-box",
+   "name": "Shadow Box",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.207,
+   "t1": 8.4,
+   "desc": "The camera dollies back to reveal he is standing inside a deep claret-lacquered shadow box on a blush gallery wall: shaded inner walls, a soft shadow falling onto the back panel, a brass plaque and an ember 'sold' dot.",
+   "use": "Collector, archive and 'one of one' moments: present the look as an object worth framing.",
+   "needs": [],
+   "params": {
+    "plaque": "N\u00ba 07 \u00b7 Study in Blush"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15
+    ],
+    [
+     "pv-glass",
+     0.34,
+     -22
+    ],
+    [
+     "pv-pop3",
+     0.62,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pk_paint-roller",
+   "name": "Paint Roller",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.4,
+   "t1": 9.593,
+   "desc": "A paint roller loaded with claret rolls across the blush wall behind him, laying a fresh wet stripe with real nap texture, ragged edges and a satin sheen, then a 'wet paint' colour chip pins the shade.",
+   "use": "Rebrands, 'new era' and colour announcements: refresh the set without leaving it.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "colour": "#7E1F3A",
+    "name": "Claret",
+    "code": "8E2440",
+    "y": 640,
+    "h": 250
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.04,
+     -20
+    ],
+    [
+     "paper",
+     0.1,
+     -18
+    ],
+    [
+     "paper",
+     0.38,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.62,
+     -22
+    ],
+    [
+     "pv-pop2",
+     0.72,
+     -19
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_sound-on",
+   "name": "Sound On",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.593,
+   "t1": 10.786,
+   "desc": "A cream 'Tap for sound' pill with a muted speaker rises under him; a fingertip taps it, the mute slash pulls away, sound waves unfurl and claret rings ripple across the shot as it flips to 'Sound on' with a live ember meter.",
+   "use": "Hooks for audio-led reels, 'turn your sound on' prompts and music drops: tell people to listen without saying it.",
+   "needs": [],
+   "params": {
+    "off": "Tap for sound",
+    "on": "Sound on"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -18
+    ],
+    [
+     "pv-click",
+     0.36,
+     -14
+    ],
+    [
+     "pv-glow",
+     0.42,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.5,
+     -20
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_perfume-campaign",
+   "name": "Perfume Campaign",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r08",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.786,
+   "t1": 12.3667,
+   "desc": "The shot warms into a fragrance campaign: a thick-glass flacon with a claret cap racks into focus beside him, the atomiser fires a fine champagne mist across the frame, and an 'Eau de Vibe' serif lockup tightens into place.",
+   "use": "Launches, signature-scent and 'this is the vibe' closers: turn any fit into a luxury ad in one beat.",
+   "needs": [],
+   "params": {
+    "top": "Maison Vibe \u00b7 Paris",
+    "word": "Eau de Vibe",
+    "sub": "Eau de Parfum \u00b7 50 ml"
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -19
+    ],
+    [
+     "pv-glass",
+     0.24,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -22
+    ],
+    [
+     "swish",
+     0.56,
+     -16
+    ],
+    [
+     "pv-glow",
+     0.62,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.34,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pk_sewing-pattern",
+   "name": "Sewing Pattern",
+   "cat": "person",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A translucent sheet of dressmaker's tissue drifts down and settles over his tee; the claret cutting line draws itself around the garment, notches, grainline and 'cut 1 on fold' markings print on, and a pair of tailor's shears travels along the hem before the tissue lifts away.",
+   "use": "Fashion, design-process and 'made to measure' beats: when the outfit itself is the subject, or to introduce a garment drop.",
+   "needs": [],
+   "params": {
+    "title": "The Oversized Tee",
+    "code": "N\u00ba 09",
+    "size": "L"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -14
+    ],
+    [
+     "pv-whoosh",
+     0.02,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -22
+    ],
+    [
+     "snap",
+     0.55,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.62,
+     -20
+    ],
+    [
+     "paper",
+     1.04,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pk_share-sheet",
+   "name": "Share Sheet",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A frosted cream share sheet glides up from the bottom with a thumbnail of the clip, a row of monogram contacts springs in, one is tapped, a wine send-ring fills around it and the name flips to 'Sent' with an ember tick.",
+   "use": "'Send this to someone who...' moments and any call to share: drops, fit checks, recommendations.",
+   "needs": [],
+   "params": {
+    "title": "Fit check, blush edition",
+    "link": "vibefx.studio/blush-09",
+    "contacts": "Maya,Leo,Studio,Noor,Jules",
+    "pick": 1
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-pop",
+     0.16,
+     -24
+    ],
+    [
+     "pv-pop2",
+     0.22,
+     -24
+    ],
+    [
+     "pv-pop3",
+     0.28,
+     -24
+    ],
+    [
+     "pv-click",
+     0.5,
+     -16
+    ],
+    [
+     "pv-send",
+     0.62,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.82,
+     -18
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_hanging-sign",
+   "name": "Hanging Sign",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A cream enamel shop sign hung on two fine champagne chains swings in from off-frame like a pendulum, rocks and settles level in front of him while its serif word presses in letter by letter and an ember dot lands; then it is hoisted out of frame.",
+   "use": "Status lines and openers: 'Open', 'Now booking', 'Sold out', 'New in'. Any one-word announcement that should feel physical.",
+   "needs": [],
+   "params": {
+    "kicker": "The atelier is",
+    "word": "Open",
+    "foot": "Mon \u2014 Sat \u00b7 10 to 7"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-glass",
+     0.2,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24
+    ],
+    [
+     "pv-pop",
+     0.72,
+     -20
+    ],
+    [
+     "pv-whip",
+     1.02,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_compact-mirror",
+   "name": "Compact Mirror",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A claret-lacquer powder compact with a gold VF monogram springs up in front of him, the lid swings open on its hinge in real 3D and the round mirror inside frames his face as a live reflection over a pressed-blush powder pan, a glint crosses the glass, then it snaps shut and drops away.",
+   "use": "Beauty, grooming, 'check yourself' and confidence beats; anything about self-image or a close look at the face.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "monogram": "VF",
+    "zoom": 1.28
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-pop",
+     0.12,
+     -20
+    ],
+    [
+     "pv-click",
+     0.24,
+     -14
+    ],
+    [
+     "pv-glass",
+     0.42,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.6,
+     -22
+    ],
+    [
+     "snap",
+     0.96,
+     -16
+    ],
+    [
+     "pv-whip",
+     1.06,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_split-bar",
+   "name": "Split Bar",
+   "cat": "data",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "On a cream card over his legs a solid wine bar sweeps across, then cracks into a 100%-stacked bar: the segments pull apart, take on claret, rose and ember, and their percentages count up above hairline leaders.",
+   "use": "Any breakdown of a whole: budgets, time spent, outfit cost, audience split, 'where it goes' explainers.",
+   "needs": [],
+   "params": {
+    "kicker": "The fit \u00b7 cost split",
+    "title": "Where the <i>money</i> went",
+    "data": "Sneakers:41,Trousers:30,Shades:21,Tee:8"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-riser",
+     0.08,
+     -26
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -16
+    ],
+    [
+     "pv-tick",
+     0.48,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -24
+    ],
+    [
+     "pv-pop",
+     0.68,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_goo-wipe",
+   "name": "Goo Wipe",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A glossy claret liquid surges across the frame from the left as a lumpy metaball front with droplets merging into it, covers everything in lacquer-like gloss, then drains downward leaving trailing drips until the shot is clean again. An ember bead leads the wave.",
+   "use": "A juicy transition between scenes or looks, beauty/cosmetics edits, or any 'reset' moment that should feel tactile.",
+   "needs": [],
+   "params": {
+    "color": "#8E2440"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -14
+    ],
+    [
+     "bubble",
+     0.08,
+     -20
+    ],
+    [
+     "bubble-pop",
+     0.26,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.46,
+     -16
+    ],
+    [
+     "pv-reverse",
+     0.62,
+     -22
+    ],
+    [
+     "bubble",
+     0.78,
+     -22
+    ],
+    [
+     "bubble-pop",
+     1,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pk_letter-tiles",
+   "name": "Letter Tiles",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A claret lacquered tile rack glides up in front of his legs and pale maple letter tiles drop into it one after another with a wooden clack, each carrying its point value, spelling a word; a score chip with an ember x2 pops at the end.",
+   "use": "Playful one-word reveals: themes, names, the word of the day, 'how many points is this fit' captions.",
+   "needs": [],
+   "params": {
+    "word": "STYLE",
+    "score": 16
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -20
+    ],
+    [
+     "tap",
+     0.2,
+     -14
+    ],
+    [
+     "tap",
+     0.27,
+     -15
+    ],
+    [
+     "tap",
+     0.34,
+     -14
+    ],
+    [
+     "tap",
+     0.41,
+     -15
+    ],
+    [
+     "tap",
+     0.48,
+     -14
+    ],
+    [
+     "coin",
+     0.72,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_daisy-chain",
+   "name": "Daisy Chain",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A border of illustrated daisies grows up along the paper sweep in a wave from the centre outwards: wine-ink stems uncurl, leaves unfold, buds swell and burst into cream petals around champagne hearts, one with an ember heart, some behind his legs and some in front, sway, then fold shut and sink away.",
+   "use": "Spring drops, soft or romantic moments, 'growth' messages, or simply to dress the bottom of a still shot.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "count": 17
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0.02,
+     -22
+    ],
+    [
+     "pv-glow",
+     0.1,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.32,
+     -24
+    ],
+    [
+     "pv-pop2",
+     0.38,
+     -24
+    ],
+    [
+     "pv-pop3",
+     0.45,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.55,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pk_fingerprint",
+   "name": "Fingerprint",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "A frosted wine-glass biometric scanner lands on his chest: a champagne scan line sweeps the fingerprint and lights its ridges as the gold ring fills and a mono counter runs to 100%, then the print dissolves into an ember tick and a padlock pill clicks open.",
+   "use": "Access, exclusivity and 'unlocked' moments: members-only drops, secret tips, verified identity, level-ups.",
+   "needs": [],
+   "params": {
+    "label": "Touch to unlock",
+    "done": "Unlocked"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -18
+    ],
+    [
+     "pv-pop",
+     0.06,
+     -22
+    ],
+    [
+     "pv-riser",
+     0.18,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -26
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -26
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -26
+    ],
+    [
+     "success",
+     0.78,
+     -18
+    ],
+    [
+     "pv-click",
+     0.86,
+     -18
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pk_mood-board",
+   "name": "Mood Board",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r09",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.3667,
+   "desc": "A designer's mood board assembles around him on the blush wall: instant prints of the shot, a pinked claret velvet swatch, champagne satin, cream boucle, a column of paint chips, a bordeaux colour card and a handwritten note fly in from both sides, land with soft claret shadows and are pinned in place with gold pins and one ember pin, then fall away.",
+   "use": "Creative process, inspiration, 'the vision' and season-direction beats; collections, styling and brand-world intros.",
+   "needs": [],
+   "params": {
+    "note1": "soft tailoring,",
+    "note2": "warm daylight",
+    "card": "Bordeaux|19-1725 TCX"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.08,
+     -20
+    ],
+    [
+     "paper",
+     0.14,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -24
+    ],
+    [
+     "paper",
+     0.3,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24
+    ],
+    [
+     "pv-pop",
+     0.6,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.7,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     1.3,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_lookbook-number",
+   "name": "Lookbook Number",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "An editorial lookbook lockup slides in down the left column: a giant claret serif numeral rolls up to 07 behind his shoulder, a champagne rule draws under it and the outfit credits list in mono and serif.",
+   "use": "Outfit reveals, fit checks and drops: label the look like a printed lookbook page and credit each piece.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "look": "07",
+    "season": "SS / 27 \u00b7 LOOKBOOK",
+    "credits": "TEE|Ivory jersey;TROUSER|Wide black wool;CHAIN|Sterling curb;SHADES|Smoke acetate"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.12,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.28,
+     -23
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -16
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -24
+    ],
+    [
+     "pv-swipe",
+     1.06,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pk_slider-sticker",
+   "name": "Slider Sticker",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A cream story-sticker card springs onto the shot asking to rate the fit; a glossy lacquer heart knob is dragged along a claret track, swelling as it goes, lands on 100% and releases a few drifting outline hearts.",
+   "use": "Rating moments and audience polls: 'how much do you love this fit', hype checks, before-after verdicts.",
+   "needs": [],
+   "params": {
+    "question": "Rate the <i>fit</i>",
+    "value": 100
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -25
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -25
+    ],
+    [
+     "heart-pop",
+     0.8,
+     -15
+    ],
+    [
+     "pv-shimmer",
+     0.84,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     1.02,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pk_vertical-title",
+   "name": "Vertical Title",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A towering serif title runs up the left edge like a magazine spine, each letter rising out of its baseline in a wave from the floor to the top, tucked behind his arm, with a mono spine label and a champagne hairline on the opposite edge.",
+   "use": "Chapter titles, names and one-line themes when the centre belongs to the subject: editorial, calm and very readable.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "title": "Blush|Edit",
+    "spine": "THE BLUSH ISSUE \u2014 N\u00ba 10"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.1,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_roller-shutter",
+   "name": "Roller Shutter",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A cream corrugated shop shutter with painted atelier lettering rattles down from its housing and bounces shut on a claret rail; a little enamel sign flips from Closed to Open and the shutter rolls back up to reveal the shot.",
+   "use": "Openings, launches and 'we're open' moments, or as a playful transition between two looks.",
+   "needs": [],
+   "params": {
+    "line1": "EST. 2026 \u2014 PARIS",
+    "word": "Atelier",
+    "line3": "SHOWROOM \u00b7 BY APPOINTMENT"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-riser",
+     0.02,
+     -26
+    ],
+    [
+     "impact",
+     0.3,
+     -15
+    ],
+    [
+     "pv-thump",
+     0.31,
+     -14
+    ],
+    [
+     "pv-click",
+     0.58,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.74,
+     -17
+    ],
+    [
+     "pv-whoosh",
+     0.8,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pk_save-to-collection",
+   "name": "Save to Collection",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A cream bookmark button is tapped and fills claret; the whole shot shrinks into a rounded card, arcs down and drops into the 'Blush Edit' tile of a cream collections sheet, the count ticks up and a 'Saved' toast confirms.",
+   "use": "'Save this for later' calls to action, outfit inspo, tips worth keeping: whenever you want viewers to hit save.",
+   "needs": [],
+   "params": {
+    "collection": "Blush Edit",
+    "count": 23
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -17
+    ],
+    [
+     "pv-click",
+     0.24,
+     -14
+    ],
+    [
+     "pv-swipe",
+     0.28,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     0.34,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.7,
+     -16
+    ],
+    [
+     "pv-chime",
+     0.76,
+     -19
+    ],
+    [
+     "pv-swipe",
+     0.95,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_locket",
+   "name": "Locket",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A polished champagne-gold heart locket swings in on a fine chain, its engraved lid opens on a side hinge to reveal his live portrait inside, a light glint runs over the metal and the inner lid reads 'always' in script.",
+   "use": "Sentimental beats, favourites and 'keep this one close' moments: anniversaries, best looks, people you love.",
+   "needs": [],
+   "params": {
+    "monogram": "V",
+    "inscription": "always"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.16,
+     -22
+    ],
+    [
+     "pv-click",
+     0.3,
+     -15
+    ],
+    [
+     "pv-glass",
+     0.36,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pk_photo-tag",
+   "name": "Photo Tag",
+   "cat": "ui",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "The tag button is tapped and claret @handle bubbles pop out of his sunglasses, tee, chain and trousers one after another, each with a pointer and a soft ping, tracking him as he moves before folding back into their points.",
+   "use": "Outfit credits, brand collabs and 'where is it from' answers: tag every piece of the look in the shot.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "tags": "@noir.optics|@blush.atelier|@silver.curb|@wide.studio"
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -16
+    ],
+    [
+     "pv-pop",
+     0.12,
+     -17
+    ],
+    [
+     "pv-pop2",
+     0.2,
+     -17
+    ],
+    [
+     "pv-pop3",
+     0.28,
+     -17
+    ],
+    [
+     "pv-pop",
+     0.36,
+     -17
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_pearl-type",
+   "name": "Pearl Type",
+   "cat": "text",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A champagne silk thread writes a word in flowing script across his legs, then lustrous blush-white pearls led by one coral bead slide along it from a gold clasp and settle into place, a lustre sweep rolling over the strand.",
+   "use": "Soft, luxurious one-word statements (love, muse, darling): jewellery, gifting, romance and bridal content.",
+   "needs": [],
+   "params": {
+    "word": "love"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -20
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -26
+    ],
+    [
+     "pv-glass",
+     0.3,
+     -24
+    ],
+    [
+     "pv-glass",
+     0.5,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.72,
+     -19
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pk_stripe-wipe",
+   "name": "Stripe Wipe",
+   "cat": "frame",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "Diagonal satin candy stripes in claret, wine and blush sweep in from the right one strip after another, with champagne pinlines and a single vermilion stripe, glide sideways for a beat and then retract strip by strip to reveal the shot, which settles from a gentle push-in.",
+   "use": "A playful, on-brand transition between looks, scenes or topics; works as a cut-hider on any beat.",
+   "needs": [],
+   "params": {
+    "angle": 24
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.08,
+     -19
+    ],
+    [
+     "pv-shimmer",
+     0.4,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     0.7,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pk_string-lights",
+   "name": "String Lights",
+   "cat": "decor",
+   "bg": "pink",
+   "reel": "pk_r10",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.3667,
+   "desc": "Two strands of warm globe string lights swing down into place, one in swags across the top and one draped behind his shoulders, then flicker on bulb by bulb from left to right, washing the blush wall with soft champagne glow, one vermilion bulb in the middle.",
+   "use": "Cosy, celebratory and evening moods: launches, holidays, birthdays, 'golden hour' closers.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.24,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -24
+    ],
+    [
+     "pv-glow",
+     0.4,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.8,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.3,
+     -23
+    ]
+   ]
+  }
+ ],
+ "reels": [
+  {
+   "id": "pk_r01",
+   "bg": "pink",
+   "names": [
+    "Marble Statue",
+    "Cloud Drift",
+    "Elastic Type",
+    "Add to Bag",
+    "Petal Fall",
+    "Tilt-Shift Miniature",
+    "Nutrition Label",
+    "Keyhole",
+    "Colourway",
+    "Wax Seal"
+   ]
+  },
+  {
+   "id": "pk_r02",
+   "bg": "pink",
+   "names": [
+    "Halftone Portrait",
+    "Settings Toggle",
+    "Fabric Flag",
+    "Gift Box",
+    "Donut Split",
+    "Dutch Angle",
+    "Vanity Mirror",
+    "Diary Entry",
+    "Butterflies",
+    "Iris Out"
+   ]
+  },
+  {
+   "id": "pk_r03",
+   "bg": "pink",
+   "names": [
+    "Ink Line Art",
+    "Not a Robot",
+    "Gold Signature",
+    "Champagne",
+    "Slope Chart",
+    "Pop-up Card",
+    "Golden Hour",
+    "Washi Tape",
+    "Sequin Shimmer",
+    "Story Highlights"
+   ]
+  },
+  {
+   "id": "pk_r04",
+   "bg": "pink",
+   "names": [
+    "Cardboard Standee",
+    "Comic Bubble",
+    "Postage Stamp",
+    "Peony Bloom",
+    "Streak Grid",
+    "Star Filter",
+    "Reaction Bar",
+    "Cast Shadow Type",
+    "Lace Frame",
+    "Prize Rosette"
+   ]
+  },
+  {
+   "id": "pk_r05",
+   "bg": "pink",
+   "names": [
+    "Jigsaw",
+    "Story Frame",
+    "Envelope",
+    "Brush Stroke",
+    "Ripple Drop",
+    "Compare Table",
+    "Foil Balloons",
+    "Lens Reflection",
+    "Punch Card",
+    "Pro-Mist"
+   ]
+  },
+  {
+   "id": "pk_r06",
+   "bg": "pink",
+   "names": [
+    "Portrait Lighting",
+    "Photo Picker",
+    "Paint Drip",
+    "Shop Window",
+    "Balance Scale",
+    "Sticky Note",
+    "Bobblehead",
+    "Fluted Glass",
+    "Coupon",
+    "Profile Card"
+   ]
+  },
+  {
+   "id": "pk_r07",
+   "bg": "pink",
+   "names": [
+    "Plane Window",
+    "Pricing Tiers",
+    "Icing Script",
+    "Crossword",
+    "Mind Map",
+    "Pyramid",
+    "Pull Cord",
+    "Fitting Room",
+    "Lipstick Script",
+    "Verified"
+   ]
+  },
+  {
+   "id": "pk_r08",
+   "bg": "pink",
+   "names": [
+    "Floor Gloss",
+    "Filter Carousel",
+    "Anagram",
+    "Gum Pop",
+    "Tally Marks",
+    "Business Card",
+    "Shadow Box",
+    "Paint Roller",
+    "Sound On",
+    "Perfume Campaign"
+   ]
+  },
+  {
+   "id": "pk_r09",
+   "bg": "pink",
+   "names": [
+    "Sewing Pattern",
+    "Share Sheet",
+    "Hanging Sign",
+    "Compact Mirror",
+    "Split Bar",
+    "Goo Wipe",
+    "Letter Tiles",
+    "Daisy Chain",
+    "Fingerprint",
+    "Mood Board"
+   ]
+  },
+  {
+   "id": "pk_r10",
+   "bg": "pink",
+   "names": [
+    "Lookbook Number",
+    "Slider Sticker",
+    "Vertical Title",
+    "Roller Shutter",
+    "Save to Collection",
+    "Locket",
+    "Photo Tag",
+    "Pearl Type",
+    "Stripe Wipe",
+    "String Lights"
+   ]
+  }
+ ]
+}

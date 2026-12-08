@@ -5,7 +5,7 @@ FX.def("pk_mood-board", {
   desc: "A designer's mood board assembles around him on the blush wall: instant prints of the shot, a pinked claret velvet swatch, champagne satin, cream boucle, a column of paint chips, a bordeaux colour card and a handwritten note fly in from both sides, land with soft claret shadows and are pinned in place with gold pins and one ember pin, then fall away.",
   use: "Creative process, inspiration, 'the vision' and season-direction beats; collections, styling and brand-world intros.",
   needs: [],
-  params: { note1: "soft tailoring,", note2: "one ember accent", card: "Bordeaux|19-1725 TCX" },
+  params: { note1: "soft tailoring,", note2: "warm daylight", card: "Bordeaux|19-1725 TCX" },
   pre: 0.04, post: 0.12,
   sfx: [["pv-whoosh", 0.0, -18, -0.5], ["paper", 0.08, -20, -0.6], ["paper", 0.14, -20, 0.6], ["pv-tick", 0.26, -24, -0.6], ["pv-tick2", 0.32, -24, 0.6], ["paper", 0.3, -22, -0.5], ["pv-tick", 0.42, -24, -0.6], ["pv-tick2", 0.5, -24, 0.6], ["pv-pop", 0.6, -20, -0.5], ["pv-shimmer", 0.7, -24], ["pv-whoosh", 1.3, -22]],
   setup(L) {
