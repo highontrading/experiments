@@ -1,0 +1,189 @@
+{
+  "bg": "chair-studio",
+  "reels": [
+    {
+      "id": "poster-chair-studio-a",
+      "theme": "fashion magazine layouts built around you",
+      "segments": [
+        {
+          "style": "pcs-cover-story",
+          "text": "Sit still and let your words become the *cover* story."
+        },
+        {
+          "style": "pcs-mixed-lockup",
+          "text": "Mix three fonts in one *lockup* like a fashion editor."
+        },
+        {
+          "style": "pcs-pull-quote",
+          "text": "Turn your best line into a giant *pull quote*."
+        },
+        {
+          "style": "pcs-split-spread",
+          "text": "A clean paper page slides in like a magazine *spread*."
+        },
+        {
+          "style": "pcs-big-sun",
+          "text": "Put a big yellow *sun* behind your head. Instant poster."
+        },
+        {
+          "style": "pcs-text-wallpaper",
+          "text": "Repeat your line until it becomes the *wallpaper*."
+        },
+        {
+          "style": "pcs-tall-order",
+          "text": "The word you say stands *sideways*, taller than you."
+        },
+        {
+          "style": "pcs-woven-lines",
+          "text": "Huge lines that slip behind your head and *weave* past you."
+        },
+        {
+          "style": "pcs-warp-press",
+          "text": "Wide letters *warp* like a sheet coming off the press."
+        },
+        {
+          "style": "pcs-exhibition",
+          "text": "Every reel can look like a *museum* exhibition poster."
+        }
+      ]
+    },
+    {
+      "id": "poster-chair-studio-b",
+      "theme": "surreal sets with clouds, portals and giant letters",
+      "segments": [
+        {
+          "style": "pcs-sky-portal",
+          "text": "Open a *portal* in the wall and talk in front of the sky."
+        },
+        {
+          "style": "pcs-head-clouds",
+          "text": "Write your words in *clouds* drifting around your head."
+        },
+        {
+          "style": "pcs-among-giants",
+          "text": "Drop giant *plaster* letters on the floor in front of you."
+        },
+        {
+          "style": "pcs-letter-arch",
+          "text": "Build an *arch* out of your own sentence and sit under it."
+        },
+        {
+          "style": "pcs-floating-cubes",
+          "text": "Every phrase lands on a *floating* cube in the studio."
+        },
+        {
+          "style": "pcs-giant-shadow",
+          "text": "Your words cast one *giant shadow* across the whole set."
+        },
+        {
+          "style": "pcs-hanging-signs",
+          "text": "Wooden signs drop on cords and *swing* as you speak."
+        },
+        {
+          "style": "pcs-ring-around",
+          "text": "A cobalt ring *spins* around you and brings each word forward."
+        },
+        {
+          "style": "pcs-depth-echo",
+          "text": "Each word sinks into the wall like an endless *echo*."
+        },
+        {
+          "style": "pcs-glass-orb",
+          "text": "A glass orb glides along the line and *magnifies* every word."
+        }
+      ]
+    },
+    {
+      "id": "poster-chair-studio-c",
+      "theme": "captions made from real materials",
+      "segments": [
+        {
+          "style": "pcs-painted-cyc",
+          "text": "What if your captions were *painted* straight on the wall?"
+        },
+        {
+          "style": "pcs-silk-banners",
+          "text": "Hang your words on long *silk* banners behind the chair."
+        },
+        {
+          "style": "pcs-marble-float",
+          "text": "Carve the line in cool *marble* and let it float."
+        },
+        {
+          "style": "pcs-pleated-paper",
+          "text": "Folded paper letters that open like a *pleated* fan."
+        },
+        {
+          "style": "pcs-quilted",
+          "text": "Soft *quilted* letters, stitched together word by word."
+        },
+        {
+          "style": "pcs-gold-leaf",
+          "text": "One word gets the *gold leaf* treatment. Make it count."
+        },
+        {
+          "style": "pcs-cut-paper",
+          "text": "Cut your words out of a *paper* wall and peek through."
+        },
+        {
+          "style": "pcs-paper-unfold",
+          "text": "Little paper cards *unfold* and pin each phrase in place."
+        },
+        {
+          "style": "pcs-sticker-slap",
+          "text": "Slap the key word on as a bright *sticker*."
+        },
+        {
+          "style": "pcs-red-stamp",
+          "text": "Type it out, then *stamp* the word that matters in red."
+        }
+      ]
+    },
+    {
+      "id": "poster-chair-studio-d",
+      "theme": "light, film and print tricks for talking videos",
+      "segments": [
+        {
+          "style": "pcs-light-stencil",
+          "text": "Kill the lights and shine your words *through* a stencil."
+        },
+        {
+          "style": "pcs-blackout",
+          "text": "Black out the whole studio so only *you* and your words glow."
+        },
+        {
+          "style": "pcs-cobalt-print",
+          "text": "Turn the frame into a *cobalt* print in two colours."
+        },
+        {
+          "style": "pcs-film-print",
+          "text": "Give a simple sentence the *opening titles* of a film."
+        },
+        {
+          "style": "pcs-contact-sheet",
+          "text": "Lay your words out on a photographer's *contact sheet*."
+        },
+        {
+          "style": "pcs-framed-print",
+          "text": "Frame your sentence and hang it like a *gallery* print."
+        },
+        {
+          "style": "pcs-ink-bloom",
+          "text": "Words *bloom* into the frame like ink on wet paper."
+        },
+        {
+          "style": "pcs-long-exposure",
+          "text": "Each word drags a soft trail like a *long exposure*."
+        },
+        {
+          "style": "pcs-loud-stretch",
+          "text": "Speak louder and the letters *stretch* taller with you."
+        },
+        {
+          "style": "pcs-volume-shadow",
+          "text": "Your *voice* sets how long the shadow behind each word gets."
+        }
+      ]
+    }
+  ]
+}

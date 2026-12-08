@@ -3,7 +3,7 @@
 VFX.style({
   id: "pcs-depth-echo", name: "Depth Echo", bg: "chair-studio", family: "kinetic", collection: "poster",
   fonts: ["Bodoni Moda", "Inter"],
-  desc: "Each spoken word sits in giant Didone behind the sitter's head and echoes back into the wall as a tunnel of receding outlines, while the full line builds small underneath.",
+  desc: "Each spoken word sits in giant Didone behind the sitter's head and recedes into the wall as a stepped tunnel of fading copies, while the full line builds small underneath.",
   use: "Deep thoughts, reflective lines and 'go deeper' moments.",
   needs: ["cut"], assets: [PCS.TEX("grain.png")],
   render(c, S) {
@@ -16,13 +16,15 @@ VFX.style({
       const vx = hd.cx, vy = hd.cy - hd.h * 0.6;                     // vanishing point just above the head
       const e = U.outCubic(PCS.inn(w, S, 0.45, 0.05));
       c.save(); c.globalAlpha = ex; c.textAlign = "center"; c.textBaseline = "middle"; c.font = U.font(fs, "Bodoni Moda", 900); c.letterSpacing = "-4px";
-      const n = 9;
+      const n = 12, far = [214, 222, 228], near = [86, 106, 124];
       for (let k = n; k >= 1; k--) {
-        const f = Math.pow(0.82, k * e + (1 - e) * 0.5) ;
-        const x = vx + (cx - vx) * f, y = vy + (cy - vy) * f;
+        const f = Math.pow(0.9, k * e + (1 - e) * 0.5);
+        const x = vx + (cx - vx) * f, y = vy + (cy - vy) * f, m = 1 - (k - 1) / n;
         c.save(); c.translate(x, y); c.scale(f, f);
-        c.globalAlpha = ex * (0.12 + 0.6 * (1 - k / n)) * e;
-        c.lineWidth = 2.2 / f; c.strokeStyle = k % 3 === 0 ? C.tomato : C.slateDp; c.strokeText(word, 0, 0); c.restore();
+        c.globalAlpha = ex * e * (0.35 + 0.65 * m);
+        c.fillStyle = `rgb(${far.map((v, j) => Math.round(v + (near[j] - v) * m)).join(",")})`; c.fillText(word, 0, 0);
+        if (k === n) { c.lineWidth = 2 / f; c.strokeStyle = C.tomato; c.globalAlpha = ex * e * 0.6; c.strokeText(word, 0, 0); }
+        c.restore();
       }
       c.translate(cx, cy); const sc = 0.92 + 0.08 * e; c.scale(sc, sc);
       c.globalAlpha = ex * e; c.fillStyle = w.emph ? C.tomato : C.ink; c.fillText(word, 0, 0);

@@ -1,0 +1,69 @@
+{
+  "bg": "rouge-red",
+  "reels": [
+    {
+      "id": "poster-rouge-red-a",
+      "theme": "street wall captions: spray, paste, chalk and tape",
+      "segments": [
+        {"style": "prr-throw-up", "text": "Plain captions get scrolled past. These get *noticed*."},
+        {"style": "prr-spray-tag", "text": "Spray paint tags with real *drips* running down."},
+        {"style": "prr-chalk-wall", "text": "Chalk letters that wrap around your *head*."},
+        {"style": "prr-wheatpaste", "text": "Posters slapped on the wall with *wheat paste*."},
+        {"style": "prr-side-stencil", "text": "Tall stencil columns cut down the *side*."},
+        {"style": "prr-tape-letters", "text": "Every letter built from strips of *gaffer* tape."},
+        {"style": "prr-roller-paint", "text": "A paint roller drags your words *across* the frame."},
+        {"style": "prr-marker-markup", "text": "Black marker notes that point right at *you*."},
+        {"style": "prr-scribble-fill", "text": "Wild marker scribbles fill the wall *behind* you."},
+        {"style": "prr-ransom-note", "text": "Letters cut from magazines, like a *ransom* note."}
+      ]
+    },
+    {
+      "id": "poster-rouge-red-b",
+      "theme": "game night: fight posters, varsity and fan gear",
+      "segments": [
+        {"style": "prr-caution-tape", "text": "Warning. These captions are a little too *loud*."},
+        {"style": "prr-fight-night", "text": "Main event lights for your *biggest* line."},
+        {"style": "prr-varsity-arch", "text": "Varsity letters arched over your head like a *jersey*."},
+        {"style": "prr-race-bib", "text": "A race bib pinned right onto your *chest*."},
+        {"style": "prr-fan-banner", "text": "A bedsheet banner held up by the *home crowd*."},
+        {"style": "prr-playbook", "text": "The coach draws the whole play *behind* you."},
+        {"style": "prr-bunting", "text": "Pennant flags that pop up on *every* word."},
+        {"style": "prr-trading-card", "text": "Turn yourself into a *rookie* trading card."},
+        {"style": "prr-energy-aura", "text": "An electric outline with *lightning* bolts."},
+        {"style": "prr-speed-italic", "text": "Fast italic type that looks like it is *sprinting*."}
+      ]
+    },
+    {
+      "id": "poster-rouge-red-c",
+      "theme": "print shop captions: riso, halftone, xerox and stamps",
+      "segments": [
+        {"style": "prr-riso-print", "text": "Your video, printed like a *two colour* riso poster."},
+        {"style": "prr-halftone-press", "text": "Newspaper halftone dots straight off the *press*."},
+        {"style": "prr-letterpress", "text": "Old wood type set by hand on a *broadside*."},
+        {"style": "prr-xerox-flyer", "text": "A gig flyer run through a cheap *photocopier*."},
+        {"style": "prr-stencil-portrait", "text": "You become a *stencil* sprayed on the wall."},
+        {"style": "prr-rubber-stamp", "text": "Every word lands with a heavy rubber *stamp*."},
+        {"style": "prr-tear-tabs", "text": "A street flyer with tabs you can *tear* off."},
+        {"style": "prr-redacted", "text": "Classified text that reveals only what you *say*."},
+        {"style": "prr-knockout-card", "text": "Words *die cut* out of a solid black card."},
+        {"style": "prr-strip-cut", "text": "Label strips drop in one line at a *time*."}
+      ]
+    },
+    {
+      "id": "poster-rouge-red-d",
+      "theme": "protest poster captions that shout the message",
+      "segments": [
+        {"style": "prr-mega-bleed", "text": "Make your words so *big* they bleed off the edge."},
+        {"style": "prr-torn-through", "text": "Rip a hole in the poster and *step* through it."},
+        {"style": "prr-protest-sign", "text": "Handwritten *cardboard* signs for every hot take."},
+        {"style": "prr-megaphone", "text": "Sound waves that grow when you *raise* your voice."},
+        {"style": "prr-loud-type", "text": "The *louder* you talk, the taller the letters get."},
+        {"style": "prr-echo-chant", "text": "Every word echoes like a crowd *chanting* it back."},
+        {"style": "prr-interlock", "text": "Huge letters that weave in front and *behind* you."},
+        {"style": "prr-sticker-bomb", "text": "Slap a fresh *sticker* on the wall for each line."},
+        {"style": "prr-sliced-collage", "text": "Your photo sliced into strips and *shifted* down."},
+        {"style": "prr-brush-swash", "text": "A dry brush swipe under the words that *matter*."}
+      ]
+    }
+  ]
+}
