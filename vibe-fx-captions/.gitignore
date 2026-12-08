@@ -4,3 +4,6 @@ node_modules/
 *.wav
 __pycache__/
 *.log
+site/clips/
+site/reels/
+site/sprites/
