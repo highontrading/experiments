@@ -1,0 +1,6 @@
+footage/
+build/
+node_modules/
+*.wav
+__pycache__/
+*.log
