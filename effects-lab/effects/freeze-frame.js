@@ -28,10 +28,16 @@ FX.def("freeze-frame", {
     tc.innerHTML = `<span style="display:inline-flex;gap:6px"><i style="width:7px;height:24px;background:var(--ember);display:block"></i><i style="width:7px;height:24px;background:var(--ember);display:block"></i></span><span class="t"></span>`;
     const tag = el("div", "abs", print);
     tag.style.cssText = "right:60px;top:1568px;font:700 26px var(--mono);letter-spacing:.3em;color:var(--ink);background:var(--ivory);padding:6px 10px 6px 16px;border-radius:4px;white-space:nowrap;";
-    tag.textContent = "FREEZE";
-    return { shutA, shutB, flash, print, border, marks, tc, tcT: tc.querySelector(".t"), tag };
+    const label = String(this.params.label);
+    tag.textContent = label;
+    // longer labels shrink to fit beside the timecode (factor exactly 1 when no wider than the default); measured in frame() as fonts load after setup()
+    const cx2 = document.createElement("canvas").getContext("2d");
+    const tw = (t) => { cx2.font = "700 26px Mono"; return cx2.measureText(t).width + [...t].length * 7.8; };
+    const fitAll = () => { const w = tw(label), lim = Math.max(440, tw("FREEZE")); if (w > lim) tag.style.fontSize = (26 * lim / w).toFixed(2) + "px"; };
+    return { shutA, shutB, flash, print, border, marks, tc, tcT: tc.querySelector(".t"), tag, fitAll };
   },
   frame(k, L, s) {
+    s.fitAll();
     const lt = k.lt;
     const frozen = lt >= 0.05 && lt < 1.1;
     const fz = Math.floor((k.t0 + 0.05) * SF);

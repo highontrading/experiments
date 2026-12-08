@@ -5,17 +5,19 @@ FX.def("timeline", {
   desc: "A glass editing timeline rises in: clips with real filmstrip thumbnails snap onto their tracks, a waveform draws on, and an ember playhead scrubs across as the timecode runs.",
   use: "Behind-the-scenes, 'how I edit', process or 'in the edit' moments: it makes the cut itself visible.",
   needs: [],
-  params: { seq: "SEQ 01 · VIBE" },
+  params: { title: "TIMELINE · SEQ 01", titleClip: "Title", fxClip: "FX · ZOOM", music: "MUSIC · BED" },   // header label + the clip labels on V2 / A2
   pre: 0.02, post: 0.1,
   sfx: [["pv-swipe", 0.0, -16], ["pv-pop2", 0.12, -22, -0.3], ["pv-pop3", 0.18, -22, 0], ["pv-pop", 0.24, -22, 0.3],
         ["pv-tick2", 0.3, -22], ["pv-typing", 0.36, -26], ["pv-click", 0.86, -19], ["pv-whoosh", 0.98, -20]],
   setup(L) {
+    const P = this.params;
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const X0 = 60, Wd = 900, TOP = 1170, HD = 96;          // panel, track-header width
     const panel = el("div", "abs glass", L.OV);
     panel.style.cssText += `;left:${X0}px;top:${TOP}px;width:${Wd}px;height:396px;border-radius:28px;background:rgba(14,14,16,.72);overflow:hidden;`;
     const head = el("div", "abs", panel);
     head.style.cssText = "left:28px;right:28px;top:22px;height:40px;display:flex;align-items:center;justify-content:space-between;";
-    head.innerHTML = `<div class="label" style="font-size:20px;color:var(--muted);display:flex;align-items:center;gap:12px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ivory)"></span>TIMELINE · SEQ 01</div>
+    head.innerHTML = `<div class="label" style="font-size:20px;color:var(--muted);display:flex;align-items:center;gap:12px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ivory)"></span><span class="ttl" style="white-space:nowrap">${esc(P.title)}</span></div>
       <div class="tc" style="font:500 30px var(--mono);letter-spacing:.08em;color:var(--ivory)">00:00:00:00</div>`;
     const lane = el("div", "abs", panel);   // area right of the track headers
     const LX = HD, LW = Wd - HD - 24;
@@ -37,9 +39,9 @@ FX.def("timeline", {
       c.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:10px;overflow:hidden;${css}`; if (html) c.innerHTML = html; clips.push(c); return c; };
     // V2: titles / graphics
     clip(50, 52, 40, 230, "background:rgba(242,237,227,.14);border:1px solid rgba(242,237,227,.28);",
-      `<div style="position:absolute;left:14px;top:10px;font:italic 400 30px var(--serif);color:var(--ivory)">Title</div>`);
+      `<div class="tcl" style="position:absolute;left:14px;top:10px;font:italic 400 30px var(--serif);color:var(--ivory);white-space:nowrap">${esc(P.titleClip)}</div>`);
     clip(50, 52, 420, 250, "background:rgba(242,237,227,.08);border:1px solid var(--hair);",
-      `<div style="position:absolute;left:14px;top:13px;font:500 20px var(--mono);letter-spacing:.12em;color:var(--muted)">FX · ZOOM</div>`);
+      `<div class="fcl" style="position:absolute;left:14px;top:13px;font:500 20px var(--mono);letter-spacing:.12em;color:var(--muted);white-space:nowrap">${esc(P.fxClip)}</div>`);
     // V1: footage clips with filmstrip thumbnails
     const thumbs = [], vclips = [];
     [[0, 250, 12], [256, 196, 96], [458, 150, 200], [614, 160, 300]].forEach(([x, w, f]) => {
@@ -62,14 +64,26 @@ FX.def("timeline", {
     // A2: music bed with volume line
     clip(270, 34, 0, 774, "background:rgba(201,164,106,.10);border:1px solid rgba(201,164,106,.28);",
       `<svg width="774" height="34" style="position:absolute;left:0;top:0"><path d="M0 29 L120 23 L600 23 L680 29 L774 29" stroke="rgba(201,164,106,.8)" stroke-width="2" fill="none"/></svg>
-       <span style="position:absolute;left:140px;top:1px;font:500 16px var(--mono);letter-spacing:.1em;color:rgba(201,164,106,.85)">MUSIC · BED</span>`);
+       <span style="position:absolute;left:140px;top:1px;font:500 16px var(--mono);letter-spacing:.1em;color:rgba(201,164,106,.85);white-space:nowrap">${esc(P.music)}</span>`);
     // playhead
     const ph = el("div", "abs", lane);
     ph.style.cssText = "left:0;top:0;width:2px;height:310px;margin-left:-1px;background:var(--ember);box-shadow:0 0 14px rgba(255,90,31,.6);";
     ph.innerHTML = `<div style="position:absolute;left:-11px;top:0;width:24px;height:30px;background:var(--ember);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);"></div>`;
-    return { panel, tc: head.querySelector(".tc"), clips, thumbs, ph, hdrs, LW, vclips };
+    // long labels shrink to fit their header / clip (measured on the first frame, once the web fonts are loaded;
+    // the default copy is untouched)
+    const fit = () => {
+      const g = document.createElement("canvas").getContext("2d");
+      const shrink = (e, t, font, ls, max) => { g.font = font; const w = g.measureText(String(t).toUpperCase()).width + ls * String(t).length;
+        if (w > max) e.style.fontSize = (parseFloat(font.split(" ")[1]) * max / w).toFixed(1) + "px"; };
+      shrink(head.querySelector(".ttl"), P.title, '500 20px "Mono"', 3.2, 540);
+      g.font = 'italic 400 30px "Serif"'; const wt = g.measureText(String(P.titleClip)).width;
+      if (wt > 200) panel.querySelector(".tcl").style.fontSize = (30 * 200 / wt).toFixed(1) + "px";
+      shrink(panel.querySelector(".fcl"), P.fxClip, '500 20px "Mono"', 2.4, 220);
+    };
+    return { fit, panel, tc: head.querySelector(".tc"), clips, thumbs, ph, hdrs, LW, vclips };
   },
   frame(k, L, s) {
+    if (s.fit) { s.fit(); s.fit = null; }
     const lt = k.lt, d = k.d;
     // panel rises in on a spring, drops out at the end
     const pin = spring(lt, 0.78, 15), pout = iCubic(clamp((lt - (d - 0.2)) / 0.2));

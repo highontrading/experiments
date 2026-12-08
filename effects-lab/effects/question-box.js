@@ -5,18 +5,20 @@ FX.def("question-box", {
   desc: "A glass 'Ask me anything' question sticker springs on with the creator's avatar, an answer types into the field with a live caret, then sends with an ember press.",
   use: "Q&A, FAQ or 'you asked' beats: tee up the question the video answers.",
   needs: [],
-  params: { prompt: "Ask me anything", answer: "How do you edit this fast?" },
+  params: { prompt: "Ask me anything", answer: "How do you edit this fast?", handle: "@vibe.fx" },
   pre: 0.02, post: 0.1,
   sfx: [["pv-pop", 0.02, -15], ["pv-glass", 0.06, -22], ["pv-typing", 0.24, -20], ["pv-tick2", 0.62, -26], ["pv-send", 0.84, -15], ["pv-swipe", 0.98, -20]],
   setup(L) {
-    const ANSWER = "How do you edit this fast?";
+    const P = this.params, ANSWER = String(P.answer), esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const pw = String(P.prompt).split(" ");   // the last word of the prompt is set in italic
+    const prompt = pw.length > 1 ? `${esc(pw.slice(0, -1).join(" "))} <i>${esc(pw[pw.length - 1])}</i>` : `<i>${esc(P.prompt)}</i>`;
     const wrap = el("div", "abs", L.OV);
     wrap.style.cssText = "left:200px;top:1130px;width:680px;height:370px;transform-origin:340px 185px;";
     const card = el("div", "abs glass", wrap);
     card.style.cssText += ";left:0;top:0;width:680px;height:370px;border-radius:40px;background:rgba(16,16,18,.74);";
     card.innerHTML = `
-      <div style="position:absolute;left:0;right:0;top:78px;text-align:center;font:400 72px var(--serif);letter-spacing:-.01em;color:var(--ivory)">Ask me <i>anything</i></div>
-      <div style="position:absolute;left:0;right:0;top:170px;text-align:center" class="label"><span style="font-size:20px">@vibe.fx · questions</span></div>
+      <div class="pq" style="position:absolute;left:0;right:0;top:78px;text-align:center;font:400 72px var(--serif);letter-spacing:-.01em;color:var(--ivory)">${prompt}</div>
+      <div style="position:absolute;left:0;right:0;top:170px;text-align:center" class="label"><span class="hq" style="font-size:20px">${esc(P.handle)} · questions</span></div>
       <div class="fld" style="position:absolute;left:36px;right:36px;top:222px;height:110px;border-radius:26px;background:rgba(242,237,227,.07);border:1px solid var(--hair);display:flex;align-items:center;padding:0 22px 0 30px;gap:16px">
         <div style="flex:1;font:600 40px var(--sans);letter-spacing:-.005em;color:var(--ivory);white-space:nowrap;overflow:hidden"><span class="tx"></span><span class="ph" style="color:var(--faint);font-weight:500">Type something…</span><span class="ct" style="display:inline-block;width:3px;height:44px;margin-left:3px;vertical-align:-8px;background:var(--ivory)"></span></div>
         <div class="snd" style="width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(242,237,227,.08)">
@@ -32,10 +34,19 @@ FX.def("question-box", {
     sent.style.cssText = "left:200px;top:1526px;width:680px;text-align:center;";
     sent.innerHTML = `<span class="pill" style="font:600 26px var(--sans);color:var(--ivory);padding:12px 26px"><span class="dot"></span>Sent</span>`;
     return { ANSWER, wrap, card, av, face, tx: card.querySelector(".tx"), ph: card.querySelector(".ph"), ct: card.querySelector(".ct"),
-      snd: card.querySelector(".snd"), sndp: card.querySelector(".snd path"), sent };
+      snd: card.querySelector(".snd"), sndp: card.querySelector(".snd path"), sent,
+      pq: card.querySelector(".pq"), hq: card.querySelector(".hq"), fit: 0 };
   },
   frame(k, L, s) {
     const lt = k.lt, d = k.d;
+    if (!s.fit && s.card.offsetWidth) {   // long prompt / handle / answer shrink to fit the sticker (once fonts are loaded); defaults untouched
+      s.fit = 1;
+      const c = s.pq.cloneNode(true); c.style.cssText += ";right:auto;white-space:nowrap;visibility:hidden"; s.card.appendChild(c);
+      const w = c.offsetWidth; c.remove(); if (w > 620) s.pq.style.fontSize = `${(72 * 620 / w).toFixed(1)}px`;
+      s.hq.style.whiteSpace = "nowrap"; const hw = s.hq.offsetWidth; if (hw > 600) s.hq.style.fontSize = `${(20 * 600 / hw).toFixed(1)}px`;
+      const was = s.tx.textContent; s.tx.textContent = s.ANSWER; const aw = s.tx.offsetWidth; s.tx.textContent = was;
+      if (aw > 466) { const sc = 460 / aw; s.tx.parentNode.style.fontSize = `${(40 * sc).toFixed(1)}px`; s.ct.style.height = `${(44 * Math.max(sc, 0.7)).toFixed(1)}px`; }
+    }
     // sticker springs on with a slight sticker tilt, flicks away at the end
     const sp = spring(lt, 0.55, 17);
     const ex = iCubic(clamp((lt - (d - 0.2)) / 0.2));

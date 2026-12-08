@@ -4,28 +4,46 @@ FX.def("line-chart", {
   desc: "A dark glass analytics card rises in; a smooth ivory line draws itself across the grid behind a glowing ember head, the total counts up live and the peak pops a callout.",
   use: "Growth, results and 'the numbers went up' moments: any claim that is stronger with a trend line behind it.",
   needs: [],
-  params: { label: "Reach · 6 months", total: 2.4, unit: "M", peakLabel: "+248%" },
+  // total = value the counter reaches at the peak (axis labels scale with it); xLabels: any count;
+  // values: your own data points (any length >= 2, relative heights); empty = the built-in growth curve
+  params: { label: "Reach · 6 months", total: 2.4, unit: "M", peakLabel: "+248%", xLabels: ["JAN", "FEB", "MAR", "APR", "MAY", "JUN"], values: [] },
   pre: 0.02, post: 0.1,
   sfx: [["pv-swipe", 0.0, -17], ["pv-riser", 0.08, -23], ["pv-pop2", 0.66, -15], ["pv-tick2", 0.7, -21], ["pv-swipe", 1.02, -23]],
   setup(L) {
+    const P = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const card = el("div", "abs glass", L.OV);
     card.style.cssText += ";left:80px;top:1080px;width:920px;height:480px;border-radius:32px;background:rgba(14,14,16,.74);";
     card.innerHTML = `
-      <div class="label" style="position:absolute;left:40px;top:34px;font-size:21px">Reach · 6 months</div>
+      <div class="label lab" style="position:absolute;left:40px;top:34px;font-size:21px;white-space:nowrap">${esc(P.label)}</div>
       <div class="num" style="position:absolute;left:36px;top:70px;font:400 104px/1 var(--serif);color:var(--ivory);letter-spacing:-.02em"></div>
       <div style="position:absolute;right:40px;top:36px;display:flex;align-items:center;gap:10px;font:500 21px var(--mono);letter-spacing:.14em;color:var(--muted)"><span class="dot" style="width:9px;height:9px"></span>LIVE</div>
       <canvas class="cv" width="920" height="480" style="position:absolute;left:0;top:0;width:920px;height:480px"></canvas>
       <div class="call" style="position:absolute;left:0;top:0;white-space:nowrap;padding:10px 18px;border-radius:999px;background:var(--ivory);color:var(--ink);font:700 24px var(--sans);box-shadow:0 12px 30px rgba(0,0,0,.45);transform-origin:50% 100%">
-        <span style="color:var(--ember)">▲</span> +248% <span style="font:500 18px var(--mono);letter-spacing:.12em;color:rgba(10,10,11,.55);margin-left:4px">PEAK</span></div>`;
+        <span style="color:var(--ember)">▲</span> ${esc(P.peakLabel)} <span style="font:500 18px var(--mono);letter-spacing:.12em;color:rgba(10,10,11,.55);margin-left:4px">PEAK</span></div>`;
     // data: smooth growth with texture, peak late, slight settle at the end
-    const r = rng(77), N = 26, data = [];
-    for (let i = 0; i < N; i++) { const u = i / (N - 1);
-      const trend = 0.1 + 0.66 * Math.pow(u, 1.35) + 0.2 * Math.exp(-Math.pow((u - 0.8) / 0.07, 2)) + 0.05 * Math.sin(u * 19);
-      data.push(clamp(trend + (r() - 0.5) * 0.09 - (u > 0.9 ? (u - 0.9) * 1.2 : 0), 0.03, 1)); }
+    let data = [];
+    const vals = (Array.isArray(P.values) ? P.values : []).map(Number).filter(v => isFinite(v));
+    if (vals.length >= 2) {   // user data: scaled so the highest point sits near the top of the plot
+      const vm = Math.max(...vals.map(Math.abs), 1e-9); data = vals.map(v => clamp(0.92 * v / vm, 0.03, 1));
+    } else {
+      const r = rng(77), N = 26;
+      for (let i = 0; i < N; i++) { const u = i / (N - 1);
+        const trend = 0.1 + 0.66 * Math.pow(u, 1.35) + 0.2 * Math.exp(-Math.pow((u - 0.8) / 0.07, 2)) + 0.05 * Math.sin(u * 19);
+        data.push(clamp(trend + (r() - 0.5) * 0.09 - (u > 0.9 ? (u - 0.9) * 1.2 : 0), 0.03, 1)); }
+    }
     let pk = 0; data.forEach((v, i) => { if (v > data[pk]) pk = i; });
-    return { card, num: card.querySelector(".num"), cv: card.querySelector(".cv"), call: card.querySelector(".call"), data, pk };
+    // axis ticks scale with the total (default 2.4 -> 1, 2, 3); counter decimals follow the size of the total
+    const total = +P.total || 0, step = Number((total / 2.4).toPrecision(2));
+    const ticks = [0, 1, 2, 3].map(j => j ? `${Number((step * j).toPrecision(3))}${P.unit}` : "0");
+    const dec = Math.abs(total) < 10 ? 2 : Math.abs(total) < 100 ? 1 : 0;
+    return { card, num: card.querySelector(".num"), cv: card.querySelector(".cv"), call: card.querySelector(".call"), data, pk,
+      lab: card.querySelector(".lab"), total, dec, ticks, xl: [].concat(P.xLabels || []).map(String), unit: esc(P.unit) };
   },
   frame(k, L, s) {
+    if (!s.fit) {  // long label: shrink to leave room for LIVE (the default is narrower: unchanged)
+      const w = s.lab.offsetWidth;
+      if (w > 0) { s.fit = 1; if (w > 680) s.lab.style.fontSize = (21 * 680 / w).toFixed(2) + "px"; }
+    }
     const lt = k.lt;
     const ex = iCubic(clamp((k.t - (k.t1 - 0.2)) / 0.18));
     const sp = spring(lt - 0.01, 0.74, 15);
@@ -40,9 +58,10 @@ FX.def("line-chart", {
     [0, 1, 2, 3].forEach(j => { const y = Y1 - (Y1 - Y0) * j / 3 * 1.0;
       g.strokeStyle = j ? "rgba(242,237,227,.08)" : "rgba(242,237,227,.22)"; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(X0, y); g.lineTo(X1, y); g.stroke();
-      g.fillStyle = "rgba(242,237,227,.38)"; g.textAlign = "left"; g.fillText(["0", "1M", "2M", "3M"][j], X1 + 22, y); });
+      g.fillStyle = "rgba(242,237,227,.38)"; g.textAlign = "left"; g.fillText(s.ticks[j], X1 + 22, y); });
     g.textAlign = "center"; g.textBaseline = "alphabetic";
-    ["JAN", "FEB", "MAR", "APR", "MAY", "JUN"].forEach((m, j) => { g.fillStyle = "rgba(242,237,227,.42)"; g.fillText(m, X0 + 34 + (X1 - X0 - 68) * j / 5, Y1 + 42); });
+    const nx = s.xl.length;
+    s.xl.forEach((m, j) => { g.fillStyle = "rgba(242,237,227,.42)"; g.fillText(m, nx > 1 ? X0 + 34 + (X1 - X0 - 68) * j / (nx - 1) : (X0 + X1) / 2, Y1 + 42); });
     // draw progress (in points), smooth Catmull-Rom curve clipped at the head
     const dp = ioSine(clamp((lt - 0.08) / 0.78));
     const pos = dp * (N - 1);
@@ -82,15 +101,16 @@ FX.def("line-chart", {
     // count-up total follows the line value
     // (running maximum of the drawn line, so the total never counts down)
     let mx = lerp(D[n], D[n + 1], fr); for (let i = 0; i <= n; i++) mx = Math.max(mx, D[i]);
-    const val = 2.4 * mx / Math.max(...D);
-    s.num.innerHTML = `${val.toFixed(2)}<span style="font-style:italic;margin-left:4px">M</span>`;
+    const val = s.total * mx / Math.max(...D);
+    s.num.innerHTML = `${fmt(val, s.dec)}<span style="font-style:italic;margin-left:4px">${s.unit}</span>`;
     // peak callout
     const pkp = P(s.pk), reached = pos >= s.pk;
     const tpk = 0.08 + 0.78 * Math.acos(1 - 2 * s.pk / (N - 1)) / Math.PI;   // when the ioSine draw reaches the peak
     const cs = reached ? spring(lt - tpk, 0.55, 18) : 0;
     vis(s.call, cs > 0.001, "block");
     if (cs > 0.001) {
-      s.call.style.left = (pkp[0] - 110).toFixed(1) + "px"; s.call.style.top = (pkp[1] - 78).toFixed(1) + "px";
+      // wide callouts stay on the card
+      s.call.style.left = Math.min(pkp[0] - 110, 900 - s.call.offsetWidth).toFixed(1) + "px"; s.call.style.top = (pkp[1] - 78).toFixed(1) + "px";
       s.call.style.transform = `translateY(${((1 - cs) * 16).toFixed(1)}px) scale(${(0.6 + 0.4 * cs).toFixed(4)})`;
       s.call.style.opacity = clamp(cs * 2).toFixed(3);
       g.fillStyle = "#F2EDE3"; g.beginPath(); g.arc(pkp[0], pkp[1], 6 * clamp(cs * 1.5), 0, Math.PI * 2); g.fill();

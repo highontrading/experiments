@@ -33,15 +33,33 @@ FX.def("grease-pencil", {
       </g></g></svg>`;
     const word = el("div", "abs", root);
     word.style.cssText = "left:822px;top:700px;font:400 108px Hand;color:#F2EDE3;line-height:1;white-space:nowrap;filter:url(#gp-wax) drop-shadow(0 6px 10px rgba(0,0,0,.45));transform-origin:0 50%;";
-    word.textContent = "this";
+    const wordT = String(this.params.word), noteT = String(this.params.note);
+    word.textContent = wordT;
     const note = el("div", "abs", root);
     note.style.cssText = "left:84px;top:1388px;font:400 96px Hand;color:#F2EDE3;line-height:1;white-space:nowrap;filter:url(#gp-wax) drop-shadow(0 6px 10px rgba(0,0,0,.45));";
-    note.textContent = "fit check";
+    note.textContent = noteT;
     const P = [...Array(7)].map((_, i) => root.querySelector(".s" + i));
     P.forEach(p => p.setAttribute("stroke-dasharray", "1 1"));
-    return { root, trk: root.querySelector(".trk"), word, note, P };
+    // longer texts (layout untouched for texts no wider than the defaults; measured in frame() as fonts load after setup()):
+    // the word may move left a little, then shrinks; the note's double underline and check stretch with it, shrinking past 780 px
+    const cx2 = document.createElement("canvas").getContext("2d");
+    const tw = (font, t) => { cx2.font = font; return cx2.measureText(t).width; };
+    const fitAll = () => {
+      const ww = tw("400 108px Hand", wordT), wwD = Math.max(178, tw("400 108px Hand", "this"));   // keeps clear of the right edge as it tracks the head
+      if (ww > wwD) { const sh = Math.min(50, ww - wwD), f = Math.min(1, (wwD + 50) / ww);
+        word.style.left = (822 - sh).toFixed(1) + "px"; word.style.fontSize = (108 * f).toFixed(2) + "px"; }
+      const nw = tw("400 96px Hand", noteT), nwD = tw("400 96px Hand", "fit check");
+      if (nw > nwD) { const f = Math.min(1, Math.max(780, nwD) / nw), w = nw * f;
+        note.style.fontSize = (96 * f).toFixed(2) + "px";
+        const kx = w / nwD;
+        P[4].setAttribute("transform", `translate(84 0) scale(${kx.toFixed(4)} 1) translate(-84 0)`);
+        P[5].setAttribute("transform", `translate(84 0) scale(${kx.toFixed(4)} 1) translate(-84 0)`);
+        P[6].setAttribute("transform", `translate(${(w - nwD).toFixed(1)} 0)`); }
+    };
+    return { root, trk: root.querySelector(".trk"), word, note, P, fitAll };
   },
   frame(k, L, s) {
+    s.fitAll();
     const lt = k.lt, [hx, ht] = k.head;
     // the markup tracks the head (drawn for the frame-0 position)
     const dx = hx - 538, dy = ht - 356;

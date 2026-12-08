@@ -9,7 +9,7 @@ FX.def("prompt-bar", {
   pre: 0.02, post: 0.1,
   sfx: [["pv-pop", 0.0, -19], ["pv-typing", 0.12, -21], ["pv-send", 0.58, -15, 0.2], ["pv-shimmer", 0.64, -17], ["pv-pop2", 0.84, -21, -0.2]],
   setup(L) {
-    const prompt = "Give it a cinematic grade";
+    const P = this.params, prompt = String(P.prompt), esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     // graded copy of the frame, revealed by a travelling diagonal mask
     const graded = el("div", "abs", L.IB); graded.style.cssText = "inset:0;";
     const sweep = el("div", "abs", L.IB);
@@ -31,13 +31,21 @@ FX.def("prompt-bar", {
     const reply = el("div", "abs pill", L.OV);
     reply.style.cssText += ";left:84px;top:1236px;padding:16px 26px 16px 22px;background:rgba(14,14,16,.72);box-shadow:var(--shadow-sm);white-space:nowrap;";
     reply.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 0C12 6.5 17.5 12 24 12 17.5 12 12 17.5 12 24 12 17.5 6.5 12 0 12 6.5 12 12 6.5 12 0Z" fill="#F2EDE3"/></svg>
-      <span style="font:600 30px var(--sans);color:var(--ivory)">Cinematic grade applied</span><span style="font:500 22px var(--mono);letter-spacing:.14em;color:var(--muted)">· 0.4 S</span>`;
+      <span class="rt" style="font:600 30px var(--sans);color:var(--ivory)">${esc(P.reply)}</span><span style="font:500 22px var(--mono);letter-spacing:.14em;color:var(--muted)">· 0.4 S</span>`;
     return { prompt, graded, sweep, wrap, head, box, s: box.querySelector(".s"), cr: box.querySelector(".cr"), ph: box.querySelector(".ph"),
-      ty: box.querySelector(".ty"), th: box.querySelector(".th"), snd: box.querySelector(".snd"), reply };
+      ty: box.querySelector(".ty"), th: box.querySelector(".th"), snd: box.querySelector(".snd"), reply,
+      tx: box.querySelector(".tx"), rt: reply.querySelector(".rt"), fit: 0 };
   },
   frame(k, L, s) {
     const lt = k.lt;
     const ex = k.out(0.2, iCubic);
+    if (!s.fit && s.tx.offsetWidth) {   // a long prompt / reply shrinks to fit (measured once fonts are loaded); defaults untouched
+      s.fit = 1;
+      const was = s.s.textContent; s.s.textContent = s.prompt;
+      const w = s.ty.offsetWidth, room = s.tx.offsetWidth; s.s.textContent = was;
+      if (w > room) { const sc = room / w; s.ty.style.fontSize = `${(38 * sc).toFixed(1)}px`; s.cr.style.height = `${(42 * sc).toFixed(1)}px`; s.cr.style.verticalAlign = `${(-8 * sc).toFixed(1)}px`; }
+      const rw = s.reply.offsetWidth; if (rw > 880) s.rt.style.fontSize = `${Math.max(16, 30 - (rw - 880) / (s.rt.offsetWidth / 30)).toFixed(1)}px`;
+    }
     // ---- composer entrance / exit
     const sp = spring(lt, 0.72, 15);
     fx(s.wrap, clamp(lt / 0.12) * (1 - ex), (1 - clamp(lt / 0.16)) * 10 + ex * 8,

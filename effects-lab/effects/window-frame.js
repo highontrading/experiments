@@ -8,6 +8,12 @@ FX.def("window-frame", {
   pre: 0.0, post: 0.06,
   sfx: [["pv-whoosh", 0.0, -17], ["pv-glass", 0.2, -19], ["pv-click", 0.6, -22], ["pv-whip", 0.96, -18]],
   setup(L) {
+    const title = String(this.params.title);
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    // a long file name shrinks (down to 15 px) and then ellipsizes to stay between the traffic lights and the timecode
+    const g = document.createElement("canvas").getContext("2d"); g.font = "600 22px 'Inter Display'";
+    const tw = g.measureText(title).width * 1.01, tk = tw > 260 ? Math.max(15 / 22, 260 / tw) : 1;
+    const ttl = tk < 1 ? `<span style="display:inline-block;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:${(22 * tk).toFixed(1)}px">${esc(title)}</span>` : esc(title);
     const win = el("div", "abs", L.OV);
     win.style.cssText = "left:0;top:0;transform-origin:0 0;overflow:hidden;background:#0d0d0f;";
     const bar = el("div", "abs", win);
@@ -18,7 +24,7 @@ FX.def("window-frame", {
       <span style="width:16px;height:16px;border-radius:50%;background:rgba(242,237,227,.18)"></span>
       <div style="position:absolute;left:0;right:0;top:0;height:60px;display:flex;align-items:center;justify-content:center;gap:12px;font:600 22px var(--sans);color:var(--ivory);letter-spacing:.01em">
         <svg width="18" height="20" viewBox="0 0 18 20"><rect x="1" y="1" width="16" height="18" rx="3" fill="none" stroke="rgba(242,237,227,.6)" stroke-width="1.6"/><path d="M7 7 L12 10 L7 13 Z" fill="rgba(242,237,227,.8)"/></svg>
-        take_03.mov</div>
+        ${ttl}</div>
       <div class="tc" style="margin-left:auto;font:500 20px var(--mono);letter-spacing:.08em;color:var(--muted)">00:00:00:00</div>`;
     const content = el("div", "abs", win);
     content.style.cssText = "left:0;top:60px;width:1080px;height:1920px;transform-origin:0 0;";

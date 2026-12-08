@@ -5,11 +5,19 @@ FX.def("text-inside-body", {
   desc: "The speaker turns into a typographic portrait: drifting lines of condensed and serif type fill only his silhouette, each letter a window onto his own image, while the room stays real.",
   use: "Manifesto lines, brand words or a name: any beat where the person should literally become the message.",
   needs: ["cut", "head"],
-  params: { words: "CREATE DIRECT EDIT REPEAT", accent: "vision" },
+  // words: the condensed caps lines (space-separated); italicLines / serifLines: phrases for the serif lines (joined with " · ");
+  // accent: the one ember word that crosses his chest
+  params: { words: "CREATE DIRECT EDIT REPEAT", accent: "vision", italicLines: ["be the work", "make it yours", "frame by frame"], serifLines: ["the work", "the edit", "the cut"] },
   pre: 0.0, post: 0.1,
   sfx: [["pv-shimmer", 0.02, -17], ["pv-whoosh", 0.04, -21, 0.2], ["pv-glass", 0.34, -22], ["pv-reverse", 0.96, -20]],
   setup(L) {
-    const words = ["CREATE", "DIRECT", "EDIT", "REPEAT"];
+    const P = this.params;
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const words = String(P.words).trim().split(/\s+/).map(esc);
+    const phI = P.italicLines.map(esc), phS = P.serifLines.map(esc);
+    // repeat enough copies that every line still spans the drifting width with shorter copy (14 / 9 for the defaults)
+    const avg = (a, sep) => a.reduce((t, w) => t + w.length + sep, 0) / a.length;
+    const nCond = Math.max(14, Math.ceil(91 / avg(words, 1) - 1e-6)), nI = Math.max(9, Math.ceil(141 / avg(phI, 3) - 1e-6)), nS = Math.max(9, Math.ceil(96 / avg(phS, 3) - 1e-6));
     const specs = [];   // [kind, size, y]
     let y = 300;
     for (let i = 0; y < 1940; i++) {
@@ -20,11 +28,11 @@ FX.def("text-inside-body", {
     }
     const ACC = specs.findIndex(([kd, sz, yy]) => kd === "serif-i" && yy > 780);
     const lineHTML = (kind, i, layer) => {
-      if (kind === "cond") return Array(14).fill(0).map((_, j) => words[(i + j) % 4]).join(" ");
-      const ph = kind === "serif-i" ? ["be the work", "make it yours", "frame by frame"] : ["the work", "the edit", "the cut"];
-      return Array(9).fill(0).map((_, j) => {
-        if (i === ACC && j === 3) return `<span class="acc" style="${layer ? "color:var(--ember)" : ""}">vision</span>`;
-        return ph[(i + j) % 3];
+      if (kind === "cond") return Array(nCond).fill(0).map((_, j) => words[(i + j) % words.length]).join(" ");
+      const ph = kind === "serif-i" ? phI : phS;
+      return Array(kind === "serif-i" ? nI : nS).fill(0).map((_, j) => {
+        if (i === ACC && j === 3) return `<span class="acc" style="${layer ? "color:var(--ember)" : ""}">${esc(P.accent)}</span>`;
+        return ph[(i + j) % ph.length];
       }).join(" · ");
     };
     const mkLayer = (parent, layer) => specs.map(([kind, size, yy], i) => {

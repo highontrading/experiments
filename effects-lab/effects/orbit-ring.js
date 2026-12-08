@@ -5,14 +5,16 @@ FX.def("orbit-ring", {
   desc: "A tilted ring of type spins around the speaker's head in true 3D: letters foreshorten at the sides, slip behind the head on the far side and sweep in front on the near side, with an ember satellite.",
   use: "Name drops, brand lines and 'all eyes on me' moments; the ring text can be a name, handle or slogan.",
   needs: ["cut", "head"],
-  params: { text: "VIBE FX — ORBIT RING — VOL.02 — " },
+  params: { text: "VIBE FX — ORBIT RING — VOL.02 — " },   // repeated to fill the ring (~64 glyphs); end it with " — " so the loop joins
   pre: 0.02, post: 0.1,
   sfx: [["pv-glow", 0.0, -17], ["pv-whoosh", 0.04, -18, -0.4], ["pv-shimmer", 0.3, -21, 0.3], ["pv-swipe", 0.98, -19]],
   setup(L) {
-    const base = "VIBE FX — ORBIT RING — VOL.02 — ";
-    const N = base.length * 2, str = base.repeat(2);
-    const mk = (parent) => [...str].map(ch => { const s = el("div", "abs", parent);
-      s.style.cssText = "left:0;top:0;width:40px;margin-left:-20px;margin-top:-26px;text-align:center;font:700 40px/52px var(--mono);color:var(--ivory);will-change:transform;";
+    const base = [...String(this.params.text || " ")];
+    // repeat to about 64 glyphs (default: 32 x 2); a text longer than that gets a smaller font so the glyphs still fit the ring
+    const reps = Math.max(1, Math.round(64 / base.length)), N = base.length * reps, str = [].concat(...Array(reps).fill(base));
+    const f = Math.min(1, 64 / N);
+    const mk = (parent) => str.map(ch => { const s = el("div", "abs", parent);
+      s.style.cssText = `left:0;top:0;width:${40 * f}px;margin-left:${-20 * f}px;margin-top:${-26 * f}px;text-align:center;font:700 ${40 * f}px/${52 * f}px var(--mono);color:var(--ivory);will-change:transform;`;
       s.textContent = ch; return s; });
     return { back: mk(L.IB), front: mk(L.IF), N };
   },

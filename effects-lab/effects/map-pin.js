@@ -4,10 +4,11 @@ FX.def("map-pin", {
   desc: "A dark vector city map tilts up in 3D perspective below him, streets and the river draw themselves on, an ember pin drops in with a bounce and ripple, and a glass location label rises above it.",
   use: "Locations and travel: 'we shot this in Paris', store openings, event venues, 'where I'm from'.",
   needs: [],
-  params: { place: "Maison Studio", area: "Paris · 3e", coords: "48.8625° N  2.3622° E" },
+  params: { place: "Maison Studio", area: "Paris", coords: "48.8625° N · 2.3622° E", street: "RUE DE TURENNE", river: "LA SEINE" },
   pre: 0.02, post: 0.1,
   sfx: [["pv-swipe", 0.0, -18], ["pv-shimmer", 0.06, -24], ["pv-thump", 0.36, -13], ["pv-pop2", 0.4, -18], ["pv-pop", 0.5, -20], ["pv-whoosh", 1.0, -20]],
   setup(L) {
+    const PP = this.params, esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const MW = 780, MH = 580;
     const stage = el("div", "abs", L.OV);
     stage.style.cssText = `left:0;top:0;width:1080px;height:1920px;perspective:1300px;perspective-origin:540px 900px;`;
@@ -34,8 +35,8 @@ FX.def("map-pin", {
       <path class="riv" pathLength="1" d="M-40 440 C 120 400, 240 520, 400 480 S 640 330, 840 370" stroke="#202024" stroke-width="54" fill="none" stroke-linecap="round"/>
       <path class="riv2" pathLength="1" d="M-40 440 C 120 400, 240 520, 400 480 S 640 330, 840 370" stroke="rgba(242,237,227,.12)" stroke-width="1.5" fill="none"/>
       ${paths}
-      <text x="96" y="128" fill="rgba(242,237,227,.42)" font-family="Mono" font-size="20" letter-spacing="3" transform="rotate(-21 96 128)">RUE DE TURENNE</text>
-      <text x="470" y="520" fill="rgba(242,237,227,.32)" font-family="Mono" font-size="20" letter-spacing="3" transform="rotate(-14 470 520)">LA SEINE</text>
+      <text x="96" y="128" fill="rgba(242,237,227,.42)" font-family="Mono" font-size="20" letter-spacing="3" transform="rotate(-21 96 128)">${esc(PP.street)}</text>
+      <text x="470" y="520" fill="rgba(242,237,227,.32)" font-family="Mono" font-size="20" letter-spacing="3" transform="rotate(-14 470 520)">${esc(PP.river)}</text>
     </svg>`;
     card.innerHTML = svg;
     // pin anchor on the plane; the pin itself stands upright out of the map
@@ -56,12 +57,16 @@ FX.def("map-pin", {
       <circle cx="36" cy="36" r="12" fill="#0A0A0B"/></svg>`;
     const lab = el("div", "abs", pin);
     lab.style.cssText = "border:1px solid var(--hair);box-shadow:var(--shadow);left:36px;top:-118px;transform:translateX(-50%);padding:16px 26px 16px 22px;border-radius:22px;white-space:nowrap;background:linear-gradient(180deg,#26262a,#1a1a1d);";
-    lab.innerHTML = `<div style="font:600 30px var(--sans);color:var(--ivory)">Maison Studio <span style="font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bone)">Paris</span></div>
-      <div style="margin-top:4px;font:500 20px var(--mono);letter-spacing:.12em;color:var(--muted)">48.8625° N · 2.3622° E</div>`;
+    lab.innerHTML = `<div style="font:600 30px var(--sans);color:var(--ivory)">${esc(PP.place)} <span style="font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bone)">${esc(PP.area)}</span></div>
+      <div style="margin-top:4px;font:500 20px var(--mono);letter-spacing:.12em;color:var(--muted)">${esc(PP.coords)}</div>`;
     return { stage, plane, card, st: [...card.querySelectorAll(".st")], riv: card.querySelector(".riv"), riv2: card.querySelector(".riv2"),
       shadow, rings, mark, pinW, pin, lab };
   },
   frame(k, L, s) {
+    if (!s.fit && s.lab.offsetWidth > 0) {  // long place / coords: shrink the label to stay inside the frame (default is narrower: unchanged)
+      s.fit = 1; const w = s.lab.offsetWidth - 48;
+      if (w > 812) [...s.lab.children].forEach((c, i) => { c.style.fontSize = ((i ? 20 : 30) * 812 / w).toFixed(2) + "px"; });
+    }
     const lt = k.lt, d = k.d;
     const sp = spring(lt - 0.01, 0.72, 11);
     const ex = k.out(0.22, iCubic);

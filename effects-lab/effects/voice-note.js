@@ -4,10 +4,12 @@ FX.def("voice-note", {
   desc: "A glass voice-message bubble springs up beside him; play is pressed and a live waveform lights up bar by bar behind an ember playhead while the timer runs.",
   use: "Quotes, 'she sent me this', testimonials or any line that should feel like a private voice message.",
   needs: [],
-  params: { from: "Maison", total: 14 },
+  params: { from: "Maison", total: 14, time: "09:41" },   // total: message length in seconds (the timer runs to ~86% of it)
   pre: 0.02, post: 0.1,
   sfx: [["pv-pop", 0.02, -15], ["pv-click", 0.26, -14], ["pv-glow", 0.3, -22], ["pv-swipe", 1.02, -20]],
   setup(L) {
+    const P = this.params;
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const N = 42, r = rng(4242);
     // speech-like envelope: syllable bumps
     const H = [...Array(N)].map((_, i) => {
@@ -18,7 +20,7 @@ FX.def("voice-note", {
     wrap.style.cssText = "left:90px;top:1236px;width:860px;height:0;";
     const meta = el("div", "abs", wrap);
     meta.style.cssText = "left:34px;top:194px;text-shadow:0 2px 12px rgba(0,0,0,.6);font:500 22px var(--mono);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;white-space:nowrap;";
-    meta.innerHTML = `Voice message <span style="color:var(--faint)">·</span> Maison <span style="color:var(--faint)">· 09:41</span>`;
+    meta.innerHTML = `Voice message <span style="color:var(--faint)">·</span> ${esc(P.from)} <span style="color:var(--faint)">· ${esc(P.time)}</span>`;
     const bub = el("div", "abs glass", wrap);
     bub.style.cssText += ";left:0;top:0;width:860px;height:168px;border-radius:84px 84px 84px 22px;background:rgba(16,16,18,.66);display:flex;align-items:center;padding:0 40px 0 22px;gap:30px;transform-origin:0 100%;";
     bub.innerHTML = `
@@ -38,10 +40,16 @@ FX.def("voice-note", {
     head.style.cssText = "top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 5px rgba(255,90,31,.18), 0 0 22px rgba(255,90,31,.6);";
     const ring = el("div", "abs", bub);
     ring.style.cssText = "left:22px;top:22px;width:124px;height:124px;border-radius:50%;border:2px solid var(--ivory);";
-    return { N, H, wrap, meta, bub, pb: bub.querySelector(".pb"), play: bub.querySelector(".play"), pause: bub.querySelector(".pause"),
+    // a long sender name shrinks the meta line to the bubble width (measured on the first frame, once the mono web
+    // font is loaded; the default copy is untouched)
+    const metaT = `Voice message · ${P.from} · ${P.time}`.toUpperCase();
+    const fit = () => { const g = document.createElement("canvas").getContext("2d"); g.font = '500 22px "Mono"';
+      const w = g.measureText(metaT).width + 4.4 * metaT.length; if (w > 800) meta.style.fontSize = (22 * 800 / w).toFixed(1) + "px"; };
+    return { fit, total: Math.max(0, +P.total || 0), N, H, wrap, meta, bub, pb: bub.querySelector(".pb"), play: bub.querySelector(".play"), pause: bub.querySelector(".pause"),
       wv, bars, head, ring, tm: bub.querySelector(".tm") };
   },
   frame(k, L, s) {
+    if (s.fit) { s.fit(); s.fit = null; }
     const lt = k.lt;
     const sp = spring(lt, 0.62, 15);
     const ex = k.out(0.2, iCubic);
@@ -78,7 +86,7 @@ FX.def("voice-note", {
     vis(s.head, playing);
     s.head.style.left = (pp * (ww - 7) + 3.5).toFixed(1) + "px";
     s.head.style.transform = `scale(${oBack(clamp((lt - 0.3) / 0.16)).toFixed(3)})`;
-    const secs = playing ? pp * 14 : 0;
-    txt(s.tm, `0:${String(Math.floor(secs)).padStart(2, "0")}`);
+    const secs = Math.floor(playing ? pp * s.total : 0);
+    txt(s.tm, `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`);
   },
 });

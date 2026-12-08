@@ -4,7 +4,7 @@ FX.def("giant-scale", {
   desc: "The speaker swells to giant size from the floor up on a heavy spring while the empty room stays put and falls back, the camera shudders on landing and a height ruler clocks him at 13 m.",
   use: "Big claims, 'level up' moments and openers: whenever the subject should suddenly feel larger than the room.",
   needs: ["cut", "plate", "head"],
-  params: { peak: 21 },   // metres shown on the height gauge at full size
+  params: { peak: 21 },   // metres shown on the height gauge at full size (gauge marker tops out at 30)
   pre: 0.0, post: 0.1,
   sfx: [["pv-riser", 0.0, -22], ["pv-whoosh", 0.04, -17], ["pv-thump", 0.24, -10], ["pv-tick2", 0.3, -22, -0.5], ["pv-reverse", 0.98, -20]],
   setup(L) {
@@ -27,7 +27,7 @@ FX.def("giant-scale", {
     rd.style.cssText = "left:92px;top:1430px;white-space:nowrap;";
     rd.innerHTML = `<div class="label" style="font-size:20px;color:var(--muted)">HEIGHT</div>
       <div class="v" style="font:400 88px/1 var(--serif);color:var(--ivory);letter-spacing:-.02em;margin-top:6px"></div>`;
-    return { rul, mk, rd, v: rd.querySelector(".v") };
+    return { rul, mk, rd, v: rd.querySelector(".v"), peak: +this.params.peak || 21 };
   },
   frame(k, L, s) {
     L.hud("min");                       // his head rises into the title area
@@ -53,7 +53,7 @@ FX.def("giant-scale", {
     // ruler + marker at the top of his head
     const ea = k.env(0.18, 0.2);
     fx(s.rul, ea * 0.95, 0, `translateY(${((1 - ea) * 24).toFixed(1)}px)`);
-    const peak = (L.item.params && L.item.params.peak) || 21;
+    const peak = s.peak;
     const hgt = 1.86 + (peak - 1.86) * Math.max(0, sc - 1) / 0.19;
     const my = 1380 - Math.min(hgt, 30) * 1000 / 30;
     fx(s.mk, ea, 0, `translateY(${(my + (1 - ea) * 24).toFixed(1)}px)`);

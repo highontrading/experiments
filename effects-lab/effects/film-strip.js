@@ -5,7 +5,7 @@ FX.def("film-strip", {
   desc: "The shot pulls back to become one frame of a vertical 35 mm film strip on a lightbox, with glowing perforations and edge codes; the strip advances two frames, then pushes back into full frame.",
   use: "Nostalgia, 'behind the scenes', analog or cinematic moments, and as a stylish transition between beats.",
   needs: ["plate"],
-  params: { stock: "VIBE 5219" },
+  params: { stock: "VIBE 5219" },   // film stock name in the edge code ("<stock> · SAFETY FILM")
   pre: 0.0, post: 0.08,
   sfx: [["pv-whoosh", 0.0, -17], ["record-stop", 0.02, -30], ["pv-tick", 0.3, -22], ["pv-swipe", 0.34, -18], ["pv-thump", 0.82, -19], ["pv-whip", 0.9, -18]],
   setup(L) {
@@ -27,7 +27,7 @@ FX.def("film-strip", {
       fn.style.cssText = `left:${1080 + 44}px;top:880px;font:700 44px var(--mono);letter-spacing:.1em;color:rgba(255,90,31,.85);transform:rotate(90deg);transform-origin:0 0;white-space:nowrap;`;
       const code = el("div", "abs", sl);
       code.style.cssText = `left:${-44}px;top:200px;font:500 40px var(--mono);letter-spacing:.32em;color:rgba(255,236,206,.42);transform:rotate(-90deg) translateX(-100%);transform-origin:0 0;white-space:nowrap;`;
-      code.textContent = "VIBE 5219 · SAFETY FILM";
+      code.textContent = `${this.params.stock} · SAFETY FILM`;
       // perforations (glowing holes from the lightbox)
       const perf = [];
       for (let i = 0; i < 8; i++) for (const side of [0, 1]) { const p = el("div", "abs", sl);

@@ -8,7 +8,7 @@ FX.def("extruded-3d", {
   pre: 0.02, post: 0.1,
   sfx: [["pv-whoosh", 0.0, -16], ["pv-thump", 0.2, -11], ["pv-glass", 0.24, -22], ["pv-swipe", 1.0, -19]],
   setup(L) {
-    const word = "ICON", N = 56, STEP = 1.6;
+    const word = String(this.params.word), N = 56, STEP = 1.6;
     const stage = el("div", "abs", L.OV);
     stage.style.cssText = "left:0;top:1120px;width:1080px;height:520px;perspective:1500px;perspective-origin:50% 30%;";
     const shadow = el("div", "abs", stage);
@@ -36,9 +36,15 @@ FX.def("extruded-3d", {
       "background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 46%,transparent 58%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;";
     const lab = el("div", "abs", L.OV);
     lab.style.cssText = "left:0;width:1080px;top:1568px;text-align:center;font:500 22px var(--mono);letter-spacing:.24em;color:var(--muted);white-space:nowrap;";
-    return { stage, rig, layers, spec, shadow, lab };
+    // longer words shrink to fit (factor exactly 1 when no wider than the default); measured in frame() as fonts load after setup()
+    const cx2 = document.createElement("canvas").getContext("2d");
+    const tw = (t) => { cx2.font = "400 330px Condensed"; return cx2.measureText(t).width + [...t].length * 6.6; };
+    const fitAll = () => { const w = tw(word), lim = Math.max(800, tw("ICON"));
+      if (w > lim) { const fs = (330 * lim / w).toFixed(2) + "px"; layers.forEach(d => { d.style.fontSize = fs; }); spec.style.fontSize = fs; } };
+    return { stage, rig, layers, spec, shadow, lab, fitAll };
   },
   frame(k, L, s) {
+    s.fitAll();
     const lt = k.lt;
     const sp = spring(lt - 0.02, 0.58, 11);        // swing up into place
     const turn = ioSine(clamp((lt - 0.2) / 0.85));  // slow turn while held

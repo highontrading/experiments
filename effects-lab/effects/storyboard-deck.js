@@ -5,17 +5,19 @@ FX.def("storyboard-deck", {
   desc: "Ivory storyboard cards, each a pencil-rendered frame of the shot with panel numbers and handwritten direction, are dealt across the screen like a deck while arrows and notes draw themselves on.",
   use: "Planning, process and 'how I shot this' content, or any recap that walks through beats.",
   needs: [],
-  params: { notes: ["tilt", "hand to lens", "touch glasses", "look off"] },
+  params: { notes: ["slow tilt", "hand to lens", "touch glasses", "look off →"], shots: ["WIDE · 24MM", "MED · 35MM", "CU · 85MM", "MED · 50MM"] },   // 4 cards: one note + one shot label each
   pre: 0.02, post: 0.1,
   sfx: [["paper", 0.02, -16, -0.3], ["paper", 0.11, -17, 0.3], ["paper", 0.2, -17, -0.2], ["paper", 0.29, -17, 0.2], ["pv-tick", 0.48, -22], ["pv-swipe", 0.98, -17]],
   setup(L) {
     const dim = el("div", "abs", L.OV); dim.style.cssText = "inset:0;background:radial-gradient(80% 60% at 50% 55%, rgba(10,10,11,.55), rgba(10,10,11,.88));";
+    const PR = this.params;
     const P = [
       { f: 28, x: 292, y: 706, r: -4.5, n: "01", note: "slow tilt", sh: "WIDE · 24MM", arrow: "M118 66 Q 180 14 246 60", ar2: "M226 50 L247 61 L234 80" },
       { f: 140, x: 782, y: 744, r: 3.2, n: "02", note: "hand to lens", sh: "MED · 35MM", arrow: "M170 175 Q 120 190 84 238", ar2: "M82 214 L83 240 L106 232" },
       { f: 214, x: 300, y: 1242, r: 2.4, n: "03", note: "touch glasses", sh: "CU · 85MM", circle: true },
       { f: 300, x: 776, y: 1280, r: -3.4, n: "04", note: "look off →", sh: "MED · 50MM", arrow: "M196 112 Q 250 100 318 112", ar2: "M300 98 L319 112 L300 126" },
     ];
+    P.forEach((p, i) => { p.note = String(PR.notes[i] ?? ""); p.sh = String(PR.shots[i] ?? ""); });
     const CW = 392, CH = 500, IW = 352, IH = 380;
     const cards = P.map((p, i) => {
       const c = el("div", "abs", L.OV);
@@ -40,12 +42,24 @@ FX.def("storyboard-deck", {
       const note = el("div", "abs", c); note.style.cssText = "right:14px;padding:0 8px 4px 4px;top:444px;font:400 38px/1 Hand;color:#1C1A18;white-space:nowrap;clip-path:inset(0 100% 0 0);";
       note.textContent = p.note;
       const paths = [...im.querySelectorAll("svg.ann path, svg.ann ellipse")];
-      return { c, ph, paths, note, p };
+      return { c, ph, paths, note, shot, p };
     });
+    // long notes / shot labels shrink to stay clear of the panel number (measured on the first frame, once the
+    // web fonts are loaded; the default copy is untouched)
+    const fit = () => {
+      const g = document.createElement("canvas").getContext("2d");
+      const mw = (t, f) => { g.font = f; return g.measureText(t).width; };
+      cards.forEach(C => {
+        const wn = mw(C.p.note, '400 38px "Hand"'); if (wn > 250) { const fs = 38 * 250 / wn;
+          C.note.style.fontSize = fs.toFixed(1) + "px"; C.note.style.top = (444 + (38 - fs) * 0.7).toFixed(1) + "px"; }
+        const ws = mw(C.p.sh, '500 20px "Mono"') + 2.8 * C.p.sh.length; if (ws > 250) C.shot.style.fontSize = (20 * 250 / ws).toFixed(1) + "px";
+      });
+    };
     // deal order: back cards first so later cards land on top
-    return { dim, cards };
+    return { fit, dim, cards };
   },
   frame(k, L, s) {
+    if (s.fit) { s.fit(); s.fit = null; }
     const lt = k.lt;
     const ea = k.env(0.18, 0.2);
     s.dim.style.opacity = ea.toFixed(3);

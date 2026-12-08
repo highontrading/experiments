@@ -5,10 +5,13 @@ FX.def("triptych", {
   desc: "Ink gutters slice the shot into three tall gallery panels that each reframe on their own spring (face close-up, full figure, detail), a few frames apart in time, then fuse back into one shot.",
   use: "Fashion, product or portrait beats: show the look, the face and the detail at once, like an editorial spread.",
   needs: ["head"],
-  params: { labels: "Face, Figure, Detail" },
+  params: { labels: ["Face", "Figure", "Detail"] },   // captions under the 3 panels (numbered I, II, III)
   pre: 0.0, post: 0.0,
   sfx: [["pv-whip", 0.0, -17], ["pv-click", 0.05, -19, -0.4], ["pv-click", 0.09, -19, 0.4], ["pv-pop2", 0.24, -21, -0.5], ["pv-pop3", 0.32, -21, 0.5], ["pv-thump", 0.4, -19], ["pv-reverse", 0.92, -19]],
   setup(L) {
+    const P = this.params;
+    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const labs = (Array.isArray(P.labels) ? P.labels : String(P.labels).split(",")).map(t => String(t).trim().toUpperCase());
     const panels = [0, 1, 2].map(i => {
       const p = el("div", "abs", L.OV);
       p.style.cssText = "left:0;top:0;overflow:hidden;background:#000;";
@@ -16,12 +19,20 @@ FX.def("triptych", {
       inner.style.cssText = "left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;";
       const lab = el("div", "abs label", L.OV);
       lab.style.cssText += ";white-space:nowrap;font-size:20px;letter-spacing:.24em;";
-      lab.innerHTML = [`I · FACE`, `<span class="dot" style="margin-right:10px;vertical-align:2px;width:8px;height:8px"></span>II · FIGURE`, `III · DETAIL`][i];
+      lab.innerHTML = [`I · ${esc(labs[0] ?? "")}`, `<span class="dot" style="margin-right:10px;vertical-align:2px;width:8px;height:8px"></span>II · ${esc(labs[1] ?? "")}`, `III · ${esc(labs[2] ?? "")}`][i];
       return { p, inner, lab };
     });
-    return { panels };
+    // long captions shrink to the panel width (~300 px; measured on the first frame, once the mono web font is loaded)
+    const fit = () => {
+      const g = document.createElement("canvas").getContext("2d"); g.font = '500 20px "Mono"';
+      panels.forEach(({ lab }, i) => { const t = ["I · ", "II · ", "III · "][i] + (labs[i] ?? "");
+        const w = g.measureText(t).width + 4.8 * t.length + (i === 1 ? 18 : 0);
+        if (w > 300) lab.style.fontSize = (20 * 300 / w).toFixed(1) + "px"; });
+    };
+    return { fit, panels };
   },
   frame(k, L, s) {
+    if (s.fit) { s.fit(); s.fit = null; }
     const lt = k.lt, d = k.d;
     L.video({ hide: true });
     // geometry: gutters and margins open fast, close at the end

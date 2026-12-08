@@ -8,14 +8,15 @@ FX.def("glass-text", {
   pre: 0.02, post: 0.1,
   sfx: [["pv-glass", 0.03, -14], ["pv-shimmer", 0.4, -19], ["pv-swipe", 1.0, -22]],
   setup(L) {
-    const word = "Glass";
+    const word = String(this.params.word);
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("width", 1080); svg.setAttribute("height", 1920);
     svg.style.cssText = "position:absolute;left:0;top:0;overflow:visible";
     const font = `font-family="DMSerif" font-size="350"`;
     const L_ = [...word];
-    const tx = (cls, extra = "") => L_.map((c, i) => `<text class="${cls}" data-i="${i}" ${font} ${extra}>${c}</text>`).join("");
+    const tx = (cls, extra = "") => L_.map((c, i) => `<text class="${cls}" data-i="${i}" ${font} ${extra}${c === " " ? ' xml:space="preserve"' : ""}>${esc(c)}</text>`).join("");
     svg.innerHTML = `
       <defs>
         <clipPath id="gt-reveal"><rect x="0" y="0" width="1080" height="1116"/></clipPath>
@@ -58,6 +59,11 @@ FX.def("glass-text", {
       const c = document.createElement("canvas").getContext("2d"); c.font = "350px DMSerif";
       s.adv = [...s.word].map(ch => c.measureText(ch).width);
       s.total = c.measureText(s.word).width;
+      // longer words shrink to fit (factor exactly 1 when no wider than the default)
+      const lim = Math.max(980, c.measureText("Glass").width);
+      if (s.total > lim) { const f = lim / s.total;
+        s.adv = s.adv.map(a => a * f); s.total = lim;
+        s.sets.forEach(set => set.forEach(e => e.setAttribute("font-size", (350 * f).toFixed(2)))); }
     }
     const base = 1090, x0 = 540 - s.total / 2;
     let x = x0;

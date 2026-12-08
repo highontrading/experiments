@@ -4,12 +4,13 @@ FX.def("strobe-clones", {
   desc: "The speaker glides across the room under a stroboscope: every flash freezes a sharp, time-offset copy that lingers and fades like a long-exposure strobe photograph, then the trail is reeled back in.",
   use: "Movement, speed and 'step by step' beats, or any moment that should feel kinetic and photographic.",
   needs: ["cut", "plate"],
-  params: { hz: 10, travel: 280 },
+  params: { hz: 10, travel: 280 },   // hz: flashes per second (2..30); travel: how far he glides in px (-400..400, negative = left)
   pre: 0.02, post: 0.1,
   sfx: [["pv-whoosh", 0.04, -18, 0.2], ["pv-tick", 0.05, -18, -0.1], ["pv-tick2", 0.15, -19, 0], ["pv-tick", 0.25, -20, 0.1], ["pv-tick2", 0.35, -20, 0.2], ["pv-tick", 0.45, -21, 0.3], ["pv-tick2", 0.55, -22, 0.4],
     ["pv-reverse", 0.74, -18, 0.1], ["pv-thump", 1.1, -18]],
   setup(L) {
-    const N = 12;
+    const hz = clamp(+this.params.hz || 10, 2, 30), TR = clamp(+this.params.travel || 0, -400, 400) || 1;
+    const N = Math.max(12, Math.ceil(0.71 * hz) + 2);   // enough copies for every flash
     const clones = [...Array(N)].map(() => el("div", "person", L.IB));
     // exposure ruler on the floor: one tick per flash
     const rul = el("div", "abs", L.OV);
@@ -20,11 +21,11 @@ FX.def("strobe-clones", {
       t.style.cssText = "top:4px;width:2px;height:32px;margin-left:-1px;background:var(--ivory);border-radius:1px"; return t; });
     const lab = el("div", "abs", L.OV);
     lab.style.cssText = "left:120px;top:1446px;font:500 22px var(--mono);letter-spacing:.18em;color:var(--ivory);white-space:nowrap;display:flex;align-items:center;gap:14px";
-    lab.innerHTML = `<span class="sd" style="width:10px;height:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 16px var(--ember)"></span><span>STROBE</span><span style="color:var(--muted)">10 HZ · ×<b class="n" style="font-weight:500;color:var(--ivory)">00</b></span>`;
-    return { clones, ticks, rul, lab, sd: lab.querySelector(".sd"), n: lab.querySelector(".n") };
+    lab.innerHTML = `<span class="sd" style="width:10px;height:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 16px var(--ember)"></span><span>STROBE</span><span style="color:var(--muted)">${+hz.toFixed(1)} HZ · ×<b class="n" style="font-weight:500;color:var(--ivory)">00</b></span>`;
+    return { hz, TR, clones, ticks, rul, lab, sd: lab.querySelector(".sd"), n: lab.querySelector(".n") };
   },
   frame(k, L, s) {
-    const TR = 280, DT = 1 / 10, LIFE = 0.55;
+    const TR = s.TR, DT = 1 / s.hz, LIFE = 0.55;
     // his path: glide out (accelerate / decelerate so the strobe spacing shows it), then reel back home
     const gout = (lt) => ioCubic(clamp((lt - 0.05) / 0.62));
     const back = ioCubic(clamp((k.lt - 0.76) / 0.38));

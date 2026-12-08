@@ -5,10 +5,11 @@ FX.def("progress-ring", {
   desc: "A glass dial rises over the floor and an ivory arc with a glowing ember head sweeps round to 87%, lighting the tick marks it passes while a serif counter runs in the centre, then breathes out a soft pulse.",
   use: "Percentages, completion, retention or progress beats: any single figure that reads best as 'how full'.",
   needs: [],
-  params: { value: 87, label: "RETENTION" },
+  params: { value: 87, label: "RETENTION", sub: "0:42 AVG" },   // value: 0-100
   pre: 0.02, post: 0.1,
   sfx: [["pv-glass", 0.0, -17], ["pv-riser", 0.1, -24], ["pv-tick", 0.3, -24], ["pv-tick2", 0.5, -24], ["pv-chime", 0.78, -17], ["pv-reverse", 1.0, -23]],
   setup(L) {
+    const P = this.params, esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const R = 158, C = 2 * Math.PI * R, NT = 60;
     const root = el("div", "abs", L.OV);
     root.style.cssText = "left:330px;top:1168px;width:420px;height:420px;";
@@ -34,14 +35,18 @@ FX.def("progress-ring", {
     </svg>`;
     const mid = el("div", "abs", root);
     mid.style.cssText = "left:0;top:0;width:420px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;";
-    mid.innerHTML = `<div class="label" style="font-size:20px;letter-spacing:.24em;margin-bottom:6px">RETENTION</div>
+    mid.innerHTML = `<div class="label" style="font-size:20px;letter-spacing:.24em;margin-bottom:6px;white-space:nowrap">${esc(P.label)}</div>
       <div style="display:flex;align-items:flex-start;font-family:var(--serif);color:var(--ivory);line-height:1"><span class="n" style="font-size:132px;letter-spacing:-.02em">0</span><span style="font-size:58px;font-style:italic;margin:16px 0 0 4px;color:var(--bone)">%</span></div>
-      <div class="sub label" style="font-size:20px;letter-spacing:.2em;margin-top:10px;color:var(--faint)">0:42 AVG</div>`;
+      <div class="sub label" style="font-size:20px;letter-spacing:.2em;margin-top:10px;color:var(--faint);white-space:nowrap">${esc(P.sub)}</div>`;
     return { R, C, NT, root, disc, arc: svg.querySelector(".arc"), hd: svg.querySelector(".hd"), hg: svg.querySelector(".hg"), pl: svg.querySelector(".pl"),
-      ticks: [...svg.querySelectorAll(".tk line")], n: mid.querySelector(".n"), mid };
+      ticks: [...svg.querySelectorAll(".tk line")], n: mid.querySelector(".n"), mid,
+      V: clamp(+P.value || 0, 0, 100), labs: [...mid.querySelectorAll(".label")], fit: 0 };
   },
   frame(k, L, s) {
-    const lt = k.lt, V = 87;
+    const lt = k.lt, V = s.V;
+    if (!s.fit && s.mid.offsetWidth) {   // long label / sub line shrink to fit inside the dial (once fonts are loaded); defaults untouched
+      s.fit = 1; s.labs.forEach(e => { const w = e.offsetWidth; if (w > 240) e.style.fontSize = `${(20 * 240 / w).toFixed(1)}px`; });
+    }
     const ex = k.out(0.2, iCubic);
     const sp = spring(lt, 0.7, 14);
     fx(s.root, clamp(lt / 0.12) * (1 - ex), (1 - clamp(lt / 0.15)) * 10 + ex * 10,

@@ -4,11 +4,12 @@ FX.def("rating-stars", {
   desc: "A dark-glass review card rises; five hairline stars sweep-fill with ivory one after another, each landing with a spring pop and a tiny spark, while a large serif score counts up to 4.9 and the last star stops just short of full.",
   use: "Reviews, verdicts and 'would I recommend it?' moments for products, places or anything being rated.",
   needs: [],
-  params: { score: 4.8, reviews: "2,481", product: "THE TEE — OFF-WHITE" },
+  params: { score: 4.8, reviews: "2,481", product: "THE TEE — OFF-WHITE" },   // score: 0-5 (one decimal shown)
   pre: 0.02, post: 0.1,
   sfx: [["pv-pop2", 0.02, -17], ["pv-pop3", 0.3, -20, -0.4], ["pv-pop3", 0.39, -20, -0.2], ["pv-pop3", 0.48, -20, 0], ["pv-pop3", 0.57, -20, 0.2], ["pv-pop3", 0.66, -21, 0.4], ["pv-chime", 0.74, -16], ["pv-whoosh", 1.02, -22]],
   setup(L) {
-    const P = { score: 4.8, reviews: "2,481", product: "THE TEE — OFF-WHITE" };
+    const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const P = { score: clamp(+this.params.score || 0, 0, 5), reviews: esc(this.params.reviews), product: esc(this.params.product) };
     const card = el("div", "abs glass", L.OV);
     card.style.cssText += ";left:110px;top:1130px;width:840px;height:420px;background:rgba(12,12,14,.68);";
     const starD = "M50 6 C52.6 6 54 7.6 55.2 10.2 L66 32.8 L90.6 36.2 C96.2 37 98 42.6 94 46.6 L76.2 64 L80.4 88.6 C81.4 94.2 76.6 97.6 71.6 95 L50 83.4 L28.4 95 C23.4 97.6 18.6 94.2 19.6 88.6 L23.8 64 L6 46.6 C2 42.6 3.8 37 9.4 36.2 L34 32.8 L44.8 10.2 C46 7.6 47.4 6 50 6 Z";
@@ -25,17 +26,22 @@ FX.def("rating-stars", {
     });
     const top = el("div", "abs", card);
     top.style.cssText = "left:48px;right:48px;top:36px;display:flex;justify-content:space-between;font:500 21px var(--mono);letter-spacing:.2em;color:var(--muted)";
-    top.innerHTML = `<span>RATING</span><span>${P.product}</span>`;
+    top.innerHTML = `<span>RATING</span><span class="pd" style="white-space:nowrap">${P.product}</span>`;
     const bot = el("div", "abs", card);
     bot.style.cssText = "left:48px;right:48px;top:262px;display:flex;align-items:baseline;gap:14px;";
     bot.innerHTML = `<span class="sc serif" style="font-size:112px;line-height:1;color:var(--ivory);font-variant-numeric:tabular-nums">0.0</span>
       <span class="serif" style="font-size:52px;color:var(--faint)"><i>/ 5</i></span><span style="flex:1"></span>
       <span style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="rv" style="font:600 30px var(--sans);color:var(--ivory)">${P.reviews} reviews</span>
       <span class="vf" style="display:flex;align-items:center;gap:10px;font:500 20px var(--mono);letter-spacing:.18em;color:var(--muted)"><span class="dot"></span>VERIFIED BUYERS</span></span>`;
-    return { card, stars, sc: bot.querySelector(".sc"), vf: bot.querySelector(".vf"), P };
+    return { card, stars, sc: bot.querySelector(".sc"), vf: bot.querySelector(".vf"), P, pd: top.querySelector(".pd"), rv: bot.querySelector(".rv"), fit: 0 };
   },
   frame(k, L, s) {
     const lt = k.lt, P = s.P;
+    if (!s.fit && s.card.offsetWidth) {   // a long product name / review line shrinks to fit (once fonts are loaded); defaults untouched
+      s.fit = 1;
+      const w = s.pd.offsetWidth; if (w > 560) s.pd.style.fontSize = `${(21 * 560 / w).toFixed(1)}px`;
+      s.rv.style.whiteSpace = "nowrap"; const rw = s.rv.offsetWidth; if (rw > 380) s.rv.style.fontSize = `${(30 * 380 / rw).toFixed(1)}px`;
+    }
     const sp = spring(lt - 0.02, 0.7, 14), ex = k.out(0.2, iCubic);
     fx(s.card, Math.min(clamp(sp * 2), 1 - ex), ex * 10, `translateY(${((1 - sp) * 220 + ex * 120).toFixed(1)}px) scale(${(0.95 + 0.05 * sp).toFixed(4)})`);
     // stars fill in sequence, the last one partially (4.9)

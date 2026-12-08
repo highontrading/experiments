@@ -5,11 +5,16 @@ FX.def("number-slam", {
   desc: "A huge serif 1,000,000 slams in from the lens with a camera jolt while each digit rolls like an odometer with vertical motion blur, locking left to right under a mono caption and an ember rule.",
   use: "Milestones, views, revenue or any big figure the viewer must feel: the moment the number is the story.",
   needs: [],
-  params: { value: "1,000,000", caption: "VIEWS · FIRST 24 HOURS" },
+  // value: digits roll on the odometer, any other characters ($ , . % K + …) stand still; caption: the part before the first "·" is bright
+  params: { value: "1,000,000", caption: "VIEWS · FIRST 24 HOURS", sub: "+212% WEEK ON WEEK" },
   pre: 0.02, post: 0.1,
   sfx: [["pv-whip", 0.0, -17], ["pv-thump", 0.1, -10], ["pv-tick", 0.3, -21, -0.3], ["pv-tick2", 0.39, -21, 0], ["pv-tick", 0.48, -21, 0.3], ["pv-chime", 0.56, -21]],
   setup(L) {
-    const value = "1,000,000", FS = 214, LH = 1.12;
+    const P = this.params, esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const value = [...String(P.value)], LH = 1.12;
+    // shrink the figure when it would be wider than 1000px (the default is 877px wide: unchanged)
+    const em = value.reduce((a, c) => a + (c === "1" ? 0.44 : /[0-9]/.test(c) ? 0.53 : c === "," || c === "." ? 0.24 : 0.55), 0);
+    const FS = em * 214 > 1000 ? 1000 / em : 214;
     const root = el("div", "abs", L.OV);
     root.style.cssText = "left:0;top:1176px;width:1080px;height:470px;";
     // soft dark bed so the figure reads over the legs and floor
@@ -17,7 +22,9 @@ FX.def("number-slam", {
     bed.style.cssText = "left:-100px;top:-40px;width:1280px;height:520px;background:radial-gradient(50% 50% at 50% 52%, rgba(6,6,8,.72), rgba(6,6,8,0));";
     const cap = el("div", "abs label", root);
     cap.style.cssText += ";left:0;width:1080px;top:0;text-align:center;color:var(--ivory);white-space:nowrap;";
-    cap.innerHTML = `<span class="dot" style="margin-right:16px;vertical-align:2px"></span>VIEWS&nbsp;&nbsp;<span style="color:var(--muted)">· FIRST 24 HOURS</span>`;
+    const cs = String(P.caption), ci0 = cs.indexOf("·");
+    cap.innerHTML = `<span class="dot" style="margin-right:16px;vertical-align:2px"></span>` + (ci0 < 0 ? esc(cs.trim())
+      : `${esc(cs.slice(0, ci0).trim())}&nbsp;&nbsp;<span style="color:var(--muted)">· ${esc(cs.slice(ci0 + 1).trim())}</span>`);
     const num = el("div", "abs", root);
     num.style.cssText = `left:0;width:1080px;top:44px;display:flex;justify-content:center;align-items:flex-start;font-family:var(--serif);font-size:${FS}px;line-height:${LH};color:var(--ivory);letter-spacing:0;transform-origin:540px 120px;`;
     // svg vertical-motion-blur filters, one per column
@@ -27,7 +34,8 @@ FX.def("number-slam", {
     const cols = [];
     let ci = 0;
     for (const c of value) {
-      if (c === ",") { const cm = el("div", "", num, ","); cm.style.cssText = `width:${0.24 * FS}px;text-align:center;`; continue; }
+      if (c === "," || c === ".") { const cm = el("div", "", num); cm.textContent = c; cm.style.cssText = `width:${0.24 * FS}px;text-align:center;`; continue; }
+      if (!/[0-9]/.test(c)) { const cm = el("div", "", num); cm.textContent = c; cm.style.cssText = "white-space:pre;"; continue; }   // static symbol
       const fid = `nsblur${ci}`;
       const f = document.createElementNS(svgNS, "filter"); f.setAttribute("id", fid); f.setAttribute("x", "-10%"); f.setAttribute("y", "-50%"); f.setAttribute("width", "120%"); f.setAttribute("height", "200%");
       const g = document.createElementNS(svgNS, "feGaussianBlur"); g.setAttribute("stdDeviation", "0 0"); f.appendChild(g); defs.appendChild(f);
@@ -44,10 +52,15 @@ FX.def("number-slam", {
     rule.style.cssText = "left:240px;width:600px;top:318px;height:3px;border-radius:2px;background:var(--ember);transform-origin:50% 50%;box-shadow:0 0 18px rgba(255,90,31,.45);";
     const sub = el("div", "abs label", root);
     sub.style.cssText += ";left:0;width:1080px;top:346px;text-align:center;font-size:21px;white-space:nowrap;";
-    sub.textContent = "+212% WEEK ON WEEK";
+    sub.textContent = P.sub;
     return { root, bed, cap, num, cols, rule, sub, LH: LH * FS };
   },
   frame(k, L, s) {
+    if (!s.fit) {  // long caption / sub line: shrink to the frame width (defaults are far narrower: unchanged)
+      s.fit = 1;
+      [[s.cap, 22], [s.sub, 21]].forEach(([e, fs]) => { const r = document.createRange(); r.selectNodeContents(e);
+        const w = r.getBoundingClientRect().width; if (w > 980) e.style.fontSize = (fs * 980 / w).toFixed(2) + "px"; });
+    }
     const lt = k.lt;
     const ex = k.out(0.18, iCubic);
     // slam: from the lens to the plane in ~0.11 s

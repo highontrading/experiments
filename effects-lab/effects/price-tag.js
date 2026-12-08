@@ -24,10 +24,10 @@ FX.def("price-tag", {
       <div class="face" style="position:absolute;left:0;top:0;width:${W0}px;height:${H0}px;clip-path:${clip};
         background:linear-gradient(160deg,#FBF7EF 0%,#F2EDE3 45%,#E3DCCF 100%);color:#0A0A0B;">
         <div class="lit" style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.0) 30%,rgba(255,255,255,.45) 48%,rgba(255,255,255,0) 62%);"></div>
-        <div style="position:absolute;left:0;right:0;top:58px;text-align:center;font:700 20px var(--mono);letter-spacing:.42em;padding-left:.42em"><span class="fb" style="white-space:nowrap">${esc(P.brand)}</span></div>
+        <div style="position:absolute;left:0;right:0;top:58px;text-align:center;font:700 20px var(--mono);letter-spacing:.42em;padding-left:.42em" class="fb">${esc(P.brand)}</div>
         <div style="position:absolute;left:28px;right:28px;top:94px;height:1px;background:rgba(10,10,11,.22)"></div>
-        <div style="position:absolute;left:0;right:0;top:108px;text-align:center;font:italic 400 34px var(--serif);color:#2a2826"><span class="fi" style="white-space:nowrap">${esc(P.item)}</span></div>
-        <div style="position:absolute;left:0;right:0;top:150px;text-align:center;font:500 20px var(--mono);letter-spacing:.14em;color:rgba(10,10,11,.5)"><span class="fd" style="white-space:nowrap">${esc(P.detail)}</span></div>
+        <div style="position:absolute;left:0;right:0;top:108px;text-align:center;font:italic 400 34px var(--serif);color:#2a2826" class="fi">${esc(P.item)}</div>
+        <div style="position:absolute;left:0;right:0;top:150px;text-align:center;font:500 20px var(--mono);letter-spacing:.14em;color:rgba(10,10,11,.5)" class="fd">${esc(P.detail)}</div>
         <div class="pr" style="position:absolute;left:0;right:0;top:192px;height:96px;display:flex;justify-content:center;align-items:flex-start;font:400 92px/96px var(--serif);letter-spacing:-.01em">
           <span class="cu" style="font-size:52px;line-height:70px;margin-right:6px">${esc(P.currency)}</span><div class="od" style="position:relative;display:flex;height:96px;overflow:hidden;clip-path:inset(0);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)"></div></div>
         <div style="position:absolute;left:28px;right:28px;top:304px;display:flex;justify-content:space-between;align-items:center;font:500 20px var(--mono);letter-spacing:.12em;color:rgba(10,10,11,.55)">
@@ -45,15 +45,17 @@ FX.def("price-tag", {
       if (dg === null) { const s = el("div", "", col); s.textContent = chars[i]; s.style.cssText = "height:96px;line-height:96px;text-align:center;white-space:pre"; return col; }
       for (let n = 0; n <= 19; n++) { const s = el("div", "", col, String(n % 10)); s.style.cssText = "height:96px;line-height:96px;text-align:center;width:.56em"; } return col; });
     return { rig, knot, cord, tag, face: tag.querySelector(".face"), sh: tag.querySelector(".sh"), lit: tag.querySelector(".lit"), cols, digits,
-      od, pr: tag.querySelector(".pr"), cu: tag.querySelector(".cu"), fits: [[".fb", 20], [".fi", 34], [".fd", 20]].map(([c, px]) => [tag.querySelector(c), px]), fit: 0 };
+      od, pr: tag.querySelector(".pr"), cu: tag.querySelector(".cu"), stg: digits.length > 3 ? 0.14 / (digits.length - 1) : 0.07, fits: [[".fb", 20], [".fi", 34], [".fd", 20]].map(([c, px]) => [tag.querySelector(c), px]), fit: 0 };
   },
   frame(k, L, s) {
     const lt = k.lt, d = k.d;
     if (!s.fit && s.od.offsetWidth) {   // long text / long prices shrink to fit the tag (measured once fonts are loaded); defaults untouched
       s.fit = 1;
-      s.fits.forEach(([e, px]) => { const w = e.offsetWidth; if (w > 216) e.style.fontSize = `${(px * 216 / w).toFixed(1)}px`; });
-      const pw = s.cu.offsetWidth + 6 + s.od.offsetWidth;
-      if (pw > 224) { s.pr.style.transformOrigin = "50% 0"; s.pr.style.transform = `scale(${(224 / pw).toFixed(4)})`; }
+      const meas = (e) => { const cs = getComputedStyle(e), m = el("span", "", e); m.textContent = e.textContent;
+        m.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${cs.font};letter-spacing:${cs.letterSpacing}`; const w = m.offsetWidth; m.remove(); return w; };
+      s.fits.forEach(([e, px]) => { const w = meas(e); if (w > 230) e.style.fontSize = `${(px * 230 / w).toFixed(1)}px`; });
+      const pw = s.cu.offsetWidth + 6 + s.od.scrollWidth;
+      if (pw > 224) { const sc = 224 / pw; s.od.style.flex = "none"; s.pr.style.transformOrigin = "50% 0"; s.pr.style.transform = `scale(${sc.toFixed(4)})`; }
     }
     const [cx] = k.head;
     const ax = cx + 128, ay = 1208;            // attach point on the shirt hem
@@ -85,7 +87,7 @@ FX.def("price-tag", {
     // odometer: digits roll from 0 to the price, staggered, landing with a soft overshoot
     s.cols.forEach((col, i) => {
       if (s.digits[i] === null) return;
-      const p = clamp((lt - 0.2 - i * 0.07) / 0.32);
+      const p = clamp((lt - 0.2 - i * s.stg) / 0.32);
       const e = oBack(p, 1.2);
       const target = 10 + s.digits[i];
       col.style.transform = `translateY(${(-e * target * 96).toFixed(1)}px)`;
