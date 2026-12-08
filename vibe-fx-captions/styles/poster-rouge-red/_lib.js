@@ -161,10 +161,10 @@
   // the person's soft shadow falling onto the layer g (only where g has pixels)
   P.personShadow = (g, S, dx = 26, dy = 18, blur = 22, a = 0.5) => {
     const m = S.matte; if (!m) return;
-    const T = U.layer("prr-pshadow");
-    T.c.filter = `blur(${blur}px)`; T.c.drawImage(m, dx, dy); T.c.filter = "none";
-    T.c.globalCompositeOperation = "source-in"; T.c.fillStyle = "#000"; T.c.fillRect(0, 0, S.W, S.H);
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-atop"; g.globalAlpha = a; g.drawImage(T.cv, 0, 0); g.restore();
+    const T = U.layer("prr-pshadow", 540, 960);
+    T.c.filter = `blur(${blur / 2}px)`; T.c.drawImage(m, dx / 2, dy / 2, 540, 960); T.c.filter = "none";
+    T.c.globalCompositeOperation = "source-in"; T.c.fillStyle = "#000"; T.c.fillRect(0, 0, 540, 960);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-atop"; g.globalAlpha = a; g.drawImage(T.cv, 0, 0, S.W, S.H); g.restore();
   };
   // composite a layer, then the person on top (text behind him)
   P.behind = (c, S, L, alpha = 1, personFilter = null) => {
@@ -334,33 +334,104 @@
   // 12 fps "boil" for hand-drawn things
   P.boil = (S, fps = 10) => Math.floor(S.t * fps);
 
-  // outline ring around the person (matte dilated) in a colour; returns layer canvas
+  // half-resolution copy of the matte (540x960) for cheap silhouette work
+  P.halfMatte = S => { const H = U.layer("prr-hm", 540, 960); if (S.matte) H.c.drawImage(S.matte, 0, 0, 540, 960); return H.cv; };
+  // outline ring around the person (matte dilated) in a colour; returns a 540x960 canvas (draw it at S.W x S.H)
   P.ring = (S, color, wpx = 10, seed = 0, jit = 0) => {
-    const m = S.matte; const L = U.layer("prr-ring");
-    if (!m) return L.cv;
-    const n = 12;
+    const L = U.layer("prr-ring-" + color, 540, 960);
+    if (!S.matte) return L.cv;
+    const hm = P.halfMatte(S), n = 12;
     for (let i = 0; i < n; i++) {
       const a = i / n * Math.PI * 2, j = jit ? (1 + U.noise1(seed + i * 1.7) * jit) : 1;
-      L.c.drawImage(m, Math.cos(a) * wpx * j, Math.sin(a) * wpx * j);
+      L.c.drawImage(hm, Math.cos(a) * wpx * j / 2, Math.sin(a) * wpx * j / 2);
     }
-    L.c.globalCompositeOperation = "source-in"; L.c.fillStyle = color; L.c.fillRect(0, 0, S.W, S.H);
-    L.c.globalCompositeOperation = "destination-out"; L.c.drawImage(m, 0, 0);
+    L.c.globalCompositeOperation = "source-in"; L.c.fillStyle = color; L.c.fillRect(0, 0, 540, 960);
+    L.c.globalCompositeOperation = "destination-out"; L.c.drawImage(hm, 0, 0);
     return L.cv;
   };
-
-  // matte grown by r px (ragged when jit > 0) into layer key; returns the layer
+  // matte grown by r px (ragged when jit > 0), at half resolution (540x960 layer; draw it at S.W x S.H)
   P.dilate = (S, r, key = "prr-dil", jit = 0, seed = 1, n = 16) => {
-    const L = U.layer(key), m = S.matte;
-    if (!m) return L;
+    const L = U.layer(key, 540, 960);
+    if (!S.matte) return L;
+    const hm = P.halfMatte(S);
     for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2, rr = r * (1 + (jit ? (U.hash(seed * 7 + i * 1.91) - 0.5) * 2 * jit : 0));
-      L.c.drawImage(m, Math.cos(a) * rr, Math.sin(a) * rr);
+      const a = i / n * Math.PI * 2, rr = r * (1 + (jit ? (U.hash(seed * 7 + i * 1.91) - 0.5) * 2 * jit : 0)) / 2;
+      L.c.drawImage(hm, Math.cos(a) * rr, Math.sin(a) * rr);
     }
-    L.c.drawImage(m, 0, 0);
+    L.c.drawImage(hm, 0, 0);
     return L;
   };
   // fill a solid colour into the existing alpha of layer L
   P.fillAlpha = (L, color) => { L.c.save(); L.c.setTransform(1, 0, 0, 1, 0, 0); L.c.globalCompositeOperation = "source-in"; L.c.fillStyle = color; L.c.fillRect(0, 0, L.cv.width, L.cv.height); L.c.restore(); };
+
+  // ------------------------------------------------------------ tape alphabet
+  // strokes on a 2 x 4 grid (x 0..2, y 0..4 from the top); each stroke = one strip of tape
+  const O = [[0, 0, 2, 0], [2, 0, 2, 4], [2, 4, 0, 4], [0, 4, 0, 0]];
+  P.TAPE = {
+    A: [[0, 4, 0, 0], [0, 0, 2, 0], [2, 0, 2, 4], [0, 2, 2, 2]], B: [[0, 0, 0, 4], [0, 0, 1.6, 0], [1.6, 0, 1.6, 2], [0, 2, 2, 2], [2, 2, 2, 4], [2, 4, 0, 4]],
+    C: [[2, 0, 0, 0], [0, 0, 0, 4], [0, 4, 2, 4]], D: [[0, 0, 0, 4], [0, 0, 1.3, 0], [1.3, 0, 2, 0.9], [2, 0.9, 2, 3.1], [2, 3.1, 1.3, 4], [1.3, 4, 0, 4]],
+    E: [[2, 0, 0, 0], [0, 0, 0, 4], [0, 4, 2, 4], [0, 2, 1.5, 2]], F: [[0, 4, 0, 0], [0, 0, 2, 0], [0, 2, 1.5, 2]],
+    G: [[2, 0, 0, 0], [0, 0, 0, 4], [0, 4, 2, 4], [2, 4, 2, 2], [2, 2, 1, 2]], H: [[0, 0, 0, 4], [2, 0, 2, 4], [0, 2, 2, 2]],
+    I: [[1, 0, 1, 4], [0.3, 0, 1.7, 0], [0.3, 4, 1.7, 4]], J: [[2, 0, 2, 4], [2, 4, 0, 4], [0, 4, 0, 2.8]], K: [[0, 0, 0, 4], [0, 2.2, 2, 0], [0.7, 1.5, 2, 4]],
+    L: [[0, 0, 0, 4], [0, 4, 2, 4]], M: [[0, 4, 0, 0], [0, 0, 1, 2.2], [1, 2.2, 2, 0], [2, 0, 2, 4]], N: [[0, 4, 0, 0], [0, 0, 2, 4], [2, 4, 2, 0]],
+    O, P: [[0, 4, 0, 0], [0, 0, 2, 0], [2, 0, 2, 2], [2, 2, 0, 2]], Q: [...O, [1.1, 2.9, 2.3, 4.4]], R: [[0, 4, 0, 0], [0, 0, 2, 0], [2, 0, 2, 2], [2, 2, 0, 2], [0.8, 2, 2, 4]],
+    S: [[2, 0, 0, 0], [0, 0, 0, 2], [0, 2, 2, 2], [2, 2, 2, 4], [2, 4, 0, 4]], T: [[0, 0, 2, 0], [1, 0, 1, 4]], U: [[0, 0, 0, 4], [0, 4, 2, 4], [2, 4, 2, 0]],
+    V: [[0, 0, 1, 4], [1, 4, 2, 0]], W: [[0, 0, 0.4, 4], [0.4, 4, 1, 1.8], [1, 1.8, 1.6, 4], [1.6, 4, 2, 0]], X: [[0, 0, 2, 4], [2, 0, 0, 4]],
+    Y: [[0, 0, 1, 2], [2, 0, 1, 2], [1, 2, 1, 4]], Z: [[0, 0, 2, 0], [2, 0, 0, 4], [0, 4, 2, 4]],
+    0: [...O, [2, 0, 0, 4]], 1: [[1, 0, 1, 4], [0.3, 0.8, 1, 0]], 2: [[0, 0, 2, 0], [2, 0, 2, 2], [2, 2, 0, 2], [0, 2, 0, 4], [0, 4, 2, 4]],
+    3: [[0, 0, 2, 0], [2, 0, 2, 4], [0, 4, 2, 4], [0.6, 2, 2, 2]], 4: [[0, 0, 0, 2], [0, 2, 2, 2], [2, 0, 2, 4]], 5: [[2, 0, 0, 0], [0, 0, 0, 2], [0, 2, 2, 2], [2, 2, 2, 4], [2, 4, 0, 4]],
+    6: [[2, 0, 0, 0], [0, 0, 0, 4], [0, 4, 2, 4], [2, 4, 2, 2], [2, 2, 0, 2]], 7: [[0, 0, 2, 0], [2, 0, 0.8, 4]], 8: [...O, [0, 2, 2, 2]], 9: [[2, 2, 0, 2], [0, 2, 0, 0], [0, 0, 2, 0], [2, 0, 2, 4], [2, 4, 0, 4]],
+    ".": [[0.5, 3.6, 0.5, 4]], ",": [[0.6, 3.5, 0.3, 4.5]], "!": [[0.5, 0, 0.5, 2.8], [0.5, 3.6, 0.5, 4]], "?": [[0, 0, 2, 0], [2, 0, 2, 2], [2, 2, 1, 2], [1, 2, 1, 2.8], [1, 3.6, 1, 4]],
+    "'": [[0.5, 0, 0.5, 1]], "’": [[0.5, 0, 0.5, 1]], "-": [[0.2, 2, 1.6, 2]], ":": [[0.5, 0.9, 0.5, 1.3], [0.5, 3.6, 0.5, 4]], ";": [[0.5, 0.9, 0.5, 1.3], [0.6, 3.5, 0.3, 4.5]],
+  };
+  // advance width (grid units) of a glyph
+  P.tapeW = ch => { const g = P.TAPE[ch]; if (!g) return 1.2; let m = 0; g.forEach(s => { m = Math.max(m, s[0], s[2]); }); return m < 1.1 ? 1.0 : 2; };
+
+  // top of the "legs" zone (below the tee hem), where light type reads on the black trousers
+  P.legsTop = (S, min = 1040) => Math.min(1260, Math.max(S.map(0, 1235)[1], S.head.y1 + 600, min));
+
+  // runaround layout for type BEHIND him in the top band: rows above his head use the full width, rows level
+  // with his head split into a left and a right column around it. Geometry is taken from fixed clip
+  // coordinates (mapped through the segment zoom) so the layout does not jitter frame to frame.
+  // measure(word, size) -> width. Returns { size, rows:[{y, items:[{w, x, width}]}], asc, lh }
+  P.flowHead = (c, S, words, fontFn, { top = 290, maxSize = 240, minSize = 40, lead = 1.08, gapK = 0.24, pad = 26, L = 60, R = 1020, bottomRaw = 640, measure = null, ascK = null } = {}) => {
+    const [hx0, hy0] = S.map(436, 345), [hx1, hy1] = S.map(652, 600), yMax = Math.min(S.map(0, bottomRaw)[1], 1000);
+    const asc0 = s => { if (ascK) return s * ascK; c.font = fontFn(s); return c.measureText("H").actualBoundingBoxAscent; };
+    const mw = (w, s) => { if (measure) return measure(w, s); c.font = fontFn(s); return c.measureText(w.w).width; };
+    for (let s = maxSize; s >= minSize; s -= 4) {
+      if (fontFn) c.font = fontFn(s);
+      const asc = asc0(s), lh = asc * lead, gap = s * gapK;
+      const rows = []; let wi = 0, y = top + asc, ok = true;
+      while (wi < words.length) {
+        if (y > yMax) { ok = false; break; }
+        const [bx0] = S.map(262, 0), [bx1] = S.map(862, 0);
+        const onBody = y > hy1 + 40, blocked = onBody || (y > hy0 - 10 && y - asc < hy1 + 30);
+        const cols = onBody ? [[L, bx0 - pad, "right"], [bx1 + pad, R, "left"]] : blocked ? [[L, hx0 - pad, "right"], [hx1 + pad, R, "left"]] : [[L, R, "center"]];
+        const row = { y, items: [] };
+        for (const [a, b, al] of cols) {
+          if (b - a < s * 0.9) continue;
+          const its = []; let x = 0;
+          while (wi < words.length) {
+            const ww = mw(words[wi], s);
+            const nx = its.length ? x + gap : 0;
+            if (nx + ww > b - a) break;
+            its.push({ w: words[wi], x: nx, width: ww }); x = nx + ww; wi++;
+          }
+          const off = al === "right" ? b - x : al === "left" ? a : a + (b - a - x) / 2;
+          its.forEach(it => { it.x += off; row.items.push(it); });
+        }
+        if (!row.items.length && !blocked) { ok = false; break; }
+        rows.push(row); y += lh;
+      }
+      if (ok) return { size: s, rows, asc, lh };
+    }
+    // fallback: minSize, rows continue regardless
+    const asc = asc0(minSize), lh = asc * lead;
+    if (!fontFn) { const rows = []; let x = 0, row = { y: top + asc, items: [] }; words.forEach(w => { const ww = mw(w, minSize); if (row.items.length && x + ww > R - L) { rows.push(row); row = { y: row.y + lh, items: [] }; x = 0; } row.items.push({ w, x: L + x, width: ww }); x += ww + minSize * gapK; }); rows.push(row); return { size: minSize, asc, lh, rows }; }
+    c.font = fontFn(minSize);
+    const fit = U.lines(c, words, R - L, minSize * gapK);
+    return { size: minSize, asc, lh, rows: fit.map((ln, i) => ({ y: top + asc + i * lh, items: ln.words.map(w => ({ w, x: L + (R - L - ln.width) / 2 + w.x, width: w.width })) })) };
+  };
 
   window.PRR = P;
 })();

@@ -14,7 +14,7 @@ VFX.style({
     if (paper) c.drawImage(paper, 0, 0, 1080, 1920); else { c.fillStyle = "#f3ece0"; c.fillRect(0, 0, 1080, 1920); }
     // violet ink pass: luminance -> ink density
     const L = U.layer("pvi-riso-ink");
-    L.c.filter = "grayscale(1) brightness(2.7) contrast(2.3)"; L.c.drawImage(S.footage, 0, 0); L.c.filter = "none";
+    L.c.filter = "grayscale(1) brightness(2.3) contrast(2.0)"; L.c.drawImage(S.footage, 0, 0); L.c.filter = "none";
     PVI.grainIn(L.c, S, 0.55);
     L.c.globalCompositeOperation = "screen"; L.c.fillStyle = INK; L.c.fillRect(0, 0, 1080, 1920);
     c.save(); c.globalCompositeOperation = "multiply"; c.globalAlpha = k0; c.drawImage(L.cv, 0, 0); c.restore();
@@ -33,20 +33,19 @@ VFX.style({
     }
     // the line: Anton stack with italic serif key words
     const F = (s, w) => (w && w.emph ? U.font(s * 1.08, "Instrument Serif", 400, "italic") : U.font(s, "Anton", 400));
-    const G = PVI.stack(c, S.words, { id: "riso", font: F, maxW: 940, maxH: 1050, maxSize: 330, lh: 0.86, top: 360, gap: 0.18, upper: false, capH: 0.75 });
+    const G = PVI.stack(c, S.words, { id: "riso", font: F, maxW: 940, maxH: 1050, maxSize: 330, lh: 0.86, top: 360, gap: 0.18, upper: w => !w.emph, capH: 0.75 });
     pc.textBaseline = "alphabetic";
     G.all.forEach(w => {
       const k = PVI.k(w, S.lt, 0.12, 0.03); if (k <= 0) return;
       pc.font = F(w.size, w); pc.globalAlpha = k;
-      const t = w.emph ? w.w : w.w.toUpperCase();
-      pc.fillText(t, w.x, w.base);
+      pc.fillText(w.t, w.x, w.base);
     });
     pc.globalAlpha = 1;
     // tiny print meta in pink
     pc.font = U.font(22, "Space Mono", 700); pc.letterSpacing = "3px";
     pc.fillText("RISOGRAPH  /  2 COLOUR  /  FLUO PINK + VIOLET", 70, 1470);
     pc.letterSpacing = "0px";
-    PVI.grainIn(pc, S, 0.6);
+    PVI.erode(pc, S, 0.9, 165);
     c.save(); c.globalCompositeOperation = "multiply"; c.globalAlpha = out;
     c.translate(7, -5); c.rotate(0.003); c.drawImage(P.cv, 0, 0); c.restore();
     // registration marks

@@ -294,6 +294,13 @@
   };
   P.items = L => { const out = []; L.lines.forEach(l => l.items.forEach(it => { it.line = l; out.push(it); })); return out; };
 
+  // baseline y that jumps past his head band (raw y 680..1000 mapped) for two-zone layouts
+  P.skipHead = (S, y, lh, a0 = 680, b0 = 1000) => {
+    const [, a] = S.map(540, a0), [, b] = S.map(540, b0);
+    if (y + lh * 0.12 > a && y - lh * 0.8 < b) return b + lh * 0.82;
+    return y;
+  };
+
   // text helpers
   P.text = (c, t, x, y, font, ls = 0) => { c.font = font; c.letterSpacing = ls + "px"; c.fillText(t, x, y); c.letterSpacing = "0px"; };
 

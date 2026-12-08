@@ -1,0 +1,55 @@
+{ "bg": "blush-pink",
+  "reels": [
+    { "id": "poster-blush-pink-a", "theme": "candy-shop captions you can almost taste",
+      "segments": [
+        { "style": "pbp-vinyl-inflate", "text": "Your captions look flat. Let's *pump* them up." },
+        { "style": "pbp-gummy-jelly", "text": "*Gummy* jelly letters you can see right through." },
+        { "style": "pbp-glazed-sprinkles", "text": "Glazed and *sprinkled*, fresh out of the oven." },
+        { "style": "pbp-piped-icing", "text": "Piped in chocolate *buttercream*, word by word." },
+        { "style": "pbp-lollipop-swirl", "text": "Lollipop swirls that never stop *spinning*." },
+        { "style": "pbp-candy-hearts", "text": "Candy hearts for the *sweetest* things you say." },
+        { "style": "pbp-cherry-top", "text": "Save your best word for the *cherry* on top." },
+        { "style": "pbp-choc-tide", "text": "Let melted *chocolate* swallow the whole line." },
+        { "style": "pbp-marshmallow", "text": "Marshmallow letters that *squish* when you talk." },
+        { "style": "pbp-quilted-puff", "text": "Or zip your words into a *quilted* puffer." }
+      ] },
+    { "id": "poster-blush-pink-b", "theme": "poster layouts that turn every reel into a cover",
+      "segments": [
+        { "style": "pbp-groovy-sun", "text": "Stop posting captions. Start posting *posters*." },
+        { "style": "pbp-beauty-issue", "text": "Put your hook on the *cover* like a magazine." },
+        { "style": "pbp-front-back", "text": "Stand *inside* your words, half front, half back." },
+        { "style": "pbp-type-tower", "text": "Stack every line into one *loud* type tower." },
+        { "style": "pbp-peekaboo-word", "text": "Hide the big word behind you, then let it *peek*." },
+        { "style": "pbp-cherry-flood", "text": "When the story *flips*, flood the whole wall red." },
+        { "style": "pbp-paper-window", "text": "Cut your words straight out of yellow *paper*." },
+        { "style": "pbp-pop-burst", "text": "Give your best result a big comic *pow*." },
+        { "style": "pbp-swipe-swell", "text": "Highlight one word and let it *swell* up huge." },
+        { "style": "pbp-riso-pop", "text": "Print the whole frame like a two colour *riso*." }
+      ] },
+    { "id": "poster-blush-pink-c", "theme": "dreamy, soft and romantic type",
+      "segments": [
+        { "style": "pbp-dream-sky", "text": "This is what your words look like in a *dream*." },
+        { "style": "pbp-cotton-candy", "text": "Spin your words into fluffy *cotton* candy." },
+        { "style": "pbp-blossom-fill", "text": "Fill every letter with fresh spring *blossoms*." },
+        { "style": "pbp-satin-fold", "text": "Cherry *satin* letters for the luxury moments." },
+        { "style": "pbp-gloss-drip", "text": "Wet lip *gloss* type that drips while you talk." },
+        { "style": "pbp-sequin-flip", "text": "Tiny sequins that flip to *gold* on every word." },
+        { "style": "pbp-lace-doily", "text": "A paper lace doily for your *softest* message." },
+        { "style": "pbp-heartbeat", "text": "A giant heart that beats with your *voice*." },
+        { "style": "pbp-circle-chant", "text": "Say it like a *mantra*, all the way around you." },
+        { "style": "pbp-mixed-lockup", "text": "Mix a fat serif, a *script* and tiny capitals." }
+      ] },
+    { "id": "poster-blush-pink-d", "theme": "handmade captions from the craft table",
+      "segments": [
+        { "style": "pbp-sticker-sheet", "text": "Your reel needs a *sticker* sheet, not subtitles." },
+        { "style": "pbp-marker-doodles", "text": "Scribble all over your own video like a *diary*." },
+        { "style": "pbp-polaroid-drop", "text": "Every phrase becomes a little instant *photo*." },
+        { "style": "pbp-bead-garland", "text": "Spell it out in *friendship* bracelet beads." },
+        { "style": "pbp-fridge-magnets", "text": "Fridge magnets for every little *note* to self." },
+        { "style": "pbp-letter-blocks", "text": "Build your idea one wooden *block* at a time." },
+        { "style": "pbp-button-pins", "text": "Pin your hot takes right onto your *shirt*." },
+        { "style": "pbp-chenille-patch", "text": "Fuzzy varsity *chenille* for your whole team." },
+        { "style": "pbp-roller-paint", "text": "Roll your mantra onto the wall in fresh *paint*." },
+        { "style": "pbp-bubble-graffiti", "text": "Or spray it big and *loud* in bubble graffiti." }
+      ] }
+  ] }

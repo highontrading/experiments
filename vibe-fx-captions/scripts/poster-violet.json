@@ -1,0 +1,55 @@
+{ "bg": "violet",
+  "reels": [
+    { "id": "poster-violet-a", "theme": "festival night posters for every word you say",
+      "segments": [
+        { "style": "pvi-halo-ring", "text": "Your words deserve the *headline* slot at the festival." },
+        { "style": "pvi-lineup", "text": "Bill every single word like the *headliner* of the weekend." },
+        { "style": "pvi-gig-ticket", "text": "Print your line on a *ticket* people want to keep." },
+        { "style": "pvi-laser-fans", "text": "Laser fans sweep the stage as each word *lights* up." },
+        { "style": "pvi-disco-ball", "text": "Mirror ball letters that *sparkle* the moment they land." },
+        { "style": "pvi-glitter", "text": "Cover the quiet line in a whole fistful of *glitter*." },
+        { "style": "pvi-wave-banner", "text": "Hang your message on a *banner* waving in the wind." },
+        { "style": "pvi-sound-rings", "text": "Speak louder and the *rings* pulse with your voice." },
+        { "style": "pvi-starburst", "text": "Pop the one word that matters in a bright *starburst*." },
+        { "style": "pvi-holo-stickers", "text": "Or slap it on like *holographic* stickers on a laptop." }
+      ] },
+    { "id": "poster-violet-b", "theme": "retro space age and sci-fi poster captions",
+      "segments": [
+        { "style": "pvi-eclipse", "text": "Your captions are about to *eclipse* everything else." },
+        { "style": "pvi-ufo-beam", "text": "A flying saucer *beams* every word straight down to you." },
+        { "style": "pvi-planet-rise", "text": "Let a whole new planet *rise* right behind your shoulders." },
+        { "style": "pvi-cosmic-window", "text": "Cut your words out and look straight into deep *space*." },
+        { "style": "pvi-constellation", "text": "Trace every word in the night sky like a *constellation*." },
+        { "style": "pvi-comet", "text": "Throw each word across the screen like a *comet*." },
+        { "style": "pvi-mission-patch", "text": "Stitch your best line onto an official *mission* patch." },
+        { "style": "pvi-paperback", "text": "Turn yourself into the cover of a pulp *space* novel." },
+        { "style": "pvi-planet-doodles", "text": "Tiny *doodled* planets orbit around the line you say." },
+        { "style": "pvi-airbrush", "text": "Finish with *airbrushed* letters like a seventies van mural." }
+      ] },
+    { "id": "poster-violet-c", "theme": "trippy optical illusions that bend the eye",
+      "segments": [
+        { "style": "pvi-hypno-vortex", "text": "Look into the spiral. You can't stop *watching* now." },
+        { "style": "pvi-spiral-type", "text": "Your sentence curls itself inward into a perfect *spiral*." },
+        { "style": "pvi-op-art", "text": "Wavy stripes that *wobble* your eyes in the best way." },
+        { "style": "pvi-kaleido", "text": "Fold the whole wall into a sixteen piece *kaleidoscope*." },
+        { "style": "pvi-fisheye", "text": "Bulge every word like it's pressed against a *fisheye* lens." },
+        { "style": "pvi-lenticular", "text": "Tilt the card and the words *flip* like old school stickers." },
+        { "style": "pvi-groovy-melt", "text": "Groovy letters that slowly *melt* like a seventies poster." },
+        { "style": "pvi-acid-drip", "text": "Let your key word *drip* down the wall in acid yellow." },
+        { "style": "pvi-acid-sun", "text": "Put a striped *sunburst* behind your head for pure drama." },
+        { "style": "pvi-echo-contour", "text": "Then echo every word in *rainbow* outlines that ripple out." }
+      ] },
+    { "id": "poster-violet-d", "theme": "surreal tricks and squishy textures that make people rewatch",
+      "segments": [
+        { "style": "pvi-tie-dye", "text": "Watch your *shirt* turn tie dye while you're still talking." },
+        { "style": "pvi-sandwich", "text": "Stand inside your words like the filling in a *sandwich*." },
+        { "style": "pvi-runaround", "text": "Split the line in two so it *runs* around you on both sides." },
+        { "style": "pvi-chrome-bubble", "text": "Inflate your captions into big shiny *chrome* bubbles." },
+        { "style": "pvi-riso", "text": "Print it in two inks like a *risograph* gig flyer." },
+        { "style": "pvi-mosaic", "text": "Turn yourself into *pixels* while the words stay sharp." },
+        { "style": "pvi-cloud-letters", "text": "Spell the dreamy line out of soft and fluffy *clouds*." },
+        { "style": "pvi-soft-giant", "text": "One *giant* blurry word floating right behind your head." },
+        { "style": "pvi-lava-lamp", "text": "Lava lamp blobs that *bubble* up whenever your voice does." },
+        { "style": "pvi-bubble-pop", "text": "And end on soap bubbles that *pop* open into words." }
+      ] }
+  ] }

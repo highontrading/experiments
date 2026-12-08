@@ -11,7 +11,7 @@
   };
   P.out = S => 1 - U.outCubic(S.outP);
   P.k = (w, lt, len = 0.3, lead = 0.05) => U.clamp(U.inv(w.t0 - lead, w.t0 - lead + len, lt));
-  P.txt = (w, upper) => (upper ? w.w.toUpperCase() : w.w);
+  P.txt = (w, upper) => ((typeof upper === "function" ? upper(w) : upper) ? w.w.toUpperCase() : w.w);
   P.key = S => S.text + "|" + S.words.length + "|" + (S.words[0] ? S.words[0].t0.toFixed(2) : "");
 
   // ---------------------------------------------------------------- cache ----
@@ -35,7 +35,7 @@
   // o: { font, maxW, maxH, maxSize, minSize, lh, ls (tracking in em), upper, gap (em), maxLines, cx, x, top, cy, align }
   // returns { lines:[{ words:[{...w, t, x, width}], size, base, top, width, x0 }], top, bottom }
   P.stack = (c, words, o) => {
-    const key = "stk|" + words.map(w => w.w).join(" ") + "|" + JSON.stringify([o.id || "", o.maxW, o.maxH, o.maxSize, o.minSize, o.lh, o.ls, o.upper, o.gap, o.maxLines, o.minLines, o.cx, o.x, o.top, o.cy, o.align, o.capH]);
+    const key = "stk|" + words.map(w => w.w + (w.emph ? "*" : "")).join(" ") + "|" + JSON.stringify([o.id || "", o.maxW, o.maxH, o.maxSize, o.minSize, o.lh, o.ls, o.upper, o.gap, o.maxLines, o.minLines, o.cx, o.x, o.top, o.cy, o.align, o.capH, typeof o.upper === "function" ? "fn" : 0]);
     return P.memo(key, () => {
       const maxW = o.maxW || 920, maxH = o.maxH || 1000, maxSize = o.maxSize || 400, lhK = o.lh || 0.92;
       const ls = o.ls || 0, gapK = o.gap != null ? o.gap : 0.26, capH = o.capH || 0.74;
@@ -95,11 +95,32 @@
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = mode; c.globalAlpha = a;
     c.fillStyle = c.createPattern(img, "repeat"); c.translate(-ox, -oy); c.fillRect(ox, oy, 1080, 1920); c.restore();
   };
-  // grain inside the already-drawn pixels of a layer (keeps alpha)
-  P.grainIn = (lc, S, a = 0.25, w = 1080, h = 1920, mode = "overlay") => {
+  // grain on an opaque layer (overlay)
+  P.grainIn = (lc, S, a = 0.25, w = 1080, h = 1920) => {
     const img = S.img(P.T + "grain.png"); if (!img) return;
-    lc.save(); lc.globalCompositeOperation = mode === "overlay" ? "source-atop" : mode; lc.globalAlpha = a;
+    lc.save(); lc.globalCompositeOperation = "overlay"; lc.globalAlpha = a;
     lc.fillStyle = lc.createPattern(img, "repeat"); lc.fillRect(0, 0, w, h); lc.restore();
+  };
+  // speckle: grain turned into alpha holes (for ink / paint coverage). thr 0..255: higher = fewer holes
+  P.speckle = (S, thr = 150) => {
+    const img = S.img(P.T + "grain.png"); if (!img) return null;
+    return P.cache("pvi-speckle|" + thr, 512, 512, (cc) => {
+      cc.drawImage(img, 0, 0); const id = cc.getImageData(0, 0, 512, 512), d = id.data;
+      for (let i = 0; i < d.length; i += 4) { const v = d[i]; d[i] = d[i + 1] = d[i + 2] = 0; d[i + 3] = Math.max(0, Math.min(255, (v - thr) * 4)); }
+      cc.putImageData(id, 0, 0);
+    });
+  };
+  // knock speckled holes out of a transparent layer's paint
+  P.erode = (lc, S, a = 0.8, thr = 150, w = 1080, h = 1920) => {
+    const sp = P.speckle(S, thr); if (!sp) return;
+    lc.save(); lc.globalCompositeOperation = "destination-out"; lc.globalAlpha = a;
+    lc.fillStyle = lc.createPattern(sp, "repeat"); lc.fillRect(0, 0, w, h); lc.restore();
+  };
+  // luminance -> alpha in place (for thresholded black/white mattes on small canvases)
+  P.lumaToAlpha = (cv) => {
+    const cc = cv.getContext("2d"), id = cc.getImageData(0, 0, cv.width, cv.height), d = id.data;
+    for (let i = 0; i < d.length; i += 4) { const a = Math.max(d[i], d[i + 1], d[i + 2]); if (a < 8) { d[i + 3] = 0; continue; } const k = 255 / a; d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k); d[i + 3] = a; }
+    cc.putImageData(id, 0, 0); return cv;
   };
   // tint / grade the footage: redraw it with a canvas filter
   P.grade = (c, S, filter, alpha = 1) => { c.save(); c.filter = filter; c.globalAlpha = alpha; c.drawImage(S.footage, 0, 0); c.restore(); };

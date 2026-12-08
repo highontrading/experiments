@@ -8,7 +8,7 @@ VFX.style({
   render(c, S) {
     const K = PRR.C, lt = S.lt;
     const fontFn = s => U.font(s, "Bagel Fat One", 400);
-    const fb = PRR.fitBox(c, PRR.up(S.words), 960, 1050, fontFn, 250, 1.0, 50, 0.12);
+    const fb = PRR.fitBox(c, PRR.up(S.words), 960, 820, fontFn, 250, 1.0, 50, 0.12);
     c.font = fontFn(fb.size);
     const top = 300 + fb.asc, out = PRR.out(S), sz = fb.size;
     const place = [];
@@ -22,7 +22,7 @@ VFX.style({
       const k = U.outBack(PRR.k(p.w, lt, 0.24), 2.2);
       gg.save(); gg.translate(p.x + p.w.width / 2, p.y - fb.asc / 2); gg.rotate(p.r); gg.scale(k, k); gg.translate(-p.w.width / 2, fb.asc / 2);
       gg.font = fontFn(sz); gg.lineJoin = "round"; gg.letterSpacing = (-sz * 0.03) + "px";
-      if (ghost) { gg.lineWidth = sz * 0.07; gg.strokeStyle = K.black; gg.strokeText(p.w.w, 0, 0); gg.lineWidth = sz * 0.022; gg.strokeStyle = p.w.emph ? K.bone : K.acid; gg.strokeText(p.w.w, 0, 0); gg.restore(); return; }
+      if (ghost) { gg.lineWidth = sz * 0.09; gg.strokeStyle = K.black; gg.strokeText(p.w.w, 0, 0); gg.lineWidth = sz * 0.022; gg.strokeStyle = p.w.emph ? K.bone : K.acid; gg.strokeText(p.w.w, 0, 0); gg.restore(); return; }
       // outer cobalt halo + 3D drop
       gg.lineWidth = sz * 0.2; gg.strokeStyle = K.cobalt; gg.strokeText(p.w.w, 10, 12);
       for (let d = 12; d > 0; d -= 3) { gg.lineWidth = sz * 0.1; gg.strokeStyle = K.black; gg.strokeText(p.w.w, d, d); gg.fillStyle = K.black; gg.fillText(p.w.w, d, d); }

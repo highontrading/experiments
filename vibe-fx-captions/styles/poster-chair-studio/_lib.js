@@ -24,6 +24,7 @@
     [[786, 1250], [814, 1250], [840, 1507], [821, 1507]],
     [[790, 1215], [820, 1215], [818, 1262], [786, 1262]],
   ];
+  P.CHAIR = P.LEGS.concat([[[418, 1226], [600, 1214], [790, 1200], [822, 1215], [822, 1268], [600, 1272], [420, 1268]]]);
   // redraw footage inside raw-coord polygons (chair legs over things placed behind them)
   P.occlude = (c, S, polys = P.LEGS) => {
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath();
@@ -111,6 +112,39 @@
     ox.putImageData(img, 0, 0);
     return out;
   });
+
+
+  // paint coverage: mask -> RGBA paint bitmap with roller streaks, rough edges and a few drips (cached)
+  P.paint = (S, key, mask, { color = [232, 69, 44], tex = "roller.jpg", rough = 0.5, edge = 3, drips = 3, texScale = 1, seed = 1, cover = 0.9 } = {}) => P.memo("paint|" + key + "|" + color, () => {
+    const w = mask.width, h = mask.height;
+    const bl = P.canvas(w, h), bx = bl.getContext("2d"); bx.filter = `blur(${edge}px)`; bx.drawImage(mask, 0, 0);
+    // drips: thin runs from the bottom of letters
+    bx.filter = "none"; bx.fillStyle = "#000";
+    const md = mask.getContext("2d").getImageData(0, 0, w, h).data;
+    for (let k = 0; k < drips; k++) {
+      const x = Math.floor(U.rnd(seed * 13 + k * 7.3, 0.1, 0.9) * w);
+      let yb = -1; for (let y = h - 1; y >= 0; y--) if (md[(y * w + x) * 4 + 3] > 128) { yb = y; break; }
+      if (yb < 0) continue;
+      const L = U.rnd(seed * 3 + k * 1.7, 0.12, 0.35) * h, r = U.rnd(seed + k * 9.1, 2.5, 5);
+      bx.fillRect(x - r * 0.6, yb - 4, r * 1.2, L); bx.beginPath(); bx.arc(x, yb + L, r, 0, 7); bx.fill();
+    }
+    const bd = bx.getImageData(0, 0, w, h).data;
+    const tx = P.texPixels(S, tex), nz = P.texPixels(S, "grunge.jpg");
+    const out = P.canvas(w, h), ox = out.getContext("2d"), img = ox.createImageData(w, h), d = img.data;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x, m = bd[i * 4 + 3] / 255; if (m < 0.02) continue;
+      let t = 0.8, n = 0.5;
+      if (tx) { const u = Math.floor(x * texScale + seed * 131) % tx.w, v = Math.floor(y * texScale * 0.5 + seed * 37) % tx.h; t = tx.d[(v * tx.w + u) * 4] / 255; }
+      if (nz) { const u = Math.floor(x * 0.7 + seed * 71) % nz.w, v = Math.floor(y * 0.7) % nz.h; n = nz.d[(v * nz.w + u) * 4] / 255; }
+      const v = m * 1.15 + (n - 0.5) * rough;
+      let a = (v - 0.45) / 0.2; a = a < 0 ? 0 : a > 1 ? 1 : a;
+      a *= Math.min(1, cover * (0.55 + 0.6 * t));
+      d[i * 4] = color[0]; d[i * 4 + 1] = color[1]; d[i * 4 + 2] = color[2]; d[i * 4 + 3] = a * 255;
+    }
+    ox.putImageData(img, 0, 0);
+    return out;
+  });
+  P.rgb = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 
   // ---- timing ----------------------------------------------------------------------------
   P.exit = S => 1 - U.inCubic(S.outP);
@@ -245,12 +279,15 @@
 
   // standard zones around the sitter: a full-width band from `top` down to `bandEnd` (screen y), then a
   // left column beside the torso down to raw y `colEnd`; optional right strip beside the chair.
-  P.zonesAround = (S, { top = 300, bandEnd = null, colEnd = 1030, gap = 36, x0 = 60, x1 = 1020, align = "left", bandAlign = "center", right = false } = {}) => {
+  P.zonesAround = (S, { top = 300, bandEnd = null, colEnd = 1030, gap = 36, x0 = 60, x1 = 1020, align = "left", bandAlign = "center", right = false, split = true } = {}) => {
     const hd = S.head, E = P.edge(S);
     const be = bandEnd != null ? bandEnd : hd.y1;
     const ce = P.y(S, colEnd);
-    const cw = Math.max(260, Math.min(x1 - x0, E.L(be, ce) - gap - x0));
-    const zs = [{ x: x0, y: top, w: x1 - x0, h: be - top, align: bandAlign }, { x: x0, y: be, w: cw, h: ce - be, align }];
+    const zs = [{ x: x0, y: top, w: x1 - x0, h: be - top, align: bandAlign }];
+    // beside the head and neck the wall is wider than beside the torso: two column zones
+    const mid = split ? Math.min(ce, Math.max(be + 60, hd.y1 + 20)) : be;
+    if (split && mid > be + 40) zs.push({ x: x0, y: be, w: Math.max(260, Math.min(x1 - x0, E.L(be, mid) - gap - x0)), h: mid - be, align });
+    zs.push({ x: x0, y: mid, w: Math.max(260, Math.min(x1 - x0, E.L(mid, ce) - gap - x0)), h: ce - mid, align });
     if (right) { const rx = Math.max(E.R(be, ce), P.x(S, 845)) + gap; if (x1 - rx > 150) zs.push({ x: rx, y: be, w: x1 - rx, h: P.y(S, 1450) - be, align: "left" }); }
     return zs;
   };
@@ -340,6 +377,31 @@
     return out;
   });
 
+
+  // 3D solid letters: extruded side/top faces + relief-shaded front face. T = P.textCanvas(...)
+  // draws at (x - T.ox, baseY - T.base). o: {depth, dir:[dx,dy] per step, sideA, sideB (front->back colours), face: relief opts, key}
+  P.solid = (c, S, T, x, baseY, o = {}) => {
+    const dep = o.depth || 30, [dx, dy] = o.dir || [0.25, -1];
+    const ex = P.memo("ext|" + o.key + "|" + dep + "|" + dx + "|" + dy + "|" + (o.sideA || "") + (o.sideB || ""), () => {
+      const steps = Math.max(2, Math.round(dep * Math.hypot(dx, dy) / 1.2));
+      const offX = Math.max(0, -dx * dep), offY = Math.max(0, -dy * dep);
+      const cv = P.canvas(T.w + Math.abs(dx * dep) + 2, T.h + Math.abs(dy * dep) + 2), x2 = cv.getContext("2d");
+      const tmp = P.canvas(T.w, T.h), tx = tmp.getContext("2d");
+      const sa = P.rgb(o.sideA || "#9d968a"), sb = P.rgb(o.sideB || "#ded8cc");
+      for (let k = steps; k >= 1; k--) {
+        const f = k / steps;
+        tx.globalCompositeOperation = "source-over"; tx.clearRect(0, 0, T.w, T.h); tx.drawImage(T.cv, 0, 0);
+        tx.globalCompositeOperation = "source-in";
+        tx.fillStyle = `rgb(${Math.round(U.lerp(sa[0], sb[0], f))},${Math.round(U.lerp(sa[1], sb[1], f))},${Math.round(U.lerp(sa[2], sb[2], f))})`; tx.fillRect(0, 0, T.w, T.h);
+        x2.drawImage(tmp, offX + dx * dep * f, offY + dy * dep * f);
+      }
+      return { cv, offX, offY };
+    });
+    const X = x - T.ox, Y = baseY - T.base;
+    c.drawImage(ex.cv, X - ex.offX, Y - ex.offY);
+    const face = P.relief(S, "solid|" + o.key, T.cv, o.face || { bevel: 6, profile: "chisel", color: [240, 236, 228], tex: "plaster.jpg", texMul: 0.5 });
+    c.drawImage(face, X, Y);
+  };
   // tint a mask canvas to a solid colour (cached)
   P.tint = (key, src, color) => P.memo("tint|" + key + "|" + color, () => {
     const cv = P.canvas(src.width, src.height), x = cv.getContext("2d");

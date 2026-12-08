@@ -11,12 +11,12 @@ VFX.style({
     const cutY = S.head.y1 + 360;
     // hole = dilated matte, only above cutY with a ragged lower edge
     const H = PRR.dilate(S, 28 + 26 * open, "prr-tt-hole", 0.5, 3, 18);
-    const hc = H.c; hc.globalCompositeOperation = "destination-out"; hc.beginPath(); hc.moveTo(0, S.H);
+    const hc = H.c; hc.save(); hc.scale(0.5, 0.5); hc.globalCompositeOperation = "destination-out"; hc.beginPath(); hc.moveTo(0, S.H);
     for (let x = 0; x <= S.W; x += 18) hc.lineTo(x, cutY + U.noise1(x * 0.04) * 26 + (U.hash(x) - 0.5) * 16 - (1 - open) * 500);
-    hc.lineTo(S.W, S.H); hc.closePath(); hc.fill(); hc.globalCompositeOperation = "source-over";
-    // torn white fibre edge = hole grown a bit more
-    const E = U.layer("prr-tt-edge"); E.c.drawImage(H.cv, 0, 0);
-    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, r = 9 + U.hash(i * 3) * 8; E.c.drawImage(H.cv, Math.cos(a) * r, Math.sin(a) * r); }
+    hc.lineTo(S.W, S.H); hc.closePath(); hc.fill(); hc.restore();
+    // torn white fibre edge = hole grown a bit more (half resolution)
+    const E = U.layer("prr-tt-edge", 540, 960); E.c.drawImage(H.cv, 0, 0);
+    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, r = (9 + U.hash(i * 3) * 8) / 2; E.c.drawImage(H.cv, Math.cos(a) * r, Math.sin(a) * r); }
     // paper
     const Pp = U.layer("prr-tt-paper"), p = Pp.c;
     p.fillStyle = "#f4ead6"; p.fillRect(0, 0, S.W, S.H);
@@ -44,16 +44,16 @@ VFX.style({
     p.fillText("ISSUE 07", 70, 330); p.textAlign = "right"; p.fillText("RED ROOM PRESS", 1010, 330); p.textAlign = "left"; p.letterSpacing = "0px";
     p.font = U.font(44, "Instrument Serif", 400, "italic"); p.fillText("vol. seven, side A", 70, yTop - 18);
     PRR.erode(p, S, 8, 1, 0.9, 0.2);
-    p.globalCompositeOperation = "destination-out"; p.drawImage(E.cv, 0, 0);
+    p.globalCompositeOperation = "destination-out"; p.drawImage(E.cv, 0, 0, S.W, S.H);
     // white torn core of the paper around the hole
-    const R = U.layer("prr-tt-ring"); R.c.drawImage(E.cv, 0, 0); R.c.globalCompositeOperation = "destination-out"; R.c.drawImage(H.cv, 0, 0);
+    const R = U.layer("prr-tt-ring", 540, 960); R.c.drawImage(E.cv, 0, 0); R.c.globalCompositeOperation = "destination-out"; R.c.drawImage(H.cv, 0, 0);
     PRR.fillAlpha(R, "#fbf7ef");
-    p.globalCompositeOperation = "source-over"; p.drawImage(R.cv, 0, 0);
+    p.globalCompositeOperation = "source-over"; p.drawImage(R.cv, 0, 0, S.W, S.H);
     // composite: footage + person shown in hole, paper with shadow on top
     c.save(); c.globalAlpha = out; c.shadowColor = "rgba(10,0,2,0.6)"; c.shadowBlur = 30; c.shadowOffsetX = 0; c.shadowOffsetY = 10;
     c.drawImage(Pp.cv, 0, 0); c.restore();
     // he leans out: the person over the paper only inside the upper zone
-    const Q = U.layer("prr-tt-person"); Q.c.drawImage(S.personCanvas, 0, 0); Q.c.globalCompositeOperation = "destination-in"; Q.c.drawImage(H.cv, 0, 0);
+    const Q = U.layer("prr-tt-person"); Q.c.drawImage(S.personCanvas, 0, 0); Q.c.globalCompositeOperation = "destination-in"; Q.c.drawImage(H.cv, 0, 0, S.W, S.H);
     c.save(); c.globalAlpha = out; c.drawImage(Q.cv, 0, 0); c.restore();
     PRR.grain(c, S, 0.22);
   },

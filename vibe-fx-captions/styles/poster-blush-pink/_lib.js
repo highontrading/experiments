@@ -37,7 +37,7 @@
   // returns { size, lines:[{y, h, width, x0, words}], items:[{...w, txt, x, y, size, width, line}], top, bottom, w }
   P.layout = (c, words, o) => {
     const scale = o.scale || (() => 1);
-    const txtOf = w => { let t = o.clean === false ? w.w : w.w; if (o.upper) t = t.toUpperCase(); if (o.strip) t = P.bare(t) || t; return t; };
+    const txtOf = w => { if (o.txt) return o.txt(w); let t = w.w; if (o.upper) t = t.toUpperCase(); if (o.strip) t = P.bare(t) || t; return t; };
     const lhF = o.lh || 1.0, gapF = o.gap != null ? o.gap : 0.25;
     const maxW = o.maxW || 900, maxH = o.maxH || 1000;
     let best = null;
@@ -191,6 +191,7 @@
         H[i] += Math.abs(Math.sin(ph)) * r.amp * Math.min(1, H[i] * 2.5);
       }
     }
+    if (o.hmod) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (H[i] > 0) H[i] = o.hmod(x, y, H[i]); }
     const out = bc.createImageData(w, h), od = out.data;
     const alb = o.albedo ? o.albedo.getContext("2d").getImageData(0, 0, w, h).data : null;
     const base = o.base || [255, 120, 180];
@@ -242,13 +243,13 @@
     pts.sort((a, b) => a[1] - b[1]);
     const shade = (x, y, r, a) => {
       const g = c.createRadialGradient(x - r * 0.35, y - r * 0.45, r * 0.1, x, y, r);
-      g.addColorStop(0, o.light || "#ffffff"); g.addColorStop(0.55, o.mid || "#ffd0e4"); g.addColorStop(1, o.dark || "#d99ad0");
+      g.addColorStop(0, o.light || "#ffffff"); g.addColorStop(0.5, o.mid || "#ffd0e4"); g.addColorStop(0.82, o.dark || "#d99ad0"); g.addColorStop(1, U.rgba(o.dark || "#d99ad0", 0));
       c.globalAlpha = a; c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
     };
     for (const p of pts) shade(p[0], p[1], p[2], 1);
     c.globalAlpha = 1;
     const out = P.canvas(w, h), oc = out.getContext("2d");
-    oc.filter = `blur(${Math.max(1, o.r * 0.06).toFixed(1)}px)`; oc.drawImage(cv, 0, 0); oc.filter = "none";
+    oc.filter = `blur(${Math.max(1, o.r * (o.blur || 0.1)).toFixed(1)}px)`; oc.drawImage(cv, 0, 0); oc.filter = "none";
     return { cv: out, ox: mk.ox - pad, oy: mk.oy - pad, w, h };
   });
 

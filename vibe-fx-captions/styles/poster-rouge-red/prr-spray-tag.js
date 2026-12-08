@@ -8,29 +8,22 @@ VFX.style({
   render(c, S) {
     const K = PRR.C, lt = S.lt;
     const fontFn = s => U.font(s, "Sedgwick Ave Display", 400);
-    const Hm = U.clamp(S.head.y1 + 200 - 300, 420, 640);
-    const fit = PRR.fitBox(c, S.words, 960, Hm, fontFn, 230, 1.12, 60, 0.18);
-    c.font = fontFn(fit.size);
-    const asc = PRR.cap(c, "Hk"), lh = asc * 1.12;
-    const L = U.layer("prr-tag"), g = L.c; g.font = fontFn(fit.size); g.textBaseline = "alphabetic";
-    const y0 = 330 + asc;
-    g.translate(S.W / 2, 500); g.rotate(-0.07); g.translate(-S.W / 2, -500);
-    fit.lines.forEach((ln, li) => {
-      const x0 = S.W / 2 - ln.width / 2 + (li % 2 ? 40 : -30), y = y0 + li * lh;
-      ln.words.forEach(w => {
+    const fl = PRR.flowHead(c, S, S.words, fontFn, { top: 310, maxSize: 230, minSize: 50, lead: 1.1, gapK: 0.16, bottomRaw: 680 });
+    const L = U.layer("prr-tag"), g = L.c; g.font = fontFn(fl.size); g.textBaseline = "alphabetic";
+    const asc = fl.asc, size = fl.size;
+    fl.rows.forEach(row => row.items.forEach(it => {
+        const w = it.w, x = it.x, y = row.y;
         if (!PRR.on(w, lt)) return;
-        const k = PRR.k(w, lt, 0.26), x = x0 + w.x, col = w.emph ? K.acid : K.bone;
-        // overspray haze + droplets
+        const k = PRR.k(w, lt, 0.26), col = w.emph ? K.acid : K.bone;
         g.save(); g.globalAlpha = 0.33 * k; g.filter = "blur(14px)"; g.fillStyle = col; g.fillText(w.w, x, y); g.restore();
-        for (let i = 0; i < 4; i++) PRR.spray(g, S, x + w.width * (i + 0.5) / 4, y - asc * 0.45, asc * 1.1, col, 0.55 * k);
-        g.save(); g.beginPath(); g.rect(x - 30, y - asc * 1.6, (w.width + 60) * U.outCubic(k), asc * 2.4); g.clip();
-        g.lineJoin = "round"; g.lineWidth = fit.size * 0.09; g.strokeStyle = K.black; g.strokeText(w.w, x + 7, y + 8);
+        for (let i = 0; i < 3; i++) PRR.spray(g, S, x + it.width * (i + 0.5) / 3, y - asc * 0.45, asc * 1.1, col, 0.5 * k);
+        g.save(); g.beginPath(); g.rect(x - 30, y - asc * 1.6, (it.width + 60) * U.outCubic(k), asc * 2.4); g.clip();
+        g.lineJoin = "round"; g.lineWidth = size * 0.09; g.strokeStyle = K.black; g.strokeText(w.w, x + 7, y + 8);
         g.fillStyle = K.black; g.fillText(w.w, x + 7, y + 8);
         g.fillStyle = col; g.fillText(w.w, x, y);
         g.restore();
-        PRR.drips(g, x + 10, x + w.width - 10, y - 6, U.inv(w.t0 + 0.15, w.t0 + 2.6, lt), w.i * 3 + S.seed, col, 3, 120, 8);
-      });
-    });
+        PRR.drips(g, x + 10, x + it.width - 10, y - 6, U.inv(w.t0 + 0.15, w.t0 + 2.6, lt), w.i * 3 + S.seed, col, 3, 120, 8);
+    }));
     g.setTransform(1, 0, 0, 1, 0, 0);
     PRR.erode(g, S, 21, 1, 0.5, 0.35);
     PRR.light(g, S, 0.4);
