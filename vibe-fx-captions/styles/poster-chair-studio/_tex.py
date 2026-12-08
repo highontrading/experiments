@@ -58,22 +58,23 @@ save(paper, "paper.jpg", "RGB", 86)
 # 3. marble: white with grey/graphite veins (RGB)
 x = np.linspace(0, 1, n, endpoint=False)
 X, Y = np.meshgrid(x, x)
-turb = fbm(n, 2.2, 3)
-turb2 = fbm(n, 1.6, 4)
-v = np.sin((X * 3.0 + Y * 5.0) * np.pi * 2 + turb * 9.0 + turb2 * 3.0)
-vein = np.exp(-np.abs(v) * 9.0)
-vein2 = np.exp(-np.abs(np.sin((X * 7 - Y * 2) * np.pi * 2 + turb2 * 12)) * 16) * 0.5
-cloud = fbm(n, 2.8, 5)
-lum = 238 - vein * 78 - vein2 * 40 - cloud * 18 + rng.normal(size=(n, n)) * 1.5
+turb = fbm(n, 4.0, 3)
+turb2 = fbm(n, 3.6, 4)
+v = np.sin((X * 1.0 + Y * 2.0) * np.pi * 2 + turb * 8.0 + turb2 * 2.0)
+vein = np.exp(-np.abs(v) * 7.0) * 0.55 + np.exp(-np.abs(v) * 40.0) * 0.45
+vein2 = np.exp(-np.abs(np.sin((X * 2 - Y * 1) * np.pi * 2 + turb2 * 9)) * 22) * 0.5
+fine = fbm(n, 2.0, 15)
+cloud = fbm(n, 3.0, 5)
+lum = 240 - vein * (55 + fine * 50) - vein2 * 38 - cloud * 16 + rng.normal(size=(n, n)) * 1.2
 marble = np.stack([lum - 2, lum, lum + 3], -1)
 save(marble, "marble.jpg", "RGB", 84)
 
 # 4. cloud noise: billowy (abs-sum) noise for cloud letters / sky, greyscale
-c1 = fbm(n, 2.0, 6)
-c2 = fbm(n, 1.4, 7)
+c1 = fbm(n, 2.7, 6)
+c2 = fbm(n, 2.2, 7)
 billow = 0.65 * c1 + 0.35 * (1 - np.abs(c2 * 2 - 1))
 billow = (billow - billow.min()) / np.ptp(billow)
-save(billow * 255, "cloudnoise.jpg", "L", 90)
+save(np.array(Image.fromarray((billow * 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS), float), "cloudnoise.jpg", "L", 90)
 
 # 5. plaster / stone: fine pits and low-frequency tone (greyscale, mid 200)
 pits = rng.random((n, n))
@@ -85,10 +86,11 @@ save(pl, "plaster.jpg", "L", 86)
 # 6. sky: soft blue gradient with cumulus (RGB, 768x1024, not tiled)
 w, h = 768, 1024
 cn = np.array(Image.fromarray((billow * 255).astype(np.uint8)).resize((w, h)), float) / 255
-cn2 = np.array(Image.fromarray((fbm(n, 2.4, 10) * 255).astype(np.uint8)).resize((w, h)), float) / 255
+cn2 = np.array(Image.fromarray((fbm(n, 3.0, 10) * 255).astype(np.uint8)).resize((w, h)), float) / 255
 yy = np.linspace(0, 1, h)[:, None]
-cov = np.clip((cn * 0.7 + cn2 * 0.5) - 0.55 + yy * 0.35, 0, 1)
-cov = np.clip(cov * 2.4, 0, 1) ** 1.3
+cov = np.clip((cn * 0.45 + cn2 * 0.75) - 0.58 + yy * 0.35, 0, 1)
+cov = np.clip(cov * 3.2, 0, 1) ** 1.5
+cov = np.array(Image.fromarray((cov * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), float) / 255
 top = np.array([62, 128, 214], float)
 bot = np.array([168, 206, 240], float)
 sky = top * (1 - yy[..., None]) + bot * yy[..., None]
@@ -112,11 +114,14 @@ sg = fbm(n, 1.5, 13)
 sk = rng.random((n, n))
 ink = np.clip((sg - 0.25) * 3.0, 0, 1)
 ink = np.where(sk > 0.93, ink * 0.2, ink)
-ink = np.array(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6)), float)
+ink = np.array(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6)).resize((512, 512), Image.LANCZOS), float)
 save(ink, "grunge.jpg", "L", 86)
 
 # 9. silk: vertical folds height (greyscale) for draped banners
-x = np.linspace(0, 1, 512, endpoint=False)
-ff = fbm(512, 2.5, 14, aniso=(1.0, 0.05))
-silk = 0.5 + 0.5 * np.sin(x[None, :] * np.pi * 2 * 5 + ff * 6) * (0.6 + 0.4 * ff)
+x = np.linspace(0, 1, 512, endpoint=False)[None, :]
+y = np.linspace(0, 1, 512, endpoint=False)[:, None]
+silk = (0.55 * np.sin(x * np.pi * 2 * 4 + 0.9 * np.sin(y * np.pi * 2) + 0.4) +
+        0.30 * np.sin(x * np.pi * 2 * 9 + 1.7 + 0.6 * np.sin(y * np.pi * 2 * 2 + 1)) +
+        0.15 * np.sin(x * np.pi * 2 * 17 + 0.3))
+silk = 0.5 + 0.5 * silk / 1.0
 save(silk * 255, "silk.jpg", "L", 90)
