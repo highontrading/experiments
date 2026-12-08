@@ -1,7 +1,7 @@
 // Giant Scale: he grows to giant size from the floor up, the room stays put and falls back, a height ruler reads out.
 FX.def("giant-scale", {
   name: "Giant Scale", cat: "person",
-  desc: "The speaker swells to giant size from the floor up on a heavy spring while the empty room stays put and falls back, the camera shudders on landing and a height ruler clocks him at 13 m.",
+  desc: "The speaker swells to giant size from the floor up on a heavy spring while the empty room stays put and falls back, the camera shudders on landing and a height ruler clocks them at 21 m.",
   use: "Big claims, 'level up' moments and openers: whenever the subject should suddenly feel larger than the room.",
   needs: ["cut", "plate", "head"],
   params: { peak: 21 },   // metres shown on the height gauge at full size (gauge marker tops out at 30)

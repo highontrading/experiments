@@ -1,7 +1,7 @@
 // Post Card: the camera makes room and a glass Instagram post springs up beside him; a double-tap lands an ember heart and the likes roll.
 FX.def("post-card", {
   name: "Post Card", cat: "ui",
-  desc: "The shot dollies aside as a dark-glass Instagram post springs up beside the speaker, showing a black-and-white still of him; a double-tap blooms an ember heart and the like count rolls up.",
+  desc: "The shot dollies aside as a dark-glass Instagram post springs up beside the speaker, showing a black-and-white still of them; a double-tap blooms an ember heart and the like count rolls up.",
   use: "Social proof, 'this post did numbers', or teasing a feed post or carousel from the same shoot.",
   needs: [],
   params: { handle: "vibe.fx", location: "Studio 04 · Berlin", likes: 12480, caption: "off-white, on purpose." },

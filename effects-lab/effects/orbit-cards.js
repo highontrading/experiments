@@ -2,7 +2,7 @@
 // with depth (scale, focus, light), a hairline orbit ring and one ember satellite, then fling out.
 FX.def("orbit-cards", {
   name: "Orbit Cards", cat: "person",
-  desc: "Vertical thumbnail cards spin in on a tilted 3D orbit around the speaker, passing behind his body and sweeping in front with real depth of field, then fling out.",
+  desc: "Vertical thumbnail cards spin in on a tilted 3D orbit around the speaker, passing behind their body and sweeping in front with real depth of field, then fling out.",
   use: "Portfolios, 'my work', series or content-library moments: anything that orbits around the person.",
   needs: ["cut", "head"],
   params: { cards: 6 },   // number of thumbnail cards on the orbit (1-12)

@@ -1,7 +1,7 @@
 // Spotlight: the house lights drop, a theatrical follow-spot swings in from above, finds him and locks; dust hangs in the beam.
 FX.def("spotlight-isolate", {
   name: "Spotlight", cat: "person",
-  desc: "The room falls to black as a theatrical follow-spot swings down from above, lands on the speaker with a soft overshoot and holds him in a hazy cone of light full of drifting dust.",
+  desc: "The room falls to black as a theatrical follow-spot swings down from above, lands on the speaker with a soft overshoot and holds them in a hazy cone of light full of drifting dust.",
   use: "Hero intros and 'all eyes on me' beats: whenever one person should own the frame.",
   needs: ["cut", "head"],
   pre: 0.0, post: 0.1,

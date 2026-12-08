@@ -21,7 +21,7 @@
 
   FX.def(ID, {
     name: "Blow Away", cat: "person",
-    desc: "The speaker erodes from one shoulder with a glowing ember edge and streams off sideways as thousands of dust particles carrying his real colours, leaving the empty room and a quiet closing line.",
+    desc: "The speaker erodes from one shoulder with a glowing ember edge and streams off sideways as thousands of dust particles carrying their real colours, leaving the empty room and a quiet closing line.",
     use: "Endings, exits and 'gone' moments: the last beat of an edit, or any time someone should vanish.",
     needs: ["cut", "plate"],
     params: { outro: "and just like that." },

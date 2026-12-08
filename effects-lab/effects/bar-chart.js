@@ -1,7 +1,7 @@
 // Bar Chart: a frosted chart card rises, seven bars spring up with counting values and one ember bar overtakes to win.
 FX.def("bar-chart", {
   name: "Bar Chart", cat: "data",
-  desc: "A frosted glass chart card rises beside him; seven bars spring up in a wave with live-counting values, then one ember bar surges past the rest and takes the crown.",
+  desc: "A frosted glass chart card rises beside them; seven bars spring up in a wave with live-counting values, then one ember bar surges past the rest and takes the crown.",
   use: "Growth, results and comparison beats: any 'look at the numbers' moment with one clear winner.",
   needs: [],
   // values: any count (about 3-12 bars), the largest fills the chart; labels: one per value; win: index of the ember bar;

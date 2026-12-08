@@ -1,8 +1,8 @@
 // Voice Note: a glass voice-message bubble springs up, the play button is pressed and a live waveform plays through.
 FX.def("voice-note", {
   name: "Voice Note", cat: "ui",
-  desc: "A glass voice-message bubble springs up beside him; play is pressed and a live waveform lights up bar by bar behind an ember playhead while the timer runs.",
-  use: "Quotes, 'she sent me this', testimonials or any line that should feel like a private voice message.",
+  desc: "A glass voice-message bubble springs up beside them; play is pressed and a live waveform lights up bar by bar behind an ember playhead while the timer runs.",
+  use: "Quotes, 'they sent me this', testimonials or any line that should feel like a private voice message.",
   needs: [],
   params: { from: "Maison", total: 14, time: "09:41" },   // total: message length in seconds (the timer runs to ~86% of it)
   pre: 0.02, post: 0.1,

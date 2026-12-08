@@ -1,7 +1,7 @@
 // Sparkles: fine four-point specular glints catch on his sunglasses and wallet chain, like light on jewellery in a product film.
 FX.def("sparkles", {
   name: "Sparkles", cat: "decor",
-  desc: "Crisp four-point specular glints flare and rotate on the corners of his sunglasses and along the silver wallet chain, with a few tiny twinkles drifting around them: light catching jewellery, not glitter.",
+  desc: "Crisp four-point specular glints flare and rotate on the corners of their sunglasses and along the silver wallet chain, with a few tiny twinkles drifting around them: light catching jewellery, not glitter.",
   use: "Fashion details, 'clean' or 'fresh' moments, product close-ups: whenever something should look polished.",
   needs: ["head"],
   pre: 0.02, post: 0.08,

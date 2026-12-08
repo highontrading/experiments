@@ -1,7 +1,7 @@
 // Letterbox Reveal: black bars close to a 2.39:1 scope frame around his face, a film title sets in the bar, an anamorphic streak passes, then the frame opens.
 FX.def("letterbox-reveal", {
   name: "Letterbox Reveal", cat: "camera",
-  desc: "Pure black bars glide in to a 2.39:1 anamorphic frame while the camera tilts up to hold his face in scope, a widely tracked serif film title sets in letter by letter in the lower bar, an anamorphic light streak drifts across, then the bars part to reveal the full frame again.",
+  desc: "Pure black bars glide in to a 2.39:1 anamorphic frame while the camera tilts up to hold their face in scope, a widely tracked serif film title sets in letter by letter in the lower bar, an anamorphic light streak drifts across, then the bars part to reveal the full frame again.",
   use: "Openers, closers and 'main character' moments: any time the edit should suddenly feel like a film.",
   needs: ["head"],
   params: { title: "The Quiet *One*", kicker: "A VIBE FX PICTURE" },   // *word* = italic

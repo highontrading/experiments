@@ -2,7 +2,7 @@
 // (scanlines, flicker, chromatic rim, slice glitches), then sweeps back down to restore him.
 FX.def("hologram", {
   name: "Hologram", cat: "person",
-  desc: "A scan beam rises from a glass floor emitter and turns him into a warm ivory light projection with scanlines, an ember chromatic rim and flicker, then sweeps back down to flesh.",
+  desc: "A scan beam rises from a glass floor emitter and turns them into a warm ivory light projection with scanlines, an ember chromatic rim and flicker, then sweeps back down to flesh.",
   use: "Future, tech, AI or 'digital twin' beats, or any moment where the speaker should feel transmitted rather than present.",
   needs: ["cut", "plate", "head"],
   pre: 0.0, post: 0.08,

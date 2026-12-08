@@ -2,7 +2,7 @@
 // the vignette deepening as the frame closes in, and a quiet lens readout. Hard-cuts back to wide at t1.
 FX.def("push-in", {
   name: "Push In", cat: "camera",
-  desc: "A smooth cinematic dolly-in with true parallax: the speaker grows faster than the room behind him while the vignette deepens and a lens readout counts the focal length.",
+  desc: "A smooth cinematic dolly-in with true parallax: the speaker grows faster than the room behind them while the vignette deepens and a lens readout counts the focal length.",
   use: "Openers and emphasis beats: whenever the next line deserves the audience's full attention.",
   needs: ["cut", "plate", "head"],
   params: { from: 35, to: 50 },   // focal length readout in mm, counts from -> to

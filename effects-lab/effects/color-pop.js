@@ -1,7 +1,7 @@
 // Color Pop: a circular wipe drains the room to rich black-and-white while he stays in full colour, with an ember gel light on the wall.
 FX.def("color-pop", {
   name: "Color Pop", cat: "person",
-  desc: "A hairline ring expands from his chest and drains the room into rich black-and-white while he stays in warm full colour, lit by a soft ember gel on the wall behind him.",
+  desc: "A hairline ring expands from their chest and drains the room into rich black-and-white while they stay in warm full colour, lit by a soft ember gel on the wall behind them.",
   use: "Make the subject the only thing that matters: hero moments, product-on-person shots, 'this is the one'.",
   needs: ["cut", "plate", "head"],
   pre: 0.02, post: 0.08,

@@ -2,7 +2,7 @@
 // slowly rotating and breathing, with dust motes drifting in the beams. He stays in front (cut-out on top).
 FX.def("light-rays", {
   name: "Light Rays", cat: "decor",
-  desc: "A light ignites behind the speaker and volumetric god-rays fan out through haze around his silhouette, slowly turning and breathing, with dust drifting in the beams.",
+  desc: "A light ignites behind the speaker and volumetric god-rays fan out through haze around their silhouette, slowly turning and breathing, with dust drifting in the beams.",
   use: "Reveals, 'the moment' beats, product or person hero shots: it turns a plain wall into a lit stage.",
   needs: ["cut", "head"],
   params: { warmth: 0.5 },   // colour of the light, 0 (neutral daylight) .. 1 (deep tungsten); also drives the Kelvin readout

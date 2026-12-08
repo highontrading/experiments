@@ -1,7 +1,7 @@
 // Neon Sign: an ember neon script flickers to life on the concrete wall behind him, spilling warm light; he stands in front of it.
 FX.def("neon-sign", {
   name: "Neon Sign", cat: "text",
-  desc: "Glass tubes on the wall behind the speaker stutter on letter by letter into a hot ember neon script, washing the concrete and his shoulders in warm light, then buzz off.",
+  desc: "Glass tubes on the wall behind the speaker stutter on letter by letter into a hot ember neon script, washing the concrete and their shoulders in warm light, then buzz off.",
   use: "Mood, nightlife or brand-name moments: any word that should feel like a place.",
   needs: ["cut", "head"],
   params: { left: "after", right: "dark" },

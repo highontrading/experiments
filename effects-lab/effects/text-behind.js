@@ -1,7 +1,7 @@
 // Text Behind: a magazine-cover masthead rises up behind the speaker's head; he stays in front and casts a soft shadow on it.
 FX.def("text-behind", {
   name: "Text Behind", cat: "person",
-  desc: "A giant serif masthead rises letter by letter from behind the speaker's shoulders and locks in behind his head like a fashion-magazine cover, with his soft shadow falling across the type.",
+  desc: "A giant serif masthead rises letter by letter from behind the speaker's shoulders and locks in behind their head like a fashion-magazine cover, with their soft shadow falling across the type.",
   use: "Titles, names and one-word themes: the classic cover look whenever the word should feel like it belongs to the shot.",
   needs: ["cut", "head"],
   params: { word: "MUSE", left: "Nº 06|THE QUIET ISSUE", right: "SS / 27|PARIS" },

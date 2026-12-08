@@ -1,7 +1,7 @@
 // Browser Window: a dark glass browser springs up, a URL types itself, an ember load bar runs and his lookbook page renders.
 FX.def("browser-window", {
   name: "Browser Window", cat: "ui",
-  desc: "A dark glass browser window springs up over the softened shot, a URL types itself, an ember load bar sweeps and an editorial lookbook page with his portrait renders in.",
+  desc: "A dark glass browser window springs up over the softened shot, a URL types itself, an ember load bar sweeps and an editorial lookbook page with their portrait renders in.",
   use: "Links, launches, 'it's live on the site' moments, or any beat that sends the viewer to a page.",
   needs: [],
   // title: *…* is set in italic

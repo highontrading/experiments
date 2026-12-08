@@ -2,7 +2,7 @@
 // leaves an outlined echo behind it. Difference-blended so it reads over the dark room and the white tee alike.
 FX.def("cascade-type", {
   name: "Cascade Type", cat: "text",
-  desc: "A giant italic serif word drops in and cascades down his torso in six stacked repeats, each leaving an outlined echo, landing on a solid line with an ember full stop.",
+  desc: "A giant italic serif word drops in and cascades down their torso in six stacked repeats, each leaving an outlined echo, landing on a solid line with an ember full stop.",
   use: "Repetition and rhythm beats: 'again', 'more', 'every day', loops and habits; words the narrator repeats or stresses.",
   needs: [],
   params: { word: "again", lines: 6 },

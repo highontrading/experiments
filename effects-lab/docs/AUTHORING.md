@@ -137,3 +137,25 @@ python3 engine/build.py r03 --workers 1                      # full reel -> out/
 6. **It is sharp:** text is crisp, nothing is accidentally blurred or clipped, and cut-out edges look clean.
 7. **Sound:** every entrance has a cue, the levels are sensible, and the sound fits the visual.
 8. **The metadata is complete:** `desc` and `use` are written well (they appear in the public catalog); `needs` and `params` are accurate.
+
+## Params and Vibe Editor (edit mode)
+
+Every effect also runs inside **Vibe Editor Pro** on other people's footage (see `vibe-editor/skills/edit/scripts/vibe_fx/`).
+Rules that keep an effect working there:
+
+- **Read every user-facing value from `this.params`** (`const P = this.params;` in `setup`, `this.params` in `frame`).
+  The `params` object lists the defaults; Vibe Editor merges a plan's per-use values over them. Defaults must render
+  exactly what the reel shows. Escape user text before `innerHTML`.
+- **Fit long text** without changing the default: measure once and shrink only when wider than the space.
+  Measure on the first `frame()` call, not in `setup()`: web fonts finish loading after `setup()` runs. Quote font
+  family names in canvas font strings (`'76px "Serif"'`; bare `Serif` is the generic serif).
+- **Footage frame numbers**: use `SF` (footage fps: 24 in reels, 30 in Vibe Editor) and `SN1` (last footage frame)
+  instead of `24` / `359`. Requests outside the footage are clamped, so absolute picks like frame 300 still work.
+- Use `k.head` / `L.track(f)` for anything that sits on the person: other footage has other framing.
+- In edit mode the HUD, grain and vignette are off (`CFG.mode === "edit"`, global `EDIT`), time is the edit's output
+  time and footage frames are only the ones the effect asks for (found by a probe pass that runs `frame()` for
+  every frame without drawing: keep `frame()` free of side effects outside the page).
+- The VIBE FX ember (`#FF5A1F` / `255, 90, 31`) is swapped for a brand colour when the plan asks: write the accent
+  exactly like that (or `var(--ember)`), never as a derived hex, if it should follow the brand.
+
+Test params with `python3 engine/paramtest.py ref|cmp|try <id>` (see the file header).

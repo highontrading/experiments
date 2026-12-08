@@ -1,7 +1,7 @@
 // Price Tag: a heavy ivory hang tag drops on its cord from his shirt hem, swings and twists with damped pendulum physics, the price rolls in.
 FX.def("price-tag", {
   name: "Price Tag", cat: "data",
-  desc: "A heavy ivory hang tag drops on its cord from his shirt hem, bounces, swings and twists like real card stock while the price rolls up on an odometer, then the cord lets go.",
+  desc: "A heavy ivory hang tag drops on its cord from their shirt hem, bounces, swings and twists like real card stock while the price rolls up on an odometer, then the cord lets go.",
   use: "Fashion, product and 'what it costs' moments: outfit breakdowns, drops, pricing reveals.",
   needs: ["head"],
   params: { brand: "MAISON", item: "Oversized Tee", detail: "IVORY · 280 GSM", price: 420, currency: "€", season: "FW26" },   // price: digits roll, other characters (e.g. ".") stay put

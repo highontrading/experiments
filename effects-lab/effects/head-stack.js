@@ -1,7 +1,7 @@
 // Head Stack: copies of his head spring out of the top of his head and stack into a swaying totem, then drop back in.
 FX.def("head-stack", {
   name: "Head Stack", cat: "person",
-  desc: "Three time-offset copies of his head pop out of the top of his head one by one and balance in a gently swaying totem, then collapse back down into him.",
+  desc: "Three time-offset copies of their head pop out of the top of their head one by one and balance in a gently swaying totem, then collapse back down into them.",
   use: "Overthinking, 'big brain' or multiple-personality beats: anything that says 'more of me' with a wink.",
   needs: ["cut", "head"],
   pre: 0.02, post: 0.1,

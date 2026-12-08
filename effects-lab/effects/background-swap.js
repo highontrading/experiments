@@ -2,7 +2,7 @@
 // bokeh, ivory paper) with angled light-edge wipes; he stays cut out in front, then the real set wipes back.
 FX.def("background-swap", {
   name: "Background Swap", cat: "person",
-  desc: "Angled light-edge wipes swap the room behind him through a warm studio sweep, an out-of-focus night city and ivory paper, while he stays perfectly cut out in front, then the real set wipes back.",
+  desc: "Angled light-edge wipes swap the room behind them through a warm studio sweep, an out-of-focus night city and ivory paper, while they stay perfectly cut out in front, then the real set wipes back.",
   use: "Location jokes, 'wherever you are' lines, lookbooks or before/after beats: any time the setting should change but the speaker shouldn't.",
   needs: ["cut"],
   pre: 0.02, post: 0.08,

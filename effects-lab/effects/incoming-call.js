@@ -2,7 +2,7 @@
 // ring pulses radiate from him, then the slide-to-answer knob swipes across and the call connects.
 FX.def("incoming-call", {
   name: "Incoming Call", cat: "ui",
-  desc: "A frosted call screen slides down over the shot with 'Vibe FX' set huge behind his head like a contact poster; ring pulses radiate, the slide-to-answer knob swipes and the call connects.",
+  desc: "A frosted call screen slides down over the shot with 'Vibe FX' set huge behind their head like a contact poster; ring pulses radiate, the slide-to-answer knob swipes and the call connects.",
   use: "Hooks and 'this is calling you' moments: announcements, drops, a brand or product 'calling'.",
   needs: ["cut", "head"],
   params: { caller: "Vibe FX" },

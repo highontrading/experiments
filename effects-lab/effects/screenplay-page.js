@@ -1,7 +1,7 @@
 // Screenplay Page: an ivory script page slides up over the shot and types his scene in mono, then an ember highlighter marks his line.
 FX.def("screenplay-page", {
   name: "Screenplay Page", cat: "frame",
-  desc: "A three-hole-punched ivory screenplay page glides up over the softened shot and types the scene in real script format (scene heading, action, character, parenthetical, dialogue), then an ember highlighter swipes across his line before the page lifts away.",
+  desc: "A three-hole-punched ivory screenplay page glides up over the softened shot and types the scene in real script format (scene heading, action, character, parenthetical, dialogue), then an ember highlighter swipes across their line before the page lifts away.",
   use: "Storytelling beats, 'POV:' setups and behind-the-scenes moments that frame the speaker as the lead of their own film.",
   needs: [],
   params: { heading: "INT. CONCRETE STUDIO — NIGHT", action: "Black lenses. Off-white tee. A chain catches the only light in the room. He doesn't move.",

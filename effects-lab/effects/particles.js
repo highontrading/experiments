@@ -2,7 +2,7 @@
 // fine motes behind him, brighter specks around him, and big defocused bokeh discs drifting past the lens.
 FX.def("particles", {
   name: "Particles", cat: "decor",
-  desc: "A warm shaft of light falls through the studio and the air fills with drifting dust in three depths: fine motes behind him, glinting specks around him and soft bokeh discs passing the lens.",
+  desc: "A warm shaft of light falls through the studio and the air fills with drifting dust in three depths: fine motes behind them, glinting specks around them and soft bokeh discs passing the lens.",
   use: "Atmosphere and pause beats: reveals, calm statements, product moments; whenever the shot should feel expensive and still.",
   needs: ["cut"],
   params: { density: 1 },   // dust amount multiplier (0.5 = half as many motes, 2 = twice as many)

@@ -2,7 +2,7 @@
 // The shadow is a time-delayed copy (it lags his movement), slides out from behind him, drifts, and slides back.
 FX.def("shadow-double", {
   name: "Shadow Double", cat: "person",
-  desc: "A key light clicks on and casts an oversized shadow double of the speaker on the wall behind him; it moves a beat late, like it has a mind of its own.",
+  desc: "A key light clicks on and casts an oversized shadow double of the speaker on the wall behind them; it moves a beat late, like it has a mind of its own.",
   use: "Alter-ego, inner-voice or 'the other side of me' beats; any moment that should feel noir and a little uncanny.",
   needs: ["cut", "plate"],
   params: { delayFrames: 9 },   // how many footage frames (24 fps) the shadow lags behind him at full extension

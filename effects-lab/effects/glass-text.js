@@ -1,7 +1,7 @@
 // Glass Text: giant letters made of frosted glass rise over the shot; the footage refracts through them and a light sweeps across.
 FX.def("glass-text", {
   name: "Glass Text", cat: "text",
-  desc: "Giant serif letters made of frosted glass rise out of a hairline over his chest: the shot blurs and refracts through each letter, edges catch the light and a specular sweep glides across.",
+  desc: "Giant serif letters made of frosted glass rise out of a hairline over their chest: the shot blurs and refracts through each letter, edges catch the light and a specular sweep glides across.",
   use: "Premium title moments and single-word statements that should feel like an object in the scene rather than a caption.",
   needs: [],
   params: { word: "Glass" },

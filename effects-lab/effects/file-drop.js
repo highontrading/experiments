@@ -1,7 +1,7 @@
 // File Drop: a glass file is dragged in and dropped onto him; a marching drop-target locks on and an upload bar runs to done.
 FX.def("file-drop", {
   name: "File Drop", cat: "ui",
-  desc: "A cursor drags a glass video file across the frame and drops it onto him; a marching drop-target outline locks around his silhouette, the file sinks in with a ripple and an upload bar runs to done.",
+  desc: "A cursor drags a glass video file across the frame and drops it onto them; a marching drop-target outline locks around their silhouette, the file sinks in with a ripple and an upload bar runs to done.",
   use: "Uploads, 'send it', submissions or 'drop your file' calls to action; any moment about sharing work.",
   needs: ["head"],
   params: { file: "reel_final.mov", size: "48.2 MB", hint: "DROP TO UPLOAD" },   // the file card shows the name's extension; size counts up during upload

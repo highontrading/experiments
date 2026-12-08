@@ -2,7 +2,7 @@
 // layered in depth (some words behind him, the last one in front), then the whole lock-up wipes out upward.
 FX.def("kinetic-type", {
   name: "Kinetic Type", cat: "text",
-  desc: "A short line lands word by word on the beat, in mixed serif, heavy sans and mono, composed tightly around the speaker with some words tucked behind him and a camera kick on every hit.",
+  desc: "A short line lands word by word on the beat, in mixed serif, heavy sans and mono, composed tightly around the speaker with some words tucked behind them and a camera kick on every hit.",
   use: "Punchlines, manifestos and slogans: any short sentence you want to feel designed rather than captioned.",
   needs: ["cut", "head"],
   // exactly four words, one per slot: big serif italic (behind him), vertical heavy sans, small mono label, big serif + ember dot

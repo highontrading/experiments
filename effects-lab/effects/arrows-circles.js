@@ -2,7 +2,7 @@
 // the chain, curved arrows and handwritten notes, then the ink retracts.
 FX.def("arrows-circles", {
   name: "Arrows & Circles", cat: "decor",
-  desc: "Marker annotations draw themselves on the shot: an ember loop circles his sunglasses, an ivory loop rings the silver chain, and curved arrows lead to handwritten notes before the ink retracts.",
+  desc: "Marker annotations draw themselves on the shot: an ember loop circles their sunglasses, an ivory loop rings the silver chain, and curved arrows lead to handwritten notes before the ink retracts.",
   use: "Pointing out details (product, outfit, a feature on screen): the editor's red-pen 'look here' moment.",
   needs: ["head"],
   params: { note1: "the shades", note2: "real silver" },

@@ -2,7 +2,7 @@
 // with counting numbers; DRIP overflows to an ember MAX.
 FX.def("stat-bars", {
   name: "Stat Bars", cat: "data",
-  desc: "Selection brackets lock onto his head and a glass character card slides up; segmented STYLE, AURA and DRIP bars fill in a stagger with counting values, and DRIP overflows to an ember MAX.",
+  desc: "Selection brackets lock onto their head and a glass character card slides up; segmented STYLE, AURA and DRIP bars fill in a stagger with counting values, and DRIP overflows to an ember MAX.",
   use: "Rating or flexing moments: outfit checks, product specs, 'stats' of a person, place or thing.",
   needs: ["head"],
   // stats: 1-5 [label, value 0..100] rows; a value of 100 overflows to an ember MAX. level: the LEVEL counter's final value

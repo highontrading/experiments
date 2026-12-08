@@ -1,7 +1,7 @@
 // Burst: a graphic starburst detonates from his open palm: streaking rays, a shock ring, flying chips, then an echo pulse.
 FX.def("burst", {
   name: "Burst", cat: "decor",
-  desc: "A crisp graphic starburst detonates from his open palm: ivory rays streak outward with ember sparks, a shock ring expands, chips tumble away and a smaller echo pulse follows.",
+  desc: "A crisp graphic starburst detonates from their open palm: ivory rays streak outward with ember sparks, a shock ring expands, chips tumble away and a smaller echo pulse follows.",
   use: "Punctuation for a reveal, a 'boom' line or a big number: anywhere a beat needs an impact.",
   needs: ["head"],
   params: { x: 450, y: 770 },   // burst origin in frame px (1080x1920), e.g. on the open palm

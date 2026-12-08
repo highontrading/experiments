@@ -1,7 +1,7 @@
 // Zoom Through: the camera dives into his sunglasses lens, an aperture iris closes to black, re-opens and pulls straight back out.
 FX.def("zoom-through", {
   name: "Zoom Through", cat: "camera",
-  desc: "The camera dives at speed into one lens of his sunglasses, a camera iris snaps shut to black and re-opens as the shot rockets back out to the wide.",
+  desc: "The camera dives at speed into one lens of their sunglasses, a camera iris snaps shut to black and re-opens as the shot rockets back out to the wide.",
   use: "A transition between ideas or scenes: 'let's go deeper', chapter breaks, before-and-after reveals.",
   needs: ["head"],
   pre: 0.0, post: 0.06,

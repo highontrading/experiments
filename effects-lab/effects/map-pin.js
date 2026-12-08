@@ -1,7 +1,7 @@
 // Map Pin: a dark vector city map tilts up in 3D perspective, its streets draw on, an ember pin drops and bounces, and a location label rises.
 FX.def("map-pin", {
   name: "Map Pin", cat: "data",
-  desc: "A dark vector city map tilts up in 3D perspective below him, streets and the river draw themselves on, an ember pin drops in with a bounce and ripple, and a glass location label rises above it.",
+  desc: "A dark vector city map tilts up in 3D perspective below them, streets and the river draw themselves on, an ember pin drops in with a bounce and ripple, and a glass location label rises above it.",
   use: "Locations and travel: 'we shot this in Paris', store openings, event venues, 'where I'm from'.",
   needs: [],
   params: { place: "Maison Studio", area: "Paris", coords: "48.8625° N · 2.3622° E", street: "RUE DE TURENNE", river: "LA SEINE" },

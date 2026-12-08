@@ -1,7 +1,7 @@
 // Smoke & Fog: layered volumetric fog rolls across the concrete floor and behind him, with a soft light shaft cutting through.
 FX.def("smoke-fog", {
   name: "Smoke & Fog", cat: "decor",
-  desc: "Layers of soft volumetric fog rise from the floor and drift at different speeds behind and in front of the speaker, swallowing his legs, while a faint light shaft cuts through the haze: a moody stage-smoke look.",
+  desc: "Layers of soft volumetric fog rise from the floor and drift at different speeds behind and in front of the speaker, swallowing their legs, while a faint light shaft cuts through the haze: a moody stage-smoke look.",
   use: "Mood shifts, mystery or 'enter the scene' moments, or to add atmosphere to a plain room.",
   needs: ["cut"],
   pre: 0.02, post: 0.1,

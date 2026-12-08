@@ -2,7 +2,7 @@
 // (fading, softening, the last one burning ember) that catch up with him and fold away.
 FX.def("clone-trail", {
   name: "Clone Trail", cat: "person",
-  desc: "The speaker dashes across the frame and back, leaving a trail of fading, time-delayed echo clones (the last one glowing ember) that snap back into him as he lands on his mark.",
+  desc: "The speaker dashes across the frame and back, leaving a trail of fading, time-delayed echo clones (the last one glowing ember) that snap back into them as they land on their mark.",
   use: "Speed, energy and 'moving fast' beats, transitions between ideas, or a stylish closer.",
   needs: ["cut", "plate"],
   params: { echoes: 6, label: "TRAIL" },   // echoes: number of clones, 1-12

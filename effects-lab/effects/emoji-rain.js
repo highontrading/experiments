@@ -2,7 +2,7 @@
 // tiny and soft behind him, crisp in the middle, huge and out of focus in front, with motion smear.
 FX.def("emoji-rain", {
   name: "Emoji Rain", cat: "decor",
-  desc: "Custom-drawn glossy chips (ivory hearts, gold stars, ember flames) tumble down in three planes of depth: soft and tiny behind him, crisp mid-air, huge and out of focus right in front of the lens.",
+  desc: "Custom-drawn glossy chips (ivory hearts, gold stars, ember flames) tumble down in three planes of depth: soft and tiny behind them, crisp mid-air, huge and out of focus right in front of the lens.",
   use: "Celebration, hype and 'the comments went crazy' beats: the tasteful replacement for a stock emoji shower.",
   needs: ["cut"],
   params: { glyphs: ["heart", "star", "flame"] },   // any of "heart", "star", "flame" (unknown names are ignored)

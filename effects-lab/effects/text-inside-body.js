@@ -2,7 +2,7 @@
 // drifting in alternating directions, fill only the cut-out; the letters are windows onto his own image.
 FX.def("text-inside-body", {
   name: "Text Inside Body", cat: "person",
-  desc: "The speaker turns into a typographic portrait: drifting lines of condensed and serif type fill only his silhouette, each letter a window onto his own image, while the room stays real.",
+  desc: "The speaker turns into a typographic portrait: drifting lines of condensed and serif type fill only their silhouette, each letter a window onto their own image, while the room stays real.",
   use: "Manifesto lines, brand words or a name: any beat where the person should literally become the message.",
   needs: ["cut", "head"],
   // words: the condensed caps lines (space-separated); italicLines / serifLines: phrases for the serif lines (joined with " · ");

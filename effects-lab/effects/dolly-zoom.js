@@ -2,7 +2,7 @@
 // with a sliding focal-length ring and a live dolly readout.
 FX.def("dolly-zoom", {
   name: "Dolly Zoom", cat: "camera",
-  desc: "The Hitchcock vertigo move: the speaker stays locked at the same size while the room behind him swells and warps toward the lens, read out on a sliding focal-length ring.",
+  desc: "The Hitchcock vertigo move: the speaker stays locked at the same size while the room behind them swells and warps toward the lens, read out on a sliding focal-length ring.",
   use: "Realisations, plot twists and 'wait, what?' beats: whenever the floor should feel like it moved.",
   needs: ["cut", "plate", "head"],
   pre: 0.02, post: 0.1,

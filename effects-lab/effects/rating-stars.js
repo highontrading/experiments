@@ -1,7 +1,7 @@
-// Rating Stars: a glass review card rises; five hairline stars fill one after another with a sweep and pop while the score counts up to 4.9.
+// Rating Stars: a glass review card rises; five hairline stars fill one after another with a sweep and pop while the score counts up to the score (default 4.8).
 FX.def("rating-stars", {
   name: "Rating Stars", cat: "data",
-  desc: "A dark-glass review card rises; five hairline stars sweep-fill with ivory one after another, each landing with a spring pop and a tiny spark, while a large serif score counts up to 4.9 and the last star stops just short of full.",
+  desc: "A dark-glass review card rises; five hairline stars sweep-fill with ivory one after another, each landing with a spring pop and a tiny spark, while a large serif score counts up to the score and the last star stops just short of full.",
   use: "Reviews, verdicts and 'would I recommend it?' moments for products, places or anything being rated.",
   needs: [],
   params: { score: 4.8, reviews: "2,481", product: "THE TEE — OFF-WHITE" },   // score: 0-5 (one decimal shown)

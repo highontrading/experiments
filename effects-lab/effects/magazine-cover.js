@@ -2,7 +2,7 @@
 // cover-star name, barcode and trim, then lifts away.
 FX.def("magazine-cover", {
   name: "Magazine Cover", cat: "text",
-  desc: "A camera flash pops and a fashion magazine cover assembles around him: a huge Didone masthead rises behind his head, cover lines slide in, his cover-star name sets across his legs and a barcode prints in the corner.",
+  desc: "A camera flash pops and a fashion magazine cover assembles around them: a huge Didone masthead rises behind their head, cover lines slide in, their cover-star name sets across their legs and a barcode prints in the corner.",
   use: "Glow-ups, launches, 'cover star' or fashion moments: whenever the person should feel like the main character.",
   needs: ["cut", "head"],
   // *word* = italic (star: the last word is italic when no * is given); coverLines: exactly three [kicker, line] pairs, top to bottom

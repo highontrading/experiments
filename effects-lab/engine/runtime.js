@@ -105,6 +105,7 @@ window.FX_META = () => Object.fromEntries(Object.values(DEFS).map(d => [d.id, { 
 
 let R;            // per-frame state
 let NEED = [];    // urls to have decoded before the screenshot
+let BGCHG = false;   // a CSS background image changed this frame: give the compositor an extra frame to paint it
 const loaded = new Map();
 function need(u) { NEED.push(u); }
 async function decodeAll() {
@@ -126,9 +127,9 @@ function mkL(item) {
     hud(m) { R.hud = m; },
     grade(o) { Object.assign(R.grade, o); },
     person(e, f) { f = f === undefined ? R.ft : f; const a = cutUrl(f); need(a);
-      if (e.dataset.f != f) { e.style.backgroundImage = `url("${a}")`; e.dataset.f = f; } },
+      if (e.dataset.f != f) { e.style.backgroundImage = `url("${a}")`; e.dataset.f = f; BGCHG = true; } },
     frameEl(e, f) { f = f === undefined ? R.ft : f; const a = srcUrl(f); need(a);
-      if (e.dataset.f != f) { e.style.backgroundImage = `url("${a}")`; e.style.backgroundSize = "100% 100%"; e.dataset.f = f; } },
+      if (e.dataset.f != f) { e.style.backgroundImage = `url("${a}")`; e.style.backgroundSize = "100% 100%"; e.dataset.f = f; BGCHG = true; } },
     srcUrl, maskUrl, cutUrl, plateUrl: CFG.plate, need,
     track: (f) => trackAt(f === undefined ? R.ft : f),
   };
@@ -228,7 +229,7 @@ window.renderAt = async (t) => {
   vis(CUTL, R.cut.on);
   if (R.cut.on) {
     const a = cutUrl(R.ft); need(a);
-    if (CUTEL.dataset.f != R.ft) { CUTEL.style.backgroundImage = `url("${a}")`; CUTEL.dataset.f = R.ft; }
+    if (CUTEL.dataset.f != R.ft) { CUTEL.style.backgroundImage = `url("${a}")`; CUTEL.dataset.f = R.ft; BGCHG = true; }
     CUTEL.style.filter = [R.cut.filter, R.vid.filter].filter(Boolean).join(" ") || "none";
     CUTEL.style.opacity = R.cut.opacity; CUTEL.style.transform = R.cut.transform || "none";
   }
@@ -243,8 +244,11 @@ window.renderAt = async (t) => {
   drawGrain(F, EDIT ? 0 : R.grade.grain);
   if (window.PROBE) return;
   await decodeAll();
+  // decode the elements actually on screen too (a separate Image warms the cache but the <img> can paint a frame late)
+  await Promise.all([VIMG, PLATE].filter(e => e.src && e.style.display !== "none").map(e => e.decode().catch(() => {})));
   await document.fonts.ready;
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  if (BGCHG) { BGCHG = false; await new Promise(r => setTimeout(r, 30)); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
 };
 window.probeUsed = () => [...USED];
 window.ready = (async () => {

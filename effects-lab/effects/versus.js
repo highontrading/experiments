@@ -1,7 +1,7 @@
 // Versus: a hairline seam splits him in two (monochrome vs colour), stat cards slide in from both sides and a glass VS badge lands on the seam.
 FX.def("versus", {
   name: "Versus", cat: "data",
-  desc: "A glowing hairline splits the frame down his centre (one half drained to monochrome), stat cards glide in from each side with counters and bars racing, and a glass 'vs' badge lands on the seam before the winner lights up in ember.",
+  desc: "A glowing hairline splits the frame down their centre (one half drained to monochrome), stat cards glide in from each side with counters and bars racing, and a glass 'vs' badge lands on the seam before the winner lights up in ember.",
   use: "This-or-that comparisons, before/after claims and myth-vs-fact beats where two options need a clear winner.",
   needs: [],
   params: { left: "Loud", leftVal: 24, right: "Quiet", rightVal: 76, metric: "RE-WEAR RATE" },   // values are percentages (0..100); the higher one wins
