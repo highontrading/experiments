@@ -1,0 +1,5827 @@
+{
+ "effects": [
+  {
+   "id": "pu_ink-dissolve",
+   "name": "Ink Dissolve",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.195,
+   "desc": "He breaks apart like a drop of ink in water: his silhouette erodes into blooming aubergine and violet ink clouds that swirl around the empty set, then the ink draws back in and he re-forms.",
+   "use": "Openers, vanish-and-return beats, or any 'now you see me' moment on a clean backdrop.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-reverse",
+     0,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.66,
+     -18,
+     0.2
+    ],
+    [
+     "pv-glow",
+     0.98,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "pu_anamorphic-flare",
+   "name": "Anamorphic Flare",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.195,
+   "t1": 2.34,
+   "desc": "A cinema anamorphic flare: a razor-thin lilac streak with a warm saffron core sweeps across the frame at eye level, throwing oval ghosts through the lens and lifting the exposure as it passes his face.",
+   "use": "Hero entrances, reveals and any shot that should suddenly feel like a film; works on any locked-off frame.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "label": "ANAMORPHIC  \u00b7  40 MM  \u00b7  T2.3"
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     -0.04,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.12,
+     -16,
+     -0.6
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -18,
+     0
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -19,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "pu_lower-third",
+   "name": "Lower Third",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.34,
+   "t1": 3.485,
+   "desc": "A broadcast-grade lower third: a plum glass plate wipes in, a hairline rule draws from a saffron tick, his name rises out of the rule in serif and the role types in beneath it in mono, then it all folds away.",
+   "use": "Introduce the speaker or a guest in the first seconds of an interview, podcast clip or fashion piece.",
+   "needs": [],
+   "params": {
+    "first": "Noah",
+    "last": "Vale",
+    "role": "Creative Director  \u00b7  Studio Velvet",
+    "index": "N\u00b001"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-pop2",
+     0.2,
+     -19,
+     -0.2
+    ],
+    [
+     "pv-typing",
+     0.32,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-glass",
+     0.62,
+     -22,
+     0.1
+    ],
+    [
+     "pv-whip",
+     0.95,
+     -19,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "pu_grade-panel",
+   "name": "Grade Panel",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.485,
+   "t1": 4.63,
+   "desc": "A glass colour-grading panel with Lift, Gamma and Gain wheels rises over his legs; a cursor drags the Gain puck toward saffron and the whole shot warms live, readouts ticking, before the grade settles back.",
+   "use": "Talking about colour, editing or 'the look', or any before/after moment where the grade itself is the point.",
+   "needs": [],
+   "params": {
+    "wheels": [
+     "Lift",
+     "Gamma",
+     "Gain"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -17
+    ],
+    [
+     "pv-pop",
+     0.12,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.17,
+     -22,
+     0
+    ],
+    [
+     "pv-pop3",
+     0.22,
+     -22,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.36,
+     -15,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.44,
+     -21,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.78,
+     -19,
+     0.3
+    ],
+    [
+     "pv-whoosh",
+     0.96,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_candlestick",
+   "name": "Candlestick Chart",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.63,
+   "t1": 5.775,
+   "desc": "A trading chart builds across the violet backdrop behind him: pearl and ink candles grow left to right under a dashed resistance line, then a saffron breakout candle punches through as the price ticker jumps.",
+   "use": "Money, growth, launch and 'it took off' moments: anything that should feel like a chart breaking out.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "ticker": "VIBE / USD  \u00b7  1H",
+    "from": 162.4,
+    "to": 184.2,
+    "badge": "BREAKOUT  +13.4%"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -24,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.16,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -24,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -24,
+     0.3
+    ],
+    [
+     "pv-riser",
+     0.36,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.62,
+     -12,
+     0.5
+    ],
+    [
+     "pv-chime",
+     0.68,
+     -18,
+     0.5
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_tilt-up",
+   "name": "Tilt Up",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.775,
+   "t1": 6.92,
+   "desc": "A fashion-film tilt: the shot cuts tight on the sneakers, the camera glides up the trousers, chain and tee to land on his face with a touch of vertical motion blur, while a tilt gauge counts to zero; then it settles back to the wide.",
+   "use": "Outfit reveals, 'fit check' moments and any full-body look you want to present head to toe.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.1,
+     -18,
+     0
+    ],
+    [
+     "pv-riser",
+     0.12,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.72,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     0.8,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pu_aurora",
+   "name": "Aurora",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.92,
+   "t1": 8.065,
+   "desc": "The violet backdrop falls to night and three aurora curtains unfurl behind him, pearl and lilac rays rippling with a thin saffron fringe and a dusting of stars, then fade back into the paper.",
+   "use": "Dreamy, cosmic or 'magic hour' beats: moods, music drops and moments that should feel otherworldly.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.1,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-glow",
+     0.34,
+     -20,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.62,
+     -22,
+     0.1
+    ],
+    [
+     "pv-reverse",
+     0.84,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_swipe-right",
+   "name": "Swipe Right",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.065,
+   "t1": 9.209,
+   "desc": "The shot shrinks into a live profile card with his name and tags; the heart is tapped, a LIKE stamp tilts in and the card swipes off to the right, revealing an 'It's a match' badge before the shot snaps back sharp.",
+   "use": "Dating, 'would you?' and approval moments, or any time the audience should vote yes on a look or an idea.",
+   "needs": [],
+   "params": {
+    "name": "Noah",
+    "age": "27",
+    "meta": "Stylist  \u00b7  2 km away",
+    "tags": [
+     "Streetwear",
+     "Film",
+     "Vinyl"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-pop",
+     0.2,
+     -20,
+     0.2
+    ],
+    [
+     "pv-click",
+     0.36,
+     -14,
+     0.2
+    ],
+    [
+     "heart-pop",
+     0.38,
+     -17,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.46,
+     -14,
+     0.6
+    ],
+    [
+     "pv-chime",
+     0.7,
+     -16
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_arch-frame",
+   "name": "Arch Frame",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.209,
+   "t1": 10.354,
+   "desc": "A deep plum wall closes in from the edges and cuts a tall arched window around him, casting a soft shadow into the shot, with a pearl hairline that draws around the arch and a saffron keystone; then the arch opens back out.",
+   "use": "Editorial, gallery or 'portrait' moments: product drops, outfit features and any shot that should feel framed like a magazine page.",
+   "needs": [],
+   "params": {
+    "caption": "PORTRAIT  \u00b7  VELVET HOUR  \u00b7  N\u00b009"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -15
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -21
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_duotone",
+   "name": "Duotone Print",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r01",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.354,
+   "t1": 11.9333,
+   "desc": "A print roller sweeps down the frame and re-inks the shot as a two-colour riso poster, deep violet shadows and saffron highlights on pearl paper; the two plates slide into register under crop marks, then a second pass prints the footage back.",
+   "use": "Poster, merch and editorial moments, or any beat that should freeze into a graphic, printed look.",
+   "needs": [],
+   "params": {
+    "label": "2-COLOUR RISO  \u00b7  VIOLET 0731 / SAFFRON 0812",
+    "proof": "PROOF 01 / 50"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     0
+    ],
+    [
+     "paper",
+     0.04,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.34,
+     -16
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.7,
+     -22,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.86,
+     -19
+    ],
+    [
+     "pv-swipe",
+     1.22,
+     -17
+    ],
+    [
+     "paper",
+     1.24,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_wireframe-scan",
+   "name": "Wireframe Scan",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.222,
+   "desc": "A pearl light-sheet scan line sweeps down his body and turns him into a glowing lilac 3D relief mesh on an ink silhouette, then sweeps back up and restores him.",
+   "use": "Tech, AI, 'analysing the fit' or reveal moments: whenever the person should feel scanned, measured or digitised.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.66,
+     -18,
+     0.2
+    ],
+    [
+     "pv-glass",
+     1.08,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_cipher-decode",
+   "name": "Cipher Decode",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.222,
+   "t1": 2.394,
+   "desc": "A word arrives as flickering mono cipher glyphs that lock in one by one, left to right, into a tall pearl serif word over a hairline key-progress rule.",
+   "use": "Reveals, secrets, 'the code to\u2026' and keyword moments: any word that should feel cracked open.",
+   "needs": [],
+   "params": {
+    "word": "SECRET",
+    "key": "7F\u00b73A\u00b7C1"
+   },
+   "sfx": [
+    [
+     "pv-typing",
+     0.02,
+     -22,
+     0
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.39,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.48,
+     -22,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.57,
+     -21,
+     0.15
+    ],
+    [
+     "pv-tick",
+     0.66,
+     -21,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.76,
+     -17,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_bullet-time",
+   "name": "Bullet Time",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.394,
+   "t1": 3.565,
+   "desc": "Time ramps into a freeze mid-gesture and the camera orbits the frozen moment: the backdrop slides in parallax, dust hangs in the air at different depths and frozen air ripples ring his fingertip, then time snaps back.",
+   "use": "The hero beat of a gesture or a punchline: freeze the decisive moment and walk the camera around it.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "freeze": 72
+   },
+   "sfx": [
+    [
+     "pv-reverse",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -13
+    ],
+    [
+     "pv-pad",
+     0.22,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.34,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.66,
+     -20,
+     0.5
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "pu_receipt",
+   "name": "Receipt",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.565,
+   "t1": 4.737,
+   "desc": "A slim glass printer appears beside him and a pearl paper receipt feeds out line by line, itemising his outfit with prices and a total, before a saffron PAID stamp lands and the slip tears away.",
+   "use": "Outfit breakdowns, 'cost of the look', price reveals or any list that should read like a bill.",
+   "needs": [],
+   "params": {
+    "store": "Atelier Violet",
+    "items": [
+     [
+      "SUNGLASSES",
+      "210.00"
+     ],
+     [
+      "IVORY TEE",
+      "48.00"
+     ],
+     [
+      "SILVER CHAIN",
+      "36.00"
+     ],
+     [
+      "WIDE TROUSERS",
+      "120.00"
+     ],
+     [
+      "SNEAKERS",
+      "140.00"
+     ]
+    ],
+    "total": "$554"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -19,
+     0.4
+    ],
+    [
+     "pv-typing",
+     0.08,
+     -17,
+     0.4
+    ],
+    [
+     "paper",
+     0.3,
+     -22,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.8,
+     -13,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -17,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "pu_funnel",
+   "name": "Funnel",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.737,
+   "t1": 5.909,
+   "desc": "A glass analytics card rises beside his legs and a tapering four-stage conversion funnel pours full from left to right, each stage counting up as the light reaches it, ending on a glowing saffron final stage.",
+   "use": "Growth, sales and creator-stat moments: reach to followers, visitors to buyers, any 'this is how it converts' beat.",
+   "needs": [],
+   "params": {
+    "stages": [
+     [
+      "REACH",
+      2400000
+     ],
+     [
+      "VIEWS",
+      860000
+     ],
+     [
+      "SAVES",
+      112000
+     ],
+     [
+      "FOLLOWS",
+      18400
+     ]
+    ],
+    "period": "LAST 30 DAYS"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-riser",
+     0.12,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.39,
+     -21,
+     -0.15
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -21,
+     0.15
+    ],
+    [
+     "pv-pop2",
+     0.7,
+     -16,
+     0.5
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_moonrise",
+   "name": "Moonrise",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.909,
+   "t1": 7.081,
+   "desc": "The violet studio dims to dusk as a huge cratered pearl moon rises from behind the floor seam, warm saffron at the horizon and cooling as it climbs, until it halos his head and rim-lights him.",
+   "use": "Night, dream, calm or 'main character' moments: an elegant reveal that turns the backdrop into a sky.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -16
+    ],
+    [
+     "pv-riser",
+     0.02,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -19,
+     0.2
+    ],
+    [
+     "pv-glow",
+     0.62,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_viewfinder-rec",
+   "name": "Viewfinder REC",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.081,
+   "t1": 8.253,
+   "desc": "A cinema-camera viewfinder powers on over the shot: crisp corner brackets, a blinking saffron REC dot with running timecode, battery and exposure readouts, live audio meters, and an autofocus box that hunts and then locks onto his face.",
+   "use": "Behind-the-scenes, 'we're rolling', vlog or creator moments: any beat that should feel shot live on a real camera.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -16
+    ],
+    [
+     "pv-glass",
+     0.04,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.38,
+     -21
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.56,
+     -17
+    ],
+    [
+     "record-stop",
+     1.02,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_levitate",
+   "name": "Levitate",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.253,
+   "t1": 9.424,
+   "desc": "He lifts gently off the studio floor and hovers with a slow weightless bob while his floor shadow shrinks and softens, a pearl ripple rings out across the floor and fine motes drift up beneath him, before he settles back down.",
+   "use": "Calm, confidence, 'feeling light' or surreal moments: when the person should seem above it all.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "height": 150
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -21
+    ],
+    [
+     "pv-glow",
+     0.08,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -20,
+     0.2
+    ],
+    [
+     "pv-pad",
+     0.36,
+     -23
+    ],
+    [
+     "pv-thump",
+     1.1,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pu_watch-rings",
+   "name": "Watch Rings",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.424,
+   "t1": 10.596,
+   "desc": "A round ink-glass watch face blooms beside his head and three activity rings in pearl, lilac and saffron sweep closed on staggered springs around a step count that races up, each ring lapping its own start with a soft shadowed cap.",
+   "use": "Fitness, habits, goals and 'daily routine' moments: any stat that should feel achieved and closed.",
+   "needs": [],
+   "params": {
+    "stat": 12480,
+    "unit": "STEPS",
+    "rows": [
+     [
+      "MOVE",
+      "640/600",
+      "KCAL"
+     ],
+     [
+      "EXERCISE",
+      "42/30",
+      "MIN"
+     ],
+     [
+      "STAND",
+      "12/12",
+      "HR"
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -18
+    ],
+    [
+     "pv-riser",
+     0.06,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-chime",
+     0.7,
+     -15,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -22,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "pu_weight-shift",
+   "name": "Weight Shift",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r02",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.596,
+   "t1": 11.9333,
+   "desc": "A huge pearl word on the backdrop behind him breathes from hairline thin to ultra bold in a letter-by-letter ripple, tracked by a minimal weight-axis slider, then exhales back to a hairline and fades.",
+   "use": "Emphasis, confidence and 'level up' moments: when one word should visibly gain weight behind the speaker.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "word": "HEAVY"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18
+    ],
+    [
+     "pv-riser",
+     0.08,
+     -20
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -12
+    ],
+    [
+     "pv-pad",
+     0.62,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.06,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pu_tiny-me",
+   "name": "Tiny Me",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.195,
+   "desc": "A 1:6 scale copy of him drops onto a floating pearl plinth beside him, squashes on landing, gets measured with a live dimension line, then pops away in a ring of light.",
+   "use": "Playful 'mini me', collectible or 'pocket version' beats, or to introduce a smaller spin-off of the main idea.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "title": "Mini me",
+    "scale": 6,
+    "heightCm": 186
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-pop2",
+     0.29,
+     -14,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.44,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-pop",
+     0.97,
+     -14,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "pu_kaleidoscope",
+   "name": "Kaleidoscope",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.195,
+   "t1": 2.34,
+   "desc": "An iris opens from his chest into a turning 12-wedge kaleidoscope built from the live footage, with hairline seams and a dial readout, then folds back into the shot.",
+   "use": "Dreamy transitions, music drops and 'mind-blown' beats: anywhere the edit should briefly turn hypnotic.",
+   "needs": [],
+   "params": {
+    "wedges": 12
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.08,
+     -18
+    ],
+    [
+     "pv-glass",
+     0.3,
+     -21,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.82,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "pu_code-editor",
+   "name": "Code Editor",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.34,
+   "t1": 3.485,
+   "desc": "A glass code editor slides up and types a few lines of 'style code'; as each line lands it applies live: a saffron rim light wraps his silhouette and a soft halo blooms behind him.",
+   "use": "Tech, AI and creator-tool content, or any 'I can program my look / my content' beat.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "file": "subject.vibe",
+    "color": "#FFB547"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-typing",
+     0.16,
+     -19
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -16,
+     0.1
+    ],
+    [
+     "pv-shimmer",
+     0.68,
+     -19
+    ],
+    [
+     "pv-chime",
+     0.82,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_flight-arcs",
+   "name": "Flight Arcs",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.485,
+   "t1": 4.63,
+   "desc": "A frosted panel rises with a fine dotted world map; flight arcs draw themselves city to city while a saffron plane rides the transatlantic arc and the distance counter runs.",
+   "use": "Travel, global reach, shipping or 'clients in 40 countries' moments: any beat about distance or worldwide scale.",
+   "needs": [],
+   "params": {
+    "route": "LAX JFK LHR DXB SIN HND",
+    "km": 31920
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -21
+    ],
+    [
+     "pv-whoosh",
+     0.3,
+     -19,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.52,
+     -24,
+     0.3
+    ],
+    [
+     "pv-pop3",
+     0.74,
+     -19,
+     0.1
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_laser-grid",
+   "name": "Laser Grid",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.63,
+   "t1": 5.775,
+   "desc": "Thin lilac laser beams fan out from two emitters through studio haze, tracing a glowing grid across the backdrop and a perspective grid on the floor behind him; a saffron scan line sweeps it before it cuts out.",
+   "use": "Tech, gaming, music or 'entering the system' beats: a show-lighting moment that turns the plain studio into a stage.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.16,
+     -19,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.34,
+     -19
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_pixel-reveal",
+   "name": "Pixel Reveal",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.775,
+   "t1": 6.92,
+   "desc": "The shot snaps into huge colour-averaged pixel blocks, then resolves in six crisp steps (each with a hairline block grid and a resolution readout) until it lands tack-sharp.",
+   "use": "Reveals, 'loading the real me', before/after and glow-up beats: anything that should resolve into focus.",
+   "needs": [],
+   "params": {
+    "steps": "96 64 40 24 12 6"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -15
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -19
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.68,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.8,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.82,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_floor-type",
+   "name": "Floor Type",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.92,
+   "t1": 8.066,
+   "desc": "Huge serif type lies flat on the studio floor in true perspective, glides out from under the backdrop seam toward camera beneath his feet, with a saffron runway rule, then rushes past the lens.",
+   "use": "Fashion, runway and title moments: a location-style title card that lives in the set instead of on top of it.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "front row",
+    "sub": "Season 03 \u2014 Velvet Hour"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -15
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -21
+    ],
+    [
+     "pv-whip",
+     0.92,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pu_band-shift",
+   "name": "Band Shift",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.066,
+   "t1": 9.211,
+   "desc": "His figure slices into ten horizontal bands that glide sideways in a staggered wave with motion blur and hairline cut marks, then spring back into perfect register with a saffron 'aligned' tick.",
+   "use": "Glitch-free 'out of sync / back in sync' beats, remixes, identity or 'I contain multitudes' moments, and stylish rhythmic transitions.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {
+    "bands": 10,
+    "amplitude": 150
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.02,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     0.12,
+     -19,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.56,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.8,
+     -14
+    ],
+    [
+     "pv-click",
+     0.84,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pu_tap-to-pay",
+   "name": "Tap to Pay",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.211,
+   "t1": 10.356,
+   "desc": "A frosted contactless pay sheet springs up with a velvet card and the amount; the reader waves pulse, a saffron ring sweeps closed and a check draws in as the status flips to Done.",
+   "use": "Prices, purchases, 'link in bio / buy now' calls to action, and any 'that was easy' moment.",
+   "needs": [],
+   "params": {
+    "merchant": "Velvet Studio",
+    "amount": "\u20ac240.00",
+    "item": "Oversized tee \u00b7 Ivory",
+    "last4": "0303"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -22
+    ],
+    [
+     "pv-riser",
+     0.44,
+     -26
+    ],
+    [
+     "pv-chime",
+     0.8,
+     -14
+    ],
+    [
+     "pv-pop",
+     0.82,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_constellation",
+   "name": "Constellation",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r03",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.356,
+   "t1": 11.9333,
+   "desc": "The backdrop dims to a night sky, stars ignite around his silhouette and hairlines connect them into a constellation of his figure, led by one saffron alpha star, before it is named like a star chart.",
+   "use": "Destiny, 'written in the stars', aspiration and big-reveal beats, or a dreamy closer for a reel.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "name": "Homo Stilus",
+    "meta": "RA 10h 21m \u00b7 Dec +35\u00b0"
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.26,
+     -24,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.9,
+     -17,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     1.36,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_before-after",
+   "name": "Before After",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.182,
+   "desc": "A comparison slider glides across the frame: left of the pearl handle the shot is a flat, washed-out log capture, right of it the rich final grade, with BEFORE / AFTER tags riding the line.",
+   "use": "Colour, retouch or styling reveals: any 'look at the difference' moment.",
+   "needs": [],
+   "params": {
+    "before": "Before",
+    "after": "After",
+    "beforeMeta": "LOG \u00b7 S-GAMUT",
+    "afterMeta": "VELVET GRADE"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.02,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.2,
+     -18
+    ],
+    [
+     "pv-whip",
+     0.46,
+     -19,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.74,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.95,
+     -20,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "pu_hourglass",
+   "name": "Hourglass",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.182,
+   "t1": 2.315,
+   "desc": "An elegant glass hourglass with lacquered plum caps floats in beside him, turns over with real weight and pours glowing saffron sand while a serif timer counts down.",
+   "use": "Deadlines, 'time is running out', limited drops and countdown beats.",
+   "needs": [],
+   "params": {
+    "label": "Time left",
+    "from": 60,
+    "to": 12
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.18,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -14,
+     -0.4
+    ],
+    [
+     "tick-tock",
+     0.58,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.95,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "pu_blueprint",
+   "name": "Blueprint",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.315,
+   "t1": 3.447,
+   "desc": "A scan line sweeps down and redraws him as a pearl line drawing on an indigo drafting grid, with a centre line, a measured height, labelled callouts and a title block.",
+   "use": "Breakdowns, 'how it's made', outfit specs or any 'let me show you the details' beat.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "height": "1 860",
+    "title": "VF\u201404 / LOOK 07"
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -17,
+     0
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.6,
+     -19,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pu_parallax-drift",
+   "name": "Parallax Drift",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.447,
+   "t1": 4.579,
+   "desc": "The frame separates into three floating glass panes, the backdrop, him and a layer of light, that swing in 2.5D so the depth slides apart in parallax, then snap back into one flat shot.",
+   "use": "Depth and 'behind the scenes' beats, reveals, or any moment that should feel dimensional.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-glass",
+     0.16,
+     -19,
+     0.2
+    ],
+    [
+     "pv-pad",
+     0.24,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.5,
+     -21,
+     0.4
+    ],
+    [
+     "pv-thump",
+     1.02,
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "pu_definition",
+   "name": "Definition",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.579,
+   "t1": 5.712,
+   "desc": "A pearl dictionary card tilts up into frame: the headword sets in large serif, phonetics and part of speech slide in, the definition writes on word by word and a saffron highlighter sweeps the key phrase.",
+   "use": "Introducing a term, a brand word or a concept: 'what does X actually mean?'.",
+   "needs": [],
+   "params": {
+    "word": "vibe",
+    "phon": "/va\u026ab/",
+    "pos": "noun",
+    "def": "the feeling a person or place <m>gives off</m>, read in a second and never explained.",
+    "syn": "aura \u00b7 presence \u00b7 energy"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "paper",
+     0.05,
+     -20
+    ],
+    [
+     "pv-pop",
+     0.14,
+     -20
+    ],
+    [
+     "pv-typing",
+     0.3,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.56,
+     -20,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_pearl-orbs",
+   "name": "Pearl Orbs",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.712,
+   "t1": 6.844,
+   "desc": "Two tilted rings of glossy, iridescent pearls spin up around him, sliding behind his body and sweeping past in front with depth, soft violet shadows and one golden pearl, then spiral away.",
+   "use": "Luxury, jewellery and 'elevated' moments, or to make a plain stand-up shot feel precious.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "count": 16
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.3,
+     -21,
+     0.4
+    ],
+    [
+     "pv-chime",
+     0.5,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-reverse",
+     0.95,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_tile-flip",
+   "name": "Tile Flip",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.844,
+   "t1": 7.976,
+   "desc": "The whole frame breaks into a grid of 60 tiles that turn over in a diagonal wave, revealing a violet ink print of the same shot on their backs, then ripple back to the live picture.",
+   "use": "Transitions, section changes and 'switch it up' beats; strong on a cut to a new look.",
+   "needs": [],
+   "params": {
+    "cols": 6,
+    "rows": 10
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.06,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.14,
+     -22,
+     0
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -22,
+     0.4
+    ],
+    [
+     "pv-pop",
+     0.36,
+     -20
+    ],
+    [
+     "pv-swipe",
+     0.56,
+     -19,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.7,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.98,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "pu_crop-handles",
+   "name": "Crop Handles",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 8,
+   "of": 10,
+   "t0": 7.976,
+   "t1": 9.108,
+   "desc": "A photo-editor crop frame snaps onto the shot; a touch drags its pearl handles in to a 9:16 portrait crop with a live rule-of-thirds grid and aspect chips, then the frame punches into the new crop.",
+   "use": "Reframes, 'zoom in on this', punch-ins and any edit-process moment.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "ratio": "9:16"
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.04,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.16,
+     -19,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -23
+    ],
+    [
+     "pv-click",
+     0.52,
+     -17,
+     0.2
+    ],
+    [
+     "pv-whip",
+     0.62,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.8,
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "pu_radar-chart",
+   "name": "Radar Chart",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.108,
+   "t1": 10.241,
+   "desc": "He glides aside across the backdrop to make room for a glass panel where a six-axis spider chart of style stats draws itself: rings, spokes, then a lilac shape whose vertices spring out to their values while the overall score counts up.",
+   "use": "Ratings, breakdowns, comparisons or 'scoring' an outfit, product or person across several traits.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "title": "Style index",
+    "axes": [
+     "FIT",
+     "TONE",
+     "CUT",
+     "FABRIC",
+     "EDGE",
+     "AURA"
+    ],
+    "values": [
+     0.9,
+     0.76,
+     0.84,
+     0.68,
+     0.97,
+     0.86
+    ],
+    "score": 9.2
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18,
+     0.3
+    ],
+    [
+     "pv-glass",
+     0.1,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-pop",
+     0.3,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-pop2",
+     0.36,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-pop3",
+     0.42,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-chime",
+     0.66,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_frosted-glass",
+   "name": "Frosted Glass",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r04",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.241,
+   "t1": 11.9333,
+   "desc": "A pane of beaded frosted glass glides across the frame and fogs everything to soft violet light, then a finger-wiped streak clears a sharp band across his face, with wet edges, water beads and drip trails, before the pane slides away.",
+   "use": "Mystery reveals, 'look closer' moments, weather and mood beats, or as an elegant reveal of the speaker.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -16,
+     0.5
+    ],
+    [
+     "pv-whoosh",
+     0.02,
+     -18,
+     0.4
+    ],
+    [
+     "pv-pad",
+     0.2,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.42,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-shimmer",
+     0.62,
+     -22,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.84,
+     -19,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     1.42,
+     -18,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "pu_step-out",
+   "name": "Step Out",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.228,
+   "desc": "A luminous, translucent copy of him peels out of his own body and walks toward the lens, trailing soft echoes and racking out of focus as a depth gauge counts the distance down.",
+   "use": "Openers, 'the real me' or 'step forward' beats: any moment that should feel like an out-of-body reveal.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.02,
+     -15,
+     0.1
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -21,
+     0.25
+    ],
+    [
+     "pv-glow",
+     0.46,
+     -20,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -22,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "pu_long-exposure",
+   "name": "Long Exposure",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.228,
+   "t1": 2.406,
+   "desc": "The shutter opens on bulb: as he raises his hand the motion smears into after-images and his hand paints a glowing light trail across the frame, then the shutter snaps shut.",
+   "use": "Any gesture or hand move you want to underline: points, reveals, 'look at this', or simply to make movement feel cinematic.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -16,
+     -0.2
+    ],
+    [
+     "pv-riser",
+     0.08,
+     -25,
+     -0.3
+    ],
+    [
+     "pv-shimmer",
+     0.44,
+     -18,
+     -0.35
+    ],
+    [
+     "pv-glow",
+     0.6,
+     -21,
+     -0.3
+    ],
+    [
+     "shutter",
+     1.02,
+     -15,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pu_type-wrap",
+   "name": "Type Wrap",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.406,
+   "t1": 3.584,
+   "desc": "A magazine-style paragraph with a drop cap sets itself on the backdrop and wraps tightly around his silhouette, reflowing live as he raises his arm.",
+   "use": "Fashion, editorial or 'story' beats: when you want the frame to feel like a printed magazine spread built around the subject.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "text": "Style is the shape you leave in a room\u2026"
+   },
+   "sfx": [
+    [
+     "pv-typing",
+     0.02,
+     -20,
+     -0.2
+    ],
+    [
+     "paper",
+     0.04,
+     -20,
+     0.2
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -22,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -20,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pu_ar-try-on",
+   "name": "AR Try-On",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.584,
+   "t1": 4.762,
+   "desc": "The shot pushes in on his face, AR tracking points and a mesh lock onto his sunglasses, and a glass try-on card swaps the frames from onyx to champagne to lilac acetate in real time.",
+   "use": "Product, eyewear or fashion moments: 'try it on', 'which colour?', or any beat that needs a shoppable AR feel.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "product": "Rectangle No. 04",
+    "finishes": "Onyx, Champagne, Lilac"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17,
+     0
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -21,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.22,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-glass",
+     0.3,
+     -18,
+     0
+    ],
+    [
+     "pv-pop",
+     0.44,
+     -17,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.46,
+     -21,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.7,
+     -16,
+     0.35
+    ],
+    [
+     "pv-chime",
+     0.72,
+     -20,
+     0
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pu_scatter-plot",
+   "name": "Scatter Plot",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.762,
+   "t1": 5.94,
+   "desc": "Axes draw themselves across the backdrop behind him, forty-odd pearl data points fly in and settle, then a saffron regression line with a confidence band fits through them as the R\u00b2 counts up.",
+   "use": "Any 'the more X, the more Y' or correlation claim: growth, effort vs results, before/after trends.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "xLabel": "Hours practised",
+    "yLabel": "Style",
+    "r2": 0.91
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.2
+    ],
+    [
+     "pv-pop",
+     0.12,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.2,
+     -22,
+     0.1
+    ],
+    [
+     "pv-pop3",
+     0.28,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -24,
+     0
+    ],
+    [
+     "pv-riser",
+     0.42,
+     -24,
+     0
+    ],
+    [
+     "pv-glow",
+     0.62,
+     -18,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pu_mirror-ball",
+   "name": "Mirror Ball",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.94,
+   "t1": 7.118,
+   "desc": "The studio lights drop as a hand-built faceted mirror ball lowers in on a chain and spins, throwing pearl and lilac light spots that sweep across the violet backdrop, the floor and him.",
+   "use": "Party, launch, celebration or 'let's go' beats; any moment that should suddenly feel like a night out.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.24,
+     -15,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.28,
+     -17,
+     0
+    ],
+    [
+     "pv-glass",
+     0.5,
+     -21,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.72,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "pu_fold",
+   "name": "Fold",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.118,
+   "t1": 8.296,
+   "desc": "The shot lifts off the table like a printed card, the bottom half folds up over the top in real 3D to reveal a pearl paper back with a printed fold mark, then swings open and lies flat again.",
+   "use": "Transitions between ideas, 'flip the script' moments, chapter breaks, or anything about print, paper and fashion editorial.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "paper",
+     0.06,
+     -14,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.12,
+     -18,
+     0
+    ],
+    [
+     "pv-thump",
+     0.44,
+     -16,
+     0
+    ],
+    [
+     "paper",
+     0.62,
+     -16,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.64,
+     -20,
+     0
+    ],
+    [
+     "pv-pop",
+     0.96,
+     -22,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pu_volume-slider",
+   "name": "Volume Slider",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.296,
+   "t1": 9.474,
+   "desc": "A frosted phone volume capsule slides in from the left edge and the level ramps up in clicking steps, speaker waves blooming, until it hits MAX with a rubber-band stretch and a saffron glow.",
+   "use": "'Turn it up', loud opinions, drops and hype moments, or anything about sound and attention.",
+   "needs": [],
+   "params": {
+    "from": 25,
+    "to": 100
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.6
+    ],
+    [
+     "pv-tick",
+     0.17,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.35,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.43,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.51,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.59,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-pop",
+     0.73,
+     -14,
+     -0.4
+    ],
+    [
+     "pv-glow",
+     0.75,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     1,
+     -21,
+     -0.6
+    ]
+   ]
+  },
+  {
+   "id": "pu_sundial-shadow",
+   "name": "Sundial Shadow",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.474,
+   "t1": 10.652,
+   "desc": "Roman hour marks set themselves in a ring on the studio floor and his own long shadow sweeps around his feet like a sundial, a warm light pool crossing the backdrop and a solar clock counting the day.",
+   "use": "Time, routine, consistency or 'all day' beats: a day-in-the-life, 'every single day', or before/after-time stories.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -22,
+     0
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -23,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.14,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -23,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.26,
+     -23,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.32,
+     -23,
+     0.5
+    ],
+    [
+     "pv-whoosh",
+     0.18,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.92,
+     -19,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -22,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pu_translate",
+   "name": "Translate",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r05",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.652,
+   "t1": 11.9333,
+   "desc": "A big serif caption rolls in place through Spanish, Japanese, Hindi, Korean and Arabic, each script blurring up and out as the next rises in, while a language rail tracks it with a saffron marker, then it lands back in English.",
+   "use": "Global-audience beats, 'in any language', multilingual creators, travel, or captions that should feel universal.",
+   "needs": [],
+   "params": {
+    "en": "Stay original."
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.37,
+     -21,
+     -0.1
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -21,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.63,
+     -21,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.76,
+     -21,
+     0.1
+    ],
+    [
+     "pv-chime",
+     0.9,
+     -18,
+     0
+    ],
+    [
+     "pv-reverse",
+     1.12,
+     -21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "pu_pop-art-quad",
+   "name": "Pop Art Quad",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.218,
+   "desc": "A hairline cross splits the frame and it springs into four screen-print tiles of him, saffron, lilac, plum and pearl duotones with Ben-Day dots, that swap colourways once before folding back into the shot.",
+   "use": "Fashion and personality beats, 'four sides of me' or outfit drops: anywhere a Warhol-style repeat says icon.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "labels": "SAFFRON, LILAC, PLUM, PEARL"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0.02,
+     -18
+    ],
+    [
+     "pv-whip",
+     0.07,
+     -16,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.12,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-pop3",
+     0.16,
+     -20,
+     0.5
+    ],
+    [
+     "pv-pop",
+     0.2,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.24,
+     -21,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.62,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "pu_stop-motion",
+   "name": "Stop Motion",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.218,
+   "t1": 2.386,
+   "desc": "The footage drops to choppy 8 fps like hand-animated stop-motion, with per-frame jitter, a lilac onion-skin ghost of the last frame and a glass exposure-sheet strip that steps one thumbnail per frame.",
+   "use": "Playful or handmade beats, 'frame by frame' explanations, or to make a simple pose feel crafted and tactile.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "fps": 8
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-tick",
+     0.157,
+     -21
+    ],
+    [
+     "pv-tick2",
+     0.282,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.407,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.532,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.657,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.782,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.907,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_tracking-expand",
+   "name": "Tracking Expand",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.386,
+   "t1": 3.553,
+   "desc": "A huge serif masthead word sits above his head; its letter-spacing opens wide until the letters touch the frame edges, then snaps back tight on a spring, with a live type-spec dimension line and tracking readout.",
+   "use": "Words about room, scale or breathing space ('space', 'wide', 'slow down'), or any title you want to feel typographic and editorial.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "SPACE"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.16,
+     -16,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.34,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.5,
+     -20
+    ],
+    [
+     "pv-thump",
+     0.7,
+     -13
+    ],
+    [
+     "pv-tick2",
+     0.76,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_listening",
+   "name": "Listening",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.553,
+   "t1": 4.721,
+   "desc": "A glassy violet orb with a swirling liquid core listens, throwing out pearl pulse rings and a live ring of level bars, then condenses into the cover art of a track card that names the song.",
+   "use": "Music moments, 'what's this song?', soundtrack credits, or any beat where the video 'recognises' something.",
+   "needs": [],
+   "params": {
+    "title": "Velvet Hour",
+    "artist": "Nocturne Avenue",
+    "meta": "MATCH 98% \u00b7 3:42"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -16
+    ],
+    [
+     "pv-pad",
+     0.05,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.44,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.6,
+     -14
+    ],
+    [
+     "pv-pop",
+     0.66,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_sankey",
+   "name": "Sankey Flow",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.721,
+   "t1": 5.889,
+   "desc": "A glass data card rises over his legs; from a single '100K views' source, translucent lilac ribbons pour out and split into four outcomes whose nodes fill and counters run, with a light sheen travelling along the flows and the key outcome in saffron.",
+   "use": "Explaining where something goes: views to follows, budget to categories, traffic to conversions, any 'one becomes many' breakdown.",
+   "needs": [],
+   "params": {
+    "source": "100K views",
+    "outcomes": "Watched 52, Saved 24, Shared 16, Followed 8"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.1,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.22,
+     -19
+    ],
+    [
+     "pv-pop2",
+     0.42,
+     -21,
+     0.3
+    ],
+    [
+     "pv-pop3",
+     0.48,
+     -21,
+     0.35
+    ],
+    [
+     "pv-pop",
+     0.54,
+     -21,
+     0.4
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -17,
+     0.45
+    ]
+   ]
+  },
+  {
+   "id": "pu_fireflies",
+   "name": "Fireflies",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.889,
+   "t1": 7.057,
+   "desc": "The studio dims to dusk and warm saffron fireflies drift and blink around him in depth: tiny sharp ones on the backdrop behind, soft bokeh ones floating past the lens, each casting a faint glow on the paper.",
+   "use": "Dreamy, romantic or 'magic hour' beats, soft intros and outros, or any moment that should feel warm and alive.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "count": 48
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -18
+    ],
+    [
+     "pv-pad",
+     0.04,
+     -22
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -26,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.64,
+     -26,
+     -0.4
+    ],
+    [
+     "pv-glow",
+     0.8,
+     -24,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "pu_photo-booth",
+   "name": "Photo Booth",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.057,
+   "t1": 8.225,
+   "desc": "Four quick booth flashes capture his pose; with each one a pearl paper strip feeds out of a sleek slot beside him, its frames developing from dark into violet-silver portraits, then the finished strip swings gently and drops away.",
+   "use": "Fun personal moments, outfit or pose sequences, 'memories' and behind-the-scenes beats: anything that should feel like a keepsake.",
+   "needs": [],
+   "params": {
+    "caption": "Vibe FX",
+    "date": "08 \u00b7 12 \u00b7 26"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -20
+    ],
+    [
+     "camera-flash",
+     0.06,
+     -17
+    ],
+    [
+     "shutter",
+     0.2,
+     -18
+    ],
+    [
+     "camera-flash",
+     0.34,
+     -18
+    ],
+    [
+     "shutter",
+     0.48,
+     -17
+    ],
+    [
+     "paper",
+     0.54,
+     -18
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_go-live",
+   "name": "Go Live",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.225,
+   "t1": 9.392,
+   "desc": "A glass 'Go Live' button is pressed and morphs up into a saffron LIVE badge, a viewer count races into the thousands, soft pearl and lilac hearts float up the right edge and live comments slide in.",
+   "use": "Announcing a livestream, launches and drops, 'we're live' energy, or any moment that should feel real-time and social.",
+   "needs": [],
+   "params": {
+    "viewers": 12480,
+    "comments": "mila.v: the chain detail, orin: this grade is unreal"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18
+    ],
+    [
+     "pv-click",
+     0.15,
+     -13
+    ],
+    [
+     "pv-whip",
+     0.22,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.38,
+     -16
+    ],
+    [
+     "heart-pop",
+     0.5,
+     -22,
+     0.6
+    ],
+    [
+     "pv-pop3",
+     0.58,
+     -22,
+     -0.4
+    ],
+    [
+     "heart-pop",
+     0.7,
+     -23,
+     0.6
+    ],
+    [
+     "pv-pop2",
+     0.78,
+     -22,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "pu_bubble-chart",
+   "name": "Bubble Chart",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.392,
+   "t1": 10.56,
+   "desc": "Glassy pearl and lilac bubbles, sized by value, spring out of the backdrop and drift into place around him, tucked behind his silhouette, with counting serif values and mono labels; the biggest driver glows saffron.",
+   "use": "Showing what matters most at a glance: drivers, shares, priorities, budget splits, top reasons; the biggest bubble is the takeaway.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "title": "What drives reach",
+    "data": "Hook 38, Saves 24, Shares 16, Watch 11, CTA 6, Bio 5"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.04,
+     -16,
+     -0.5
+    ],
+    [
+     "pv-pop2",
+     0.1,
+     -18,
+     0.5
+    ],
+    [
+     "pv-pop3",
+     0.16,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-pop",
+     0.21,
+     -20,
+     0.4
+    ],
+    [
+     "bubble",
+     0.26,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.3,
+     -22,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_3d-print",
+   "name": "3D Print",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r06",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.56,
+   "t1": 11.9333,
+   "desc": "A laser line sweeps down and leaves only a lilac slicer preview of him; then a gantry print head with a saffron-hot nozzle zig-zags upward from the floor, laying him back down in glowing, cooling layers with a live layer counter.",
+   "use": "Builds, launches and 'made from scratch' moments, product or outfit reveals, or a strong closing beat where he is re-assembled.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "layers": 480
+   },
+   "sfx": [
+    [
+     "pv-reverse",
+     0,
+     -18
+    ],
+    [
+     "pv-glass",
+     0.2,
+     -20
+    ],
+    [
+     "pv-riser",
+     0.24,
+     -20
+    ],
+    [
+     "pv-typing",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.55,
+     -26
+    ],
+    [
+     "pv-tick2",
+     0.8,
+     -26
+    ],
+    [
+     "pv-chime",
+     1.12,
+     -15
+    ],
+    [
+     "pv-thump",
+     1.14,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "pu_glass-figure",
+   "name": "Glass Figure",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.226,
+   "desc": "A pearl scan line climbs his body and turns him into clear crown glass: the violet backdrop and floor seam bend and magnify through his silhouette, with a rim light and a travelling specular glint.",
+   "use": "Transparency, clarity or 'see right through it' moments, and any beat that should feel crafted and precious.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "label": "Crown glass \u00b7 IOR 1.52"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.24,
+     -15,
+     0.15
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pu_prism",
+   "name": "Prism",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.226,
+   "t1": 2.403,
+   "desc": "A crystal prism floats in beside him, a pearl beam strikes it and fans out into lilac, pearl and saffron bands, and his body refracts into three spectral ghosts that slide out behind him.",
+   "use": "Ideas splitting into options, 'different sides of me', or any beat about perspective and range.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.16,
+     -14,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -17,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pu_word-morph",
+   "name": "Word Morph",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.403,
+   "t1": 3.579,
+   "desc": "A huge pearl serif word softens, pools like liquid and re-forms as a new italic word, with a saffron full stop landing as the last drop.",
+   "use": "Before/after and reframing lines: 'ordinary to iconic', 'idea to launch', any change of state in one word.",
+   "needs": [],
+   "params": {
+    "from": "Ordinary",
+    "to": "Iconic"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.36,
+     -17
+    ],
+    [
+     "bubble",
+     0.6,
+     -22
+    ],
+    [
+     "pv-pop2",
+     0.72,
+     -18
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_pairing-card",
+   "name": "Pairing Card",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.579,
+   "t1": 4.756,
+   "desc": "A violet glass pairing sheet springs up from the bottom with a hand-drawn pair of pearl earbuds and their case, three battery rings count up, and the Connect button is tapped into a saffron-checked Connected.",
+   "use": "Gear and tech mentions, 'we're synced', collabs or any 'connected' moment; swap the product name.",
+   "needs": [],
+   "params": {
+    "product": "Vibe Buds",
+    "edition": "Pro \u00b7 Velvet edition",
+    "levels": [
+     86,
+     84,
+     62
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-pop",
+     0.2,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -24
+    ],
+    [
+     "pv-click",
+     0.66,
+     -15
+    ],
+    [
+     "pv-chime",
+     0.72,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_compass",
+   "name": "Compass",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.756,
+   "t1": 5.932,
+   "desc": "A fine-line compass rose lays itself flat on the violet floor around his feet, the saffron needle spins, overshoots and settles on a heading while a readout counts the degrees.",
+   "use": "Direction, 'where this is going', strategy or travel beats; set the heading to the point you are making.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "heading": 32,
+    "label": "NNE"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.14,
+     -22
+    ],
+    [
+     "tick-tock",
+     0.2,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.64,
+     -15
+    ],
+    [
+     "pv-glow",
+     0.66,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_lava-lamp",
+   "name": "Lava Lamp",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.932,
+   "t1": 7.109,
+   "desc": "Glossy lilac and pearl wax blobs swell up from the floor seam, drift upward and melt into each other on the backdrop behind him, one warm saffron blob mixing through like a real lava lamp.",
+   "use": "Chill, mood and 'vibe' moments, music or night-time beats, or any slow, dreamy line.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -18
+    ],
+    [
+     "bubble",
+     0.12,
+     -22,
+     -0.4
+    ],
+    [
+     "bubble",
+     0.36,
+     -23,
+     0.4
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -21
+    ],
+    [
+     "bubble",
+     0.7,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_cube-turn",
+   "name": "Cube Turn",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.109,
+   "t1": 8.285,
+   "desc": "The whole shot becomes one face of a 3D cube that pulls back and turns, revealing him on a red backdrop, turns again to pink, then lands back on the violet original, each face tagged with its backdrop chip.",
+   "use": "Colourways, versions, 'same look three ways' or any beat that flips between options.",
+   "needs": [
+    "multi-bg"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whip",
+     0.04,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -17
+    ],
+    [
+     "pv-whip",
+     0.36,
+     -15,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -17
+    ],
+    [
+     "pv-whip",
+     0.66,
+     -15,
+     -0.2
+    ],
+    [
+     "pv-thump",
+     0.92,
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "pu_battery",
+   "name": "Battery",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.285,
+   "t1": 9.462,
+   "desc": "A tall violet-glass battery springs in beside him and charges from 8% to full: a pearl liquid fill rises with a rolling surface and bubbles, the saffron bolt pulses and the readout counts up to Fully charged.",
+   "use": "Energy, motivation, 'recharged' or progress beats, and anything about getting to 100%.",
+   "needs": [],
+   "params": {
+    "from": 8,
+    "to": 100
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.5
+    ],
+    [
+     "pv-riser",
+     0.16,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.25,
+     -26,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.8,
+     -14,
+     -0.4
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -21,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "pu_slide-mount",
+   "name": "Slide Mount",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.462,
+   "t1": 10.638,
+   "desc": "The live shot shrinks and drops into a pearl 35 mm slide mount on a glowing violet lightbox beside two other slides, a saffron grease pencil circles it as the keeper, then the camera dives back into the frame.",
+   "use": "Selects, favourites, 'this is the one', archive or film-photography moments, and portfolio beats.",
+   "needs": [],
+   "params": {
+    "stock": "VELVET 64",
+    "note": "keeper"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -14
+    ],
+    [
+     "pv-click",
+     0.32,
+     -20
+    ],
+    [
+     "paper",
+     0.46,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "pu_pictogram",
+   "name": "Pictogram",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r07",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.638,
+   "t1": 11.9333,
+   "desc": "A violet glass data card rises over his legs; a 10 by 10 grid of tiny drawn figures ripples in as outlines, then 70 of them fill pearl in a wave while a big serif counter runs to 70%.",
+   "use": "Any 'X in Y people' statistic, survey result or share-of-audience claim; change the ratio and the line.",
+   "needs": [],
+   "params": {
+    "value": 70,
+    "line": "decide on a look in the first <i>three seconds</i>",
+    "label": "Audience study \u00b7 2026"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -21
+    ],
+    [
+     "pv-typing",
+     0.32,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.68,
+     -24
+    ],
+    [
+     "pv-pop2",
+     0.9,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "pu_turntable",
+   "name": "Turntable",
+   "cat": "person",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.225,
+   "desc": "A glossy plum turntable rises under his feet and spins him a full 360\u00b0 like a product on display, with a rotating degree readout, then settles back facing camera.",
+   "use": "Outfit reveals, 'look at this fit' and product-style intros: any beat where the whole look deserves a full turn.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "label": "Product view"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.02,
+     -15
+    ],
+    [
+     "pv-riser",
+     0.06,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.22,
+     -15,
+     0.2
+    ],
+    [
+     "pv-whip",
+     0.5,
+     -18,
+     -0.2
+    ],
+    [
+     "pv-click",
+     0.86,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pu_split-diopter",
+   "name": "Split Diopter",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.225,
+   "t1": 2.399,
+   "desc": "A split-field lens slides across the shot: he stays sharp full-length on the left while the right half racks into a crisp extreme close-up of his face, joined by a soft optical seam.",
+   "use": "Two-things-at-once beats: the look and the detail, the wide and the face, or any 'look closer' moment.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "near": "0.4 M",
+    "far": "4.2 M"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -15,
+     0.4
+    ],
+    [
+     "pv-glass",
+     0.2,
+     -19,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.34,
+     -17,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -19,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "pu_circle-type",
+   "name": "Circle Type",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.399,
+   "t1": 3.574,
+   "desc": "Two counter-rotating rings of type, an italic serif line and a tracked mono line, spin in around his head like a badge stamped on the backdrop, passing behind his shoulders.",
+   "use": "Names, handles, slogans and brand lines: any short phrase that should feel like a logo or a seal around the speaker.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "outer": "Circle Type \u2022 Set in the round \u2022",
+    "inner": "VIBE FX \u2022 VOL.08 \u2022 NO.03 \u2022 TEXT & TITLES \u2022"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.08,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pu_screenshot",
+   "name": "Screenshot",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.574,
+   "t1": 4.748,
+   "desc": "A soft pearl shutter flash freezes the shot, which springs down into a framed corner thumbnail with a glass 'Saved' toolbar and a saffron markup loop scribbled around him, then flicks off screen while the live shot carries on.",
+   "use": "'Save this', 'screenshot this' and tip moments: whenever you want the viewer to keep what they just saw.",
+   "needs": [],
+   "params": {
+    "label": "Saved to Photos"
+   },
+   "sfx": [
+    [
+     "shutter",
+     0.03,
+     -13
+    ],
+    [
+     "pv-whoosh",
+     0.12,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-pop",
+     0.46,
+     -18,
+     -0.2
+    ],
+    [
+     "paper",
+     0.52,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.9,
+     -16,
+     -0.6
+    ]
+   ]
+  },
+  {
+   "id": "pu_area-chart",
+   "name": "Area Chart",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.748,
+   "t1": 5.923,
+   "desc": "A luminous pearl area chart swells up from the baseline behind him on the backdrop, a scrubber sweeps along the curve counting the total, and the peak lands on a saffron point with the growth figure.",
+   "use": "Growth, results and 'look at the numbers' beats: reach, revenue, followers or any trend that goes up.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "metric": "Reach \u00b7 12 months",
+    "total": 1.24,
+    "unit": "M",
+    "growth": "+212%"
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -20
+    ],
+    [
+     "pv-swipe",
+     0.04,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.55,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -24
+    ],
+    [
+     "pv-pop2",
+     0.8,
+     -15,
+     0.5
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_searchlights",
+   "name": "Searchlights",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.923,
+   "t1": 7.098,
+   "desc": "The studio dims and four floor searchlights strike up behind him one by one, sweeping and crossing through soft haze, pearl beams with a single warm saffron one, before they cut out.",
+   "use": "Premieres, drops, launches and 'presenting\u2026' moments: anything that deserves a red-carpet entrance.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "beams": 4
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -16
+    ],
+    [
+     "pv-click",
+     0.05,
+     -18,
+     -0.7
+    ],
+    [
+     "pv-click",
+     0.11,
+     -19,
+     -0.25
+    ],
+    [
+     "pv-click",
+     0.17,
+     -19,
+     0.25
+    ],
+    [
+     "pv-click",
+     0.23,
+     -18,
+     0.7
+    ],
+    [
+     "pv-pad",
+     0.1,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_channel-flip",
+   "name": "Channel Flip",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.098,
+   "t1": 8.272,
+   "desc": "Like zapping a TV, the picture rolls with a sync bar onto the PINK backdrop, then RED, then back to PURPLE, the same man on every channel, with a clean mono channel display and colour chip.",
+   "use": "Outfit, mood or colourway options and 'which one?' moments: show the same shot in three worlds in a second.",
+   "needs": [
+    "multi-bg"
+   ],
+   "params": {
+    "order": "pink, red, purple"
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0.05,
+     -15
+    ],
+    [
+     "glitch",
+     0.06,
+     -24
+    ],
+    [
+     "pv-click",
+     0.39,
+     -15
+    ],
+    [
+     "glitch",
+     0.4,
+     -25
+    ],
+    [
+     "pv-click",
+     0.73,
+     -15
+    ],
+    [
+     "pv-whip",
+     0.74,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.95,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_stopwatch",
+   "name": "Stopwatch",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.272,
+   "t1": 9.447,
+   "desc": "A glass chronograph card rises over his legs: the saffron seconds hand sweeps a tick-marked dial, the digital time races and three lap times drop into a list before it stops.",
+   "use": "Speed, routines and 'in under a minute' claims: timing a tip, a transformation or a challenge.",
+   "needs": [],
+   "params": {
+    "stopAt": 42.61,
+    "laps": 3
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-click",
+     0.14,
+     -14
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.76,
+     -20
+    ],
+    [
+     "pv-click",
+     0.98,
+     -15
+    ],
+    [
+     "pv-chime",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_trading-card",
+   "name": "Trading Card",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.447,
+   "t1": 10.621,
+   "desc": "A champagne-edged card frame closes in around him and he becomes a holographic collectible: the card tilts in 3D, foil light sweeps across it, a saffron rating seal lands and his stats bars fill.",
+   "use": "Introducing a person, a creator or a product with personality: rankings, 'rate my fit', team intros and drops.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "name": "The Icon",
+    "rating": 97,
+    "stats": "Style 98 \u00b7 Aura 94 \u00b7 Drip 99"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -15
+    ],
+    [
+     "pv-glass",
+     0.18,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -18
+    ],
+    [
+     "pv-pop",
+     0.44,
+     -17
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pu_fill-meter",
+   "name": "Fill Meter",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r08",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.621,
+   "t1": 11.9333,
+   "desc": "His silhouette fills from the sneakers up with translucent lilac liquid light, his clothes still visible through it like tinted glass, sloshing to 78% under a fine bright meniscus with caustic glints and rising bubbles, while a pearl gauge and a big serif percentage track the level, then it drains away.",
+   "use": "Levels, progress and 'how much' beats: confidence, energy, battery, a goal reached or a percentage reveal.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "value": 78,
+    "label": "Confidence"
+   },
+   "sfx": [
+    [
+     "bubble",
+     0.04,
+     -20
+    ],
+    [
+     "pv-riser",
+     0.06,
+     -19
+    ],
+    [
+     "bubble-pop",
+     0.42,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-glow",
+     0.72,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.78,
+     -21
+    ],
+    [
+     "pv-reverse",
+     1.08,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pu_exposure-bracket",
+   "name": "Exposure Bracket",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.21,
+   "desc": "Three shutter hits freeze the shot at 0, \u22121 and +1 EV; each exposure shrinks from full screen into a row of three prints while an EV scale tracks the bracket, and the keeper gets a saffron pick.",
+   "use": "Photography, lighting or 'which version?' beats, or any opener that should feel like a camera at work.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "shutter",
+     0.05,
+     -15,
+     0
+    ],
+    [
+     "shutter",
+     0.21,
+     -17,
+     -0.35
+    ],
+    [
+     "shutter",
+     0.37,
+     -17,
+     0.35
+    ],
+    [
+     "pv-swipe",
+     0.1,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.74,
+     -17
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "pu_font-shuffle",
+   "name": "Font Shuffle",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.21,
+   "t1": 2.371,
+   "desc": "One word cycles through eight typefaces like a slot machine inside a designer's specimen frame, slows down, and lands on an elegant serif italic with a saffron full stop.",
+   "use": "Branding, 'finding your style' or decision moments: any beat about trying options before landing on the one.",
+   "needs": [],
+   "params": {
+    "word": "Velvet"
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0.1,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.16,
+     -23,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -23,
+     -0.1
+    ],
+    [
+     "pv-tick2",
+     0.29,
+     -23,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.44,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.53,
+     -21
+    ],
+    [
+     "pv-thump",
+     0.64,
+     -14
+    ],
+    [
+     "pv-glow",
+     0.66,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pu_order-tracker",
+   "name": "Order Tracker",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.371,
+   "t1": 3.531,
+   "desc": "A glass order card rises over his legs; a parcel marker rides the route through Placed, Shipped and Out for delivery while the headline flips at each stop, then the last node lands in saffron: Delivered.",
+   "use": "Launches, drops, 'it's on the way' or 'results delivered' beats: anything that moves through steps to done.",
+   "needs": [],
+   "params": {
+    "order": "VF-0927",
+    "item": "Oversized Tee \u00b7 Ivory"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.58,
+     -20,
+     0
+    ],
+    [
+     "pv-chime",
+     0.8,
+     -15,
+     0.3
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pu_treemap",
+   "name": "Treemap",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.531,
+   "t1": 4.691,
+   "desc": "A single block labelled with the total splits cut by cut into nested tiles (pearl, lilac, violet, plum and one saffron) sized by each item's share, with percentages counting up as each tile is carved off.",
+   "use": "Breakdowns and 'where it all goes' moments: budgets, time, ingredients, audience split, any parts-of-a-whole stat.",
+   "needs": [],
+   "params": {
+    "total": "$1,240",
+    "items": "Sneakers 38, Tee 24, Trousers 21, Shades 11, Chain 6"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-pop",
+     0.22,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.36,
+     -18,
+     0.2
+    ],
+    [
+     "pv-pop3",
+     0.5,
+     -18,
+     -0.1
+    ],
+    [
+     "pv-pop",
+     0.64,
+     -17,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.8,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     0.97,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pu_soap-bubbles",
+   "name": "Soap Bubbles",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.691,
+   "t1": 5.852,
+   "desc": "Iridescent soap bubbles with a pearl-lilac-saffron thin film swell up around him, wobble as they rise in front of and behind him, and pop one by one into a ring of droplets.",
+   "use": "Light, playful or dreamy beats: a soft reveal, a 'feel-good' moment or a gentle transition between ideas.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "bubble",
+     0.02,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -24,
+     0.2
+    ],
+    [
+     "bubble-pop",
+     0.5,
+     -20,
+     -0.5
+    ],
+    [
+     "bubble-pop",
+     0.62,
+     -19,
+     -0.4
+    ],
+    [
+     "bubble-pop",
+     0.78,
+     -20,
+     0.6
+    ],
+    [
+     "bubble-pop",
+     0.9,
+     -21,
+     -0.6
+    ],
+    [
+     "bubble-pop",
+     1.02,
+     -19,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "pu_triverse-grid",
+   "name": "Triverse Grid",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.852,
+   "t1": 7.012,
+   "desc": "The frame splits into three vertical tiles showing him live on crimson, violet and blush backdrops at once; each tile punches in with a swatch label, then the side tiles slide away and the shot merges back into one.",
+   "use": "Colourway, mood or 'pick your version' moments, or any beat about the same thing in parallel worlds.",
+   "needs": [
+    "multi-bg"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.12,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -20,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -20,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.58,
+     -20,
+     0.6
+    ],
+    [
+     "pv-reverse",
+     0.88,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pu_island-alert",
+   "name": "Island Alert",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.012,
+   "t1": 8.173,
+   "desc": "A small ink pill at the top of the screen springs open into a rich live-activity card: album art cut from the live shot, a serif title, a dancing waveform and a saffron scrubber, then folds back into the pill and vanishes.",
+   "use": "Announcements, 'now playing', drops and live moments: anything that should feel like a system-level alert.",
+   "needs": [],
+   "params": {
+    "title": "Velvet Hour",
+    "sub": "Studio Session \u00b7 Vol. 09"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -18
+    ],
+    [
+     "pv-glass",
+     0.16,
+     -16
+    ],
+    [
+     "pv-glow",
+     0.2,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -21
+    ],
+    [
+     "pv-pop3",
+     1.04,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_passport",
+   "name": "Passport",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.173,
+   "t1": 9.333,
+   "desc": "A pearl passport data page with guilloche engraving, his live portrait, a ghost photo, MRZ lines and a saffron foil seal tilts up into frame, then a distressed violet ENTRY stamp slams down on it with a jolt.",
+   "use": "Travel, 'new chapter', 'welcome to\u2026' or membership/approval moments: anything about being admitted or arriving.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "surname": "STUDIO",
+    "given": "Velvet Hour",
+    "date": "08 DEC 2026"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "paper",
+     0.06,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.42,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.55,
+     -11
+    ],
+    [
+     "impact",
+     0.55,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.96,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pu_spirograph",
+   "name": "Spirograph",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.333,
+   "t1": 10.493,
+   "desc": "Behind him, a hairline gear rolls inside a fixed ring and its saffron pen tip draws a dense champagne-gold rosette (with a finer lilac one beneath) that slowly turns, blooms and dissolves.",
+   "use": "Elegant, hypnotic or 'it all comes together' beats; a luxe halo behind a reveal, a product or a big statement.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "R": 105,
+    "r": 40,
+    "d": 32
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -20
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -30
+    ],
+    [
+     "pv-glow",
+     0.78,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "pu_focal-length",
+   "name": "Focal Length",
+   "cat": "camera",
+   "bg": "purple",
+   "reel": "pu_r09",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.493,
+   "t1": 11.9333,
+   "desc": "A knurled lens barrel turns from 24 mm to 85 mm: a crop-preview frame opens to the screen edges as the shot pushes from full body to a portrait, the backdrop compresses and melts into creamy bokeh, then the lens snaps back.",
+   "use": "Photography and 'look closer' beats, or a stylish push-in finale where the subject should pop off the background.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {
+    "from": 24,
+    "to": 85
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-riser",
+     0.1,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -21,
+     -0.1
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -21,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.63,
+     -21,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.76,
+     -21,
+     0.2
+    ],
+    [
+     "pv-thump",
+     0.86,
+     -13
+    ],
+    [
+     "pv-whip",
+     1.2,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "pu_wayfinder",
+   "name": "Wayfinder",
+   "cat": "text",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.238,
+   "desc": "Two airport wayfinding blades hung on thin cables unfurl behind him from either side, their arrow tiles nudging inward so every sign points at him.",
+   "use": "Openers and 'this way' moments: direct the viewer's attention to the speaker, a product or the next section.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "left": "Gate V",
+    "leftSub": "BOARDING",
+    "right": "Style",
+    "rightSub": "THIS WAY"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.09,
+     -18,
+     0.4
+    ],
+    [
+     "pv-click",
+     0.2,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -21,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.36,
+     -21
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_passcode",
+   "name": "Passcode",
+   "cat": "ui",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.238,
+   "t1": 2.426,
+   "desc": "The shot frosts over into a violet-glass passcode screen; keys light up as six dots fill, the padlock springs open in saffron and the glass melts away to reveal him sharp.",
+   "use": "Reveals, 'unlock the secret' and exclusive-access moments: anything that should feel earned before it is shown.",
+   "needs": [],
+   "params": {
+    "code": "102497",
+    "title": "Enter Passcode"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -17
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.275,
+     -20,
+     0
+    ],
+    [
+     "pv-tick",
+     0.35,
+     -19,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.425,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -19,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.575,
+     -20,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.64,
+     -15
+    ],
+    [
+     "pv-whoosh",
+     0.7,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "pu_histogram",
+   "name": "Histogram",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.426,
+   "t1": 3.614,
+   "desc": "Pearl histogram bars spring up from the backdrop seam behind him in a wave, a density curve sweeps across their tops and a lone saffron bin far out in the tail is called out as the top percentile.",
+   "use": "'Most people\u2026 but you' moments, rankings and percentiles: show where someone sits in a distribution.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "value": 97,
+    "label": "Style score",
+    "n": "12,480"
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -24
+    ],
+    [
+     "pv-pop",
+     0.06,
+     -21,
+     -0.6
+    ],
+    [
+     "pv-pop2",
+     0.14,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-pop3",
+     0.22,
+     -21,
+     0.2
+    ],
+    [
+     "pv-shimmer",
+     0.34,
+     -20
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -14,
+     0.5
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -20,
+     0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "pu_bauhaus-shapes",
+   "name": "Bauhaus Shapes",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.614,
+   "t1": 4.802,
+   "desc": "A saffron sun, an ink dome, a pearl slab, a lilac quarter-disc and a violet wedge slide in from the edges and lock into a Bauhaus poster composition behind him, with registration marks and a hairline grid.",
+   "use": "Fashion, design and art-direction beats: turn the frame into a graphic poster for a statement line.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "FORM",
+    "caption": "N\u00b004 \u2014 COMPOSITION"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.08,
+     -14
+    ],
+    [
+     "pv-pop",
+     0.16,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-pop2",
+     0.22,
+     -19,
+     0.5
+    ],
+    [
+     "pv-pop3",
+     0.3,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.46,
+     -18,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.52,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "pu_match-cut",
+   "name": "Match Cut",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.802,
+   "t1": 5.99,
+   "desc": "Hard cuts on the beat between the same pose on violet, oxblood and blush backdrops, locked on his eyes so only the world changes, while a paint-chip label swaps its colour and name with every cut.",
+   "use": "Outfit, colourway or 'same me, different world' beats: show variations of one look without breaking the shot.",
+   "needs": [
+    "multi-bg",
+    "head"
+   ],
+   "params": {
+    "order": "purple,red,pink,purple"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0.02,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -12,
+     -0.2
+    ],
+    [
+     "camera-flash",
+     0.16,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -12,
+     0.2
+    ],
+    [
+     "pv-thump",
+     0.64,
+     -13
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_venn",
+   "name": "Venn",
+   "cat": "data",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.99,
+   "t1": 7.178,
+   "desc": "Two glassy pearl-rimmed circles glide in from the frame edges and overlap behind him; the lens where they meet lights up in saffron like an aura, labelled as the sweet spot.",
+   "use": "'Where X meets Y' and positioning statements: show the speaker as the intersection of two ideas.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "a": "Taste",
+    "b": "Craft",
+    "both": "Style"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.5
+    ],
+    [
+     "pv-swipe",
+     0.04,
+     -17,
+     0.5
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -16
+    ],
+    [
+     "pv-chime",
+     0.36,
+     -19
+    ],
+    [
+     "pv-pop",
+     0.5,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "pu_origami-cranes",
+   "name": "Origami Cranes",
+   "cat": "decor",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.178,
+   "t1": 8.366,
+   "desc": "Faceted paper cranes in pearl, lilac and one saffron glide past him at three depths: tiny ones drift out of the haze behind him, one crosses behind his shoulders and big soft-focus ones sweep across the lens.",
+   "use": "Calm, poetic or 'let it go' beats, Japanese-minimal styling and anything about lightness, wishes or craft.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.08,
+     -20,
+     0.6
+    ],
+    [
+     "paper",
+     0.2,
+     -22,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.38,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.44,
+     -19,
+     0.5
+    ],
+    [
+     "paper",
+     0.6,
+     -23,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "pu_billboard",
+   "name": "Billboard",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.366,
+   "t1": 9.554,
+   "desc": "The camera pulls back and swings round: the shot is a glowing LED screen wrapped on a tower in a violet night city, lit by floodlights with a branded footer, then it dollies straight back in.",
+   "use": "Launches, 'imagine this everywhere' and big-announcement beats: make any shot feel like a city-scale campaign.",
+   "needs": [],
+   "params": {
+    "footer": "VIBE FX \u2014 VOL. 10",
+    "footerRight": "NOW SHOWING"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -14
+    ],
+    [
+     "pv-riser",
+     0.05,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.38,
+     -15
+    ],
+    [
+     "pv-click",
+     0.4,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.49,
+     -20
+    ],
+    [
+     "pv-click",
+     0.58,
+     -19,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.64,
+     -21
+    ],
+    [
+     "pv-whip",
+     0.84,
+     -16
+    ],
+    [
+     "pv-thump",
+     1.12,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "pu_lock-screen",
+   "name": "Lock Screen",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.554,
+   "t1": 10.742,
+   "desc": "The shot shrinks into a titanium-violet phone and becomes its lock-screen wallpaper: a huge serif clock rises behind his head with depth, the minute rolls over and a saffron-badged notification drops in.",
+   "use": "Phone-first moments, 'this is my wallpaper' and app or drop announcements: frame the speaker as the screen people wake up to.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "date": "Tuesday, 8 December",
+    "h": "9",
+    "m0": "41",
+    "m1": "42",
+    "app": "VIBE FX",
+    "msg": "Your new look just dropped."
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15
+    ],
+    [
+     "pv-glow",
+     0.2,
+     -22
+    ],
+    [
+     "notification",
+     0.48,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.72,
+     -20
+    ],
+    [
+     "pv-whip",
+     0.94,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "pu_dot-wipe",
+   "name": "Dot Wipe",
+   "cat": "frame",
+   "bg": "purple",
+   "reel": "pu_r10",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.742,
+   "t1": 11.9333,
+   "desc": "A halftone grid of dots swells diagonally across the frame in two inks, lilac leading and aubergine closing, until the shot is gone; one saffron dot holds the beat and the grid ripples back out from it to reveal clean footage.",
+   "use": "Section breaks, the end of a list or the cut before a call to action: a graphic wipe that leaves and returns to the same shot.",
+   "needs": [],
+   "params": {
+    "label": "10 / 10"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -22
+    ],
+    [
+     "pv-pop",
+     0.24,
+     -15
+    ],
+    [
+     "pv-glow",
+     0.28,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.4,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.45,
+     -22
+    ]
+   ]
+  }
+ ],
+ "reels": [
+  {
+   "id": "pu_r01",
+   "bg": "purple",
+   "names": [
+    "Ink Dissolve",
+    "Anamorphic Flare",
+    "Lower Third",
+    "Grade Panel",
+    "Candlestick Chart",
+    "Tilt Up",
+    "Aurora",
+    "Swipe Right",
+    "Arch Frame",
+    "Duotone Print"
+   ]
+  },
+  {
+   "id": "pu_r02",
+   "bg": "purple",
+   "names": [
+    "Wireframe Scan",
+    "Cipher Decode",
+    "Bullet Time",
+    "Receipt",
+    "Funnel",
+    "Moonrise",
+    "Viewfinder REC",
+    "Levitate",
+    "Watch Rings",
+    "Weight Shift"
+   ]
+  },
+  {
+   "id": "pu_r03",
+   "bg": "purple",
+   "names": [
+    "Tiny Me",
+    "Kaleidoscope",
+    "Code Editor",
+    "Flight Arcs",
+    "Laser Grid",
+    "Pixel Reveal",
+    "Floor Type",
+    "Band Shift",
+    "Tap to Pay",
+    "Constellation"
+   ]
+  },
+  {
+   "id": "pu_r04",
+   "bg": "purple",
+   "names": [
+    "Before After",
+    "Hourglass",
+    "Blueprint",
+    "Parallax Drift",
+    "Definition",
+    "Pearl Orbs",
+    "Tile Flip",
+    "Crop Handles",
+    "Radar Chart",
+    "Frosted Glass"
+   ]
+  },
+  {
+   "id": "pu_r05",
+   "bg": "purple",
+   "names": [
+    "Step Out",
+    "Long Exposure",
+    "Type Wrap",
+    "AR Try-On",
+    "Scatter Plot",
+    "Mirror Ball",
+    "Fold",
+    "Volume Slider",
+    "Sundial Shadow",
+    "Translate"
+   ]
+  },
+  {
+   "id": "pu_r06",
+   "bg": "purple",
+   "names": [
+    "Pop Art Quad",
+    "Stop Motion",
+    "Tracking Expand",
+    "Listening",
+    "Sankey Flow",
+    "Fireflies",
+    "Photo Booth",
+    "Go Live",
+    "Bubble Chart",
+    "3D Print"
+   ]
+  },
+  {
+   "id": "pu_r07",
+   "bg": "purple",
+   "names": [
+    "Glass Figure",
+    "Prism",
+    "Word Morph",
+    "Pairing Card",
+    "Compass",
+    "Lava Lamp",
+    "Cube Turn",
+    "Battery",
+    "Slide Mount",
+    "Pictogram"
+   ]
+  },
+  {
+   "id": "pu_r08",
+   "bg": "purple",
+   "names": [
+    "Turntable",
+    "Split Diopter",
+    "Circle Type",
+    "Screenshot",
+    "Area Chart",
+    "Searchlights",
+    "Channel Flip",
+    "Stopwatch",
+    "Trading Card",
+    "Fill Meter"
+   ]
+  },
+  {
+   "id": "pu_r09",
+   "bg": "purple",
+   "names": [
+    "Exposure Bracket",
+    "Font Shuffle",
+    "Order Tracker",
+    "Treemap",
+    "Soap Bubbles",
+    "Triverse Grid",
+    "Island Alert",
+    "Passport",
+    "Spirograph",
+    "Focal Length"
+   ]
+  },
+  {
+   "id": "pu_r10",
+   "bg": "purple",
+   "names": [
+    "Wayfinder",
+    "Passcode",
+    "Histogram",
+    "Bauhaus Shapes",
+    "Match Cut",
+    "Venn",
+    "Origami Cranes",
+    "Billboard",
+    "Lock Screen",
+    "Dot Wipe"
+   ]
+  }
+ ]
+}
