@@ -1,0 +1,573 @@
+{
+ "categories": {
+  "person": "Person \u00b7 AI cut-out",
+  "camera": "Camera & video",
+  "text": "Text & titles",
+  "ui": "UI mockups",
+  "data": "Data & infographics",
+  "decor": "Decor & graphics",
+  "frame": "Frames & transitions"
+ },
+ "reels": [
+  {
+   "id": "cs_r01",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_paper-collage",
+     "Paper Collage",
+     "person"
+    ],
+    [
+     "cs_fridge-magnets",
+     "Fridge Magnets",
+     "text"
+    ],
+    [
+     "cs_crayon-doodles",
+     "Crayon Doodles",
+     "decor"
+    ],
+    [
+     "cs_caffeine-meter",
+     "Caffeine Meter",
+     "data"
+    ],
+    [
+     "cs_glissando-wipe",
+     "Glissando Wipe",
+     "frame"
+    ],
+    [
+     "cs_exposure-hunt",
+     "Exposure Hunt",
+     "camera"
+    ],
+    [
+     "cs_woven-type",
+     "Woven Type",
+     "text"
+    ],
+    [
+     "cs_service-bell",
+     "Service Bell",
+     "decor"
+    ],
+    [
+     "cs_sketch-app",
+     "Sketch App",
+     "ui"
+    ],
+    [
+     "cs_foreground-pass",
+     "Foreground Pass",
+     "frame"
+    ]
+   ]
+  },
+  {
+   "id": "cs_r02",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_ink-spill",
+     "Ink Spill",
+     "decor"
+    ],
+    [
+     "cs_luggage-tag",
+     "Luggage Tag",
+     "text"
+    ],
+    [
+     "cs_graph-paper",
+     "Graph Paper",
+     "data"
+    ],
+    [
+     "cs_coffee-ring",
+     "Coffee Ring",
+     "frame"
+    ],
+    [
+     "cs_recital-programme",
+     "Recital Programme",
+     "text"
+    ],
+    [
+     "cs_card-catalog",
+     "Card Catalog",
+     "ui"
+    ],
+    [
+     "cs_paint-by-numbers",
+     "Paint by Numbers",
+     "person"
+    ],
+    [
+     "cs_double-take",
+     "Double Take",
+     "camera"
+    ],
+    [
+     "cs_crayon-redraw",
+     "Crayon Redraw",
+     "person"
+    ],
+    [
+     "cs_drawing-alive",
+     "Drawing Alive",
+     "decor"
+    ]
+   ]
+  },
+  {
+   "id": "cs_r03",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_mug-label",
+     "Mug Label",
+     "text"
+    ],
+    [
+     "cs_scribble-out",
+     "Scribble Out",
+     "person"
+    ],
+    [
+     "cs_snooze",
+     "Snooze",
+     "ui"
+    ],
+    [
+     "cs_chameleon",
+     "Chameleon",
+     "person"
+    ],
+    [
+     "cs_brass-nameplate",
+     "Brass Nameplate",
+     "text"
+    ],
+    [
+     "cs_shelf-slide",
+     "Shelf Slide",
+     "frame"
+    ],
+    [
+     "cs_laugh-waveform",
+     "Laugh Waveform",
+     "data"
+    ],
+    [
+     "cs_anamorphic-squeeze",
+     "Anamorphic Squeeze",
+     "camera"
+    ],
+    [
+     "cs_note-trail",
+     "Note Trail",
+     "decor"
+    ],
+    [
+     "cs_tip-jar",
+     "Tip Jar",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "cs_r04",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_tintype",
+     "Tintype",
+     "person"
+    ],
+    [
+     "cs_spirit-level",
+     "Spirit Level",
+     "camera"
+    ],
+    [
+     "cs_tlr-viewfinder",
+     "TLR Viewfinder",
+     "camera"
+    ],
+    [
+     "cs_bookends",
+     "Bookends",
+     "frame"
+    ],
+    [
+     "cs_extraction-curve",
+     "Extraction Curve",
+     "data"
+    ],
+    [
+     "cs_gesture-sketch",
+     "Gesture Sketch",
+     "person"
+    ],
+    [
+     "cs_chord-card",
+     "Chord Card",
+     "ui"
+    ],
+    [
+     "cs_bean-drop",
+     "Bean Drop",
+     "decor"
+    ],
+    [
+     "cs_latte-art",
+     "Latte Art",
+     "decor"
+    ],
+    [
+     "cs_gold-leaf",
+     "Gold Leaf",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "cs_r05",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_cross-process",
+     "Cross Process",
+     "camera"
+    ],
+    [
+     "cs_piano-hammers",
+     "Piano Hammers",
+     "decor"
+    ],
+    [
+     "cs_paint-tube-type",
+     "Paint Tube Type",
+     "text"
+    ],
+    [
+     "cs_photocopy",
+     "Photocopy",
+     "person"
+    ],
+    [
+     "cs_piano-lid",
+     "Piano Lid",
+     "frame"
+    ],
+    [
+     "cs_shelf-stats",
+     "Shelf Stats",
+     "data"
+    ],
+    [
+     "cs_breeze",
+     "Breeze",
+     "decor"
+    ],
+    [
+     "cs_pinhole",
+     "Pinhole",
+     "camera"
+    ],
+    [
+     "cs_smile-detect",
+     "Smile Detect",
+     "ui"
+    ],
+    [
+     "cs_word-cloud",
+     "Word Cloud",
+     "data"
+    ]
+   ]
+  },
+  {
+   "id": "cs_r06",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_scratchboard",
+     "Scratchboard",
+     "person"
+    ],
+    [
+     "cs_motion-study",
+     "Motion Study",
+     "person"
+    ],
+    [
+     "cs_letter-board",
+     "Letter Board",
+     "text"
+    ],
+    [
+     "cs_piano-roll",
+     "Piano Roll",
+     "data"
+    ],
+    [
+     "cs_projector-stall",
+     "Projector Stall",
+     "camera"
+    ],
+    [
+     "cs_film-lab",
+     "Film Lab",
+     "ui"
+    ],
+    [
+     "cs_metronome",
+     "Metronome",
+     "decor"
+    ],
+    [
+     "cs_tracing-paper",
+     "Tracing Paper",
+     "frame"
+    ],
+    [
+     "cs_chalk-menu",
+     "Chalk Menu",
+     "text"
+    ],
+    [
+     "cs_studio-cat",
+     "Studio Cat",
+     "decor"
+    ]
+   ]
+  },
+  {
+   "id": "cs_r07",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_charcoal",
+     "Charcoal Study",
+     "person"
+    ],
+    [
+     "cs_tape-measure",
+     "Tape Measure",
+     "data"
+    ],
+    [
+     "cs_key-glow",
+     "Key Glow",
+     "decor"
+    ],
+    [
+     "cs_film-leader",
+     "Film Leader",
+     "text"
+    ],
+    [
+     "cs_scan-document",
+     "Scan Document",
+     "ui"
+    ],
+    [
+     "cs_marble-roll",
+     "Marble Roll",
+     "decor"
+    ],
+    [
+     "cs_record-sleeve",
+     "Record Sleeve",
+     "frame"
+    ],
+    [
+     "cs_shelf-finder",
+     "Shelf Finder",
+     "ui"
+    ],
+    [
+     "cs_canvas-stretch",
+     "Canvas Stretch",
+     "frame"
+    ],
+    [
+     "cs_gate-jump",
+     "Gate Jump",
+     "camera"
+    ]
+   ]
+  },
+  {
+   "id": "cs_r08",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_kintsugi",
+     "Kintsugi",
+     "person"
+    ],
+    [
+     "cs_type-specimen",
+     "Type Specimen",
+     "text"
+    ],
+    [
+     "cs_bookmark",
+     "Bookmark",
+     "ui"
+    ],
+    [
+     "cs_doodle-frame",
+     "Doodle Frame",
+     "frame"
+    ],
+    [
+     "cs_ink-wells",
+     "Ink Wells",
+     "data"
+    ],
+    [
+     "cs_rug-bloom",
+     "Rug Bloom",
+     "decor"
+    ],
+    [
+     "cs_shutter-angle",
+     "Shutter Angle",
+     "camera"
+    ],
+    [
+     "cs_composing-stick",
+     "Composing Stick",
+     "text"
+    ],
+    [
+     "cs_flying-books",
+     "Flying Books",
+     "decor"
+    ],
+    [
+     "cs_photo-corners",
+     "Photo Corners",
+     "frame"
+    ]
+   ]
+  },
+  {
+   "id": "cs_r09",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_pointillism",
+     "Pointillism",
+     "person"
+    ],
+    [
+     "cs_lens-wipe",
+     "Lens Wipe",
+     "camera"
+    ],
+    [
+     "cs_unboxing-title",
+     "Unboxing Title",
+     "text"
+    ],
+    [
+     "cs_falling-sheets",
+     "Falling Sheets",
+     "decor"
+    ],
+    [
+     "cs_brew-ratio",
+     "Brew Ratio",
+     "data"
+    ],
+    [
+     "cs_calligraphy",
+     "Calligraphy",
+     "text"
+    ],
+    [
+     "cs_push-process",
+     "Push Process",
+     "camera"
+    ],
+    [
+     "cs_page-riffle",
+     "Page Riffle",
+     "decor"
+    ],
+    [
+     "cs_drying-line",
+     "Drying Line",
+     "frame"
+    ],
+    [
+     "cs_print-dialog",
+     "Print Dialog",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "cs_r10",
+   "bg": "creative-studio",
+   "effects": [
+    [
+     "cs_linocut",
+     "Linocut",
+     "person"
+    ],
+    [
+     "cs_paper-plane",
+     "Paper Plane",
+     "decor"
+    ],
+    [
+     "cs_sun-patch",
+     "Sun Patch",
+     "camera"
+    ],
+    [
+     "cs_roast-label",
+     "Roast Label",
+     "ui"
+    ],
+    [
+     "cs_book-page",
+     "Book Page",
+     "frame"
+    ],
+    [
+     "cs_music-box",
+     "Music Box",
+     "decor"
+    ],
+    [
+     "cs_index-card",
+     "Index Card",
+     "text"
+    ],
+    [
+     "cs_laugh-track",
+     "Laugh Track",
+     "text"
+    ],
+    [
+     "cs_colour-script",
+     "Colour Script",
+     "data"
+    ],
+    [
+     "cs_zoetrope",
+     "Zoetrope",
+     "person"
+    ]
+   ]
+  }
+ ]
+}

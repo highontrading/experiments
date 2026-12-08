@@ -1,0 +1,280 @@
+cs_cross-process DONE B3
+cs_pointillism DONE B5
+cs_charcoal DONE B4
+cs_piano-hammers DONE B3
+cs_lens-wipe DONE B5
+cs_paper-collage DONE B1
+cs_fridge-magnets DONE B1
+cs_mug-label DONE B2
+cs_cross-process APPROVED
+cs_tape-measure DONE B4
+cs_pointillism APPROVED
+cs_paint-tube-type DONE B3
+cs_charcoal APPROVED
+cs_piano-hammers APPROVED
+cs_lens-wipe NEEDS-FIX
+cs_paper-collage APPROVED
+cs_photocopy DONE B3
+cs_fridge-magnets APPROVED
+cs_scribble-out DONE B2
+cs_mug-label APPROVED
+cs_tape-measure NEEDS-FIX
+cs_paint-tube-type APPROVED
+cs_piano-lid DONE B3
+cs_key-glow DONE B4
+cs_film-leader DONE B4
+cs_snooze DONE B2
+cs_unboxing-title DONE B5
+cs_photocopy NEEDS-FIX
+cs_shelf-stats DONE B3
+cs_scribble-out APPROVED
+cs_crayon-doodles DONE B1
+cs_caffeine-meter DONE B1
+cs_lens-wipe FIXED
+cs_piano-lid NEEDS-FIX
+cs_key-glow APPROVED
+cs_glissando-wipe DONE B1
+cs_film-leader NEEDS-FIX
+cs_snooze APPROVED
+cs_breeze DONE B3
+cs_unboxing-title NEEDS-FIX
+cs_shelf-stats APPROVED
+cs_chameleon DONE B2
+cs_scan-document DONE B4
+cs_falling-sheets DONE B5
+cs_pinhole DONE B3
+cs_lens-wipe APPROVED
+cs_crayon-doodles APPROVED
+cs_caffeine-meter APPROVED
+cs_brass-nameplate DONE B2
+cs_smile-detect DONE B3
+cs_glissando-wipe APPROVED
+cs_exposure-hunt DONE B1
+cs_breeze NEEDS-FIX
+cs_brew-ratio DONE B5
+cs_marble-roll DONE B4
+cs_word-cloud DONE B3
+cs_shelf-slide DONE B2
+cs_chameleon NEEDS-FIX
+cs_scan-document APPROVED
+cs_falling-sheets APPROVED
+cs_pinhole APPROVED
+cs_brass-nameplate APPROVED
+cs_smile-detect APPROVED
+cs_exposure-hunt APPROVED
+cs_laugh-waveform DONE B2
+cs_record-sleeve DONE B4
+cs_brew-ratio APPROVED
+cs_calligraphy DONE B5
+cs_scratchboard DONE B3
+cs_marble-roll NEEDS-FIX
+cs_woven-type DONE B1
+cs_motion-study DONE B3
+cs_word-cloud NEEDS-FIX
+cs_anamorphic-squeeze DONE B2
+cs_shelf-slide APPROVED
+cs_unboxing-title FIXED
+cs_laugh-waveform APPROVED
+cs_shelf-finder DONE B4
+cs_letter-board DONE B3
+cs_record-sleeve NEEDS-FIX
+cs_calligraphy NEEDS-FIX
+cs_push-process DONE B5
+cs_scratchboard NEEDS-FIX
+cs_note-trail DONE B2
+cs_service-bell DONE B1
+cs_woven-type APPROVED
+cs_motion-study NEEDS-FIX
+cs_piano-roll DONE B3
+cs_anamorphic-squeeze APPROVED
+cs_canvas-stretch DONE B4
+cs_tip-jar DONE B2
+cs_unboxing-title APPROVED
+cs_calligraphy FIXED
+cs_projector-stall DONE B3
+cs_shelf-finder APPROVED
+cs_gate-jump DONE B4
+cs_letter-board APPROVED
+cs_push-process APPROVED
+cs_note-trail NEEDS-FIX
+cs_service-bell APPROVED
+cs_piano-roll NEEDS-FIX
+cs_tintype DONE B2
+cs_film-lab DONE B3
+cs_kintsugi DONE B4
+cs_calligraphy APPROVED
+cs_canvas-stretch APPROVED
+cs_tip-jar APPROVED
+cs_metronome DONE B3
+cs_spirit-level DONE B2
+cs_projector-stall NEEDS-FIX
+cs_sketch-app DONE B1
+cs_gate-jump NEEDS-FIX
+cs_page-riffle DONE B5
+cs_type-specimen DONE B4
+cs_tlr-viewfinder DONE B2
+cs_tracing-paper DONE B3
+cs_foreground-pass DONE B1
+cs_tintype APPROVED
+cs_film-lab APPROVED
+cs_chalk-menu DONE B3
+cs_bookmark DONE B4
+cs_kintsugi NEEDS-FIX
+cs_metronome NEEDS-FIX
+cs_drying-line DONE B5
+cs_spirit-level APPROVED
+cs_sketch-app APPROVED
+cs_bookends DONE B2
+cs_doodle-frame DONE B4
+cs_extraction-curve DONE B2
+cs_studio-cat DONE B3
+cs_page-riffle NEEDS-FIX
+cs_print-dialog DONE B5
+cs_ink-spill DONE B1
+cs_type-specimen APPROVED
+cs_tlr-viewfinder APPROVED
+cs_tracing-paper NEEDS-FIX
+cs_foreground-pass APPROVED
+cs_ink-wells DONE B4
+cs_chalk-menu APPROVED
+cs_word-cloud FIXED
+cs_gesture-sketch DONE B2
+cs_page-riffle FIXED
+cs_bookmark NEEDS-FIX
+cs_drying-line APPROVED
+cs_motion-study FIXED
+cs_chord-card DONE B2
+cs_luggage-tag DONE B1
+cs_photocopy FIXED
+cs_graph-paper DONE B1
+cs_piano-lid FIXED
+cs_word-cloud APPROVED
+cs_page-riffle APPROVED
+cs_bookends APPROVED
+cs_doodle-frame NEEDS-FIX
+cs_projector-stall FIXED
+cs_extraction-curve NEEDS-FIX
+cs_studio-cat NEEDS-FIX
+cs_bean-drop DONE B2
+cs_rug-bloom DONE B4
+cs_linocut DONE B5
+cs_print-dialog NEEDS-FIX
+cs_shutter-angle DONE B4
+cs_ink-spill NEEDS-FIX
+cs_ink-wells APPROVED
+cs_gesture-sketch APPROVED
+cs_coffee-ring DONE B1
+cs_piano-roll FIXED
+cs_photocopy APPROVED
+cs_piano-lid APPROVED
+cs_motion-study APPROVED
+cs_metronome FIXED
+cs_latte-art DONE B2
+cs_projector-stall APPROVED
+cs_paper-plane DONE B5
+cs_recital-programme DONE B1
+cs_chord-card NEEDS-FIX
+cs_composing-stick DONE B4
+cs_luggage-tag APPROVED
+cs_sun-patch DONE B5
+cs_graph-paper APPROVED
+cs_breeze FIXED
+cs_bean-drop APPROVED
+cs_rug-bloom NEEDS-FIX
+cs_gold-leaf DONE B2
+cs_linocut APPROVED
+cs_print-dialog FIXED
+cs_shutter-angle APPROVED
+cs_flying-books DONE B4
+cs_card-catalog DONE B1
+cs_photo-corners DONE B4
+cs_scratchboard FIXED
+cs_piano-roll APPROVED
+cs_roast-label DONE B5
+cs_metronome APPROVED
+cs_coffee-ring APPROVED
+cs_latte-art APPROVED
+cs_paper-plane APPROVED
+cs_recital-programme NEEDS-FIX
+cs_composing-stick APPROVED
+cs_paint-by-numbers DONE B1
+cs_chameleon FIXED
+cs_book-page DONE B5
+cs_breeze APPROVED
+cs_double-take DONE B1
+cs_tracing-paper FIXED
+cs_scratchboard NEEDS-FIX
+cs_print-dialog APPROVED
+cs_rug-bloom FIXED
+cs_sun-patch APPROVED
+cs_gold-leaf APPROVED
+cs_studio-cat FIXED
+cs_flying-books NEEDS-FIX
+cs_note-trail FIXED
+cs_card-catalog APPROVED
+cs_photo-corners APPROVED
+cs_roast-label NEEDS-FIX
+cs_scratchboard FIXED
+cs_doodle-frame FIXED
+cs_chord-card FIXED
+cs_bookmark FIXED
+cs_extraction-curve FIXED
+cs_crayon-redraw DONE B1
+cs_chameleon APPROVED
+cs_note-trail APPROVED
+cs_tracing-paper APPROVED
+cs_studio-cat APPROVED
+cs_music-box DONE B5
+cs_tape-measure FIXED
+cs_roast-label FIXED
+cs_film-leader FIXED
+cs_rug-bloom APPROVED
+cs_paint-by-numbers NEEDS-FIX
+cs_book-page NEEDS-FIX
+cs_index-card DONE B5
+cs_double-take APPROVED
+cs_drawing-alive DONE B1
+cs_tape-measure APPROVED
+cs_laugh-track DONE B5
+cs_film-leader APPROVED
+cs_scratchboard APPROVED
+cs_marble-roll FIXED
+cs_bookmark APPROVED
+cs_book-page FIXED
+cs_doodle-frame APPROVED
+cs_extraction-curve APPROVED
+cs_chord-card APPROVED
+cs_roast-label APPROVED
+cs_record-sleeve FIXED
+cs_gate-jump FIXED
+cs_colour-script DONE B5
+cs_ink-spill FIXED
+cs_paint-by-numbers FIXED
+cs_recital-programme FIXED
+cs_marble-roll APPROVED
+cs_book-page APPROVED
+cs_crayon-redraw APPROVED
+cs_music-box NEEDS-FIX
+cs_index-card APPROVED
+cs_drawing-alive NEEDS-FIX
+cs_laugh-track APPROVED
+cs_kintsugi FIXED
+cs_record-sleeve APPROVED
+cs_gate-jump APPROVED
+cs_ink-spill NEEDS-FIX
+cs_recital-programme APPROVED
+cs_paint-by-numbers NEEDS-FIX
+cs_colour-script APPROVED
+cs_kintsugi APPROVED
+cs_drawing-alive FIXED
+cs_zoetrope DONE B5
+cs_paint-by-numbers FIXED
+cs_ink-spill FIXED
+cs_ink-spill APPROVED
+cs_paint-by-numbers APPROVED
+cs_drawing-alive APPROVED
+cs_music-box FIXED
+cs_zoetrope APPROVED
+cs_music-box APPROVED
+cs_flying-books FIXED
+cs_flying-books APPROVED

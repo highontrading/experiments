@@ -1,0 +1,100 @@
+person|cs_crayon-redraw|Crayon Redraw|He is redrawn as a child's wax-crayon drawing, in the exact style of the kids' drawings pinned on the wall (wobbly outline, scribble fill on cream paper), then the real him wipes back in.
+person|cs_charcoal|Charcoal Study|The frame becomes a charcoal life-drawing on toned paper; an eraser sweeps across and reveals the real photo through the smudges.
+person|cs_photocopy|Photocopy|A copier light bar sweeps down the frame and leaves a high-contrast xerox of him (toner speckle, grey streaks), then a second pass restores colour.
+person|cs_tintype|Tintype|He ages into an 1860s tintype plate: collodion swirls at the edges, silver-brown tones, a slight tarnish ring, then snaps back to colour.
+person|cs_paint-by-numbers|Paint by Numbers|The frame posterises into outlined regions with tiny numbers, then the regions fill with colour one after another.
+person|cs_gesture-sketch|Gesture Sketch|A sketchbook page slides in beside him and a quick pencil gesture drawing of his exact pose draws itself live, line by line.
+person|cs_linocut|Linocut|He becomes a carved linocut print: bold espresso ink, gouge-mark texture in the background, cream paper, a hand-pulled roller pass.
+person|cs_pointillism|Pointillism|He dissolves into Seurat-style dots of warm colour that jostle and settle back into the photo.
+person|cs_motion-study|Motion Study|A Muybridge-style sepia plate grid of numbered frames of his sip lays out over the scene with ruled background lines, then collapses back to the live shot.
+person|cs_paper-collage|Paper Collage|He is rebuilt from torn magazine and kraft-paper scraps that flutter in and settle into his shape, then peel away.
+person|cs_scribble-out|Scribble Out|A kid's crayon scribble scrubs him out of the frame, leaving the empty chair (plate), then the scribble erases backward and he returns.
+camera|cs_gate-jump|Gate Jump|The film slips in the projector gate: the frame line rolls vertically with a soft flicker, then locks back with a gate-weave settle.
+camera|cs_exposure-hunt|Exposure Hunt|Auto-exposure hunts: the window blows out to warm white, overshoots dark, settles, with an EV readout ticking.
+camera|cs_anamorphic-squeeze|Anamorphic Squeeze|The image squeezes horizontally like un-desqueezed anamorphic footage, then stretches into a 2.39:1 cinemascope frame and releases.
+camera|cs_shutter-angle|Shutter Angle|A shutter-angle dial turns from 45 to 360 degrees and his motion smears with matching motion blur, then snaps crisp.
+camera|cs_tlr-viewfinder|TLR Viewfinder|We look down into a twin-lens reflex ground glass: square bright frame, mirrored image, fresnel grid; it flips upright and opens out.
+camera|cs_sun-patch|Sun Patch|A time-lapse of the window light: a warm sun patch sweeps across the floor, the rug and up over him while he stays live.
+camera|cs_spirit-level|Spirit Level|The frame tilts off-level, a brass spirit level lands on the armrest, the bubble wobbles to centre and the horizon rights itself.
+frame|cs_coffee-ring|Coffee Ring|A coffee-stain ring stamps onto the frame and the shot is seen through it like a vignette, then the stain dries away.
+frame|cs_tracing-paper|Tracing Paper|A sheet of translucent tracing paper slides over the shot, a pencil traces his outline, the sheet lifts away with the drawing.
+frame|cs_shelf-slide|Shelf Slide|Books slide out of a shelf to fill the frame like a wall, then slide back to reveal the shot.
+frame|cs_piano-lid|Piano Lid|A black lacquered piano fallboard sweeps down over the frame with moving reflections and lifts again.
+frame|cs_record-sleeve|Record Sleeve|The shot becomes a 12-inch jazz record sleeve with type layout; the vinyl slides out of the sleeve and it zooms back in.
+frame|cs_foreground-pass|Foreground Pass|A blurred bookshelf edge passes across the foreground as a natural wipe, as if the camera slid past it.
+frame|cs_photo-corners|Photo Corners|The shot sinks onto a photo album page with black photo corners and a handwritten caption, then lifts back out.
+frame|cs_drying-line|Drying Line|Prints hang on a darkroom drying line with wooden pegs; the live shot is one print that swings in and back to full frame.
+frame|cs_doodle-frame|Doodle Frame|A hand-drawn crayon border scribbles around the frame edge with boiling lines, then scribbles away.
+frame|cs_glissando-wipe|Glissando Wipe|Piano keys sweep across the frame in a cascading wipe, white and black keys dipping like a glissando.
+frame|cs_book-page|Book Page|The video becomes a printed book page: running head, page number, margins and a caption, and the page turns back to live.
+frame|cs_bookends|Bookends|Two heavy brass bookends slide in from the sides and squeeze the frame into a narrow spine, then release.
+ui|cs_bookmark|Bookmark|A silk ribbon bookmark drops from the top with a hanging page tag "p. 214" that swings and settles.
+ui|cs_card-catalog|Card Catalog|A wooden card-catalog drawer slides out and cards flick through to land on his card.
+ui|cs_snooze|Snooze|An alarm card "Back to work, 3:00 PM" appears and gets swiped to snooze with a spring.
+ui|cs_smile-detect|Smile Detect|A camera-app face box finds his smile, a smile meter climbs to 98% and the shutter auto-fires.
+ui|cs_chord-card|Chord Card|A keyboard chord diagram card shows Cmaj7: finger dots light the keys and the chord name lands.
+ui|cs_roast-label|Roast Label|A kraft coffee-bag label card slides in: origin, roast date, tasting notes ticking in.
+ui|cs_shelf-finder|Shelf Finder|A search capsule types "design" and matching book spines on the real shelf light up with hairline frames.
+data|cs_caffeine-meter|Caffeine Meter|As he sips, a glass vial beside him fills with espresso and a mg counter ticks up.
+data|cs_piano-roll|Piano Roll|A player-piano roll scrolls up from the keyboard, punched note bars lighting up as they pass.
+data|cs_tape-measure|Tape Measure|A tape measure extends along his legs, reading his length, and snaps back.
+data|cs_laugh-waveform|Laugh Waveform|His laugh is drawn as an audio waveform scrolling across with the peak labelled.
+data|cs_word-cloud|Word Cloud|Words about him assemble into a weighted word cloud beside him.
+data|cs_extraction-curve|Extraction Curve|A coffee extraction graph plots over time with the sweet-spot band highlighted.
+data|cs_colour-script|Colour Script|The reel's frames reduce to a film colour-script strip of bars that scrolls beside him.
+decor|cs_latte-art|Latte Art|A top-down inset of the mug pours a rosetta in milk, then folds back into the mug.
+decor|cs_key-glow|Key Glow|Piano keys press in a sequence, each lighting with a warm glow that spills onto the piano.
+decor|cs_metronome|Metronome|A brass metronome on the piano ticks, its arm swinging, the tempo reading 96 BPM.
+decor|cs_note-trail|Note Trail|Engraved music notes drift off the piano in a ribbon and float past his head.
+decor|cs_drawing-alive|Drawing Alive|One of the kids' drawings on the wall comes alive: the stick figure waves and the sun spins.
+decor|cs_rug-bloom|Rug Bloom|The rug's medallion pattern grows across the floor as an animated line-drawn arabesque.
+decor|cs_crayon-doodles|Crayon Doodles|Crayon doodles (stars, a sun, a crown, hearts) draw themselves around him like the kids' wall art.
+decor|cs_paper-plane|Paper Plane|A paper plane folded from sheet music glides across the room and lands in his lap.
+decor|cs_flying-books|Flying Books|Books lift off the shelves and flutter across the wall like birds.
+decor|cs_falling-sheets|Falling Sheets|Sheets of music drift down, tumbling with realistic flutter.
+decor|cs_piano-hammers|Piano Hammers|The piano's front panel goes see-through, revealing felt hammers striking the strings.
+decor|cs_service-bell|Service Bell|A polished brass service bell appears on the piano top and is struck: it dips, rings, and fine sound ripples spread out across the room.
+decor|cs_music-box|Music Box|A tiny brass music-box cylinder rotates, plucking comb teeth that send notes into the air.
+text|cs_mug-label|Mug Label|A label wraps around his mug in perspective with printed text.
+text|cs_index-card|Index Card|A ruled index card is pinned on the wall among the drawings with a typed note.
+text|cs_fridge-magnets|Fridge Magnets|Letter magnets snap onto the wall spelling a word.
+text|cs_laugh-track|Laugh Track|Hand-lettered "ha ha ha" letters bounce out from his laugh with ink overshoot.
+text|cs_composing-stick|Composing Stick|Metal movable type slots into a composing stick, forming a headline in reverse, then flips.
+text|cs_brass-nameplate|Brass Nameplate|An engraved brass plaque appears on the piano with a name and a specular glint.
+text|cs_paint-tube-type|Paint Tube Type|A paint tube squeezes out a word in thick glossy paint.
+text|cs_unboxing-title|Unboxing Title|A cardboard box on the shelf flaps open and a title lifts out.
+text|cs_film-leader|Film Leader|A 35mm canister rolls in and the film leader pulls out with a title written on it.
+text|cs_calligraphy|Calligraphy|A dip-pen nib writes a word in copperplate, the ink pooling and drying.
+text|cs_type-specimen|Type Specimen|A type specimen with a giant "Aa" and metric lines (ascender, x-height, baseline) draws beside him.
+person|cs_kintsugi|Kintsugi|Hairline cracks spread across him like broken pottery, then the cracks fill with molten gold seams that catch the window light, and he heals back to normal.
+person|cs_chameleon|Chameleon|His body takes on the bookshelf and wall texture behind him (the plate shows through inside his outline with a soft edge shimmer) until he almost vanishes, then his colour flows back in.
+person|cs_scratchboard|Scratchboard|An espresso-black scratchboard covers the frame and an unseen stylus scratches his portrait out in fine cream hatching lines, then the photo fades back through.
+person|cs_zoetrope|Zoetrope|A brass-and-walnut zoetrope drum spins up on the piano top; through its slits his laugh plays as a looping strip of tiny frames, then it spins down and away.
+data|cs_graph-paper|Graph Paper|A sheet of pale green-grey engineering graph paper slides in and a pencil plots a hand-drawn line chart with wobbly points, the last point circled in vermilion.
+data|cs_shelf-stats|Shelf Stats|The real wire shelf becomes a chart: each shelf row gets a hairline label and a bar measuring its share (Design 42%, Music 18%...), counting up in place.
+data|cs_brew-ratio|Brew Ratio|A pour-over ratio card: a scale readout counts grams of coffee and water as two bars fill, landing on 1 : 16.
+data|cs_ink-wells|Ink Wells|Three glass inkwells sit on the piano top and fill with ink to different levels like a bar chart, values labelled on paper tags.
+camera|cs_push-process|Push Process|A film canister label flips from ISO 400 to "PUSH +2 / 1600": grain clumps, contrast and warmth climb, then it pulls back to normal.
+camera|cs_pinhole|Pinhole|The shot becomes a pinhole-camera image: heavy round vignette, soft dreamy focus and faint long-exposure ghosting, then the lens opens back to sharp.
+camera|cs_double-take|Double Take|A comedy double take: the last half-second of his laugh replays twice with snap zooms closer each time, a small "x2" marker, then back to normal speed.
+camera|cs_lens-wipe|Lens Wipe|Dust and a fingerprint smudge on the lens flare in the window light, then a soft cloth sweeps across and wipes the lens crisp and clean.
+camera|cs_projector-stall|Projector Stall|The footage slows like a projector losing power: frames stutter, the light dims and flickers, then it catches up to speed.
+camera|cs_cross-process|Cross Process|Cross-processed slide film: highlights tip to yellow-cream, shadows to deep teal, contrast punches, with an E6-in-C41 edge marking, then it returns.
+ui|cs_sketch-app|Sketch App|A tablet drawing-app toolbar slides in, a brush draws a confident ink stroke around him, and Undo lifts it away.
+ui|cs_tip-jar|Tip Jar|A glass tip-jar card appears; coins drop in with a ring and the total counts up.
+ui|cs_film-lab|Film Lab|A film-lab order envelope fills in (35mm, develop + scan, push +1) and a "Scans ready" notification lands.
+ui|cs_scan-document|Scan Document|A document-scanner app finds the framed print on the wall: corner handles snap to it, it flattens and saves as a crisp scan.
+ui|cs_print-dialog|Print Dialog|A print dialog sets "1 copy, A3, matte", the Print button is pressed and a printed sheet of the shot slides out.
+text|cs_chalk-menu|Chalk Menu|A café A-frame chalkboard slides in beside him and a word is hand-chalked with dust and a small doodle underline.
+text|cs_woven-type|Woven Type|A word weaves itself into the Persian rug in perspective, threads interlacing over and under the pattern.
+text|cs_gold-leaf|Gold Leaf|Sign-painter gold-leaf lettering appears on a glass pane over the frame, a highlight glinting across the reverse gilding.
+text|cs_letter-board|Letter Board|A black felt letter board slides in and white letters press into its grooves one by one to spell a phrase.
+text|cs_luggage-tag|Luggage Tag|A kraft luggage tag on a string swings in from the chair arm with a handwritten word, and settles with a sway.
+text|cs_recital-programme|Recital Programme|A cream recital programme card unfolds: "Tonight: Nocturne in E-flat, performed by..." with fine rules.
+decor|cs_bean-drop|Bean Drop|Roasted coffee beans tumble from the top and bounce and scatter across the floor and rug with real physics.
+decor|cs_studio-cat|Studio Cat|An elegant ink-line cat walks along the piano top, stretches and curls up, then fades.
+decor|cs_breeze|Breeze|A sheer linen curtain drifts in from the window on a breeze, light rippling through it across the room.
+decor|cs_page-riffle|Page Riffle|An open book on the piano has its pages riffle in a gust, a few loose drawings lifting off the wall.
+decor|cs_ink-spill|Ink Spill|An inkwell tips on the piano and glossy ink runs down the lacquer front in a slow rivulet.
+decor|cs_marble-roll|Marble Roll|Glass marbles roll across the concrete floor and rug, catching the window light and clicking together.
+frame|cs_canvas-stretch|Canvas Stretch|The frame becomes a stretched canvas: staples punch in around the edge and the canvas wraps around a wooden stretcher bar, then releases.

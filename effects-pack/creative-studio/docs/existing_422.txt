@@ -1,0 +1,422 @@
+live-cursor | Live Cursor
+clone-row | Clone Row
+word-stamp | Word Stamp
+rack-focus | Rack Focus
+day-dial | Day Dial
+text-behind | Text Behind
+comment-drop | Comment Drop
+shockwave | Shockwave
+checklist | Checklist
+polaroid | Polaroid
+press-front | Press Front
+impact-frame | Impact Frame
+blow-away | Blow Away
+layer-explode | Layer Explode
+predict-keys | Predict Keys
+kinetic-type | Kinetic Type
+dolly-zoom | Dolly Zoom
+banknote | Banknote
+speed-lines | Speed Lines
+orbit-ring | Orbit Ring
+post-wall | Post Wall
+picture-dive | Picture Dive
+storyboard-deck | Storyboard Deck
+letter-dive | Letter Dive
+blade-slice | Blade Slice
+punch-zoom | Punch Zoom
+head-stack | Head Stack
+incoming-call | Incoming Call
+typewriter | Typewriter
+bar-chart | Bar Chart
+arrows-circles | Arrows & Circles
+background-swap | Background Swap
+search-suggest | Search Suggest
+retro-tv | Retro TV
+stat-bars | Stat Bars
+magazine-cover | Magazine Cover
+paper-tear | Paper Tear
+glow-outline | Glow Outline
+prompt-bar | Prompt Bar
+number-slam | Number Slam
+freeze-frame | Freeze Frame
+progress-ring | Progress Ring
+grease-pencil | Grease Pencil
+mirror-twin | Mirror Twin
+notification-stack | Notification Stack
+card-flip | Card Flip
+sketch-words | Sketch Words
+confetti | Confetti
+room-doors | Room Doors
+whip-pan | Whip Pan
+strobe-clones | Strobe Clones
+dm-chat | DM Chat
+neon-sign | Neon Sign
+kpi-tile | KPI Tile
+sparkles | Sparkles
+split-screen | Split Screen
+like-burst | Like Burst
+phone-in-hand | Phone In Hand
+smoke-fog | Smoke & Fog
+title-card-dive | Title Card Dive
+frame-break | Frame Break
+hologram | Hologram
+voice-note | Voice Note
+extruded-3d | Extruded 3D
+zoom-through | Zoom Through
+price-tag | Price Tag
+burst | Burst
+color-pop | Color Pop
+file-drop | File Drop
+window-frame | Window Frame
+map-pin | Map Pin
+knockout-captions | Knockout Captions
+glitch | Glitch
+giant-scale | Giant Scale
+browser-window | Browser Window
+glass-text | Glass Text
+speed-ramp | Speed Ramp
+line-chart | Line Chart
+emoji-rain | Emoji Rain
+sticker-outline | Sticker Outline
+poll | Poll
+page-curl | Page Curl
+icon-strike | Icon Strike
+split-flap | Split Flap
+film-burn | Film Burn
+spotlight-isolate | Spotlight
+post-card | Post Card
+outline-fill | Outline Fill
+rewind | Rewind
+versus | Versus
+sticker-pack | Sticker Pack
+xray-scan | X-Ray Scan
+follower-counter | Follower Counter
+screenplay-page | Screenplay Page
+rating-stars | Rating Stars
+quote-card | Quote Card
+letterbox-reveal | Letterbox Reveal
+text-inside-body | Text Inside Body
+phone-frame | Phone Frame
+ransom-cut | Ransom Cut
+camera-shake | Camera Shake
+timeline | Timeline
+light-rays | Light Rays
+orbit-cards | Orbit Cards
+question-box | Question Box
+reel-cascade | Reel Cascade
+chip-roll | Chip Roll
+karaoke-captions | Karaoke Captions
+film-strip | Film Strip
+triptych | Triptych
+push-in | Push In
+shadow-double | Shadow Double
+comment-reply | Comment Reply
+marker-highlight | Marker Highlight
+calendar | Calendar
+vhs | VHS
+particles | Particles
+loading-bar | Loading Bar
+interior-tile | Interior Tile
+cascade-type | Cascade Type
+light-leak | Light Leak
+clone-trail | Clone Trail
+pk_marble-statue | Marble Statue :: Stone creeps up from his feet and turns him into blush-veined white marble under a slow raking gallery light, 
+pk_cloud-drift | Cloud Drift :: Soft volumetric cumulus in cream and blush drift through the set in parallax: far clouds float behind him, a c
+pk_elastic-type | Elastic Type :: A big wine serif word lands across his torso, an ember handle pulls its last letter until the whole word stret
+pk_add-to-bag | Add to Bag :: A shop hotspot pins his tee and a cream product card springs in beside him with a live crop of the tee, a touc
+pk_petal-fall | Petal Fall :: Shaded rose petals in blush, rose and claret tumble through the shot in three dimensions, with real depth of f
+pk_tilt-shift-miniature | Tilt-Shift Miniature :: Graduated tilt-shift blur closes in from the top and bottom, colours lift like a hand-painted model and the fo
+pk_nutrition-label | Nutrition Label :: A crisp FDA-style 'Style Facts' panel in cream and bordeaux ink slides in beside him, its heavy rules draw on,
+pk_keyhole | Keyhole :: The camera pulls back through an ornate keyhole: the shot shrinks into a champagne-gold escutcheon set in a cr
+pk_colourway | Colourway :: His ivory tee is re-dyed live through three colourways, claret, sage and noir, each washing down from collar t
+pk_wax-seal | Wax Seal :: A glossy claret wax seal drops onto his chest, squashes and spreads on impact, a signet presses an embossed 'V
+pk_halftone-portrait | Halftone Portrait :: A print roller sweeps down and turns him into a two-plate halftone (wine dots over a rose plate on cream stock
+pk_settings-toggle | Settings Toggle :: A frosted cream settings group rises over the shot and three switches flip on one after another (Fit check, So
+pk_fabric-flag | Fabric Flag :: A gold flagpole rises and a claret satin banner printed with a cream serif word unfurls across the shot, rippl
+pk_gift-box | Gift Box :: A tall cream gift box tied with a claret satin ribbon and bow drops over him and lands with a squash; the lid 
+pk_donut-split | Donut Split :: A cream data card rises with a donut chart that sweeps on and then splits: each segment springs outward, the e
+pk_dutch-angle | Dutch Angle :: The camera rolls into a dramatic dutch tilt with motion blur and a slight push-in, while an electronic level a
+pk_vanity-mirror | Vanity Mirror :: A claret-lacquer Hollywood dressing-room mirror frames him while the set outside dims; warm globe bulbs light 
+pk_diary-entry | Diary Entry :: A lined cream diary page with a serif date header rises into the shot; two handwritten lines write themselves 
+pk_butterflies | Butterflies :: Four illustrated butterflies in claret, wine and cream with champagne veins flutter around him, some behind an
+pk_iris-out | Iris Out :: A silent-film iris closes on his face through a soft blush paper matte edged with a champagne ring and a warm 
+pk_ink-line-art | Ink Line Art :: A soft ink wash travels down the frame and redraws the speaker as a fine bordeaux pen-and-ink drawing on cream
+pk_not-a-robot | Not a Robot :: A cream verification card rises over the frame, a cursor glides in and clicks the checkbox, the box turns into
+pk_gold-signature | Gold Signature :: A champagne-gold foil signature writes itself across the lower frame with real pen pressure (thick downstrokes
+pk_champagne | Champagne :: A claret-and-gold bottle neck leans into frame and pops its cork with a fine spray, a crystal coupe springs up
+pk_slope-chart | Slope Chart :: A cream data card rises and draws an editorial two-point slope chart from 2025 to 2026: quiet claret lines set
+pk_pop-up-card | Pop-up Card :: A cream greeting card with a gold-foil border and claret seal rises into frame, tilts back and opens on its sp
+pk_golden-hour | Golden Hour :: A low sunset light slants across the blush wall in a soft warm beam, his long claret shadow stretches out on t
+pk_washi-tape | Washi Tape :: Three torn strips of patterned washi tape (claret polka, blush gingham, champagne pinstripe) unroll diagonally
+pk_sequin-shimmer | Sequin Shimmer :: The blush paper behind him turns into a wall of thousands of tiny rose sequins; a diagonal wave rolls across i
+pk_story-highlights | Story Highlights :: A cream tray of profile story-highlight circles slides up, each ringed in claret-to-champagne and filled with 
+pk_cardboard-standee | Cardboard Standee :: He becomes a life-size die-cut cardboard standee: a cream die-cut border snaps around his silhouette, the boar
+pk_comic-bubble | Comic Bubble :: A hand-inked cream speech bubble with a claret print offset and halftone shading springs out of his mouth, the
+pk_postage-stamp | Postage Stamp :: The live shot shrinks into a perforated postage stamp with a printed value and caption, lying on a cream airma
+pk_peony-bloom | Peony Bloom :: A huge drawn peony blooms open behind him: ruffled petals unfold ring by ring from pale blush to a deep claret
+pk_streak-grid | Streak Grid :: A cream calendar card rises over his legs and a contribution grid fills week by week in blush-to-claret shades
+pk_star-filter | Star Filter :: A cross-star lens filter turns on: warm 6-point and 4-point glints flare and twinkle on the sunglasses and the
+pk_reaction-bar | Reaction Bar :: A chat message is long-pressed, the shot softens behind it and a cream glass reaction bar springs out with six
+pk_cast-shadow-type | Cast Shadow Type :: A giant cream serif word rises out of the floor behind him and casts a long, soft claret shadow up the paper w
+pk_lace-frame | Lace Frame :: Cream lace medallions bloom in the four corners and a scalloped lace border with cut-work flowers, tulle mesh 
+pk_prize-rosette | Prize Rosette :: A pleated claret satin prize rosette with a blush inner ruffle, champagne-gold rim and a cream 'Best Dressed N
+pk_jigsaw | Jigsaw :: Hairline cuts trace interlocking puzzle pieces across the live shot; the pieces lift off a claret felt board o
+pk_story-frame | Story Frame :: The live shot glides back into a rounded story card on cream paper with segmented progress bars, a champagne-r
+pk_envelope | Envelope :: A cream laid-paper envelope rises in front of him; the wax-sealed flap swings open in 3D to reveal a patterned
+pk_brush-stroke | Brush Stroke :: A single loaded dry-brush stroke of claret paint sweeps across the set behind his legs, with real bristle stre
+pk_ripple-drop | Ripple Drop :: A glossy water droplet falls onto the frame and lands on his chest as if the shot were a water surface: concen
+pk_compare-table | Compare Table :: A wine glass comparison card rises over the torso: hairline rows rule in, the 'Them' column collects fine cros
+pk_foil-balloons | Foil Balloons :: Puffy rose-gold foil letter balloons float up on curling cream ribbons and bob in a loose row in front of him,
+pk_lens-reflection | Lens Reflection :: A whip-zoom lands on his sunglasses and a Riviera sunset appears reflected in both lenses: bowed horizon, embe
+pk_punch-card | Punch Card :: A cream letterpress café loyalty card flicks up in front of him and gets punched five times in rhythm: real ho
+pk_pro-mist | Pro-Mist :: A claret lens-filter dial turns from 1/8 to 1/2 and the shot blooms like a Black Pro-Mist: only the highlights
+pk_portrait-lighting | Portrait Lighting :: A frosted-wine portrait-lighting dial clicks through Natural, Studio, Contour and Stage light: the face bright
+pk_photo-picker | Photo Picker :: A frosted-wine photo picker slides up over the shot with a grid of his own frames from the clip; three are tap
+pk_paint-drip | Paint Drip :: Thick glossy paint pours over the frame from the top: a blush-rose coat races ahead, a claret coat follows wit
+pk_shop-window | Shop Window :: The camera settles back to find him standing in a boutique window: a lacquered claret frame, a striped scallop
+pk_balance-scale | Balance Scale :: A polished champagne-brass balance rises into frame; a pale porcelain 'Hype' block drops onto one pan and tips
+pk_sticky-note | Sticky Note :: A pale-blush sticky note slaps onto the wall beside him with a squash and a claret shadow, a handwritten 'note
+pk_bobblehead | Bobblehead :: His head swells to collectible-toy size and bobbles on a damped spring (tapped once more mid-way), casting a s
+pk_fluted-glass | Fluted Glass :: A tall pane of reeded glass with polished champagne edges glides in from the right, parks over him and drifts 
+pk_coupon | Coupon :: A cream letterpress voucher printed on blush paper slides up; champagne-gold scissors with claret handles snip
+pk_profile-card | Profile Card :: A cream profile header card rises in front of his legs: his live face in a champagne-and-claret story ring, a 
+pk_plane-window | Plane Window :: A cream cabin wall closes around the shot with a deep rounded aeroplane window; the ribbed blind glides up to 
+pk_pricing-tiers | Pricing Tiers :: Three letterpress plan cards spring up across his legs; the middle wine 'Pro' card lifts forward, its price co
+pk_icing-script | Icing Script :: A piping bag with a champagne nozzle sweeps in and pipes the word 'love' in thick glossy buttercream, the bead
+pk_crossword | Crossword :: A cream newsprint crossword springs up over his legs, a wine clue tab slides in, an ember cursor hops across t
+pk_mind-map | Mind Map :: A fine claret orbit draws around his head like a halo, six curved branches grow from behind him to cream idea 
+pk_pyramid | Pyramid :: A dimensional pyramid builds itself slab by slab in front of him, wine, claret and rose tiers dropping onto th
+pk_pull-cord | Pull Cord :: A glossy wine pendant lamp drops in on its wire as the set dims; its bead pull-cord is tugged, the bulb flicke
+pk_fitting-room | Fitting Room :: The camera pulls back and the shot becomes the centre glass of a gilt three-way fitting-room mirror on a blush
+pk_lipstick-script | Lipstick Script :: The frame turns to mirror glass and a gold-cased claret lipstick hand-writes 'ciao' across his chest in one wa
+pk_verified | Verified :: A frosted cream name chip with his live face as the avatar settles above his head; a scalloped ember verified 
+pk_floor-gloss | Floor Gloss :: A clear lacquer front sweeps across the blush paper floor, leaving a deep mirror gloss that reflects the wall 
+pk_filter-carousel | Filter Carousel :: A camera-app filter carousel rises under him; three swipes snap Rosé, Champagne and Claret into the capture ri
+pk_anagram | Anagram :: Five cream porcelain letter tiles drop in spelling EARTH; the H lifts off and arcs over the row while the othe
+pk_gum-pop | Gum Pop :: A glossy rose bubblegum bubble puffs out from the side of frame in three breaths, wobbling as it stretches, th
+pk_tally-marks | Tally Marks :: A cotton-paper card tips in beside him and bordeaux ink tally marks scratch themselves on in gates of five whi
+pk_business-card | Business Card :: A claret business card with a champagne-foil monogram is flicked into frame, spins to a stop under him, then f
+pk_shadow-box | Shadow Box :: The camera dollies back to reveal he is standing inside a deep claret-lacquered shadow box on a blush gallery 
+pk_paint-roller | Paint Roller :: A paint roller loaded with claret rolls across the blush wall behind him, laying a fresh wet stripe with real 
+pk_sound-on | Sound On :: A cream 'Tap for sound' pill with a muted speaker rises under him; a fingertip taps it, the mute slash pulls a
+pk_perfume-campaign | Perfume Campaign :: The shot warms into a fragrance campaign: a thick-glass flacon with a claret cap racks into focus beside him, 
+pk_sewing-pattern | Sewing Pattern :: A translucent sheet of dressmaker's tissue drifts down and settles over his tee; the claret cutting line draws
+pk_share-sheet | Share Sheet :: A frosted cream share sheet glides up from the bottom with a thumbnail of the clip, a row of monogram contacts
+pk_hanging-sign | Hanging Sign :: A cream enamel shop sign hung on two fine champagne chains swings in from off-frame like a pendulum, rocks and
+pk_compact-mirror | Compact Mirror :: A claret-lacquer powder compact with a gold VF monogram springs up in front of him, the lid swings open on its
+pk_split-bar | Split Bar :: On a cream card over his legs a solid wine bar sweeps across, then cracks into a 100%-stacked bar: the segment
+pk_goo-wipe | Goo Wipe :: A glossy claret liquid surges across the frame from the left as a lumpy metaball front with droplets merging i
+pk_letter-tiles | Letter Tiles :: A claret lacquered tile rack glides up in front of his legs and pale maple letter tiles drop into it one after
+pk_daisy-chain | Daisy Chain :: A border of illustrated daisies grows up along the paper sweep in a wave from the centre outwards: wine-ink st
+pk_fingerprint | Fingerprint :: A frosted wine-glass biometric scanner lands on his chest: a champagne scan line sweeps the fingerprint and li
+pk_mood-board | Mood Board :: A designer's mood board assembles around him on the blush wall: instant prints of the shot, a pinked claret ve
+pk_lookbook-number | Lookbook Number :: An editorial lookbook lockup slides in down the left column: a giant claret serif numeral rolls up to 07 behin
+pk_slider-sticker | Slider Sticker :: A cream story-sticker card springs onto the shot asking to rate the fit; a glossy lacquer heart knob is dragge
+pk_vertical-title | Vertical Title :: A towering serif title runs up the left edge like a magazine spine, each letter rising out of its baseline in 
+pk_roller-shutter | Roller Shutter :: A cream corrugated shop shutter with painted atelier lettering rattles down from its housing and bounces shut 
+pk_save-to-collection | Save to Collection :: A cream bookmark button is tapped and fills claret; the whole shot shrinks into a rounded card, arcs down and 
+pk_locket | Locket :: A polished champagne-gold heart locket swings in on a fine chain, its engraved lid opens on a side hinge to re
+pk_photo-tag | Photo Tag :: The tag button is tapped and claret @handle bubbles pop out of his sunglasses, tee, chain and trousers one aft
+pk_pearl-type | Pearl Type :: A champagne silk thread writes a word in flowing script across his legs, then lustrous blush-white pearls led 
+pk_stripe-wipe | Stripe Wipe :: Diagonal satin candy stripes in claret, wine and blush sweep in from the right one strip after another, with c
+pk_string-lights | String Lights :: Two strands of warm globe string lights swing down into place, one in swags across the top and one draped behi
+rd_strike-replace | Strike and Replace :: A big ivory serif word is struck through with a hand-drawn ink line and fades back, while the right word write
+rd_system-alert | System Alert :: A macOS-style alert in oxblood glass drops in over the shot with a monogram icon and two buttons; a cursor gli
+rd_silhouette | Silhouette :: He drops to a solid ink silhouette against the crimson wall while a thin ivory rim light wraps his edge, then 
+rd_droste | Droste :: A gallery-framed copy of the shot unfolds on his chest, containing itself again and again, each frame turned a
+rd_radar-ping | Radar Ping :: A giant ivory half-radar unfolds on the wall behind him from a point on the floor; the sweep arm crosses the r
+rd_rose-line | Rose Line :: A single unbroken ivory line draws a long-stemmed rose on the crimson wall behind him, stem, leaves and then t
+rd_target-lock | Target Lock :: A fine ivory reticle hunts across the frame in three quick hops with a live coordinate readout, finds his face
+rd_chapter-card | Chapter Card :: The shot sinks into deep oxblood and a film intertitle composes itself: a hand-drawn fleuron, a towering roman
+rd_fisheye | Fisheye :: The shot is pushed through a barrel lens: his face and chest swell toward camera, the room curves away into a 
+rd_slice-type | Slice Type :: A towering condensed word slams in behind his head, a champagne blade cuts it clean through the middle, and th
+rd_electric-arcs | Electric Arcs :: Hair-fine ivory lightning crawls out of both hands across the crimson wall to the frame edges, flickering and 
+rd_datamosh-melt | Datamosh Melt :: The keyframe drops out: the shot drips downward in codec macroblocks along a faint ivory motion-vector field, 
+rd_foil-emboss | Foil Emboss :: A champagne hot-foil word is pressed into the frame like a die stamp, with a soft deboss shadow, and a white s
+rd_auction-lot | Auction Lot :: An ivory auction-catalogue lot card slides in beside him, the current bid climbs paddle by paddle, then an ink
+rd_screenprint | Screenprint :: Two squeegee pulls print him onto the crimson wall as a two-ink halftone poster, ivory then ink black, slightl
+rd_snow-globe | Snow Globe :: The shot pulls back into a glass snow globe on a lacquer-and-brass pedestal in the empty red studio, and ivory
+rd_outfit-callouts | Outfit Callouts :: Fashion-editorial callouts: champagne pins land on the shades, the tee and the chain, hairline leaders draw ou
+rd_silk-flow | Silk Flow :: A sheet of deep lacquer-red silk is thrown up behind him, billows in slow travelling folds with a soft rose sh
+rd_roulette | Roulette :: A lacquer, ink and brass roulette wheel tilts into place in front of him and spins; the ivory ball spirals dow
+rd_red-carpet | Red Carpet :: A deep lacquer velvet runner with champagne trim unrolls under his feet, brass stanchions glide in on both sid
+rd_glass-shatter | Glass Shatter :: The close-up cracks from a single impact point into a web of lit fractures, then the shards tumble away in dep
+rd_slot-machine | Slot Machine :: A lacquered three-reel slot window rises in, ivory drums spin with motion blur and click to a stop one by one 
+rd_silk-ribbon | Silk Ribbon :: A black satin ribbon unspools from the floor and spirals up around him, weaving behind his back and across his
+rd_step-print | Step-Print Smear :: The shot stutters down to eight frames a second under a restless handheld drift, each held frame smeared over 
+rd_projector | Projector :: The room dims, a projector beam sputters on from frame-right and throws a flickering, slightly keystoned film 
+rd_press-badge | Press Badge :: An ivory press pass on an ink lanyard swings in around his neck like a pendulum, twists on its metal clip and 
+rd_tall-stretch | Tall Stretch :: He dips, then stretches up like pulled taffy, his neck and torso lengthening and thinning while his feet stay 
+rd_contact-sheet | Contact Sheet :: The shot pulls back into one frame of a photographer's contact sheet of twelve frames, a crimson grease pencil
+rd_echo-type | Echo Type :: A large solid ivory italic word is set on the wall behind his head, then two hairline outline echoes peel off 
+rd_vortex | Vortex :: His torso winds into a smooth whirlpool inside a fine ivory dial centred on his chest, with real rotational mo
+rd_news-ticker | News Ticker :: A refined broadcast lower third slides in under him: an ivory headline slab in serif, an ink crawl of headline
+rd_double-exposure | Double Exposure :: His silhouette fills with pale ivory film while a second, giant profile of him bleeds through it in ink, like 
+rd_lenticular | Lenticular :: The frame lifts off into a ridged plastic lenticular card; as it tilts, a specular sheen rolls across the lens
+rd_heart-monitor | Heart Monitor :: An ivory ECG trace sweeps across the frame with phosphor afterglow and a champagne write-head, while a big ser
+rd_caustics | Caustics :: The studio dims and a web of rippling pool-light caustics washes across the crimson wall, the floor and over h
+rd_negative-split | Negative Split :: A slanted ivory hairline with a slider handle sweeps across the frame and flips everything on one side into a 
+rd_subtitles | Subtitles :: Cinema subtitles in a fine serif appear under him and the same line switches language, English to French to It
+rd_face-unlock | Face Unlock :: Face ID corner brackets fly in and lock onto his face while a ring of fine ticks fills around it, then a champ
+rd_bokeh-drift | Bokeh Drift :: Soft out-of-focus orbs of champagne, ivory and blush light drift across the lens in layers: large, soft discs 
+rd_vinyl | Vinyl :: A glossy black record rises into frame with a lacquer-red label printed with his face, the champagne tonearm s
+rd_thermal-vision | Thermal Vision :: A hairline scan sweeps down and the shot turns into a refined thermal image: the room falls to cold ink and ox
+rd_hand-held-text | Hand-Held Text :: An ivory serif word swings in and lands in his hand: his fingers pass over it, it rides up with the gesture wi
+rd_clapperboard | Clapperboard :: An ink-lacquer film slate with ivory chalk lettering (production, roll, scene, take) rises in front of him, th
+rd_ascii-body | ASCII Body :: A hairline scan redraws him head to toe in ivory monospace characters on a darkened set, the glyphs shimmer li
+rd_tarot-card | Tarot Card :: The shot pulls back into a tarot card on a dark oxblood table: ivory card stock with gilt rules, a Roman numer
+rd_lineup | Lineup :: Ivory height-chart rules rise up the crimson wall behind him, a champagne marker reads his height, a numbered 
+rd_gloss-sweep | Gloss Sweep :: The shot deepens into a lacquered print and a warm ivory specular highlight, with a thinner trailing glint, sw
+rd_rolling-shutter | Rolling Shutter :: The camera whips sideways on a rolling-shutter sensor: every row is read a beat later than the one above, so t
+rd_strip-shuffle | Strip Shuffle :: The shot splits into horizontal bands of different heights that glide out of register in alternating direction
+rd_stitch-type | Stitch Type :: A champagne needle darts across the frame and embroiders a word in ivory thread: a running-stitch outline trac
+rd_countdown | Countdown :: A film-leader countdown lands over the shot: hairline rings and crosshair, a champagne sweep hand wiping each 
+rd_rain-glass | Rain on Glass :: Rain beads land on a pane in front of the lens, each drop refracting a tiny upside-down image of the shot, whi
+rd_barrel-roll | Barrel Roll :: The camera winds back, rolls a full 360 degrees with real rotational motion blur, and lands dead level on a ho
+rd_stencil-spray | Stencil Spray :: An ivory stencil card slaps onto the wall beside him, two aerosol passes mist it in ink, and the card peels aw
+rd_barcode-scan | Barcode Scan :: An ivory atelier tag tilts up into the shot, a champagne laser sweeps its barcode, the digits resolve as it re
+rd_cel-shade | Cel Shade :: An ink stroke wipes across the shot and flips him into hand-painted cel animation: flat posterized paint, inke
+rd_cameo | Cameo :: The shot irises into a gold-bezelled oval brooch on oxblood velvet, and he becomes a carved ivory relief on la
+rd_dimension-lines | Dimension Lines :: Architectural dimension lines draw themselves around him: dashed extension lines, slashed ticks and values tha
+rd_dossier | Dossier :: An oxblood case file rises and swings open on its spine: his photo is clipped to a typed sheet, redaction bars
+rd_monogram-wall | Monogram Wall :: A house monogram prints across the backdrop behind him in a diagonal cascade: interlaced RN ciphers, quatrefoi
+rd_liquid-chrome | Liquid Chrome :: A molten mirror pours over him from the crown down: polished liquid chrome that reflects the crimson room in r
+rd_velvet-curtain | Velvet Curtain :: Deep wine velvet theatre curtains drop closed over an 'Act I' title, then part with heavy, trailing hems and g
+rd_leaderboard | Leaderboard :: A dark glass ranking table settles over the floor; his row lifts off the table and climbs past three rivals to
+rd_window-light | Window Light :: The studio dims to late afternoon as warm light through a tall six-pane window falls across the crimson wall a
+rd_loupe | Loupe :: A black-lacquer jeweller's loupe with a fine champagne bezel glides in, settles over his sunglasses and racks 
+rd_opening-credits | Opening Credits :: Two widely spaced film credit cards (a studio presents, then a film by) dissolve in from soft focus over the s
+rd_now-playing | Now Playing :: An oxblood glass music player rises over the floor with his portrait as cover art; the waveform draws itself i
+rd_drop-cap | Drop Cap :: An ivory book page slides up over the floor as a giant gold-foil initial on a lacquer tile drops onto its corn
+rd_clock-wipe | Clock Wipe :: An ivory clock hand sweeps a full turn from twelve o'clock, wiping the shot into a silver monochrome; after a 
+rd_letter-window | Letter Window :: Deep oxblood floods the frame everywhere except four giant condensed letters, which become windows onto a slow
+rd_wax-drip | Wax Drip Type :: A glossy ivory serif word lands in front of him, then softens like warm candle wax: its letters sag and thick 
+rd_ticket-stub | Ticket Stub :: A letterpress ivory admit-one ticket glides in with a champagne foil seal, then its numbered stub tears away a
+rd_rim-light | Rim Light :: The studio dims a stop, a soft vertical bar of warm light sweeps across him and the wall, and wherever it pass
+rd_origami-fold | Origami Fold :: The whole frame lifts off as a sheet of paper over an oxblood void, its top half folds down along a crisp crea
+rd_equalizer | Equalizer :: A wall of slim ivory spectrum bars rises from the floor seam behind him and dances to the beat, with champagne
+rd_paper-tunnel | Paper Tunnel :: Layer after layer of hand-cut crimson paper arches slides in behind him, each casting a soft shadow on the nex
+rd_pendulum | Pendulum :: The whole shot swings like a weight on a long string, arcing left and right with real momentum and a touch of 
+rd_dice-roll | Dice Roll :: Two lacquered ivory dice with ink pips are thrown in from the right, tumble through the air in real 3D, bounce
+rd_label-maker | Label Maker :: A sleek ink label printer glides in and clicks out a glossy black embossed tape one raised ivory letter at a t
+rd_paparazzi | Paparazzi :: A press line of ink camera silhouettes crowds both edges of frame and fires non-stop: warm-white flashes with 
+rd_crown-drop | Crown Drop :: A hand-drawn line crown in champagne gold drops from above and seats itself on his head with a weighty little 
+rd_pixel-sort | Pixel Sort :: A hairline scan bar travels down his body and every bright run of pixels it touches is sorted by brightness an
+rd_deboss | Deboss :: A word is pressed into the red paper wall behind him like a blind deboss on a luxury box: the die thumps in, t
+rd_gallery-placard | Gallery Placard :: An ivory museum wall label glides onto the red wall beside him under a soft picture light, its lines set like 
+rd_silhouette-echo | Silhouette Echo :: Hairline contours traced from his exact outline peel off his body one after another and ripple outward across 
+rd_gilded-frame | Gilded Frame :: A heavy, ornate gilded picture frame with carved corner scrolls and a bead moulding drops onto the red wall be
+rd_colour-swatch | Colour Swatch :: A round pixel loupe lands on the wall and zooms into the paper's actual pixels, a hairline drops from it and a
+rd_nine-grid | Nine Grid :: Ivory hairlines slice the shot into a 3x3 grid, the nine panes part on thin oxblood gutters and each one pushe
+rd_halo | Halo :: A fine ivory halo floats down and settles just above his head, a quiet ring of light pulses out as it lands, a
+rd_flip-book | Flip Book :: The shot shrinks onto the top page of a small printed flip book on a lacquer desk, a thumb riffles the pages a
+rd_venetian-blinds | Venetian Blinds :: Lacquered oxblood blinds tilt shut across the whole frame slat by slat, carry an ivory 'Look Nº 02' title for 
+rd_speed-gauge | Speed Gauge :: A smoked-oxblood instrument dial lands below him, its ivory scale draws on, and a champagne-tipped needle whip
+rd_contour-map | Contour Map :: Fine ivory topographic contour lines radiate out from his silhouette and flow across the crimson wall like a s
+rd_slit-scan | Slit Scan :: A fine ivory scan slit travels down the frame and every row it passes slips out of time, bending him row by ro
+rd_marquee-bulbs | Marquee Bulbs :: A black-lacquer theatre marquee with a gold rim rises into frame, its border bulbs start to chase and a word b
+rd_boarding-pass | Boarding Pass :: An ivory first-class boarding pass glides in with a soft tilt, its route and seat set in serif and mono, then 
+rd_puppet-strings | Puppet Strings :: A black-lacquer marionette control with gold caps lowers into frame, fine ivory strings drop to his hands and 
+rd_weather-widget | Weather Widget :: A smoked-oxblood glass weather card rises in: a champagne sun turns its rays behind a drifting ivory cloud, th
+rd_redacted | Redacted :: An ivory case-file slip lands on the frame, solid ink redaction bars sweep across the key words one by one, ho
+rd_scratch-off | Scratch Off :: A black-lacquer scratch card lands below him and a gold coin scratches its brushed champagne foil away in fast
+pu_ink-dissolve | Ink Dissolve :: He breaks apart like a drop of ink in water: his silhouette erodes into blooming aubergine and violet ink clou
+pu_anamorphic-flare | Anamorphic Flare :: A cinema anamorphic flare: a razor-thin lilac streak with a warm saffron core sweeps across the frame at eye l
+pu_lower-third | Lower Third :: A broadcast-grade lower third: a plum glass plate wipes in, a hairline rule draws from a saffron tick, his nam
+pu_grade-panel | Grade Panel :: A glass colour-grading panel with Lift, Gamma and Gain wheels rises over his legs; a cursor drags the Gain puc
+pu_candlestick | Candlestick Chart :: A trading chart builds across the violet backdrop behind him: pearl and ink candles grow left to right under a
+pu_tilt-up | Tilt Up :: A fashion-film tilt: the shot cuts tight on the sneakers, the camera glides up the trousers, chain and tee to 
+pu_aurora | Aurora :: The violet backdrop falls to night and three aurora curtains unfurl behind him, pearl and lilac rays rippling 
+pu_swipe-right | Swipe Right :: The shot shrinks into a live profile card with his name and tags; the heart is tapped, a LIKE stamp tilts in a
+pu_arch-frame | Arch Frame :: A deep plum wall closes in from the edges and cuts a tall arched window around him, casting a soft shadow into
+pu_duotone | Duotone Print :: A print roller sweeps down the frame and re-inks the shot as a two-colour riso poster, deep violet shadows and
+pu_wireframe-scan | Wireframe Scan :: A pearl light-sheet scan line sweeps down his body and turns him into a glowing lilac 3D relief mesh on an ink
+pu_cipher-decode | Cipher Decode :: A word arrives as flickering mono cipher glyphs that lock in one by one, left to right, into a tall pearl seri
+pu_bullet-time | Bullet Time :: Time ramps into a freeze mid-gesture and the camera orbits the frozen moment: the backdrop slides in parallax,
+pu_receipt | Receipt :: A slim glass printer appears beside him and a pearl paper receipt feeds out line by line, itemising his outfit
+pu_funnel | Funnel :: A glass analytics card rises beside his legs and a tapering four-stage conversion funnel pours full from left 
+pu_moonrise | Moonrise :: The violet studio dims to dusk as a huge cratered pearl moon rises from behind the floor seam, warm saffron at
+pu_viewfinder-rec | Viewfinder REC :: A cinema-camera viewfinder powers on over the shot: crisp corner brackets, a blinking saffron REC dot with run
+pu_levitate | Levitate :: He lifts gently off the studio floor and hovers with a slow weightless bob while his floor shadow shrinks and 
+pu_watch-rings | Watch Rings :: A round ink-glass watch face blooms beside his head and three activity rings in pearl, lilac and saffron sweep
+pu_weight-shift | Weight Shift :: A huge pearl word on the backdrop behind him breathes from hairline thin to ultra bold in a letter-by-letter r
+pu_tiny-me | Tiny Me :: A 1:6 scale copy of him drops onto a floating pearl plinth beside him, squashes on landing, gets measured with
+pu_kaleidoscope | Kaleidoscope :: An iris opens from his chest into a turning 12-wedge kaleidoscope built from the live footage, with hairline s
+pu_code-editor | Code Editor :: A glass code editor slides up and types a few lines of 'style code'; as each line lands it applies live: a saf
+pu_flight-arcs | Flight Arcs :: A frosted panel rises with a fine dotted world map; flight arcs draw themselves city to city while a saffron p
+pu_laser-grid | Laser Grid :: Thin lilac laser beams fan out from two emitters through studio haze, tracing a glowing grid across the backdr
+pu_pixel-reveal | Pixel Reveal :: The shot snaps into huge colour-averaged pixel blocks, then resolves in six crisp steps (each with a hairline 
+pu_floor-type | Floor Type :: Huge serif type lies flat on the studio floor in true perspective, glides out from under the backdrop seam tow
+pu_band-shift | Band Shift :: His figure slices into ten horizontal bands that glide sideways in a staggered wave with motion blur and hairl
+pu_tap-to-pay | Tap to Pay :: A frosted contactless pay sheet springs up with a velvet card and the amount; the reader waves pulse, a saffro
+pu_constellation | Constellation :: The backdrop dims to a night sky, stars ignite around his silhouette and hairlines connect them into a constel
+pu_before-after | Before After :: A comparison slider glides across the frame: left of the pearl handle the shot is a flat, washed-out log captu
+pu_hourglass | Hourglass :: An elegant glass hourglass with lacquered plum caps floats in beside him, turns over with real weight and pour
+pu_blueprint | Blueprint :: A scan line sweeps down and redraws him as a pearl line drawing on an indigo drafting grid, with a centre line
+pu_parallax-drift | Parallax Drift :: The frame separates into three floating glass panes, the backdrop, him and a layer of light, that swing in 2.5
+pu_definition | Definition :: A pearl dictionary card tilts up into frame: the headword sets in large serif, phonetics and part of speech sl
+pu_pearl-orbs | Pearl Orbs :: Two tilted rings of glossy, iridescent pearls spin up around him, sliding behind his body and sweeping past in
+pu_tile-flip | Tile Flip :: The whole frame breaks into a grid of 60 tiles that turn over in a diagonal wave, revealing a violet ink print
+pu_crop-handles | Crop Handles :: A photo-editor crop frame snaps onto the shot; a touch drags its pearl handles in to a 9:16 portrait crop with
+pu_radar-chart | Radar Chart :: He glides aside across the backdrop to make room for a glass panel where a six-axis spider chart of style stat
+pu_frosted-glass | Frosted Glass :: A pane of beaded frosted glass glides across the frame and fogs everything to soft violet light, then a finger
+pu_step-out | Step Out :: A luminous, translucent copy of him peels out of his own body and walks toward the lens, trailing soft echoes 
+pu_long-exposure | Long Exposure :: The shutter opens on bulb: as he raises his hand the motion smears into after-images and his hand paints a glo
+pu_type-wrap | Type Wrap :: A magazine-style paragraph with a drop cap sets itself on the backdrop and wraps tightly around his silhouette
+pu_ar-try-on | AR Try-On :: The shot pushes in on his face, AR tracking points and a mesh lock onto his sunglasses, and a glass try-on car
+pu_scatter-plot | Scatter Plot :: Axes draw themselves across the backdrop behind him, forty-odd pearl data points fly in and settle, then a saf
+pu_mirror-ball | Mirror Ball :: The studio lights drop as a hand-built faceted mirror ball lowers in on a chain and spins, throwing pearl and 
+pu_fold | Fold :: The shot lifts off the table like a printed card, the bottom half folds up over the top in real 3D to reveal a
+pu_volume-slider | Volume Slider :: A frosted phone volume capsule slides in from the left edge and the level ramps up in clicking steps, speaker 
+pu_sundial-shadow | Sundial Shadow :: Roman hour marks set themselves in a ring on the studio floor and his own long shadow sweeps around his feet l
+pu_translate | Translate :: A big serif caption rolls in place through Spanish, Japanese, Hindi, Korean and Arabic, each script blurring u
+pu_pop-art-quad | Pop Art Quad :: A hairline cross splits the frame and it springs into four screen-print tiles of him, saffron, lilac, plum and
+pu_stop-motion | Stop Motion :: The footage drops to choppy 8 fps like hand-animated stop-motion, with per-frame jitter, a lilac onion-skin gh
+pu_tracking-expand | Tracking Expand :: A huge serif masthead word sits above his head; its letter-spacing opens wide until the letters touch the fram
+pu_listening | Listening :: A glassy violet orb with a swirling liquid core listens, throwing out pearl pulse rings and a live ring of lev
+pu_sankey | Sankey Flow :: A glass data card rises over his legs; from a single '100K views' source, translucent lilac ribbons pour out a
+pu_fireflies | Fireflies :: The studio dims to dusk and warm saffron fireflies drift and blink around him in depth: tiny sharp ones on the
+pu_photo-booth | Photo Booth :: Four quick booth flashes capture his pose; with each one a pearl paper strip feeds out of a sleek slot beside 
+pu_go-live | Go Live :: A glass 'Go Live' button is pressed and morphs up into a saffron LIVE badge, a viewer count races into the tho
+pu_bubble-chart | Bubble Chart :: Glassy pearl and lilac bubbles, sized by value, spring out of the backdrop and drift into place around him, tu
+pu_3d-print | 3D Print :: A laser line sweeps down and leaves only a lilac slicer preview of him; then a gantry print head with a saffro
+pu_glass-figure | Glass Figure :: A pearl scan line climbs his body and turns him into clear crown glass: the violet backdrop and floor seam ben
+pu_prism | Prism :: A crystal prism floats in beside him, a pearl beam strikes it and fans out into lilac, pearl and saffron bands
+pu_word-morph | Word Morph :: A huge pearl serif word softens, pools like liquid and re-forms as a new italic word, with a saffron full stop
+pu_pairing-card | Pairing Card :: A violet glass pairing sheet springs up from the bottom with a hand-drawn pair of pearl earbuds and their case
+pu_compass | Compass :: A fine-line compass rose lays itself flat on the violet floor around his feet, the saffron needle spins, overs
+pu_lava-lamp | Lava Lamp :: Glossy lilac and pearl wax blobs swell up from the floor seam, drift upward and melt into each other on the ba
+pu_cube-turn | Cube Turn :: The whole shot becomes one face of a 3D cube that pulls back and turns, revealing him on a red backdrop, turns
+pu_battery | Battery :: A tall violet-glass battery springs in beside him and charges from 8% to full: a pearl liquid fill rises with 
+pu_slide-mount | Slide Mount :: The live shot shrinks and drops into a pearl 35 mm slide mount on a glowing violet lightbox beside two other s
+pu_pictogram | Pictogram :: A violet glass data card rises over his legs; a 10 by 10 grid of tiny drawn figures ripples in as outlines, th
+pu_turntable | Turntable :: A glossy plum turntable rises under his feet and spins him a full 360° like a product on display, with a rotat
+pu_split-diopter | Split Diopter :: A split-field lens slides across the shot: he stays sharp full-length on the left while the right half racks i
+pu_circle-type | Circle Type :: Two counter-rotating rings of type, an italic serif line and a tracked mono line, spin in around his head like
+pu_screenshot | Screenshot :: A soft pearl shutter flash freezes the shot, which springs down into a framed corner thumbnail with a glass 'S
+pu_area-chart | Area Chart :: A luminous pearl area chart swells up from the baseline behind him on the backdrop, a scrubber sweeps along th
+pu_searchlights | Searchlights :: The studio dims and four floor searchlights strike up behind him one by one, sweeping and crossing through sof
+pu_channel-flip | Channel Flip :: Like zapping a TV, the picture rolls with a sync bar onto the PINK backdrop, then RED, then back to PURPLE, th
+pu_stopwatch | Stopwatch :: A glass chronograph card rises over his legs: the saffron seconds hand sweeps a tick-marked dial, the digital 
+pu_trading-card | Trading Card :: A champagne-edged card frame closes in around him and he becomes a holographic collectible: the card tilts in 
+pu_fill-meter | Fill Meter :: His silhouette fills from the sneakers up with translucent lilac liquid light, his clothes still visible throu
+pu_exposure-bracket | Exposure Bracket :: Three shutter hits freeze the shot at 0, −1 and +1 EV; each exposure shrinks from full screen into a row of th
+pu_font-shuffle | Font Shuffle :: One word cycles through eight typefaces like a slot machine inside a designer's specimen frame, slows down, an
+pu_order-tracker | Order Tracker :: A glass order card rises over his legs; a parcel marker rides the route through Placed, Shipped and Out for de
+pu_treemap | Treemap :: A single block labelled with the total splits cut by cut into nested tiles (pearl, lilac, violet, plum and one
+pu_soap-bubbles | Soap Bubbles :: Iridescent soap bubbles with a pearl-lilac-saffron thin film swell up around him, wobble as they rise in front
+pu_triverse-grid | Triverse Grid :: The frame splits into three vertical tiles showing him live on crimson, violet and blush backdrops at once; ea
+pu_island-alert | Island Alert :: A small ink pill at the top of the screen springs open into a rich live-activity card: album art cut from the 
+pu_passport | Passport :: A pearl passport data page with guilloche engraving, his live portrait, a ghost photo, MRZ lines and a saffron
+pu_spirograph | Spirograph :: Behind him, a hairline gear rolls inside a fixed ring and its saffron pen tip draws a dense champagne-gold ros
+pu_focal-length | Focal Length :: A knurled lens barrel turns from 24 mm to 85 mm: a crop-preview frame opens to the screen edges as the shot pu
+pu_wayfinder | Wayfinder :: Two airport wayfinding blades hung on thin cables unfurl behind him from either side, their arrow tiles nudgin
+pu_passcode | Passcode :: The shot frosts over into a violet-glass passcode screen; keys light up as six dots fill, the padlock springs 
+pu_histogram | Histogram :: Pearl histogram bars spring up from the backdrop seam behind him in a wave, a density curve sweeps across thei
+pu_bauhaus-shapes | Bauhaus Shapes :: A saffron sun, an ink dome, a pearl slab, a lilac quarter-disc and a violet wedge slide in from the edges and 
+pu_match-cut | Match Cut :: Hard cuts on the beat between the same pose on violet, oxblood and blush backdrops, locked on his eyes so only
+pu_venn | Venn :: Two glassy pearl-rimmed circles glide in from the frame edges and overlap behind him; the lens where they meet
+pu_origami-cranes | Origami Cranes :: Faceted paper cranes in pearl, lilac and one saffron glide past him at three depths: tiny ones drift out of th
+pu_billboard | Billboard :: The camera pulls back and swings round: the shot is a glowing LED screen wrapped on a tower in a violet night 
+pu_lock-screen | Lock Screen :: The shot shrinks into a titanium-violet phone and becomes its lock-screen wallpaper: a huge serif clock rises 
+pu_dot-wipe | Dot Wipe :: A halftone grid of dots swells diagonally across the frame in two inks, lilac leading and aubergine closing, u

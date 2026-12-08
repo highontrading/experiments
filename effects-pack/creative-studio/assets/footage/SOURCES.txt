@@ -1,0 +1,3 @@
+creative studio base: /mnt/project-files/uploads (Man_laughs_and_drinks_coffee 4K) -> assets/footage/base_raw.mp4
+plate: Empty_chair_in_studio -> assets/footage/empty_raw.jpg
+matting model: MODNet onnx at ~/.cache/vibe-editor/modnet.onnx (HF onnx-community/modnet-webnn)

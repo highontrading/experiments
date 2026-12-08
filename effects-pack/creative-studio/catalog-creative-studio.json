@@ -1,0 +1,6215 @@
+{
+ "effects": [
+  {
+   "id": "cs_paper-collage",
+   "name": "Paper Collage",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.189,
+   "desc": "Torn scraps of kraft paper, newsprint and old magazine pages flutter in from all sides and settle into his shape, rebuilding him as a hand-glued collage with white torn edges and soft paper shadows, then peel away one by one toward the window.",
+   "use": "Openers and 'made by hand' moments: crafty, analogue or DIY topics, or any beat about building yourself up piece by piece.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "paper",
+     0,
+     -14,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.06,
+     -20,
+     0.2
+    ],
+    [
+     "paper",
+     0.18,
+     -18,
+     0.3
+    ],
+    [
+     "pv-pop3",
+     0.34,
+     -22
+    ],
+    [
+     "paper",
+     0.86,
+     -16,
+     0.25
+    ],
+    [
+     "pv-whoosh",
+     0.92,
+     -21,
+     0.4
+    ]
+   ],
+   "sprite": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cs_fridge-magnets",
+   "name": "Fridge Magnets",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.189,
+   "t1": 2.327,
+   "desc": "Chunky glossy letter magnets are yanked onto the studio's steel wire shelf one after another, each accelerating in like a real magnet and clacking down with a wobble to spell a word; the last letter slips and swings on its corner, then they're plucked off.",
+   "use": "Playful one-word titles and punchlines: home, family, kids, routines, or any warm, light-hearted beat.",
+   "needs": [],
+   "params": {
+    "word": "PLAY"
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0.1,
+     -14,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.17,
+     -15,
+     0.35
+    ],
+    [
+     "pv-click",
+     0.24,
+     -14,
+     0.4
+    ],
+    [
+     "pv-click",
+     0.31,
+     -13,
+     0.45
+    ],
+    [
+     "pv-tick2",
+     0.58,
+     -18,
+     0.45
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -21,
+     0.4
+    ]
+   ],
+   "sprite": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "cs_crayon-doodles",
+   "name": "Crayon Doodles",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.327,
+   "t1": 3.466,
+   "desc": "Waxy kids'-crayon doodles draw themselves around him stroke by stroke, a wobbly crown landing on his head, a scribble-filled sun with spinning rays, stars and hearts, all boiling gently like hand-drawn animation before they un-draw.",
+   "use": "Wholesome, funny or proud moments: parenting, kids, crowning a win, or anything playful that should feel hand-made.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pop",
+     0.03,
+     -20,
+     0
+    ],
+    [
+     "pv-typing",
+     0.06,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-pop2",
+     0.16,
+     -19,
+     0.35
+    ],
+    [
+     "pv-pop3",
+     0.3,
+     -20,
+     -0.35
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -22,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "cs_caffeine-meter",
+   "name": "Caffeine Meter",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.466,
+   "t1": 4.604,
+   "desc": "While he sips, a tall graduated glass vial on the piano ledge fills with glossy espresso from a thin pour, crema riding on a sloshing meniscus past the tick marks, as a serif milligram counter beside it ticks up to the dose.",
+   "use": "Coffee, energy and fuel beats: morning routines, productivity, 'how much did that take' moments or any level that rises while someone acts.",
+   "needs": [],
+   "params": {
+    "value": 95,
+    "unit": "mg",
+    "label": "Caffeine"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0.02,
+     -16,
+     -0.5
+    ],
+    [
+     "bubble",
+     0.16,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-riser",
+     0.18,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.55,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.72,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "cs_glissando-wipe",
+   "name": "Glissando Wipe",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.604,
+   "t1": 5.743,
+   "desc": "Giant lacquered ivory and ebony piano keys rise one after another across the whole frame, a glissando ripples down them, then they dip away into the screen key by key like fingers running down the keyboard, uncovering the shot.",
+   "use": "Musical transitions and section changes: piano, rhythm or 'run-through' moments, or any cut that should feel like a flourish.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -20,
+     0
+    ],
+    [
+     "pv-glow",
+     0.4,
+     -19,
+     0.2
+    ],
+    [
+     "pv-whoosh",
+     0.62,
+     -18,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.98,
+     -20,
+     0.4
+    ]
+   ],
+   "sprite": [
+    4,
+    0
+   ]
+  },
+  {
+   "id": "cs_exposure-hunt",
+   "name": "Exposure Hunt",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.743,
+   "t1": 6.882,
+   "desc": "Auto-exposure hunts like a real camera: the window light blows the whole shot out to warm white with red-orange halation, the meter overshoots into a dark dip, swings back and settles, while an EV scale needle and readout tick in thirds of a stop and the AE box locks on his face.",
+   "use": "Realisations, 'too bright / wake-up' moments, reveals or any beat that should feel like the camera itself reacting.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -16,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -23
+    ],
+    [
+     "pv-click",
+     0.9,
+     -17
+    ]
+   ],
+   "sprite": [
+    5,
+    0
+   ]
+  },
+  {
+   "id": "cs_woven-type",
+   "name": "Woven Type",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.882,
+   "t1": 8.02,
+   "desc": "The camera dips to the Persian rug and a word weaves itself into the pile in true perspective: cream wool threads shuttle across row by row like a loom, passing over and under the rug's warp with a vermilion border thread, tucked under his legs, then pull back out.",
+   "use": "Craft, heritage and 'made by hand' titles, or any word that should feel stitched into the place rather than laid on top.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "MADE"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     0.2
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -20,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.18,
+     -22,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -22,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -21,
+     0.3
+    ]
+   ],
+   "sprite": [
+    6,
+    0
+   ]
+  },
+  {
+   "id": "cs_service-bell",
+   "name": "Service Bell",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.02,
+   "t1": 9.159,
+   "desc": "A polished brass hotel service bell drops onto the piano top and is struck twice: the plunger snaps down, the dome dips and shivers, and fine rings of sound ripple out across the sunlit room, gently warping the air they pass through.",
+   "use": "Punchlines, 'order up', 'ding!' or attention moments: announcing something, calling time or landing a joke.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pop",
+     0.03,
+     -20,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.1,
+     -20,
+     -0.6
+    ],
+    [
+     "ding",
+     0.3,
+     -12,
+     -0.5
+    ],
+    [
+     "ding",
+     0.6,
+     -14,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -23,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    7,
+    0
+   ]
+  },
+  {
+   "id": "cs_sketch-app",
+   "name": "Sketch App",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.159,
+   "t1": 10.297,
+   "desc": "A drawing app's smoked-glass toolbar glides in, the pencil hovers and lays down one confident pressure-tapered vermilion loop around him, then Undo is tapped and the stroke lifts off the screen and fades away.",
+   "use": "Second thoughts, 'let me rethink that', design and creative-process moments, or highlighting someone then taking it back.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.2,
+     -22,
+     0
+    ],
+    [
+     "pv-click",
+     0.74,
+     -15,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.78,
+     -19,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -22,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    8,
+    0
+   ]
+  },
+  {
+   "id": "cs_foreground-pass",
+   "name": "Foreground Pass",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r01",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.297,
+   "t1": 11.9333,
+   "desc": "The camera dollies sideways past a bookcase right in front of the lens: a huge, creamy out-of-focus walnut upright with its book spines sweeps across the frame as a natural wipe, its window-lit edge glowing, and the lens racks back into focus on him as it clears.",
+   "use": "Organic transitions between beats or scenes, documentary-style reveals, or closing a sequence without any graphic look.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "whoosh-long",
+     0.06,
+     -17,
+     0.5
+    ],
+    [
+     "pv-whoosh",
+     0.36,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-glow",
+     0.78,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    9,
+    0
+   ]
+  },
+  {
+   "id": "cs_ink-spill",
+   "name": "Ink Spill",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.201,
+   "desc": "A small cut-glass inkwell lands on the piano, wobbles and tips over: glossy black ink pools along the edge of the lid, rolls over it and creeps down the lacquered front in a slow beading rivulet, catching the window light as it goes.",
+   "use": "Oops moments, writing and creative-mess beats, 'it spilled over' metaphors, or a quietly dramatic opener.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glass",
+     0.02,
+     -17,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.24,
+     -18,
+     -0.6
+    ],
+    [
+     "pv-glass",
+     0.34,
+     -16,
+     -0.6
+    ],
+    [
+     "bubble",
+     0.42,
+     -21,
+     -0.6
+    ],
+    [
+     "pv-pad",
+     0.5,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -23,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "cs_luggage-tag",
+   "name": "Luggage Tag",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.201,
+   "t1": 2.352,
+   "desc": "A kraft-card luggage tag on a waxed cotton string swings in from the chair arm, turns over to show a hand-inked word with a vermilion reinforcement ring, and settles with a lazy damped sway before it is whisked away.",
+   "use": "Travel, 'where to next', labels and naming moments, or tagging a person, mood or plan with one handwritten word.",
+   "needs": [],
+   "params": {
+    "word": "Lisbon",
+    "sub": "DESTINATION"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0.4
+    ],
+    [
+     "paper",
+     0.12,
+     -17,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     0.4
+    ],
+    [
+     "paper",
+     0.5,
+     -22,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -20,
+     0.5
+    ]
+   ],
+   "sprite": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "cs_graph-paper",
+   "name": "Graph Paper",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.352,
+   "t1": 3.503,
+   "desc": "A curled sheet of pale green-grey engineering graph paper slides in over the shelves and a graphite pencil plots a hand-drawn line chart: wobbly ruled axes, pressed X marks joined by a sketchy rising line, and the last point circled twice in vermilion.",
+   "use": "Growth, progress and 'the numbers went up' moments when the data should feel personal, analogue and hand-made.",
+   "needs": [],
+   "params": {
+    "title": "Coffee / week",
+    "data": [
+     2,
+     3,
+     2.6,
+     4.2,
+     3.8,
+     5.6,
+     7.4
+    ]
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15,
+     0.4
+    ],
+    [
+     "pv-typing",
+     0.18,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -24,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.52,
+     -24,
+     0.4
+    ],
+    [
+     "pv-pop3",
+     0.78,
+     -19,
+     0.4
+    ],
+    [
+     "paper",
+     1,
+     -19,
+     0.5
+    ]
+   ],
+   "sprite": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "cs_coffee-ring",
+   "name": "Coffee Ring",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.503,
+   "t1": 4.654,
+   "desc": "A mug bottom stamps down on the frame and leaves a real coffee ring around him: the shot is seen through the ring while everything outside soaks into a warm espresso wash with a dark tide-line rim and a few splashes, then the stain dries pale and fades away.",
+   "use": "Coffee, morning and 'caf\u00e9 talk' moments, a warm handmade vignette to focus on a face, or a tactile transition beat.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-thump",
+     0.02,
+     -13,
+     0
+    ],
+    [
+     "pv-glass",
+     0.04,
+     -22,
+     0
+    ],
+    [
+     "bubble",
+     0.16,
+     -22,
+     0
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -24,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.88,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "cs_recital-programme",
+   "name": "Recital Programme",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.654,
+   "t1": 5.805,
+   "desc": "A folded cream recital programme tips in beside him and its lower leaf swings open on the crease, revealing an engraved bill set with hairline rules: Tonight, Nocturne in E-flat, Op. 9 No. 2, performed by, with a vermilion fleuron.",
+   "use": "Introductions and 'presenting...' moments: name a guest, a performance, a product or a chapter with old-world formality.",
+   "needs": [],
+   "params": {
+    "label": "Tonight",
+    "piece": "Nocturne in E-flat",
+    "detail": "Op. 9, No. 2 \u00b7 F. Chopin",
+    "by": "Performed by",
+    "name": "The Man in the Chair"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.18,
+     -21,
+     0.4
+    ],
+    [
+     "paper",
+     0.24,
+     -17,
+     0.4
+    ],
+    [
+     "pv-chime",
+     0.46,
+     -20,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -19,
+     0.5
+    ]
+   ],
+   "sprite": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": "cs_card-catalog",
+   "name": "Card Catalog",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.805,
+   "t1": 6.956,
+   "desc": "A walnut library card-catalog drawer with a brass label plate slides out toward camera, the cream index cards and tan dividers flick forward one by one, stop on his card, and it lifts out of the drawer showing his typewritten entry with a vermilion tab.",
+   "use": "Profiles and 'who is this' moments, research, archives, references, or picking one item out of many.",
+   "needs": [],
+   "params": {
+    "name": "Studio, The",
+    "line1": "Coffee drinker. Piano owner.",
+    "line2": "Shelved under: CREATIVE",
+    "code": "741.6 \u00b7 S"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.14,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.24,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -18,
+     -0.3
+    ],
+    [
+     "paper",
+     0.64,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.7,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     1,
+     -20,
+     -0.3
+    ]
+   ],
+   "sprite": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "cs_paint-by-numbers",
+   "name": "Paint by Numbers",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.956,
+   "t1": 8.107,
+   "desc": "A wipe turns the live shot into a paint-by-numbers board, cream paper with fine sepia outlines and tiny printed numbers in every region; then the colours are painted in one number at a time, darkest first, until the frame is a flat-painted portrait, and the real shot wipes back.",
+   "use": "Process and 'step by step' moments, beginners, hobbies and creativity, or any beat about filling in the picture.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.34,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.58,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -23
+    ],
+    [
+     "pv-glow",
+     0.74,
+     -20
+    ],
+    [
+     "pv-swipe",
+     0.96,
+     -19,
+     0.3
+    ]
+   ],
+   "sprite": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "cs_double-take",
+   "name": "Double Take",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.107,
+   "t1": 9.258,
+   "desc": "A comedy double take: the last half-second of his laugh rewinds and replays twice, each replay hard-cutting to a tighter snap zoom on his face with a small film-frame 'x2' marker, then the shot drops straight back to normal speed and framing.",
+   "use": "Punchlines and 'wait, what?' reactions: repeat a laugh, a look or a reaction so the viewer catches it again.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-reverse",
+     0.3,
+     -18
+    ],
+    [
+     "pv-whip",
+     0.34,
+     -16
+    ],
+    [
+     "pv-reverse",
+     0.66,
+     -17
+    ],
+    [
+     "pv-whip",
+     0.7,
+     -14
+    ],
+    [
+     "pv-thump",
+     0.72,
+     -16
+    ],
+    [
+     "pv-tick2",
+     1.04,
+     -20
+    ]
+   ],
+   "sprite": [
+    7,
+    1
+   ]
+  },
+  {
+   "id": "cs_crayon-redraw",
+   "name": "Crayon Redraw",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.258,
+   "t1": 10.409,
+   "desc": "A sheet of cream drawing paper sweeps over the shot and he is redrawn on it as a child's wax-crayon picture, exactly like the kids' drawings on the wall: wobbly brown outline, zig-zag scribble fills in waxy colours, a crayon floor line and a scrawled vermilion label, boiling gently before the real him wipes back.",
+   "use": "Wholesome, nostalgic or funny beats: parenting, childhood, 'how my kid sees me', or anything that should feel innocent and hand-made.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "DAD"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -19
+    ],
+    [
+     "pv-pop2",
+     0.42,
+     -21,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -23
+    ],
+    [
+     "paper",
+     0.92,
+     -17,
+     0.3
+    ]
+   ],
+   "sprite": [
+    8,
+    1
+   ]
+  },
+  {
+   "id": "cs_drawing-alive",
+   "name": "Drawing Alive",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r02",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.409,
+   "t1": 11.9333,
+   "desc": "The camera pushes into the children's crayon drawings pinned on the wall and one wakes up: the little stick kid waves a crayon arm, waxy rays spin around the scribbled sun beside it and a vermilion 'hi!' scrawls itself, before the camera pulls back to him.",
+   "use": "Closers and warm, playful moments: family, kids, imagination, or a wink to the room that the viewer can discover.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-pop",
+     0.34,
+     -20,
+     -0.6
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.62,
+     -21,
+     -0.6
+    ],
+    [
+     "pv-typing",
+     0.74,
+     -22,
+     -0.6
+    ],
+    [
+     "pv-reverse",
+     1.2,
+     -20,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    9,
+    1
+   ]
+  },
+  {
+   "id": "cs_mug-label",
+   "name": "Mug Label",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.231,
+   "desc": "The camera pushes in on his coffee mug as a cream paper label winds around it in true cylindrical perspective, its printed serif wordmark sweeping round the curve under the window light, then it spins away as the shot pulls back.",
+   "use": "Branding a product in hand, naming a blend, a brand or a series on any cup, can or bottle the subject is holding.",
+   "needs": [],
+   "params": {
+    "word": "Studio",
+    "line": "HOUSE ROAST",
+    "num": "N\u00ba 07"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "paper",
+     0.08,
+     -16,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -24,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21
+    ]
+   ],
+   "sprite": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "cs_scribble-out",
+   "name": "Scribble Out",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.231,
+   "t1": 2.412,
+   "desc": "A child's waxy brick-red crayon scribble scrubs him out of the shot in loopy back-and-forth rows, leaving only the empty chair behind faint wax marks, then the scribble rewinds up its own path and he comes back.",
+   "use": "Jokes, 'forget I said that', disappearing acts and playful exits; anywhere a hand-made, kid-like erase fits.",
+   "needs": [
+    "plate"
+   ],
+   "params": {
+    "crayon": "#B9492C"
+   },
+   "sfx": [
+    [
+     "paper",
+     0.02,
+     -14,
+     -0.2
+    ],
+    [
+     "paper",
+     0.2,
+     -16,
+     0.2
+    ],
+    [
+     "paper",
+     0.36,
+     -17,
+     0
+    ],
+    [
+     "pv-pop3",
+     0.5,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.7,
+     -18
+    ],
+    [
+     "paper",
+     0.8,
+     -18,
+     0.2
+    ]
+   ],
+   "sprite": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "cs_snooze",
+   "name": "Snooze",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.412,
+   "t1": 3.593,
+   "desc": "A smoked-glass alarm card with a tiny brass twin-bell clock drops in and rings 'Back to work, 3:00 PM'; a fingertip drags it aside to reveal a walnut snooze tray, lets go, and the card springs away: snoozed for nine minutes.",
+   "use": "Procrastination jokes, 'five more minutes', breaks, coffee moments and anything about ignoring the clock.",
+   "needs": [],
+   "params": {
+    "title": "Back to <i>work,</i>",
+    "time": "3:00",
+    "ampm": "PM",
+    "snooze": "9 MIN"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -17
+    ],
+    [
+     "pv-chime",
+     0.07,
+     -18
+    ],
+    [
+     "tick",
+     0.24,
+     -24
+    ],
+    [
+     "tick",
+     0.34,
+     -25
+    ],
+    [
+     "pv-swipe",
+     0.5,
+     -18,
+     0.2
+    ],
+    [
+     "pv-whip",
+     0.8,
+     -17,
+     0.4
+    ],
+    [
+     "pv-pop3",
+     0.86,
+     -20
+    ]
+   ],
+   "sprite": [
+    2,
+    2
+   ]
+  },
+  {
+   "id": "cs_chameleon",
+   "name": "Chameleon",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.593,
+   "t1": 4.774,
+   "desc": "A band of scaly chameleon skin climbs up his body and he takes on the shelves and piano behind him: the room bends through his silhouette like rippled glass, held together by a warm rim of window light, until he is a man-shaped shimmer in the chair; then his colour flows back down from the head.",
+   "use": "Blending in, 'nobody noticed me', stealth, adaptability or any line about disappearing into the background.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "amount": 0.9
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0.02,
+     -17
+    ],
+    [
+     "pv-glow",
+     0.2,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-pad",
+     0.36,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.66,
+     -19,
+     0.2
+    ],
+    [
+     "pv-shimmer",
+     0.82,
+     -21,
+     0.2
+    ]
+   ],
+   "sprite": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "cs_brass-nameplate",
+   "name": "Brass Nameplate",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.774,
+   "t1": 5.955,
+   "desc": "An engraved brushed-brass plaque settles onto the piano's walnut panel with four slotted screws and a soft contact shadow; the camera leans in as a bright specular glint rakes across the engraved name from the window side.",
+   "use": "Introducing a person, a studio or a brand with heritage: names, titles, 'est.' dates and founder credits.",
+   "needs": [],
+   "params": {
+    "name": "Theo <i>Marlow</i>",
+    "sub": "STUDIO \u00b7 EST. 2026"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.04,
+     -15
+    ],
+    [
+     "pv-click",
+     0.1,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-shimmer",
+     0.38,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.44,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -23
+    ]
+   ],
+   "sprite": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "cs_shelf-slide",
+   "name": "Shelf Slide",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.955,
+   "t1": 7.136,
+   "desc": "Six walnut shelves of cloth-bound books glide in from alternating sides with motion blur and lock into a floor-to-ceiling wall of gilt-titled spines over the shot, hold for a beat, then slide back out to reveal him.",
+   "use": "A bookish transition between scenes or topics: chapters, 'next lesson', reading lists, library and study content.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.08,
+     -18,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -14
+    ],
+    [
+     "paper",
+     0.34,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.72,
+     -17
+    ]
+   ],
+   "sprite": [
+    5,
+    2
+   ]
+  },
+  {
+   "id": "cs_laugh-waveform",
+   "name": "Laugh Waveform",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.136,
+   "t1": 8.317,
+   "desc": "A smoked-glass audio strip rises over the floor and his laugh scrolls through it as a fine cream waveform past a vermilion playhead, swelling as he cracks up; the biggest peak is caught and tagged 'HA!' with its level in dB.",
+   "use": "Laughs, punchlines, reactions and any loud moment you want to point at; also podcasts and audio-led content.",
+   "needs": [],
+   "params": {
+    "tag": "HA!",
+    "level": "\u22121.8 dB"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -24
+    ],
+    [
+     "pv-pop2",
+     0.62,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.7,
+     -23
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ],
+   "sprite": [
+    6,
+    2
+   ]
+  },
+  {
+   "id": "cs_anamorphic-squeeze",
+   "name": "Anamorphic Squeeze",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.317,
+   "t1": 9.499,
+   "desc": "The shot snaps to raw 2x-squeezed anamorphic footage, tall and skinny inside an espresso gate with lens data, then de-squeezes with a spring into a 2.39:1 cinemascope band as a warm streak flares across, before releasing to the full frame.",
+   "use": "Turning a moment cinematic: trailers, 'main character' beats, film-making and gear content, big reveals.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "lens": "40MM \u00b7 2\u00d7 ANAMORPHIC",
+    "ratio": "2.39 : 1"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -16
+    ],
+    [
+     "pv-click",
+     0.08,
+     -21
+    ],
+    [
+     "pv-riser",
+     0.18,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     0.42,
+     -15
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -13
+    ],
+    [
+     "pv-shimmer",
+     0.56,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21
+    ]
+   ],
+   "sprite": [
+    7,
+    2
+   ]
+  },
+  {
+   "id": "cs_note-trail",
+   "name": "Note Trail",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.499,
+   "t1": 10.68,
+   "desc": "Engraved notes on little torn scraps of cream manuscript paper peel off the sheet music on the piano one after another and drift up in a loose, tumbling ribbon over his head and out toward the window light, each scrap with its own depth, shadow and paper edge.",
+   "use": "Music, rhythm, flow and 'in the zone' moments; anything playful or melodic, especially near an instrument.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "paper",
+     0.02,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-chime",
+     0.06,
+     -19,
+     -0.4
+    ],
+    [
+     "paper",
+     0.16,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -24,
+     -0.1
+    ],
+    [
+     "paper",
+     0.32,
+     -22,
+     0.1
+    ],
+    [
+     "pv-shimmer",
+     0.46,
+     -21,
+     0.3
+    ],
+    [
+     "paper",
+     0.6,
+     -23,
+     0.4
+    ]
+   ],
+   "sprite": [
+    8,
+    2
+   ]
+  },
+  {
+   "id": "cs_tip-jar",
+   "name": "Tip Jar",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r03",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.68,
+   "t1": 11.9333,
+   "desc": "A smoked-glass card with a lit glass jar springs in beside him; brass coins tumble in one after another, spinning, clinking and settling into a pile behind the glass while the serif total counts up.",
+   "use": "Tips, donations, support-the-creator asks, earnings and any 'it all adds up' moment.",
+   "needs": [],
+   "params": {
+    "currency": "$",
+    "label": "TIP JAR \u00b7 THE STUDIO"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -18
+    ],
+    [
+     "coin",
+     0.32,
+     -19,
+     0.3
+    ],
+    [
+     "coin",
+     0.41,
+     -20,
+     0.35
+    ],
+    [
+     "coin",
+     0.48,
+     -19,
+     0.3
+    ],
+    [
+     "coin",
+     0.55,
+     -20,
+     0.35
+    ],
+    [
+     "coin",
+     0.62,
+     -19,
+     0.3
+    ],
+    [
+     "coin",
+     0.69,
+     -20,
+     0.35
+    ],
+    [
+     "coin",
+     0.75,
+     -19,
+     0.3
+    ],
+    [
+     "coin",
+     0.82,
+     -19,
+     0.35
+    ],
+    [
+     "coin",
+     0.9,
+     -18,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.96,
+     -21,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     1.1,
+     -23
+    ]
+   ],
+   "sprite": [
+    9,
+    2
+   ]
+  },
+  {
+   "id": "cs_tintype",
+   "name": "Tintype",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.227,
+   "desc": "A collodion pour floods across the shot and he develops into an 1860s tintype: silver-brown tones gaining density, swirling poured-emulsion edges, a faint tarnish ring and dust; then a magnesium flash snaps him back to colour.",
+   "use": "Throwbacks, 'old soul', heritage and history beats, or giving any portrait an antique, collectible feel.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.04,
+     -20
+    ],
+    [
+     "paper",
+     0.1,
+     -22
+    ],
+    [
+     "camera-flash",
+     0.9,
+     -15
+    ],
+    [
+     "pv-thump",
+     0.92,
+     -17
+    ]
+   ],
+   "sprite": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "cs_spirit-level",
+   "name": "Spirit Level",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.227,
+   "t1": 2.404,
+   "desc": "The frame lurches off-level, a little brass-and-walnut spirit level drops onto his armrest with a soft thump, and as its honey-coloured bubble wobbles back between the lines the whole horizon swings level again.",
+   "use": "Getting things straight: 'let's level with you', balance, calm-down beats, fixing a crooked take, or any reset moment.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.24,
+     -14
+    ],
+    [
+     "pv-click",
+     0.26,
+     -21
+    ],
+    [
+     "pv-glass",
+     0.4,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.82,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ],
+   "sprite": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "cs_tlr-viewfinder",
+   "name": "TLR Viewfinder",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.404,
+   "t1": 3.582,
+   "desc": "We look down the folding hood of a twin-lens reflex onto its bright square ground glass: a mirrored, softly vignetted image with fresnel rings, a fine grid and a focusing spot; focus snaps in, the picture flips upright and the square opens out to the full shot.",
+   "use": "Photography and film-camera content, 'through my lens' moments, framing a shot, or a classy analogue intro.",
+   "needs": [],
+   "params": {
+    "label": "6\u00d76 \u00b7 80MM \u00b7 f/2.8"
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -16
+    ],
+    [
+     "shutter",
+     0.02,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.6,
+     -18
+    ],
+    [
+     "pv-whoosh",
+     0.84,
+     -17
+    ]
+   ],
+   "sprite": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "cs_bookends",
+   "name": "Bookends",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.582,
+   "t1": 4.759,
+   "desc": "Two heavy art-deco brass bookends slide in from the sides and press the whole shot into a narrow cloth-bound book spine standing on a walnut shelf, gilt bands and title catching the light, then spring back and let the frame expand again.",
+   "use": "Chapter breaks, 'volume two', series intros, recaps or any bookish transition that compresses and then reveals.",
+   "needs": [],
+   "params": {
+    "title": "The <i>Studio</i>",
+    "vol": "VOL. IV"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.24,
+     -12
+    ],
+    [
+     "impact",
+     0.25,
+     -22
+    ],
+    [
+     "paper",
+     0.3,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.74,
+     -19
+    ],
+    [
+     "pv-whip",
+     0.86,
+     -20
+    ]
+   ],
+   "sprite": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": "cs_extraction-curve",
+   "name": "Extraction Curve",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.759,
+   "t1": 5.936,
+   "desc": "A smoked-glass brew-log card, like an espresso machine's pressure-profile screen, slides in over the shelves and a brass extraction curve draws itself across time; a khaki 'sweet spot' band warms as the curve enters it and a vermilion marker locks onto the perfect shot at 20.5%.",
+   "use": "Coffee and food content, 'finding the sweet spot', optimisation, process and quality talk, or any rise-and-plateau story.",
+   "needs": [],
+   "params": {
+    "title": "Extraction",
+    "value": "20.5%",
+    "time": "28 s"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -17
+    ],
+    [
+     "pv-whoosh",
+     0.02,
+     -21
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -24
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -20
+    ],
+    [
+     "pv-pop2",
+     0.66,
+     -18
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ],
+   "sprite": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "cs_gesture-sketch",
+   "name": "Gesture Sketch",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.936,
+   "t1": 7.113,
+   "desc": "A spiral sketchbook page slides in beside him and a loose graphite gesture drawing of his exact pose draws itself live, line by line, chased by a pencil tip, with a quick hatch of shadow and a signed date before the page slides away.",
+   "use": "Artists, designers and creators: 'how I see it', process reveals, drafts, or any moment that should feel hand-made and observed.",
+   "needs": [],
+   "params": {
+    "sig": "6.12 \u2014 study"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -21,
+     0.4
+    ],
+    [
+     "typing",
+     0.12,
+     -30,
+     0.3
+    ],
+    [
+     "paper",
+     0.4,
+     -24,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.78,
+     -24,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22,
+     0.4
+    ]
+   ],
+   "sprite": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "cs_chord-card",
+   "name": "Chord Card",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.113,
+   "t1": 8.291,
+   "desc": "A walnut chord-chart card rises over the shelves; on its ivory-and-ebony keyboard four finger dots press C, E, G and B as a rolling arpeggio, each key dipping under a warm glow, then 'Cmaj7' lands in serif with its spelling and finger numbers.",
+   "use": "Music lessons, piano and songwriting content, 'the secret ingredient' or any 'here's the formula' moment.",
+   "needs": [],
+   "params": {
+    "chord": "C<i>maj7</i>",
+    "notes": [
+     "C",
+     "E",
+     "G",
+     "B"
+    ],
+    "keys": [
+     0,
+     4,
+     7,
+     11
+    ],
+    "fingers": [
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -22,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.28,
+     -22,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -22,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.44,
+     -22,
+     0.4
+    ],
+    [
+     "pv-chime",
+     0.56,
+     -16,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ],
+   "sprite": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "cs_bean-drop",
+   "name": "Bean Drop",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.291,
+   "t1": 9.468,
+   "desc": "A pour of glossy, dark-roasted coffee beans tumbles in from the top of frame with motion blur, then bounces, skitters and spins to rest across the concrete floor and the Persian rug, each with its own crease, sheen and soft contact shadow.",
+   "use": "Coffee content, 'spill the beans' reveals, abundance and launch moments, or a tactile, playful transition beat.",
+   "needs": [],
+   "params": {
+    "count": 150
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "tap",
+     0.36,
+     -17,
+     -0.3
+    ],
+    [
+     "tap",
+     0.4,
+     -19,
+     0.2
+    ],
+    [
+     "click",
+     0.44,
+     -20,
+     -0.1
+    ],
+    [
+     "tap",
+     0.48,
+     -19,
+     0.4
+    ],
+    [
+     "click",
+     0.52,
+     -21,
+     -0.4
+    ],
+    [
+     "tap",
+     0.58,
+     -20,
+     0.1
+    ],
+    [
+     "click",
+     0.66,
+     -23,
+     0.3
+    ],
+    [
+     "tap",
+     0.76,
+     -24,
+     -0.2
+    ]
+   ],
+   "sprite": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "cs_latte-art",
+   "name": "Latte Art",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.468,
+   "t1": 10.645,
+   "desc": "A round, top-down inset unfolds out of his mug: a thin stream of steamed milk pours into glossy crema and wiggles a layered rosetta into being, the pull-through draws it into a leaf, then the cup view folds back into his mug.",
+   "use": "Coffee, craft and barista content, 'the details matter', process moments or any warm, satisfying beat.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -19
+    ],
+    [
+     "pv-glass",
+     0.04,
+     -22
+    ],
+    [
+     "bubble",
+     0.18,
+     -22
+    ],
+    [
+     "pv-pad",
+     0.2,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.72,
+     -22
+    ],
+    [
+     "pv-chime",
+     0.84,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -20
+    ]
+   ],
+   "sprite": [
+    8,
+    3
+   ]
+  },
+  {
+   "id": "cs_gold-leaf",
+   "name": "Gold Leaf",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r04",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.645,
+   "t1": 11.9333,
+   "desc": "A pane of glass slides over the shot and old-school sign-painter lettering is gilded onto it flake by flake: crinkled 23-carat leaf with an espresso outline and drop shade, then a bright window highlight rakes across the reverse gilding.",
+   "use": "Shop-front names, studio and brand titles, premium openers or closers, anything that should feel hand-crafted and established.",
+   "needs": [],
+   "params": {
+    "word": "Studio",
+    "top": "EST. 2026",
+    "sub": "COFFEE \u00b7 PIANO \u00b7 PAINT"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.16,
+     -19
+    ],
+    [
+     "paper",
+     0.2,
+     -24
+    ],
+    [
+     "pv-glow",
+     0.58,
+     -20
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -20,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     1.08,
+     -22
+    ]
+   ],
+   "sprite": [
+    9,
+    3
+   ]
+  },
+  {
+   "id": "cs_cross-process",
+   "name": "Cross Process",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.225,
+   "desc": "A developer wash rises up the frame and re-prints the shot as cross-processed slide film: cream-yellow highlights, deep teal shadows and punchy contrast, with an 'E-6 in C-41' marking burned into the film rebate, then the wash drains away.",
+   "use": "Openers, throwback or 'happy accident' moments, or any beat that should suddenly feel like a vivid analogue print.",
+   "needs": [],
+   "params": {
+    "edge": "E-6 \u25b8 C-41",
+    "stock": "XPRO 100  \u00b7  PUSH +1  \u00b7  24A"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -15
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -23,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -23,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ],
+   "sprite": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "cs_piano-hammers",
+   "name": "Piano Hammers",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.225,
+   "t1": 2.399,
+   "desc": "The upright piano's front panel melts into glass and reveals its action: a row of cream felt hammers strike the strings in a rippling arpeggio, each string shivering with a warm glint, before the walnut closes back over.",
+   "use": "Music, rhythm or 'what's going on inside' beats; a crafted reveal of how something works.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "notes": "C4 \u00b7 E4 \u00b7 G4 \u00b7 C5"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -20,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.56,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "cs_paint-tube-type",
+   "name": "Paint Tube Type",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.399,
+   "t1": 3.574,
+   "desc": "A primed gesso board tips in beside him and an aluminium paint tube glides across it, squeezing out a word in a thick, glossy vermilion ribbon with wet highlights and a raised shadow, then the board slides away.",
+   "use": "Titles for creative, making-of or 'fresh idea' moments; any single word that should feel handmade and tactile.",
+   "needs": [],
+   "params": {
+    "word": "create",
+    "colour": "VERMILION 0412"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16,
+     0.4
+    ],
+    [
+     "pv-pop",
+     0.1,
+     -20,
+     0.4
+    ],
+    [
+     "bubble",
+     0.22,
+     -24,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.24,
+     -24,
+     0.2
+    ],
+    [
+     "bubble",
+     0.5,
+     -25,
+     0.4
+    ],
+    [
+     "pv-pop2",
+     0.84,
+     -20,
+     0.5
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -19,
+     0.5
+    ]
+   ],
+   "sprite": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "cs_photocopy",
+   "name": "Photocopy",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.574,
+   "t1": 4.748,
+   "desc": "A copier's lamp bar sweeps down the frame and leaves a crunchy black-and-cream xerox of him, with toner speckle, grey drum streaks and dark lid-shadow edges, then a second pass of the lamp prints the colour back.",
+   "use": "Zine, DIY, punk or 'copy that' moments; anything about duplicating, sharing or going analogue.",
+   "needs": [],
+   "params": {
+    "label": "COPY 01 / 01  \u00b7  100%  \u00b7  DARKER"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-riser",
+     0,
+     -26
+    ],
+    [
+     "pv-click",
+     0.34,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.48,
+     -23
+    ],
+    [
+     "pv-swipe",
+     0.86,
+     -17
+    ],
+    [
+     "pv-click",
+     1.14,
+     -21
+    ]
+   ],
+   "sprite": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "cs_piano-lid",
+   "name": "Piano Lid",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.748,
+   "t1": 5.923,
+   "desc": "A black-lacquered piano fallboard swings down over the frame on its hinge and lands with a soft bounce; the room's reflection slides across the mirror finish, a brass maker's mark glints and the red felt strip shows at its lip, then it lifts away.",
+   "use": "A tactile transition between sections, an 'intermission' beat, or a reveal: close the lid, change the scene, open it.",
+   "needs": [],
+   "params": {
+    "maker": "Atelier",
+    "sub": "EST. 1924  \u00b7  OPUS 05"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.27,
+     -12
+    ],
+    [
+     "pv-glass",
+     0.42,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.62,
+     -19
+    ],
+    [
+     "pv-reverse",
+     0.64,
+     -22
+    ]
+   ],
+   "sprite": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "cs_shelf-stats",
+   "name": "Shelf Stats",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.923,
+   "t1": 7.098,
+   "desc": "The wire shelf behind him turns into a chart: each row gets a smoked-glass label and a brass bar that slides along its front wire, measuring its share (Design 42%, Archive 27%, Music 18%) as the numbers count up in place.",
+   "use": "Breakdowns of time, budget or habits ('where my week goes'), told through the room itself.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "rows": "Design:42,Archive:27,Music:18"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -19,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.28,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -22,
+     0.4
+    ],
+    [
+     "pv-click",
+     0.58,
+     -20,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -21,
+     0.4
+    ]
+   ],
+   "sprite": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "cs_breeze",
+   "name": "Breeze",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.098,
+   "t1": 8.272,
+   "desc": "A sheer linen curtain billows in from the bright window on a gust, its folds glowing with sunlight, while soft rippling bands of light drift across the wall and floor, then the air settles and it slips back out.",
+   "use": "Calm, airy, 'fresh start' or slow-morning beats; adds life and a sense of place to a still shot.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "whoosh-long",
+     0,
+     -20,
+     0.6
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -24,
+     0.5
+    ],
+    [
+     "pv-pad",
+     0.2,
+     -26,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -24,
+     0.6
+    ]
+   ],
+   "sprite": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "cs_pinhole",
+   "name": "Pinhole",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.272,
+   "t1": 9.447,
+   "desc": "The shot closes into a pinhole-camera image: a heavy round vignette, soft dreamy focus and faint long-exposure ghosts trailing his movement while an exposure timer counts, then the lens opens back to crisp footage.",
+   "use": "Nostalgic, dreamy or reflective beats; memories, slow moments, or a laugh you want to linger on.",
+   "needs": [],
+   "params": {
+    "label": "PINHOLE  \u00b7  f/220"
+   },
+   "sfx": [
+    [
+     "pv-reverse",
+     0,
+     -19
+    ],
+    [
+     "pv-pad",
+     0.08,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.55,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.8,
+     -24
+    ],
+    [
+     "shutter",
+     0.96,
+     -18
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -22
+    ]
+   ],
+   "sprite": [
+    7,
+    4
+   ]
+  },
+  {
+   "id": "cs_smile-detect",
+   "name": "Smile Detect",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.447,
+   "t1": 10.621,
+   "desc": "A camera-app face box snaps onto his face, a smile meter climbs to 98% as the auto-shutter ring fills, then the shutter fires with a soft flash and the captured frame flies down into the gallery thumbnail.",
+   "use": "Genuine-smile, good-vibes or 'caught on camera' moments; any beat about happiness, photos or capturing a moment.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "target": 98
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -23
+    ],
+    [
+     "shutter",
+     0.72,
+     -13
+    ],
+    [
+     "pv-send",
+     0.8,
+     -21
+    ]
+   ],
+   "sprite": [
+    8,
+    4
+   ]
+  },
+  {
+   "id": "cs_word-cloud",
+   "name": "Word Cloud",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r05",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.621,
+   "t1": 11.9333,
+   "desc": "Words about him drift in from around the room and lock into a tight, weighted word cloud beside him, big serif words at the heart, small mono labels around the edge and one vermilion hero word, before they scatter away.",
+   "use": "Personality, brand values, 'how people describe me' or audience-comment moments.",
+   "needs": [],
+   "params": {
+    "words": "curious:10,maker:7,warm:6,playful:5,analog:4,calm:4,coffee:3,honest:3,dreamer:3,studio:2,laughs:2,pianist:2,early riser:2,kind:2"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -22,
+     0.4
+    ],
+    [
+     "pv-pop",
+     0.06,
+     -20,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -24,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -24,
+     0.5
+    ],
+    [
+     "pv-tick",
+     0.26,
+     -24,
+     0.4
+    ],
+    [
+     "pv-pop2",
+     0.36,
+     -22,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     1.14,
+     -21,
+     0.4
+    ]
+   ],
+   "sprite": [
+    9,
+    4
+   ]
+  },
+  {
+   "id": "cs_scratchboard",
+   "name": "Scratchboard",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.215,
+   "desc": "An espresso-black scratchboard covers the frame and an unseen stylus scratches his portrait out in fine cream hatching, pass by pass, glinting where it cuts, then the photograph fades back up through the engraving.",
+   "use": "Openers, artist or craft themes, 'drawn by hand' moments, or giving a portrait an engraved, illustrated feel.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.1,
+     -20
+    ],
+    [
+     "pv-swipe",
+     0.14,
+     -25
+    ],
+    [
+     "paper",
+     0.34,
+     -21
+    ],
+    [
+     "pv-swipe",
+     0.46,
+     -25
+    ],
+    [
+     "paper",
+     0.6,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.82,
+     -22
+    ]
+   ],
+   "sprite": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "cs_motion-study",
+   "name": "Motion Study",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.215,
+   "t1": 2.38,
+   "desc": "A Muybridge-style plate deals out over the scene: twelve numbered sepia frames of him raising and sipping his coffee, each against a ruled black backdrop on an aged card mount, then the grid collapses back into the live shot.",
+   "use": "Breaking down a movement, routine or process; 'step by step', habits, or any beat that rewards studying a gesture.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "title": "MOTION STUDY \u00b7 PLATE 412",
+    "sub": "Man sipping coffee, seated"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16
+    ],
+    [
+     "shutter",
+     0.06,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.1,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.16,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.28,
+     -24
+    ],
+    [
+     "shutter",
+     0.34,
+     -23
+    ],
+    [
+     "pv-whoosh",
+     0.92,
+     -19
+    ]
+   ],
+   "sprite": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "cs_letter-board",
+   "name": "Letter Board",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.38,
+   "t1": 3.546,
+   "desc": "An oak-framed black felt letter board slides in beside him and cream letters press into its ribbed grooves one by one, each landing with a small bounce and a tightening shadow, until the phrase is spelled out.",
+   "use": "Cafe-style quotes, menus, announcements or punchlines; any short phrase that should feel homely and handmade.",
+   "needs": [],
+   "params": {
+    "line1": "BUT FIRST",
+    "line2": "COFFEE"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.14,
+     -19,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -21,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.29,
+     -21,
+     0.35
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.43,
+     -21,
+     0.45
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.57,
+     -21,
+     0.45
+    ],
+    [
+     "pv-click",
+     0.72,
+     -19,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -21,
+     0.5
+    ]
+   ],
+   "sprite": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "cs_piano-roll",
+   "name": "Piano Roll",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.546,
+   "t1": 4.711,
+   "desc": "A player-piano paper roll unspools upward out of the upright's keyboard; punched note slots scroll up past a brass tracker bar, each one glowing as it passes and lighting the matching keys below, like a song read off paper.",
+   "use": "Rhythm, sequences, schedules or 'the pattern behind it' beats; music, timelines or any data that plays out over time.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "ROLL N\u00ba 88  \u00b7  96 BPM"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19,
+     -0.5
+    ],
+    [
+     "paper",
+     0.04,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -22,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-chime",
+     0.74,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "cs_projector-stall",
+   "name": "Projector Stall",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.711,
+   "t1": 5.876,
+   "desc": "The footage slows like a projector losing power: frames stutter and hang, the lamp browns out and flickers warm, the gate slips a few frames, then the motor catches and the film races back up to speed.",
+   "use": "Comic pauses, 'wait, what?' moments, low-energy or burnout beats, or a dramatic hold on a gesture before snapping back.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "record-stop",
+     0.04,
+     -16
+    ],
+    [
+     "pv-click",
+     0.1,
+     -21
+    ],
+    [
+     "pv-click",
+     0.22,
+     -21
+    ],
+    [
+     "pv-click",
+     0.37,
+     -22
+    ],
+    [
+     "pv-click",
+     0.55,
+     -22
+    ],
+    [
+     "pv-riser",
+     0.6,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.78,
+     -20
+    ]
+   ],
+   "sprite": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "cs_film-lab",
+   "name": "Film Lab",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.876,
+   "t1": 7.041,
+   "desc": "A kraft film-lab order envelope slides up beside him and fills itself in, pen ticks for 35mm, develop + scan and push +1, a vermilion lab stamp thumps down, then a 'Scans ready' notification drops in with a thumbnail of the shot.",
+   "use": "Photography, behind-the-scenes or 'results are in' moments; anything about waiting for something analogue to come back.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "name": "STUDIO \u00b7 ROLL 07",
+    "note": "Scans ready",
+    "sub": "36 frames \u00b7 TIFF 4K"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -20,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -20,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -20,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.52,
+     -15,
+     0.4
+    ],
+    [
+     "notification",
+     0.7,
+     -19,
+     0.2
+    ]
+   ],
+   "sprite": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": "cs_metronome",
+   "name": "Metronome",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.041,
+   "t1": 8.207,
+   "desc": "A walnut pyramid metronome sets down on the piano top among the books and starts ticking, its brass-weighted pendulum swinging with a soft shadow on the wall while a small tempo card reads 96 BPM, each beat pulsing in time.",
+   "use": "Rhythm, routine, timing, discipline or 'keep the tempo' beats; music and practice content.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "bpm": 96,
+    "mark": "Andante"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.08,
+     -17,
+     -0.6
+    ],
+    [
+     "tick",
+     0.2,
+     -15,
+     -0.6
+    ],
+    [
+     "tick",
+     0.825,
+     -16,
+     -0.6
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -22,
+     -0.6
+    ]
+   ],
+   "sprite": [
+    6,
+    5
+   ]
+  },
+  {
+   "id": "cs_tracing-paper",
+   "name": "Tracing Paper",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.207,
+   "t1": 9.372,
+   "desc": "A sheet of frosted tracing paper slides across the shot, a graphite pencil traces his outline onto it in one quick, sure line, then the sheet peels up and away, carrying the drawing with it and revealing the clear footage.",
+   "use": "Transitions into design, sketching or planning moments; 'drafting the idea', blueprints of a look or a process.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -21
+    ],
+    [
+     "typing",
+     0.24,
+     -30
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -27
+    ],
+    [
+     "paper",
+     0.86,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.88,
+     -19
+    ]
+   ],
+   "sprite": [
+    7,
+    5
+   ]
+  },
+  {
+   "id": "cs_chalk-menu",
+   "name": "Chalk Menu",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.372,
+   "t1": 10.537,
+   "desc": "A caf\u00e9 A-frame chalkboard slides in beside him on the floor and a word is hand-chalked onto it stroke by stroke, dusty and slightly uneven, with a small header, a hand-drawn underline flourish and chalk dust drifting off the board.",
+   "use": "Menus, specials, daily rituals, prices or a single warm word: anything caf\u00e9, handmade or 'today's special'.",
+   "needs": [],
+   "params": {
+    "header": "TODAY'S SPECIAL",
+    "word": "Slow mornings",
+    "price": "free"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -18,
+     -0.3
+    ],
+    [
+     "paper",
+     0.24,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.34,
+     -26,
+     -0.3
+    ],
+    [
+     "paper",
+     0.5,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.72,
+     -24,
+     -0.3
+    ]
+   ],
+   "sprite": [
+    8,
+    5
+   ]
+  },
+  {
+   "id": "cs_studio-cat",
+   "name": "Studio Cat",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r06",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.537,
+   "t1": 11.9333,
+   "desc": "An elegant brush-ink cat pads along the top of the piano in front of the book stacks, stops for a long front-paw stretch, then curls up into a neat ball with its tail wrapped round, a tiny vermilion collar tag catching the light, before fading like drying ink.",
+   "use": "Cosy, calm, 'make yourself at home' or end-of-video beats; a charming sign-off for creative and lifestyle content.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pop3",
+     0,
+     -22,
+     -0.6
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -27,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.26,
+     -27,
+     -0.6
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -27,
+     -0.6
+    ],
+    [
+     "pv-glow",
+     0.62,
+     -23,
+     -0.6
+    ],
+    [
+     "pv-pad",
+     0.92,
+     -24,
+     -0.6
+    ],
+    [
+     "pv-chime",
+     1.2,
+     -25,
+     -0.6
+    ]
+   ],
+   "sprite": [
+    9,
+    5
+   ]
+  },
+  {
+   "id": "cs_charcoal",
+   "name": "Charcoal Study",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.21,
+   "desc": "The shot becomes a smudgy charcoal life drawing on sand-toned paper, then a white vinyl eraser scrubs across it in quick strokes and the real photo shows through the rubbed-out swaths, leaving soft smears and crumbs.",
+   "use": "Openers, 'from sketch to real' moments, creative-process and art-themed reels.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.46,
+     -20,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.62,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.78,
+     -21,
+     0.3
+    ],
+    [
+     "pv-glow",
+     0.98,
+     -22
+    ]
+   ],
+   "sprite": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "cs_tape-measure",
+   "name": "Tape Measure",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.21,
+   "t1": 2.37,
+   "desc": "A walnut-and-brass tape measure lands on his hip and its blade shoots out along his outstretched leg, ticking off the inches on a paper reading card, wobbles as it locks, then whips back into the case with a recoil.",
+   "use": "Size, length, 'how far', comparisons and any 'let's measure it' or numbers moment.",
+   "needs": [],
+   "params": {
+    "value": 38.5,
+    "unit": "in",
+    "label": "Leg length"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -16,
+     0.1
+    ],
+    [
+     "pv-swipe",
+     0.08,
+     -17,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -23,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -23,
+     0.4
+    ],
+    [
+     "pv-click",
+     0.52,
+     -16,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -18,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.98,
+     -14,
+     0.1
+    ]
+   ],
+   "sprite": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "cs_key-glow",
+   "name": "Key Glow",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.37,
+   "t1": 3.53,
+   "desc": "The camera leans in on the old upright piano and its real keys press down one by one in a rising arpeggio, each lighting from within with a warm amber glow that spills over the walnut and reflects in the lacquered fallboard, ending on a glowing chord.",
+   "use": "Music, rhythm, 'step by step' builds, sequences and any moment that wants a musical lift.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.27,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.34,
+     -21,
+     -0.45
+    ],
+    [
+     "pv-tick",
+     0.41,
+     -22,
+     -0.45
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.55,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.66,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-glow",
+     0.68,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -24,
+     0
+    ]
+   ],
+   "sprite": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "cs_film-leader",
+   "name": "Film Leader",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.53,
+   "t1": 4.689,
+   "desc": "A steel 35mm film cassette rolls in across the floor and stops with a wobble; its translucent amber leader slides out to the right with a title hand-written on it in cream grease pencil, then zips back in as the cassette rolls away.",
+   "use": "Titles, chapter starts, 'take one', behind-the-scenes and any analogue or filmmaking moment.",
+   "needs": [],
+   "params": {
+    "title": "take one"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.6
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.22,
+     -19,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -22,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -18,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -21,
+     -0.6
+    ]
+   ],
+   "sprite": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "cs_scan-document",
+   "name": "Scan Document",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.689,
+   "t1": 5.849,
+   "desc": "A document-scanner app takes over the shot: the camera leans in on a drawing pinned to the wall, the detection outline hunts and snaps its handles to the curled paper's corners, the shutter fires and the page lifts off the wall as a flat, crisp, perspective-corrected scan that files itself as a saved thumbnail.",
+   "use": "Saving, capturing, 'I kept this', research, references and any 'grab that' moment.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.34,
+     -17,
+     -0.4
+    ],
+    [
+     "shutter",
+     0.44,
+     -14,
+     0
+    ],
+    [
+     "pv-glass",
+     0.5,
+     -20,
+     0
+    ],
+    [
+     "pv-send",
+     0.8,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-pop",
+     0.9,
+     -22,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "cs_marble-roll",
+   "name": "Marble Roll",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.849,
+   "t1": 7.009,
+   "desc": "Three glass marbles roll in from the sunlit window side, out from behind his legs and across the concrete; one clicks into another and sends it on. Each marble shows the room upside down inside, its coloured vane turning with the roll, with a soft shadow and a bright caustic of window light.",
+   "use": "Playful beats, chain reactions, 'one thing leads to another', momentum and cause-and-effect moments.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -22,
+     0.7
+    ],
+    [
+     "pv-swipe",
+     0.16,
+     -23,
+     0.6
+    ],
+    [
+     "pv-click",
+     0.62,
+     -14,
+     -0.1
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.86,
+     -24,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "cs_record-sleeve",
+   "name": "Record Sleeve",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.009,
+   "t1": 8.169,
+   "desc": "The live shot shrinks into the photo of a 12-inch jazz LP sleeve with a typeset cream band and catalogue details; the black vinyl with a vermilion label slides out of the sleeve and turns, then slips back in as the sleeve zooms back up into the live frame.",
+   "use": "Music moments, 'this is my era', album-style intros, chapter openers and any retro or vinyl-themed beat.",
+   "needs": [],
+   "params": {
+    "title": "Vibe",
+    "sub": "Studio Sessions"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "paper",
+     0.24,
+     -18,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.34,
+     -18,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -20,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.84,
+     -18,
+     0.2
+    ],
+    [
+     "pv-whip",
+     0.94,
+     -17
+    ]
+   ],
+   "sprite": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "cs_shelf-finder",
+   "name": "Shelf Finder",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.169,
+   "t1": 9.329,
+   "desc": "A smoked-glass search capsule types \"design\" while the camera leans into the real bookshelf; the room dims and the matching book spines light up one by one inside crisp hairline frames, the best match tagged with a vermilion dot and a result count.",
+   "use": "Research, recommendations, 'where to find it', resources and any search or 'look it up' moment.",
+   "needs": [],
+   "params": {
+    "query": "design"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0.04,
+     -20
+    ],
+    [
+     "pv-typing",
+     0.18,
+     -20
+    ],
+    [
+     "pv-click",
+     0.5,
+     -18,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -22,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.68,
+     -22,
+     0.5
+    ],
+    [
+     "pv-pop",
+     0.76,
+     -20,
+     0.4
+    ]
+   ],
+   "sprite": [
+    7,
+    6
+   ]
+  },
+  {
+   "id": "cs_canvas-stretch",
+   "name": "Canvas Stretch",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.329,
+   "t1": 10.489,
+   "desc": "The shot pulls back into a stretched painter's canvas: linen weave shows through the image, the canvas turns to reveal its edge wrapped round a pine stretcher bar, staples punch in down the side one by one, each tugging the cloth tight, then it releases and springs back into the live frame.",
+   "use": "Art, craft and making-of moments, 'framing' an idea, or a tactile transition between sections.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.32,
+     -16,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -17,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.48,
+     -17,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.56,
+     -18,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.64,
+     -18,
+     0.4
+    ],
+    [
+     "pv-whip",
+     0.9,
+     -17
+    ]
+   ],
+   "sprite": [
+    8,
+    6
+   ]
+  },
+  {
+   "id": "cs_gate-jump",
+   "name": "Gate Jump",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r07",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.489,
+   "t1": 11.9333,
+   "desc": "The film slips in the projector gate: the picture judders, then rolls up through a whole frame so the black frame line and the rounded corners of the next frame sweep across with vertical smear and lamp flicker, before the claw catches and it locks back with a damped gate-weave settle.",
+   "use": "Glitch-free analogue transitions, 'wait, what?' beats, rewinds of thought, or a film-flavoured reset between ideas.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-tick2",
+     0,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.1,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     0.18,
+     -18
+    ],
+    [
+     "pv-click",
+     0.78,
+     -14
+    ],
+    [
+     "pv-thump",
+     0.8,
+     -16
+    ],
+    [
+     "pv-tick",
+     0.9,
+     -24
+    ]
+   ],
+   "sprite": [
+    9,
+    6
+   ]
+  },
+  {
+   "id": "cs_kintsugi",
+   "name": "Kintsugi",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.207,
+   "desc": "Hairline cracks race across him like a broken ceramic bowl, then molten gold flows into every crack, a white-hot front cooling into brass seams that glint in the window light, before the seams melt away and he heals back to normal.",
+   "use": "Resilience, comebacks, 'broken but better', lessons from failure and any emotional or reflective beat.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glass",
+     0.02,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.12,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -23
+    ],
+    [
+     "pv-riser",
+     0.32,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.78,
+     -19
+    ],
+    [
+     "pv-glow",
+     0.98,
+     -22
+    ]
+   ],
+   "sprite": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "cs_type-specimen",
+   "name": "Type Specimen",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.207,
+   "t1": 2.365,
+   "desc": "A cream type-specimen sheet tips in beside him; a giant serif \"Aa\" sets itself letter by letter and hairline metric lines for ascender, cap height, x-height, baseline and descender draw across it with labels, a measured x-height bracket and a vermilion baseline, then the a flips to italic.",
+   "use": "Design, branding, typography and 'the details matter' moments, or to introduce a font or a name.",
+   "needs": [],
+   "params": {
+    "glyphs": "Aa",
+    "font": "Instrument Serif"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16,
+     0.4
+    ],
+    [
+     "pv-pop",
+     0.14,
+     -20,
+     0.4
+    ],
+    [
+     "pv-pop2",
+     0.22,
+     -20,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -24,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -24,
+     0.4
+    ],
+    [
+     "pv-click",
+     0.72,
+     -19,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     1,
+     -22,
+     0.4
+    ]
+   ],
+   "sprite": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "cs_bookmark",
+   "name": "Bookmark",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.365,
+   "t1": 3.522,
+   "desc": "A vermilion silk ribbon bookmark drops from the top of the frame with real weight, a cream card tag reading \"p. 214\" on a brass eyelet hangs from its frayed tail, swings like a pendulum with a soft shadow on the wall and settles, then is drawn back up.",
+   "use": "'Save this for later', chapters, references, quotes and any 'remember this page' moment.",
+   "needs": [],
+   "params": {
+    "page": "p. 214",
+    "note": "save for later"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -20,
+     0.4
+    ],
+    [
+     "paper",
+     0.22,
+     -20,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -25,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -20,
+     0.4
+    ]
+   ],
+   "sprite": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "cs_doodle-frame",
+   "name": "Doodle Frame",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.522,
+   "t1": 4.68,
+   "desc": "A child's waxy crayon border scribbles itself around the frame, edge by edge: scallops along the top, a zig-zag down the side, cursive loops along the bottom and a vermilion dash-and-dot run back up, with curls in the corners and a second wobbly pass, all boiling like hand-drawn animation before it scribbles back off.",
+   "use": "Playful, family, kids, creativity or 'from the heart' moments, and to frame a happy reaction.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "paper",
+     0,
+     -18
+    ],
+    [
+     "pv-swipe",
+     0.04,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.14,
+     -22,
+     0.5
+    ],
+    [
+     "pv-swipe",
+     0.26,
+     -22,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.36,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -21
+    ]
+   ],
+   "sprite": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "cs_ink-wells",
+   "name": "Ink Wells",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.68,
+   "t1": 5.837,
+   "desc": "Three square glass inkwells set down on top of the piano and fill with ink to different levels like a bar chart, the ink sloshing to rest behind glass that catches the window light, while little paper tags hanging over the edge count up to each value, the tallest in vermilion ink.",
+   "use": "Comparisons of three numbers, progress, budgets, 'which one wins' and any small bar chart with an analogue feel.",
+   "needs": [],
+   "params": {
+    "values": [
+     42,
+     68,
+     91
+    ],
+    "labels": [
+     "Ideas",
+     "Drafts",
+     "Shipped"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -20,
+     -0.6
+    ],
+    [
+     "pv-pop2",
+     0.08,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-pop3",
+     0.14,
+     -20,
+     -0.4
+    ],
+    [
+     "bubble",
+     0.26,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-riser",
+     0.28,
+     -26,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.74,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.8,
+     -20,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "cs_rug-bloom",
+   "name": "Rug Bloom",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.837,
+   "t1": 6.995,
+   "desc": "The camera dips toward the floor and the Persian rug's medallion blooms out of its centre as a cream and brass line-drawn arabesque, rosette, scrolling vines, leaves, a lobed medallion and pendants, lying flat in the rug's perspective and passing under his legs before it sinks back into the weave.",
+   "use": "Growth, 'it all unfolds', craft and heritage stories, or simply an elegant decorative beat in a calm moment.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -20,
+     0.3
+    ],
+    [
+     "pv-glow",
+     0.3,
+     -21,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.56,
+     -21,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -22,
+     0.3
+    ]
+   ],
+   "sprite": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "cs_shutter-angle",
+   "name": "Shutter Angle",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.995,
+   "t1": 8.152,
+   "desc": "A cine-camera rotary shutter dial turns from 45\u00b0 to 360\u00b0: its mirrored disc opens sector by sector while his movement smears with the matching amount of motion blur, then the shutter snaps back to 45\u00b0 and he is crisp again.",
+   "use": "Explaining motion blur or a cinematic look, energy and speed moments, or any 'feel the movement' beat.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.24,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-riser",
+     0.1,
+     -25
+    ],
+    [
+     "pv-whip",
+     0.78,
+     -17
+    ],
+    [
+     "pv-click",
+     0.82,
+     -15,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "cs_composing-stick",
+   "name": "Composing Stick",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.152,
+   "t1": 9.31,
+   "desc": "A steel composing stick slides in and metal type sorts drop into it one by one with a click, their raised letters mirrored so the headline reads backwards, then the stick flips over like a pulled proof and the word appears printed in ink on cream paper.",
+   "use": "Headlines, key words, craft and 'how it's made' moments, or to set a single word with old-world weight.",
+   "needs": [],
+   "params": {
+    "word": "CRAFT"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19,
+     0.4
+    ],
+    [
+     "pv-click",
+     0.18,
+     -16,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.25,
+     -17,
+     0.35
+    ],
+    [
+     "pv-click",
+     0.32,
+     -16,
+     0.4
+    ],
+    [
+     "pv-click",
+     0.39,
+     -17,
+     0.45
+    ],
+    [
+     "pv-click",
+     0.46,
+     -16,
+     0.5
+    ],
+    [
+     "pv-whip",
+     0.6,
+     -17,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.78,
+     -16,
+     0.4
+    ],
+    [
+     "paper",
+     0.8,
+     -20,
+     0.4
+    ]
+   ],
+   "sprite": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": "cs_flying-books",
+   "name": "Flying Books",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.31,
+   "t1": 10.467,
+   "desc": "Books tip out of the real shelf, fall open and take off flapping their covers like wings; more swoop in from the sunlit window and the little flock flutters across the wall and out of frame, pages riffling and soft shadows sliding over the plaster.",
+   "use": "Ideas taking flight, learning, reading lists, 'let it go' or any whimsical, imaginative beat.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "paper",
+     0,
+     -18,
+     0.5
+    ],
+    [
+     "pv-whoosh",
+     0.14,
+     -20,
+     0.4
+    ],
+    [
+     "swish",
+     0.3,
+     -22,
+     0.1
+    ],
+    [
+     "paper",
+     0.42,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.55,
+     -22,
+     -0.5
+    ],
+    [
+     "paper",
+     0.7,
+     -23,
+     -0.6
+    ]
+   ],
+   "sprite": [
+    8,
+    7
+   ]
+  },
+  {
+   "id": "cs_photo-corners",
+   "name": "Photo Corners",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r08",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.467,
+   "t1": 11.9333,
+   "desc": "The live shot shrinks into a bordered print and sinks onto a cream photo-album page; four glossy espresso photo corners slide on and press over its corners, a handwritten caption writes itself underneath, then the print lifts back out of the album to fill the frame.",
+   "use": "Memories, throwbacks, 'remember this', endings and nostalgic or family moments.",
+   "needs": [],
+   "params": {
+    "caption": "studio days, december"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.26,
+     -17
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -21,
+     0.4
+    ],
+    [
+     "pv-typing",
+     0.55,
+     -26
+    ],
+    [
+     "pv-reverse",
+     1.1,
+     -19
+    ],
+    [
+     "pv-whip",
+     1.26,
+     -17
+    ]
+   ],
+   "sprite": [
+    9,
+    7
+   ]
+  },
+  {
+   "id": "cs_pointillism",
+   "name": "Pointillism",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.209,
+   "desc": "He dissolves into thousands of Seurat-style dabs of warm colour over a soft underpainting; the dots jostle like wet paint, settle into place and melt back into the photograph while a gallery plaque with a red 'sold' dot names the study.",
+   "use": "Art, craft or 'see the bigger picture' beats: any moment that should turn the person into a painting for a second.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "title": "Man with Coffee, Laughing",
+    "credit": "AFTER SEURAT \u00b7 OIL, 1886"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -16,
+     -0.1
+    ],
+    [
+     "pv-glass",
+     0.05,
+     -22,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.3,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.82,
+     -19,
+     0.1
+    ]
+   ],
+   "sprite": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "cs_lens-wipe",
+   "name": "Lens Wipe",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.209,
+   "t1": 2.367,
+   "desc": "Window light flares across a dirty lens and lights up a greasy fingerprint, dust specks and a hair that fog the shot; a soft microfibre cloth sweeps across the glass leaving a crisp clean half behind it, a glint runs over the clean lens and focus confirms on his face.",
+   "use": "Fresh starts, 'let me clear this up', clarity or reset moments: when the next point should feel crisp and clean.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.08,
+     -23,
+     0.4
+    ],
+    [
+     "swish",
+     0.34,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.42,
+     -20,
+     0.3
+    ],
+    [
+     "pv-glass",
+     0.74,
+     -18,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.84,
+     -20,
+     -0.2
+    ]
+   ],
+   "sprite": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "cs_unboxing-title",
+   "name": "Unboxing Title",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.367,
+   "t1": 3.526,
+   "desc": "A kraft archive box lands on his wire shelf, its vermilion tape splits and the four flaps spring open in perspective with a warm glow, and a cream letterpress title card lifts out, arcs up over the shelving and settles before dropping back in.",
+   "use": "Reveals, launches, 'new in', first looks or any title that should feel like it was just unpacked.",
+   "needs": [],
+   "params": {
+    "kicker": "JUST IN \u2014",
+    "title": "Unboxed",
+    "foot": "STUDIO DROP \u00b7 N\u00ba 001"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.08,
+     -16,
+     0.5
+    ],
+    [
+     "paper",
+     0.12,
+     -15,
+     0.5
+    ],
+    [
+     "pv-pop",
+     0.16,
+     -19,
+     0.5
+    ],
+    [
+     "pv-glow",
+     0.22,
+     -21,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     0.28,
+     -19,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.52,
+     -21,
+     -0.1
+    ],
+    [
+     "paper",
+     0.94,
+     -20,
+     0.5
+    ]
+   ],
+   "sprite": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "cs_falling-sheets",
+   "name": "Falling Sheets",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.526,
+   "t1": 4.685,
+   "desc": "Loose pages of aged sheet music drift down through the sunlit studio in three depths, behind him, mid-air and close to the lens, each swinging, tumbling and catching the window light like real paper; one page carries a vermilion pencil ring.",
+   "use": "Music, creativity, 'paperwork', overwhelm or celebration beats: any moment that wants a gentle shower of paper.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "title": "Nocturne in E\u266d"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22,
+     -0.2
+    ],
+    [
+     "paper",
+     0.04,
+     -17,
+     0.3
+    ],
+    [
+     "paper",
+     0.3,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.42,
+     -23,
+     0.5
+    ],
+    [
+     "paper",
+     0.62,
+     -20,
+     0.1
+    ]
+   ],
+   "sprite": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "cs_brew-ratio",
+   "name": "Brew Ratio",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.685,
+   "t1": 5.843,
+   "desc": "A walnut pour-over card slides in beside him: a scale readout weighs 18 g of coffee, then 288 g of water as two bars fill on the same scale, the water bar ticking through sixteen equal parts, and the ratio lands on 1 : 16.",
+   "use": "Recipes, proportions, 'the formula', part-to-whole or 'one part X to N parts Y' explanations.",
+   "needs": [],
+   "params": {
+    "coffee": 18,
+    "ratio": 16,
+    "method": "V60 \u00b7 1 CUP"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0.5
+    ],
+    [
+     "pv-click",
+     0.14,
+     -20,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     0.4
+    ],
+    [
+     "bubble",
+     0.38,
+     -26,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -23,
+     0.4
+    ],
+    [
+     "pv-pop",
+     0.86,
+     -16,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -22,
+     0.6
+    ]
+   ],
+   "sprite": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "cs_calligraphy",
+   "name": "Calligraphy",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.843,
+   "t1": 7.002,
+   "desc": "A cream laid-paper card rises and a brass dip-pen nib writes 'lovely' in copperplate, hairline upstrokes swelling into heavy downstrokes; glossy wet ink pools behind the nib and dries to matte iron-gall brown before a small vermilion seal stamps the corner.",
+   "use": "Compliments, reactions, elegant sign-offs or any single word that should feel handwritten and personal.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "paper",
+     0,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-typing",
+     0.16,
+     -27,
+     0.1
+    ],
+    [
+     "paper",
+     0.5,
+     -26,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.84,
+     -20,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.88,
+     -19,
+     0.3
+    ]
+   ],
+   "sprite": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "cs_push-process",
+   "name": "Push Process",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.002,
+   "t1": 8.161,
+   "desc": "A 35mm film canister rises over the piano and spins from its printed ISO 400 label to the side hand-marked PUSH +2 \u00b7 1600 in vermilion grease pencil; the shot pushes two stops as grain clumps and contrast and warmth climb, then it spins back and the image pulls back to normal.",
+   "use": "Turning it up a notch, intensity, grit, 'pushing harder' or hype beats: a gritty analogue boost that returns cleanly.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.16,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-swipe",
+     0.24,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-riser",
+     0.26,
+     -21
+    ],
+    [
+     "pv-thump",
+     0.46,
+     -15
+    ],
+    [
+     "pv-reverse",
+     0.82,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.96,
+     -22,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "cs_page-riffle",
+   "name": "Page Riffle",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.161,
+   "t1": 9.319,
+   "desc": "A gust from the window riffles the pages of an open book on the piano's book stack, leaves arcing over one after another with a flicking vermilion ribbon, while the children's drawings pinned on the wall lift off on their pins, flutter and settle back.",
+   "use": "Fast-forward, 'time flies', skimming, a change of chapter or simply a breezy, playful beat in a room full of paper.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     0.6
+    ],
+    [
+     "paper",
+     0.08,
+     -16,
+     -0.5
+    ],
+    [
+     "paper",
+     0.26,
+     -18,
+     -0.6
+    ],
+    [
+     "paper",
+     0.44,
+     -19,
+     -0.5
+    ],
+    [
+     "paper",
+     0.6,
+     -20,
+     -0.6
+    ],
+    [
+     "pv-swipe",
+     0.12,
+     -24,
+     -0.7
+    ],
+    [
+     "pv-tick",
+     0.92,
+     -23,
+     -0.6
+    ]
+   ],
+   "sprite": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "cs_drying-line",
+   "name": "Drying Line",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.319,
+   "t1": 10.478,
+   "desc": "The live shot shrinks into a glossy wet fibre print and swings onto a darkroom drying line on two wooden pegs, between older sepia prints swaying on the same twine; a drop of fixer runs off its corner and a vermilion grease-pencil 'keep' mark is circled before it grows back to full frame.",
+   "use": "Picking a favourite take, 'this is the one', behind-the-scenes, photography or memories: a tactile frame that returns to live.",
+   "needs": [],
+   "params": {
+    "mark": "keep"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-click",
+     0.22,
+     -17,
+     -0.1
+    ],
+    [
+     "pv-click",
+     0.25,
+     -19,
+     0.1
+    ],
+    [
+     "paper",
+     0.27,
+     -18
+    ],
+    [
+     "bubble",
+     0.62,
+     -25,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -22,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.84,
+     -19
+    ]
+   ],
+   "sprite": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "cs_print-dialog",
+   "name": "Print Dialog",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r09",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.478,
+   "t1": 11.9333,
+   "desc": "A smoked-walnut print dialog with a live preview of the shot springs up and sets 1 copy, A3, matte; a cursor presses the vermilion Print button, the dialog folds down into a printer slot and a matte A3 sheet of the frame slides out and settles.",
+   "use": "Making it real, 'ship it', publishing, printing or turning a moment into a keepsake: a tactile UI beat that ends on a physical print.",
+   "needs": [],
+   "params": {
+    "copies": 1,
+    "paper": "A3",
+    "finish": "Matte"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18,
+     0.3
+    ],
+    [
+     "pv-glass",
+     0.04,
+     -24,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -22,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -22,
+     0.3
+    ],
+    [
+     "mouse-click",
+     0.44,
+     -18,
+     0.3
+    ],
+    [
+     "mouse-click",
+     0.7,
+     -15,
+     0.3
+    ],
+    [
+     "pv-send",
+     0.78,
+     -18,
+     0.2
+    ],
+    [
+     "paper",
+     0.84,
+     -14,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     1.3,
+     -21,
+     0.2
+    ]
+   ],
+   "sprite": [
+    9,
+    8
+   ]
+  },
+  {
+   "id": "cs_linocut",
+   "name": "Linocut",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.207,
+   "desc": "A rubber brayer rolls down the frame and prints him as a carved linocut: bold espresso ink on cream paper, carved lines swelling in the shadows and gouge marks cut through the room behind him; the edition is pencilled, a vermilion chop is stamped, and the sheet is peeled off the block to reveal the live shot.",
+   "use": "Handmade, craft, art-school, 'made by hand' or poster moments: turns the person into a printmaker's relief print for a beat.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "edition": "3/12",
+    "title": "Laughing Man"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "paper",
+     0.02,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.42,
+     -17
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.74,
+     -18,
+     0.3
+    ],
+    [
+     "paper",
+     0.94,
+     -15,
+     0.2
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -21,
+     0.3
+    ]
+   ],
+   "sprite": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "cs_paper-plane",
+   "name": "Paper Plane",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.207,
+   "t1": 2.364,
+   "desc": "A paper dart folded from a page of sheet music sails in from the sunlit window, banks through a wide loop across the studio with its soft shadow chasing it over the room, then glides down to land in his lap, skids and rocks to rest.",
+   "use": "Sending an idea, a message landing, 'this one's for you', delivery or playful hand-off moments.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "swoosh-up",
+     0,
+     -20,
+     0.7
+    ],
+    [
+     "pv-whoosh",
+     0.2,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.48,
+     -20,
+     0.1
+    ],
+    [
+     "paper",
+     0.7,
+     -15,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.78,
+     -24,
+     0.1
+    ]
+   ],
+   "sprite": [
+    1,
+    9
+   ]
+  },
+  {
+   "id": "cs_sun-patch",
+   "name": "Sun Patch",
+   "cat": "camera",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.364,
+   "t1": 3.522,
+   "desc": "A time-lapse of the window light: the studio dims a touch and a four-pane patch of warm sun, mullion shadows and all, sweeps across the concrete and the rug, then climbs up his legs and over him while he stays live, as a small readout races through the hours.",
+   "use": "Passage of time, 'all day', patience, routines or golden-hour moods: a natural, in-room way to say time is flying.",
+   "needs": [],
+   "params": {
+    "from": 9,
+    "to": 18
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22,
+     0.5
+    ],
+    [
+     "pv-glow",
+     0.06,
+     -19,
+     0.4
+    ],
+    [
+     "tick-tock",
+     0.12,
+     -26,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21,
+     0.3
+    ]
+   ],
+   "sprite": [
+    2,
+    9
+   ]
+  },
+  {
+   "id": "cs_roast-label",
+   "name": "Roast Label",
+   "cat": "ui",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.522,
+   "t1": 4.679,
+   "desc": "The kraft front of a coffee bag, crimped tin-tie top and one-way valve, slides in beside him with a springy paper flex: origin and process in letterpress, a roast-level scale slides to its mark, three tasting notes tick in with pencil checks and a vermilion roast-date stamp thumps on.",
+   "use": "Product details, specs, ingredients, 'what's in it' or any origin story told as a tactile label.",
+   "needs": [],
+   "params": {
+    "origin": "Yirgacheffe",
+    "country": "ETHIOPIA \u00b7 WASHED",
+    "notes": [
+     "Bergamot",
+     "Stone fruit",
+     "Cacao nib"
+    ],
+    "date": "ROASTED 08 DEC"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     0.5
+    ],
+    [
+     "paper",
+     0.04,
+     -18,
+     0.5
+    ],
+    [
+     "pv-swipe",
+     1.02,
+     -21,
+     0.6
+    ],
+    [
+     "pv-tick",
+     0.28,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.52,
+     -21,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.64,
+     -22,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.76,
+     -14,
+     0.4
+    ]
+   ],
+   "sprite": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "cs_book-page",
+   "name": "Book Page",
+   "cat": "frame",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.679,
+   "t1": 5.836,
+   "desc": "The shot settles into a printed plate on a cream book page, with a running head, folio, generous margins, a figure caption and justified body text, lit from the window with a soft gutter shadow; then the page turns over toward the spine to reveal the live shot underneath.",
+   "use": "Storytelling, 'chapter two', quotes, lessons or any beat that should feel like a page from a book before returning to live.",
+   "needs": [],
+   "params": {
+    "head": "CHAPTER IV \u00b7 THE STUDIO",
+    "folio": "87",
+    "caption": "Fig. 12 \u2014 The artist, mid-sip, in morning light."
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15
+    ],
+    [
+     "pv-glass",
+     0.06,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.34,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.38,
+     -28,
+     0.2
+    ],
+    [
+     "paper",
+     0.82,
+     -14,
+     0.3
+    ],
+    [
+     "pv-whoosh",
+     0.86,
+     -20,
+     -0.3
+    ]
+   ],
+   "sprite": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "cs_music-box",
+   "name": "Music Box",
+   "cat": "decor",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.836,
+   "t1": 6.993,
+   "desc": "A tiny brass music-box movement on a walnut plinth sits on the piano: its pinned cylinder turns, pins pluck the steel comb teeth one by one, each tooth flicks and rings, and little engraved notes drift up from the comb into the sunlit air.",
+   "use": "Nostalgia, childhood, sweetness, 'little things' or music moments: a delicate, mechanical, analogue beat.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pop2",
+     0,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-chime",
+     0.18,
+     -18,
+     -0.5
+    ],
+    [
+     "ding",
+     0.36,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-chime",
+     0.52,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.66,
+     -22,
+     -0.3
+    ],
+    [
+     "ding",
+     0.8,
+     -25,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "cs_index-card",
+   "name": "Index Card",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.993,
+   "t1": 8.15,
+   "desc": "A ruled 3x5 index card with a vermilion header rule flies in and is pinned to the wall among the children's drawings with a brass push-pin; a typed note clacks onto its lines letter by letter and the key word gets a pencil underline before the card is pulled away.",
+   "use": "Notes to self, reminders, key takeaways, quotes or tips: a small, human, analogue text card that lives in the room.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "lines": [
+     "NOTE TO SELF \u2014",
+     "keep it simple.",
+     "ship it today."
+    ]
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     -0.6
+    ],
+    [
+     "paper",
+     0.1,
+     -16,
+     -0.6
+    ],
+    [
+     "pv-click",
+     0.18,
+     -15,
+     -0.6
+    ],
+    [
+     "pv-typing",
+     0.26,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.8,
+     -22,
+     -0.5
+    ],
+    [
+     "paper",
+     1,
+     -19,
+     -0.6
+    ]
+   ],
+   "sprite": [
+    6,
+    9
+   ]
+  },
+  {
+   "id": "cs_laugh-track",
+   "name": "Laugh Track",
+   "cat": "text",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.15,
+   "t1": 9.308,
+   "desc": "As he leans over laughing, hand-lettered 'ha ha HA!' letters pop out of his mouth one by one, arc up over the shelving and land with a springy wet-ink overshoot and tiny spatters, the final HA! in vermilion, then they bounce away.",
+   "use": "Laughs, jokes, reactions and blooper moments: makes a real laugh visible and funny without emoji.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-pop",
+     0.06,
+     -18,
+     0.2
+    ],
+    [
+     "pv-pop2",
+     0.16,
+     -19,
+     0.3
+    ],
+    [
+     "pv-pop",
+     0.3,
+     -18,
+     0.3
+    ],
+    [
+     "pv-pop3",
+     0.4,
+     -18,
+     0.4
+    ],
+    [
+     "pv-pop2",
+     0.54,
+     -16,
+     0.3
+    ],
+    [
+     "pv-pop",
+     0.62,
+     -15,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     1,
+     -22,
+     0.4
+    ]
+   ],
+   "sprite": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "cs_colour-script",
+   "name": "Colour Script",
+   "cat": "data",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.308,
+   "t1": 10.465,
+   "desc": "A walnut card slides up and the clip is reduced, frame by frame, to a film colour script: every frame is squeezed into a thin bar of its own colours that streams in from the right, building a warm barcode of the whole take, while a vermilion playhead marks the current moment.",
+   "use": "Mood, palette, grading, 'the vibe of this video' or recap moments: a filmmaker's way of showing a whole piece at once.",
+   "needs": [],
+   "params": {
+    "label": "COLOUR SCRIPT",
+    "n": 60
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-shimmer",
+     0.1,
+     -22
+    ],
+    [
+     "pv-typing",
+     0.14,
+     -27,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.66,
+     -20,
+     0.2
+    ],
+    [
+     "pv-click",
+     0.7,
+     -19,
+     0.2
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -22,
+     -0.2
+    ]
+   ],
+   "sprite": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "cs_zoetrope",
+   "name": "Zoetrope",
+   "cat": "person",
+   "bg": "creative-studio",
+   "reel": "cs_r10",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.465,
+   "t1": 11.9333,
+   "desc": "A brass-and-walnut zoetrope drum rises onto the piano top and spins up; through its slits his own laugh plays as a looping strip of tiny cream-paper frames that strobe like the Victorian toy, then it spins down and drops away.",
+   "use": "Loops, 'on repeat', animation, the origin of motion pictures or any playful beat that replays a moment.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "from": 180,
+    "step": 4,
+    "frames": 12
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-thump",
+     0.14,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-riser",
+     0.18,
+     -23,
+     -0.5
+    ],
+    [
+     "tick-tock",
+     0.3,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-swipe",
+     1.16,
+     -21,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    9,
+    9
+   ]
+  }
+ ],
+ "reels": [
+  {
+   "id": "cs_r01",
+   "bg": "creative-studio",
+   "names": [
+    "Paper Collage",
+    "Fridge Magnets",
+    "Crayon Doodles",
+    "Caffeine Meter",
+    "Glissando Wipe",
+    "Exposure Hunt",
+    "Woven Type",
+    "Service Bell",
+    "Sketch App",
+    "Foreground Pass"
+   ]
+  },
+  {
+   "id": "cs_r02",
+   "bg": "creative-studio",
+   "names": [
+    "Ink Spill",
+    "Luggage Tag",
+    "Graph Paper",
+    "Coffee Ring",
+    "Recital Programme",
+    "Card Catalog",
+    "Paint by Numbers",
+    "Double Take",
+    "Crayon Redraw",
+    "Drawing Alive"
+   ]
+  },
+  {
+   "id": "cs_r03",
+   "bg": "creative-studio",
+   "names": [
+    "Mug Label",
+    "Scribble Out",
+    "Snooze",
+    "Chameleon",
+    "Brass Nameplate",
+    "Shelf Slide",
+    "Laugh Waveform",
+    "Anamorphic Squeeze",
+    "Note Trail",
+    "Tip Jar"
+   ]
+  },
+  {
+   "id": "cs_r04",
+   "bg": "creative-studio",
+   "names": [
+    "Tintype",
+    "Spirit Level",
+    "TLR Viewfinder",
+    "Bookends",
+    "Extraction Curve",
+    "Gesture Sketch",
+    "Chord Card",
+    "Bean Drop",
+    "Latte Art",
+    "Gold Leaf"
+   ]
+  },
+  {
+   "id": "cs_r05",
+   "bg": "creative-studio",
+   "names": [
+    "Cross Process",
+    "Piano Hammers",
+    "Paint Tube Type",
+    "Photocopy",
+    "Piano Lid",
+    "Shelf Stats",
+    "Breeze",
+    "Pinhole",
+    "Smile Detect",
+    "Word Cloud"
+   ]
+  },
+  {
+   "id": "cs_r06",
+   "bg": "creative-studio",
+   "names": [
+    "Scratchboard",
+    "Motion Study",
+    "Letter Board",
+    "Piano Roll",
+    "Projector Stall",
+    "Film Lab",
+    "Metronome",
+    "Tracing Paper",
+    "Chalk Menu",
+    "Studio Cat"
+   ]
+  },
+  {
+   "id": "cs_r07",
+   "bg": "creative-studio",
+   "names": [
+    "Charcoal Study",
+    "Tape Measure",
+    "Key Glow",
+    "Film Leader",
+    "Scan Document",
+    "Marble Roll",
+    "Record Sleeve",
+    "Shelf Finder",
+    "Canvas Stretch",
+    "Gate Jump"
+   ]
+  },
+  {
+   "id": "cs_r08",
+   "bg": "creative-studio",
+   "names": [
+    "Kintsugi",
+    "Type Specimen",
+    "Bookmark",
+    "Doodle Frame",
+    "Ink Wells",
+    "Rug Bloom",
+    "Shutter Angle",
+    "Composing Stick",
+    "Flying Books",
+    "Photo Corners"
+   ]
+  },
+  {
+   "id": "cs_r09",
+   "bg": "creative-studio",
+   "names": [
+    "Pointillism",
+    "Lens Wipe",
+    "Unboxing Title",
+    "Falling Sheets",
+    "Brew Ratio",
+    "Calligraphy",
+    "Push Process",
+    "Page Riffle",
+    "Drying Line",
+    "Print Dialog"
+   ]
+  },
+  {
+   "id": "cs_r10",
+   "bg": "creative-studio",
+   "names": [
+    "Linocut",
+    "Paper Plane",
+    "Sun Patch",
+    "Roast Label",
+    "Book Page",
+    "Music Box",
+    "Index Card",
+    "Laugh Track",
+    "Colour Script",
+    "Zoetrope"
+   ]
+  }
+ ],
+ "sprite": {
+  "url": "posters/sprite-creative-studio.jpg",
+  "cols": 10,
+  "rows": 10,
+  "w": 216,
+  "h": 384
+ }
+}
