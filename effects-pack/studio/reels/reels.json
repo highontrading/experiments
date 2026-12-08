@@ -1,0 +1,573 @@
+{
+ "categories": {
+  "person": "Person \u00b7 AI cut-out",
+  "camera": "Camera & video",
+  "text": "Text & titles",
+  "ui": "UI mockups",
+  "data": "Data & infographics",
+  "decor": "Decor & graphics",
+  "frame": "Frames & transitions"
+ },
+ "reels": [
+  {
+   "id": "sc_r01",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_glass-vitrine",
+     "Glass Vitrine",
+     "person"
+    ],
+    [
+     "sc_teleprompter",
+     "Teleprompter",
+     "ui"
+    ],
+    [
+     "sc_waffle-chart",
+     "Waffle Chart",
+     "data"
+    ],
+    [
+     "sc_seamless-swap",
+     "Paper Roll",
+     "frame"
+    ],
+    [
+     "sc_speech-trail",
+     "Speech Trail",
+     "text"
+    ],
+    [
+     "sc_coverage",
+     "Coverage",
+     "camera"
+    ],
+    [
+     "sc_calder-mobile",
+     "Hanging Mobile",
+     "decor"
+    ],
+    [
+     "sc_seat-map",
+     "Seat Map",
+     "ui"
+    ],
+    [
+     "sc_bayer-dither",
+     "Bayer Dither",
+     "person"
+    ],
+    [
+     "sc_hairline-border",
+     "Hairline Border",
+     "frame"
+    ]
+   ]
+  },
+  {
+   "id": "sc_r02",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_low-poly",
+     "Low Poly",
+     "person"
+    ],
+    [
+     "sc_video-call",
+     "Video Call",
+     "ui"
+    ],
+    [
+     "sc_lollipop",
+     "Lollipop Chart",
+     "data"
+    ],
+    [
+     "sc_morse",
+     "Morse Code",
+     "text"
+    ],
+    [
+     "sc_softbox",
+     "Softbox Flash",
+     "decor"
+    ],
+    [
+     "sc_boomerang",
+     "Boomerang",
+     "camera"
+    ],
+    [
+     "sc_spec-sheet",
+     "Spec Sheet",
+     "ui"
+    ],
+    [
+     "sc_bento-grid",
+     "Bento Grid",
+     "frame"
+    ],
+    [
+     "sc_rug-unroll",
+     "Rug Unroll",
+     "decor"
+    ],
+    [
+     "sc_word-ladder",
+     "Word Ladder",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "sc_r03",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_cross-stitch",
+     "Cross Stitch",
+     "person"
+    ],
+    [
+     "sc_layers-panel",
+     "Layers Panel",
+     "ui"
+    ],
+    [
+     "sc_bump-chart",
+     "Bump Chart",
+     "data"
+    ],
+    [
+     "sc_picture-in-picture",
+     "Picture in Picture",
+     "frame"
+    ],
+    [
+     "sc_arc-lamp",
+     "Arc Lamp",
+     "decor"
+    ],
+    [
+     "sc_zebras",
+     "Zebra Stripes",
+     "camera"
+    ],
+    [
+     "sc_interview-qa",
+     "Interview Q&A",
+     "text"
+    ],
+    [
+     "sc_thermostat",
+     "Thermostat",
+     "ui"
+    ],
+    [
+     "sc_quadrant",
+     "Quadrant",
+     "data"
+    ],
+    [
+     "sc_mask-morph",
+     "Mask Morph",
+     "frame"
+    ]
+   ]
+  },
+  {
+   "id": "sc_r04",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_line-relief",
+     "Line Relief",
+     "person"
+    ],
+    [
+     "sc_ruler-guides",
+     "Ruler Guides",
+     "ui"
+    ],
+    [
+     "sc_gantt",
+     "Gantt Bars",
+     "data"
+    ],
+    [
+     "sc_bird-perch",
+     "Bird Perch",
+     "decor"
+    ],
+    [
+     "sc_focus-peaking",
+     "Focus Peaking",
+     "camera"
+    ],
+    [
+     "sc_contour-type",
+     "Contour Type",
+     "text"
+    ],
+    [
+     "sc_carousel-slide",
+     "Carousel Slide",
+     "frame"
+    ],
+    [
+     "sc_marching-ants",
+     "Marching Ants",
+     "ui"
+    ],
+    [
+     "sc_waterfall",
+     "Waterfall Chart",
+     "data"
+    ],
+    [
+     "sc_wall-clock",
+     "Wall Clock",
+     "decor"
+    ]
+   ]
+  },
+  {
+   "id": "sc_r05",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_spirit-lift",
+     "Spirit Lift",
+     "person"
+    ],
+    [
+     "sc_light-meter",
+     "Light Meter",
+     "ui"
+    ],
+    [
+     "sc_beeswarm",
+     "Beeswarm",
+     "data"
+    ],
+    [
+     "sc_gaffer-marks",
+     "Gaffer Marks",
+     "decor"
+    ],
+    [
+     "sc_aspect-switch",
+     "Aspect Switch",
+     "camera"
+    ],
+    [
+     "sc_footnote",
+     "Footnote",
+     "text"
+    ],
+    [
+     "sc_matte-box",
+     "Matte Flags",
+     "frame"
+    ],
+    [
+     "sc_posture",
+     "Posture Check",
+     "data"
+    ],
+    [
+     "sc_boom-mic",
+     "Boom Mic",
+     "decor"
+    ],
+    [
+     "sc_zoom-knob",
+     "Zoom Knob",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "sc_r06",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_throne",
+     "Throne Rise",
+     "person"
+    ],
+    [
+     "sc_flowchart",
+     "Flowchart",
+     "data"
+    ],
+    [
+     "sc_bar-reveal",
+     "Bar Reveal",
+     "text"
+    ],
+    [
+     "sc_camera-back",
+     "Camera Back",
+     "camera"
+    ],
+    [
+     "sc_plant-grow",
+     "Plant Grow",
+     "decor"
+    ],
+    [
+     "sc_light-switch",
+     "Light Switch",
+     "ui"
+    ],
+    [
+     "sc_diagonal-split",
+     "Diagonal Split",
+     "frame"
+    ],
+    [
+     "sc_org-chart",
+     "Org Chart",
+     "data"
+    ],
+    [
+     "sc_ink-bleed-type",
+     "Ink Bleed Type",
+     "text"
+    ],
+    [
+     "sc_paper-shred",
+     "Paper Shred",
+     "person"
+    ]
+   ]
+  },
+  {
+   "id": "sc_r07",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_colour-checker",
+     "Colour Checker",
+     "decor"
+    ],
+    [
+     "sc_radial-bars",
+     "Radial Bars",
+     "data"
+    ],
+    [
+     "sc_gallery-print",
+     "Gallery Print",
+     "frame"
+    ],
+    [
+     "sc_hang-art",
+     "Hang Art",
+     "decor"
+    ],
+    [
+     "sc_rotate-reframe",
+     "Rotate Reframe",
+     "camera"
+    ],
+    [
+     "sc_call-sheet",
+     "Call Sheet",
+     "text"
+    ],
+    [
+     "sc_stepper",
+     "Stepper",
+     "ui"
+    ],
+    [
+     "sc_dumbbell",
+     "Dumbbell Chart",
+     "data"
+    ],
+    [
+     "sc_aperture",
+     "Aperture Ring",
+     "camera"
+    ],
+    [
+     "sc_watercolour",
+     "Watercolour",
+     "person"
+    ]
+   ]
+  },
+  {
+   "id": "sc_r08",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_pressure-map",
+     "Pressure Map",
+     "data"
+    ],
+    [
+     "sc_stabilise",
+     "Stabilise",
+     "camera"
+    ],
+    [
+     "sc_timecode-jog",
+     "Timecode Jog",
+     "camera"
+    ],
+    [
+     "sc_alt-text",
+     "Alt Text",
+     "text"
+    ],
+    [
+     "sc_upload-queue",
+     "Upload Queue",
+     "ui"
+    ],
+    [
+     "sc_misprint",
+     "Misprint",
+     "text"
+    ],
+    [
+     "sc_lantern",
+     "Paper Lantern",
+     "decor"
+    ],
+    [
+     "sc_film-gate",
+     "Film Gate",
+     "frame"
+    ],
+    [
+     "sc_box-plot",
+     "Box Plot",
+     "data"
+    ],
+    [
+     "sc_drag-drop",
+     "Drag and Drop",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "sc_r09",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_thirds-snap",
+     "Thirds Snap",
+     "camera"
+    ],
+    [
+     "sc_nd-filter",
+     "ND Filter",
+     "camera"
+    ],
+    [
+     "sc_cassette",
+     "Mixtape",
+     "ui"
+    ],
+    [
+     "sc_number-line",
+     "Number Line",
+     "data"
+    ],
+    [
+     "sc_walnut-type",
+     "Walnut Type",
+     "text"
+    ],
+    [
+     "sc_chair-wipe",
+     "Chair Wipe",
+     "frame"
+    ],
+    [
+     "sc_subtext",
+     "Subtext",
+     "text"
+    ],
+    [
+     "sc_dust-sheet",
+     "Dust Sheet",
+     "decor"
+    ],
+    [
+     "sc_bullet-graph",
+     "Bullet Graph",
+     "data"
+    ],
+    [
+     "sc_lighting-diagram",
+     "Lighting Diagram",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "sc_r10",
+   "bg": "studio",
+   "effects": [
+    [
+     "sc_floating-shelf",
+     "Floating Shelf",
+     "decor"
+    ],
+    [
+     "sc_headline-stack",
+     "Headline Stack",
+     "text"
+    ],
+    [
+     "sc_pan-scan",
+     "Pan and Scan",
+     "camera"
+    ],
+    [
+     "sc_side-table",
+     "Side Table",
+     "decor"
+    ],
+    [
+     "sc_plinth",
+     "Plinth",
+     "decor"
+    ],
+    [
+     "sc_float-card",
+     "Float Card",
+     "frame"
+    ],
+    [
+     "sc_ridgeline",
+     "Ridgeline",
+     "data"
+    ],
+    [
+     "sc_pin-art",
+     "Pin Art",
+     "person"
+    ],
+    [
+     "sc_point-cloud",
+     "Point Cloud",
+     "person"
+    ],
+    [
+     "sc_studio-booking",
+     "Studio Booking",
+     "ui"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+red: /mnt/project-files/uploads/hearth/1ed5ff5c-fc16-4ec2-8b7c-7ef3c8d5b648
+pink: /mnt/project-files/uploads/hearth/1fb6b7d9-b205-443a-9731-c3cb263614d7
+purple: /mnt/project-files/uploads/hearth/3b43dfcd-bb5d-4d9c-877a-5dc39f548d94
+plate: /mnt/project-files/uploads/hearth/fcd96a74-ec30-4107-b6a4-c6209461f1e8

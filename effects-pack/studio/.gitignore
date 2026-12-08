@@ -1,0 +1,4 @@
+build/
+out/
+__pycache__/
+assets/footage/base_raw.mp4
