@@ -15,32 +15,35 @@ VFX.style({
       const age = S.lt - w.t0 + 0.12;
       if (age <= 0 || age > life) return;
       const t = age / life;
-      const rise = U.outCubic(Math.min(1, age / 0.6)) * 230 + age * 110;
-      const side = (i % 2 ? 1 : -1) * (40 + U.hash(i * 3.3) * 60);
+      const rise = 60 * U.outCubic(Math.min(1, age / 0.3)) + age * 300;
+      const side = (i % 2 ? 1 : -1) * (120 + U.hash(i * 3.3) * 50);
       const x = ox + side * U.smooth(0, 0.5, t) + Math.sin(age * 2.2 + i) * 22;
       const y = oy - rise;
-      const a = U.smooth(0, 0.12, t) * (1 - U.smooth(0.55, 1, t)) * out;
-      c.save(); c.font = U.font(size, "Cormorant Garamond", w.emph ? 700 : 600, "italic");
-      c.textBaseline = "alphabetic";
-      const label = w.w; const tw = c.measureText(label).width;
-      let lx = x - tw / 2;
-      const blur = U.smooth(0.45, 1, t) * 8 + (1 - U.smooth(0, 0.15, t)) * 6;
-      if (blur > 0.3) c.filter = `blur(${blur.toFixed(1)}px)`;
-      c.globalAlpha = a;
-      LR.shadow(c, 26, 0.55, 0, "30,16,6");
+      const a = U.smooth(0, 0.12, t) * (1 - U.smooth(0.55, 1, t)) * U.smooth(330, 460, y) * out;
+      if (a <= 0.005) return;
+      const Wl = 760, Hl = 220, Lc = U.layer("lr-steam-w", Wl, Hl).c, Lcv = Lc.canvas;
+      Lc.font = U.font(size, "Cormorant Garamond", w.emph ? 700 : 600, "italic");
+      Lc.textBaseline = "alphabetic";
+      const label = w.w; const tw = Lc.measureText(label).width;
+      let lx = Wl / 2 - tw / 2;
+      LR.shadow(Lc, 22, 0.6, 0, "30,16,6");
+      Lc.fillStyle = w.emph ? "#ffd59a" : "#fff7ec";
       for (let j = 0; j < label.length; j++) {
-        const ch = label[j], cw = c.measureText(ch).width;
+        const ch = label[j], cw = Lc.measureText(ch).width;
         const wv = Math.sin(age * 4 + j * 0.9 + i) * (4 + t * 14);
-        c.fillStyle = w.emph ? "#ffd59a" : "#fff7ec";
-        c.fillText(ch, lx, y + wv);
+        Lc.fillText(ch, lx, Hl * 0.62 + wv);
         lx += cw;
       }
+      const blur = U.smooth(0.45, 1, t) * 8 + (1 - U.smooth(0, 0.15, t)) * 6;
+      c.save(); c.globalAlpha = a;
+      if (blur > 0.3) c.filter = `blur(${blur.toFixed(1)}px)`;
+      c.drawImage(Lcv, x - Wl / 2, y - Hl * 0.62);
       c.restore();
     });
     // faint wisps behind the head
     c.save(); c.globalCompositeOperation = "screen";
     for (let k = 0; k < 3; k++) {
-      c.strokeStyle = `rgba(255,240,220,${0.07 * out})`; c.lineWidth = 18 - k * 4; c.filter = "blur(8px)";
+      c.strokeStyle = `rgba(255,240,220,${0.035 * out})`; c.lineWidth = 26 - k * 6;
       c.beginPath();
       for (let s = 0; s <= 20; s++) { const yy = oy - s * 22, xx = ox + Math.sin(S.t * 1.3 + s * 0.4 + k * 2) * (10 + s * 2.2) + (k - 1) * 30; s ? c.lineTo(xx, yy) : c.moveTo(xx, yy); }
       c.stroke();

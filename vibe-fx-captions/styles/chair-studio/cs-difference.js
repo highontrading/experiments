@@ -12,7 +12,7 @@ VFX.style({
     const rows = pg.words.map(w => w.w.toUpperCase());
     const sizes = rows.map(r => { c.letterSpacing = "-6px"; return Math.min(250, CS.fitSize(c, r, 930, 250, s => U.font(s, fam, wt), 60)); });
     const total = sizes.reduce((a, b) => a + b * 0.86, 0);
-    let y = 930 - total / 2;
+    let y = 860 - total / 2;
     c.save(); c.globalCompositeOperation = "difference"; c.fillStyle = "#ffffff"; c.textAlign = "center"; c.textBaseline = "alphabetic";
     c.letterSpacing = "-6px";
     pg.words.forEach((w, i) => {

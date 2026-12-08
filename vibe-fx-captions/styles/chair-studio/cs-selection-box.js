@@ -22,9 +22,10 @@ VFX.style({
     const hx = head.x0 - pad, hy = head.y0 - pad, hw = head.w + pad * 2, hh = head.h + pad * 2;
     sel(hx, hy, hw, hh, ex * U.clamp(k * 2), `Head  ${Math.round(head.w)} × ${Math.round(head.h)}`);
     // text box
-    const size = 62, font = w => U.font(size, "Inter", w.emph ? 700 : 500);
     const tx = 84, ty = 470;
     const maxW = Math.min(820, hx - 90 - tx);
+    c.font = U.font(62, "Inter", 700); const longest = Math.max(...pg.words.map(q => c.measureText(q.w).width));
+    const size = Math.round(Math.max(34, Math.min(62, 62 * maxW / longest))), font = w => U.font(size, "Inter", w.emph ? 700 : 500);
     c.font = font({}); const lines = U.lines(c, pg.words, maxW, size * 0.26, font);
     const bw = Math.max(...lines.map(l => l.width)) + 28, bh = lines.length * size * 1.15 + 20;
     const ta = U.smooth(pg.t0 - 0.1, pg.t0 + 0.15, S.lt) * ex;

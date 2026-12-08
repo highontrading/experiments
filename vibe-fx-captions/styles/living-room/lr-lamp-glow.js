@@ -34,10 +34,10 @@ VFX.style({
         const x = x0 + w.x;
         c.save(); c.font = F(L.size);
         // bloom
-        c.globalCompositeOperation = "screen"; c.globalAlpha = out * on * heat;
-        c.filter = "blur(18px)"; c.fillStyle = "rgba(255,140,40,0.95)"; c.fillText(w.w, x, y);
-        c.filter = "blur(6px)"; c.fillStyle = "rgba(255,190,100,0.9)"; c.fillText(w.w, x, y);
-        c.filter = "none"; c.globalCompositeOperation = "source-over";
+        c.globalAlpha = out * on * heat;
+        c.shadowColor = "rgba(255,140,40,1)"; c.shadowBlur = 34; c.fillStyle = "rgba(255,190,100,0.9)"; c.fillText(w.w, x, y);
+        c.shadowColor = "rgba(255,170,80,0.9)"; c.shadowBlur = 12; c.fillText(w.w, x, y);
+        c.shadowColor = "transparent"; c.shadowBlur = 0;
         // core: from dull ember to white-hot cream
         const r = 255, g = Math.round(150 + 95 * heat), b = Math.round(70 + 150 * heat);
         c.fillStyle = w.emph ? `rgb(255,${Math.round(170 + 40 * heat)},${Math.round(80 + 40 * heat)})` : `rgb(${r},${g},${b})`;

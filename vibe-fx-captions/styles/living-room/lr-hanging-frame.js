@@ -27,7 +27,7 @@ VFX.style({
     c.translate(nail.x, nail.y - (1 - drop) * 520 + exitY); c.rotate(ang);
     const top = 120; // wire drop
     // shadow on the wall
-    c.save(); c.translate(14, 22); c.fillStyle = "rgba(10,6,3,0.45)"; c.filter = "blur(18px)"; c.fillRect(-fw / 2, top, fw, fh); c.restore();
+    c.save(); c.shadowColor = "rgba(10,6,3,0.6)"; c.shadowBlur = 36; c.shadowOffsetX = 14; c.shadowOffsetY = 22; c.fillStyle = "#2a190d"; c.fillRect(-fw / 2, top, fw, fh); c.restore();
     // wire
     c.strokeStyle = "rgba(210,190,160,0.9)"; c.lineWidth = 2.5;
     c.beginPath(); c.moveTo(-fw * 0.36, top + 30); c.lineTo(0, 0); c.lineTo(fw * 0.36, top + 30); c.stroke();

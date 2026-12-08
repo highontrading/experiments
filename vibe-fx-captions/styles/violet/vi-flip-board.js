@@ -8,7 +8,7 @@ VFX.style({
   render(c, S) {
     const { pg } = VI.page(S, { max: 4, chars: 20 });
     if (!pg) return;
-    const cols = 12, tw = 70, th = 100, gap = 6;
+    const cols = 12, tw = 68, th = 98, gap = 6;
     // wrap words into rows of <= cols chars
     const rows = [[]]; let n = 0;
     pg.words.forEach(w => { const L = w.w.toUpperCase().length; if (n && n + 1 + L > cols) { rows.push([]); n = 0; } if (n) n += 1; rows[rows.length - 1].push({ w, col: n }); n += L; });

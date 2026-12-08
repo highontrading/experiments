@@ -12,7 +12,7 @@ VFX.style({
     const bk = U.smooth(0.0, 0.6, S.lt) * ex;
     if (bk > 0.02) { c.save(); c.filter = `blur(${(7 * bk).toFixed(1)}px)`; c.globalAlpha = 1; c.drawImage(S.footage, 0, 0); c.restore();
       c.fillStyle = `rgba(240,243,246,${0.18 * bk})`; c.fillRect(0, 0, S.W, S.H); }
-    const size = 96, lh = size * 1.08, x0 = 84;
+    const x0 = 84, size = 96 * CS.fitScale(c, S, pg.words, { x0, y0: 640, size: 96, lh: 104, lines: 1, gap: 0, maxW: 900, fontAt: (w, s) => U.font(s, "Manrope", w.emph ? 700 : 300), edge: () => 1010 }), lh = size * 1.08;
     const font = w => U.font(size, "Manrope", w.emph ? 700 : 300);
     c.font = font({});
     const lines = U.lines(c, pg.words, 820, size * 0.25, font);

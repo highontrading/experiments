@@ -89,20 +89,24 @@
     c.restore();
   };
 
-  // dilated outline of the person matte (sticker edge). Draws onto c. r = radius px, col colour
-  BP.personOutline = (c, S, r, col = "#fff", alpha = 1) => {
-    const m = S.matte; if (!m) return;
-    const sc = 0.25, w = 270, h = 480;
-    const L = U.layer("bp_outline", w, h);
+  // dilated outline of the person matte (sticker edge), built at quarter res.
+  // BP.outlineLayer(S, r, col) -> 270x480 canvas (or null); BP.personOutline draws it full-size.
+  BP.outlineLayer = (S, r, col = "#fff", key = "bp_outline") => {
+    const m = S.matte; if (!m) return null;
+    const w = 270, h = 480, sc = 0.25;
+    const M = U.layer("bp_matte_small", w, h); M.c.drawImage(m, 0, 0, w, h);
+    const L = U.layer(key, w, h);
     const n = 16;
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2;
-      L.c.drawImage(m, Math.cos(a) * r * sc, Math.sin(a) * r * sc, w, h);
-    }
-    L.c.drawImage(m, 0, 0, w, h);
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; L.c.drawImage(M.cv, Math.cos(a) * r * sc, Math.sin(a) * r * sc); }
+    L.c.drawImage(M.cv, 0, 0);
     L.c.globalCompositeOperation = "source-in"; L.c.fillStyle = col; L.c.fillRect(0, 0, w, h);
+    L.c.globalCompositeOperation = "source-over";
+    return L.cv;
+  };
+  BP.personOutline = (c, S, r, col = "#fff", alpha = 1) => {
+    const cv = BP.outlineLayer(S, r, col); if (!cv) return;
     c.save(); c.globalAlpha = alpha; c.imageSmoothingEnabled = true; c.setTransform(1, 0, 0, 1, 0, 0);
-    c.drawImage(L.cv, 0, 0, 1080, 1920); c.restore();
+    c.drawImage(cv, 0, 0, 1080, 1920); c.restore();
   };
 
   // soft rounded "paper" card with shadow

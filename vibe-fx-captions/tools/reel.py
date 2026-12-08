@@ -19,6 +19,7 @@ FPS = 30
 LEAD = 0.28          # silence before each line's first word
 TAIL = 0.55          # breathing room after each line's last word
 MIN_SEG, MAX_SEG = 3.3, 5.2
+STYLE_SRC = {"vi-ar-hand": {"off": 2.7, "zoom": 1.0, "fx": .5, "fy": .36}}   # styles that need a moment of the clip
 FRAMES = {
     "standing": [(1.0, .5, .36), (1.24, .5, .30), (1.0, .5, .36), (1.38, .5, .27), (1.12, .5, .33)],
     "living-room": [(1.0, .45, .40), (1.14, .42, .46), (1.07, .50, .42)],
@@ -111,6 +112,7 @@ def build(bg, k, reel, dry=False):
             cta_seg = seg
         else:
             seg["style"] = segs[j]["style"]
+            if seg["style"] in STYLE_SRC: seg["src"] = dict(STYLE_SRC[seg["style"]])
             out_segs.append(seg)
         T += dur
     total = round(T, 3)

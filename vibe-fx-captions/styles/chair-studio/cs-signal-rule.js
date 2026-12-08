@@ -7,8 +7,9 @@ VFX.style({
   needs: [],
   render(c, S) {
     const pg = CS.page(S, 5, 24); if (!pg) return;
-    const ex = CS.exit(S), size = 78, x0 = 82, lh = size * 1.3;
-    const font = w => U.font(size, "Instrument Sans", w.emph ? 700 : 500);
+    const x0 = 82, fAt = (w, s) => U.font(s, "Instrument Sans", w.emph ? 700 : 500);
+    const ex = CS.exit(S), size = 78 * CS.fitScale(c, S, pg.words, { x0, y0: 580, size: 78, lh: 101, gap: 50, fontAt: fAt }), lh = size * 1.3;
+    const font = w => fAt(w, size);
     const lines = CS.flow(c, S, pg.words, { x0, y0: 580, lh, maxW: 860, size, gap: 50, font, space: size * 0.27 });
     c.textBaseline = "alphabetic";
     const boxes = [];

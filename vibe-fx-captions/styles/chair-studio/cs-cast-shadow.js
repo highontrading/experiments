@@ -8,9 +8,11 @@ VFX.style({
   render(c, S) {
     const pg = CS.page(S, 3, 16); if (!pg) return;
     const ex = CS.exit(S), edge = CS.edge(S);
-    const x0 = 80, size = 116, lh = size * 0.98;
-    const font = w => U.font(size, "Hanken Grotesk", w.emph ? 800 : 700);
+    const x0 = 80;
     c.letterSpacing = "-3px";
+    const fAt = (w, s) => U.font(s, "Hanken Grotesk", w.emph ? 800 : 700);
+    const size = 116 * CS.fitScale(c, S, pg.words, { x0, y0: 520, size: 116, lh: 114, gap: 60, fontAt: fAt, edge }), lh = size * 0.98;
+    const font = w => fAt(w, size);
     const lines = CS.flow(c, S, pg.words, { x0, y0: 520, lh, maxW: 900, size, gap: 60, font, space: size * 0.22 });
     const L = U.layer("cs-cast"); L.c.letterSpacing = "-3px"; L.c.textBaseline = "alphabetic";
     lines.forEach(ln => ln.words.forEach(w => {

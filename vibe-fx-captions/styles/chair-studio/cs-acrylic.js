@@ -11,7 +11,8 @@ VFX.style({
     const x = 74, y = 430, w = Math.min(560, edge(y, y + 330) - 40 - x), h = 330;
     const a = U.outCubic(U.inv(0, 0.45, S.lt)) * ex;
     const lift = (1 - a) * 30;
-    const size = 66, font = q => U.font(size, "Instrument Sans", q.emph ? 700 : 600);
+    c.font = U.font(66, "Instrument Sans", 700); const longest = Math.max(...pg.words.map(q => c.measureText(q.w).width));
+    const size = Math.max(36, Math.min(66, 66 * (w - 90) / longest)), font = q => U.font(size, "Instrument Sans", q.emph ? 700 : 600);
     c.font = font({}); const lines = U.lines(c, pg.words, w - 90, size * 0.26, font).slice(0, 3);
     const ty = y + 120 + (3 - lines.length) * size * 0.5;
     const drawText = (dx, dy, col, alpha) => lines.forEach((ln, li) => ln.words.forEach(q => {

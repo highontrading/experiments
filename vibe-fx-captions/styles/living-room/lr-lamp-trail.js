@@ -31,14 +31,13 @@ VFX.style({
         if (k < 1) {
           // trail
           c.save(); c.globalCompositeOperation = "screen"; c.lineCap = "round";
-          c.shadowColor = "rgba(255,140,40,0.9)"; c.shadowBlur = 24;
           const n = 24, tail = 0.4;
           for (let i = 0; i < n; i++) {
             const ta = Math.max(0, e - tail * (i + 1) / n), tb = Math.max(0, e - tail * i / n);
             if (tb <= 0) break;
             const pa = bez(lamp, tgt, cpt, ta), pb = bez(lamp, tgt, cpt, tb);
             c.strokeStyle = `rgba(255,${200 - i * 3},${120 - i * 3},${(0.9 * (1 - i / n)) * out})`;
-            c.lineWidth = 14 * (1 - i / n) + 1;
+            c.lineWidth = 16 * (1 - i / n) + 1.5;
             c.beginPath(); c.moveTo(pa[0], pa[1]); c.lineTo(pb[0], pb[1]); c.stroke();
           }
           c.restore();

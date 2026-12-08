@@ -10,12 +10,17 @@ VFX.style({
     const k = U.inOut(U.inv(0, 0.6, S.lt)) * (1 - U.inOut(S.outP));
     // a wipe of silver from left to right
     const B = U.layer("lr-mono");
-    B.c.filter = "grayscale(1) contrast(1.2) brightness(0.82)"; B.c.drawImage(S.footage, 0, 0); B.c.filter = "none";
+    B.c.drawImage(S.footage, 0, 0);
+    B.c.globalCompositeOperation = "saturation"; B.c.fillStyle = "#808080"; B.c.fillRect(0, 0, 1080, 1920);
+    B.c.globalCompositeOperation = "soft-light"; B.c.fillStyle = "rgba(40,40,40,0.55)"; B.c.fillRect(0, 0, 1080, 1920);
+    B.c.globalCompositeOperation = "source-over";
     LR.grain(B.c, S, 0.22);
-    B.c.globalCompositeOperation = "destination-in";
-    const g = B.c.createLinearGradient(-300 + k * 1700, 0, k * 1700, 0);
-    g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
-    B.c.fillStyle = g; B.c.fillRect(0, 0, 1080, 1920);
+    if (k < 1) {
+      B.c.globalCompositeOperation = "destination-in";
+      const g = B.c.createLinearGradient(-300 + k * 1700, 0, k * 1700, 0);
+      g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      B.c.fillStyle = g; B.c.fillRect(0, 0, 1080, 1920);
+    }
     c.drawImage(B.cv, 0, 0);
     LR.vignette(c, 0.45 * k, 0.4);
     S.person(c);

@@ -12,12 +12,12 @@ VFX.style({
     const foc = U.inOut(U.inv(0.0, 0.5, S.lt)) * (1 - U.inOut(S.outP));
     // defocused foreground (feathered from y 820 down)
     if (foc > 0.01) {
-      const B = U.layer("lr-rack");
-      B.c.filter = `blur(${(14 * foc).toFixed(1)}px)`; B.c.drawImage(S.footage, 0, 0); B.c.filter = "none";
+      const B = U.layer("lr-rack", 540, 960);
+      B.c.filter = `blur(${(7 * foc).toFixed(1)}px)`; B.c.drawImage(S.footage, 0, 0, 540, 960); B.c.filter = "none";
       B.c.globalCompositeOperation = "destination-in";
-      const g = B.c.createLinearGradient(0, 760, 0, 1060); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
-      B.c.fillStyle = g; B.c.fillRect(0, 0, 1080, 1920);
-      c.drawImage(B.cv, 0, 0);
+      const g = B.c.createLinearGradient(0, 380, 0, 530); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
+      B.c.fillStyle = g; B.c.fillRect(0, 0, 540, 960);
+      c.drawImage(B.cv, 0, 0, 1080, 1920);
       c.fillStyle = `rgba(16,10,6,${0.32 * foc})`; c.fillRect(0, 1000, 1080, 920);
       // bokeh discs
       c.save(); c.globalCompositeOperation = "screen";

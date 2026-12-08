@@ -25,7 +25,8 @@ VFX.style({
     c.fillStyle = CS.orange; c.fillRect(x, y, 10, h);
     CS.meta(c, "GALLERY  " + String.fromCharCode(65 + S.index % 5) + (S.index + 1), x + 40, y + 54, { size: 17, col: "#ffffff", a: 0.7, sp: 3 });
     // text
-    const size = 64, font = q => U.font(size, "Inter", q.emph ? 700 : 600);
+    c.font = U.font(64, "Inter", 700); const longest = Math.max(...pg.words.map(q => c.measureText(q.w).width));
+    const size = Math.max(36, Math.min(64, 64 * (w - 70) / longest)), font = q => U.font(size, "Inter", q.emph ? 700 : 600);
     c.font = font({});
     const lines = U.lines(c, pg.words, w - 70, size * 0.26, font);
     const shown = lines.slice(0, 2);

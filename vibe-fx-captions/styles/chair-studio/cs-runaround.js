@@ -12,7 +12,8 @@ VFX.style({
     c.textBaseline = "alphabetic";
     lines.forEach((ln, li) => {
       const last = li === lines.length - 1, n = ln.words.length;
-      const extra = (!last && n > 1) ? (ln.avail - ln.width) / (n - 1) : 0;
+      let extra = (!last && n > 1) ? (ln.avail - ln.width) / (n - 1) : 0;
+      if (extra > size * 0.55) extra = 0;   // avoid rivers: leave short lines ragged
       ln.words.forEach((w, k) => {
         const e = U.outCubic(U.inv(w.t0 - 0.08, w.t0 + 0.28, S.lt)); if (e <= 0) return;
         c.globalAlpha = ex * e; c.font = font(w); c.fillStyle = w.emph ? CS.walnut : CS.ink;

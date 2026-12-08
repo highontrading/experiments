@@ -36,12 +36,13 @@ VFX.style({
     // his shadow: matte offset away from the lamp (lamp is lower-left -> shadow up-right), blurred, cut from the light
     const m = S.matte;
     if (m) {
-      P.c.globalCompositeOperation = "destination-out"; P.c.filter = "blur(16px)"; P.c.globalAlpha = 0.85;
-      P.c.drawImage(m, 90, -150, 1080 * 1.06, 1920 * 1.06);
-      P.c.filter = "none"; P.c.globalAlpha = 1; P.c.globalCompositeOperation = "source-over";
+      const Q = U.layer("lr-shad2", 540, 960); Q.c.filter = "blur(8px)"; Q.c.drawImage(m, 45, -75, 540 * 1.06, 960 * 1.06); Q.c.filter = "none";
+      P.c.globalCompositeOperation = "destination-out"; P.c.globalAlpha = 0.85;
+      P.c.drawImage(Q.cv, 0, 0, 1080, 1920);
+      P.c.globalAlpha = 1; P.c.globalCompositeOperation = "source-over";
     }
     // the cast shadow itself darkens the wall
-    if (m) { const D = U.layer("lr-shad", 540, 960); D.c.filter = "blur(10px)"; D.c.drawImage(m, 45, -75, 540 * 1.06, 960 * 1.06); D.c.filter = "none"; D.c.globalCompositeOperation = "source-in"; D.c.fillStyle = "rgba(8,4,2,1)"; D.c.fillRect(0, 0, 540, 960);
+    if (m) { const D = U.layer("lr-shad", 540, 960); D.c.filter = "blur(5px)"; D.c.drawImage(m, 45, -75, 540 * 1.06, 960 * 1.06); D.c.filter = "none"; D.c.globalCompositeOperation = "source-in"; D.c.fillStyle = "rgba(8,4,2,1)"; D.c.fillRect(0, 0, 540, 960);
       c.save(); c.globalAlpha = 0.38 * dim; c.drawImage(D.cv, 0, 0, 1080, 1920); c.restore(); }
     c.save(); c.globalCompositeOperation = "screen"; c.drawImage(P.cv, 0, 0); c.restore();
     c.letterSpacing = "0px";

@@ -19,7 +19,7 @@ VFX.style({
       c.letterSpacing = "0px";
       const k = U.outExpo(U.inv(w.t0 - 0.1, w.t0 + 0.3, S.lt));
       const n = chars.length; let x = w.x;
-      const spread = (1 - k) * 2.6;
+      const spread = (1 - k) * 1.5;
       chars.forEach((ch, j) => {
         const cx0 = x + widths[j] / 2; x += widths[j];
         const cx = w.cx + (cx0 - w.cx) * (1 + spread) + (j - (n - 1) / 2) * spread * 30;

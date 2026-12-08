@@ -45,7 +45,9 @@
     }
     return pages.map((ws, i) => ({ i, words: ws, t0: ws[0].t0, t1: ws[ws.length - 1].t1 }));
   };
-  VI.page = (S, opt) => { const pages = VI.pages(S.words, opt); return { pages, pg: U.pageAt(pages, S.lt) }; };
+  // page on screen: the old page holds until 0.02 s before the next page's first word, so there is never a blank frame
+  VI.pageAt = (pages, lt) => { let p = pages[0]; for (const q of pages) if (lt >= q.t0 - 0.02) p = q; return p; };
+  VI.page = (S, opt) => { const pages = VI.pages(S.words, opt); return { pages, pg: VI.pageAt(pages, S.lt) }; };
 
   // Lay out words centred around (cx, cy). fontFn(size) -> font string.
   // Shrinks until <= maxLines and every word fits. Returns { size, lh, lines:[{y, x0, width, words:[{..., x, width, cx}]}], top, bottom }

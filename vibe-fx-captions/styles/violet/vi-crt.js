@@ -7,7 +7,7 @@ VFX.style({
   needs: [],
   render(c, S) {
     const out = 1 - S.outP;
-    const X0 = 90, Y0 = 1040, Wd = 900, Ht = 400;
+    const X0 = 100, Y0 = 1040, Wd = 880, Ht = 400;
     const on = U.inv(0.0, 0.3, S.lt);
     const sy = on < 0.5 ? 0.01 + U.inCubic(on * 2) * 0.05 : 0.06 + U.outBack((on - 0.5) * 2, 1.4) * 0.94;
     const sx = on < 0.5 ? U.outCubic(on * 2) : 1;

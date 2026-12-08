@@ -161,7 +161,7 @@
       if (cur.length && (len + add > chars || cur.length >= max || (len + add / 2 > target && pages.length < n - 1))) flush();
       cur.push(w); len += add;
       const left = words.length - 1 - i;
-      if (punct && left >= 2 && cur.length >= 2 && (/[.!?:;]$/.test(w.w) || (/,$/.test(w.w) && len > target * 0.55))) flush();
+      if (punct && left >= 2 && cur.length >= 2 && (/[.!?:;]$/.test(w.w) || (/,$/.test(w.w) && len > target * 0.75))) flush();
     });
     flush();
     // never leave a lonely last word if it fits on the previous page

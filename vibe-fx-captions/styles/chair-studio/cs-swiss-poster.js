@@ -18,9 +18,11 @@ VFX.style({
     cols.forEach((x, i) => CS.meta(c, meta[i], x, r1 + 30, { size: 16, a: 0.8 * U.smooth(0.1 + i * 0.08, 0.4 + i * 0.08, S.lt) * ex, sp: 2.5 }));
     c.globalAlpha = a * 0.6; c.fillRect(L, r1 + 48, R - L, 1);
     // big lowercase, current page
-    const size = 112, x0 = L - 4, lh = size * 0.94;
+    const x0 = L - 4;
     c.letterSpacing = "-5px";
-    const font = w => U.font(size, "Inter", w.emph ? 800 : 700);
+    const fAt = (w, s) => U.font(s, "Inter", w.emph ? 800 : 700);
+    const size = 112 * CS.fitScale(c, S, pg.words.map(w => ({ ...w, w: w.w.toLowerCase() })), { x0, y0: r1 + 48 + 96, size: 112, lh: 105, gap: 40, fontAt: fAt }), lh = size * 0.94;
+    const font = w => fAt(w, size);
     const lines = CS.flow(c, S, pg.words.map(w => ({ ...w, w: w.w.toLowerCase() })), { x0, y0: r1 + 48 + size * 0.86, lh, maxW: 900, size, gap: 40, font, space: size * 0.22 });
     c.textBaseline = "alphabetic";
     let lastY = r1 + 60;

@@ -25,8 +25,9 @@ VFX.style({
     const size0 = 64;
     const font = (w, s) => U.font(s, "Instrument Sans", w.emph ? 700 : 500);
     c.font = font({}, size0);
-    let size = size0, lines = U.lines(c, pg.words, maxW, size * 0.26, w => font(w, size));
-    if (lines.length > 3) { size = 50; lines = U.lines(c, pg.words, maxW, size * 0.26, w => font(w, size)); }
+    c.font = font({ emph: true }, size0); const longest = Math.max(...pg.words.map(q => c.measureText(q.w).width));
+    let size = Math.max(34, Math.min(size0, size0 * maxW / longest)), lines = U.lines(c, pg.words, maxW, size * 0.26, w => font(w, size));
+    if (lines.length > 3) { size = Math.min(size, 50); lines = U.lines(c, pg.words, maxW, size * 0.26, w => font(w, size)); }
     c.textBaseline = "alphabetic";
     lines.forEach((ln, li) => ln.words.forEach(w => {
       const e = U.outQuint(U.inv(w.t0 - 0.08, w.t0 + 0.3, S.lt)); if (e <= 0) return;

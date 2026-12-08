@@ -11,9 +11,11 @@ VFX.style({
     const k0 = U.outBack(U.inv(0, 0.4, lt), 1.4);
     // sticker outline of the person
     if (S.matte) {
-      c.save(); c.globalAlpha = out;
-      c.filter = "blur(18px)"; c.globalAlpha = out * 0.35 * U.clamp(k0);
-      c.translate(14, 22); BP.personOutline(c, S, 22, "#4a1026"); c.restore();
+      // lifted shadow: blur the quarter-res outline in a small layer, then upscale
+      const ol = BP.outlineLayer(S, 22, "#4a1026", "bp_outline_sh");
+      const Sh = U.layer("bp_stk_shadow", 270, 480);
+      Sh.c.filter = "blur(4px)"; Sh.c.drawImage(ol, 0, 0); Sh.c.filter = "none";
+      c.save(); c.globalAlpha = out * 0.35 * U.clamp(k0); c.drawImage(Sh.cv, 14, 22, 1080, 1920); c.restore();
       BP.personOutline(c, S, 20 * U.clamp(k0, 0, 1.2), "#fff", out);
       S.person(c);
     }

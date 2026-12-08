@@ -7,7 +7,8 @@ VFX.style({
   needs: [],
   render(c, S) {
     const pg = CS.page(S, 5, 24); if (!pg) return;
-    const ex = CS.exit(S), size = 80, x0 = 86, lh = size * 1.18;
+    const x0 = 86;
+    const ex = CS.exit(S), size = 80 * CS.fitScale(c, S, pg.words, { x0, y0: 590, size: 80, lh: 94, gap: 50, fontAt: (w, s) => U.font(s * 1.22, "Instrument Serif", 400, "italic") }), lh = size * 1.18;
     const fG = U.font(size, "Familjen Grotesk", 500), fS = U.font(size * 1.22, "Instrument Serif", 400, "italic");
     const slot = w => { c.font = fG; const a = c.measureText(w.w).width; c.font = fS; const b = c.measureText(w.w).width; return Math.max(a, b); };
     // layout with slot widths

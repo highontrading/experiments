@@ -155,5 +155,14 @@
     T.c.drawImage(E.cv, 0, 0); T.c.restore();
   };
 
+  // scale (0.5..1) so the longest word, set with fontAt(w, size), fits beside the person in the band y0-size .. y0+lines*lh
+  CS.fitScale = (c, S, words, { x0, y0, size, lh, lines = 3, gap = 46, maxW = 900, fontAt, edge }) => {
+    edge = edge || CS.edge(S);
+    let avail = maxW;
+    for (let y = y0; y <= y0 + lh * (lines - 1); y += lh) avail = Math.min(avail, edge(y - size * 0.8, y + size * 0.25) - gap - x0);
+    let longest = 0; words.forEach(w => { c.font = fontAt(w, size); longest = Math.max(longest, c.measureText(w.w).width); });
+    return U.clamp(avail / Math.max(1, longest), 0.5, 1);
+  };
+
   window.CS = CS;
 })();

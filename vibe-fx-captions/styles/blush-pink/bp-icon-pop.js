@@ -1,9 +1,9 @@
-// Icon Pop: a soft serif caption where the key word (or each phrase's last word) springs a
+// Emoji Pop: a soft serif caption where the key word (or each phrase's longest word) springs a
 // matching emoji sticker that pops out and lands tucked on the word's corner.
 VFX.style({
   id: "bp-icon-pop", name: "Emoji Pop", bg: "blush-pink", family: "emphasis",
   fonts: ["DM Serif Display"],
-  desc: "A refined berry serif caption where each key word launches a matching emoji that pops out with a twirl and lands tucked on the word's corner.",
+  desc: "A refined berry serif caption where each phrase's key word launches a matching emoji that pops out with a twirl and lands tucked on the word's corner.",
   use: "Lifestyle and beauty chat where a little emoji wink adds personality.",
   needs: [],
   render(c, S) {
@@ -20,20 +20,20 @@ VFX.style({
     const pickFor = w => { for (const [re, e] of MAP) if (re.test(w.w)) return e; return cyc[(w.i + S.seed) % cyc.length]; };
     const pgw = L.pg.words;
     const keys = pgw.filter(w => w.emph);
-    if (!keys.length) keys.push(pgw[pgw.length - 1]);
+    if (!keys.length) keys.push(pgw.reduce((a, b) => (b.w.replace(/\W/g, '').length > a.w.replace(/\W/g, '').length ? b : a)));
     const act = U.activeIdx(S.words, lt);
     c.font = F(size); c.textBaseline = "alphabetic";
     for (const w of L.items) {
       const a = U.outCubic(U.inv(w.t0 - 0.05, w.t0 + 0.15, lt)); if (a <= 0) continue;
       c.save(); c.globalAlpha = out * a;
       c.shadowColor = "rgba(255,244,247,0.9)"; c.shadowBlur = 16;
-      c.fillStyle = (w.emph || w.i === act) && keys.some(k => k.i === w.i) ? C.rasp : C.berry;
+      c.fillStyle = keys.some(k => k.i === w.i) ? C.rasp : C.berry;
       c.fillText(w.w, w.x, w.y + (1 - a) * 18);
       c.restore();
     }
     for (const k of keys) {
       const it = L.items.find(x => x.i === k.i); if (!it) continue;
-      const dt = lt - k.t0 - 0.08; if (dt <= 0) continue;
+      const dt = lt - k.t0 + 0.02; if (dt <= 0) continue;
       const s = U.spring(dt, 15, 0.38);
       const fly = U.outCubic(dt / 0.45);
       const tx = it.x + it.width + 6, ty = it.y - size * 0.8;

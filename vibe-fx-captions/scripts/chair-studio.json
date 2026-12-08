@@ -1,0 +1,189 @@
+{
+  "bg": "chair-studio",
+  "reels": [
+    {
+      "id": "chair-studio-a",
+      "theme": "quiet minimal captions that feel expensive",
+      "segments": [
+        {
+          "style": "cs-behind-figure",
+          "text": "Loud captions look cheap. *Quiet* ones look expensive."
+        },
+        {
+          "style": "cs-fade-up",
+          "text": "Quiet fade up. Each word rises in right as you say it."
+        },
+        {
+          "style": "cs-rack-focus",
+          "text": "Rack focus blurs the room so your *words* take over."
+        },
+        {
+          "style": "cs-ma-minimal",
+          "text": "Ma minimal. One red dot and a lot of empty *space*."
+        },
+        {
+          "style": "cs-tracking-in",
+          "text": "Tracking in. Wide letters glide together like a *logo*."
+        },
+        {
+          "style": "cs-weight-shift",
+          "text": "Weight shift. The word you say turns *bold*, then relaxes."
+        },
+        {
+          "style": "cs-hero-word",
+          "text": "Hero word. One giant thin word owns the whole *frame*."
+        },
+        {
+          "style": "cs-deboss",
+          "text": "Debossed wall. Your words pressed right into the *paper*."
+        },
+        {
+          "style": "cs-amp-tracking",
+          "text": "Breathing tracking. The letters open up when you get *louder*."
+        },
+        {
+          "style": "cs-eye-line",
+          "text": "Eye line. The caption sits level with your *gaze*."
+        }
+      ]
+    },
+    {
+      "id": "chair-studio-b",
+      "theme": "captions that look drawn by an architect",
+      "segments": [
+        {
+          "style": "cs-blueprint",
+          "text": "Your captions need a *blueprint*, not another font."
+        },
+        {
+          "style": "cs-dimension",
+          "text": "Dimension lines measure the space right up to *you*."
+        },
+        {
+          "style": "cs-measure-tape",
+          "text": "Measure tape. Every word lands under the orange *needle*."
+        },
+        {
+          "style": "cs-spec-sheet",
+          "text": "Spec sheet. Made for gear lists and product *breakdowns*."
+        },
+        {
+          "style": "cs-callout",
+          "text": "Callout leaders point straight at the *details* you mention."
+        },
+        {
+          "style": "cs-crop-marks",
+          "text": "Crop marks frame the exact word you are *saying*."
+        },
+        {
+          "style": "cs-selection-box",
+          "text": "Selection box. It looks like you designed this *live*."
+        },
+        {
+          "style": "cs-grid-snap",
+          "text": "Grid snap. Every word clicks into its own *column*."
+        },
+        {
+          "style": "cs-scale-wave",
+          "text": "Scale waveform turns your voice into a drafting *ruler*."
+        },
+        {
+          "style": "cs-folding-rule",
+          "text": "Folding rule. One word per leaf, unfolding as you *talk*."
+        }
+      ]
+    },
+    {
+      "id": "chair-studio-c",
+      "theme": "making words feel like real objects in the room",
+      "segments": [
+        {
+          "style": "cs-walnut-inlay",
+          "text": "What if your captions were cut from *real* walnut?"
+        },
+        {
+          "style": "cs-acrylic",
+          "text": "Acrylic sign. Clear panel, steel pins, real *shadows*."
+        },
+        {
+          "style": "cs-frosted-slab",
+          "text": "Frosted glass keeps your words readable over *anything*."
+        },
+        {
+          "style": "cs-placard",
+          "text": "Gallery placard. Describe your work like a *museum* would."
+        },
+        {
+          "style": "cs-wayfinding",
+          "text": "Wayfinding sign. Point your viewers exactly where to *look*."
+        },
+        {
+          "style": "cs-swatch",
+          "text": "Swatch cards. Made for colour, interiors and *branding*."
+        },
+        {
+          "style": "cs-cast-shadow",
+          "text": "Cast shadow makes the words feel like part of the *room*."
+        },
+        {
+          "style": "cs-orbit-ring",
+          "text": "Orbit ring. Your name circling your head like a *badge*."
+        },
+        {
+          "style": "cs-cobalt-block",
+          "text": "Cobalt block. One bold square of colour, nothing *else*."
+        },
+        {
+          "style": "cs-outline-fill",
+          "text": "Outline fill. Hollow letters that slowly flood *solid*."
+        }
+      ]
+    },
+    {
+      "id": "chair-studio-d",
+      "theme": "Swiss grid design rules for captions",
+      "segments": [
+        {
+          "style": "cs-difference",
+          "text": "Swiss designers would *hate* your captions. Fix that."
+        },
+        {
+          "style": "cs-justified-stack",
+          "text": "Justified stack. Every line fills the exact same *width*."
+        },
+        {
+          "style": "cs-swiss-poster",
+          "text": "Swiss poster. Hairline rules, tiny meta, bold *lowercase*."
+        },
+        {
+          "style": "cs-vertical-column",
+          "text": "Vertical column. Read it like a spine on a *bookshelf*."
+        },
+        {
+          "style": "cs-runaround",
+          "text": "Runaround. The paragraph hugs your outline like a *magazine*."
+        },
+        {
+          "style": "cs-stair-steps",
+          "text": "Stair steps. Each new word drops one tread *lower*."
+        },
+        {
+          "style": "cs-axis-split",
+          "text": "Axis split. Words alternate left and right of one *line*."
+        },
+        {
+          "style": "cs-rule-rise",
+          "text": "Rule rise. Every line slides up out of a thin *rule*."
+        },
+        {
+          "style": "cs-signal-rule",
+          "text": "Signal rule. One orange bar follows your *voice* around."
+        },
+        {
+          "style": "cs-serif-swap",
+          "text": "Serif swap. One warm italic word inside a clean *line*."
+        }
+      ]
+    }
+  ]
+}

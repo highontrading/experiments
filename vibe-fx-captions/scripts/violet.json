@@ -1,0 +1,189 @@
+{
+  "bg": "violet",
+  "reels": [
+    {
+      "id": "violet-a",
+      "theme": "premium materials that make captions look like a product launch",
+      "segments": [
+        {
+          "style": "vi-chrome",
+          "text": "Your captions look cheap. Let's make them look *expensive*."
+        },
+        {
+          "style": "vi-keynote",
+          "text": "Keynote gradient. Every word blurs softly into *focus*."
+        },
+        {
+          "style": "vi-glass-type",
+          "text": "Glass type bends the scene right through the *letters*."
+        },
+        {
+          "style": "vi-holo-foil",
+          "text": "Holo foil shimmers like a limited edition *drop*."
+        },
+        {
+          "style": "vi-gradient-mesh",
+          "text": "Gradient mesh. Living colour flowing inside each *word*."
+        },
+        {
+          "style": "vi-reflect-floor",
+          "text": "Mirror stage stands your words on a glossy *showroom* floor."
+        },
+        {
+          "style": "vi-extrude",
+          "text": "Deep extrude gives a single bold line real *weight*."
+        },
+        {
+          "style": "vi-light-trail",
+          "text": "Light trails make every word arrive at full *speed*."
+        },
+        {
+          "style": "vi-track-collapse",
+          "text": "Track collapse. The letters fly wide, then snap *tight*."
+        },
+        {
+          "style": "vi-word-cube",
+          "text": "The word cube rolls a fresh face onto every *beat*."
+        }
+      ]
+    },
+    {
+      "id": "violet-b",
+      "theme": "neon, arcade and retro display captions",
+      "segments": [
+        {
+          "style": "vi-synthwave",
+          "text": "This caption turns any boring reel into an *eighties* movie."
+        },
+        {
+          "style": "vi-neon-tube",
+          "text": "Neon tubes flicker on the second you *say* them."
+        },
+        {
+          "style": "vi-marquee",
+          "text": "Neon marquee. Your key word gets its own glowing *sign*."
+        },
+        {
+          "style": "vi-led-matrix",
+          "text": "An LED board that lights your words up dot by *dot*."
+        },
+        {
+          "style": "vi-crt",
+          "text": "CRT phosphor glows just like your very first *computer*."
+        },
+        {
+          "style": "vi-flip-board",
+          "text": "The flip board clatters every letter into *place*."
+        },
+        {
+          "style": "vi-pixel-build",
+          "text": "Pixel build stacks each word from eight bit *blocks*."
+        },
+        {
+          "style": "vi-slot-reel",
+          "text": "Slot reel spins until your word hits the *jackpot*."
+        },
+        {
+          "style": "vi-electric",
+          "text": "Electric arc charges whatever word you are *saying*."
+        },
+        {
+          "style": "vi-equalizer",
+          "text": "And this spectrum dances to your actual *voice*."
+        }
+      ]
+    },
+    {
+      "id": "violet-c",
+      "theme": "captions that react to the person on camera",
+      "segments": [
+        {
+          "style": "vi-behind-giant",
+          "text": "What if your captions could actually move *around* you?"
+        },
+        {
+          "style": "vi-orbit",
+          "text": "Orbit ring. Your words circle you and pass *behind*."
+        },
+        {
+          "style": "vi-ar-hand",
+          "text": "The AR hand tag sticks your caption to your *gesture*."
+        },
+        {
+          "style": "vi-face-lock",
+          "text": "Face lock tracks your head like a *sci-fi* body scan."
+        },
+        {
+          "style": "vi-emerge",
+          "text": "Here every word slides out from *behind* your back."
+        },
+        {
+          "style": "vi-aura-voice",
+          "text": "Voice aura makes you glow every single time you *speak*."
+        },
+        {
+          "style": "vi-difference",
+          "text": "Difference blend flips the colours under every *letter*."
+        },
+        {
+          "style": "vi-negative-scan",
+          "text": "Negative scan flips the footage into a glowing *negative*."
+        },
+        {
+          "style": "vi-tunnel",
+          "text": "The word tunnel fires each word straight at the *lens*."
+        },
+        {
+          "style": "vi-cylinder",
+          "text": "Cylinder wrap spins your whole sentence on a glass *drum*."
+        }
+      ]
+    },
+    {
+      "id": "violet-d",
+      "theme": "glitch, code and data captions for tech and AI creators",
+      "segments": [
+        {
+          "style": "vi-rgb-glitch",
+          "text": "Your AI explainer needs captions that hit like *this*."
+        },
+        {
+          "style": "vi-terminal",
+          "text": "Terminal type runs every line like a live *command*."
+        },
+        {
+          "style": "vi-scramble",
+          "text": "Scramble decode cracks each word the moment you *speak*."
+        },
+        {
+          "style": "vi-ascii",
+          "text": "ASCII render builds every word out of pure *code*."
+        },
+        {
+          "style": "vi-laser-scan",
+          "text": "A laser etches the letters in time with your *voice*."
+        },
+        {
+          "style": "vi-hex-reveal",
+          "text": "Hex reveal opens each word through a glowing *honeycomb*."
+        },
+        {
+          "style": "vi-particle",
+          "text": "Particle form pulls every single word out of thin *air*."
+        },
+        {
+          "style": "vi-liquid-metal",
+          "text": "Liquid metal drips in and sets like molten *mercury*."
+        },
+        {
+          "style": "vi-weight-wave",
+          "text": "Weight wave ripples right through a variable *font*."
+        },
+        {
+          "style": "vi-word-wheel",
+          "text": "And the word wheel keeps your viewers locked on the *beat*."
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ VFX.style({
   render(c, S) {
     const { pg } = VI.page(S, { max: 4, chars: 18 });
     if (!pg) return;
-    const pitch = 13, cols = 70, fsz = 8;
+    const pitch = 13, cols = 68, fsz = 8;
     const sm = U.layer("vi-led-s", cols, 40);
     const sc = sm.c; sc.font = U.font(fsz, "Silkscreen", 400); sc.textBaseline = "top";
     const ws = pg.words.map(w => ({ ...w, w: w.w.toUpperCase() }));
