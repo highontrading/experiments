@@ -92,25 +92,29 @@ centres = [(250, 200, 70), (255, 230, 120), (160, 60, 40), (255, 245, 200)]
 
 
 def flower(sz, petal, edge, centre, k, rot, rr):
-    S = sz * 4
-    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    for i in range(k):
-        a = rot + i * 2 * np.pi / k
-        cx = S / 2 + np.cos(a) * S * 0.2; cy = S / 2 + np.sin(a) * S * 0.2
-        r1 = S * 0.22 * rr.uniform(0.9, 1.1)
-        d.ellipse([cx - r1, cy - r1, cx + r1, cy + r1], fill=edge + (255,))
-        r2 = r1 * 0.82
-        d.ellipse([cx - r2 - 2, cy - r2 - 2, cx + r2 - 2, cy + r2 - 2], fill=petal + (255,))
-    im = im.filter(ImageFilter.GaussianBlur(S * 0.012))
-    d = ImageDraw.Draw(im)
-    rc = S * 0.08
-    d.ellipse([S / 2 - rc, S / 2 - rc, S / 2 + rc, S / 2 + rc], fill=centre + (255,))
-    for j in range(10):
-        a = j * 0.63
-        x = S / 2 + np.cos(a) * rc * 1.3; y = S / 2 + np.sin(a) * rc * 1.3
-        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(140, 70, 30, 255))
-    return im.resize((sz, sz), Image.LANCZOS)
+    """analytic five-petal blossom: notched petals, shaded from a deep centre to a pale rim"""
+    S = sz * 2
+    yy, xx = np.mgrid[0:S, 0:S].astype(float)
+    dx = xx - S / 2; dy = yy - S / 2
+    r = np.sqrt(dx * dx + dy * dy) / (S / 2)
+    th = np.arctan2(dy, dx) - rot
+    ph = np.mod(th * k / (2 * np.pi), 1.0)          # 0..1 across one petal
+    q = np.abs(ph - 0.5) * 2                          # 0 centre of petal .. 1 seam
+    R = 0.80 * np.sqrt(np.clip(1 - q ** 2.2, 0, 1)) * (1 - 0.13 * np.exp(-(q / 0.12) ** 2)) + 0.16
+    a = np.clip((R - r) * S * 0.25, 0, 1)
+    t = np.clip(r / np.maximum(R, 1e-3), 0, 1)
+    pe = np.array(petal, float); ed = np.array(edge, float)
+    col = ed[None, None, :] * (1 - t[..., None] ** 0.6) + pe[None, None, :] * (t[..., None] ** 0.6)
+    shade = 1 - 0.28 * np.exp(-((q - 1) / 0.18) ** 2) * (t < 0.98) - 0.06 * np.sin(ph * np.pi * 6) * t
+    shade += 0.08 * np.clip(-dx - dy, -S, S) / S
+    col *= shade[..., None]
+    cm = np.clip((0.2 - r) * S * 0.3, 0, 1)
+    cc = np.array(centre, float)
+    dots = (np.sin(th * 23) > 0.6) * (np.abs(r - 0.16) < 0.04)
+    col = col * (1 - cm[..., None]) + cc[None, None, :] * cm[..., None]
+    col[dots] = col[dots] * 0.55
+    rgba = np.dstack([np.clip(col, 0, 255), a * 255]).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA").resize((sz, sz), Image.LANCZOS)
 
 
 for layer in range(3):
