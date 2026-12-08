@@ -1,0 +1,90 @@
+/* VIBE FX: "dark luxury" design system. Every effect uses these tokens so the library reads as one product. */
+@font-face { font-family: "Serif"; src: url(../assets/fonts/InstrumentSerif-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Serif"; src: url(../assets/fonts/InstrumentSerif-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/Fraunces.woff2); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/Fraunces-Italic.woff2); font-weight: 400; font-style: italic; }
+@font-face { font-family: "DMSerif"; src: url(../assets/fonts/DMSerifDisplay-Regular.ttf); font-style: normal; }
+@font-face { font-family: "DMSerif"; src: url(../assets/fonts/DMSerifDisplay-Italic.ttf); font-style: italic; }
+@font-face { font-family: "Mono"; src: url(../assets/fonts/IBMPlexMono-Medium.ttf); font-weight: 500; }
+@font-face { font-family: "Mono"; src: url(../assets/fonts/IBMPlexMono-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "SpaceMono"; src: url(../assets/fonts/SpaceMono-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "SpaceMono"; src: url(../assets/fonts/SpaceMono-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Hand"; src: url(../assets/fonts/Caveat-600.ttf); }
+@font-face { font-family: "Condensed"; src: url(../assets/fonts/Anton-Regular.ttf); }
+
+:root {
+  /* VIBE FX · PURPLE ("Velvet Hour"): designed for the indigo/violet paper backdrop.
+     Night-violet inks, pearl light and ONE warm accent (saffron, the complement of violet). */
+  --ink: #0D0A1C;          /* deepest aubergine-black */
+  --coal: #161130;         /* raised surfaces (plum) */
+  --graphite: #221B45;     /* secondary surface */
+  --ivory: #F5F1FA;        /* pearl: primary text / light (a hair cooler than ivory, sits on violet) */
+  --bone: #DCD3F0;         /* secondary light */
+  --lilac: #B9A8F2;        /* tinted secondary (charts, hairline glows) */
+  --violet: #6E5BD6;       /* mid violet, a brighter cousin of the backdrop */
+  --muted: rgba(245, 241, 250, .58);
+  --faint: rgba(245, 241, 250, .30);
+  --hair: rgba(245, 241, 250, .18);   /* hairline borders */
+  --ember: #FFB547;        /* THE accent here is SAFFRON (kept under the --ember name so shared classes work). One hit per effect. */
+  --saffron: #FFB547;
+  --ember-soft: rgba(255, 181, 71, .20);
+  --gold: #E9CB8F;         /* champagne metallic, rare */
+  --champagne: linear-gradient(135deg, #FFF1CF 0%, #E9CB8F 38%, #B98A45 70%, #F6DFA8 100%);
+  /* type */
+  --serif: "Serif", "Fraunces", Georgia, serif;          /* display headlines, italic for emphasis */
+  --sans: "Inter Display", "Inter", system-ui, sans-serif; /* UI, captions */
+  --mono: "Mono", "SpaceMono", monospace;                /* labels, numbers, meta */
+  /* surfaces */
+  --glass: rgba(22, 16, 52, .52);
+  --glass-hi: rgba(255, 255, 255, .08);
+  --shadow: 0 30px 80px rgba(8, 4, 28, .55), 0 8px 24px rgba(8, 4, 28, .35);
+  --shadow-sm: 0 12px 30px rgba(8, 4, 28, .45);
+  --r: 28px;               /* card radius */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: var(--sans); color: var(--ivory); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+#frame { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+.saffron { color: var(--saffron); }
+.lilac { color: var(--lilac); }
+#world { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 0 0; will-change: transform; }
+#world > *, #frame > .L { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#bgL img, #vid img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.person { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background-size: 100% 100%; background-repeat: no-repeat; }
+.fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: none; }
+.abs { position: absolute; }
+canvas { position: absolute; left: 0; top: 0; }
+
+/* grade: vignette + grain (grain drawn on #grain each frame) */
+#grade { pointer-events: none; background: radial-gradient(120% 85% at 50% 42%, transparent 55%, rgba(9, 5, 30, .5) 100%); }
+#grain { mix-blend-mode: overlay; opacity: .22; }
+
+/* ---------------------------------------------------------------- reusable surfaces */
+.glass { background: var(--glass); border: 1px solid var(--hair); border-radius: var(--r);
+  backdrop-filter: blur(22px) saturate(1.25); -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi); }
+.card { background: linear-gradient(180deg, #1D1640, #120E28); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: var(--shadow); }
+.paper { background: var(--ivory); color: var(--ink); border-radius: 6px; box-shadow: var(--shadow); }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--hair); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.label { font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.ember { color: var(--ember); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 18px var(--ember); display: inline-block; }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+.serif i, .serif em { font-style: italic; }
+
+/* ---------------------------------------------------------------- reel chrome (HUD) */
+#HUD { pointer-events: none; }
+#hudBar { position: absolute; left: 72px; right: 72px; top: 132px; height: 3px; display: flex; gap: 6px; }
+#hudBar i { flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 237, 227, .16); overflow: hidden; position: relative; }
+#hudBar i b { position: absolute; inset: 0; background: var(--ivory); transform-origin: 0 50%; }
+#hudTop { position: absolute; left: 72px; right: 72px; top: 160px; display: flex; justify-content: space-between; align-items: center; }
+#hudBrand { font-family: var(--mono); font-weight: 700; font-size: 22px; letter-spacing: .28em; color: var(--ivory); display: flex; align-items: center; gap: 14px; }
+#hudCount { font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: .2em; color: var(--muted); }
+#hudCount b { color: var(--ivory); font-weight: 700; }
+#hudName { position: absolute; left: 66px; top: 196px; height: 120px; width: 950px; overflow: hidden; }
+#hudName .nm { position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: 96px; line-height: 116px; white-space: nowrap; color: var(--ivory); letter-spacing: -.015em; }
+#hudName .nm i { font-style: italic; color: var(--ivory); }
+#hudCat { position: absolute; left: 72px; top: 316px; font-family: var(--mono); font-size: 22px; letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }

@@ -1,0 +1,573 @@
+{
+ "categories": {
+  "person": "Person \u00b7 AI cut-out",
+  "camera": "Camera & video",
+  "text": "Text & titles",
+  "ui": "UI mockups",
+  "data": "Data & infographics",
+  "decor": "Decor & graphics",
+  "frame": "Frames & transitions"
+ },
+ "reels": [
+  {
+   "id": "pu_r01",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_ink-dissolve",
+     "Ink Dissolve",
+     "person"
+    ],
+    [
+     "pu_anamorphic-flare",
+     "Anamorphic Flare",
+     "decor"
+    ],
+    [
+     "pu_lower-third",
+     "Lower Third",
+     "text"
+    ],
+    [
+     "pu_grade-panel",
+     "Grade Panel",
+     "ui"
+    ],
+    [
+     "pu_candlestick",
+     "Candlestick Chart",
+     "data"
+    ],
+    [
+     "pu_tilt-up",
+     "Tilt Up",
+     "camera"
+    ],
+    [
+     "pu_aurora",
+     "Aurora",
+     "decor"
+    ],
+    [
+     "pu_swipe-right",
+     "Swipe Right",
+     "ui"
+    ],
+    [
+     "pu_arch-frame",
+     "Arch Frame",
+     "frame"
+    ],
+    [
+     "pu_duotone",
+     "Duotone Print",
+     "person"
+    ]
+   ]
+  },
+  {
+   "id": "pu_r02",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_wireframe-scan",
+     "Wireframe Scan",
+     "person"
+    ],
+    [
+     "pu_cipher-decode",
+     "Cipher Decode",
+     "text"
+    ],
+    [
+     "pu_bullet-time",
+     "Bullet Time",
+     "camera"
+    ],
+    [
+     "pu_receipt",
+     "Receipt",
+     "ui"
+    ],
+    [
+     "pu_funnel",
+     "Funnel",
+     "data"
+    ],
+    [
+     "pu_moonrise",
+     "Moonrise",
+     "decor"
+    ],
+    [
+     "pu_viewfinder-rec",
+     "Viewfinder REC",
+     "frame"
+    ],
+    [
+     "pu_levitate",
+     "Levitate",
+     "person"
+    ],
+    [
+     "pu_watch-rings",
+     "Watch Rings",
+     "ui"
+    ],
+    [
+     "pu_weight-shift",
+     "Weight Shift",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "pu_r03",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_tiny-me",
+     "Tiny Me",
+     "person"
+    ],
+    [
+     "pu_kaleidoscope",
+     "Kaleidoscope",
+     "camera"
+    ],
+    [
+     "pu_code-editor",
+     "Code Editor",
+     "ui"
+    ],
+    [
+     "pu_flight-arcs",
+     "Flight Arcs",
+     "data"
+    ],
+    [
+     "pu_laser-grid",
+     "Laser Grid",
+     "decor"
+    ],
+    [
+     "pu_pixel-reveal",
+     "Pixel Reveal",
+     "frame"
+    ],
+    [
+     "pu_floor-type",
+     "Floor Type",
+     "text"
+    ],
+    [
+     "pu_band-shift",
+     "Band Shift",
+     "person"
+    ],
+    [
+     "pu_tap-to-pay",
+     "Tap to Pay",
+     "ui"
+    ],
+    [
+     "pu_constellation",
+     "Constellation",
+     "decor"
+    ]
+   ]
+  },
+  {
+   "id": "pu_r04",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_before-after",
+     "Before After",
+     "ui"
+    ],
+    [
+     "pu_hourglass",
+     "Hourglass",
+     "data"
+    ],
+    [
+     "pu_blueprint",
+     "Blueprint",
+     "person"
+    ],
+    [
+     "pu_parallax-drift",
+     "Parallax Drift",
+     "camera"
+    ],
+    [
+     "pu_definition",
+     "Definition",
+     "text"
+    ],
+    [
+     "pu_pearl-orbs",
+     "Pearl Orbs",
+     "decor"
+    ],
+    [
+     "pu_tile-flip",
+     "Tile Flip",
+     "frame"
+    ],
+    [
+     "pu_crop-handles",
+     "Crop Handles",
+     "ui"
+    ],
+    [
+     "pu_radar-chart",
+     "Radar Chart",
+     "data"
+    ],
+    [
+     "pu_frosted-glass",
+     "Frosted Glass",
+     "person"
+    ]
+   ]
+  },
+  {
+   "id": "pu_r05",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_step-out",
+     "Step Out",
+     "person"
+    ],
+    [
+     "pu_long-exposure",
+     "Long Exposure",
+     "camera"
+    ],
+    [
+     "pu_type-wrap",
+     "Type Wrap",
+     "text"
+    ],
+    [
+     "pu_ar-try-on",
+     "AR Try-On",
+     "ui"
+    ],
+    [
+     "pu_scatter-plot",
+     "Scatter Plot",
+     "data"
+    ],
+    [
+     "pu_mirror-ball",
+     "Mirror Ball",
+     "decor"
+    ],
+    [
+     "pu_fold",
+     "Fold",
+     "frame"
+    ],
+    [
+     "pu_volume-slider",
+     "Volume Slider",
+     "ui"
+    ],
+    [
+     "pu_sundial-shadow",
+     "Sundial Shadow",
+     "person"
+    ],
+    [
+     "pu_translate",
+     "Translate",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "pu_r06",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_pop-art-quad",
+     "Pop Art Quad",
+     "person"
+    ],
+    [
+     "pu_stop-motion",
+     "Stop Motion",
+     "camera"
+    ],
+    [
+     "pu_tracking-expand",
+     "Tracking Expand",
+     "text"
+    ],
+    [
+     "pu_listening",
+     "Listening",
+     "ui"
+    ],
+    [
+     "pu_sankey",
+     "Sankey Flow",
+     "data"
+    ],
+    [
+     "pu_fireflies",
+     "Fireflies",
+     "decor"
+    ],
+    [
+     "pu_photo-booth",
+     "Photo Booth",
+     "frame"
+    ],
+    [
+     "pu_go-live",
+     "Go Live",
+     "ui"
+    ],
+    [
+     "pu_bubble-chart",
+     "Bubble Chart",
+     "data"
+    ],
+    [
+     "pu_3d-print",
+     "3D Print",
+     "person"
+    ]
+   ]
+  },
+  {
+   "id": "pu_r07",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_glass-figure",
+     "Glass Figure",
+     "person"
+    ],
+    [
+     "pu_prism",
+     "Prism",
+     "camera"
+    ],
+    [
+     "pu_word-morph",
+     "Word Morph",
+     "text"
+    ],
+    [
+     "pu_pairing-card",
+     "Pairing Card",
+     "ui"
+    ],
+    [
+     "pu_compass",
+     "Compass",
+     "data"
+    ],
+    [
+     "pu_lava-lamp",
+     "Lava Lamp",
+     "decor"
+    ],
+    [
+     "pu_cube-turn",
+     "Cube Turn",
+     "frame"
+    ],
+    [
+     "pu_battery",
+     "Battery",
+     "ui"
+    ],
+    [
+     "pu_slide-mount",
+     "Slide Mount",
+     "frame"
+    ],
+    [
+     "pu_pictogram",
+     "Pictogram",
+     "data"
+    ]
+   ]
+  },
+  {
+   "id": "pu_r08",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_turntable",
+     "Turntable",
+     "person"
+    ],
+    [
+     "pu_split-diopter",
+     "Split Diopter",
+     "camera"
+    ],
+    [
+     "pu_circle-type",
+     "Circle Type",
+     "text"
+    ],
+    [
+     "pu_screenshot",
+     "Screenshot",
+     "ui"
+    ],
+    [
+     "pu_area-chart",
+     "Area Chart",
+     "data"
+    ],
+    [
+     "pu_searchlights",
+     "Searchlights",
+     "decor"
+    ],
+    [
+     "pu_channel-flip",
+     "Channel Flip",
+     "frame"
+    ],
+    [
+     "pu_stopwatch",
+     "Stopwatch",
+     "ui"
+    ],
+    [
+     "pu_trading-card",
+     "Trading Card",
+     "frame"
+    ],
+    [
+     "pu_fill-meter",
+     "Fill Meter",
+     "data"
+    ]
+   ]
+  },
+  {
+   "id": "pu_r09",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_exposure-bracket",
+     "Exposure Bracket",
+     "camera"
+    ],
+    [
+     "pu_font-shuffle",
+     "Font Shuffle",
+     "text"
+    ],
+    [
+     "pu_order-tracker",
+     "Order Tracker",
+     "ui"
+    ],
+    [
+     "pu_treemap",
+     "Treemap",
+     "data"
+    ],
+    [
+     "pu_soap-bubbles",
+     "Soap Bubbles",
+     "decor"
+    ],
+    [
+     "pu_triverse-grid",
+     "Triverse Grid",
+     "frame"
+    ],
+    [
+     "pu_island-alert",
+     "Island Alert",
+     "ui"
+    ],
+    [
+     "pu_passport",
+     "Passport",
+     "frame"
+    ],
+    [
+     "pu_spirograph",
+     "Spirograph",
+     "decor"
+    ],
+    [
+     "pu_focal-length",
+     "Focal Length",
+     "camera"
+    ]
+   ]
+  },
+  {
+   "id": "pu_r10",
+   "bg": "purple",
+   "effects": [
+    [
+     "pu_wayfinder",
+     "Wayfinder",
+     "text"
+    ],
+    [
+     "pu_passcode",
+     "Passcode",
+     "ui"
+    ],
+    [
+     "pu_histogram",
+     "Histogram",
+     "data"
+    ],
+    [
+     "pu_bauhaus-shapes",
+     "Bauhaus Shapes",
+     "decor"
+    ],
+    [
+     "pu_match-cut",
+     "Match Cut",
+     "frame"
+    ],
+    [
+     "pu_venn",
+     "Venn",
+     "data"
+    ],
+    [
+     "pu_origami-cranes",
+     "Origami Cranes",
+     "decor"
+    ],
+    [
+     "pu_billboard",
+     "Billboard",
+     "frame"
+    ],
+    [
+     "pu_lock-screen",
+     "Lock Screen",
+     "frame"
+    ],
+    [
+     "pu_dot-wipe",
+     "Dot Wipe",
+     "frame"
+    ]
+   ]
+  }
+ ]
+}
