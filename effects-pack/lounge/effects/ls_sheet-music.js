@@ -8,7 +8,7 @@ FX.def("ls_sheet-music", {
   needs: [],
   params: { label: "Voice, transcribed", tempo: 96, words: ["say", "it", "like", "you", "mean", "it,", "they'll", "hear", "it"] },
   pre: 0.02, post: 0.1,
-  sfx: [["pv-swipe", 0.0, -17, 0.4], ["paper", 0.04, -20, 0.4], ["pv-tick", 0.22, -24, 0], ["pv-tick2", 0.42, -24, 0], ["pv-tick", 0.62, -24, 0], ["pv-tick2", 0.82, -24, 0], ["pv-chime", 1.0, -21, 0], ["pv-whoosh", 1.2, -20, -0.2]],
+  sfx: [["pv-swipe", 0.0, -17, 0.4], ["paper", 0.04, -20, 0.4], ["pv-tick", 0.22, -24, 0], ["pv-tick2", 0.42, -24, 0], ["pv-tick", 0.62, -24, 0], ["pv-tick2", 0.82, -24, 0], ["pv-chime", 1.0, -21, 0], ["pv-whoosh", 1.12, -20, -0.2]],
   setup(L) {
     const cv = el("canvas", "", L.OV); cv.width = 1080; cv.height = 1920; cv.style.cssText = "position:absolute;left:0;top:0;";
     // paper texture strip
@@ -39,7 +39,8 @@ FX.def("ls_sheet-music", {
     const c = s.cv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1080, 1920);
     if (lt >= d + 0.05) return;
     const X0 = 90, Y0 = 1160, PW = s.pw, PH = s.ph;
-    const sin = oExpo(clamp(lt / 0.3)), sout = iCubic(clamp((lt - (d - 0.2)) / 0.2));
+    const sin = oExpo(clamp(lt / 0.3)), sout = iCubic(clamp((lt - (d - 0.25)) / 0.2));   // fully off by d-0.05, so the reel's last frame is clean
+    if (sout >= 1) return;
     const ox = (1 - sin) * 1000 - sout * 1100, rot = (-1.6 + (1 - sin) * 4) * Math.PI / 180;
     c.globalAlpha = clamp(lt / 0.05) * (1 - sout * 0.6);
     c.translate(X0 + PW / 2 + ox, Y0 + PH / 2); c.rotate(rot); c.translate(-PW / 2, -PH / 2);

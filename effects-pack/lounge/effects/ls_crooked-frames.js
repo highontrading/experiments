@@ -40,25 +40,32 @@ FX.def("ls_crooked-frames", {
       nail.style.cssText = `left:${(cx - 4).toFixed(1)}px;top:${(ny - 4).toFixed(1)}px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F3D9A4,#8C6631 70%);box-shadow:2px 3px 3px rgba(20,10,3,.45);z-index:50;`;
       return { id, ang, q, cx, ny, wrap, img, nail, t0: 0.05 + i * 0.04 };
     });
-    // spirit level (UI)
+    // spirit level: a full-width walnut-and-brass level, the hero of the beat; the vial bubble swings hard while the wall
+    // is crooked, then lands dead centre on the snap with an amber "TRUE" lock
     const lvl = el("div", "abs", L.OV);
-    lvl.style.cssText = "left:120px;top:1388px;width:420px;height:96px;border-radius:24px;transform-origin:50% 50%;" +
-      "background:linear-gradient(180deg,#3A2C20,#1D1611);border:1px solid rgba(227,196,142,.45);" +
-      "box-shadow:0 22px 50px rgba(12,7,3,.5), inset 0 1px 0 rgba(255,236,200,.22), inset 0 -2px 0 rgba(0,0,0,.35);";
+    lvl.style.cssText = "left:130px;top:1318px;width:820px;height:150px;border-radius:22px;transform-origin:50% 50%;" +
+      "background:linear-gradient(180deg,#4A3726 0%,#2B2016 45%,#1A130D 100%);border:2px solid rgba(227,196,142,.7);" +
+      "box-shadow:0 30px 60px rgba(12,7,3,.6), inset 0 2px 0 rgba(255,236,200,.3), inset 0 -3px 0 rgba(0,0,0,.4);";
+    const ticks = [...Array(13)].map((_, i) => { const x = 20 + i * 30; const big = i === 6 || i === 3 || i === 9;
+      return `<div style="position:absolute;left:${x}px;top:${big ? 2 : 6}px;width:1.5px;height:${big ? 70 : 62}px;background:rgba(20,14,9,${big ? .7 : .35})"></div>`; }).join("");
     lvl.innerHTML = `
-      <div style="position:absolute;left:24px;top:22px;font:500 14px var(--mono);letter-spacing:.3em;color:rgba(227,196,142,.85);text-transform:uppercase">${this.params.label}</div>
-      <div class="rd" style="position:absolute;left:24px;top:46px;font:500 26px var(--mono);letter-spacing:.02em;color:#F6EEDF">0.0°</div>
-      <div style="position:absolute;left:150px;top:24px;width:244px;height:48px;border-radius:24px;overflow:hidden;
-        background:linear-gradient(180deg, rgba(200,214,170,.55), rgba(111,129,96,.75) 55%, rgba(80,96,66,.85));
-        box-shadow:inset 0 2px 6px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.18), 0 0 0 2px rgba(227,196,142,.6)">
-        <div class="bb" style="position:absolute;left:92px;top:9px;width:60px;height:30px;border-radius:50%;
-          background:radial-gradient(60% 55% at 40% 35%, #FFE3B8 0%, #FFB566 38%, #FF9A3C 70%, rgba(255,154,60,.6) 100%);
-          box-shadow:0 0 14px rgba(255,154,60,.55), inset 0 -3px 5px rgba(150,70,10,.35)"></div>
-        <div style="position:absolute;left:84px;top:4px;width:2px;height:40px;background:rgba(20,14,9,.65)"></div>
-        <div style="position:absolute;left:158px;top:4px;width:2px;height:40px;background:rgba(20,14,9,.65)"></div>
-        <div style="position:absolute;left:10px;right:10px;top:4px;height:8px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))"></div>
+      <div style="position:absolute;left:12px;top:12px;right:12px;bottom:12px;border-radius:14px;border:1px solid rgba(227,196,142,.25)"></div>
+      ${[34, 786].map(x => `<div style="position:absolute;left:${x - 7}px;top:68px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F3D9A4,#8C6631 70%);box-shadow:1px 2px 2px rgba(0,0,0,.5)"></div>`).join("")}
+      <div style="position:absolute;left:62px;top:30px;font:500 16px var(--mono);letter-spacing:.32em;color:rgba(227,196,142,.9);text-transform:uppercase">${this.params.label}</div>
+      <div class="rd" style="position:absolute;left:60px;top:58px;font:400 58px/1 var(--serif);color:#F6EEDF;font-variant-numeric:tabular-nums">0.0°</div>
+      <div class="ok" style="position:absolute;left:62px;top:116px;font:700 14px var(--mono);letter-spacing:.3em;color:#FF9A3C;opacity:0">● TRUE</div>
+      <div class="vi" style="position:absolute;left:300px;top:38px;width:420px;height:74px;border-radius:37px;overflow:hidden;
+        background:linear-gradient(180deg, rgba(214,226,186,.7), rgba(150,170,126,.82) 50%, rgba(96,114,80,.92));
+        box-shadow:inset 0 3px 8px rgba(0,0,0,.5), inset 0 -2px 0 rgba(255,255,255,.2), 0 0 0 3px rgba(227,196,142,.75), 0 0 0 5px rgba(40,28,18,.9)">
+        <div class="bb" style="position:absolute;left:160px;top:14px;width:100px;height:46px;border-radius:50%;
+          background:radial-gradient(60% 55% at 40% 32%, #FFF1D8 0%, #FFC27A 34%, #FF9A3C 70%, rgba(255,154,60,.6) 100%);
+          box-shadow:0 0 18px rgba(255,154,60,.6), inset 0 -4px 7px rgba(150,70,10,.4)"></div>
+        <div style="position:absolute;left:0;top:0;width:420px;height:74px">${ticks.replace(/left:(\d+)px/g, (m, x) => `left:${(+x) * 1 + 0}px`)}</div>
+        <div style="position:absolute;left:150px;top:4px;width:2.5px;height:66px;background:rgba(20,14,9,.75)"></div>
+        <div style="position:absolute;left:268px;top:4px;width:2.5px;height:66px;background:rgba(20,14,9,.75)"></div>
+        <div style="position:absolute;left:18px;right:18px;top:6px;height:12px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))"></div>
       </div>`;
-    return { WALL, mu, wall, frames, lvl, bb: lvl.querySelector(".bb"), rd: lvl.querySelector(".rd") };
+    return { WALL, mu, wall, frames, lvl, bb: lvl.querySelector(".bb"), rd: lvl.querySelector(".rd"), ok: lvl.querySelector(".ok"), vi: lvl.querySelector(".vi") };
   },
   frame(k, L, s) {
     const lt = k.lt, d = k.d;
@@ -92,11 +99,14 @@ FX.def("ls_crooked-frames", {
     const lin = spring(lt - 0.06, 0.6, 15), lv = clamp((lt - 0.06) / 0.08) * (1 - ioCubic(clamp((lt - (d - 0.2)) / 0.16)));
     const avg = sum / s.frames.length, shownPre = sa / s.frames.length;
     const shake = lt > SNAP ? Math.exp(-30 * (lt - SNAP)) * Math.sin((lt - SNAP) * 60) * 6 : 0;
-    fx(s.lvl, lv, 0, `translateY(${((1 - lin) * 40).toFixed(1)}px) rotate(${(avg * 0.15).toFixed(3)}deg) translateX(${shake.toFixed(2)}px)`);
-    const tilt = lt < SNAP ? Math.sin(lt * 6.5) * 0.5 * shownPre + avg * 0.6 : avg;
-    s.bb.style.transform = `translateX(${clamp(tilt * 22, -88, 88).toFixed(1)}px)`;
+    fx(s.lvl, lv, 0, `translateY(${((1 - lin) * 40).toFixed(1)}px) rotate(${(avg * 0.45).toFixed(3)}deg) translateX(${shake.toFixed(2)}px)`);
+    const tilt = lt < SNAP ? Math.sin(lt * 6.5) * 0.9 * shownPre + avg * 1.2 : avg;
+    s.bb.style.transform = `translateX(${clamp(tilt * 40, -150, 150).toFixed(1)}px)`;
+    const lock = clamp((lt - SNAP - 0.06) / 0.1);
+    s.ok.style.opacity = lock.toFixed(3);
+    s.vi.style.filter = lock > 0 ? `drop-shadow(0 0 ${(16 * lock * (1.4 - 0.4 * clamp((lt - SNAP - 0.16) / 0.3))).toFixed(1)}px rgba(255,154,60,.7))` : "";
     const shown = sa / s.frames.length;
     txt(s.rd, `${shown < 0.05 ? "0.0" : shown.toFixed(1)}°`);
-    s.rd.style.color = lt > SNAP + 0.04 ? "#F6EEDF" : "rgba(246,238,223,.8)";
+    s.rd.style.color = lt > SNAP + 0.06 ? "#F6EEDF" : "rgba(246,238,223,.82)";
   },
 });

@@ -2,7 +2,7 @@
 // nail to nail (a precomputed greedy string-art path of 2,200 chords) until his portrait appears in thread.
 FX.def("ls_string-art", {
   name: "String Art", cat: "person",
-  desc: "A ring of brass nails taps into a dark walnut board around him and a single amber thread races from nail to nail, thousands of taut chords layering until his portrait glows out of the string, then the board fades back to the shot.",
+  desc: "A ring of brass nails taps into a dark walnut board around him and a single thread, led by a glowing amber strand, races from nail to nail, thousands of taut chords layering until his portrait glows out of the string, then the board fades back to the shot.",
   use: "Craft, patience and 'it all connects' moments, behind-the-scenes or process talk, or a striking portrait beat.",
   needs: ["head"],
   params: { nails: 200, chords: 2200 },
@@ -24,7 +24,7 @@ FX.def("ls_string-art", {
       g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= 2 * B; x += 40) g.lineTo(x, y + Math.sin(x * 0.01 + i) * 6 + Math.sin(x * 0.003 + i * 0.3) * 14); g.stroke(); }
     g.restore();
     g.strokeStyle = "rgba(227,196,142,.25)"; g.lineWidth = 1.5; g.beginPath(); g.arc(B, B, B - 2, 0, Math.PI * 2); g.stroke();
-    const cvT = el("canvas", "", L.IF); cvT.width = 1080; cvT.height = 1920; cvT.style.cssText = "position:absolute;left:0;top:0;filter:contrast(1.75) brightness(.92);";
+    const cvT = el("canvas", "", L.IF); cvT.width = 1080; cvT.height = 1920; cvT.style.cssText = "position:absolute;left:0;top:0;filter:contrast(1.5) brightness(.95);";
     const ghost = el("div", "person", L.IF);
     ghost.style.cssText += `clip-path:circle(${R - 6}px at ${CX}px ${CY}px);mix-blend-mode:soft-light;filter:grayscale(1) contrast(1.3);`;
     const cvN = el("canvas", "", L.IF); cvN.width = 1080; cvN.height = 1920; cvN.style.cssText = "position:absolute;left:0;top:0;";
@@ -66,8 +66,8 @@ FX.def("ls_string-art", {
     const nf = Math.floor(n), fr = n - nf;
     const ta = 1 - ex;
     if (n > 0 && ta > 0.01) {
-      c.save(); c.globalCompositeOperation = "lighter"; c.lineWidth = 0.8;
-      c.strokeStyle = `rgba(255,150,60,${(0.1 * ta).toFixed(4)})`;
+      c.save(); c.globalCompositeOperation = "lighter"; c.lineWidth = 0.75;
+      c.strokeStyle = `rgba(246,226,192,${(0.125 * ta).toFixed(4)})`;   // parchment thread; amber is kept for the live strand
       for (let i = 0; i < nf; i++) {
         const A = s.P[s.SEQ[i]], B2 = s.P[s.SEQ[i + 1]];
         c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B2[0], B2[1]); c.stroke();
@@ -76,7 +76,7 @@ FX.def("ls_string-art", {
       if (nf < s.SEQ.length - 1 && tp < 1) {
         const A = s.P[s.SEQ[nf]], B2 = s.P[s.SEQ[nf + 1]];
         const hx = lerp(A[0], B2[0], fr), hy = lerp(A[1], B2[1], fr);
-        c.strokeStyle = `rgba(255,190,110,${(0.85 * ta).toFixed(3)})`; c.lineWidth = 1.6;
+        c.strokeStyle = `rgba(255,154,60,${(0.95 * ta).toFixed(3)})`; c.lineWidth = 1.8;
         c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(hx, hy); c.stroke();
         const gl = c.createRadialGradient(hx, hy, 0, hx, hy, 16);
         gl.addColorStop(0, "rgba(255,214,150,.9)"); gl.addColorStop(1, "rgba(255,150,60,0)");
@@ -85,7 +85,7 @@ FX.def("ls_string-art", {
       c.restore();
     }
     L.person(s.ghost, 182);
-    s.ghost.style.opacity = (0.5 * boardA * clamp((lt - 0.4) / 0.4)).toFixed(3);
+    s.ghost.style.opacity = (0.16 * boardA * clamp((lt - 0.5) / 0.4)).toFixed(3);
     // finished: a soft glint sweeps across the portrait
     const gp = clamp((lt - 0.84) / 0.2);
     if (gp > 0 && gp < 1 && ta > 0.01) {

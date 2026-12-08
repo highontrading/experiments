@@ -23,11 +23,11 @@ FX.def("ls_shadow-puppet", {
     pool2.style.cssText = "left:0;top:0;width:1080px;height:1920px;mix-blend-mode:screen;" +
       "background:radial-gradient(320px 280px at 790px 505px, rgba(255,214,160,.2) 0%, rgba(255,200,140,.08) 55%, rgba(255,190,120,0) 100%);";
     const cv = el("canvas", "", L.IB); cv.width = 1080; cv.height = 1920; cv.style.mixBlendMode = "multiply";
-    const wing = new Path2D("M0,-6 C24,-22 54,-28 84,-26 L84,14 C56,16 30,17 0,10 Z");
-    const tip = new Path2D("M-4,-26 C24,-30 52,-32 76,-26 L58,-16 L72,-8 L52,-1 L64,7 L40,9 L48,16 L20,14 C12,15 4,15 -4,14 Z");
-    const body = new Path2D("M-13,-6 C-12,-22 12,-22 13,-6 C16,18 9,42 0,54 C-9,42 -16,18 -13,-6 Z M-12,44 L-16,74 L0,66 L16,74 L12,44 Z");
-    const headP = new Path2D("M0,-38 a12,12 0 1,0 0.01,0 Z M-8,-31 L-27,-26 L-8,-21 Z");
-    return { hands, pool, pool2, cv, g: cv.getContext("2d"), wing, tip, body, headP };
+    // a dove in profile, flying left: streamlined body with beak and forked tail, and a swept wing with stepped primary
+    // feathers hinged at the shoulder (flapped by scaling it through the body line), which reads instantly as a bird
+    const body = new Path2D("M-64,-2 C-62,-13 -50,-18 -38,-15 C-18,-12 12,-10 34,-5 L66,-16 C70,-14 72,-10 70,-7 L58,1 L74,8 C72,12 68,14 64,13 L34,6 C10,12 -20,15 -40,11 C-52,9 -60,6 -64,-2 Z M-63,-5 L-80,0 L-63,3 Z");
+    const wing = new Path2D("M0,0 C6,-28 26,-66 66,-104 C72,-101 71,-93 64,-84 L80,-86 C74,-72 64,-62 54,-55 L68,-54 C56,-41 42,-30 28,-18 L38,-14 C26,-6 14,-1 0,6 Z");
+    return { hands, pool, pool2, cv, g: cv.getContext("2d"), wing, body };
   },
   frame(k, L, s) {
     const lt = k.lt, d = k.d;
@@ -56,19 +56,19 @@ FX.def("ls_shadow-puppet", {
       const fe = 0.4 * ioSine(fp) + 0.6 * iCubic(fp) ;
       const x = lerp(WX, 150, fe), y = WY - 70 * Math.sin(Math.PI * fe) + 40 * fe + Math.sin(lt * 30) * 5 * clamp(fp * 5);
       const sc = (0.55 + 0.45 * bIn) * (1 - 0.38 * fe);
-      const ph = lt * 30 + 1.2, amp = 0.25 + 0.75 * bIn;
-      const th = (0.62 * Math.sin(ph) + 0.08) * amp;
-      const fs = 0.8 + 0.2 * Math.cos(ph);
-      const inPool = clamp(1 - Math.hypot((x - 790) / 560, (y - 500) / 400));
-      const a = bIn * P * (0.5 + 0.25 * inPool) * (1 - clamp((fe - 0.82) / 0.18));
+      const ph = lt * 26 + 1.2, amp = 0.25 + 0.75 * bIn;
+                  const inPool = clamp(1 - Math.hypot((x - 790) / 560, (y - 500) / 400));
+      const a = bIn * P * (0.62 + 0.22 * inPool) * (1 - clamp((fe - 0.82) / 0.18));
       g.save();
-      g.filter = `blur(${(2.2 + (1 - inPool) * 2.5 + (1 - bIn) * 9).toFixed(1)}px)`;
-      g.translate(x, y); g.rotate(-0.1 + 0.06 * Math.sin(ph * 0.5)); g.scale(sc, sc);
+      g.filter = `blur(${(1.6 + (1 - inPool) * 2.2 + (1 - bIn) * 9).toFixed(1)}px)`;
+      g.translate(x, y); g.rotate(0.06 * Math.sin(ph * 0.5) - 0.05); g.scale(sc * 1.45, sc * 1.45);
       g.fillStyle = `rgba(48,26,10,${a.toFixed(3)})`;
-      const th2 = (0.7 * Math.sin(ph - 0.7) + 0.05) * amp;
-      [-1, 1].forEach(sd => { g.save(); g.translate(sd * 8, -4); g.scale(sd, 1); g.rotate(-th); g.scale(1, fs); g.fill(s.wing);
-        g.translate(82, 0); g.rotate(-(th2 - th) * 0.9); g.fill(s.tip); g.restore(); });
-      g.fill(s.body); g.fill(s.headP);
+      const flap = Math.cos(ph);                       // 1 = wings up, -1 = wings down
+      // far wing (behind the body): slightly smaller and lagging
+      g.save(); g.translate(-10, -10); g.scale(0.82, 0.86 * Math.cos(ph - 0.5) * amp + (1 - amp) * 0.6); g.fill(s.wing); g.restore();
+      g.fill(s.body);
+      // near wing
+      g.save(); g.translate(-16, -6); g.rotate(-0.08); g.scale(1, flap * amp + (1 - amp) * 0.6); g.fill(s.wing); g.restore();
       g.restore();
     }
   },

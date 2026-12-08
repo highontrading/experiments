@@ -50,7 +50,15 @@ FX.def("ls_frame-hop", {
       box-shadow:0 0 26px 8px rgba(255,154,60,.45);mix-blend-mode:screen;transform-origin:50% 50%;`;
     const slit2 = slit.cloneNode(); L.IB.appendChild(slit2);
     slit2.style.height = WIN.h + 30 + "px";
-    return { WIN, glow, win, inner, per, flash, glare, mote, slit, slit2 };
+    // hole filler: the person mask has holes in his dark shorts; a blurred, darkened copy of the cut-out sits behind the
+    // real cut-out (lower body only) so the empty-sofa plate never shows through them while the footage is hidden
+    const fill = el("div", "person", L.IB);
+    fill.style.cssText += "clip-path:inset(1180px 0 0 0);filter:blur(7px) brightness(.32) saturate(.6);";
+    // for the first squeezed frames the mask also misses the edge of his shorts: a patch of the real footage there
+    // (behind the cut-out) bridges it until the squeeze is obvious, then fades
+    const patch = el("div", "abs", L.IB);
+    patch.style.cssText = "left:0;top:0;width:1080px;height:1920px;background-size:100% 100%;-webkit-mask-image:radial-gradient(ellipse 300px 270px at 430px 1580px,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 300px 270px at 430px 1580px,#000 50%,transparent 100%);";
+    return { patch, fill, WIN, glow, win, inner, per, flash, glare, mote, slit, slit2 };
   },
   frame(k, L, s) {
     const lt = k.lt, W0 = s.WIN;
@@ -68,11 +76,17 @@ FX.def("ls_frame-hop", {
     const sofaCollapse = lt < OUT0 ? 0 : lt < OUT1 ? iCubic(clamp((lt - OUT0) / (OUT1 - OUT0))) : lt < SB0 ? 1 : 1 - oBack(clamp((lt - SB0) / (SB1 - SB0)), 1.6);
     const sofaOn = sofaCollapse > 0.0005 || away;
     // ---- him on the sofa: the cut-out squeezes into a vertical sliver of light over the empty plate
+    vis(s.fill, false); vis(s.patch, false);
     if (sofaOn && lt < SB1 + 0.02) {
-      L.plate(true); L.video({ opacity: 1 - clamp(sofaCollapse * 2.6) });
+      // footage off from the very first squeezed frame: the cut-out (exactly aligned at scale 1) takes over, so there is no
+      // ghost of the un-squeezed footage behind the narrowing figure
+      L.plate(true); L.video({ opacity: 0 });
       const sx = Math.max(0, 1 - sofaCollapse), bright = 1 + 0.6 * Math.sin(Math.PI * clamp(sofaCollapse));
-      if (sx > 0.004) L.cut(true, { transform: `translate(${scx - 540}px,${scy - 960}px) scale(${sx.toFixed(4)},${(1 + 0.04 * sofaCollapse).toFixed(4)}) translate(${540 - scx}px,${960 - scy}px)`,
-        filter: `brightness(${bright.toFixed(3)}) sepia(${(0.4 * sofaCollapse).toFixed(3)})` });
+      const tf = `translate(${scx - 540}px,${scy - 960}px) scale(${sx.toFixed(4)},${(1 + 0.04 * sofaCollapse).toFixed(4)}) translate(${540 - scx}px,${960 - scy}px)`;
+      vis(s.fill, sx > 0.004);
+      if (sx > 0.004) { L.cut(true, { transform: tf, filter: `brightness(${bright.toFixed(3)}) sepia(${(0.4 * sofaCollapse).toFixed(3)})` });
+        L.person(s.fill, k.ft); s.fill.style.transform = tf; s.fill.style.opacity = clamp(sx * 1.5).toFixed(3);
+        const pa = clamp((sx - 0.55) / 0.35); vis(s.patch, pa > 0.01); if (pa > 0.01) { L.frameEl(s.patch); s.patch.style.opacity = pa.toFixed(3); s.patch.style.transform = tf; } }
       else L.cut(false);
     }
     // sofa sliver: peaks while collapsing / expanding

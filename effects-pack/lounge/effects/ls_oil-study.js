@@ -12,25 +12,37 @@ FX.def("ls_oil-study", {
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.style.position = "absolute";
+    // oil look: low-frequency smear, open+close morphology for loaded daubs, warm palette lift, then a bump map built from
+    // the paint's own luminance plus fine bristle grooves, lit from the lamp side: a diffuse pass shapes the ridges and a
+    // specular pass gives the wet impasto sheen that separates oil from gouache
     svg.innerHTML = `<filter id="lsOilF" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.022 0.06" numOctaves="2" seed="7" result="n"/>
-      <feDisplacementMap class="dm" in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="smear"/>
-      <feMorphology in="smear" operator="dilate" radius="3.5 2" result="d1"/>
-      <feMorphology in="d1" operator="erode" radius="3.5 2" result="daub"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap class="dm" in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="smear"/>
+      <feMorphology in="smear" operator="dilate" radius="6 4" result="d1"/>
+      <feMorphology in="d1" operator="erode" radius="6 4" result="c1"/>
+      <feMorphology in="c1" operator="erode" radius="3" result="e2"/>
+      <feMorphology in="e2" operator="dilate" radius="3" result="daub"/>
       <feComponentTransfer in="daub" result="post">
-        <feFuncR type="table" tableValues="0.04 0.3 0.62 0.95"/><feFuncG type="table" tableValues="0.03 0.28 0.6 0.93"/><feFuncB type="table" tableValues="0.03 0.25 0.55 0.88"/></feComponentTransfer>
-      <feGaussianBlur in="post" stdDeviation="0.9" result="soft"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.22" numOctaves="2" seed="11" result="bristle"/>
-      <feDiffuseLighting in="bristle" surfaceScale="1.1" diffuseConstant="1" lighting-color="#FFF6EA" result="light">
-        <feDistantLight azimuth="215" elevation="58"/></feDiffuseLighting>
-      <feComposite in="soft" in2="light" operator="arithmetic" k1="1.12" k2="0" k3="0" k4="0"/></filter>`;
+        <feFuncR type="gamma" amplitude="1.08" exponent=".92" offset=".01"/><feFuncG type="gamma" amplitude="1.02" exponent=".95" offset="0"/><feFuncB type="gamma" amplitude=".92" exponent="1.02" offset="0"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.085" numOctaves="2" seed="11" result="bristle"/>
+      <feColorMatrix in="daub" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .35 .5 .15 0 0" result="lum"/>
+      <feGaussianBlur in="lum" stdDeviation="1.4" result="lumS"/>
+      <feColorMatrix in="bristle" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0" result="brA"/>
+      <feComposite in="lumS" in2="brA" operator="arithmetic" k1="0" k2="1" k3=".22" k4="-.08" result="bump"/>
+      <feDiffuseLighting in="bump" surfaceScale="5.5" diffuseConstant="1.05" lighting-color="#FFF1DE" result="dif">
+        <feDistantLight azimuth="210" elevation="52"/></feDiffuseLighting>
+      <feSpecularLighting in="bump" surfaceScale="5.5" specularConstant=".55" specularExponent="22" lighting-color="#FFE7C4" result="spec">
+        <feDistantLight azimuth="210" elevation="48"/></feSpecularLighting>
+      <feComposite in="post" in2="dif" operator="arithmetic" k1="1.18" k2="0" k3="0" k4="0" result="shaded"/>
+      <feComposite in="spec" in2="daub" operator="in" result="specIn"/>
+      <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0"/></filter>`;
     L.OV.appendChild(svg);
     const paint = el("div", "abs", L.OV);
     paint.style.cssText = "inset:0;overflow:hidden;";
     const img = el("div", "abs", paint);
-    img.style.cssText = "inset:0;background-size:100% 100%;filter:url(#lsOilF) saturate(.92) contrast(1.04);";
+    img.style.cssText = "inset:0;background-size:100% 100%;filter:url(#lsOilF) saturate(1.12) contrast(1.06);";
     const weave = el("div", "abs", paint);
-    weave.style.cssText = `inset:0;mix-blend-mode:multiply;opacity:.28;background:
+    weave.style.cssText = `inset:0;mix-blend-mode:multiply;opacity:.16;background:
       repeating-linear-gradient(0deg,rgba(60,40,20,.16) 0 1px,rgba(0,0,0,0) 1px 4px),repeating-linear-gradient(90deg,rgba(60,40,20,.14) 0 1px,rgba(0,0,0,0) 1px 4px);`;
     const edge = el("div", "abs", paint);   // stretched-canvas edge shadow
     edge.style.cssText = "inset:0;box-shadow:inset 0 0 90px rgba(30,15,4,.45);";
@@ -41,7 +53,7 @@ FX.def("ls_oil-study", {
       const dir = i % 2 ? -1 : 1;
       const order = Math.abs(i - 5);           // centre (his face) first, outward
       const jag = [...Array(41)].map(() => (r() - 0.5));
-      strokes.push({ y0: yc + (r() - 0.5) * 120, y1: yc + (r() - 0.5) * 120, bow: (r() - 0.5) * 160, w: 250 + r() * 70, dir, t: 0.03 + order * 0.045 + r() * 0.02, jag });
+      strokes.push({ y0: yc + (r() - 0.5) * 120, y1: yc + (r() - 0.5) * 120, bow: (r() - 0.5) * 160, w: 310 + r() * 70, dir, t: 0.03 + order * 0.045 + r() * 0.02, jag });
     }
     return { paint, img, strokes, dm: svg.querySelector(".dm") };
   },

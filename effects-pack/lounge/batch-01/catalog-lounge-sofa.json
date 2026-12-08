@@ -1,0 +1,6963 @@
+{
+ "sprite": {
+  "url": "posters/sprite-lounge-sofa.jpg",
+  "cols": 10,
+  "rows": 10,
+  "w": 216,
+  "h": 384
+ },
+ "effects": [
+  {
+   "id": "ls_frame-hop",
+   "name": "Frame Hop",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.202,
+   "desc": "He blinks out of the sofa as a sliver of warm light, the light arcs up into the big gallery frame behind him and he reappears there as a living, print-toned portrait behind mat and glass, then hops back to his seat.",
+   "use": "Openers, 'step into the picture' or 'this belongs on the wall' moments; any beat about art, memories or being framed.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {
+    "frame": "C (x306-427, y462-635 art window)"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0.06,
+     -19,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.16,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-glass",
+     0.34,
+     -17,
+     -0.35
+    ],
+    [
+     "pv-reverse",
+     0.78,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.98,
+     -16,
+     0.05
+    ]
+   ],
+   "sprite": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "ls_shelf-letters",
+   "name": "Shelf Letters",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.202,
+   "t1": 2.353,
+   "desc": "Chunky 3D letters with polished brass faces and walnut sides drop one by one onto the sideboard behind him, bounce, settle and throw soft lamp shadows on the wall before lifting away.",
+   "use": "One-word titles that should feel like part of the set: a brand, a theme or a key word standing on the furniture behind the speaker.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "HOME",
+    "baseline": 934,
+    "leftEnd": 446,
+    "rightStart": 652
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22,
+     0
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -15,
+     -0.5
+    ],
+    [
+     "pv-thump",
+     0.27,
+     -16,
+     -0.25
+    ],
+    [
+     "pv-thump",
+     0.34,
+     -15,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.41,
+     -16,
+     0.55
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -24,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "ls_podcast-player",
+   "name": "Podcast Player",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.353,
+   "t1": 3.505,
+   "desc": "A smoked-glass podcast player rises over his knees with live cover art, a chaptered waveform that ticks along as he talks, and a skip-15 button that presses, spins and leaps the playhead into the next chapter.",
+   "use": "Podcast clips, long-form snippets, 'skip to the good part' or any beat about listening, episodes or chapters.",
+   "needs": [],
+   "params": {
+    "show": "The Lounge Sessions",
+    "ep": "EP 14",
+    "title": "On doing less, better",
+    "chapters": [
+     "The slow start",
+     "The quiet hour",
+     "Slow mornings",
+     "Wrap"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0.1
+    ],
+    [
+     "pv-pop2",
+     0.14,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -25,
+     0.2
+    ],
+    [
+     "pv-click",
+     0.5,
+     -15,
+     0.35
+    ],
+    [
+     "pv-whip",
+     0.53,
+     -21,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -22,
+     0.1
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -20,
+     0
+    ]
+   ],
+   "sprite": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "ls_pin-and-string",
+   "name": "Pin and String",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.505,
+   "t1": 4.656,
+   "desc": "Brass map pins punch into five of the gallery frames behind him and an amber thread strings itself from pin to pin like a detective's evidence board, with typed paper tags flagging each clue.",
+   "use": "Connecting ideas, 'here's how it all links up' explanations, theories, case studies and story beats with several parts.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "tags": [
+     "WHO",
+     "WHAT",
+     "WHERE",
+     "WHY"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0.04,
+     -18,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.11,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.18,
+     -18,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.25,
+     -19,
+     0
+    ],
+    [
+     "pv-tick",
+     0.32,
+     -18,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.2,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.44,
+     -24,
+     0.3
+    ],
+    [
+     "paper",
+     0.5,
+     -22,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": "ls_radio-tuner",
+   "name": "Radio Tuner",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.656,
+   "t1": 5.808,
+   "desc": "A mid-century walnut radio rises in front of him; its amber needle sweeps the backlit glass dial through crackling static, overshoots and locks onto the station, which lights up by name.",
+   "use": "'Tune in', 'finding the right frequency', changing topics, music or podcast beats, or any 'dial it in' moment.",
+   "needs": [],
+   "params": {
+    "station": "LOUNGE",
+    "freq": "101.7",
+    "stations": [
+     [
+      "JAZZ",
+      89.7
+     ],
+     [
+      "TALK",
+      94.5
+     ],
+     [
+      "LOUNGE",
+      101.7
+     ],
+     [
+      "SOUL",
+      106.3
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     0
+    ],
+    [
+     "glitch",
+     0.14,
+     -27,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -25,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -25,
+     0
+    ],
+    [
+     "pv-tick",
+     0.38,
+     -25,
+     0.2
+    ],
+    [
+     "glitch",
+     0.4,
+     -29,
+     0.2
+    ],
+    [
+     "pv-chime",
+     0.6,
+     -18,
+     0.15
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    4,
+    0
+   ]
+  },
+  {
+   "id": "ls_salon-grid",
+   "name": "Salon Grid",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.808,
+   "t1": 6.959,
+   "desc": "The shot shrinks into the centre frame of a salon-style hang on a lamp-lit parchment wall, while eleven frames of other moments of him hang around it in an irregular gallery arrangement, then it grows back to full screen.",
+   "use": "Montage beats, 'all the sides of me', recaps, before/after collections or any moment that lists many moments at once.",
+   "needs": [],
+   "params": {
+    "panels": 12
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.19,
+     -24,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.29,
+     -24,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.34,
+     -24,
+     0
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -19,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.84,
+     -20,
+     0
+    ],
+    [
+     "pv-thump",
+     1.1,
+     -16,
+     0
+    ]
+   ],
+   "sprite": [
+    5,
+    0
+   ]
+  },
+  {
+   "id": "ls_darkroom",
+   "name": "Darkroom",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.959,
+   "t1": 8.111,
+   "desc": "The lounge drops to amber safelight and, in a developer tray in front of him, a blank sheet of photo paper slowly develops his portrait under rippling liquid before the print is lifted out, dripping.",
+   "use": "Reveals, 'it's developing', memories, photography or film topics, and any idea that takes shape slowly.",
+   "needs": [],
+   "params": {
+    "label": "DEVELOPER \u00b7 20\u00b0C"
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-glow",
+     0.06,
+     -21,
+     0
+    ],
+    [
+     "bubble",
+     0.2,
+     -27,
+     0.1
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -24,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.66,
+     -21,
+     0
+    ],
+    [
+     "bubble-pop",
+     0.84,
+     -28,
+     0.1
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    6,
+    0
+   ]
+  },
+  {
+   "id": "ls_library-card",
+   "name": "Library Card",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.111,
+   "t1": 9.263,
+   "desc": "A kraft library pocket rises beside him, a cream date-due card slides up out of it and three rubber date stamps thump down in turn, the last one in lamp amber, before the card slips back.",
+   "use": "Deadlines, 'due date' or 'overdue' jokes, reading lists, book talk, and any beat about time, renewals or keeping a record.",
+   "needs": [],
+   "params": {
+    "title": "The Art of Slowing Down",
+    "call": "158.1 VIB",
+    "stamps": [
+     "DEC 08 2026",
+     "DEC 22 2026",
+     "JAN 05 2027"
+    ]
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.1,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.42,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.58,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.74,
+     -12,
+     -0.4
+    ],
+    [
+     "pv-pop",
+     0.76,
+     -24,
+     -0.4
+    ],
+    [
+     "paper",
+     0.95,
+     -22,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    7,
+    0
+   ]
+  },
+  {
+   "id": "ls_skip-intro",
+   "name": "Skip Intro",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.263,
+   "t1": 10.414,
+   "desc": "A streaming-style 'Skip Intro' button slides in, a fingertip presses it and amber floods the button, then the footage scrubs forward with a streaking motion blur while a scrub bar and preview thumbnail race ahead.",
+   "use": "Cutting the waffle, 'let's get to the point', jumping ahead in a story, or poking fun at long intros.",
+   "needs": [],
+   "params": {
+    "label": "Skip Intro",
+    "jump": 70
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.02,
+     -19,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.34,
+     -24,
+     0.4
+    ],
+    [
+     "pv-click",
+     0.42,
+     -14,
+     0.4
+    ],
+    [
+     "pv-whip",
+     0.46,
+     -17,
+     0
+    ],
+    [
+     "reverse-whoosh",
+     0.47,
+     -24,
+     0
+    ],
+    [
+     "pv-thump",
+     0.68,
+     -18,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.72,
+     -22,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.92,
+     -22,
+     0.4
+    ]
+   ],
+   "sprite": [
+    8,
+    0
+   ]
+  },
+  {
+   "id": "ls_arc-diagram",
+   "name": "Arc Diagram",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r01",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.414,
+   "t1": 11.9333,
+   "desc": "Brass nodes pop along the edge of the sideboard behind him and nested parchment arcs grow upward from them across the gallery wall like a rainbow of links, passing behind his head and crowned by one amber arc.",
+   "use": "Showing connections between steps, ideas or people, 'everything links back to this', or mapping how parts of a story relate.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "labels": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "09"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -24,
+     0
+    ],
+    [
+     "pv-tick",
+     0.04,
+     -24,
+     -0.7
+    ],
+    [
+     "pv-tick2",
+     0.09,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -24,
+     -0.1
+    ],
+    [
+     "pv-tick2",
+     0.19,
+     -24,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -24,
+     0.5
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -22,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.5,
+     -24,
+     0.1
+    ],
+    [
+     "pv-glow",
+     0.66,
+     -19,
+     0
+    ],
+    [
+     "pv-chime",
+     0.86,
+     -21,
+     0
+    ],
+    [
+     "pv-reverse",
+     1.3,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    9,
+    0
+   ]
+  },
+  {
+   "id": "ls_living-frames",
+   "name": "Living Frames",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.229,
+   "desc": "One by one, the prints in five gallery frames behind him turn into small living portraits of him from other moments, toned in warm sepia and silver like the real prints, glass glare and all, then turn back.",
+   "use": "Openers, 'all versions of me', memories, recaps or any beat about past moments; quietly magical, like a Hogwarts portrait wall.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "frames": "C, D, G, F, E"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0.02,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-glass",
+     0.08,
+     -22,
+     -0.35
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -24,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.24,
+     -24,
+     -0.6
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24,
+     0.4
+    ],
+    [
+     "pv-glass",
+     0.36,
+     -24,
+     0.45
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -24,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "ls_cushion-stitch",
+   "name": "Cushion Stitch",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.229,
+   "t1": 2.408,
+   "desc": "A wooden embroidery hoop presses into the sage velvet cushion beside him and a word is satin-stitched into it, stitch by stitch, in glossy lamp-amber thread, with a needle leading each stitch.",
+   "use": "Handmade, craft, patience or 'stitched into who I am' beats; a warm one-word title that lives inside the set.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "slow",
+    "cx": 194,
+    "cy": 1230
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.04,
+     -20,
+     -0.6
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -26,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -26,
+     -0.6
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -26,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -26,
+     -0.6
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -26,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.7,
+     -26,
+     -0.6
+    ],
+    [
+     "pv-shimmer",
+     0.82,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -23,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "ls_memories",
+   "name": "Memories",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.408,
+   "t1": 3.588,
+   "desc": "A photos-app 'Memories' card slides up beside him with a slow Ken Burns of another moment of him, a serif title and date; its story bar fills and the card flips over to the next memory.",
+   "use": "Nostalgia, throwbacks, 'a year ago today', recaps and before/after stories.",
+   "needs": [],
+   "params": {
+    "a": [
+     "Evenings at home",
+     "DEC 2026 \u00b7 14 PHOTOS"
+    ],
+    "b": [
+     "Last summer",
+     "AUG 2026 \u00b7 32 PHOTOS"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.16,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     0.56,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.66,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -21,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "ls_stack-chart",
+   "name": "Stack Chart",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.588,
+   "t1": 4.767,
+   "desc": "Books drop one by one onto the sideboard behind him and grow three stacks into a bar chart, with serif values counting up above each stack, year labels on the walnut front and an amber book crowning the tallest.",
+   "use": "Growth over time, reading or learning stats, comparisons of three things, or any 'it adds up' number beat.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "stacks": [
+     [
+      "READ",
+      46
+     ],
+     [
+      "SKIMMED",
+      31
+     ],
+     [
+      "UNREAD",
+      18
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0.06,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.12,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.18,
+     -22,
+     0.6
+    ],
+    [
+     "pv-tick2",
+     0.24,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -22,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-chime",
+     0.64,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "ls_chess-move",
+   "name": "Chess Move",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.767,
+   "t1": 5.946,
+   "desc": "The corner of a walnut-and-maple chessboard slides in over his knees in perspective; a bone rook lifts, glides along the rank and sets down, its line of attack lights amber and an italic 'Check' lands.",
+   "use": "Strategy, 'my next move', outsmarting the competition, decisive choices and power plays.",
+   "needs": [],
+   "params": {
+    "notation": "Rc1+",
+    "word": "Check"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.32,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-whoosh",
+     0.38,
+     -24,
+     -0.1
+    ],
+    [
+     "pv-thump",
+     0.63,
+     -15,
+     0.1
+    ],
+    [
+     "pv-glow",
+     0.68,
+     -20,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.74,
+     -19,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -22,
+     -0.3
+    ]
+   ],
+   "sprite": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": "ls_bead-curtain",
+   "name": "Bead Curtain",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.946,
+   "t1": 7.125,
+   "desc": "A curtain of amber glass beads swings across the frame on its rod, strands trailing and swaying with real lag, and every bead works as a tiny lens holding a miniature view of the room behind it.",
+   "use": "Transitions into a new scene or topic, 'behind the curtain' reveals, retro or boho moods, and playful entrances.",
+   "needs": [],
+   "params": {
+    "strands": 18
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18,
+     0.6
+    ],
+    [
+     "pv-shimmer",
+     0.08,
+     -19,
+     0.3
+    ],
+    [
+     "pv-glass",
+     0.2,
+     -21,
+     0.1
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -24,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.6,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.74,
+     -23,
+     -0.6
+    ]
+   ],
+   "sprite": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "ls_oil-study",
+   "name": "Oil Study",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.125,
+   "t1": 8.305,
+   "desc": "Thick oil-paint brush strokes sweep across him, each laying down a painterly version of the shot with smeared colour and lamp-lit impasto ridges on a linen weave, until a full oil study holds and then melts back into footage.",
+   "use": "Art, craft and creativity topics, 'the bigger picture', slow and reflective moments, or turning a moment into something timeless.",
+   "needs": [],
+   "params": {
+    "strokes": 11
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.02,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-swipe",
+     0.12,
+     -19,
+     0.4
+    ],
+    [
+     "pv-swipe",
+     0.22,
+     -19,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.32,
+     -20,
+     0.5
+    ],
+    [
+     "pv-shimmer",
+     0.46,
+     -22,
+     0
+    ],
+    [
+     "pv-pad",
+     0.5,
+     -23,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "ls_napkin-sketch",
+   "name": "Napkin Sketch",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.305,
+   "t1": 9.484,
+   "desc": "A quilted cocktail napkin with a faint glass ring drops in front of him and a quick ink plan sketches itself on it, boxes, arrows and handwritten labels, with the key step circled in lamp amber.",
+   "use": "Explaining a simple plan or framework, 'back of the napkin' maths, startup ideas, and any three-step process.",
+   "needs": [],
+   "params": {
+    "title": "the plan",
+    "steps": [
+     "idea",
+     "hook",
+     "ship it"
+    ]
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.26,
+     -26,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.42,
+     -26,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.6,
+     -26,
+     -0.2
+    ],
+    [
+     "pv-pop",
+     0.78,
+     -22,
+     -0.3
+    ],
+    [
+     "paper",
+     0.98,
+     -21,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    7,
+    1
+   ]
+  },
+  {
+   "id": "ls_up-next",
+   "name": "Up Next",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.484,
+   "t1": 10.663,
+   "desc": "A smoked-glass 'Up next' card slides in at the corner with a live thumbnail of him and an amber countdown ring; when the ring closes, the thumbnail expands to full screen and lands seamlessly on the live shot.",
+   "use": "Teasing the next part or episode, series content, 'stay for the next one' moments, and chapter transitions.",
+   "needs": [],
+   "params": {
+    "title": "The quiet hour",
+    "meta": "EP 15 \u00b7 12 MIN"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -24,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.38,
+     -24,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -24,
+     0.4
+    ],
+    [
+     "pv-pop2",
+     0.7,
+     -19,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     0.72,
+     -17,
+     0.1
+    ],
+    [
+     "pv-thump",
+     1,
+     -19,
+     0
+    ]
+   ],
+   "sprite": [
+    8,
+    1
+   ]
+  },
+  {
+   "id": "ls_hex-map",
+   "name": "Hex Map",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r02",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.663,
+   "t1": 11.9333,
+   "desc": "A hexagon tile map assembles tile by tile over his knees, each thick little tile shaded by value from walnut through sage to bone, then the top-value tile lifts out of the map in lamp amber with its number called out.",
+   "use": "Regional or category comparisons, heat-map style stats, 'where it's happening' and any 'one stands out' data beat.",
+   "needs": [],
+   "params": {
+    "title": "Where it lands",
+    "top": 94
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0.06,
+     -25,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.12,
+     -25,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.18,
+     -25,
+     -0.1
+    ],
+    [
+     "pv-tick2",
+     0.24,
+     -25,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -25,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -25,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -25,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.7,
+     -17,
+     0.2
+    ],
+    [
+     "pv-glow",
+     0.74,
+     -21,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     1.06,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    9,
+    1
+   ]
+  },
+  {
+   "id": "ls_seat-shift",
+   "name": "Seat Shift",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.215,
+   "desc": "He glides sideways along the sofa to the empty end, trailing a soft motion smear, settles into the velvet with a little sink, then slides back to his seat while the dent he left in the cushion slowly relaxes.",
+   "use": "Changing perspective, 'on the other hand' moments, switching roles in a dialogue, or a playful beat between two ideas.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "shift": 250
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.06,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -16,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.7,
+     -19,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.98,
+     -18,
+     0.1
+    ]
+   ],
+   "sprite": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "ls_matchbook",
+   "name": "Matchbook",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.215,
+   "t1": 2.38,
+   "desc": "A sage letterpress matchbook lands beside him and flips open; a match rasps across the striker, catches, and its flickering flame warms up the word printed inside the cover before it's shaken out in a curl of smoke.",
+   "use": "Spark moments: the idea that 'lights it up', a hot take, a launch word, or any single word that should feel ignited.",
+   "needs": [],
+   "params": {
+    "word": "Ignite",
+    "club": "Lamp Hour",
+    "no": "N\u00ba 07"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "paper",
+     0.16,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     0.4,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-glow",
+     0.47,
+     -14,
+     -0.2
+    ],
+    [
+     "pv-shimmer",
+     0.6,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-whoosh",
+     0.97,
+     -20,
+     -0.3
+    ]
+   ],
+   "sprite": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "ls_live-photo",
+   "name": "Live Photo",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.38,
+   "t1": 3.546,
+   "desc": "A soft shutter blink freezes the shot and it settles into a rounded photo with a LIVE badge; a long-press ripples under a fingertip and the photo comes alive for a beat before it settles and expands back into the moving shot.",
+   "use": "Moments worth replaying: a reaction, a 'wait for it' beat, a memory, or to make a still idea feel alive.",
+   "needs": [],
+   "params": {
+    "stamp": "Tonight \u00b7 21:14"
+   },
+   "sfx": [
+    [
+     "shutter",
+     0,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.04,
+     -21,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.26,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.4,
+     -19,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.44,
+     -22,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.96,
+     -19,
+     0
+    ]
+   ],
+   "sprite": [
+    2,
+    2
+   ]
+  },
+  {
+   "id": "ls_floor-plan",
+   "name": "Floor Plan",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.546,
+   "t1": 4.711,
+   "desc": "An architectural floor plan of the lounge draws itself line by line on a smoked-glass card: hatched walls, the sideboard with both lamps, the sofa and rug, the camera's view cone and dimensions, then an amber 'you are here' pin drops onto his seat.",
+   "use": "Explaining where things are, setting the scene, 'let me map it out' moments, or any structure or layout breakdown.",
+   "needs": [],
+   "params": {
+    "title": "The Lounge",
+    "sub": "Ground floor\nScale 1:50",
+    "here": "You are here"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-typing",
+     0.08,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-pop",
+     0.66,
+     -17,
+     -0.1
+    ],
+    [
+     "pv-chime",
+     0.72,
+     -22,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -20,
+     0
+    ]
+   ],
+   "sprite": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "ls_drawer-reveal",
+   "name": "Drawer Reveal",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.711,
+   "t1": 5.876,
+   "desc": "A drawer glints into the walnut sideboard behind him and slides open toward the lens; a letterpress card rises out of it in the lamp light, hovers for a beat, then sinks back inside as the drawer pushes shut.",
+   "use": "Revealing a secret, a tip 'I keep for later', a hidden feature, a bonus or anything pulled out of storage.",
+   "needs": [
+    "plate",
+    "cut"
+   ],
+   "params": {
+    "label": "Top drawer",
+    "line": "The good",
+    "em": "stuff",
+    "no": "N\u00ba 04"
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-swipe",
+     0.06,
+     -16,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.22,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.5,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.82,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     1.04,
+     -14,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "ls_throw-blanket",
+   "name": "Throw Blanket",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.876,
+   "t1": 7.041,
+   "desc": "A chunky oatmeal knit throw with sage stripes and a fringed hem is tossed over the camera, drapes into soft folds with its woven label showing, then is pulled up and away to reveal the scene.",
+   "use": "A cosy full-frame transition: switching topics, 'let's get comfortable', a reveal after a pause, or bridging two clips.",
+   "needs": [],
+   "params": {
+    "tag": "Lamp Hour",
+    "tag2": "MERINO \u00b7 N\u00ba 12"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -14,
+     -0.5
+    ],
+    [
+     "paper",
+     0.18,
+     -18,
+     -0.2
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -20,
+     0
+    ],
+    [
+     "pv-pad",
+     0.36,
+     -26,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.64,
+     -15,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     0.7,
+     -19,
+     0.5
+    ]
+   ],
+   "sprite": [
+    5,
+    2
+   ]
+  },
+  {
+   "id": "ls_string-art",
+   "name": "String Art",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.041,
+   "t1": 8.206,
+   "desc": "A ring of brass nails taps into a dark walnut board around him and a single thread, led by a glowing amber strand, races from nail to nail, thousands of taut chords layering until his portrait glows out of the string, then the board fades back to the shot.",
+   "use": "Craft, patience and 'it all connects' moments, behind-the-scenes or process talk, or a striking portrait beat.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "nails": 200,
+    "chords": 2200
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-tick",
+     0.04,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.1,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -23,
+     0
+    ],
+    [
+     "pv-typing",
+     0.22,
+     -21,
+     0
+    ],
+    [
+     "pv-riser",
+     0.3,
+     -23,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.82,
+     -19,
+     0
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    6,
+    2
+   ]
+  },
+  {
+   "id": "ls_wine-label",
+   "name": "Wine Label",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.206,
+   "t1": 9.372,
+   "desc": "A dark glass wine bottle rises onto the velvet beside him; a cream letterpress label with an engraved crest and an amber vintage year slides in flat, wraps around the glass, and turns with the bottle in the lamp light.",
+   "use": "Ideas that get better with time, premium positioning, 'aged to perfection' or vintage moments, or a classy quote title.",
+   "needs": [],
+   "params": {
+    "house": "Domaine Lamp Hour",
+    "line1": "Worth the",
+    "line2": "Wait",
+    "year": "2026",
+    "foot": "GRAND CRU \u00b7 750 ML \u00b7 13.5% VOL"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -17,
+     -0.5
+    ],
+    [
+     "paper",
+     0.12,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.32,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.44,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.62,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -21,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    7,
+    2
+   ]
+  },
+  {
+   "id": "ls_whos-watching",
+   "name": "Who's Watching",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.372,
+   "t1": 10.537,
+   "desc": "A 'Who's watching?' profile picker rises over the dimmed room with round avatars of him in different moods; a focus ring hops across, one is tapped, and that circle grows seamlessly into the live shot.",
+   "use": "Different sides of a person or audience types, 'which one are you?' moments, personas, or a playful re-entry into the talk.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "title": "Who's",
+    "em": "watching?",
+    "names": [
+     "Calm",
+     "Tonight",
+     "Animated",
+     "Unbothered"
+    ],
+    "pick": 1
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -22,
+     0
+    ],
+    [
+     "pv-pop",
+     0.08,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.14,
+     -22,
+     0.3
+    ],
+    [
+     "pv-pop3",
+     0.2,
+     -22,
+     0
+    ],
+    [
+     "pv-tick",
+     0.32,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -21,
+     0
+    ],
+    [
+     "pv-click",
+     0.58,
+     -15,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.68,
+     -16,
+     0
+    ],
+    [
+     "pv-glow",
+     0.86,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    8,
+    2
+   ]
+  },
+  {
+   "id": "ls_parliament-chart",
+   "name": "Parliament Chart",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r03",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.537,
+   "t1": 11.9333,
+   "desc": "A hemicycle of 101 seats fills dot by dot across a smoked-glass card in amber, sage and parchment; the amber bloc sweeps past the dashed majority line, its count climbs to a winning number and the motion carries.",
+   "use": "Votes, polls, shares of opinion, 'most people think\u2026' stats, or any majority-versus-minority comparison.",
+   "needs": [],
+   "params": {
+    "title": "The vote",
+    "total": 101,
+    "parties": [
+     [
+      "For",
+      56,
+      "#FF9A3C"
+     ],
+     [
+      "Undecided",
+      31,
+      "#B4C29C"
+     ],
+     [
+      "Against",
+      14,
+      "#E4D5BC"
+     ]
+    ],
+    "verdict": "Motion carried"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-typing",
+     0.18,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.45,
+     -24,
+     0
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -24,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.56,
+     -19,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.9,
+     -19,
+     0.1
+    ],
+    [
+     "pv-whoosh",
+     1.2,
+     -20,
+     0
+    ]
+   ],
+   "sprite": [
+    9,
+    2
+   ]
+  },
+  {
+   "id": "ls_cushion-bounce",
+   "name": "Cushion Bounce",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.219,
+   "desc": "He hops up off the sofa and drops back into the cushion, bouncing once with cartoon squash and stretch while the velvet seat compresses under him, springs back and puffs a little lamp-lit lint into the air.",
+   "use": "Energy and excitement beats, 'let's go' openers, landing a point with a bump, or a playful reset between ideas.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "hop": 95
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.05,
+     -19,
+     0
+    ],
+    [
+     "pv-thump",
+     0.37,
+     -11,
+     0
+    ],
+    [
+     "pv-pop",
+     0.39,
+     -22,
+     0
+    ],
+    [
+     "pv-thump",
+     0.67,
+     -17,
+     0
+    ],
+    [
+     "pv-pad",
+     0.4,
+     -27,
+     0
+    ]
+   ],
+   "sprite": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "ls_cocktail-menu",
+   "name": "Cocktail Menu",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.219,
+   "t1": 2.388,
+   "desc": "A cream letterpress cocktail menu swings in beside him; three points are served like drinks, each name setting in with a dotted leader running out to its price and a little tasting note, an amber marker stepping down the list.",
+   "use": "Three-part lists, options or pricing tiers, 'tonight's specials', a menu of ideas or any ranked set of picks.",
+   "needs": [],
+   "params": {
+    "house": "Lamp Hour",
+    "title": "Cocktails",
+    "note": "served after dark",
+    "items": [
+     [
+      "The Hook",
+      "12",
+      "bitter open, sweet finish"
+     ],
+     [
+      "Slow Build",
+      "14",
+      "stirred, never rushed"
+     ],
+     [
+      "Big Finish",
+      "16",
+      "smoked, with a twist"
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.5
+    ],
+    [
+     "paper",
+     0.06,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.32,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.48,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.66,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-whoosh",
+     0.99,
+     -19,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "ls_look-up",
+   "name": "Look Up",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.388,
+   "t1": 3.556,
+   "desc": "A glowing outline traces the orange mushroom lamp behind him and a sparkle badge pops on its shade; a fingertip taps it and a smoked-glass info sheet slides up identifying the 1970s mushroom lamp, with a live thumbnail, details and colourways.",
+   "use": "Identifying or explaining an object, product callouts, 'what is that?' moments, sourcing or shoppable details.",
+   "needs": [],
+   "params": {
+    "kicker": "Look Up \u00b7 Lighting",
+    "title": "Mushroom",
+    "em": "Lamp",
+    "sub": "c. 1972 \u00b7 Space Age design",
+    "rows": [
+     [
+      "Shade",
+      "Opal acrylic, tangerine"
+     ],
+     [
+      "Base",
+      "Tulip stem, moulded"
+     ],
+     [
+      "Light",
+      "Warm, 2700 K"
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-pop",
+     0.14,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.36,
+     -15,
+     -0.5
+    ],
+    [
+     "pv-swipe",
+     0.42,
+     -17,
+     0
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -23,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.64,
+     -23,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.99,
+     -20,
+     0
+    ]
+   ],
+   "sprite": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "ls_spinning-globe",
+   "name": "Spinning Globe",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.556,
+   "t1": 4.725,
+   "desc": "A vintage desk globe lands on the book stack behind him, spins and eases to a stop; an amber-headed brass pin drops onto the city and a leader line runs out to a distance label that counts up on the wall.",
+   "use": "Travel, distance or reach stats, 'all the way from\u2026' moments, global audiences, or any location callout.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "place": "Kyoto",
+    "country": "JP",
+    "lon": 135.8,
+    "lat": 35,
+    "km": 9302
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.12,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-whoosh",
+     0.14,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.7,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.76,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.82,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22,
+     -0.3
+    ]
+   ],
+   "sprite": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": "ls_reupholster",
+   "name": "Reupholster",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.725,
+   "t1": 5.894,
+   "desc": "The sage velvet sofa he sits on is recovered on the spot: rust, then navy, then ochre velvet wipe across the cushions with a glint at the seam, while a swatch card marks each colourway, before it sweeps back to sage.",
+   "use": "Options and variations, 'imagine it in\u2026', makeovers, rebrands, A/B choices or showing range in a product line.",
+   "needs": [],
+   "params": {
+    "ways": [
+     [
+      "Rust",
+      "#A04A26",
+      0.92
+     ],
+     [
+      "Navy",
+      "#2C3650",
+      0.7
+     ],
+     [
+      "Ochre",
+      "#C08C2A",
+      1.04
+     ]
+    ],
+    "base": "Sage"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.08,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.32,
+     -18,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -22,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.52,
+     -18,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.6,
+     -24,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.84,
+     -18,
+     -0.2
+    ]
+   ],
+   "sprite": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "ls_pillow-toss",
+   "name": "Pillow Toss",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.894,
+   "t1": 7.063,
+   "desc": "An ochre velvet cushion is lobbed off the sofa right at the camera, tumbling closer until it thumps flat against the lens and hides a cut to a close-up, then bounces back and tumbles out of frame as the shot rocks from the hit.",
+   "use": "A playful hard cut between takes or topics, hiding a jump cut, a 'whatever' moment, or a comic interruption.",
+   "needs": [],
+   "params": {
+    "punch": 1.32
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.02,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-whip",
+     0.22,
+     -18,
+     0
+    ],
+    [
+     "pv-thump",
+     0.33,
+     -9,
+     0
+    ],
+    [
+     "paper",
+     0.34,
+     -20,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.46,
+     -19,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.82,
+     -22,
+     0.4
+    ]
+   ],
+   "sprite": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "ls_pattern-repeat",
+   "name": "Pattern Repeat",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.063,
+   "t1": 8.231,
+   "desc": "Copies of him bloom outward from his head into a William-Morris-style half-drop wallpaper of sage toile figures and twining vines on parchment, papering the wall behind him while the lamps keep glowing in front, then it all folds back into him.",
+   "use": "Consistency, habits and repetition, 'every single time', brand identity, or a stylish portrait beat for fashion and design content.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "scale": 0.16
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -19,
+     0
+    ],
+    [
+     "pv-pop",
+     0.06,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.12,
+     -22,
+     0.3
+    ],
+    [
+     "pv-pop3",
+     0.18,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-shimmer",
+     0.24,
+     -21,
+     0
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -25,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -19,
+     0
+    ]
+   ],
+   "sprite": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "ls_recipe-card",
+   "name": "Recipe Card",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.231,
+   "t1": 9.4,
+   "desc": "A worn, lined recipe card slides onto the scene with 'Recipe for\u2026' handwritten across the top; the ingredients are the steps of the idea, and a pencil ticks them off one by one until the last box lands in amber.",
+   "use": "Step-by-step tips, formulas, 'here's the recipe for\u2026' moments, checklists and how-to breakdowns.",
+   "needs": [],
+   "params": {
+    "title": "a great hook",
+    "meta": "SERVES 1 \u00b7 READY IN 3 SEC",
+    "items": [
+     "1 bold claim",
+     "2 pinches of curiosity",
+     "a dash of proof",
+     "serve fast, no intro"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.4
+    ],
+    [
+     "paper",
+     0.04,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.16,
+     -25,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.52,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.64,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.76,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -20,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "ls_software-update",
+   "name": "Software Update",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.4,
+   "t1": 10.569,
+   "desc": "A smoked-glass system update sheet installs 'Confidence 2.0': the progress bar fills while the percentage counts and release notes tick in, 'Restart now' is tapped, and the whole frame blinks shut and opens again on the upgraded him.",
+   "use": "Glow-ups, mindset shifts, new versions of a habit or product, 'upgrade yourself' moments, or a playful before/after.",
+   "needs": [],
+   "params": {
+    "app": "Confidence",
+    "ver": "2.0",
+    "notes": [
+     "Fewer second thoughts",
+     "Posture, improved",
+     "Fixed: imposter syndrome"
+    ],
+    "size": "1.2 GB"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -25,
+     0
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -24,
+     0
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -19,
+     0
+    ],
+    [
+     "pv-click",
+     0.72,
+     -14,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.76,
+     -19,
+     0
+    ],
+    [
+     "pv-glow",
+     0.92,
+     -18,
+     0
+    ]
+   ],
+   "sprite": [
+    8,
+    3
+   ]
+  },
+  {
+   "id": "ls_sheet-music",
+   "name": "Sheet Music",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r04",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.569,
+   "t1": 11.9333,
+   "desc": "A strip of cream manuscript paper slides in and its staff scrolls past an amber playhead while ink notes drop onto the lines in the rhythm of his speech, beamed in pairs with his words underlaid like lyrics, his voice transcribed as a melody.",
+   "use": "Rhythm, flow and tone of voice, music or podcast content, 'listen to how this sounds' moments, or making a spoken line feel musical.",
+   "needs": [],
+   "params": {
+    "label": "Voice, transcribed",
+    "tempo": 96,
+    "words": [
+     "say",
+     "it",
+     "like",
+     "you",
+     "mean",
+     "it,",
+     "they'll",
+     "hear",
+     "it"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0.4
+    ],
+    [
+     "paper",
+     0.04,
+     -20,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -24,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -24,
+     0
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -24,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.82,
+     -24,
+     0
+    ],
+    [
+     "pv-chime",
+     1,
+     -21,
+     0
+    ],
+    [
+     "pv-whoosh",
+     1.12,
+     -20,
+     -0.2
+    ]
+   ],
+   "sprite": [
+    9,
+    3
+   ]
+  },
+  {
+   "id": "ls_synonyms",
+   "name": "Synonyms",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.213,
+   "desc": "A letterpressed parchment card rises with a key word, its synonyms fan out behind it like a hand of playing cards, one lifts with an amber mark and the whole hand folds back into the chosen word.",
+   "use": "When he searches for the right word, reframes an idea, or you want to show options narrowing to one choice.",
+   "needs": [],
+   "params": {
+    "key": "Bold",
+    "words": [
+     "Daring",
+     "Brave",
+     "Fearless",
+     "Audacious"
+    ],
+    "chosen": 2,
+    "pos": "adj."
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0
+    ],
+    [
+     "paper",
+     0.16,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.25,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -23,
+     -0.2
+    ],
+    [
+     "pv-pop2",
+     0.56,
+     -18,
+     0.2
+    ],
+    [
+     "paper",
+     0.74,
+     -21,
+     0.1
+    ],
+    [
+     "pv-chime",
+     0.86,
+     -21,
+     0.2
+    ],
+    [
+     "pv-whip",
+     1.03,
+     -20,
+     0
+    ]
+   ],
+   "sprite": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "ls_magic-eraser",
+   "name": "Magic Eraser",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.213,
+   "t1": 2.376,
+   "desc": "A photo-editor toolbar slides up and a brush paints a glowing amber mask over him; on release he dissolves out of the shot, leaving the empty velvet sofa, until Undo is tapped and he snaps back.",
+   "use": "Jokes about removing yourself, 'what if I wasn't here', AI-edit or photo-app tutorials, or any before/after beat.",
+   "needs": [
+    "plate"
+   ],
+   "params": {
+    "tool": "Magic Eraser",
+    "brush": 64
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-glow",
+     0.12,
+     -22,
+     0.1
+    ],
+    [
+     "pv-shimmer",
+     0.2,
+     -24,
+     0.2
+    ],
+    [
+     "pv-whoosh",
+     0.5,
+     -18,
+     0
+    ],
+    [
+     "pv-glass",
+     0.56,
+     -18,
+     0.1
+    ],
+    [
+     "pv-click",
+     0.82,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.84,
+     -19,
+     0
+    ],
+    [
+     "pv-swipe",
+     1,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "ls_shadow-puppet",
+   "name": "Shadow Puppet",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.376,
+   "t1": 3.539,
+   "desc": "The table lamp throws a warm pool of light up the wall, the real shadow of his gesturing hand appears in it and folds into a soft lamp-cast bird that flaps its wings and flies off across the gallery wall.",
+   "use": "Storytelling beats, 'let the idea fly', playful hand gestures, or any moment that needs a little analogue magic in the room.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -18,
+     0.4
+    ],
+    [
+     "pv-pad",
+     0.04,
+     -24,
+     0.3
+    ],
+    [
+     "pv-glow",
+     0.2,
+     -21,
+     0.3
+    ],
+    [
+     "swish",
+     0.4,
+     -20,
+     0.2
+    ],
+    [
+     "swish",
+     0.6,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-whoosh",
+     0.76,
+     -21,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "ls_waveform-print",
+   "name": "Waveform Print",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.539,
+   "t1": 4.702,
+   "desc": "The camera eases into the big gallery frame beside him and its art becomes a museum print of his voice: a fine mirrored waveform inks itself bar by bar behind the glass, an amber playhead riding the edge.",
+   "use": "Podcasts, voice notes, quotes worth framing, music talk, or any line you want to present as 'this one is a keeper'.",
+   "needs": [],
+   "params": {
+    "title": "his voice",
+    "no": "N\u00ba 05",
+    "caption": "VOICE STUDY \u00b7 0:04"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-glass",
+     0.16,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-typing",
+     0.26,
+     -26,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.84,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -21,
+     -0.2
+    ]
+   ],
+   "sprite": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "ls_velvet-rope",
+   "name": "Velvet Rope",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.702,
+   "t1": 5.865,
+   "desc": "Two polished brass stanchions rise into the foreground and a thick sage velvet rope swings across in front of him, clips onto the far post and sways, a little engraved V.I.P. tag catching the lamp light.",
+   "use": "Exclusive offers, members-only content, 'not everyone gets in', launches, waitlists and any VIP or premium moment.",
+   "needs": [],
+   "params": {
+    "tag": "V.I.P."
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.08,
+     -16,
+     -0.5
+    ],
+    [
+     "pv-thump",
+     0.15,
+     -17,
+     0.5
+    ],
+    [
+     "pv-swipe",
+     0.24,
+     -18,
+     0
+    ],
+    [
+     "pv-click",
+     0.45,
+     -14,
+     0.5
+    ],
+    [
+     "pv-glass",
+     0.5,
+     -24,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    4,
+    4
+   ]
+  },
+  {
+   "id": "ls_gallery-split",
+   "name": "Gallery Split",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.865,
+   "t1": 7.028,
+   "desc": "One big live portrait of him is split across the whole gallery wall: frame by frame the prints turn into slices of the same warm-toned image, so the wall becomes a single fragmented portrait behind glass, then the art returns.",
+   "use": "Big reveals, 'the full picture', portfolio or personal-brand moments, or as a stylish frame transition on any talking-head shot.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "tone": "silver-gelatin"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19,
+     0
+    ],
+    [
+     "pv-tick",
+     0.06,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.1,
+     -22,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.14,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.18,
+     -23,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.24,
+     -22,
+     0
+    ],
+    [
+     "pv-glass",
+     0.5,
+     -23,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -20,
+     0
+    ]
+   ],
+   "sprite": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "ls_sofa-sink",
+   "name": "Sofa Sink",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.028,
+   "t1": 8.191,
+   "desc": "The sage velvet seat turns to quicksand: he slowly sinks into the cushion up to his chest while the nap dimples and ripples around him, then he pops back up with a spring and settles as if nothing happened.",
+   "use": "Comfort-zone jokes, 'I got too comfortable', procrastination, cosy-content moments or any 'sinking feeling' beat.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "depth": 250
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -22,
+     0
+    ],
+    [
+     "pv-riser",
+     0.04,
+     -24,
+     0
+    ],
+    [
+     "bubble",
+     0.4,
+     -24,
+     0.1
+    ],
+    [
+     "pv-whip",
+     0.7,
+     -18,
+     0
+    ],
+    [
+     "pv-pop3",
+     0.76,
+     -16,
+     0
+    ],
+    [
+     "pv-thump",
+     0.84,
+     -18,
+     0
+    ]
+   ],
+   "sprite": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "ls_drop-request",
+   "name": "Drop Request",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.191,
+   "t1": 9.354,
+   "desc": "A smoked-glass nearby-share request pops up with his live avatar sending soft radar rings; Accept is tapped, an amber progress ring fills and the file lands in the card with a satisfying pulse.",
+   "use": "Sending a freebie, sharing a template or file, 'I'll send it to you', lead magnets and any hand-off moment.",
+   "needs": [],
+   "params": {
+    "name": "Noah Vale",
+    "file": "Lounge_Cut.mov",
+    "meta": "1 VIDEO \u00b7 24.6 MB"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -15,
+     0
+    ],
+    [
+     "pv-glow",
+     0.06,
+     -24,
+     0
+    ],
+    [
+     "pv-click",
+     0.42,
+     -14,
+     0.2
+    ],
+    [
+     "pv-riser",
+     0.46,
+     -24,
+     0
+    ],
+    [
+     "pv-send",
+     0.72,
+     -18,
+     0
+    ],
+    [
+     "pv-chime",
+     0.78,
+     -19,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    7,
+    4
+   ]
+  },
+  {
+   "id": "ls_salon-hang",
+   "name": "Salon Hang",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.354,
+   "t1": 10.517,
+   "desc": "The prints on the gallery wall lift off their nails, cast deeper lamp shadows and trade places in pairs on curved paths into a new salon hang, swing to rest, then glide back to where they belong.",
+   "use": "Rethinking, rearranging, 'let me reframe this', curation and taste talk, or a playful room-aware transition between points.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.02,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-swipe",
+     0.1,
+     -19,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -20,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.52,
+     -21,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.62,
+     -20,
+     0
+    ],
+    [
+     "pv-thump",
+     0.98,
+     -20,
+     0
+    ],
+    [
+     "pv-tick2",
+     1,
+     -22,
+     0.2
+    ]
+   ],
+   "sprite": [
+    8,
+    4
+   ]
+  },
+  {
+   "id": "ls_cookie-banner",
+   "name": "Cookie Banner",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r05",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.517,
+   "t1": 11.9333,
+   "desc": "A tasteful smoked-glass consent sheet slides up ('We use good vibes'), with a hand-drawn cookie glyph and little toggles that switch on one by one; 'Accept all' is tapped, becomes a tick and the sheet glides away.",
+   "use": "Playful openers and closers, 'by watching you agree to...', terms-and-conditions jokes, or any consent and opt-in moment.",
+   "needs": [],
+   "params": {
+    "title": "We use",
+    "em": "good vibes.",
+    "body": "And a few cookies, to keep the lamps warm and the playlist right. Change it anytime."
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.18,
+     -21,
+     -0.2
+    ],
+    [
+     "toggle",
+     0.4,
+     -22,
+     -0.3
+    ],
+    [
+     "toggle",
+     0.5,
+     -22,
+     0
+    ],
+    [
+     "pv-click",
+     0.78,
+     -14,
+     0.3
+    ],
+    [
+     "pv-chime",
+     0.86,
+     -19,
+     0.2
+    ],
+    [
+     "pv-whip",
+     1.1,
+     -19,
+     0
+    ]
+   ],
+   "sprite": [
+    9,
+    4
+   ]
+  },
+  {
+   "id": "ls_picture-lights",
+   "name": "Picture Lights",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.202,
+   "desc": "Brass gallery picture lights click on above three frames one after another; each warm wash of light reveals one word of a short phrase printed behind the glass, then the lamps dim and the art returns.",
+   "use": "Three-word mottos, hooks and taglines ('Less is more'), or any phrase you want to land beat by beat in a premium, room-aware way.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "words": [
+     "Less",
+     "is",
+     "more."
+    ]
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -24,
+     0
+    ],
+    [
+     "pv-click",
+     0.14,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.32,
+     -15,
+     0.05
+    ],
+    [
+     "pv-click",
+     0.5,
+     -15,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.56,
+     -24,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "ls_smart-home",
+   "name": "Smart Home",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.202,
+   "t1": 2.355,
+   "desc": "A home-app scene panel slides up over the sofa; 'Evening' is tapped and the actual room responds: the exposure drops, the mushroom lamp and the table lamp swell warmer and wash the wall, the slider glides down, then everything resets.",
+   "use": "Routines, habits, 'set the mood', productivity and lifestyle tips, or any moment where one tap changes the whole vibe.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "room": "Living Room",
+    "scene": "Evening"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -23,
+     -0.3
+    ],
+    [
+     "pv-click",
+     0.38,
+     -14,
+     0.1
+    ],
+    [
+     "pv-pad",
+     0.42,
+     -21,
+     0
+    ],
+    [
+     "pv-glow",
+     0.46,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "ls_light-painting",
+   "name": "Light Painting",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.355,
+   "t1": 3.507,
+   "desc": "The room drops into a long exposure and a ribbon of lamp-amber light streams from his gesturing hand, curling into a glowing looped flourish in the air with sparks of dust, then the shutter closes and it fades like a light-painting photo.",
+   "use": "Big ideas, 'picture this', creative energy, magic moments, or to underline any expressive hand gesture.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "loops": 1.6
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -16,
+     0.2
+    ],
+    [
+     "pv-riser",
+     0.06,
+     -24,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.2,
+     -20,
+     0.3
+    ],
+    [
+     "pv-glow",
+     0.42,
+     -20,
+     0.1
+    ],
+    [
+     "shutter",
+     0.84,
+     -16,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -24,
+     0
+    ]
+   ],
+   "sprite": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "ls_candle-timer",
+   "name": "Candle Timer",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.507,
+   "t1": 4.66,
+   "desc": "A tall parchment taper in a brass holder stands on the velvet beside him; it lights with a little flare and burns down like a progress bar past hour marks scored into the wax while a serif countdown ticks, then the flame is snuffed in a curl of smoke.",
+   "use": "Time left, deadlines, 'this takes 30 minutes', slow-living and ritual content, or any countdown that should feel warm rather than techy.",
+   "needs": [],
+   "params": {
+    "from": 60,
+    "to": 15,
+    "label": "MIN LEFT"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-glow",
+     0.1,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -22,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "ls_applause-sign",
+   "name": "Applause Sign",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.66,
+   "t1": 5.812,
+   "desc": "A vintage walnut-and-brass studio sign swings down on chains onto the gallery wall behind him; marquee bulbs chase on around its edge, the APPLAUSE letters light one by one and the sign double-blinks, warming the wall and his head, before it powers down.",
+   "use": "Wins, punchlines, milestones, 'give it up for...', audience callouts, or any moment that deserves a round of applause.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "APPLAUSE"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -18,
+     0
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24,
+     0
+    ],
+    [
+     "pv-tick",
+     0.38,
+     -24,
+     0.3
+    ],
+    [
+     "clap",
+     0.6,
+     -18,
+     0
+    ],
+    [
+     "pv-glow",
+     0.62,
+     -20,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "ls_golden-ratio",
+   "name": "Golden Ratio",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.812,
+   "t1": 6.965,
+   "desc": "A golden-rectangle composition guide draws itself square by square in fine parchment hairlines while an amber Fibonacci spiral sweeps inward, and the whole construction settles so its pole lands exactly on his face, ratio labels ticking in.",
+   "use": "Design, photography and composition talk, 'the perfect shot', aesthetics, or to frame the speaker as the point of focus.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "width": 580
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -22,
+     0
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.16,
+     -24,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -24,
+     0.2
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -20,
+     0
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -21,
+     0
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": "ls_ampersand",
+   "name": "Ampersand",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.965,
+   "t1": 8.117,
+   "desc": "A giant italic serif ampersand inks itself around him in a lamp-amber hairline, then fills in parchment: the top loop passes behind his head and body while the lower bowl sweeps in front of his crossed knee, tying two words together.",
+   "use": "Pairings and 'both/and' ideas: Style & Substance, Form & Function, Work & Play, a collab or a two-part promise.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "a": "Style",
+    "b": "Substance",
+    "kicker": "No. 07 \u2014 a pairing"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -22,
+     0
+    ],
+    [
+     "paper",
+     0.3,
+     -20,
+     0.2
+    ],
+    [
+     "pv-pop",
+     0.5,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -21,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    6,
+    5
+   ]
+  },
+  {
+   "id": "ls_context-menu",
+   "name": "Context Menu",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.117,
+   "t1": 9.27,
+   "desc": "A long-press lifts the live frame out as a rounded preview card over a blurred, dimmed room; a glass context menu with hand-drawn line glyphs springs open beside it, 'Copy Idea' is tapped in lamp amber, and the card expands back to full frame.",
+   "use": "'Steal this idea', save-for-later and share prompts, tips worth bookmarking, or any moment you want viewers to hold on to.",
+   "needs": [],
+   "params": {
+    "items": [
+     "Copy Idea",
+     "Save",
+     "Share"
+    ],
+    "pick": 0,
+    "toast": "Idea copied"
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0.04,
+     -22,
+     0
+    ],
+    [
+     "pv-thump",
+     0.22,
+     -18,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.34,
+     -20,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -26,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.6,
+     -15,
+     0.3
+    ],
+    [
+     "pv-glass",
+     0.66,
+     -22,
+     0.2
+    ],
+    [
+     "pv-whoosh",
+     0.86,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    7,
+    5
+   ]
+  },
+  {
+   "id": "ls_crooked-frames",
+   "name": "Crooked Frames",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.27,
+   "t1": 10.422,
+   "desc": "One by one the prints on the gallery wall tip crooked on their nails while a small brass spirit level drifts off true, then the whole wall snaps perfectly level at once with a tiny nudge and the amber bubble settles dead centre.",
+   "use": "Perfectionism, OCD-satisfying fixes, 'let me straighten this out', before/after and getting things in order.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "Level"
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0.06,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.14,
+     -22,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.22,
+     -23,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -23,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.38,
+     -24,
+     0
+    ],
+    [
+     "snap",
+     0.64,
+     -12,
+     0
+    ],
+    [
+     "pv-thump",
+     0.645,
+     -20,
+     0
+    ],
+    [
+     "pv-chime",
+     0.72,
+     -22,
+     -0.3
+    ]
+   ],
+   "sprite": [
+    8,
+    5
+   ]
+  },
+  {
+   "id": "ls_password-strength",
+   "name": "Password Strength",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r06",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.422,
+   "t1": 11.9333,
+   "desc": "A walnut-glass sign-up sheet rises; a passphrase types itself with every character flipping to a dot, a four-segment meter climbs from Weak to Strong (the last segment glowing lamp amber) and a short checklist ticks off before the sheet slips away.",
+   "use": "Security and privacy tips, 'make it stronger' advice, levelling up a habit or skill, or any build-up that ends in a satisfying 'Strong'.",
+   "needs": [],
+   "params": {
+    "phrase": "velvet-sofa-lamp-light",
+    "title": "Make it <i>unforgettable.</i>",
+    "checks": [
+     "12+ characters",
+     "Words, not a word",
+     "Not \u2018password123\u2019"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -18,
+     0
+    ],
+    [
+     "pv-typing",
+     0.16,
+     -20,
+     0
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -22,
+     0
+    ],
+    [
+     "pv-tick",
+     0.66,
+     -22,
+     0.2
+    ],
+    [
+     "pv-chime",
+     0.84,
+     -18,
+     0
+    ],
+    [
+     "pv-glow",
+     0.86,
+     -24,
+     0
+    ],
+    [
+     "pv-whoosh",
+     1.24,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    9,
+    5
+   ]
+  },
+  {
+   "id": "ls_velvet-script",
+   "name": "Velvet Script",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.197,
+   "desc": "A word is drawn into the sofa's sage velvet beside him like a fingertip through the nap: the pushed pile goes dark, the lifted rim catches the lamp light, then a palm sweep smooths it away.",
+   "use": "A soft, tactile one-word emphasis (a mood, a value, a brand word) that lives in the room instead of on top of it.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "soft"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.04,
+     -21,
+     -0.6
+    ],
+    [
+     "paper",
+     0.1,
+     -25,
+     -0.6
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.86,
+     -21,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "ls_doorbell",
+   "name": "Doorbell",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.197,
+   "t1": 2.344,
+   "desc": "A smoked-glass doorbell notification drops in over the gallery wall with a live fisheye door-cam view of him on the sofa, the brass bell rings, 'Answer' is tapped with a soft ripple and the card tucks away.",
+   "use": "Announce an arrival, a guest, a surprise or 'guess who's here' moment; any knock-knock beat in a story.",
+   "needs": [],
+   "params": {
+    "place": "Front Door",
+    "title": "Someone's at the door",
+    "sub": "Motion \u00b7 Lounge cam",
+    "time": "20:41"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -20,
+     0.1
+    ],
+    [
+     "ding-dong",
+     0.05,
+     -15,
+     0.1
+    ],
+    [
+     "pv-click",
+     0.64,
+     -16,
+     0.2
+    ],
+    [
+     "pv-glass",
+     0.68,
+     -24,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.96,
+     -20,
+     0
+    ]
+   ],
+   "sprite": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "ls_palm-orb",
+   "name": "Palm Orb",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.344,
+   "t1": 3.491,
+   "desc": "A small glowing amber orb gathers out of motes above his open gesturing palm, hovers there lighting his fingers and shirt warm like a tiny lamp, then pops into a burst of fine sparks.",
+   "use": "Hold up 'the idea', a secret, a spark of inspiration or a key point he is presenting with his hand.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -20,
+     0.5
+    ],
+    [
+     "pv-glow",
+     0.1,
+     -18,
+     0.5
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -25,
+     0.4
+    ],
+    [
+     "pv-pop3",
+     0.8,
+     -15,
+     0.5
+    ],
+    [
+     "sparkle",
+     0.82,
+     -21,
+     0.5
+    ]
+   ],
+   "sprite": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "ls_sunburst",
+   "name": "Sunburst",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.491,
+   "t1": 4.637,
+   "desc": "A three-ring sunburst chart grows ring by ring from its centre on a smoked-glass card, in parchment, sage and walnut tones, then one wedge lifts out in lamp amber as its share counts up beside it.",
+   "use": "Show how a whole breaks down into parts and sub-parts (time, budget, audience) and call out the one slice that matters.",
+   "needs": [],
+   "params": {
+    "title": "An evening, broken down",
+    "total": "4h",
+    "pick": "Reading",
+    "pickVal": 20
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-tick",
+     0.1,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.22,
+     -22,
+     0
+    ],
+    [
+     "pv-tick",
+     0.34,
+     -22,
+     0.2
+    ],
+    [
+     "pv-pop2",
+     0.56,
+     -17,
+     -0.1
+    ],
+    [
+     "pv-whip",
+     0.97,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "ls_dominoes",
+   "name": "Dominoes",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.637,
+   "t1": 5.784,
+   "desc": "A run of ivory dominoes lined along the walnut sideboard behind him topples in one chain reaction, passing behind his head, until the last big tile beside the lamp spins round to reveal a word.",
+   "use": "Chain-reaction moments: one thing leading to the next, cause and effect, momentum, or a 'and then...' payoff word.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "Next"
+   },
+   "sfx": [
+    [
+     "pv-pop3",
+     0,
+     -22,
+     -0.6
+    ],
+    [
+     "tick-tock",
+     0.12,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -22,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.6,
+     -16,
+     0.6
+    ],
+    [
+     "pv-whip",
+     0.62,
+     -20,
+     0.6
+    ],
+    [
+     "pv-chime",
+     0.74,
+     -19,
+     0.6
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -22,
+     0.4
+    ]
+   ],
+   "sprite": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "ls_velvet-wipe",
+   "name": "Velvet Wipe",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.784,
+   "t1": 6.931,
+   "desc": "A swath of crushed sage velvet, the sofa's own fabric, sweeps across the whole frame as a wipe, the lamp light crawling over its nap and a piped seam on each edge, then it slides off to reveal the scene.",
+   "use": "A soft, luxurious transition between beats, topics or outfits, for interiors, fashion and lifestyle edits.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -15,
+     -0.6
+    ],
+    [
+     "paper",
+     0.12,
+     -26,
+     -0.3
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -24,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.6,
+     -17,
+     0.5
+    ]
+   ],
+   "sprite": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "ls_lamp-bloom",
+   "name": "Lamp Bloom",
+   "cat": "camera",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 7,
+   "of": 10,
+   "t0": 6.931,
+   "t1": 8.078,
+   "desc": "The orange mushroom lamp swells in brightness like a dimmer pushed up: a soft film halation blooms out of every highlight, an amber glow rolls across the wall and wraps him, then the room settles back.",
+   "use": "Warm, nostalgic or 'feel-good' beats, a memory, a realisation, or to give any line a golden-hour glow.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-glow",
+     0.12,
+     -16,
+     -0.5
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.82,
+     -24,
+     0
+    ]
+   ],
+   "sprite": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "ls_ex-libris",
+   "name": "Ex Libris",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.078,
+   "t1": 9.225,
+   "desc": "An engraved Ex Libris bookplate with an ornate double border, an amber-inked lamp emblem and his name stamps onto the gallery wall beside him, as if pasted into the room like a plate into a book, then lifts away.",
+   "use": "Sign a take as his own: name cards, 'from my library' recommendations, book or reading content, personal-brand intros.",
+   "needs": [],
+   "params": {
+    "name": "Theo Hart",
+    "line": "N\u00ba 214 \u00b7 The Lounge Library"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-thump",
+     0.13,
+     -13,
+     -0.5
+    ],
+    [
+     "paper",
+     0.16,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -21,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    7,
+    6
+   ]
+  },
+  {
+   "id": "ls_rsvp",
+   "name": "RSVP",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.225,
+   "t1": 10.372,
+   "desc": "An elegant letterpress invitation (an evening in the lounge, date, address) rises in with a smoked-glass RSVP strip; 'Going' is tapped and fills with lamp amber, his face joins the guest avatars and the count rolls up by one.",
+   "use": "Events, launches, live sessions, workshops or 'save the date' calls to action; any invite-style announcement.",
+   "needs": [],
+   "params": {
+    "kicker": "You're invited",
+    "title": "An evening in",
+    "em": "the Lounge",
+    "date": "SAT 14 DEC \u00b7 8 PM",
+    "place": "12 Walnut Row, Lamp District",
+    "count": 23
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -19,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.02,
+     -21,
+     0
+    ],
+    [
+     "pv-click",
+     0.56,
+     -15,
+     -0.1
+    ],
+    [
+     "pv-pop2",
+     0.62,
+     -18,
+     0.1
+    ],
+    [
+     "pv-tick",
+     0.7,
+     -22,
+     0.2
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    8,
+    6
+   ]
+  },
+  {
+   "id": "ls_pull-to-refresh",
+   "name": "Pull to Refresh",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r07",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.372,
+   "t1": 11.9333,
+   "desc": "The whole frame is dragged down like a feed with rubber-band resistance, a ticked spinner fills in the espresso gap above and spins while it updates, then the shot snaps back and a fresh headline card drops in.",
+   "use": "Topic changes, 'new update', 'here's the latest', fresh takes or the start of a new segment.",
+   "needs": [],
+   "params": {
+    "kicker": "Just in \u00b7 20:42",
+    "head": "The lounge is",
+    "em": "open."
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0.02,
+     -19,
+     0
+    ],
+    [
+     "pv-tick",
+     0.18,
+     -24,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24,
+     0
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -23,
+     0
+    ],
+    [
+     "pv-typing",
+     0.5,
+     -26,
+     0
+    ],
+    [
+     "pv-whip",
+     0.9,
+     -17,
+     0
+    ],
+    [
+     "pv-thump",
+     0.98,
+     -18,
+     0
+    ],
+    [
+     "pv-pop2",
+     1.06,
+     -17,
+     0
+    ],
+    [
+     "pv-swipe",
+     1.4,
+     -22,
+     0
+    ]
+   ],
+   "sprite": [
+    9,
+    6
+   ]
+  },
+  {
+   "id": "ls_voice-ripples",
+   "name": "Voice Ripples",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.224,
+   "desc": "Fine concentric parchment and amber arcs ripple out from his mouth on both sides, spawned on the rhythm of his syllables and carrying a tiny waveform, like visible sound travelling through the warm room.",
+   "use": "Make a spoken line feel loud, resonant or important: quotes, announcements, voice-overs, podcast and audio content.",
+   "needs": [
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-pad",
+     0.08,
+     -24,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.4,
+     -25,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -26,
+     0
+    ]
+   ],
+   "sprite": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "ls_steam-script",
+   "name": "Steam Script",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.224,
+   "t1": 2.398,
+   "desc": "A curl of steam rises from a little cup on the sideboard, catches the warm lamp light and writes a word in wispy script across the wall, the letters drifting, curling and dissolving into air.",
+   "use": "Calm, sensory or cosy words (unwind, slow, breathe, coffee, ritual): mornings, routines, food and lifestyle moments.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "unwind"
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -23,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.06,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-shimmer",
+     0.2,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.74,
+     -24,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "ls_screen-time",
+   "name": "Screen Time",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.398,
+   "t1": 3.572,
+   "desc": "A weekly Screen Time card builds its bars day by day under the hairline ghosts of last week's taller bars, the daily average counts down and an amber 'down 38%' delta pill lands.",
+   "use": "Habits, digital detox, productivity, before/after progress or any weekly stat that went the right way.",
+   "needs": [],
+   "params": {
+    "avgFrom": 261,
+    "avgTo": 162,
+    "delta": "38%",
+    "days": [
+     3.4,
+     2.9,
+     3.1,
+     2.2,
+     1.9,
+     2.6,
+     1.3
+    ],
+    "last": [
+     4.6,
+     4.2,
+     4.9,
+     3.8,
+     4.1,
+     5.2,
+     4.4
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.26,
+     -24,
+     -0.15
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -24,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -24,
+     0.15
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -24,
+     0.3
+    ],
+    [
+     "pv-pop2",
+     0.7,
+     -16,
+     0.2
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "ls_chord-diagram",
+   "name": "Chord Diagram",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.572,
+   "t1": 4.746,
+   "desc": "Six labelled nodes ring a circle and flowing ribbon chords sweep in between them, then one lamp-amber ribbon swells and dominates while the others settle back, its share called out beside it.",
+   "use": "Show relationships and flows between a handful of things (topics, teams, habits, ingredients) and the one connection that matters most.",
+   "needs": [],
+   "params": {
+    "a": "Story",
+    "b": "Craft",
+    "share": 42
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -20,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.18,
+     -23,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24,
+     0
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -24,
+     0.1
+    ],
+    [
+     "pv-glow",
+     0.62,
+     -17,
+     -0.1
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "ls_reserved-sign",
+   "name": "Reserved Sign",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.746,
+   "t1": 5.92,
+   "desc": "A folded letterpress 'Reserved' tent card drops onto the empty sofa seat beside him, sinks into the velvet with a little bounce and settles, lit by the lamp with its shadow falling across the cushion.",
+   "use": "Save a spot: 'this one's for you', guest announcements, exclusives, waitlists, VIP or 'seat at the table' moments.",
+   "needs": [],
+   "params": {
+    "top": "This seat is",
+    "word": "Reserved",
+    "sub": "For you"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -24,
+     -0.6
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -14,
+     -0.6
+    ],
+    [
+     "paper",
+     0.21,
+     -22,
+     -0.6
+    ],
+    [
+     "pv-pop3",
+     0.36,
+     -24,
+     -0.6
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -22,
+     -0.6
+    ]
+   ],
+   "sprite": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "ls_hardcover",
+   "name": "Hardcover",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.92,
+   "t1": 7.094,
+   "desc": "The shot becomes the page of a book: a cloth-bound hardcover with a banded spine and gold-foil title swings shut over it, the foil catches the lamp light, then it swings open again onto the scene.",
+   "use": "Chapter breaks, 'the next chapter', storytelling, book or reading content, or a classy transition between sections.",
+   "needs": [],
+   "params": {
+    "kicker": "Vibe FX",
+    "title": "The Lounge",
+    "sub": "Volume Eight",
+    "spine": "THE LOUNGE \u00b7 VOL. 08"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.04,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.37,
+     -12,
+     0
+    ],
+    [
+     "paper",
+     0.38,
+     -21,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.44,
+     -22,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.64,
+     -18,
+     0.3
+    ],
+    [
+     "pv-whip",
+     0.9,
+     -21,
+     0
+    ]
+   ],
+   "sprite": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "ls_lamp-beam",
+   "name": "Lamp Beam",
+   "cat": "camera",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.094,
+   "t1": 8.268,
+   "desc": "A volumetric shaft of warm light falls from the table lamp across the room, passing behind him, with soft god-rays and dust motes glittering as they drift through it, while the camera eases in a touch.",
+   "use": "Spotlight a thought, a quiet realisation or a cinematic pause; atmosphere for storytelling, interiors and moody edits.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18,
+     0.5
+    ],
+    [
+     "pv-pad",
+     0.06,
+     -22,
+     0.2
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -25,
+     0
+    ]
+   ],
+   "sprite": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "ls_wall-decal",
+   "name": "Wall Decal",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.268,
+   "t1": 9.442,
+   "desc": "Vinyl lettering on milky transfer tape is laid on the wall behind him, a felt-edged squeegee presses it down so the bubbly letters turn crisp, then the transfer paper peels away corner-first to leave a crisp matte decal.",
+   "use": "Mottos, values and slogans that should feel 'on the wall': brand lines, home or studio content, manifesto moments.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "stay curious"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -19,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.12,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -21,
+     0.3
+    ],
+    [
+     "paper",
+     0.56,
+     -18,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.62,
+     -24,
+     0.3
+    ],
+    [
+     "pv-pop2",
+     0.84,
+     -22,
+     0
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -23,
+     0
+    ]
+   ],
+   "sprite": [
+    7,
+    7
+   ]
+  },
+  {
+   "id": "ls_calculator",
+   "name": "Calculator",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.442,
+   "t1": 10.616,
+   "desc": "A walnut desk calculator with bone keys and an amber equals key rises beside him, taps out a sum key by key, and the result lifts out of its display into a big amber number with a caption.",
+   "use": "Quick maths he is talking about: savings, compounding habits, 'that's X a year', prices, totals and any number reveal.",
+   "needs": [],
+   "params": {
+    "keys": [
+     "1",
+     "2",
+     "\u00d7",
+     "3",
+     "6",
+     "5",
+     "="
+    ],
+    "result": "4,380",
+    "caption": "ideas a year"
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.16,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.23,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.37,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.44,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.51,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-thump",
+     0.59,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.63,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -21,
+     -0.3
+    ]
+   ],
+   "sprite": [
+    8,
+    7
+   ]
+  },
+  {
+   "id": "ls_app-switcher",
+   "name": "App Switcher",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r08",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.616,
+   "t1": 11.9333,
+   "desc": "The live shot shrinks into an app-switcher card between a Notes card and a Vinyl player card on a blurred copy of the room, the row swipes sideways and springs back, then the card is tapped and expands back to full screen.",
+   "use": "Multitasking, 'switching gears', context changes, showing the apps or tools in his workflow, or a playful reset between topics.",
+   "needs": [],
+   "params": {
+    "app": "Vibe FX",
+    "note": "Lounge ideas",
+    "track": "Lamp Hour"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0
+    ],
+    [
+     "pv-glass",
+     0.1,
+     -23,
+     0
+    ],
+    [
+     "pv-whip",
+     0.32,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.55,
+     -21,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.86,
+     -17,
+     0
+    ],
+    [
+     "pv-whoosh",
+     0.9,
+     -20,
+     0
+    ]
+   ],
+   "sprite": [
+    9,
+    7
+   ]
+  },
+  {
+   "id": "ls_stained-glass",
+   "name": "Stained Glass",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.212,
+   "desc": "His whole figure is rebuilt pane by pane as leaded cathedral glass in sage, amber, walnut and parchment; warm lamp light glows through the panes, then the glass melts back down into him.",
+   "use": "Openers, 'masterpiece' or craftsmanship beats, and any moment where the speaker should feel iconic and precious.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "label": "Cathedral glass \u00b7 leaded"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.18,
+     -16,
+     0.1
+    ],
+    [
+     "pv-glow",
+     0.42,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -19
+    ]
+   ],
+   "sprite": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "ls_shade-type",
+   "name": "Shade Type",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.212,
+   "t1": 2.374,
+   "desc": "The camera eases toward the table lamp and a word wraps around its cream shade, the letters glowing through the fabric as they turn around the shade's curve and disappear behind it.",
+   "use": "A single mood word or keyword that should feel warm and ambient, built into the room rather than stuck on top.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "GLOW"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -16,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -20,
+     0.45
+    ],
+    [
+     "pv-whoosh",
+     0.3,
+     -22,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -21,
+     0.4
+    ]
+   ],
+   "sprite": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "ls_focus-mode",
+   "name": "Focus Mode",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.374,
+   "t1": 3.535,
+   "desc": "A smoked-glass 'Focus' pill with an amber crescent moon expands into a status banner while the lounge behind him melts into soft bokeh and dims, leaving him crisp and lit.",
+   "use": "Deep-work, 'cut the noise' or 'pay attention to this' moments, and any line that should isolate the speaker from everything around him.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "title": "Focus",
+    "sub": "Notifications silenced \u00b7 until 9 pm"
+   },
+   "sfx": [
+    [
+     "pv-pop2",
+     0,
+     -18
+    ],
+    [
+     "pv-pad",
+     0.06,
+     -22
+    ],
+    [
+     "pv-glow",
+     0.2,
+     -21
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -23
+    ],
+    [
+     "pv-reverse",
+     0.94,
+     -20
+    ]
+   ],
+   "sprite": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "ls_network-graph",
+   "name": "Network Graph",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.535,
+   "t1": 4.697,
+   "desc": "A portrait ring locks around his head and labelled nodes spring out of it across the gallery wall, linking up into a living network graph with light pulsing along the threads and a node count ticking up.",
+   "use": "Networking, community, 'everything connects' or audience-growth lines, and any point about relationships between ideas.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "hubs": [
+     "Ideas",
+     "Craft",
+     "Taste",
+     "Time",
+     "People",
+     "Reach"
+    ],
+    "count": 128
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0,
+     -18
+    ],
+    [
+     "pv-pop2",
+     0.12,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-pop3",
+     0.2,
+     -21,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24,
+     -0.2
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -20
+    ]
+   ],
+   "sprite": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "ls_ice-cube",
+   "name": "Ice Cube",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.697,
+   "t1": 5.859,
+   "desc": "A heavy crystal tumbler of amber drink rises onto the sofa and an ice cube with a word frozen inside drops in with a clink and a splash, bobbing to the surface as ripples settle.",
+   "use": "Chill, 'cool down', 'on the rocks' or evening-ritual moments, and any single word that should land with a satisfying clink.",
+   "needs": [],
+   "params": {
+    "word": "chill"
+   },
+   "sfx": [
+    [
+     "pv-pop3",
+     0,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-whoosh",
+     0.08,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.27,
+     -13,
+     -0.5
+    ],
+    [
+     "bubble",
+     0.3,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24,
+     -0.5
+    ],
+    [
+     "pv-swipe",
+     0.98,
+     -21,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "ls_wallpaper",
+   "name": "Wallpaper",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.859,
+   "t1": 7.021,
+   "desc": "Three drops of sage Art-Deco wallpaper unroll down the wall behind him to a walnut picture rail, papering over the gallery wall behind the table lamp and lit by both lamps; then the paper peels away corner-first.",
+   "use": "Makeovers, 'change the backdrop', rebrands or before/after moments, and any line about setting the mood of a space.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "ground": "#8E9B77",
+    "line": "#F3E8D2"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -21
+    ],
+    [
+     "paper",
+     0.1,
+     -20,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.36,
+     -19
+    ],
+    [
+     "paper",
+     0.76,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.8,
+     -19
+    ]
+   ],
+   "sprite": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "ls_candlelight",
+   "name": "Candlelight",
+   "cat": "camera",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.021,
+   "t1": 8.183,
+   "desc": "The lounge drops to candlelight: the exposure dims and warms, a tiny flame catches in the brass votive on the sideboard, and its flicker plays across the wall and his face while the colour temperature counts down to 1,850 K.",
+   "use": "Intimate, late-night or 'slow down' moments, confessions and storytelling beats that should feel close and warm.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "kelvin": 1850
+   },
+   "sfx": [
+    [
+     "pv-reverse",
+     0,
+     -20
+    ],
+    [
+     "snap",
+     0.14,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-glow",
+     0.18,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -24
+    ]
+   ],
+   "sprite": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "ls_fortune-cookie",
+   "name": "Fortune Cookie",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.183,
+   "t1": 9.345,
+   "desc": "A golden fortune cookie drops in front of him and cracks in two with a scatter of crumbs, and a letterpressed paper slip slides out between the halves carrying the line and a row of lucky numbers.",
+   "use": "Predictions, tips, 'here's your sign' or one-line wisdom, and any punchline that should feel like a little reveal.",
+   "needs": [],
+   "params": {
+    "line": "Your best idea is already <i>in the room.</i>",
+    "lucky": "07 \u00b7 12 \u00b7 24 \u00b7 31"
+   },
+   "sfx": [
+    [
+     "pv-pop3",
+     0,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.1,
+     -20
+    ],
+    [
+     "snap",
+     0.3,
+     -15
+    ],
+    [
+     "paper",
+     0.34,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.56,
+     -22
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -20
+    ]
+   ],
+   "sprite": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "ls_audio-guide",
+   "name": "Audio Guide",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.345,
+   "t1": 10.506,
+   "desc": "A brass museum audio-guide stop '12' appears on the wall beneath the big gallery print, and a walnut audio-guide handset rises beside him, keys in 1-2 and plays the track with a moving waveform and timecode.",
+   "use": "Explainers, walkthroughs, 'let me give you the tour' moments, or numbering a tip as if it were an exhibit.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "stop": "12",
+    "title": "The Lounge, Evening",
+    "meta": "Untitled \u00b7 2026"
+   },
+   "sfx": [
+    [
+     "pv-pop2",
+     0,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.06,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.3,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.42,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-glow",
+     0.58,
+     -23
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -20,
+     -0.4
+    ]
+   ],
+   "sprite": [
+    8,
+    8
+   ]
+  },
+  {
+   "id": "ls_split-the-bill",
+   "name": "Split the Bill",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r09",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.506,
+   "t1": 11.9333,
+   "desc": "A smoked-glass bill card slides up over his knee with the evening's total; three avatars pop in, the total bar splits into three sliding shares while each amount counts up, and an amber 'Settled' tick lands.",
+   "use": "Money, splitting costs, sharing credit or 'everyone pays their part' moments, and any point about dividing something fairly.",
+   "needs": [],
+   "params": {
+    "place": "Dinner at Lamp Hour",
+    "total": 186.4,
+    "people": [
+     "AV",
+     "MK",
+     "JR"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19
+    ],
+    [
+     "pv-pop",
+     0.22,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-pop2",
+     0.28,
+     -21
+    ],
+    [
+     "pv-pop3",
+     0.34,
+     -21,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24
+    ],
+    [
+     "cash",
+     0.92,
+     -22
+    ],
+    [
+     "pv-chime",
+     0.96,
+     -20
+    ],
+    [
+     "pv-whip",
+     1.25,
+     -20
+    ]
+   ],
+   "sprite": [
+    9,
+    8
+   ]
+  },
+  {
+   "id": "ls_pyrography",
+   "name": "Pyrography",
+   "cat": "person",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.234,
+   "desc": "A walnut-framed wood panel slides onto the wall and a glowing ember tip sweeps across it, burning his live line portrait into the grain row by row while smoke curls off the burn; a burnt signature lands and the panel slides away.",
+   "use": "Craft, 'made by hand', personal-brand or origin-story moments, and any intro that should feel artisanal and permanent.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "signature": "ideabro '26"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -20,
+     -0.4
+    ],
+    [
+     "pv-riser",
+     0.18,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-typing",
+     0.2,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-glow",
+     0.8,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1.02,
+     -19,
+     -0.5
+    ]
+   ],
+   "sprite": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "ls_book-spines",
+   "name": "Book Spines",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.234,
+   "t1": 2.419,
+   "desc": "The book stack on the sideboard grows tall as cloth-bound hardbacks rise out of it, their spines spelling a phrase in embossed brass-foil capitals in the lamp light, then the stack sinks back to its normal height.",
+   "use": "Learning, reading lists, 'the lessons I'd keep' or any short phrase of 3-4 words that should feel literary and collected.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "words": [
+     "GOOD",
+     "IDEAS",
+     "TAKE",
+     "TIME"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.1,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.22,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.28,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-shimmer",
+     0.4,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -21,
+     -0.3
+    ]
+   ],
+   "sprite": [
+    1,
+    9
+   ]
+  },
+  {
+   "id": "ls_wifi-card",
+   "name": "Wi-Fi Card",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.419,
+   "t1": 3.603,
+   "desc": "A walnut-framed, letterpressed guest Wi-Fi card pops up on the sideboard like a printed house card; the camera leans in, scan brackets lock onto its QR code, a light sweeps across it and an amber 'Connected' tick lands.",
+   "use": "Links, resources, 'scan this', join-my-community or 'get access' moments, and any call to action that should feel hospitable.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "network": "LampHour_Guest",
+    "password": "slowevenings"
+   },
+   "sfx": [
+    [
+     "pv-pop2",
+     0,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.08,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-whoosh",
+     0.12,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -21,
+     -0.3
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-chime",
+     0.74,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     1,
+     -21
+    ]
+   ],
+   "sprite": [
+    2,
+    9
+   ]
+  },
+  {
+   "id": "ls_frame-bars",
+   "name": "Frame Bars",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.603,
+   "t1": 4.787,
+   "desc": "Four of the real gallery frames behind him slide onto one baseline and stretch upward into the bars of a bar chart, their prints giving way to cream mats where the values count up, the tallest marked in lamp amber, before they shrink back into the wall.",
+   "use": "Growth, comparisons, year-on-year numbers or rankings, when the data should feel like part of the room rather than a slide.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "values": [
+     46,
+     100,
+     75,
+     67
+    ],
+    "labels": [
+     "'23",
+     "'24",
+     "'25",
+     "'26"
+    ],
+    "unit": "%"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.18,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.24,
+     -22,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -22,
+     0.5
+    ],
+    [
+     "pv-riser",
+     0.14,
+     -25
+    ],
+    [
+     "pv-pop",
+     0.62,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -21
+    ]
+   ],
+   "sprite": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "ls_rotary-dial",
+   "name": "Rotary Dial",
+   "cat": "decor",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.787,
+   "t1": 5.971,
+   "desc": "A vintage espresso-bakelite rotary dial with a brass finger stop tilts into view and spins digit by digit, each pull whirring back on its governor, while the dialled code types into its parchment centre label.",
+   "use": "Codes, phone numbers, 'call me', nostalgia or retro moments, and any three- or four-digit number worth spelling out.",
+   "needs": [],
+   "params": {
+    "code": "312",
+    "label": "Lounge \u00b7 Ext."
+   },
+   "sfx": [
+    [
+     "pv-pop3",
+     0,
+     -19
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -24
+    ],
+    [
+     "pv-click",
+     0.18,
+     -19
+    ],
+    [
+     "tick-tock",
+     0.32,
+     -24
+    ],
+    [
+     "pv-click",
+     0.46,
+     -19
+    ],
+    [
+     "tick-tock",
+     0.58,
+     -24
+    ],
+    [
+     "pv-click",
+     0.72,
+     -19
+    ],
+    [
+     "tick-tock",
+     0.86,
+     -24
+    ],
+    [
+     "pv-whip",
+     1,
+     -20
+    ]
+   ],
+   "sprite": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "ls_bevel-mat",
+   "name": "Bevel Mat",
+   "cat": "frame",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 6,
+   "of": 10,
+   "t0": 5.971,
+   "t1": 7.156,
+   "desc": "A cream museum mat closes in around him with a crisp white bevel-cut window catching the lamp light, a thin brass rim draws around the edge and a pencil edition number, title and signature write themselves on the mat.",
+   "use": "Hero moments, portfolio pieces, 'this is the one' beats or framing a product or person as a work of art.",
+   "needs": [],
+   "params": {
+    "edition": "3/50",
+    "title": "Evening, seated",
+    "signature": "ideabro"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.16,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.24,
+     -22
+    ],
+    [
+     "pv-typing",
+     0.42,
+     -26
+    ],
+    [
+     "paper",
+     0.5,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -19
+    ]
+   ],
+   "sprite": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "ls_paper-diorama",
+   "name": "Paper Diorama",
+   "cat": "camera",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.156,
+   "t1": 8.34,
+   "desc": "The shot splits into hand-cut paper layers (wall, sideboard, sofa and him), each with a white paper edge and a soft shadow on the layer behind, and they sway in parallax like a lamp-lit shadow-box diorama before flattening back into the footage.",
+   "use": "Storytelling, 'behind the scenes', craft or playful explainer moments, and any transition that should add depth to a locked-off shot.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15
+    ],
+    [
+     "pv-whoosh",
+     0.04,
+     -22
+    ],
+    [
+     "paper",
+     0.12,
+     -20,
+     0.3
+    ],
+    [
+     "pv-pad",
+     0.2,
+     -25
+    ],
+    [
+     "paper",
+     0.92,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -22
+    ]
+   ],
+   "sprite": [
+    6,
+    9
+   ]
+  },
+  {
+   "id": "ls_telegram",
+   "name": "Telegram",
+   "cat": "text",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.34,
+   "t1": 9.524,
+   "desc": "A cream telegram form lands over his knee and strips of ticker tape print out letter by letter, sliding in and pasting onto the form one line at a time until the last strip stamps STOP in lamp-amber ink.",
+   "use": "Announcements, urgent news, short messages or a punchy two-line statement, especially anything that ends with a full stop for emphasis.",
+   "needs": [],
+   "params": {
+    "lines": [
+     "MEET ME IN THE LOUNGE",
+     "BRING YOUR BEST IDEA"
+    ],
+    "to": "THE VIEWER",
+    "no": "N\u00ba 0412"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.08,
+     -22
+    ],
+    [
+     "pv-typing",
+     0.16,
+     -18
+    ],
+    [
+     "paper",
+     0.36,
+     -22,
+     0.2
+    ],
+    [
+     "pv-typing",
+     0.4,
+     -18
+    ],
+    [
+     "paper",
+     0.6,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-thump",
+     0.7,
+     -15
+    ],
+    [
+     "pv-swipe",
+     1,
+     -20
+    ]
+   ],
+   "sprite": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "ls_pop-quiz",
+   "name": "Pop Quiz",
+   "cat": "ui",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.524,
+   "t1": 10.709,
+   "desc": "A smoked-glass pop-quiz card slides up with a serif question and three A/B/C answers; a tap ripples on the right one, it fills lamp amber with a tick while the other answers dim and reveal their vote shares.",
+   "use": "Engagement hooks, myth-busting, 'guess before I tell you' moments and any question you want viewers to answer in the comments.",
+   "needs": [],
+   "params": {
+    "q": "What makes a reel feel <i>premium?</i>",
+    "options": [
+     "More effects",
+     "Restraint",
+     "Louder music"
+    ],
+    "correct": 1,
+    "votes": [
+     18,
+     71,
+     11
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19
+    ],
+    [
+     "pv-pop",
+     0.16,
+     -23
+    ],
+    [
+     "pv-pop2",
+     0.21,
+     -23
+    ],
+    [
+     "pv-pop3",
+     0.26,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -22
+    ],
+    [
+     "pv-click",
+     0.5,
+     -16
+    ],
+    [
+     "success",
+     0.56,
+     -21
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -20
+    ]
+   ],
+   "sprite": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "ls_marimekko",
+   "name": "Marimekko",
+   "cat": "data",
+   "bg": "lounge-sofa",
+   "reel": "ls_r10",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.709,
+   "t1": 11.9333,
+   "desc": "A smoked-glass card builds a Marimekko mosaic chart left to right: columns of different widths slide open and split into stacked parchment, sage and walnut segments with their shares, one key segment glowing lamp amber.",
+   "use": "Market share, 'where the time / money goes' breakdowns and any two-level split where both the size of each group and its mix matter.",
+   "needs": [],
+   "params": {
+    "title": "Where the <i>evening</i> goes",
+    "cols": [
+     [
+      "Lounge",
+      0.36,
+      [
+       0.3,
+       0.46,
+       0.24
+      ]
+     ],
+     [
+      "Kitchen",
+      0.26,
+      [
+       0.52,
+       0.28,
+       0.2
+      ]
+     ],
+     [
+      "Study",
+      0.22,
+      [
+       0.22,
+       0.2,
+       0.58
+      ]
+     ],
+     [
+      "Garden",
+      0.16,
+      [
+       0.4,
+       0.35,
+       0.25
+      ]
+     ]
+    ],
+    "series": [
+     "Talk",
+     "Read",
+     "Rest"
+    ],
+    "key": [
+     0,
+     1
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.18,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -22,
+     -0.15
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -22,
+     0.15
+    ],
+    [
+     "pv-tick2",
+     0.54,
+     -22,
+     0.5
+    ],
+    [
+     "pv-glow",
+     0.66,
+     -22
+    ],
+    [
+     "pv-whip",
+     1.04,
+     -20
+    ]
+   ],
+   "sprite": [
+    9,
+    9
+   ]
+  }
+ ],
+ "reels": [
+  {
+   "id": "ls_r01",
+   "bg": "lounge-sofa",
+   "names": [
+    "Frame Hop",
+    "Shelf Letters",
+    "Podcast Player",
+    "Pin and String",
+    "Radio Tuner",
+    "Salon Grid",
+    "Darkroom",
+    "Library Card",
+    "Skip Intro",
+    "Arc Diagram"
+   ]
+  },
+  {
+   "id": "ls_r02",
+   "bg": "lounge-sofa",
+   "names": [
+    "Living Frames",
+    "Cushion Stitch",
+    "Memories",
+    "Stack Chart",
+    "Chess Move",
+    "Bead Curtain",
+    "Oil Study",
+    "Napkin Sketch",
+    "Up Next",
+    "Hex Map"
+   ]
+  },
+  {
+   "id": "ls_r03",
+   "bg": "lounge-sofa",
+   "names": [
+    "Seat Shift",
+    "Matchbook",
+    "Live Photo",
+    "Floor Plan",
+    "Drawer Reveal",
+    "Throw Blanket",
+    "String Art",
+    "Wine Label",
+    "Who's Watching",
+    "Parliament Chart"
+   ]
+  },
+  {
+   "id": "ls_r04",
+   "bg": "lounge-sofa",
+   "names": [
+    "Cushion Bounce",
+    "Cocktail Menu",
+    "Look Up",
+    "Spinning Globe",
+    "Reupholster",
+    "Pillow Toss",
+    "Pattern Repeat",
+    "Recipe Card",
+    "Software Update",
+    "Sheet Music"
+   ]
+  },
+  {
+   "id": "ls_r05",
+   "bg": "lounge-sofa",
+   "names": [
+    "Synonyms",
+    "Magic Eraser",
+    "Shadow Puppet",
+    "Waveform Print",
+    "Velvet Rope",
+    "Gallery Split",
+    "Sofa Sink",
+    "Drop Request",
+    "Salon Hang",
+    "Cookie Banner"
+   ]
+  },
+  {
+   "id": "ls_r06",
+   "bg": "lounge-sofa",
+   "names": [
+    "Picture Lights",
+    "Smart Home",
+    "Light Painting",
+    "Candle Timer",
+    "Applause Sign",
+    "Golden Ratio",
+    "Ampersand",
+    "Context Menu",
+    "Crooked Frames",
+    "Password Strength"
+   ]
+  },
+  {
+   "id": "ls_r07",
+   "bg": "lounge-sofa",
+   "names": [
+    "Velvet Script",
+    "Doorbell",
+    "Palm Orb",
+    "Sunburst",
+    "Dominoes",
+    "Velvet Wipe",
+    "Lamp Bloom",
+    "Ex Libris",
+    "RSVP",
+    "Pull to Refresh"
+   ]
+  },
+  {
+   "id": "ls_r08",
+   "bg": "lounge-sofa",
+   "names": [
+    "Voice Ripples",
+    "Steam Script",
+    "Screen Time",
+    "Chord Diagram",
+    "Reserved Sign",
+    "Hardcover",
+    "Lamp Beam",
+    "Wall Decal",
+    "Calculator",
+    "App Switcher"
+   ]
+  },
+  {
+   "id": "ls_r09",
+   "bg": "lounge-sofa",
+   "names": [
+    "Stained Glass",
+    "Shade Type",
+    "Focus Mode",
+    "Network Graph",
+    "Ice Cube",
+    "Wallpaper",
+    "Candlelight",
+    "Fortune Cookie",
+    "Audio Guide",
+    "Split the Bill"
+   ]
+  },
+  {
+   "id": "ls_r10",
+   "bg": "lounge-sofa",
+   "names": [
+    "Pyrography",
+    "Book Spines",
+    "Wi-Fi Card",
+    "Frame Bars",
+    "Rotary Dial",
+    "Bevel Mat",
+    "Paper Diorama",
+    "Telegram",
+    "Pop Quiz",
+    "Marimekko"
+   ]
+  }
+ ]
+}

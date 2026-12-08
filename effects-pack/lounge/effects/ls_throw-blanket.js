@@ -10,24 +10,27 @@ FX.def("ls_throw-blanket", {
   pre: 0.02, post: 0.06,
   sfx: [["pv-whoosh", 0.0, -14, -0.5], ["paper", 0.18, -18, -0.2], ["pv-thump", 0.3, -20, 0], ["pv-pad", 0.36, -26, 0], ["pv-swipe", 0.64, -15, 0.4], ["pv-whoosh", 0.7, -19, 0.5]],
   setup(L) {
-    const TW = 1180, TH = 2400, CW = 76, RH = 56;
+    const TW = 1180, TH = 2400, CW = 72, RH = 46;
     const tx = document.createElement("canvas"); tx.width = TW; tx.height = TH;
     const g = tx.getContext("2d"), r = rng(4242);
     g.fillStyle = "#5E4D3A"; g.fillRect(0, 0, TW, TH);
     const rows = Math.ceil(TH / RH), cols = Math.ceil(TW / CW);
     const stripe = (row) => { const fromHem = rows - 1 - row; return (fromHem >= 3 && fromHem <= 4) || fromHem === 7 || (fromHem >= 40 && fromHem <= 41); };
-    for (let row = 0; row < rows; row++) for (let c = 0; c < cols; c++) {
+    // stockinette: columns of V stitches; rows are painted bottom-up so each row's V tips tuck over the tops of the row
+    // below, the way real knit stitches interlock (no scallop rows)
+    for (let row = rows - 1; row >= 0; row--) for (let c = 0; c < cols; c++) {
       const x = c * CW + (row % 2 ? 0 : 0), y = row * RH;
       const sg = stripe(row);
-      [[-1, 21], [1, 55]].forEach(([dir, ox]) => {
-        g.save(); g.translate(x + ox, y + 31); g.rotate(dir * 0.46);
-        const gr = g.createRadialGradient(-6, -14, 3, 0, 0, 36);
+      [[-1, 23], [1, 49]].forEach(([dir, ox]) => {
+        g.save(); g.translate(x + ox, y + 26); g.rotate(dir * 0.62);
+        const gr = g.createRadialGradient(-dir * 4, -12, 2, 0, 2, 34);
         if (sg) { gr.addColorStop(0, "#8E9E78"); gr.addColorStop(0.55, "#62734F"); gr.addColorStop(1, "#33402A"); }
         else { gr.addColorStop(0, "#EEE1C7"); gr.addColorStop(0.55, "#CDB894"); gr.addColorStop(1, "#7A6448"); }
-        g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, 19, 35, 0, 0, Math.PI * 2); g.fill();
+        g.shadowColor = "rgba(30,20,10,.55)"; g.shadowBlur = 6; g.shadowOffsetY = 4;
+        g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, 15, 33, 0, 0, Math.PI * 2); g.fill(); g.shadowColor = "transparent";
         // plied yarn twist lines
         g.strokeStyle = sg ? "rgba(40,48,30,.35)" : "rgba(120,96,64,.32)"; g.lineWidth = 1.2;
-        for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(-14, k * 9 - 8); g.quadraticCurveTo(0, k * 9, 14, k * 9 + 8); g.stroke(); }
+        for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(-11, k * 9 - 7); g.quadraticCurveTo(0, k * 9, 11, k * 9 + 7); g.stroke(); }
         g.restore();
       });
     }
@@ -37,7 +40,7 @@ FX.def("ls_throw-blanket", {
       g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
     }
     const cv = el("canvas", "", L.TOP); cv.width = 1080; cv.height = 1920;
-    cv.style.cssText = "position:absolute;left:0;top:0;filter:blur(1.1px);";
+    cv.style.cssText = "position:absolute;left:0;top:0;filter:blur(.5px);";
     return { tx, TW, TH, cv };
   },
   frame(k, L, s) {
