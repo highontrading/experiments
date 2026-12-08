@@ -81,7 +81,7 @@ FX.def("phone-in-hand", {
     L.cam({ s: 1 + 0.08 * clamp(m) });
     // screen content: live footage, feed peeks at the next reel and springs back
     L.frameEl(s.cur, k.ft);
-    L.frameEl(s.nxt, clamp(k.ft + 120, 0, 359));
+    L.frameEl(s.nxt, clamp(k.ft + 120, 0, SN1));
     const up = ioCubic(clamp((lt - 0.42) / 0.26)), back = spring(lt - 0.72, 0.62, 15);
     const scroll = 300 * up * (1 - clamp(back, 0, 1.2));
     s.feed.style.transform = `translateY(${(-scroll).toFixed(1)}px)`;

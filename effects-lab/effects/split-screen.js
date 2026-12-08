@@ -59,7 +59,7 @@ FX.def("split-screen", {
     A.inner.style.transform = `translate(${(pAx - ZA * hx).toFixed(2)}px,${(pAy - ZA * faceY).toFixed(2)}px) scale(${ZA.toFixed(4)})`;
     // B content: wide replay from earlier (catches up as the panels rejoin), pulled back to show the full figure
     const off = Math.round(36 * ioSine(clamp((a - 0.35) / 0.65)));
-    const fB = clamp(k.ft - off, 0, 359);
+    const fB = clamp(k.ft - off, 0, SN1);
     L.frameEl(B.inner, fB);
     const ZB = 1 + 0.04 * a, bx = 560, by = 980;
     const pBx = lerp(bx - 540, wB / 2, clamp(a)), pBy = lerp(by, by + 30, clamp(a));

@@ -35,14 +35,14 @@ FX.def("rewind", {
     const B = back * (1 - snap);
     const vNow = lt < 0.92 ? speed(lt) : 1 + 14 * Math.sin(snap * Math.PI);
     const ftime = k.t - B;
-    const f24 = clamp(Math.round(ftime * 24), 0, 359);
+    const f24 = clamp(Math.round(ftime * SF), 0, SN1);
     L.foot(f24);
     L.cut(true);
     // motion ghosts: where he just was (later frames while reversing, earlier while snapping forward)
     const dir = vNow < 0 ? 1 : -1, mag = clamp(Math.abs(vNow) / 3);
     s.ghosts.forEach((g, i) => {
       const off = dir * (i + 1) * 4;
-      L.person(g, clamp(f24 + off, 0, 359));
+      L.person(g, clamp(f24 + off, 0, SN1));
       g.style.opacity = (mag * [0.3, 0.18, 0.1][i] * (1 - k.out(0.1))).toFixed(3);
       g.style.filter = `brightness(${(0.95 - 0.08 * i).toFixed(2)}) blur(${(0.4 + 0.4 * i).toFixed(1)}px)`;
     });

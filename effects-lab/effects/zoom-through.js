@@ -18,7 +18,7 @@ FX.def("zoom-through", {
     const lt = k.lt, d = k.d;
     // smoothed lens position (left lens) from the head track
     let lx = 0, ly = 0, n = 0;
-    for (let f = k.ft - 2; f <= k.ft + 2; f++) { const tr = L.track(clamp(f, 0, 359)); if (!tr) continue;
+    for (let f = k.ft - 2; f <= k.ft + 2; f++) { const tr = L.track(clamp(f, 0, SN1)); if (!tr) continue;
       const [cx, ht, hw, ch] = tr.head; lx += cx - 0.52 * hw; ly += ht + 0.565 * (ch - ht); n++; }
     lx /= n; ly /= n;
     // zoom curve (log scale): anticipation, dive, black, pull-out, settle

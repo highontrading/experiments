@@ -34,7 +34,7 @@ FX.def("freeze-frame", {
   frame(k, L, s) {
     const lt = k.lt;
     const frozen = lt >= 0.05 && lt < 1.1;
-    const fz = Math.floor((k.t0 + 0.05) * 24);
+    const fz = Math.floor((k.t0 + 0.05) * SF);
     if (frozen) L.foot(fz);
     // shutter blades snap shut for two frames, then open on the frozen frame
     const sh = lt < 0 ? 0 : lt < 0.03 ? oCubic(lt / 0.03) : lt < 0.05 ? 1 : 1 - oExpo(clamp((lt - 0.05) / 0.09));

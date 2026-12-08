@@ -47,14 +47,14 @@
     frame(k, L, s) {
       const lt = clamp(k.lt, 0, D);
       const v = vAt(lt, VS);
-      const ft = (k.t0 + integ(lt, VS)) * 24;
+      const ft = (k.t0 + integ(lt, VS)) * SF;
       const f0 = Math.floor(ft + 1e-6), fr = ft - f0;
       L.foot(f0);
       const fastAmt = clamp((v - 1) / (FAST - 1));
       const slowAmt = clamp((1 - v) / (1 - VS));
       // frame blending between neighbouring source frames (smooth slow motion)
       const bw = fr * clamp(Math.min(lt / 0.05, (D - lt) / 0.2));
-      vis(s.blend, bw > 0.01); if (bw > 0.01) { L.frameEl(s.blend, Math.min(359, f0 + 1)); s.blend.style.opacity = bw.toFixed(3); }
+      vis(s.blend, bw > 0.01); if (bw > 0.01) { L.frameEl(s.blend, Math.min(SN1, f0 + 1)); s.blend.style.opacity = bw.toFixed(3); }
       // motion trails while fast
       [[s.e1, 2, 0.34], [s.e2, 4, 0.2]].forEach(([e, o, a]) => { const w = a * fastAmt;
         vis(e, w > 0.01); if (w > 0.01) { L.frameEl(e, Math.max(0, f0 - o)); e.style.opacity = w.toFixed(3); } });

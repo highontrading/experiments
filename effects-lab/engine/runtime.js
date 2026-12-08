@@ -45,6 +45,8 @@
 // ---------------------------------------------------------------------------------------------
 "use strict";
 const CFG = window.CFG, FPS = CFG.fps, T = CFG.T, W = 1080, H = 1920;
+const SF = CFG.srcFps, SN1 = CFG.srcN - 1;   // footage frame rate + last footage frame (reel: 24 / 359)
+const EDIT = CFG.mode === "edit";           // inside Vibe Editor: no HUD, no grain/vignette, per-use params
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const prog = (t, t0, d) => clamp((t - t0) / d);
 const lerp = (a, b, p) => a + (b - a) * p;
@@ -80,9 +82,18 @@ const CB = ids("cb"), CF = ids("cf"), GRAIN = ids("grain");
 const cb = CB.getContext("2d"), cf = CF.getContext("2d");
 const VIMG = el("img", "", VID), PLATE = el("img", "", BGL);
 const CUTEL = el("div", "person", CUTL);
-const TRACK = CFG.track.frames;
-const srcUrl = (f) => `${CFG.src}/${pad5(f + 1)}.jpg`, maskUrl = (f) => `${CFG.mask}/${pad5(f + 1)}.png`,
-  cutUrl = (f) => `${CFG.cut}/${pad5(f + 1)}.webp`;   // person with alpha (pre-composited: CSS masks are unreliable)
+const TRACK = CFG.track.frames;   // array (reel) or {frame: row} (edit mode: only the frames the effects use)
+const DEFTRACK = { head: [540, 560, 120, 860], body: [300, 560, 780, 1920] };
+const trackAt = (f) => TRACK[clamp(Math.round(f), 0, SN1)] || TRACK[nearest(f)] || DEFTRACK;
+let TKEYS = null;
+function nearest(f) { if (Array.isArray(TRACK)) return clamp(Math.round(f), 0, TRACK.length - 1);
+  TKEYS = TKEYS || Object.keys(TRACK).map(Number).sort((a, b) => a - b); let best = TKEYS[0];
+  for (const x of TKEYS) if (Math.abs(x - f) < Math.abs(best - f)) best = x; return best; }
+const cf5 = (f) => pad5(clamp(Math.round(f), 0, SN1) + 1);
+const USED = new Set();   // probe mode: footage frames asked for (s:<f> full frame, c:<f> cut-out)
+const srcUrl = (f) => (USED.add("s:" + cf5(f)), `${CFG.src}/${cf5(f)}.jpg`),
+  maskUrl = (f) => (USED.add("c:" + cf5(f)), `${CFG.mask}/${cf5(f)}.png`),
+  cutUrl = (f) => (USED.add("c:" + cf5(f)), `${CFG.cut}/${cf5(f)}.webp`);   // person with alpha (pre-composited: CSS masks are unreliable)
 const footAt = (t) => clamp(Math.floor(t * CFG.srcFps + 1e-6), 0, CFG.srcN - 1);
 
 // ---------------------------------------------------------------- registry
@@ -119,7 +130,7 @@ function mkL(item) {
     frameEl(e, f) { f = f === undefined ? R.ft : f; const a = srcUrl(f); need(a);
       if (e.dataset.f != f) { e.style.backgroundImage = `url("${a}")`; e.style.backgroundSize = "100% 100%"; e.dataset.f = f; } },
     srcUrl, maskUrl, cutUrl, plateUrl: CFG.plate, need,
-    track: (f) => TRACK[f === undefined ? R.ft : f],
+    track: (f) => trackAt(f === undefined ? R.ft : f),
   };
   L.boxes = [L.BG, L.IB, L.IF, L.OV, L.TOP];
   return L;
@@ -133,8 +144,10 @@ function buildInst() { INST = ITEMS.map((it, i) => {
   if (!d) { console.error("missing effect", it.id); return null; }
   const L = mkL(it);
   let st = null;
-  try { st = d.setup ? d.setup(L) : null; } catch (e) { console.error("setup", it.id, e); }
-  return { it, d, L, st, i };
+  // per-use params (edit mode): the effect sees its defaults overridden by the item's params as this.params
+  const dd = it.params ? Object.assign(Object.create(d), { params: Object.assign({}, d.params || {}, it.params) }) : d;
+  try { st = dd.setup ? dd.setup.call(dd, L) : null; } catch (e) { console.error("setup", it.id, e); }
+  return { it, d: dd, L, st, i };
 }); }
 
 const hudBar = ids("hudBar"), hudCount = ids("hudCount"), hudName = ids("hudName"), hudCat = ids("hudCat");
@@ -189,7 +202,7 @@ window.renderAt = async (t) => {
   R = { cam: { s: 1, x: 0, y: 0, r: 0, blur: 0, ox: null, oy: null }, ft: footAt(t),
         vid: { filter: "", opacity: 1, hide: false, blur: 0 }, plateF: "", cut: { on: false, filter: "", opacity: 1, transform: "" },
         plate: false, hud: "full", grade: { grain: 1, vignette: 1 } };
-  const tr0 = TRACK[R.ft];
+  const tr0 = trackAt(R.ft);
   cb.setTransform(1, 0, 0, 1, 0, 0); cf.setTransform(1, 0, 0, 1, 0, 0); cb.clearRect(0, 0, W, H); cf.clearRect(0, 0, W, H);
   cb.globalAlpha = cf.globalAlpha = 1; cb.globalCompositeOperation = cf.globalCompositeOperation = "source-over"; cb.filter = cf.filter = "none";
   for (const ins of INST) {
@@ -199,7 +212,7 @@ window.renderAt = async (t) => {
     L.boxes.forEach(b => { if ((b.style.display === "block") !== on) b.style.display = on ? "block" : "none"; });
     if (!on) continue;
     const dd = it.t1 - it.t0, lt = t - it.t0;
-    const ft = R.ft, tr = TRACK[ft] || tr0;
+    const ft = R.ft, tr = trackAt(ft) || tr0;
     const k = { t, lt, d: dd, t0: it.t0, t1: it.t1, idx: ins.i, p: clamp(lt / dd), F, ft,
       head: tr.head, body: tr.body,
       inn: (s, e = oCubic) => e(clamp(lt / s)),
@@ -220,18 +233,20 @@ window.renderAt = async (t) => {
     CUTEL.style.opacity = R.cut.opacity; CUTEL.style.transform = R.cut.transform || "none";
   }
   // camera
-  const c = R.cam, tr = TRACK[R.ft] || tr0, ox = c.ox ?? tr.head[0], oy = c.oy ?? (tr.head[1] + tr.head[3]) / 2;
+  const c = R.cam, tr = trackAt(R.ft) || tr0, ox = c.ox ?? tr.head[0], oy = c.oy ?? (tr.head[1] + tr.head[3]) / 2;
   WORLD.style.transform = (c.s !== 1 || c.x || c.y || c.r)
     ? `translate(${(c.x + ox).toFixed(2)}px, ${(c.y + oy).toFixed(2)}px) rotate(${c.r.toFixed(3)}deg) scale(${c.s.toFixed(5)}) translate(${(-ox).toFixed(2)}px, ${(-oy).toFixed(2)}px)`
     : "none";
   WORLD.style.filter = c.blur > 0.05 ? `blur(${c.blur.toFixed(2)}px)` : "none";
-  hudUpdate(t, R.hud);
-  ids("grade").style.opacity = R.grade.vignette;
-  drawGrain(F, R.grade.grain);
+  hudUpdate(t, EDIT ? false : R.hud);
+  ids("grade").style.opacity = EDIT ? 0 : R.grade.vignette;
+  drawGrain(F, EDIT ? 0 : R.grade.grain);
+  if (window.PROBE) return;
   await decodeAll();
   await document.fonts.ready;
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 };
+window.probeUsed = () => [...USED];
 window.ready = (async () => {
   if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r));
   buildInst();

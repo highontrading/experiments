@@ -43,7 +43,7 @@ FX.def("polaroid", {
   frame(k, L, s) {
     const lt = k.lt;
     // freeze the frame that was on screen at t0
-    const f0 = Math.min(359, Math.floor(k.t0 * 24 + 1e-6));
+    const f0 = Math.min(SN1, Math.floor(k.t0 * SF + 1e-6));
     L.frameEl(s.photo, f0);
     // flash: hard on, soft decay
     const fl = lt < 0 ? 0 : lt < 0.03 ? 0.85 : 0.85 * Math.exp(-(lt - 0.03) * 16);

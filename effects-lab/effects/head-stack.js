@@ -24,7 +24,7 @@ FX.def("head-stack", {
     const H0 = chin - ht;                       // live head height
     const out = k.out(0.22, iCubic);
     const scales = [0.7, 0.55, 0.43], over = 0.3;   // each copy's chin hides behind the head below
-    const frames = [Math.max(0, k.ft - 4), Math.min(359, 300 + Math.round(k.lt * 14)), Math.max(0, k.ft - 9)];
+    const frames = [Math.max(0, k.ft - 4), Math.min(SN1, 300 + Math.round(k.lt * 14)), Math.max(0, k.ft - 9)];
     const xoff = [-10, 16, -6];
     let baseTop = ht, baseH = H0, baseX = hx;
     let topY = ht, cnt = 1;

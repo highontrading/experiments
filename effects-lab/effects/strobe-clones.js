@@ -56,7 +56,7 @@ FX.def("strobe-clones", {
       x = lerp(x, mx, pull);
       const life = clamp(1 - Math.max(0, age - 0.12) / LIFE);
       const op = 0.78 * Math.pow(0.8, i) * (0.35 + 0.65 * life) * (1 - pull);
-      const f24 = clamp(Math.floor((k.t0 + tau) * 24), 0, 359);
+      const f24 = clamp(Math.floor((k.t0 + tau) * SF), 0, SN1);
       L.person(d, f24);
       d.style.transform = `translateX(${x.toFixed(1)}px)`;
       d.style.opacity = op.toFixed(3);

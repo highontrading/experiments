@@ -21,7 +21,7 @@ FX.def("impact-frame", {
     const STROBE = 0.5, END = k.d - 0.11;
     const strobe = lt >= 0.03 && lt < STROBE, held = lt >= STROBE && lt < END;
     const inv = strobe && Math.floor(lt * 15) % 2 === 1;          // flips every 2 frames
-    const fImpact = Math.min(359, Math.floor((k.t0 + 0.03) * 24));
+    const fImpact = Math.min(SN1, Math.floor((k.t0 + 0.03) * SF));
     if (held) L.foot(fImpact + 2);
     if (lt < END) {
       L.video({ filter: inv ? "grayscale(1) contrast(3.4) brightness(1.15) invert(1)" : "grayscale(1) contrast(3.4) brightness(1.15)" });

@@ -76,7 +76,7 @@ FX.def("browser-window", {
     const pr = oQuint(rv);
     s.ph.style.clipPath = `inset(0 0 ${((1 - pr) * 100).toFixed(2)}% 0 round 18px)`;
     s.ph.style.opacity = rv > 0 ? 1 : 0;
-    L.frameEl(s.pi, Math.min(359, Math.floor((k.t0 + 0.55) * 24)));
+    L.frameEl(s.pi, Math.min(SN1, Math.floor((k.t0 + 0.55) * SF)));
     s.pi.style.backgroundSize = "100% 100%";
     s.pi.style.transform = `scale(${(1.12 - 0.08 * pr - 0.03 * clamp((lt - 0.75) / 0.45)).toFixed(4)})`;
     s.pi.style.filter = `blur(${((1 - pr) * 8).toFixed(2)}px)`;

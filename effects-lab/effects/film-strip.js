@@ -58,7 +58,7 @@ FX.def("film-strip", {
       const n = n0 + j - 3;
       const y = (n - c) * pitch;
       sl.sl.style.transform = `translateY(${y.toFixed(1)}px)`;
-      const f = clamp(Math.round(k.ft + (n - c) * 5), 0, 359);
+      const f = clamp(Math.round(k.ft + (n - c) * 5), 0, SN1);
       L.frameEl(sl.img, f);
       sl.img.style.borderRadius = (14 * g / S).toFixed(1) + "px";
       txt(sl.fn, `▸ ${String(12 + n).padStart(2, "0")}A`);

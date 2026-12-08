@@ -49,7 +49,7 @@ FX.def("triptych", {
       const zB = T.z * (1 + [0.09, -0.04, 0.1][i] * dr), txB = w / 2 - T.fx * zB + [0, 0, -14][i] * dr, tyB = h / 2 - T.fy * zB + [10, 0, -30][i] * dr;
       const z = lerp(zA, zB, sp), tx = lerp(txA, txB, sp), ty = lerp(tyA, tyB, sp);
       inner.style.transform = `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${z.toFixed(4)})`;
-      L.frameEl(inner, clamp(k.ft + Math.round(T.f * clamp(sp * 1.5)), 0, 359));
+      L.frameEl(inner, clamp(k.ft + Math.round(T.f * clamp(sp * 1.5)), 0, SN1));
       p.style.boxShadow = g > 0.01 ? `0 30px 80px rgba(0,0,0,${(0.55 * g).toFixed(3)})` : "none";
       p.style.borderRadius = (6 * g).toFixed(2) + "px";
       const la = clamp((lt - 0.3 - i * 0.06) / 0.2) * (1 - clamp(close * 3));
