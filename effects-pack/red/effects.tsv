@@ -1,0 +1,100 @@
+rd_liquid-chrome	Liquid Chrome	person	A	He turns to polished liquid chrome that reflects the crimson room, ripples, and melts back to skin.
+rd_glass-shatter	Glass Shatter	frame	A	The frame cracks from an impact point and the shards fall away to reveal the next shot.
+rd_electric-arcs	Electric Arcs	decor	A	Ivory lightning arcs crawl between his hands and the frame edges.
+rd_thermal-vision	Thermal Vision	camera	A	The shot switches to a refined thermal palette (ink to ivory) with a HUD readout.
+rd_double-exposure	Double Exposure	person	A	A second, larger profile of him bleeds through his silhouette like film double exposure.
+rd_datamosh-melt	Datamosh Melt	camera	A	Pixels smear in blocks along motion vectors and melt into the next frame.
+rd_pixel-sort	Pixel Sort	camera	A	Bright pixel runs sort downward from his figure in long vertical streaks.
+rd_barrel-roll	Barrel Roll	camera	A	The camera rolls a full 360 with motion blur and lands level.
+rd_step-print	Step-Print Smear	camera	A	Step-printed smeared motion, like a Hong Kong night film.
+rd_strike-replace	Strike and Replace	text	A	A word is struck through in ink and the right word writes in above it.
+rd_wax-drip	Wax Drip Type	text	A	A serif word melts with glossy wax drips running down from its letters.
+rd_countdown	Countdown	data	A	A film-leader countdown 3-2-1 with a sweeping hand and hairline cross.
+rd_news-ticker	News Ticker	ui	A	A refined broadcast lower ticker with a LIVE tag scrolls headlines.
+rd_system-alert	System Alert	ui	A	A macOS-style alert dialog drops in with two buttons and one gets clicked.
+rd_slot-machine	Slot Machine	data	A	Three reels spin and land on a matching row.
+rd_speed-gauge	Speed Gauge	data	A	An instrument gauge needle sweeps into the red zone.
+rd_leaderboard	Leaderboard	data	A	A ranked leaderboard reshuffles and his row climbs to number one.
+rd_crown-drop	Crown Drop	decor	A	A champagne-gold line crown drops onto his head with a glint.
+rd_venetian-blinds	Venetian Blinds	frame	A	Horizontal blinds rotate shut and open on the next look.
+rd_rain-glass	Rain on Glass	decor	A	Rain beads and runs down a pane of glass in front of the lens.
+rd_hand-held-text	Hand-Held Text	text	A	A word sits in his hand and moves with it.
+rd_silk-ribbon	Silk Ribbon	decor	N	A satin ribbon spirals around him, weaving behind and in front.
+rd_velvet-curtain	Velvet Curtain	frame	N	Velvet theatre curtains part to reveal him.
+rd_silhouette	Silhouette	person	N	He turns into a solid ink silhouette with an ivory rim light.
+rd_rim-light	Rim Light	person	N	A light sweep travels across him, leaving an ivory rim on his edges.
+rd_ascii-body	ASCII Body	person	N	His figure is redrawn in mono characters that resolve back into him.
+rd_screenprint	Screenprint	person	N	He becomes a two-ink screenprint with a slight misregistration.
+rd_contour-map	Contour Map	decor	N	Topographic contour lines radiate from his silhouette across the wall.
+rd_silhouette-echo	Silhouette Echo	person	N	Hairline outlines of his shape ripple outward across the backdrop.
+rd_slit-scan	Slit Scan	camera	N	A slit-scan time warp bends him row by row.
+rd_loupe	Loupe	camera	N	A jeweller's loupe glides in and magnifies his sunglasses.
+rd_cel-shade	Cel Shade	person	N	He flips into a posterized, cel-animated look with ink lines.
+rd_window-light	Window Light	decor	N	Window-pane shadows sweep across the wall and over him.
+rd_caustics	Caustics	decor	N	Rippling pool-light caustics play over the room.
+rd_negative-split	Negative Split	camera	N	A line sweeps across and flips one side into photo negative.
+rd_tall-stretch	Tall Stretch	person	N	He stretches tall like taffy and snaps back.
+rd_puppet-strings	Puppet Strings	person	N	Marionette strings drop to his hands and a control bar tilts.
+rd_lenticular	Lenticular	frame	N	A ridged lenticular print flips between two of his poses.
+rd_droste	Droste	frame	N	The shot recurses into itself, frame within frame, and spirals in.
+rd_rose-line	Rose Line	decor	N	A single-line rose draws itself on the wall behind him.
+rd_foil-emboss	Foil Emboss	text	N	A champagne foil word catches a moving specular glint.
+rd_deboss	Deboss	text	N	A word presses into the paper backdrop behind him.
+rd_origami-fold	Origami Fold	frame	N	The frame folds in half like paper and opens again.
+rd_paper-tunnel	Paper Tunnel	decor	N	Layered crimson paper-cut rings recede behind him.
+rd_gloss-sweep	Gloss Sweep	decor	N	A lacquer specular highlight sweeps diagonally across the frame.
+rd_silk-flow	Silk Flow	decor	N	A crimson silk sheet billows up behind him and falls away.
+rd_stencil-spray	Stencil Spray	text	N	A stencil word is sprayed onto the backdrop with soft overspray.
+rd_projector	Projector	text	N	A projector beam throws a flickering title onto the wall.
+rd_marquee-bulbs	Marquee Bulbs	text	N	A bulb-lit marquee word chases on.
+rd_ticket-stub	Ticket Stub	ui	N	An admit-one ticket slides in and tears at the perforation.
+rd_clapperboard	Clapperboard	ui	N	A slate with take info snaps shut.
+rd_opening-credits	Opening Credits	text	N	Widely spaced film credit cards fade in over the shot.
+rd_subtitles	Subtitles	text	N	Film subtitles switch languages line by line.
+rd_chapter-card	Chapter Card	text	N	A roman-numeral chapter card with a fine ornament.
+rd_drop-cap	Drop Cap	text	N	A giant illuminated drop letter with a set paragraph beside him.
+rd_echo-type	Echo Type	text	N	A word repeated in outlines receding into depth.
+rd_letter-window	Letter Window	text	N	Huge letters become windows onto a zoomed shot of him.
+rd_slice-type	Slice Type	text	N	A word slices horizontally and the halves slide apart around his head.
+rd_auction-lot	Auction Lot	ui	N	A lot card, rising bid counter and a SOLD gavel strike.
+rd_gallery-placard	Gallery Placard	ui	N	A museum wall label slides in beside him.
+rd_barcode-scan	Barcode Scan	ui	N	A barcode is scanned by a laser line and confirms.
+rd_press-badge	Press Badge	ui	N	A lanyard badge swings in and settles.
+rd_boarding-pass	Boarding Pass	ui	N	A boarding pass card arrives and its stub tears off.
+rd_now-playing	Now Playing	ui	N	A music player card with a scrubbing waveform.
+rd_face-unlock	Face Unlock	ui	N	Face ID brackets lock onto his face and tick.
+rd_weather-widget	Weather Widget	ui	N	A weather card with an animated glyph and temperature roll.
+rd_heart-monitor	Heart Monitor	data	N	An ECG trace runs across with a live BPM.
+rd_radar-ping	Radar Ping	data	N	A radar sweep finds him and drops a blip.
+rd_equalizer	Equalizer	data	N	Audio spectrum bars dance behind him.
+rd_lineup	Lineup	data	N	A police height chart rises behind him with a number placard.
+rd_outfit-callouts	Outfit Callouts	data	N	Leader lines label the tee, the shades and the chain.
+rd_colour-swatch	Colour Swatch	data	N	A swatch card samples the backdrop colour.
+rd_target-lock	Target Lock	camera	N	A reticle hunts and locks onto him.
+rd_dimension-lines	Dimension Lines	data	N	Architectural dimension lines measure him.
+rd_roulette	Roulette	data	N	A roulette wheel spins and the ball lands.
+rd_tarot-card	Tarot Card	frame	N	He is framed as a tarot card with a title.
+rd_dice-roll	Dice Roll	decor	N	Two dice tumble in and land.
+rd_bokeh-drift	Bokeh Drift	decor	N	Soft out-of-focus orbs drift past the lens.
+rd_snow-globe	Snow Globe	frame	N	A glass globe forms around him with falling snow.
+rd_gilded-frame	Gilded Frame	frame	N	An ornate gilded frame drops around him.
+rd_cameo	Cameo	frame	N	He is set into an oval cameo portrait.
+rd_contact-sheet	Contact Sheet	frame	N	A contact sheet of frames with one circled in grease pencil.
+rd_pendulum	Pendulum	camera	N	The camera swings like a pendulum and settles.
+rd_nine-grid	Nine Grid	frame	N	The frame splits into a 3x3 grid that each zoom differently.
+rd_rolling-shutter	Rolling Shutter	camera	N	The image skews and wobbles like a rolling shutter.
+rd_strip-shuffle	Strip Shuffle	frame	N	Horizontal strips slide out of register and lock back.
+rd_flip-book	Flip Book	frame	N	Flip-book pages riffle through his frames.
+rd_fisheye	Fisheye	camera	N	A barrel lens bulges the shot and relaxes.
+rd_paparazzi	Paparazzi	decor	N	Flash bulbs pop from all sides.
+rd_red-carpet	Red Carpet	decor	N	Stanchions and a velvet rope slide in at his feet.
+rd_monogram-wall	Monogram Wall	decor	N	A monogram pattern prints across the backdrop.
+rd_stitch-type	Stitch Type	text	N	A word stitches itself in ivory thread.
+rd_label-maker	Label Maker	text	N	An embossed label tape prints a word.
+rd_redacted	Redacted	text	N	Black redaction bars sweep over text then lift.
+rd_dossier	Dossier	ui	N	A classified folder opens with his photo clipped.
+rd_halo	Halo	decor	N	A thin ivory halo ring settles above his head.
+rd_scratch-off	Scratch Off	ui	N	A scratch card is scratched to reveal a word.
+rd_vortex	Vortex	frame	N	A swirl distortion twists the shot and unwinds.
+rd_vinyl	Vinyl	ui	N	A record label with his face spins up.
+rd_clock-wipe	Clock Wipe	frame	N	A radial wipe sweeps to a monochrome version and back.

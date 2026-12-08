@@ -1,0 +1,563 @@
+{
+ "categories": {
+  "person": "Person \u00b7 AI cut-out",
+  "camera": "Camera & video",
+  "text": "Text & titles",
+  "ui": "UI mockups",
+  "data": "Data & infographics",
+  "decor": "Decor & graphics",
+  "frame": "Frames & transitions"
+ },
+ "reels": [
+  {
+   "id": "rd_r01",
+   "effects": [
+    [
+     "rd_strike-replace",
+     "Strike and Replace",
+     "text"
+    ],
+    [
+     "rd_system-alert",
+     "System Alert",
+     "ui"
+    ],
+    [
+     "rd_silhouette",
+     "Silhouette",
+     "person"
+    ],
+    [
+     "rd_droste",
+     "Droste",
+     "frame"
+    ],
+    [
+     "rd_radar-ping",
+     "Radar Ping",
+     "data"
+    ],
+    [
+     "rd_rose-line",
+     "Rose Line",
+     "decor"
+    ],
+    [
+     "rd_target-lock",
+     "Target Lock",
+     "camera"
+    ],
+    [
+     "rd_chapter-card",
+     "Chapter Card",
+     "text"
+    ],
+    [
+     "rd_fisheye",
+     "Fisheye",
+     "camera"
+    ],
+    [
+     "rd_slice-type",
+     "Slice Type",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "rd_r02",
+   "effects": [
+    [
+     "rd_electric-arcs",
+     "Electric Arcs",
+     "decor"
+    ],
+    [
+     "rd_datamosh-melt",
+     "Datamosh Melt",
+     "camera"
+    ],
+    [
+     "rd_foil-emboss",
+     "Foil Emboss",
+     "text"
+    ],
+    [
+     "rd_auction-lot",
+     "Auction Lot",
+     "ui"
+    ],
+    [
+     "rd_screenprint",
+     "Screenprint",
+     "person"
+    ],
+    [
+     "rd_snow-globe",
+     "Snow Globe",
+     "frame"
+    ],
+    [
+     "rd_outfit-callouts",
+     "Outfit Callouts",
+     "data"
+    ],
+    [
+     "rd_silk-flow",
+     "Silk Flow",
+     "decor"
+    ],
+    [
+     "rd_roulette",
+     "Roulette",
+     "data"
+    ],
+    [
+     "rd_red-carpet",
+     "Red Carpet",
+     "decor"
+    ]
+   ]
+  },
+  {
+   "id": "rd_r03",
+   "effects": [
+    [
+     "rd_glass-shatter",
+     "Glass Shatter",
+     "frame"
+    ],
+    [
+     "rd_slot-machine",
+     "Slot Machine",
+     "data"
+    ],
+    [
+     "rd_silk-ribbon",
+     "Silk Ribbon",
+     "decor"
+    ],
+    [
+     "rd_step-print",
+     "Step-Print Smear",
+     "camera"
+    ],
+    [
+     "rd_projector",
+     "Projector",
+     "text"
+    ],
+    [
+     "rd_press-badge",
+     "Press Badge",
+     "ui"
+    ],
+    [
+     "rd_tall-stretch",
+     "Tall Stretch",
+     "person"
+    ],
+    [
+     "rd_contact-sheet",
+     "Contact Sheet",
+     "frame"
+    ],
+    [
+     "rd_echo-type",
+     "Echo Type",
+     "text"
+    ],
+    [
+     "rd_vortex",
+     "Vortex",
+     "frame"
+    ]
+   ]
+  },
+  {
+   "id": "rd_r04",
+   "effects": [
+    [
+     "rd_news-ticker",
+     "News Ticker",
+     "ui"
+    ],
+    [
+     "rd_double-exposure",
+     "Double Exposure",
+     "person"
+    ],
+    [
+     "rd_lenticular",
+     "Lenticular",
+     "frame"
+    ],
+    [
+     "rd_heart-monitor",
+     "Heart Monitor",
+     "data"
+    ],
+    [
+     "rd_caustics",
+     "Caustics",
+     "decor"
+    ],
+    [
+     "rd_negative-split",
+     "Negative Split",
+     "camera"
+    ],
+    [
+     "rd_subtitles",
+     "Subtitles",
+     "text"
+    ],
+    [
+     "rd_face-unlock",
+     "Face Unlock",
+     "ui"
+    ],
+    [
+     "rd_bokeh-drift",
+     "Bokeh Drift",
+     "decor"
+    ],
+    [
+     "rd_vinyl",
+     "Vinyl",
+     "ui"
+    ]
+   ]
+  },
+  {
+   "id": "rd_r05",
+   "effects": [
+    [
+     "rd_thermal-vision",
+     "Thermal Vision",
+     "camera"
+    ],
+    [
+     "rd_hand-held-text",
+     "Hand-Held Text",
+     "text"
+    ],
+    [
+     "rd_clapperboard",
+     "Clapperboard",
+     "ui"
+    ],
+    [
+     "rd_ascii-body",
+     "ASCII Body",
+     "person"
+    ],
+    [
+     "rd_tarot-card",
+     "Tarot Card",
+     "frame"
+    ],
+    [
+     "rd_lineup",
+     "Lineup",
+     "data"
+    ],
+    [
+     "rd_gloss-sweep",
+     "Gloss Sweep",
+     "decor"
+    ],
+    [
+     "rd_rolling-shutter",
+     "Rolling Shutter",
+     "camera"
+    ],
+    [
+     "rd_strip-shuffle",
+     "Strip Shuffle",
+     "frame"
+    ],
+    [
+     "rd_stitch-type",
+     "Stitch Type",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "rd_r06",
+   "effects": [
+    [
+     "rd_countdown",
+     "Countdown",
+     "data"
+    ],
+    [
+     "rd_rain-glass",
+     "Rain on Glass",
+     "decor"
+    ],
+    [
+     "rd_barrel-roll",
+     "Barrel Roll",
+     "camera"
+    ],
+    [
+     "rd_stencil-spray",
+     "Stencil Spray",
+     "text"
+    ],
+    [
+     "rd_barcode-scan",
+     "Barcode Scan",
+     "ui"
+    ],
+    [
+     "rd_cel-shade",
+     "Cel Shade",
+     "person"
+    ],
+    [
+     "rd_cameo",
+     "Cameo",
+     "frame"
+    ],
+    [
+     "rd_dimension-lines",
+     "Dimension Lines",
+     "data"
+    ],
+    [
+     "rd_dossier",
+     "Dossier",
+     "ui"
+    ],
+    [
+     "rd_monogram-wall",
+     "Monogram Wall",
+     "decor"
+    ]
+   ]
+  },
+  {
+   "id": "rd_r07",
+   "effects": [
+    [
+     "rd_liquid-chrome",
+     "Liquid Chrome",
+     "person"
+    ],
+    [
+     "rd_velvet-curtain",
+     "Velvet Curtain",
+     "frame"
+    ],
+    [
+     "rd_leaderboard",
+     "Leaderboard",
+     "data"
+    ],
+    [
+     "rd_window-light",
+     "Window Light",
+     "decor"
+    ],
+    [
+     "rd_loupe",
+     "Loupe",
+     "camera"
+    ],
+    [
+     "rd_opening-credits",
+     "Opening Credits",
+     "text"
+    ],
+    [
+     "rd_now-playing",
+     "Now Playing",
+     "ui"
+    ],
+    [
+     "rd_drop-cap",
+     "Drop Cap",
+     "text"
+    ],
+    [
+     "rd_clock-wipe",
+     "Clock Wipe",
+     "frame"
+    ],
+    [
+     "rd_letter-window",
+     "Letter Window",
+     "text"
+    ]
+   ]
+  },
+  {
+   "id": "rd_r08",
+   "effects": [
+    [
+     "rd_wax-drip",
+     "Wax Drip Type",
+     "text"
+    ],
+    [
+     "rd_ticket-stub",
+     "Ticket Stub",
+     "ui"
+    ],
+    [
+     "rd_rim-light",
+     "Rim Light",
+     "person"
+    ],
+    [
+     "rd_origami-fold",
+     "Origami Fold",
+     "frame"
+    ],
+    [
+     "rd_equalizer",
+     "Equalizer",
+     "data"
+    ],
+    [
+     "rd_paper-tunnel",
+     "Paper Tunnel",
+     "decor"
+    ],
+    [
+     "rd_pendulum",
+     "Pendulum",
+     "camera"
+    ],
+    [
+     "rd_dice-roll",
+     "Dice Roll",
+     "decor"
+    ],
+    [
+     "rd_label-maker",
+     "Label Maker",
+     "text"
+    ],
+    [
+     "rd_paparazzi",
+     "Paparazzi",
+     "decor"
+    ]
+   ]
+  },
+  {
+   "id": "rd_r09",
+   "effects": [
+    [
+     "rd_crown-drop",
+     "Crown Drop",
+     "decor"
+    ],
+    [
+     "rd_pixel-sort",
+     "Pixel Sort",
+     "camera"
+    ],
+    [
+     "rd_deboss",
+     "Deboss",
+     "text"
+    ],
+    [
+     "rd_gallery-placard",
+     "Gallery Placard",
+     "ui"
+    ],
+    [
+     "rd_silhouette-echo",
+     "Silhouette Echo",
+     "person"
+    ],
+    [
+     "rd_gilded-frame",
+     "Gilded Frame",
+     "frame"
+    ],
+    [
+     "rd_colour-swatch",
+     "Colour Swatch",
+     "data"
+    ],
+    [
+     "rd_nine-grid",
+     "Nine Grid",
+     "frame"
+    ],
+    [
+     "rd_halo",
+     "Halo",
+     "decor"
+    ],
+    [
+     "rd_flip-book",
+     "Flip Book",
+     "frame"
+    ]
+   ]
+  },
+  {
+   "id": "rd_r10",
+   "effects": [
+    [
+     "rd_venetian-blinds",
+     "Venetian Blinds",
+     "frame"
+    ],
+    [
+     "rd_speed-gauge",
+     "Speed Gauge",
+     "data"
+    ],
+    [
+     "rd_contour-map",
+     "Contour Map",
+     "decor"
+    ],
+    [
+     "rd_slit-scan",
+     "Slit Scan",
+     "camera"
+    ],
+    [
+     "rd_marquee-bulbs",
+     "Marquee Bulbs",
+     "text"
+    ],
+    [
+     "rd_boarding-pass",
+     "Boarding Pass",
+     "ui"
+    ],
+    [
+     "rd_puppet-strings",
+     "Puppet Strings",
+     "person"
+    ],
+    [
+     "rd_weather-widget",
+     "Weather Widget",
+     "ui"
+    ],
+    [
+     "rd_redacted",
+     "Redacted",
+     "text"
+    ],
+    [
+     "rd_scratch-off",
+     "Scratch Off",
+     "ui"
+    ]
+   ]
+  }
+ ]
+}
