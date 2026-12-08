@@ -10,6 +10,10 @@ VFX.style({
     const P = PLR, C = P.C, out = P.out(S);
     // banner in raw scene coords
     const BX = 70, BY = 250, BW = 940, BH = 900, IN = 46;
+    let [ox, oy] = S.map(0, 0), z = S.zoom;
+    if (z > 1.02) { ox = 0; oy = 0; z = 1; }   // punch-in: keep the banner whole instead of scaling it off the frame
+    // the stitched block stays above his head (in banner space)
+    const avail = Math.max(260, Math.min(BH - IN * 2 - 40, (S.head.y0 - oy) / z + 30 - BY - IN - 20));
     const lay = P.memo("sb" + P.segKey(S), () => {
       const words = S.words.map(w => w.w.toUpperCase());
       for (let cell = 16; cell >= 7; cell--) {
@@ -17,13 +21,12 @@ VFX.style({
         const lines = []; let cur = [], len = 0;
         words.forEach((t, i) => { const n = t.length; if (cur.length && len + 1 + n > cols) { lines.push({ ws: cur, len }); cur = []; len = 0; } cur.push(i); len += (cur.length > 1 ? 1 : 0) + n; });
         if (cur.length) lines.push({ ws: cur, len });
-        if (Math.max(...lines.map(l => l.len)) <= cols && lines.length * 10 * cell <= BH - IN * 2 - 40) return { cell, cols, lines };
+        if (Math.max(...lines.map(l => l.len)) <= cols && lines.length * 10 * cell <= avail) return { cell, cols, lines };
       }
       return null;
     });
     if (!lay) return;
     const cell = lay.cell;
-    const [ox, oy] = S.map(0, 0), z = S.zoom;
     const g = U.layer("plr-sb").c;
     g.setTransform(z, 0, 0, z, ox, oy);
     // banner (cached): linen, aida holes, hem stitch, dowel
@@ -56,7 +59,7 @@ VFX.style({
     // stitched words (cached per word), revealed column by column
     const tw = U.layer("plr-sb-m", 400, 16).c;
     const totalH = lay.lines.length * 10 * cell;
-    const y0 = BY + IN + 20 + Math.max(0, (BH - IN * 2 - 80 - totalH) * 0.3);
+    const y0 = BY + IN + 20 + Math.max(0, (avail - 40 - totalH) * 0.4);
     lay.lines.forEach((ln, li) => {
       const lw = ln.len * 8 * cell;
       let x = BX + (BW - lw) / 2;

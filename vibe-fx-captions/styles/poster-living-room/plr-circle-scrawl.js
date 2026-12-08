@@ -9,7 +9,7 @@ VFX.style({
   render(c, S) {
     const P = PLR, out = P.out(S);
     const h = S.head;
-    const cx = h.cx, cy = h.cy + h.h * 0.45, rx = 430 * Math.min(1.25, S.zoom), ry = 300 * Math.min(1.25, S.zoom);
+    const cx = h.cx, cy = h.cy + h.h * 0.45, rx = Math.min(430 * Math.min(1.25, S.zoom), h.cx - 62, 1018 - h.cx), ry = rx * 0.7;
     const ms = U.layer("plr-measure", 8, 8).c;
     // split the words into two halves by characters
     const split = P.memo("csp" + P.segKey(S), () => {

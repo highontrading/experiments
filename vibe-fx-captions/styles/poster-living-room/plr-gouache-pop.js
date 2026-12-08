@@ -16,7 +16,7 @@ VFX.style({
     const L = P.memo("gp" + P.segKey(S), () => P.flow(ms, S.words, { maxW: 920, maxH: 860, size: 210, min: 70, font: s => font(s), lh: 1.02, gap: 0.22, txt: w => P.bare(w.w).toUpperCase(), ls: s => s * 0.02 }));
     const s = L.s, lh = L.lh;
     // baselines: start high on the wall, jump past his face
-    const [, y0] = S.map(540, 300);
+    const [, y0] = S.map(540, 284);
     let y = y0;
     const ys = L.lines.map(() => { y += lh; y = P.skipHead(S, y, lh, 690, 1030); return y; });
     const br = P.img(S, "brush.png"), tooth = P.img(S, "tooth.png");

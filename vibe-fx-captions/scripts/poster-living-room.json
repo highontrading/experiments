@@ -1,0 +1,189 @@
+{
+  "bg": "living-room",
+  "reels": [
+    {
+      "id": "poster-living-room-a",
+      "theme": "scrapbook captions made from torn paper, tape and stickers",
+      "segments": [
+        {
+          "style": "plr-torn-reveal",
+          "text": "Rip the whole room away and *step* right through the paper."
+        },
+        {
+          "style": "plr-scrapbook",
+          "text": "Glue your best line into a page of the family *scrapbook*."
+        },
+        {
+          "style": "plr-washi-tape",
+          "text": "Tape every word to the wall with a strip of *washi*."
+        },
+        {
+          "style": "plr-sticky-wall",
+          "text": "Out of ideas? Cover the wall in *sticky* notes."
+        },
+        {
+          "style": "plr-paper-letters",
+          "text": "Cut each letter from *construction* paper and pin it up."
+        },
+        {
+          "style": "plr-polaroid-toss",
+          "text": "Toss a fresh *polaroid* onto the pile with every phrase."
+        },
+        {
+          "style": "plr-gift-tags",
+          "text": "Hang your words on little *gift* tags tied with twine."
+        },
+        {
+          "style": "plr-sticker-bomb",
+          "text": "Slap each word on like a *sticker* on an old guitar case."
+        },
+        {
+          "style": "plr-ransom-note",
+          "text": "Or send it like a *ransom* note cut from magazines."
+        },
+        {
+          "style": "plr-magazine-cut",
+          "text": "Snip the one word that *matters* out of a glossy page."
+        }
+      ]
+    },
+    {
+      "id": "poster-living-room-b",
+      "theme": "print shop and record store captions",
+      "segments": [
+        {
+          "style": "plr-record-sleeve",
+          "text": "What if every video looked like a *vinyl* cover?"
+        },
+        {
+          "style": "plr-mixtape",
+          "text": "Write your line on a *mixtape* for someone you like."
+        },
+        {
+          "style": "plr-paperback",
+          "text": "Turn your story into a *paperback* people judge by its cover."
+        },
+        {
+          "style": "plr-wood-type",
+          "text": "Pull it on the press in big *wood* type like a gig poster."
+        },
+        {
+          "style": "plr-linocut",
+          "text": "Carve every letter out of *lino* and print it by hand."
+        },
+        {
+          "style": "plr-rubber-stamp",
+          "text": "Stamp it, approve it, then file it as *done*."
+        },
+        {
+          "style": "plr-label-maker",
+          "text": "Click out each word on a *label* maker, one strip at a time."
+        },
+        {
+          "style": "plr-receipt",
+          "text": "Print the whole thing on a *receipt* so nobody forgets."
+        },
+        {
+          "style": "plr-coffee-zine",
+          "text": "Photocopy it into a *zine* with coffee rings on the page."
+        },
+        {
+          "style": "plr-blackout",
+          "text": "Then black out everything that is not the *point*."
+        }
+      ]
+    },
+    {
+      "id": "poster-living-room-c",
+      "theme": "handmade art studio captions in paint, crayon and thread",
+      "segments": [
+        {
+          "style": "plr-wall-paint",
+          "text": "Grab a brush and paint your words *straight* on the wall."
+        },
+        {
+          "style": "plr-oil-pastel",
+          "text": "Smudge them in *oil* pastel on a sheet of black paper."
+        },
+        {
+          "style": "plr-gouache-pop",
+          "text": "Let every letter *bounce* in like fresh gouache paint."
+        },
+        {
+          "style": "plr-crayon-crown",
+          "text": "Scribble a little *crown* over whoever is talking."
+        },
+        {
+          "style": "plr-chalk-menu",
+          "text": "Write today's *special* on the chalkboard by the door."
+        },
+        {
+          "style": "plr-embroidery-hoop",
+          "text": "Stitch your favourite line into an *embroidery* hoop."
+        },
+        {
+          "style": "plr-stitch-banner",
+          "text": "Cross stitch it on a *banner* and hang it above the sofa."
+        },
+        {
+          "style": "plr-paint-chips",
+          "text": "Fan out your words like *paint* chips at the hardware store."
+        },
+        {
+          "style": "plr-bubble-doodle",
+          "text": "Doodle *bubble* letters like the back of a school notebook."
+        },
+        {
+          "style": "plr-cardboard-sign",
+          "text": "Or just grab a *marker* and a piece of old cardboard."
+        }
+      ]
+    },
+    {
+      "id": "poster-living-room-d",
+      "theme": "captions that feel like memories, photos and old letters",
+      "segments": [
+        {
+          "style": "plr-torn-headline",
+          "text": "Your captions should feel like *tomorrow's* front page."
+        },
+        {
+          "style": "plr-photo-booth",
+          "text": "Every word fires the *flash* in a photo booth strip."
+        },
+        {
+          "style": "plr-contact-sheet",
+          "text": "Circle the best frame on a *contact* sheet in red pencil."
+        },
+        {
+          "style": "plr-date-stamp",
+          "text": "Stamp the date in the corner like a *disposable* camera."
+        },
+        {
+          "style": "plr-airmail",
+          "text": "Send your line across the world by *airmail*."
+        },
+        {
+          "style": "plr-evidence-board",
+          "text": "Pin every clue to the *evidence* board and connect them."
+        },
+        {
+          "style": "plr-tracing-paper",
+          "text": "Lay a sheet of *tracing* paper over the whole memory."
+        },
+        {
+          "style": "plr-circle-scrawl",
+          "text": "Draw a big messy *circle* around the person who matters."
+        },
+        {
+          "style": "plr-shout-lines",
+          "text": "Say it *louder* and the letters grow with your voice."
+        },
+        {
+          "style": "plr-paper-eq",
+          "text": "Every syllable pushes the paper *bars* a little higher."
+        }
+      ]
+    }
+  ]
+}
