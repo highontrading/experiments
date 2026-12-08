@@ -1,0 +1,5513 @@
+{
+ "effects": [
+  {
+   "id": "rd_strike-replace",
+   "name": "Strike and Replace",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A big ivory serif word is struck through with a hand-drawn ink line and fades back, while the right word writes itself in above it in champagne italic, like an editor's correction on a proof.",
+   "use": "Myth-busting and reframing lines ('not X, but Y'), before/after statements and any word you want to correct on screen.",
+   "needs": [],
+   "params": {
+    "old": "Trend",
+    "word": "Timeless",
+    "label": "Revision N\u00ba 01"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-swipe",
+     0.24,
+     -15,
+     0.2
+    ],
+    [
+     "pv-shimmer",
+     0.46,
+     -20,
+     -0.1
+    ],
+    [
+     "pv-tick2",
+     0.84,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1.04,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "rd_system-alert",
+   "name": "System Alert",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A macOS-style alert in oxblood glass drops in over the shot with a monogram icon and two buttons; a cursor glides over, clicks the champagne default button, and the dialog dismisses as the shot pushes in.",
+   "use": "Decisions, permissions and 'are you sure?' jokes: any line you can phrase as a yes/no question the edit answers.",
+   "needs": [],
+   "params": {
+    "title": "Turn on Main Character Mode?",
+    "body": "Everyone in the room will notice.<br>This can\u2019t be undone.",
+    "no": "Not Now",
+    "yes": "Turn On"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -17
+    ],
+    [
+     "pv-pop",
+     0.04,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -23,
+     0.3
+    ],
+    [
+     "mouse-click",
+     0.7,
+     -12,
+     0.15
+    ],
+    [
+     "pv-whoosh",
+     0.78,
+     -21
+    ],
+    [
+     "pv-glow",
+     0.82,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "rd_silhouette",
+   "name": "Silhouette",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "He drops to a solid ink silhouette against the crimson wall while a thin ivory rim light wraps his edge, then colour floods back from the feet up.",
+   "use": "Mystery beats, reveals and 'who is this' openers: the graphic poster look in one second.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -13
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.78,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_droste",
+   "name": "Droste",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A gallery-framed copy of the shot unfolds on his chest, containing itself again and again, each frame turned a little further; the camera spirals into the recursion and lands seamlessly back on the live shot.",
+   "use": "Loops, 'deeper and deeper' ideas, self-reference, inception jokes and hypnotic transitions between two beats.",
+   "needs": [],
+   "params": {
+    "ratio": 0.42,
+    "twist": 11
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -17
+    ],
+    [
+     "pv-pop2",
+     0.06,
+     -20
+    ],
+    [
+     "pv-pop3",
+     0.12,
+     -22
+    ],
+    [
+     "pv-riser",
+     0.28,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.5,
+     -18
+    ],
+    [
+     "pv-thump",
+     1.02,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "rd_radar-ping",
+   "name": "Radar Ping",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A giant ivory half-radar unfolds on the wall behind him from a point on the floor; the sweep arm crosses the room, finds him on the centre bearing and drops a pinging champagne blip with a contact readout.",
+   "use": "'Found you', targeting, discovery and 'on my radar' lines, or any beat where someone is singled out of the crowd.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "label": "Contact 01",
+    "brg": "000\u00b0",
+    "rng": "6.8 M"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.2,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.53,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -22,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_rose-line",
+   "name": "Rose Line",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A single unbroken ivory line draws a long-stemmed rose on the crimson wall behind him, stem, leaves and then the bloom spiralling into its heart, led by a glowing champagne nib.",
+   "use": "Romance, beauty, florals, Valentine's and gifting lines, or any soft beat that wants a hand-made, gallery-art moment.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "x": 190,
+    "y": 720,
+    "scale": 1
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0,
+     -19
+    ],
+    [
+     "pv-swipe",
+     0.04,
+     -24,
+     -0.6
+    ],
+    [
+     "pv-typing",
+     0.1,
+     -30,
+     -0.5
+    ],
+    [
+     "pv-glow",
+     0.62,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     1.04,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "rd_target-lock",
+   "name": "Target Lock",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A fine ivory reticle hunts across the frame in three quick hops with a live coordinate readout, finds his face and locks: the brackets snap tight in champagne, a ring flashes out and the camera pushes in.",
+   "use": "Calling someone out, 'you're next', focus and targeting lines, or any beat where the edit picks its subject.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "label": "Locked",
+    "subject": "Subject 01",
+    "conf": "0.98"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -19,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.38,
+     -19,
+     0.2
+    ],
+    [
+     "pv-click",
+     0.6,
+     -13
+    ],
+    [
+     "pv-glass",
+     0.62,
+     -17
+    ],
+    [
+     "pv-reverse",
+     1.04,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "rd_chapter-card",
+   "name": "Chapter Card",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "The shot sinks into deep oxblood and a film intertitle composes itself: a hand-drawn fleuron, a towering roman numeral rising out of a mask, a hairline rule opening from a champagne diamond and an italic chapter title.",
+   "use": "Structuring a story into parts, 'part two', new topics, act breaks and any moment that wants a cinematic pause.",
+   "needs": [],
+   "params": {
+    "numeral": "IV",
+    "title": "The Quiet Hour",
+    "kicker": "Chapter"
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.02,
+     -21
+    ],
+    [
+     "pv-thump",
+     0.12,
+     -15
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -21
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -23
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_fisheye",
+   "name": "Fisheye",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "The shot is pushed through a barrel lens: his face and chest swell toward camera, the room curves away into a dark lens falloff while a focal readout rolls from 35 to 8 mm, then the glass relaxes back flat.",
+   "use": "Skate-video energy, comedic close-ups, 'in your face' lines and playful emphasis on the speaker.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "amount": 0.36
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -17
+    ],
+    [
+     "zoom",
+     0.02,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.12,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.74,
+     -20
+    ],
+    [
+     "pv-glass",
+     1.06,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "rd_slice-type",
+   "name": "Slice Type",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r01",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "A towering condensed word slams in behind his head, a champagne blade cuts it clean through the middle, and the halves slide apart around him, top half left and bottom half right, then fly out of frame.",
+   "use": "Punchy one-word statements, brand names and hard-hitting beats where the type itself should feel cut, sharp and edited.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "word": "ROUGE"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.02,
+     -13
+    ],
+    [
+     "pv-whip",
+     0.3,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.42,
+     -17,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -23
+    ],
+    [
+     "pv-whoosh",
+     1.28,
+     -17
+    ]
+   ]
+  },
+  {
+   "id": "rd_electric-arcs",
+   "name": "Electric Arcs",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "Hair-fine ivory lightning crawls out of both hands across the crimson wall to the frame edges, flickering and branching, lighting the paper around him, then snaps back into his palms.",
+   "use": "Power moves, energy and 'charged' openers: when the subject should feel like he is holding the room.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "Discharge|40 000 V"
+   },
+   "sfx": [
+    [
+     "glitch",
+     0.02,
+     -22,
+     0
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.08,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -22,
+     0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_datamosh-melt",
+   "name": "Datamosh Melt",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "The keyframe drops out: the shot drips downward in codec macroblocks along a faint ivory motion-vector field, then the next frame resolves block by block from the top until the picture is clean.",
+   "use": "Glitch-art transitions, drops and edits that should feel broken on purpose, without colour noise or RGB clich\u00e9s.",
+   "needs": [],
+   "params": {
+    "label": "I-frame dropped|P 031 \u00b7 MV 24 px"
+   },
+   "sfx": [
+    [
+     "glitch",
+     0,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.02,
+     -16
+    ],
+    [
+     "pv-reverse",
+     0.12,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -22,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.74,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "rd_foil-emboss",
+   "name": "Foil Emboss",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A champagne hot-foil word is pressed into the frame like a die stamp, with a soft deboss shadow, and a white specular glint rolls across the metal before it lifts away.",
+   "use": "Brand names, titles and one-word themes that should feel like a luxury invitation or a perfume box.",
+   "needs": [],
+   "params": {
+    "word": "Rouge",
+    "meta": "Hot foil|24 ct \u00b7 N\u00ba 03"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-thump",
+     0.1,
+     -12
+    ],
+    [
+     "paper",
+     0.11,
+     -24
+    ],
+    [
+     "pv-shimmer",
+     0.32,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-chime",
+     0.6,
+     -22,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_auction-lot",
+   "name": "Auction Lot",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "An ivory auction-catalogue lot card slides in beside him, the current bid climbs paddle by paddle, then an ink-and-brass gavel strikes and SOLD is stamped across the card.",
+   "use": "Drops, pricing reveals, 'this sold out' moments and anything that should feel rare and fought over.",
+   "needs": [],
+   "params": {
+    "lot": "27",
+    "title": "The Ecru Tee",
+    "sub": "Heavyweight cotton, ecru",
+    "bids": [
+     1200,
+     1800,
+     2600,
+     3400,
+     4800
+    ],
+    "cur": "\u20ac"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "paper",
+     0.04,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.52,
+     -19,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.61,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-whoosh",
+     0.66,
+     -24,
+     0.1
+    ],
+    [
+     "pv-thump",
+     0.78,
+     -10,
+     0
+    ],
+    [
+     "impact",
+     0.78,
+     -20,
+     0
+    ],
+    [
+     "pv-pop2",
+     0.82,
+     -20
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_screenprint",
+   "name": "Screenprint",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "Two squeegee pulls print him onto the crimson wall as a two-ink halftone poster, ivory then ink black, slightly out of register, framed by registration marks and a colour bar.",
+   "use": "Merch drops, poster moments and art-school energy: when the subject should look like a limited print.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "label": "Pull 07 / 40|Ivory + Ink on crimson"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "paper",
+     0.04,
+     -20
+    ],
+    [
+     "pv-swipe",
+     0.16,
+     -18,
+     0.2
+    ],
+    [
+     "paper",
+     0.2,
+     -22,
+     0.2
+    ],
+    [
+     "pv-thump",
+     0.44,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.52,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.58,
+     -22,
+     0.5
+    ],
+    [
+     "pv-swipe",
+     0.96,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_snow-globe",
+   "name": "Snow Globe",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "The shot pulls back into a glass snow globe on a lacquer-and-brass pedestal in the empty red studio, and ivory snow swirls around him inside the glass before the frame opens back up.",
+   "use": "Holiday drops, gifting, 'keep this moment' beats and any story that should feel precious and collectable.",
+   "needs": [
+    "plate"
+   ],
+   "params": {
+    "plaque": "Rouge Noir \u00b7 N\u00ba 06"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-glass",
+     0.2,
+     -15
+    ],
+    [
+     "pv-shimmer",
+     0.26,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.42,
+     -22,
+     0.3
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "rd_outfit-callouts",
+   "name": "Outfit Callouts",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "Fashion-editorial callouts: champagne pins land on the shades, the tee and the chain, hairline leaders draw out to the wall and each piece is named in mono and serif italic.",
+   "use": "Outfit breakdowns, 'what I'm wearing', product tagging and lookbook beats.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "items": [
+     [
+      "01 \u00b7 Eyewear",
+      "Acetate"
+     ],
+     [
+      "02 \u00b7 280 g",
+      "Ecru tee"
+     ],
+     [
+      "03 \u00b7 925 Silver",
+      "Sterling"
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.02,
+     -19,
+     0.4
+    ],
+    [
+     "pv-tick2",
+     0.08,
+     -22,
+     0.4
+    ],
+    [
+     "pv-pop",
+     0.16,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.22,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-pop",
+     0.3,
+     -19,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -22,
+     -0.2
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_silk-flow",
+   "name": "Silk Flow",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A sheet of deep lacquer-red silk is thrown up behind him, billows in slow travelling folds with a soft rose sheen and his shadow across it, then collapses back behind the paper roll.",
+   "use": "Fashion, fragrance and beauty beats, reveals and soft transitions that should feel tactile and expensive.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -14
+    ],
+    [
+     "swoosh-up",
+     0.02,
+     -22
+    ],
+    [
+     "pv-pad",
+     0.15,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -22,
+     0.3
+    ],
+    [
+     "whoosh-long",
+     0.78,
+     -22,
+     -0.2
+    ]
+   ]
+  },
+  {
+   "id": "rd_roulette",
+   "name": "Roulette",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "A lacquer, ink and brass roulette wheel tilts into place in front of him and spins; the ivory ball spirals down the track, rattles across the frets and lands on 23 Rouge, called in serif.",
+   "use": "Chance, picks, giveaways and 'which one will it be' beats: any random choice that should feel high-stakes and glamorous.",
+   "needs": [],
+   "params": {
+    "land": 23,
+    "call": "Rouge \u00b7 Impair"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.06,
+     -22
+    ],
+    [
+     "tick-tock",
+     0.12,
+     -26
+    ],
+    [
+     "pv-tick",
+     0.56,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.67,
+     -19
+    ],
+    [
+     "pv-pop3",
+     0.72,
+     -16
+    ],
+    [
+     "pv-chime",
+     0.78,
+     -18
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_red-carpet",
+   "name": "Red Carpet",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r02",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "A deep lacquer velvet runner with champagne trim unrolls under his feet, brass stanchions glide in on both sides, oxblood velvet ropes drop and swing into place, and two press flashes pop.",
+   "use": "Arrivals, launches, premieres and 'main character' moments: when the subject should feel like the event.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "paper",
+     0.04,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.14,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-swipe",
+     0.2,
+     -18,
+     0.5
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -16
+    ],
+    [
+     "pv-click",
+     0.5,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.55,
+     -18,
+     0.4
+    ],
+    [
+     "camera-flash",
+     0.78,
+     -18,
+     -0.6
+    ],
+    [
+     "shutter",
+     0.8,
+     -22,
+     -0.6
+    ],
+    [
+     "camera-flash",
+     1.02,
+     -19,
+     0.6
+    ],
+    [
+     "pv-reverse",
+     1.26,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_glass-shatter",
+   "name": "Glass Shatter",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "The close-up cracks from a single impact point into a web of lit fractures, then the shards tumble away in depth with ivory edges and warm shadows to reveal the wide shot behind.",
+   "use": "Hard cuts with attitude: openers, drops and before/after reveals where the next shot should break through the last one.",
+   "needs": [],
+   "params": {
+    "zoom": 1.85,
+    "impact": [
+     690,
+     1010
+    ]
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0.08,
+     -12
+    ],
+    [
+     "pv-glass",
+     0.09,
+     -10,
+     0.15
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -22,
+     0.2
+    ],
+    [
+     "pv-whoosh",
+     0.36,
+     -17,
+     -0.1
+    ],
+    [
+     "pv-glass",
+     0.42,
+     -20,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "rd_slot-machine",
+   "name": "Slot Machine",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A lacquered three-reel slot window rises in, ivory drums spin with motion blur and click to a stop one by one on three serif sevens, then a champagne payline lights and the payout counts up.",
+   "use": "Wins, lucky breaks, giveaways and 'jackpot' moments: any number or result that should feel like it just paid out.",
+   "needs": [],
+   "params": {
+    "win": "7",
+    "payout": 7777,
+    "label": "Rouge Noir \u00b7 N\u00ba 03"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-typing",
+     0.06,
+     -24
+    ],
+    [
+     "pv-click",
+     0.42,
+     -13,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.56,
+     -13,
+     0
+    ],
+    [
+     "pv-click",
+     0.71,
+     -12,
+     0.4
+    ],
+    [
+     "pv-chime",
+     0.74,
+     -15
+    ],
+    [
+     "pv-shimmer",
+     0.78,
+     -20
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_silk-ribbon",
+   "name": "Silk Ribbon",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A black satin ribbon unspools from the floor and spirals up around him, weaving behind his back and across his chest with a sheen that rolls along every twist, then slips free and whips away.",
+   "use": "Fashion, gifting and launch moments: wrap the subject like a present or a couture piece without hiding him.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18,
+     -0.3
+    ],
+    [
+     "pv-shimmer",
+     0.1,
+     -20,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.34,
+     -20,
+     -0.2
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -22
+    ],
+    [
+     "pv-whip",
+     0.92,
+     -17,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "rd_step-print",
+   "name": "Step-Print Smear",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "The shot stutters down to eight frames a second under a restless handheld drift, each held frame smeared over its own ghosts like a Hong Kong night film, with a lone serif subtitle underneath.",
+   "use": "Moody interludes, nightlife, memories and longing: when a moment should feel restless, romantic and slightly out of time.",
+   "needs": [],
+   "params": {
+    "fps": 8,
+    "line": "Somewhere, the night kept moving."
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-pad",
+     0.04,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick",
+     0.37,
+     -25,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -25,
+     -0.2
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_projector",
+   "name": "Projector",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "The room dims, a projector beam sputters on from frame-right and throws a flickering, slightly keystoned film title onto the wall above him through a haze of drifting dust, then the lamp dies.",
+   "use": "Chapter titles, film-style openers and 'presented by' cards: a title that feels lit into the room rather than laid on top.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "title": "Rouge|Noir",
+    "sub": "Reel one \u00b7 a film in red"
+   },
+   "sfx": [
+    [
+     "pv-click",
+     0,
+     -14,
+     0.6
+    ],
+    [
+     "pv-thump",
+     0.03,
+     -18,
+     0.5
+    ],
+    [
+     "pv-pad",
+     0.06,
+     -19,
+     0.3
+    ],
+    [
+     "pv-typing",
+     0.12,
+     -27,
+     0.6
+    ],
+    [
+     "pv-glow",
+     0.2,
+     -20
+    ],
+    [
+     "pv-click",
+     1,
+     -17,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "rd_press-badge",
+   "name": "Press Badge",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "An ivory press pass on an ink lanyard swings in around his neck like a pendulum, twists on its metal clip and settles on his chest, complete with his ID photo, a champagne foil seal and a barcode.",
+   "use": "Behind-the-scenes, event and launch content, or any 'access granted' moment that introduces who someone is.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "role": "Press",
+    "name": "R. Noir",
+    "event": "Paris \u00b7 SS27",
+    "id": "N\u00ba 0427"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.24,
+     -21,
+     0.3
+    ],
+    [
+     "pv-click",
+     0.3,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.52,
+     -23,
+     -0.2
+    ],
+    [
+     "pv-pop",
+     0.62,
+     -22
+    ],
+    [
+     "pv-whip",
+     1,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "rd_tall-stretch",
+   "name": "Tall Stretch",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "He dips, then stretches up like pulled taffy, his neck and torso lengthening and thinning while his feet stay planted; an ivory height ruler's champagne marker races from 1.85 m to over 2.2 m, wobbles at full height, and he snaps back down with a rubbery squash.",
+   "use": "Comedy beats, 'level up' moments and growth or height jokes: elastic cartoon physics on real footage.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {
+    "amount": 0.3,
+    "base": 185
+   },
+   "sfx": [
+    [
+     "pv-pop3",
+     0,
+     -20
+    ],
+    [
+     "pv-riser",
+     0.02,
+     -19
+    ],
+    [
+     "pv-swipe",
+     0.06,
+     -16
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.74,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.86,
+     -12
+    ],
+    [
+     "pv-pop",
+     0.9,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "rd_contact-sheet",
+   "name": "Contact Sheet",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "The shot pulls back into one frame of a photographer's contact sheet of twelve frames, a crimson grease pencil circles it and scrawls a note, then the camera dives back into the chosen frame.",
+   "use": "Picking 'the one': best take, final selects, before/after choices or any moment that should feel hand-picked.",
+   "needs": [],
+   "params": {
+    "note": "the one.",
+    "roll": "Rouge 400 \u00b7 Roll 03"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "shutter",
+     0.05,
+     -22
+    ],
+    [
+     "paper",
+     0.3,
+     -20
+    ],
+    [
+     "pv-typing",
+     0.38,
+     -24,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.68,
+     -22
+    ],
+    [
+     "pv-whoosh",
+     0.86,
+     -18,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "rd_echo-type",
+   "name": "Echo Type",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "A large solid ivory italic word is set on the wall behind his head, then two hairline outline echoes peel off it and recede up into the wall, the second smaller and fainter, a reverb pulse runs through them and they fold back into the word as it sinks away.",
+   "use": "Repetition, reverb and 'again and again' ideas: hooks, catchphrases and words that should ring out.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "again",
+    "echoes": 2
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.08,
+     -14
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.29,
+     -25
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -23
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_vortex",
+   "name": "Vortex",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r03",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "His torso winds into a smooth whirlpool inside a fine ivory dial centred on his chest, with real rotational motion blur and a champagne needle reading the twist, while his face and the frame around stay clean, then it unwinds and lands exactly at rest.",
+   "use": "Hypnotic transitions, 'down the rabbit hole' moments, dizzy or mind-bending beats, and closers that should spin out.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "degrees": 260,
+    "radius": 350
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     0.05,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-pad",
+     0.3,
+     -22
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -18,
+     0.3
+    ],
+    [
+     "pv-thump",
+     1.4,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "rd_news-ticker",
+   "name": "News Ticker",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A refined broadcast lower third slides in under him: an ivory headline slab in serif, an ink crawl of headlines and a champagne LIVE tag with a pulsing dot.",
+   "use": "Announcements, launches, hot takes and 'breaking' moments: frame any line as live news.",
+   "needs": [],
+   "params": {
+    "headline": "Man in white tee <i>refuses</i> to leave the set",
+    "kicker": "Rouge Noir \u00b7 Live from the studio",
+    "crawl": [
+     "Crimson wall declared this season's colour",
+     "Sunglasses stay on indoors, sources confirm",
+     "Wallet chain sales up 400%",
+     "Studio reports total stillness"
+    ]
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -15,
+     -0.3
+    ],
+    [
+     "pv-pop",
+     0.1,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.18,
+     -22,
+     0.2
+    ],
+    [
+     "pv-whoosh",
+     1.06,
+     -21,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "rd_double-exposure",
+   "name": "Double Exposure",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "His silhouette fills with pale ivory film while a second, giant profile of him bleeds through it in ink, like a double-exposed fashion poster on the crimson wall.",
+   "use": "Introspective beats, identity and 'inside his head' moments: a poster-grade portrait in one second.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "profileFrame": 150
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.1,
+     -21
+    ],
+    [
+     "pv-pad",
+     0.24,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_lenticular",
+   "name": "Lenticular",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "The frame lifts off into a ridged plastic lenticular card; as it tilts, a specular sheen rolls across the lenses and the picture wipes strip by strip from the live crimson shot to a bold ink-and-ivory close-up print, then back.",
+   "use": "Before/after, two moods or two looks of the same person: a tactile collectible-card flip between a colour and a graphic version.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "Noir",
+    "pitch": 24
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -18
+    ],
+    [
+     "pv-swipe",
+     0.2,
+     -16,
+     0.4
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -23
+    ],
+    [
+     "pv-swipe",
+     0.62,
+     -17,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_heart-monitor",
+   "name": "Heart Monitor",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "An ivory ECG trace sweeps across the frame with phosphor afterglow and a champagne write-head, while a big serif BPM readout and heart glyph beat in time with every spike.",
+   "use": "Nerves, excitement, 'my heart rate right now' and fitness beats: any moment that should feel alive and measured.",
+   "needs": [],
+   "params": {
+    "bpm": 72,
+    "y": 1372
+   },
+   "sfx": [
+    [
+     "pv-tick",
+     0,
+     -20
+    ],
+    [
+     "heartbeat",
+     0.2,
+     -14
+    ],
+    [
+     "pv-tick2",
+     0.24,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.94,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1.04,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_caustics",
+   "name": "Caustics",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "The studio dims and a web of rippling pool-light caustics washes across the crimson wall, the floor and over him, warm champagne light dancing like sun through water.",
+   "use": "Summer, holiday, dreamy or calm moments: instantly gives the shot a sunlit, poolside, luxury-hotel mood.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "scale": 2.3,
+    "speed": 1.5
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -19
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -20
+    ],
+    [
+     "bubble",
+     0.3,
+     -27,
+     -0.3
+    ],
+    [
+     "pv-glow",
+     0.5,
+     -24,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "rd_negative-split",
+   "name": "Negative Split",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A slanted ivory hairline with a slider handle sweeps across the frame and flips everything on one side into a warm monochrome photo negative, then whips back out.",
+   "use": "Before/after, two sides of a story, 'the other side of me': a graphic split that keeps him in frame.",
+   "needs": [],
+   "params": {
+    "slant": 8
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -16,
+     -0.4
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -23
+    ],
+    [
+     "pv-whoosh",
+     0.92,
+     -19,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "id": "rd_subtitles",
+   "name": "Subtitles",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "Cinema subtitles in a fine serif appear under him and the same line switches language, English to French to Italian, while a small CC track selector slides its champagne marker along.",
+   "use": "International audiences, 'in every language' jokes and fashion-film moods: makes any line feel like a foreign film.",
+   "needs": [],
+   "params": {
+    "lines": [
+     [
+      "EN",
+      "I was never here for <i>the view.</i>"
+     ],
+     [
+      "FR",
+      "Je n\u2019\u00e9tais jamais l\u00e0 pour <i>la vue.</i>"
+     ],
+     [
+      "IT",
+      "Non sono mai stato qui per <i>la vista.</i>"
+     ]
+    ]
+   },
+   "sfx": [
+    [
+     "pv-pop",
+     0.04,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -19,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.66,
+     -19,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_face-unlock",
+   "name": "Face Unlock",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "Face ID corner brackets fly in and lock onto his face while a ring of fine ticks fills around it, then a champagne check lands and a glass pill flips from Face ID to Unlocked as the padlock opens.",
+   "use": "Access, 'you're in', exclusives, VIP and identity reveals: any moment that should feel like a door unlocking.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "label": "Face ID",
+    "done": "Unlocked"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-glass",
+     0.18,
+     -19
+    ],
+    [
+     "pv-typing",
+     0.26,
+     -27
+    ],
+    [
+     "pv-chime",
+     0.66,
+     -14
+    ],
+    [
+     "pv-click",
+     0.72,
+     -18
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_bokeh-drift",
+   "name": "Bokeh Drift",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "Soft out-of-focus orbs of champagne, ivory and blush light drift across the lens in layers: large, soft discs float in front of him while smaller, crisper ones glide past behind.",
+   "use": "Dreamy, romantic, festive or 'golden hour' beats: adds depth and warmth without covering the subject.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "count": 34,
+    "seed": 7
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.04,
+     -20
+    ],
+    [
+     "pv-glow",
+     0.4,
+     -23,
+     0.3
+    ],
+    [
+     "pv-shimmer",
+     0.75,
+     -25,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "rd_vinyl",
+   "name": "Vinyl",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r04",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "A glossy black record rises into frame with a lacquer-red label printed with his face, the champagne tonearm swings onto the grooves and the disc spins up while the light stays fixed on the grooves.",
+   "use": "Music drops, playlists, 'on repeat' and new release moments: turns him into the record everyone is playing.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "ring": "ROUGE NOIR  \u00b7  SIDE A  \u00b7  33\u2153 RPM  \u00b7  STEREO  \u00b7  ",
+    "title": "Side A"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -14
+    ],
+    [
+     "pv-click",
+     0.5,
+     -17,
+     0.4
+    ],
+    [
+     "record-stop",
+     0.56,
+     -26
+    ],
+    [
+     "pv-riser",
+     0.6,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1.3,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_thermal-vision",
+   "name": "Thermal Vision",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A hairline scan sweeps down and the shot turns into a refined thermal image: the room falls to cold ink and oxblood while he glows from crimson to ivory heat, with a reticle reading his temperature and a calibrated heat scale.",
+   "use": "Surveillance, 'who's hot right now', intensity or energy beats: a tech-forward look that still feels like fashion.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "temp": 36.8,
+    "tag": "IR-05"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -15
+    ],
+    [
+     "pv-glow",
+     0.06,
+     -19
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -21
+    ],
+    [
+     "pv-tick",
+     0.38,
+     -23
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -24
+    ],
+    [
+     "pv-reverse",
+     1,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "rd_hand-held-text",
+   "name": "Hand-Held Text",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "An ivory serif word swings in and lands in his hand: his fingers pass over it, it rides up with the gesture with real pendulum weight, then he lets it fall.",
+   "use": "Ownership and offer beats ('yours', 'mine', a product name): the word feels like an object he is actually holding.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "yours",
+    "label": "Held \u00b7 N\u00ba 05"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.5
+    ],
+    [
+     "pv-pop2",
+     0.2,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-whoosh",
+     0.98,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     1.14,
+     -19,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "rd_clapperboard",
+   "name": "Clapperboard",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "An ink-lacquer film slate with ivory chalk lettering (production, roll, scene, take) rises in front of him, the striped sticks snap shut with a jolt, and the slate drops out of shot.",
+   "use": "Behind-the-scenes, 'take two', the start of a new chapter or any 'action!' moment.",
+   "needs": [],
+   "params": {
+    "prod": "Rouge Noir",
+    "roll": "A05",
+    "scene": "12",
+    "take": "3",
+    "director": "V. FX",
+    "camera": "A-CAM",
+    "date": "08.12.26"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.16,
+     -22
+    ],
+    [
+     "snap",
+     0.5,
+     -11
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -14
+    ],
+    [
+     "pv-swipe",
+     1,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "rd_ascii-body",
+   "name": "ASCII Body",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A hairline scan redraws him head to toe in ivory monospace characters on a darkened set, the glyphs shimmer like live code, then the type grid gets finer and finer until it resolves back into him.",
+   "use": "Tech, AI, 'decoded' or 'the system' moments: turns the speaker into data for a beat without losing who he is.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "ramp": " .\u00b7:-=+*#%@",
+    "label": "ASCII \u00b7 MONO 10"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-typing",
+     0.06,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.72,
+     -20
+    ],
+    [
+     "pv-reverse",
+     0.86,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "rd_tarot-card",
+   "name": "Tarot Card",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "The shot pulls back into a tarot card on a dark oxblood table: ivory card stock with gilt rules, a Roman numeral above, a title banner below, and fine engraved rays slowly turning behind him, finished by a foil glint.",
+   "use": "Destiny, archetype and 'which one are you' moments: introduces a person as a character with one title.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "numeral": "I",
+    "title": "The Magician"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.18,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.32,
+     -20
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.92,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "rd_lineup",
+   "name": "Lineup",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "Ivory height-chart rules rise up the crimson wall behind him, a champagne marker reads his height, a numbered placard swings onto his chest and a mugshot flash fires.",
+   "use": "Guilty-pleasure confessions, 'suspect' jokes, callouts and character intros with a wink.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "number": "05",
+    "dept": "Rouge Noir P.D.",
+    "date": "08 \u00b7 12 \u00b7 26",
+    "height": "6\u20320\u2033"
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.12,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.2,
+     -17
+    ],
+    [
+     "pv-pop",
+     0.36,
+     -15
+    ],
+    [
+     "camera-flash",
+     0.52,
+     -13
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "rd_gloss-sweep",
+   "name": "Gloss Sweep",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "The shot deepens into a lacquered print and a warm ivory specular highlight, with a thinner trailing glint, sweeps diagonally across the frame while the image tilts slightly as if turned under a light.",
+   "use": "Product drops, 'fresh' reveals, luxury beats and transitions into a hero shot.",
+   "needs": [],
+   "params": {
+    "label": "Lacquer \u00b7 High gloss"
+   },
+   "sfx": [
+    [
+     "pv-shimmer",
+     0.04,
+     -18
+    ],
+    [
+     "pv-whoosh",
+     0.12,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-glass",
+     0.42,
+     -19,
+     0.2
+    ],
+    [
+     "pv-shimmer",
+     0.6,
+     -23,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "rd_rolling-shutter",
+   "name": "Rolling Shutter",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "The camera whips sideways on a rolling-shutter sensor: every row is read a beat later than the one above, so the whole picture leans, his body bends into a jelly S and the plumb lines on the wall wobble, then the frame snaps back and settles.",
+   "use": "Chaotic, 'wait, what?' and bass-hit moments, or a raw phone-camera whip inside a polished edit.",
+   "needs": [],
+   "params": {
+    "label": "CMOS \u00b7 Rolling \u00b7 1/48"
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0.02,
+     -13,
+     -0.3
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -17
+    ],
+    [
+     "glitch",
+     0.24,
+     -26
+    ],
+    [
+     "pv-whip",
+     0.34,
+     -15,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.62,
+     -24
+    ],
+    [
+     "pv-reverse",
+     0.9,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_strip-shuffle",
+   "name": "Strip Shuffle",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "The shot splits into horizontal bands of different heights that glide out of register in alternating directions over ink, with numbered ivory seams, then snap back into place band by band.",
+   "use": "Transitions, 'let me rearrange that' beats, fashion-editorial rhythm on a drop or a cut.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     -0.3
+    ],
+    [
+     "pv-whip",
+     0.08,
+     -19,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.62,
+     -18,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.68,
+     -19,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.74,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.84,
+     -15
+    ]
+   ]
+  },
+  {
+   "id": "rd_stitch-type",
+   "name": "Stitch Type",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r05",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "A champagne needle darts across the frame and embroiders a word in ivory thread: a running-stitch outline traces the letters, a satin-stitch fill follows with a raised-thread shadow, and the thread trails from the needle's eye.",
+   "use": "Craft, couture, handmade and 'made with care' moments, brand names and signature words.",
+   "needs": [],
+   "params": {
+    "word": "Atelier",
+    "label": "Hand-stitched \u00b7 N\u00ba 05"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.6
+    ],
+    [
+     "pv-typing",
+     0.08,
+     -19
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -23,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.7,
+     -23,
+     0.5
+    ],
+    [
+     "pv-shimmer",
+     0.98,
+     -20,
+     0.6
+    ],
+    [
+     "pv-reverse",
+     1.32,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_countdown",
+   "name": "Countdown",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A film-leader countdown lands over the shot: hairline rings and crosshair, a champagne sweep hand wiping each second, serif numerals ticking 3, 2, 1, then the disc irises shut.",
+   "use": "Openers, drops and 'here we go' beats: anything that needs a cinematic three-second build in one.",
+   "needs": [],
+   "params": {
+    "from": 3
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-tick2",
+     0.1,
+     -14
+    ],
+    [
+     "pv-tick2",
+     0.4,
+     -14
+    ],
+    [
+     "pv-tick2",
+     0.7,
+     -13
+    ],
+    [
+     "pv-thump",
+     1,
+     -13
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_rain-glass",
+   "name": "Rain on Glass",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "Rain beads land on a pane in front of the lens, each drop refracting a tiny upside-down image of the shot, while a few break loose and run down leaving clear trails.",
+   "use": "Moody pauses, longing or 'meanwhile, outside' beats: instant weather and atmosphere without leaving the studio.",
+   "needs": [],
+   "params": {
+    "drops": 96
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.04,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -25,
+     0.5
+    ],
+    [
+     "pv-tick2",
+     0.22,
+     -25,
+     -0.1
+    ],
+    [
+     "pv-glass",
+     0.38,
+     -20,
+     0.2
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_barrel-roll",
+   "name": "Barrel Roll",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "The camera winds back, rolls a full 360 degrees with real rotational motion blur, and lands dead level on a horizon gauge that locks in champagne.",
+   "use": "Transitions, plot twists and 'flip the script' moments: a big kinetic beat that still feels like real camera work.",
+   "needs": [],
+   "params": {
+    "turns": 1
+   },
+   "sfx": [
+    [
+     "pv-reverse",
+     0,
+     -20
+    ],
+    [
+     "pv-whip",
+     0.16,
+     -13
+    ],
+    [
+     "pv-whoosh",
+     0.3,
+     -16,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.8,
+     -12
+    ],
+    [
+     "pv-click",
+     0.84,
+     -18
+    ]
+   ]
+  },
+  {
+   "id": "rd_stencil-spray",
+   "name": "Stencil Spray",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "An ivory stencil card slaps onto the wall beside him, two aerosol passes mist it in ink, and the card peels away to leave a crisp bridged stencil word with soft overspray.",
+   "use": "Street-luxury titles, drop names and brand words: a hand-made, tactile way to put one word on the set.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "ROUGE"
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -14
+    ],
+    [
+     "pv-thump",
+     0.1,
+     -18
+    ],
+    [
+     "whoosh-long",
+     0.18,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.46,
+     -22,
+     -0.3
+    ],
+    [
+     "paper",
+     0.74,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.86,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "rd_barcode-scan",
+   "name": "Barcode Scan",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "An ivory atelier tag tilts up into the shot, a champagne laser sweeps its barcode, the digits resolve as it reads and the tag confirms with a drawn check.",
+   "use": "Product drops, outfit IDs, 'verified' and 'authentic' beats: any moment that labels him like a piece in a collection.",
+   "needs": [],
+   "params": {
+    "code": "4 006381 333931",
+    "item": "Oversized Tee"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "pv-pop",
+     0.1,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -24
+    ],
+    [
+     "beep",
+     0.64,
+     -16
+    ],
+    [
+     "pv-chime",
+     0.68,
+     -20
+    ],
+    [
+     "pv-pop2",
+     0.84,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_cel-shade",
+   "name": "Cel Shade",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "An ink stroke wipes across the shot and flips him into hand-painted cel animation: flat posterized paint, inked contours, a bold outline and 12 fps held frames, then wipes back.",
+   "use": "Playful switches, 'main character' moments and anime or comic references: a stylised look that still keeps his performance.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "fps": 12
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -15,
+     -0.4
+    ],
+    [
+     "pv-pop2",
+     0.2,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.5,
+     -24
+    ],
+    [
+     "pv-swipe",
+     0.96,
+     -17,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "rd_cameo",
+   "name": "Cameo",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "The shot irises into a gold-bezelled oval brooch on oxblood velvet, and he becomes a carved ivory relief on lacquer, lit by a raking light that glides across the carving.",
+   "use": "Portrait beats, heritage or 'timeless' moments and profile shots: turns any pose into an heirloom.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -17
+    ],
+    [
+     "pv-glass",
+     0.16,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.4,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "rd_dimension-lines",
+   "name": "Dimension Lines",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "Architectural dimension lines draw themselves around him: dashed extension lines, slashed ticks and values that count up, height, shoulder span and head, with a drawing title block.",
+   "use": "Fits, sizing, 'built different' or design-process beats: anything that treats the look like a drawing.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "height": 184,
+    "span": 58,
+    "head": 24,
+    "unit": "cm"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.12,
+     -22,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -22,
+     0.2
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -23,
+     0.5
+    ],
+    [
+     "pv-pop",
+     0.5,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_dossier",
+   "name": "Dossier",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "An oxblood case file rises and swings open on its spine: his photo is clipped to a typed sheet, redaction bars sweep across the lines and a CLASSIFIED stamp lands.",
+   "use": "Reveals, 'who is he' intros, secrets and backstory beats: frames him as the subject of an investigation.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "file": "RN-06/11",
+    "alias": "Rouge"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16
+    ],
+    [
+     "paper",
+     0.2,
+     -15
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -24
+    ],
+    [
+     "pv-thump",
+     0.62,
+     -12
+    ],
+    [
+     "pv-tick",
+     0.66,
+     -24
+    ],
+    [
+     "paper",
+     1,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "rd_monogram-wall",
+   "name": "Monogram Wall",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r06",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "A house monogram prints across the backdrop behind him in a diagonal cascade: interlaced RN ciphers, quatrefoils and stars in tone-on-tone oxblood, caught by a champagne foil glint.",
+   "use": "Brand moments, luxury drops and 'house style' beats: turns the plain studio wall into monogrammed couture paper.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "letters": "RN"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.08,
+     -23,
+     -0.6
+    ],
+    [
+     "pv-tick2",
+     0.2,
+     -23,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.32,
+     -23,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.44,
+     -23,
+     0.6
+    ],
+    [
+     "pv-shimmer",
+     0.66,
+     -18
+    ],
+    [
+     "pv-reverse",
+     1.28,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_liquid-chrome",
+   "name": "Liquid Chrome",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A molten mirror pours over him from the crown down: polished liquid chrome that reflects the crimson room in rippling bands, catches a travelling glint, then melts back down to skin.",
+   "use": "Product-drop, luxury and 'next level' beats: the moment someone becomes the object of the shot.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {
+    "label": "N\u00ba 01|Liquid metal \u00b7 Ag 925"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -16
+    ],
+    [
+     "pv-shimmer",
+     0.1,
+     -19
+    ],
+    [
+     "pv-glow",
+     0.34,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.84,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "rd_velvet-curtain",
+   "name": "Velvet Curtain",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "Deep wine velvet theatre curtains drop closed over an 'Act I' title, then part with heavy, trailing hems and gathering folds to reveal him in a warm stage spotlight before the drape flies out.",
+   "use": "Openers, reveals and 'the moment you've been waiting for' beats: a premiere feel in one second.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "kicker": "Rouge Noir \u00b7 Act I",
+    "title": "The <i>reveal</i>"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.17,
+     -16
+    ],
+    [
+     "pv-swipe",
+     0.38,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -21
+    ],
+    [
+     "pv-whip",
+     1.02,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_leaderboard",
+   "name": "Leaderboard",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A dark glass ranking table settles over the floor; his row lifts off the table and climbs past three rivals to N\u00ba 1 while his score counts up, then a champagne crown lands on it.",
+   "use": "Wins, rankings, 'top of the charts' and comeback beats: any moment that says he just took first place.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "title": "Weekly ranking",
+    "me": "@rouge.noir",
+    "rivals": "@maison.vale|@noir.atelier|@studio.lune|@vanta.club"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.38,
+     -21,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.52,
+     -20,
+     0.1
+    ],
+    [
+     "pv-tick2",
+     0.66,
+     -19,
+     0.1
+    ],
+    [
+     "pv-chime",
+     0.78,
+     -15
+    ],
+    [
+     "pv-whoosh",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_window-light",
+   "name": "Window Light",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "The studio dims to late afternoon as warm light through a tall six-pane window falls across the crimson wall and slides over him, mullion shadows and soft penumbra included.",
+   "use": "Calm, cinematic or reflective beats and 'golden hour' moods: instant natural-light atmosphere on a flat studio shot.",
+   "needs": [],
+   "params": {
+    "label": "West light \u00b7 Studio 2"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18
+    ],
+    [
+     "pv-pad",
+     0.04,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -25,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "rd_loupe",
+   "name": "Loupe",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A black-lacquer jeweller's loupe with a fine champagne bezel glides in, settles over his sunglasses and racks from 1x to 3x, the magnified detail crisp inside the glass while a hairline leader labels it.",
+   "use": "Product details, 'look closer' moments and craftsmanship beats: draw the eye to one small thing with a luxury object.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "label": "Acetate \u00b7 6 mm",
+    "spec": "Spec. 01"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-glass",
+     0.24,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -22
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -22
+    ],
+    [
+     "pv-swipe",
+     1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_opening-credits",
+   "name": "Opening Credits",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "Two widely spaced film credit cards (a studio presents, then a film by) dissolve in from soft focus over the shot, their tracking slowly drawing in while the picture settles into a quiet filmic grade.",
+   "use": "Openers, intros and 'main character' moments: makes any clip feel like the first minute of a feature film.",
+   "needs": [],
+   "params": {
+    "studio": "Rouge Noir Pictures",
+    "presents": "presents",
+    "by": "a film by",
+    "name": "L\u00e9on Valois"
+   },
+   "sfx": [
+    [
+     "pv-pad",
+     0,
+     -20
+    ],
+    [
+     "pv-glow",
+     0.04,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.56,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_now-playing",
+   "name": "Now Playing",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "An oxblood glass music player rises over the floor with his portrait as cover art; the waveform draws itself in and the champagne playhead scrubs forward, lighting the played bars ivory as the timer runs.",
+   "use": "Music, soundtrack, mood and 'this is my song' moments: name the track or set the vibe of the clip.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "title": "Rouge <i>Noir</i>",
+    "artist": "Studio Session \u00b7 Vol. 07",
+    "len": 214
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17
+    ],
+    [
+     "pv-pop",
+     0.12,
+     -20
+    ],
+    [
+     "pv-click",
+     0.42,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.6,
+     -24
+    ],
+    [
+     "pv-whoosh",
+     1.02,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_drop-cap",
+   "name": "Drop Cap",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "An ivory book page slides up over the floor as a giant gold-foil initial on a lacquer tile drops onto its corner, breaking out above the page, and the paragraph typesets itself line by line beside it.",
+   "use": "Storytelling openers, quotes and 'chapter one' moments: turns a line of voice-over into a page from a beautifully set book.",
+   "needs": [],
+   "params": {
+    "cap": "R",
+    "lines": "ed is not a colour here; it is|a temperature. He stands in it|the way some men stand in|weather: unhurried, certain, already part of the room.|The light keeps its distance, the wall keeps its secrets,|and the camera learns to wait. Everything else, as they|say in the trade, is merely a matter of detail.",
+    "folio": "Chapter I \u00b7 Rouge"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.14,
+     -14
+    ],
+    [
+     "pv-typing",
+     0.24,
+     -24
+    ],
+    [
+     "pv-shimmer",
+     0.62,
+     -21
+    ],
+    [
+     "pv-whoosh",
+     1.02,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_clock-wipe",
+   "name": "Clock Wipe",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "An ivory clock hand sweeps a full turn from twelve o'clock, wiping the shot into a silver monochrome; after a beat it sweeps round again and brings the crimson back, over a faint ring of minute ticks.",
+   "use": "Time jumps, 'before and after', flashbacks and pacing beats: a classic film transition made precise and modern.",
+   "needs": [],
+   "params": {
+    "cx": 540,
+    "cy": 980
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0.02,
+     -18
+    ],
+    [
+     "pv-tick",
+     0.44,
+     -20
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -23
+    ],
+    [
+     "pv-reverse",
+     0.66,
+     -20
+    ],
+    [
+     "pv-tick",
+     1.1,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_letter-window",
+   "name": "Letter Window",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r07",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "Deep oxblood floods the frame everywhere except four giant condensed letters, which become windows onto a slow push-in on his face, edged in hairline ivory; then the colour drains away and the shot is whole again.",
+   "use": "Brand words, titles and one-word themes: the poster move where the word itself is the frame.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "word": "NOIR",
+    "foot": "Rouge Noir|SS \u00b7 27"
+   },
+   "sfx": [
+    [
+     "pv-thump",
+     0,
+     -15
+    ],
+    [
+     "pv-whoosh",
+     0.02,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -22
+    ],
+    [
+     "pv-reverse",
+     1.2,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_wax-drip",
+   "name": "Wax Drip Type",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A glossy ivory serif word lands in front of him, then softens like warm candle wax: its letters sag and thick drips run down from them, swelling into beads before the whole word slides away.",
+   "use": "Sensual, slow or 'melting' moments, fragrance and candle drops, anything hot: one word that literally melts on screen.",
+   "needs": [],
+   "params": {
+    "word": "Molten",
+    "label": "Hot wax"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -15
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -22
+    ],
+    [
+     "pv-pad",
+     0.22,
+     -22
+    ],
+    [
+     "bubble",
+     0.62,
+     -26,
+     -0.2
+    ],
+    [
+     "bubble",
+     0.8,
+     -27,
+     0.25
+    ],
+    [
+     "pv-reverse",
+     1.02,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_ticket-stub",
+   "name": "Ticket Stub",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A letterpress ivory admit-one ticket glides in with a champagne foil seal, then its numbered stub tears away along the perforation with a ragged paper edge and tumbles out of frame.",
+   "use": "Launches, premieres, events, drops and 'you're in' moments: the invitation that gets torn on the spot.",
+   "needs": [],
+   "params": {
+    "title": "Rouge Noir",
+    "sub": "The Private Screening",
+    "seat": "Row C \u00b7 Seat 08",
+    "no": "N\u00ba 0812"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -15,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.14,
+     -18
+    ],
+    [
+     "paper",
+     0.6,
+     -12,
+     0.25
+    ],
+    [
+     "pv-whoosh",
+     0.66,
+     -22,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_rim-light",
+   "name": "Rim Light",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "The studio dims a stop, a soft vertical bar of warm light sweeps across him and the wall, and wherever it passes it leaves a fine ivory rim glowing along his silhouette.",
+   "use": "Hero intros, product-of-the-person moments and 'main character' beats: instant studio-portrait lighting on any cut-out.",
+   "needs": [
+    "cut"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -16
+    ],
+    [
+     "pv-whoosh",
+     0.08,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-shimmer",
+     0.36,
+     -20,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_origami-fold",
+   "name": "Origami Fold",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "The whole frame lifts off as a sheet of paper over an oxblood void, its top half folds down along a crisp crease to show an ivory printed back, then it opens flat again and settles back to full frame with a faint crease left in it.",
+   "use": "Chapter breaks, 'part two', before-and-after reveals and any beat that should feel crafted and tactile instead of a cut.",
+   "needs": [],
+   "params": {
+    "word": "Folded",
+    "caption": "Rouge Noir \u2014 N\u00ba 08"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "paper",
+     0.14,
+     -13,
+     -0.1
+    ],
+    [
+     "pv-thump",
+     0.46,
+     -16
+    ],
+    [
+     "paper",
+     0.64,
+     -14,
+     0.1
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_equalizer",
+   "name": "Equalizer",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A wall of slim ivory spectrum bars rises from the floor seam behind him and dances to the beat, with champagne peak caps that hang and fall and a soft reflection on the paper floor.",
+   "use": "Music drops, playlists, DJ and audio content, or any beat-synced moment: the track becomes the set design.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "Now playing",
+    "bpm": 124
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -22
+    ],
+    [
+     "kick",
+     0.08,
+     -14
+    ],
+    [
+     "kick",
+     0.56,
+     -15
+    ],
+    [
+     "pv-tick2",
+     0.32,
+     -24,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.8,
+     -24,
+     0.4
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_paper-tunnel",
+   "name": "Paper Tunnel",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "Layer after layer of hand-cut crimson paper arches slides in behind him, each casting a soft shadow on the next, forming a corridor that recedes into deep oxblood with a faint champagne glow at its end, then folds away past the camera.",
+   "use": "Dreamy intros, portals, 'step inside' and fashion-set moments: instant handmade set design behind any cut-out.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "layers": 9
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.05,
+     -18,
+     -0.3
+    ],
+    [
+     "paper",
+     0.15,
+     -20,
+     0.3
+    ],
+    [
+     "pv-pad",
+     0.2,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "rd_pendulum",
+   "name": "Pendulum",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "The whole shot swings like a weight on a long string, arcing left and right with real momentum and a touch of motion blur, each swing smaller than the last, while a fine champagne needle on a hairline protractor reads the angle until everything settles level.",
+   "use": "Hypnotic beats, 'back and forth' or indecision moments, and playful transitions that should feel physical rather than digital.",
+   "needs": [],
+   "params": {
+    "amp": 7
+   },
+   "sfx": [
+    [
+     "pv-whip",
+     0,
+     -17,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -22,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.6,
+     -25,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.9,
+     -24
+    ],
+    [
+     "pv-thump",
+     1.08,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "rd_dice-roll",
+   "name": "Dice Roll",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "Two lacquered ivory dice with ink pips are thrown in from the right, tumble through the air in real 3D, bounce twice on the red paper floor with soft contact shadows and settle on six and five, then a small serif tally confirms the roll.",
+   "use": "Chance, luck, 'take the risk', giveaways and gambling-on-yourself moments: a tactile prop instead of a sticker.",
+   "needs": [],
+   "params": {
+    "a": 6,
+    "b": 5,
+    "word": "Eleven"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20,
+     0.5
+    ],
+    [
+     "pv-click",
+     0.27,
+     -14,
+     -0.4
+    ],
+    [
+     "pv-click",
+     0.34,
+     -15,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.46,
+     -18,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.53,
+     -19,
+     -0.2
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -22,
+     -0.3
+    ],
+    [
+     "pv-pop",
+     0.7,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_label-maker",
+   "name": "Label Maker",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "A sleek ink label printer glides in and clicks out a glossy black embossed tape one raised ivory letter at a time, snips it with a champagne blade and the label settles onto the frame at a slight angle.",
+   "use": "Naming things: tag a product, a person, a mood or a category in a way that feels handmade and tactile.",
+   "needs": [],
+   "params": {
+    "word": "ONE OF ONE"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -18,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.18,
+     -16,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.24,
+     -18,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.3,
+     -16,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -18,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.42,
+     -16,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -18,
+     0.3
+    ],
+    [
+     "pv-tick",
+     0.54,
+     -16,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.6,
+     -18,
+     0.3
+    ],
+    [
+     "snap",
+     0.72,
+     -16,
+     0.3
+    ],
+    [
+     "pv-thump",
+     0.8,
+     -20
+    ],
+    [
+     "pv-reverse",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_paparazzi",
+   "name": "Paparazzi",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r08",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "A press line of ink camera silhouettes crowds both edges of frame and fires non-stop: warm-white flashes with star catch-lights blow out his lit side and throw hard shadows onto the crimson wall while a shot counter races up.",
+   "use": "Red-carpet, launch, fame and 'everyone is watching' moments: instant celebrity energy on any full-length shot.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "label": "Press line",
+    "sub": "Red carpet \u00b7 live"
+   },
+   "sfx": [
+    [
+     "camera-flash",
+     0,
+     -12,
+     -0.5
+    ],
+    [
+     "shutter",
+     0.04,
+     -16,
+     0.6
+    ],
+    [
+     "camera-flash",
+     0.1,
+     -15,
+     0.5
+    ],
+    [
+     "shutter",
+     0.2,
+     -18,
+     -0.5
+    ],
+    [
+     "camera-flash",
+     0.3,
+     -15,
+     -0.6
+    ],
+    [
+     "shutter",
+     0.38,
+     -18,
+     0.6
+    ],
+    [
+     "camera-flash",
+     0.48,
+     -15,
+     0.5
+    ],
+    [
+     "shutter",
+     0.58,
+     -19,
+     -0.4
+    ],
+    [
+     "camera-flash",
+     0.68,
+     -15,
+     -0.5
+    ],
+    [
+     "shutter",
+     0.78,
+     -18,
+     0.6
+    ],
+    [
+     "camera-flash",
+     0.9,
+     -16,
+     0.4
+    ],
+    [
+     "shutter",
+     1,
+     -19,
+     -0.5
+    ],
+    [
+     "camera-flash",
+     1.1,
+     -16,
+     -0.4
+    ],
+    [
+     "shutter",
+     1.2,
+     -19,
+     0.5
+    ],
+    [
+     "pv-reverse",
+     1.38,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_crown-drop",
+   "name": "Crown Drop",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "A hand-drawn line crown in champagne gold drops from above and seats itself on his head with a weighty little bounce, a hairline ring pulses out at the landing and a foil glint flashes off the centre point.",
+   "use": "Winners, 'main character' moments, launches and anything that deserves a coronation: a playful flex that still looks expensive.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "caption": "Regalia|N\u00ba 01 \u00b7 18K line"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -13
+    ],
+    [
+     "pv-chime",
+     0.24,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.46,
+     -20
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_pixel-sort",
+   "name": "Pixel Sort",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A hairline scan bar travels down his body and every bright run of pixels it touches is sorted by brightness and pours downward in long vertical streaks of ivory, skin and lacquer, then drains back up into him.",
+   "use": "Glitch-art beats, drops and 'melting' transitions: a gallery-grade alternative to a cheap glitch.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "threshold": 0.5
+   },
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -24
+    ],
+    [
+     "pv-glass",
+     0.04,
+     -19
+    ],
+    [
+     "glitch",
+     0.12,
+     -27
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.88,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_deboss",
+   "name": "Deboss",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "A word is pressed into the red paper wall behind him like a blind deboss on a luxury box: the die thumps in, the letters sink as shaded channels with a lit lower lip, and a raking light glides across the impression.",
+   "use": "Brand names, one-word themes and titles that should feel tactile and expensive rather than printed on top.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "word": "NOIR",
+    "note": "Blind deboss|N\u00ba 03 \u00b7 600 GSM"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.15,
+     -11
+    ],
+    [
+     "paper",
+     0.17,
+     -20
+    ],
+    [
+     "pv-glow",
+     0.34,
+     -22
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "rd_gallery-placard",
+   "name": "Gallery Placard",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "An ivory museum wall label glides onto the red wall beside him under a soft picture light, its lines set like a real exhibition caption, and a champagne collector's dot is pressed onto the corner: he is now the artwork.",
+   "use": "Outfit credits, product details, names and titles: present a look, a piece or a person as if it hung in a gallery.",
+   "needs": [],
+   "params": {
+    "artist": "The Man in Red",
+    "year": "2026",
+    "medium": "Cotton, wool,|steel chain",
+    "lot": "Room 4 \u00b7 N\u00ba 09"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.2,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-pop",
+     0.56,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -23,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "rd_silhouette-echo",
+   "name": "Silhouette Echo",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "Hairline contours traced from his exact outline peel off his body one after another and ripple outward across the crimson wall, thinning and fading like rings in still water, the first one in champagne.",
+   "use": "Presence, impact and 'the room feels it' beats: a quiet aura for an entrance, a statement or a drop.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "rings": 5
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -19
+    ],
+    [
+     "pv-shimmer",
+     0.04,
+     -22
+    ],
+    [
+     "pv-tick2",
+     0.14,
+     -24,
+     -0.3
+    ],
+    [
+     "pv-tick2",
+     0.26,
+     -25,
+     0.3
+    ],
+    [
+     "pv-tick2",
+     0.38,
+     -26,
+     -0.2
+    ],
+    [
+     "pv-pad",
+     0.1,
+     -26
+    ]
+   ]
+  },
+  {
+   "id": "rd_gilded-frame",
+   "name": "Gilded Frame",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "A heavy, ornate gilded picture frame with carved corner scrolls and a bead moulding drops onto the red wall behind him, swings once on its wire and settles, turning him into the portrait while a glint travels along the gold.",
+   "use": "Portrait moments, 'masterpiece' outfits, art and heritage themes: frame the person as the work of art.",
+   "needs": [
+    "cut"
+   ],
+   "params": {
+    "title": "Portrait of a Man in Red",
+    "meta": "Oil on linen \u00b7 2026"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -16
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -10
+    ],
+    [
+     "pv-glass",
+     0.22,
+     -21
+    ],
+    [
+     "pv-shimmer",
+     0.42,
+     -20
+    ],
+    [
+     "pv-swipe",
+     1,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_colour-swatch",
+   "name": "Colour Swatch",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A round pixel loupe lands on the wall and zooms into the paper's actual pixels, a hairline drops from it and a paper colour chip fills with the sampled crimson, its name and hex code setting in underneath.",
+   "use": "Colour stories, brand palettes, outfit and set-design breakdowns: name the exact colour that makes the shot.",
+   "needs": [],
+   "params": {
+    "name": "Rouge Noir",
+    "code": "RN 09-1862",
+    "x": 176,
+    "y": 712,
+    "hex": "#650E1E"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -18,
+     -0.5
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-click",
+     0.34,
+     -19,
+     -0.5
+    ],
+    [
+     "pv-swipe",
+     0.38,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -20,
+     -0.5
+    ],
+    [
+     "pv-reverse",
+     1,
+     -24,
+     -0.5
+    ]
+   ]
+  },
+  {
+   "id": "rd_nine-grid",
+   "name": "Nine Grid",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "Ivory hairlines slice the shot into a 3x3 grid, the nine panes part on thin oxblood gutters and each one pushes in on its own detail at its own pace (face, hands, chain, shoulders), then they glide shut back into one seamless frame.",
+   "use": "Outfit breakdowns, detail-heavy looks and rhythmic beat drops: show the whole and the details in one move.",
+   "needs": [],
+   "params": {},
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -19
+    ],
+    [
+     "pv-tick",
+     0.06,
+     -21,
+     -0.4
+    ],
+    [
+     "pv-tick",
+     0.1,
+     -21,
+     0.4
+    ],
+    [
+     "pv-glass",
+     0.18,
+     -19
+    ],
+    [
+     "pv-pop2",
+     0.32,
+     -22
+    ],
+    [
+     "pv-whip",
+     0.98,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "rd_halo",
+   "name": "Halo",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "A fine ivory halo floats down and settles just above his head, a quiet ring of light pulses out as it lands, a champagne highlight glides around the band and a warm bloom opens on the wall behind him.",
+   "use": "Saintly, 'innocent', clean-girl or angel jokes, and any wholesome beat: a halo that looks like a fashion film, not a sticker.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18
+    ],
+    [
+     "pv-chime",
+     0.22,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.3,
+     -22
+    ],
+    [
+     "pv-pad",
+     0.05,
+     -25
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "rd_flip-book",
+   "name": "Flip Book",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r09",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "The shot shrinks onto the top page of a small printed flip book on a lacquer desk, a thumb riffles the pages and he animates through his own frames page by page, then the final page grows back into the live shot.",
+   "use": "Recaps, 'how it started' moments, motion studies and playful transitions between two parts of a video.",
+   "needs": [],
+   "params": {
+    "pages": 14
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -18
+    ],
+    [
+     "paper",
+     0.3,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.36,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.48,
+     -23
+    ],
+    [
+     "paper",
+     0.62,
+     -19
+    ],
+    [
+     "pv-tick2",
+     0.74,
+     -23
+    ],
+    [
+     "pv-tick2",
+     0.86,
+     -23
+    ],
+    [
+     "paper",
+     0.96,
+     -20
+    ],
+    [
+     "pv-tick2",
+     1.1,
+     -24
+    ],
+    [
+     "pv-whip",
+     1.26,
+     -19
+    ]
+   ]
+  },
+  {
+   "id": "rd_venetian-blinds",
+   "name": "Venetian Blinds",
+   "cat": "frame",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 1,
+   "of": 10,
+   "t0": 0.0,
+   "t1": 1.25,
+   "desc": "Lacquered oxblood blinds tilt shut across the whole frame slat by slat, carry an ivory 'Look N\u00ba 02' title for a beat, then tilt open on a tighter, richer second look.",
+   "use": "Outfit changes, chapter breaks and 'next look' moments in fashion edits: a transition that feels like a showroom, not a wipe.",
+   "needs": [
+    "head"
+   ],
+   "params": {
+    "title": "Look",
+    "num": "02",
+    "kicker": "The next look",
+    "foot": "Rouge Noir \u00b7 AW 27"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -17,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -22
+    ],
+    [
+     "pv-thump",
+     0.3,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.6,
+     -18,
+     0.2
+    ],
+    [
+     "pv-shimmer",
+     0.82,
+     -22
+    ]
+   ]
+  },
+  {
+   "id": "rd_speed-gauge",
+   "name": "Speed Gauge",
+   "cat": "data",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 2,
+   "of": 10,
+   "t0": 1.25,
+   "t1": 2.45,
+   "desc": "A smoked-oxblood instrument dial lands below him, its ivory scale draws on, and a champagne-tipped needle whips across with a motion trail and shudders in the crimson red zone while the readout races up.",
+   "use": "Hype, intensity and 'level up' beats: anything running hot, fast or at its limit.",
+   "needs": [],
+   "params": {
+    "value": 7.3,
+    "max": 8,
+    "red": 6.4,
+    "label": "Intensity",
+    "unit": "\u00d7 1000 \u00b7 RPM"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -17
+    ],
+    [
+     "pv-tick2",
+     0.12,
+     -24
+    ],
+    [
+     "pv-riser",
+     0.14,
+     -21
+    ],
+    [
+     "pv-whip",
+     0.2,
+     -15
+    ],
+    [
+     "pv-thump",
+     0.4,
+     -14
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_contour-map",
+   "name": "Contour Map",
+   "cat": "decor",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 3,
+   "of": 10,
+   "t0": 2.45,
+   "t1": 3.65,
+   "desc": "Fine ivory topographic contour lines radiate out from his silhouette and flow across the crimson wall like a survey map, with heavier index lines, engraved elevation figures and a champagne summit mark.",
+   "use": "Identity, 'my territory' and origin-story beats: makes the person the peak of the map, quiet enough to sit under any voice-over.",
+   "needs": [
+    "cut",
+    "head"
+   ],
+   "params": {
+    "summit": "2 450 M",
+    "coords": "48\u00b051\u2032N \u00b7 2\u00b021\u2032E"
+   },
+   "sfx": [
+    [
+     "pv-glow",
+     0,
+     -18
+    ],
+    [
+     "pv-shimmer",
+     0.06,
+     -22
+    ],
+    [
+     "pv-pad",
+     0.1,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.42,
+     -23,
+     -0.4
+    ],
+    [
+     "pv-reverse",
+     0.98,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "rd_slit-scan",
+   "name": "Slit Scan",
+   "cat": "camera",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 4,
+   "of": 10,
+   "t0": 3.65,
+   "t1": 4.85,
+   "desc": "A fine ivory scan slit travels down the frame and every row it passes slips out of time, bending him row by row into a liquid S-curve against the still crimson set before he springs back into shape.",
+   "use": "Trippy-but-tasteful transitions, time and memory beats, music drops: a camera trick that feels optical, not digital.",
+   "needs": [
+    "cut",
+    "plate"
+   ],
+   "params": {},
+   "sfx": [
+    [
+     "pv-riser",
+     0,
+     -20
+    ],
+    [
+     "pv-swipe",
+     0.08,
+     -18,
+     -0.2
+    ],
+    [
+     "pv-glass",
+     0.66,
+     -21
+    ],
+    [
+     "pv-reverse",
+     0.84,
+     -18,
+     0.2
+    ],
+    [
+     "pv-thump",
+     1.08,
+     -16
+    ]
+   ]
+  },
+  {
+   "id": "rd_marquee-bulbs",
+   "name": "Marquee Bulbs",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 5,
+   "of": 10,
+   "t0": 4.85,
+   "t1": 6.05,
+   "desc": "A black-lacquer theatre marquee with a gold rim rises into frame, its border bulbs start to chase and a word built from hundreds of warm bulbs flickers on left to right, spilling a soft glow onto the crimson wall.",
+   "use": "Premieres, launches, 'now showing' and showtime beats: big-night energy for a name, a drop or a date.",
+   "needs": [],
+   "params": {
+    "word": "ENCORE",
+    "top": "Now showing",
+    "bottom": "One night only \u00b7 20h00"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -19
+    ],
+    [
+     "pv-thump",
+     0.12,
+     -16
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -21,
+     -0.5
+    ],
+    [
+     "pv-tick2",
+     0.26,
+     -21,
+     -0.2
+    ],
+    [
+     "pv-tick",
+     0.36,
+     -21,
+     0.2
+    ],
+    [
+     "pv-tick2",
+     0.46,
+     -21,
+     0.5
+    ],
+    [
+     "pv-shimmer",
+     0.5,
+     -18
+    ],
+    [
+     "pv-glow",
+     0.62,
+     -20
+    ],
+    [
+     "pv-reverse",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_boarding-pass",
+   "name": "Boarding Pass",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 6,
+   "of": 10,
+   "t0": 6.05,
+   "t1": 7.25,
+   "desc": "An ivory first-class boarding pass glides in with a soft tilt, its route and seat set in serif and mono, then the stub tears away along the perforation and tumbles out of frame.",
+   "use": "Travel, launches, 'next stop' and destination reveals, or any 'you are going' moment.",
+   "needs": [],
+   "params": {
+    "from": "CDG",
+    "fromCity": "Paris",
+    "to": "MXP",
+    "toCity": "Milano",
+    "flight": "RN 027",
+    "date": "08 DEC",
+    "gate": "F12",
+    "seat": "1A"
+   },
+   "sfx": [
+    [
+     "pv-swipe",
+     0,
+     -16,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.2,
+     -18
+    ],
+    [
+     "paper",
+     0.5,
+     -14,
+     0.3
+    ],
+    [
+     "pv-whip",
+     0.62,
+     -20,
+     0.4
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -21,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "id": "rd_puppet-strings",
+   "name": "Puppet Strings",
+   "cat": "person",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 7,
+   "of": 10,
+   "t0": 7.25,
+   "t1": 8.45,
+   "desc": "A black-lacquer marionette control with gold caps lowers into frame, fine ivory strings drop to his hands and head, and as the bar tilts he sways and lifts on the strings before they are drawn back up.",
+   "use": "Control, manipulation and 'who is really pulling the strings' beats: algorithms, brands, habits, peer pressure.",
+   "needs": [
+    "cut",
+    "plate",
+    "head"
+   ],
+   "params": {
+    "caption": "Act II",
+    "line": "Who pulls|the strings?"
+   },
+   "sfx": [
+    [
+     "pv-whoosh",
+     0,
+     -20
+    ],
+    [
+     "pv-tick",
+     0.16,
+     -22,
+     -0.4
+    ],
+    [
+     "pv-tick2",
+     0.22,
+     -22,
+     0.4
+    ],
+    [
+     "pv-tick",
+     0.28,
+     -22,
+     -0.1
+    ],
+    [
+     "pv-swipe",
+     0.44,
+     -20,
+     -0.3
+    ],
+    [
+     "pv-swipe",
+     0.72,
+     -20,
+     0.3
+    ],
+    [
+     "pv-reverse",
+     0.96,
+     -21
+    ]
+   ]
+  },
+  {
+   "id": "rd_weather-widget",
+   "name": "Weather Widget",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 8,
+   "of": 10,
+   "t0": 8.45,
+   "t1": 9.65,
+   "desc": "A smoked-oxblood glass weather card rises in: a champagne sun turns its rays behind a drifting ivory cloud, the serif temperature rolls up digit by digit and the evening forecast ticks in beneath.",
+   "use": "Location, mood and 'today in\u2026' beats, travel vlogs, or any line about the weather, the season or the vibe.",
+   "needs": [],
+   "params": {
+    "city": "Paris",
+    "from": 12,
+    "to": 24,
+    "cond": "Clear",
+    "sub": "golden hour",
+    "hi": 26,
+    "lo": 14
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -16
+    ],
+    [
+     "pv-glow",
+     0.1,
+     -21
+    ],
+    [
+     "pv-tick",
+     0.2,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.3,
+     -24
+    ],
+    [
+     "pv-tick",
+     0.4,
+     -24
+    ],
+    [
+     "pv-tick2",
+     0.5,
+     -24
+    ],
+    [
+     "pv-chime",
+     0.62,
+     -20
+    ],
+    [
+     "pv-whoosh",
+     1,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "rd_redacted",
+   "name": "Redacted",
+   "cat": "text",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 9,
+   "of": 10,
+   "t0": 9.65,
+   "t1": 10.85,
+   "desc": "An ivory case-file slip lands on the frame, solid ink redaction bars sweep across the key words one by one, hold for a beat, then peel up and away to declassify them in lacquer red.",
+   "use": "Secrets, leaks, announcements and 'I can't say yet' teasers: hide the juicy words, then reveal them on the beat.",
+   "needs": [],
+   "params": {
+    "file": "Case file \u00b7 N\u00ba 10",
+    "lines": "The [collection] drops|[Friday] at [midnight],|first access for [followers]."
+   },
+   "sfx": [
+    [
+     "paper",
+     0,
+     -15
+    ],
+    [
+     "pv-swipe",
+     0.18,
+     -19,
+     -0.4
+    ],
+    [
+     "pv-swipe",
+     0.26,
+     -19,
+     0
+    ],
+    [
+     "pv-swipe",
+     0.34,
+     -19,
+     0.2
+    ],
+    [
+     "pv-swipe",
+     0.42,
+     -19,
+     0.4
+    ],
+    [
+     "pv-thump",
+     0.5,
+     -18
+    ],
+    [
+     "pv-reverse",
+     0.66,
+     -20
+    ],
+    [
+     "pv-shimmer",
+     0.76,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "rd_scratch-off",
+   "name": "Scratch Off",
+   "cat": "ui",
+   "bg": "red",
+   "reel": "rd_r10",
+   "pos": 10,
+   "of": 10,
+   "t0": 10.85,
+   "t1": 12.4,
+   "desc": "A black-lacquer scratch card lands below him and a gold coin scratches its brushed champagne foil away in fast zig-zag strokes, shedding foil flakes, until the last of the foil dissolves on an ivory serif reveal.",
+   "use": "Giveaways, prizes, surprise reveals and 'you won' beats, or to unveil a date, a discount or a winner.",
+   "needs": [],
+   "params": {
+    "word": "Front row.",
+    "sub": "Seat A1 \u00b7 Show AW 27",
+    "top": "Rouge Noir \u00b7 N\u00ba 10",
+    "hint": "Scratch to reveal"
+   },
+   "sfx": [
+    [
+     "pv-glass",
+     0,
+     -17
+    ],
+    [
+     "pv-shimmer",
+     0.12,
+     -22
+    ],
+    [
+     "pv-swipe",
+     0.3,
+     -21,
+     -0.3
+    ],
+    [
+     "paper",
+     0.42,
+     -20,
+     0.1
+    ],
+    [
+     "pv-swipe",
+     0.56,
+     -21,
+     0.2
+    ],
+    [
+     "paper",
+     0.7,
+     -20,
+     0.3
+    ],
+    [
+     "pv-swipe",
+     0.84,
+     -21,
+     0.4
+    ],
+    [
+     "pv-chime",
+     1.12,
+     -17
+    ],
+    [
+     "pv-whoosh",
+     1.38,
+     -22
+    ]
+   ]
+  }
+ ],
+ "reels": [
+  {
+   "id": "rd_r01",
+   "bg": "red",
+   "names": [
+    "Strike and Replace",
+    "System Alert",
+    "Silhouette",
+    "Droste",
+    "Radar Ping",
+    "Rose Line",
+    "Target Lock",
+    "Chapter Card",
+    "Fisheye",
+    "Slice Type"
+   ]
+  },
+  {
+   "id": "rd_r02",
+   "bg": "red",
+   "names": [
+    "Electric Arcs",
+    "Datamosh Melt",
+    "Foil Emboss",
+    "Auction Lot",
+    "Screenprint",
+    "Snow Globe",
+    "Outfit Callouts",
+    "Silk Flow",
+    "Roulette",
+    "Red Carpet"
+   ]
+  },
+  {
+   "id": "rd_r03",
+   "bg": "red",
+   "names": [
+    "Glass Shatter",
+    "Slot Machine",
+    "Silk Ribbon",
+    "Step-Print Smear",
+    "Projector",
+    "Press Badge",
+    "Tall Stretch",
+    "Contact Sheet",
+    "Echo Type",
+    "Vortex"
+   ]
+  },
+  {
+   "id": "rd_r04",
+   "bg": "red",
+   "names": [
+    "News Ticker",
+    "Double Exposure",
+    "Lenticular",
+    "Heart Monitor",
+    "Caustics",
+    "Negative Split",
+    "Subtitles",
+    "Face Unlock",
+    "Bokeh Drift",
+    "Vinyl"
+   ]
+  },
+  {
+   "id": "rd_r05",
+   "bg": "red",
+   "names": [
+    "Thermal Vision",
+    "Hand-Held Text",
+    "Clapperboard",
+    "ASCII Body",
+    "Tarot Card",
+    "Lineup",
+    "Gloss Sweep",
+    "Rolling Shutter",
+    "Strip Shuffle",
+    "Stitch Type"
+   ]
+  },
+  {
+   "id": "rd_r06",
+   "bg": "red",
+   "names": [
+    "Countdown",
+    "Rain on Glass",
+    "Barrel Roll",
+    "Stencil Spray",
+    "Barcode Scan",
+    "Cel Shade",
+    "Cameo",
+    "Dimension Lines",
+    "Dossier",
+    "Monogram Wall"
+   ]
+  },
+  {
+   "id": "rd_r07",
+   "bg": "red",
+   "names": [
+    "Liquid Chrome",
+    "Velvet Curtain",
+    "Leaderboard",
+    "Window Light",
+    "Loupe",
+    "Opening Credits",
+    "Now Playing",
+    "Drop Cap",
+    "Clock Wipe",
+    "Letter Window"
+   ]
+  },
+  {
+   "id": "rd_r08",
+   "bg": "red",
+   "names": [
+    "Wax Drip Type",
+    "Ticket Stub",
+    "Rim Light",
+    "Origami Fold",
+    "Equalizer",
+    "Paper Tunnel",
+    "Pendulum",
+    "Dice Roll",
+    "Label Maker",
+    "Paparazzi"
+   ]
+  },
+  {
+   "id": "rd_r09",
+   "bg": "red",
+   "names": [
+    "Crown Drop",
+    "Pixel Sort",
+    "Deboss",
+    "Gallery Placard",
+    "Silhouette Echo",
+    "Gilded Frame",
+    "Colour Swatch",
+    "Nine Grid",
+    "Halo",
+    "Flip Book"
+   ]
+  },
+  {
+   "id": "rd_r10",
+   "bg": "red",
+   "names": [
+    "Venetian Blinds",
+    "Speed Gauge",
+    "Contour Map",
+    "Slit Scan",
+    "Marquee Bulbs",
+    "Boarding Pass",
+    "Puppet Strings",
+    "Weather Widget",
+    "Redacted",
+    "Scratch Off"
+   ]
+  }
+ ]
+}
