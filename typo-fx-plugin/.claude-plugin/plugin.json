@@ -1,0 +1,8 @@
+{
+  "name": "typo-fx",
+  "displayName": "Typo FX",
+  "version": "0.1.0",
+  "description": "400 motion typography styles for talking-head reels. Drop in a raw video and Claude transcribes it, picks a typography style for every line (hooks, key points, lists, quotes, CTAs), puts text behind you with the AI cut-out, shows you a storyboard and renders the finished 9:16 reel with your original audio. Browse by mood, niche and energy, use 17 ready looks, and save your brand colours.",
+  "author": {"name": "ideabro.studio"},
+  "license": "Proprietary"
+}

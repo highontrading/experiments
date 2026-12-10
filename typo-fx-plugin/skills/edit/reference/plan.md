@@ -1,0 +1,72 @@
+# Typo FX plan reference
+
+## Files in a job folder (`<workspace>/.typofx/jobs/<job>/`)
+
+| file | what |
+| --- | --- |
+| `transcript.txt` | the lines: `L3  6.08- 9.62  #13 Chrome #14 type …` (`(?)` = unsure word) |
+| `words.json`, `lines.json` | word timings / line split (written by prep and fix) |
+| `plan.json` | **you write this**: which style on which line |
+| `timeline.json` | built by `plan`; what the renderer draws |
+| `storyboard.jpg` | one still per styled line |
+| `f/`, `a/`, `meta.json` | frames, AI cut-out mattes, head/body boxes per frame |
+
+## plan.json
+
+```json
+{
+ "preset": "finance-bold",
+ "brand_colors": false,
+ "watermark": false,
+ "segments": [
+  {"line": 0, "style": "rr-giant-behind", "emph": ["broke"], "zoom": 1.15},
+  {"line": 1, "style": "rr-karaoke-fill"},
+  {"line": [2, 3], "style": "rr-front-page", "emph": ["forty", "percent"]},
+  {"words": [31, 38], "style": "rr-inverse-bars"},
+  {"line": 6, "style": null},
+  {"line": 7, "style": "rr-impact-slam", "text_override": {"52": "₹50,000"}}
+ ]
+}
+```
+
+- A segment covers one line (`"line": 3`), several lines (`"line": [2, 3]`, keep it ≤ 14 words) or exact words (`"words": [31, 38]`). Segments must not overlap. Lines with no segment, or `"style": null`, show the plain video.
+- `emph`: the key words (strings or word numbers). Many styles colour, enlarge or slam these. Leave it out and the engine picks one.
+- `zoom` (1.0–1.35) punches the footage in at the start of that line; `fx`/`fy` (0–1) move the zoom centre. Use on hooks and big moments only.
+- `text_override`: show different text for a word number (numbers as digits, brand spelling) without touching the transcript.
+- `brand_colors: true` recolours styles with `brand.json` colours (`ink`, `dark`, `accent`). Off by default: every style ships with its own designed palette.
+- `watermark: true` puts the creator's `@handle` small at the bottom.
+- `role` / `text` keys written by `auto` are notes for you; the engine ignores them.
+
+## Choosing a style for a line
+
+Use the catalog (`list`, `show`, or read `library/catalog.json`). Each style has:
+
+- `collection`: **captions** run with the speech like premium subtitles; **poster** builds a big typographic poster across the frame (great for hooks and statements, too heavy for every line).
+- `moments`: hook, key-point, list, quote, stat, cta, story, body.
+- `energy` low / medium / high, `mood`, `niche`, `family` (reveal, emphasis, inverse, kinetic, layout, person, material, format, voice).
+- `cutout: true`: text goes behind (or around) the speaker. Needs the AI cut-out, so it costs time on the first plan.
+- `portable: false`: drawn around the demo room's furniture. Avoid on other footage.
+- `scene`: the set it was designed on; it decides the default palette. A violet-scene style looks best on cool or dark footage, a blush-pink one on light, warm footage. Check the storyboard.
+- `tier`: free or pro. A free install only ships the free styles.
+
+Matching lines to moments:
+
+| the line is… | reach for |
+| --- | --- |
+| the first line / the hook | `--moment hook`, poster or cut-out, high contrast, `zoom` 1.1–1.2 |
+| an ordinary sentence | the preset's `body` style (or plain video if the look should breathe) |
+| a number, price, percent | `--moment stat` |
+| "three things…", steps | `--moment list` |
+| something someone said | `--moment quote` |
+| the strongest claim | an accent with `cutout: true` |
+| the call to action | the preset's `cta`, or `--moment cta` |
+
+## Taste rules
+
+1. **One system per video.** Hook, one body style, 3–5 accents, a CTA. Don't use 12 unrelated styles in 30 seconds.
+2. **Stay in one mood family.** Mix within a scene/mood (all violet-techy, all warm-editorial). Cross only on purpose.
+3. **Accents every 2–3 lines**, more often for high energy, less for calm.
+4. **Poster styles are for peaks**: hook, the big claim, the end. Not back to back.
+5. **Never cover the face.** Cut-out styles are safe; for others check the storyboard and change style or `fy`.
+6. **Short lines read best.** If a line has more than ~12 words, split it by words into two segments.
+7. Respect `brand.json`: preset, favourites, avoid, notes.
