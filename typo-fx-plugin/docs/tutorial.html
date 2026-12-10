@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../skills/edit/library/assets/fonts/Inter-normal-100_900.woff2);font-weight:100 900}
+@font-face{font-family:Inter;font-style:italic;src:url(../skills/edit/library/assets/fonts/Inter-italic-100_900.woff2);font-weight:100 900}
+@font-face{font-family:Serif;src:url(../skills/edit/library/assets/fonts/InstrumentSerif-normal-400.woff2)}
+@font-face{font-family:Serif;font-style:italic;src:url(../skills/edit/library/assets/fonts/InstrumentSerif-italic-400.woff2)}
+@font-face{font-family:Archivo;src:url(../skills/edit/library/assets/fonts/Archivo-normal-100_900.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Mono;src:url(../skills/edit/library/assets/fonts/JetBrainsMono-normal-100_800.woff2);font-weight:100 800}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#16151a;--sub:#5b5866;--acc:#7a5cff;--acc2:#ff4d6d;--paper:#fbfaf7;--line:#e6e3dc;--code:#14131a}
+body{margin:0;font-family:Inter;color:var(--ink);font-size:9.9pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:18mm 18mm 16mm;position:relative;page-break-after:always;background:var(--paper);overflow:hidden}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;bottom:9mm;left:18mm;right:18mm;display:flex;justify-content:space-between;font-size:8pt;color:#9a96a3;letter-spacing:.04em}
+h1,h2{font-family:Archivo;font-weight:850;font-stretch:80%;letter-spacing:-.01em;line-height:1;margin:0}
+h2{font-size:27pt;margin:0 0 2.5mm}
+.kicker{font-size:8pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:2.5mm}
+.lede{font-family:Serif;font-style:italic;font-size:14pt;line-height:1.3;color:var(--sub);margin:0 0 4.5mm}
+h3{font-size:11pt;margin:4.5mm 0 1.5mm;font-weight:750}
+p{margin:0 0 2.5mm}
+code{font-family:Mono;font-size:8.8pt;background:#eeebe4;border-radius:3px;padding:.3mm 1.2mm}
+pre{font-family:Mono;font-size:8.8pt;line-height:1.55;background:var(--code);color:#f1eefc;border-radius:3mm;padding:3.5mm 4.5mm;margin:1.5mm 0 3.5mm;white-space:pre-wrap}
+pre .c{color:#8e88a6}
+pre .p{color:#b9a6ff}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding-left:11mm;margin-bottom:3.4mm}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:-.5mm;width:7.5mm;height:7.5mm;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:9.5pt;display:flex;align-items:center;justify-content:center}
+.steps>li b.t{display:block;font-size:11pt;margin-bottom:.8mm}
+.box{border:1px solid var(--line);background:#fff;border-radius:3mm;padding:3.5mm 4.5mm;margin:3mm 0}
+.tip{border-left:3px solid var(--acc);background:#f2eeff;border-radius:0 3mm 3mm 0;padding:3mm 4.5mm;margin:3mm 0;font-size:9.6pt}
+.warn{border-left-color:var(--acc2);background:#fff0f2}
+.say{font-family:Serif;font-style:italic;font-size:13pt;line-height:1.3;background:#fff;border:1px solid var(--line);border-radius:3mm;padding:2.6mm 4.5mm;margin:1.5mm 0 3mm}
+.say:before{content:"You type  ";font-family:Inter;font-style:normal;font-size:7pt;font-weight:700;letter-spacing:.18em;color:var(--acc);text-transform:uppercase;vertical-align:2px}
+table{border-collapse:collapse;width:100%;font-size:9.2pt;margin:2mm 0 3mm}
+th{text-align:left;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);border-bottom:1.5px solid var(--ink);padding:1.6mm 2mm}
+td{border-bottom:1px solid var(--line);padding:1.35mm 2mm;vertical-align:top}
+td:first-child{font-weight:650;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.pill{display:inline-block;font-size:7.5pt;font-weight:700;border-radius:20px;padding:.4mm 2.2mm;background:#ece8ff;color:#4b33c9;margin-right:1mm}
+.pill.h{background:#ffe3e8;color:#b0173a}.pill.l{background:#e2f5ea;color:#17703f}
+/* cover */
+.cover{background:#0e0d12;color:#fff;padding:0}
+.cover .strip{width:100%;height:74mm;background:url(strip.jpg) center/100% auto no-repeat}
+.cover .in{padding:14mm 18mm}
+.cover h1{font-size:72pt;font-stretch:72%;line-height:.88}
+.cover h1 em{font-family:Serif;font-weight:400;font-style:italic;font-stretch:100%;color:#b9a6ff}
+.cover .sub{font-family:Serif;font-style:italic;font-size:19pt;color:#cfc9e2;margin:6mm 0 8mm;line-height:1.25}
+.cover .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;border-top:1px solid #34313f;padding-top:5mm}
+.cover .meta b{display:block;font-family:Archivo;font-stretch:80%;font-size:26pt;font-weight:850}
+.cover .meta span{font-size:8.5pt;color:#9d97b3;letter-spacing:.05em}
+.toc{list-style:none;padding:0;margin:0;columns:2;column-gap:8mm;font-size:9pt;color:#b8b2cc}
+.toc li{margin-bottom:1.3mm}.toc b{color:#fff;font-weight:600;margin-right:2mm}
+.flow{display:flex;gap:2mm;margin:3mm 0 5mm}
+.flow div{flex:1;background:#fff;border:1px solid var(--line);border-radius:2.5mm;padding:2.5mm 2.5mm;font-size:8.4pt;line-height:1.35}
+.flow div b{display:block;font-size:9pt;margin-bottom:.6mm;color:var(--acc)}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="strip"></div>
+  <div class="in">
+    <div class="kicker" style="color:#b9a6ff">Tutorial · Claude Code</div>
+    <h1>TYPO FX<br><em>for Claude Code</em></h1>
+    <div class="sub">Drop in a raw talking video. Get motion typography that moves with your words, a storyboard, and a finished 9:16 reel.</div>
+    <div class="meta">
+      <div><b>400</b><span>typography styles</span></div>
+      <div><b>17</b><span>ready-made looks</span></div>
+      <div><b>4</b><span>skills: setup · edit · effects · style</span></div>
+    </div>
+    <ul class="toc" style="margin-top:8mm">
+      <li><b>01</b>What you need</li><li><b>02</b>Install the plugin</li><li><b>03</b>First-time setup</li>
+      <li><b>04</b>Make your first reel</li><li><b>05</b>Browse the library</li><li><b>06</b>Match a style, build your own</li>
+      <li><b>07</b>Prompt cheat sheet</li><li><b>08</b>Tips and troubleshooting</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 NEED + INSTALL -->
+<section class="page">
+  <div class="kicker">01 · Before you start</div>
+  <h2>What you need</h2>
+  <p class="lede">Typo FX runs on your own computer. Claude drives it; these four tools do the work.</p>
+  <table>
+    <tr><th>Tool</th><th>Why</th><th>Install</th></tr>
+    <tr><td>Claude Code</td><td>Runs the plugin</td><td><code>npm install -g @anthropic-ai/claude-code</code>, or the Code tab in the Claude desktop app</td></tr>
+    <tr><td>Python 3.9+</td><td>Speech-to-text, AI cut-out</td><td>python.org (Windows: tick “Add to PATH”)</td></tr>
+    <tr><td>Node.js 18+</td><td>The typography renderer</td><td>nodejs.org, or <code>brew install node</code></td></tr>
+    <tr><td>ffmpeg</td><td>Reads and writes video</td><td>Mac <code>brew install ffmpeg</code> · Windows <code>winget install ffmpeg</code> · Linux <code>sudo apt install ffmpeg</code></td></tr>
+  </table>
+  <div class="tip" style="margin-bottom:0">You don't need to install the Python packages yourself. <b>/typo-fx:setup</b> does that the first time (speech model, AI cut-out, renderer). Plan on about 5 minutes and 1 GB of downloads.</div>
+
+  <div class="kicker" style="margin-top:5mm">02 · Install</div>
+  <h2>Install the plugin</h2>
+  <p>You get <code>typo-fx-pro-claude-code.zip</code> (or the <code>free</code> one). Pick one of these.</p>
+
+  <h3>Option A · Install it permanently (recommended)</h3>
+  <ol class="steps">
+    <li><b class="t">Unzip it somewhere it can stay</b>for example your home folder. You get a folder called <code>typo-fx-pro</code>.</li>
+    <li><b class="t">Add it as a marketplace and install, from your terminal</b>
+<pre><span class="c"># from the folder that contains typo-fx-pro</span>
+<span class="p">$</span> claude plugin marketplace add ./typo-fx-pro
+<span class="p">$</span> claude plugin install typo-fx@typo-fx</pre>
+    Or do the same inside a Claude Code session: <code>/plugin marketplace add ./typo-fx-pro</code> then <code>/plugin install typo-fx@typo-fx</code>.</li>
+    <li><b class="t">Check it loaded</b>Start <code>claude</code>, type <code>/</code> and look for <code>/typo-fx:setup</code>, <code>/typo-fx:edit</code>, <code>/typo-fx:effects</code> and <code>/typo-fx:style</code>. If you don't see them, run <code>/reload-plugins</code>.</li>
+  </ol>
+
+  <h3>Option B · Try it for one session</h3>
+<pre><span class="p">$</span> claude --plugin-dir ./typo-fx-pro/plugins/typo-fx</pre>
+
+  <h3>Option C · Claude desktop app or claude.ai</h3>
+  <p>Upload <code>typo-fx-pro.zip</code> under <b>Customize → Plugins → Add → Upload plugin</b>.</p>
+  <div class="foot"><span>TYPO FX · Claude Code tutorial</span><span>2</span></div>
+</section>
+
+<!-- 3 SETUP -->
+<section class="page">
+  <div class="kicker">03 · One time only</div>
+  <h2>First-time setup</h2>
+  <p class="lede">Open Claude Code in the folder where you keep your videos, then run setup.</p>
+<pre><span class="p">$</span> cd ~/Videos
+<span class="p">$</span> claude
+<span class="p">&gt;</span> /typo-fx:setup</pre>
+  <ol class="steps">
+    <li><b class="t">Claude checks and installs the engine</b>It runs a health check. Anything missing (speech model, AI cut-out, renderer) gets installed for you. Claude Code will ask permission before it runs commands; allow them.</li>
+    <li><b class="t">Claude creates your Typo FX folder</b>
+      <table style="margin-top:1.5mm">
+        <tr><td>inbox/</td><td>Drop your raw videos here</td></tr>
+        <tr><td>output/</td><td>Finished reels and test clips land here</td></tr>
+        <tr><td>brand/</td><td><code>brand.json</code>: your handle, default look, colours, favourite styles</td></tr>
+        <tr><td>references/</td><td>Reels or screenshots whose typography you love</td></tr>
+        <tr><td>styles/</td><td>Your own custom styles (Claude writes these)</td></tr>
+      </table></li>
+    <li><b class="t">Claude asks five quick questions</b>Your name and handle, what your videos are about, the vibe you want, the language you speak, and your brand colours. “You decide” is a fine answer.</li>
+    <li><b class="t">You get your default look</b>Claude picks one of the 17 looks that fits your niche and vibe and saves it. Change anything later just by asking: <i>“switch my default look to Swiss Minimal”</i>.</li>
+  </ol>
+  <div class="tip">Hindi or Hinglish speaker? Say so during setup. Claude installs the larger speech model, which is much better at Indian-accented speech. Captions come out in Roman script (Hinglish), not Devanagari.</div>
+  <div class="foot"><span>TYPO FX · Claude Code tutorial</span><span>3</span></div>
+</section>
+
+<!-- 4 FIRST REEL -->
+<section class="page">
+  <div class="kicker">04 · The everyday workflow</div>
+  <h2>Make your first reel</h2>
+  <p class="lede">Raw clip in, typography reel out. You talk to Claude like you'd talk to an editor.</p>
+  <div class="flow">
+    <div><b>1 · Drop</b>Raw video into <i>inbox</i></div>
+    <div><b>2 · Ask</b>Say the look you want</div>
+    <div><b>3 · Prep</b>Transcribe, split into lines</div>
+    <div><b>4 · Plan</b>A style for every line</div>
+    <div><b>5 · Storyboard</b>One still per line</div>
+    <div><b>6 · Notes</b>Change anything</div>
+    <div><b>7 · Render</b>1080×1920 + your audio</div>
+  </div>
+  <ol class="steps">
+    <li><b class="t">Put the video in inbox and ask</b>
+      <div class="say">/typo-fx:edit my latest video, bold finance look, put the hook behind me</div>
+      Vertical or landscape both work. Landscape is cropped to 9:16; say <i>“keep the whole frame”</i> to get a blurred background instead.</li>
+    <li><b class="t">Claude preps the video</b>It extracts frames and audio, transcribes every word with timings and splits your speech into short lines. It fixes obvious transcription mistakes (names, brands, numbers). Tell it about anything it got wrong.</li>
+    <li><b class="t">Claude plans the typography</b>It starts from your look: a <b>hook</b> style on the first line, a calm <b>body</b> style on ordinary lines, <b>accent</b> styles on key lines (stats, lists, quotes, the big claim) and a <b>CTA</b> style on the last line. It also picks one or two key words per line to emphasise. Lines that use the AI cut-out (text behind you) take a minute or two the first time.</li>
+    <li><b class="t">You get a storyboard</b>Claude looks at it first and fixes anything that covers your face or runs off screen. Then it shows you one frame per line with a short note on each.</li>
+    <li><b class="t">Give notes, like to a human editor</b>
+      <div class="say">make line 3 less busy · hook bigger · use my brand yellow · try Chrome Type on the line about money</div>
+      To see one style moving on your own face before committing, ask <i>“show me a test clip of line 4”</i>.</li>
+    <li><b class="t">Render</b>
+      <div class="say">render a quick draft · now the final</div>
+      The draft is 720p and quick to send. The final is 1080×1920 with your original audio, saved to <code>output/&lt;name&gt;-typofx.mp4</code>. It takes roughly 3 minutes per minute of video.</li>
+  </ol>
+  <div class="foot"><span>TYPO FX · Claude Code tutorial</span><span>4</span></div>
+</section>
+
+<!-- 5 LIBRARY -->
+<section class="page">
+  <div class="kicker">05 · 400 styles, 17 looks</div>
+  <h2>Browse the library</h2>
+  <p class="lede">Ask in plain words. Claude filters the catalog and shows each style with a preview link.</p>
+  <div class="say">/typo-fx:effects show me high-energy hook styles that put text behind me</div>
+  <div class="two">
+    <div class="box"><b>Two collections</b><br><b>Captions</b> (200): premium subtitle typography that runs with your speech.<br><b>Posters</b> (200): big typographic posters that build as you talk, often behind you. Best for hooks and big moments.</div>
+    <div class="box"><b>Every style is tagged by</b><br>mood (bold, minimal, luxury, techy, handmade, cinematic, dreamy…), niche (finance, tech, beauty, education, podcast, motivation…), energy (low, medium, high) and moment (hook, stat, list, quote, CTA).</div>
+  </div>
+  <h3>The 17 looks</h3>
+  <table>
+    <tr><th>Look</th><th>Made for</th><th>Energy</th></tr>
+    <tr><td>Finance Bold</td><td>money, business, stats, investing</td><td><span class="pill h">high</span></td></tr>
+    <tr><td>Podcast Clean</td><td>podcast and interview clips, long talking</td><td><span class="pill l">low</span></td></tr>
+    <tr><td>Editorial Warm</td><td>storytelling, lifestyle, books, reflective talks</td><td><span class="pill l">low</span></td></tr>
+    <tr><td>Swiss Minimal</td><td>design, architecture, product, premium brands</td><td><span class="pill l">low</span></td></tr>
+    <tr><td>Explainer Grid</td><td>tutorials, tips, step by step, specs</td><td><span class="pill">medium</span></td></tr>
+    <tr><td>Beauty Luxe</td><td>beauty, skincare, fashion, luxury lifestyle</td><td><span class="pill l">low</span></td></tr>
+    <tr><td>Cute Pop</td><td>fun creators, GRWM, relatable content</td><td><span class="pill h">high</span></td></tr>
+    <tr><td>Cinema Drama</td><td>storytime, documentary, dramatic reveals</td><td><span class="pill">medium</span></td></tr>
+    <tr><td>Hype Motivation</td><td>motivation, sport, mindset</td><td><span class="pill h">high</span></td></tr>
+    <tr><td>Tech Neon</td><td>AI, tech, apps, gadgets, coding</td><td><span class="pill h">high</span></td></tr>
+    <tr><td>Keynote Launch</td><td>product launches, announcements, SaaS</td><td><span class="pill">medium</span></td></tr>
+    <tr><td>Zine Collage</td><td>creative, art, music, indie brands, diaries</td><td><span class="pill">medium</span></td></tr>
+    <tr><td>Street Poster</td><td>music, streetwear, sport, loud opinions</td><td><span class="pill h">high</span></td></tr>
+    <tr><td>Dreamy Poster</td><td>self-love, travel, aesthetic vlogs</td><td><span class="pill l">low</span></td></tr>
+    <tr><td>Cosmic Psych</td><td>music, parties, festivals, trippy edits</td><td><span class="pill h">high</span></td></tr>
+    <tr><td>Gallery Poster</td><td>designers, artists, premium personal brands</td><td><span class="pill">medium</span></td></tr>
+    <tr><td>Starter</td><td>the free edition's look (30 free styles)</td><td><span class="pill">medium</span></td></tr>
+  </table>
+  <div class="foot"><span>TYPO FX · Claude Code tutorial</span><span>5</span></div>
+</section>
+
+<!-- 6 STYLE + CHEATSHEET -->
+<section class="page">
+  <div class="kicker">06 · Make it yours</div>
+  <h2>Match a style, build your own</h2>
+  <p class="lede">Love the typography in someone's reel? Show Claude.</p>
+  <ol class="steps">
+    <li><b class="t">Drop the reference</b>Put the reel or a screenshot in <code>references/</code>, or paste it into the chat.</li>
+    <li><b class="t">Ask</b><div class="say">/typo-fx:style make my captions like this reel and save it as my look</div></li>
+    <li><b class="t">Claude studies it and finds the closest styles</b>Type, layout, motion, emphasis and colour. It builds a look from the library, tests it on your video and saves it to your brand.</li>
+    <li><b class="t">Nothing close enough? Claude writes a new style</b>It codes a brand-new typography effect in the same engine, tests it on your footage, and saves it to <code>styles/</code> as yours.</li>
+  </ol>
+
+  <div class="kicker" style="margin-top:7mm">07 · Copy, paste, edit</div>
+  <h2>Prompt cheat sheet</h2>
+  <table>
+    <tr><th>You want</th><th>Say</th></tr>
+    <tr><td>A full edit</td><td><i>/typo-fx:edit my newest video, Tech Neon look</i></td></tr>
+    <tr><td>Claude chooses</td><td><i>edit inbox/talk.mp4, pick the look that fits the topic</i></td></tr>
+    <tr><td>Text behind you</td><td><i>put the hook and the big claim behind me</i></td></tr>
+    <tr><td>Calmer</td><td><i>fewer accents, keep it clean and premium</i></td></tr>
+    <tr><td>Change one line</td><td><i>line 5 should feel like a newspaper headline</i></td></tr>
+    <tr><td>Brand colours</td><td><i>use my brand colours on every style</i></td></tr>
+    <tr><td>Your watermark</td><td><i>add my handle at the bottom</i></td></tr>
+    <tr><td>Test one style</td><td><i>show me Window Type on line 2 as a test clip</i></td></tr>
+    <tr><td>Find styles</td><td><i>what poster styles work for a fitness reel?</i></td></tr>
+    <tr><td>See a style</td><td><i>show me a preview of Chrome Type</i></td></tr>
+    <tr><td>Batch</td><td><i>do all three videos in inbox with Podcast Clean</i></td></tr>
+  </table>
+  <div class="foot"><span>TYPO FX · Claude Code tutorial</span><span>6</span></div>
+</section>
+
+<!-- 7 TIPS -->
+<section class="page">
+  <div class="kicker">08 · Good to know</div>
+  <h2>Tips and troubleshooting</h2>
+  <h3>For the best results</h3>
+  <ul>
+    <li><b>Film vertical, one person, clear background.</b> The AI cut-out (text behind you) is cleanest when you stand apart from the wall.</li>
+    <li><b>Speak in short sentences.</b> Each spoken line gets its own style; 5 to 12 words per line reads best.</li>
+    <li><b>One look per video.</b> A hook, a body style, three to five accents and a CTA look designed. Twelve random styles look messy.</li>
+    <li><b>Poster styles are for peaks.</b> Use them on the hook, the big claim and the ending, not back to back.</li>
+    <li><b>Always check the storyboard.</b> It's much faster to fix a still than a render.</li>
+  </ul>
+  <h3>If something goes wrong</h3>
+  <table>
+    <tr><th>Problem</th><th>Fix</th></tr>
+    <tr><td>No /typo-fx commands</td><td>Run <code>/reload-plugins</code>, or check <code>claude plugin list</code> shows typo-fx as enabled.</td></tr>
+    <tr><td>“ffmpeg / Node not found”</td><td>Install it (page 2), then open a new terminal so it's on your PATH.</td></tr>
+    <tr><td>Setup stuck downloading</td><td>The speech and cut-out models download once (~700 MB). Check your internet and run setup again.</td></tr>
+    <tr><td>Wrong words in captions</td><td>Tell Claude: <i>“word 12 is Claude, not cloud”</i>. It fixes the transcript before planning.</td></tr>
+    <tr><td>Text covers my face</td><td>Ask for a cut-out style on that line, or <i>“move line 4's text lower”</i>.</td></tr>
+    <tr><td>Render is slow</td><td>About 3 min per minute of video. Ask for a draft or a single line first.</td></tr>
+    <tr><td>Style “unknown”</td><td>You're on the free edition and that style is in Pro.</td></tr>
+  </table>
+  <h3>Free vs Pro</h3>
+  <div class="two">
+    <div class="box"><b>Free</b><br>30 hand-picked styles (the strongest hook from each reel family), the Starter look, the full edit workflow, storyboard and render.</div>
+    <div class="box"><b>Pro</b><br>All 400 styles, all 17 looks, style matching with the whole library, and custom styles built on top.</div>
+  </div>
+  <div class="tip warn">Captions support Latin script (English and Hinglish in Roman letters). Native scripts such as Devanagari aren't supported yet.</div>
+  <div class="foot"><span>TYPO FX · Claude Code tutorial</span><span>7</span></div>
+</section>
+</body></html>

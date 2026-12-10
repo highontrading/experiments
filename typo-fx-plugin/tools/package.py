@@ -76,6 +76,21 @@ def main():
                 make_free(tree)
             z = out / f"typo-fx-{edition}.zip"
             zipdir(tree, z)
+            # Claude Code edition: the same plugin wrapped in a one-plugin local marketplace
+            mk = Path(td) / f"typo-fx-{edition}"
+            (mk / ".claude-plugin").mkdir(parents=True)
+            shutil.copytree(tree, mk / "plugins" / "typo-fx")
+            (mk / ".claude-plugin" / "marketplace.json").write_text(json.dumps({
+                "name": "typo-fx", "description": "Typo FX motion typography for reels",
+                "owner": {"name": "ideabro.studio"},
+                "plugins": [{"name": "typo-fx", "source": "./plugins/typo-fx",
+                             "description": json.loads((tree / ".claude-plugin" / "plugin.json").read_text())["description"]}]}, indent=2))
+            zc = out / f"typo-fx-{edition}-claude-code.zip"
+            with zipfile.ZipFile(zc, "w", zipfile.ZIP_DEFLATED) as zf:
+                for p in sorted(mk.rglob("*")):
+                    if p.is_file():
+                        zf.write(p, p.relative_to(mk.parent))
+            print(zc)
             n = len(json.loads((tree / "skills/edit/library/catalog.json").read_text())["styles"])
             print(f"{z}  {z.stat().st_size / 1e6:.1f} MB  {n} styles")
 
