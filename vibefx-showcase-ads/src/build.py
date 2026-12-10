@@ -10,7 +10,7 @@ ORDER={
 PFX={'red':'rd_','pink':'pk_','purple':'pu_'}
 NAMED={'red':['Pixel','Electric','Wax','Crown'],'pink':['Marble','Gold','Champagne','Bobblehead'],'purple':['Tiny','Cube','Grade','Match']}
 SPECIAL={'pu_island-alert':'none','pu_viewfinder-rec':'short'}
-TOTAL=30.0; E_T=24.5; VO_OFF=0.15
+TOTAL=30.0; E_T=24.52; VO_OFF=0.15
 AUD='/mnt/project-files/vibefx-showcase-30s/audio/'
 
 def words(col):
@@ -38,10 +38,18 @@ def plan(col):
         anchors=[w[n]+VO_OFF-0.06 for n in NAMED[col]]
     else:
         anchors=[4.0,4.9,5.8,6.7]
+    import math
     snap=lambda t: round(t*30)/30
-    starts=[0, anchors[0]/3, 2*anchors[0]/3]+anchors+[None]*17
-    a_last=anchors[-1]+0.95
-    for i in range(17): starts[7+i]=a_last+i*(E_T-a_last)/17
+    g=lambda t: 0.02+round((t-0.02)/0.25)*0.25
+    gf=lambda t: 0.02+math.floor((t-0.02)/0.25)*0.25
+    anchors=[gf(a) for a in anchors]
+    nb=math.ceil(anchors[0]/1.15)
+    na=24-nb-4
+    named=ids[3:7]; others=ids[:3]+ids[7:]
+    ids=others[:nb]+named+others[nb:]
+    starts=[g(anchors[0]*i/nb) for i in range(nb)]+anchors
+    a_last=anchors[-1]+1.0
+    starts+=[g(a_last+i*(E_T-a_last)/na) for i in range(na)]
     starts=[snap(s) for s in starts]+[E_T]
     return ids,starts,w
 
@@ -61,7 +69,11 @@ def render_video(col,out):
         e=cat[eid]
         f0=int(round(starts[i]*30)); f1=int(round(starts[i+1]*30)); nf=f1-f0
         path=f"/mnt/project-files/{REEL[col]}/{e['reel']}.mp4"
-        frames=read_seg(path,src_window(e,nf/30),nf)
+        segL=e['t1']-e['t0']-0.04
+        if nf/30<=segL: frames=read_seg(path,src_window(e,nf/30),nf)
+        else:
+            m=int(segL*30); src=read_seg(path,e['t0'],m)
+            frames=src[np.minimum(m-1,(np.arange(nf)*m/nf).astype(int))]
         ov=header_overlay(col,i,n)
         mode=SPECIAL.get(eid,'full')
         for k,fr in enumerate(frames):

@@ -12,7 +12,7 @@ def mix(col):
     N=int(TOTAL*SR)
     mpath=AUD+f'music_{col}.mp3'
     if os.path.exists(mpath):
-        m=load_mp3(mpath)[:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
+        m=load_mp3(mpath); m=m[int((0.25 if col=='pink' else 0)*SR):][:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
         fl=int(1.0*SR); m[-fl:]*=np.linspace(1,0,fl)[:,None]**2
     else:
         m=music(col,E_T,TOTAL)
@@ -38,16 +38,18 @@ def mix(col):
         if i<0 or i>=N: return
         j=min(N,i+len(sig)); s=sig[:j-i]*db(g)
         sf_[i:j,0]+=s; sf_[i:j,1]+=s
+    S={}
+    for n in ['whoosh1','whoosh2','riser','impact','tick','shimmer','pop','glitch']:
+        S[n]=load_mp3(AUD+f'sfx_{n}.mp3').mean(1); S[n]/=np.abs(S[n]).max()+1e-9
     for k,s in enumerate(pl['starts'][1:-1]):
-        add(sfx('whoosh'),s-0.2,-32+((k*7)%5)-2)
-        
-    add(sfx('riser'),E_T-1.4,-22)
-    add(sfx('hit'),E_T,-18)
-    for i in range(6): add(sfx('tick'),E_T+1.25+0.09*i,-22)
-    add(sfx('pop'),E_T+1.25+0.09*6+0.25,-20)
-    add(sfx('pop'),E_T+2.05,-22); add(sfx('pop'),E_T+2.35,-18)
-    add(sfx('shimmer'),E_T+2.55,-20)
-    add(sfx('pop'),E_T+3.1,-22)
+        add(S['whoosh1' if k%2 else 'whoosh2'],s-0.12,-30+((k*7)%5)-2)
+    add(S['riser'][-int(1.5*SR):],E_T-1.5,-24)
+    add(S['impact'],E_T,-17)
+    for i in range(6): add(S['tick'],E_T+1.25+0.09*i,-26)
+    add(S['pop'],E_T+1.25+0.09*6+0.25,-22)
+    add(S['pop'],E_T+2.05,-24); add(S['pop'],E_T+2.35,-20)
+    add(S['shimmer'],E_T+2.55,-24)
+    add(S['tick'],E_T+3.1,-22)
     out=m+vo+sf_
     sf.write(f'out/{col}_mix.wav',out.astype(np.float32),SR)
     # loudness: 2-pass loudnorm to -14 LUFS, -1 dBTP
