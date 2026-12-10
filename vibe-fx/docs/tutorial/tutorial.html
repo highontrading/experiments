@@ -1,0 +1,223 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>VIBE FX in Claude Code: Tutorial</title>
+<style>
+@font-face{font-family:Serif;src:url(InstrumentSerif-Regular.ttf)}
+@font-face{font-family:Serif;font-style:italic;src:url(InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Mono;src:url(IBMPlexMono-Medium.ttf)}
+@font-face{font-family:Inter;font-weight:400;src:url(Inter-Regular.otf)}
+@font-face{font-family:Inter;font-weight:500;src:url(Inter-Medium.otf)}
+@font-face{font-family:Inter;font-weight:600;src:url(Inter-SemiBold.otf)}
+@font-face{font-family:Inter;font-weight:700;src:url(Inter-Bold.otf)}
+@page{size:A4;margin:0}
+:root{--ink:#0E0E10;--ivory:#F4EFE6;--paper:#FBF8F3;--muted:#6B6760;--hair:#E3DDD2;--ember:#FF5A1F;--copper:#B8703F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter;font-size:10.5pt;line-height:1.55}
+.page{width:210mm;height:297mm;padding:20mm 20mm 18mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;bottom:10mm;left:20mm;right:20mm;display:flex;justify-content:space-between;font:500 7.5pt Mono;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.kicker{font:500 8pt Mono;letter-spacing:.18em;text-transform:uppercase;color:var(--ember);margin-bottom:6pt}
+h1{font:400 44pt/1.02 Serif;margin:0 0 10pt}
+h2{font:400 28pt/1.08 Serif;margin:0 0 12pt}
+h3{font:600 11.5pt Inter;margin:16pt 0 5pt}
+h1 i,h2 i{color:var(--ember)}
+p{margin:0 0 8pt}
+.lead{font-size:12pt;color:#2b2925;max-width:150mm}
+code,.cmd{font-family:Mono;font-size:9pt}
+code{background:#EFE9DF;border-radius:4px;padding:1px 5px}
+.cmd{display:block;background:var(--ink);color:var(--ivory);border-radius:8px;padding:9pt 12pt;margin:6pt 0 10pt;white-space:pre-wrap;line-height:1.6}
+.cmd .c{color:#9C978D}
+.cmd .p{color:var(--ember)}
+.step{display:grid;grid-template-columns:24pt 1fr;gap:4pt 10pt;margin:0 0 9pt}
+.n{width:22pt;height:22pt;border-radius:50%;background:var(--ink);color:var(--ivory);font:600 9.5pt Inter;display:flex;align-items:center;justify-content:center;margin-top:1pt}
+.step b{font-weight:600}
+table{width:100%;border-collapse:collapse;margin:6pt 0 10pt;font-size:9.3pt}
+th{text-align:left;font:500 7.5pt Mono;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);padding:4pt 6pt 4pt 0}
+td{border-bottom:1px solid var(--hair);padding:5pt 6pt 5pt 0;vertical-align:top}
+td:first-child{white-space:nowrap}
+.note{border-left:3px solid var(--ember);background:#F6EFE5;padding:8pt 11pt;margin:8pt 0 10pt;font-size:9.5pt;border-radius:0 6px 6px 0}
+.quote{font:italic 400 15pt/1.3 Serif;border-left:2px solid var(--hair);padding:2pt 0 2pt 12pt;margin:6pt 0 8pt;color:#2b2925}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14pt}
+.frames{display:grid;grid-template-columns:repeat(6,1fr);gap:5pt;margin:8pt 0 4pt}
+.frames figure{margin:0}
+.frames img{width:100%;border-radius:5px;display:block}
+.frames figcaption{font:500 6.8pt/1.35 Mono;letter-spacing:.04em;color:var(--muted);margin-top:4pt}
+.cover{background:var(--ink);color:var(--ivory)}
+.cover .foot{color:#8f8a80}
+.cover h1{font-size:64pt;margin-top:8mm}
+.cover .lead{color:#d9d3c8}
+.pill{display:inline-block;font:500 7.5pt Mono;letter-spacing:.14em;text-transform:uppercase;border:1px solid #47443f;border-radius:99px;padding:4pt 9pt;margin:0 5pt 5pt 0;color:#d9d3c8}
+.hero{position:absolute;left:20mm;right:20mm;bottom:24mm;display:grid;grid-template-columns:1fr 1.2fr;gap:12pt;align-items:end}
+.hero .pair{display:grid;grid-template-columns:1fr 1fr;gap:6pt}
+.hero img{width:100%;border-radius:8px;display:block}
+.hero .lab{font:500 7pt Mono;letter-spacing:.14em;text-transform:uppercase;color:#8f8a80;margin-top:5pt}
+.toc div{display:flex;justify-content:space-between;border-bottom:1px solid #2b2925;padding:5pt 0;font-size:10pt}
+.toc span:last-child{font-family:Mono;color:var(--ember)}
+.packs td:nth-child(4) span{display:inline-block;width:10pt;height:10pt;border-radius:50%;vertical-align:-1pt;margin-right:5pt}
+.check li{margin-bottom:3pt}
+ul{margin:2pt 0 8pt;padding-left:14pt}
+</style></head><body>
+
+<!-- 1 cover -->
+<section class="page cover">
+  <div class="kicker">VIBE FX · Tutorial</div>
+  <h1>722 premium effects,<br><i>in Claude Code.</i></h1>
+  <p class="lead">Give Claude a raw video, name the effects or let it choose, and get a finished 9:16 reel. The effects are colour-matched to your footage, with their own sound design, captions and an end card.</p>
+  <div style="margin-top:10pt"><span class="pill">Install</span><span class="pill">Setup</span><span class="pill">Your first reel</span><span class="pill">Choosing effects</span><span class="pill">Notes &amp; fixes</span></div>
+  <div class="toc" style="margin-top:12mm;max-width:110mm">
+    <div><span>What you need</span><span>02</span></div>
+    <div><span>Install the plugin in Claude Code</span><span>02</span></div>
+    <div><span>One-time setup</span><span>03</span></div>
+    <div><span>Make your first reel</span><span>04</span></div>
+    <div><span>Choosing effects &amp; the 7 colour packs</span><span>05</span></div>
+    <div><span>Notes, batches, updates &amp; fixes</span><span>06</span></div>
+  </div>
+  <div class="hero">
+    <div style="font:400 15pt/1.3 Serif;color:#d9d3c8"><i>“Put Real Talk on the hook, a KPI card when I say ten times better, and the VIBEFX end card.”</i><div class="lab">One sentence in Claude Code →</div></div>
+    <div class="pair"><div><img src="img/raw.jpg"><div class="lab">Raw take</div></div><div><img src="img/f_9.8.jpg"><div class="lab">Finished reel</div></div></div>
+  </div>
+  <div class="foot"><span>VIBE FX</span><span>Claude Code edition · v1.0</span></div>
+</section>
+
+<!-- 2 install -->
+<section class="page">
+  <div class="kicker">01 · Before you start</div>
+  <h2>What you <i>need</i></h2>
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td>Claude Code</td><td>A recent version in the terminal, the desktop app's Code tab, or VS Code. Run <code>claude update</code> if <code>/plugin</code> is missing.</td></tr>
+    <tr><td>A Claude plan</td><td>Pro or above.</td></tr>
+    <tr><td>Python 3.11+</td><td>From python.org. On Windows, tick “Add Python to PATH”. Setup installs everything else for you, including ffmpeg.</td></tr>
+    <tr><td>Space &amp; internet</td><td>About 4 GB free, and internet once during setup. Your videos never leave your computer.</td></tr>
+    <tr><td>Your purchase email</td><td>It has the <code>vibe-fx-1.0.0.zip</code> download and your licence key.</td></tr>
+  </table>
+
+  <div class="kicker" style="margin-top:14pt">02 · Install</div>
+  <h2>Install the <i>plugin</i></h2>
+  <div class="step"><div class="n">1</div><div><b>Unzip the download.</b> Put the <code>vibe-fx</code> folder somewhere permanent, for example in Documents. Claude Code loads the plugin from there, so don't delete it afterwards.</div></div>
+  <div class="step"><div class="n">2</div><div><b>Open a terminal in the folder that contains <code>vibe-fx</code></b> and start Claude Code:
+    <span class="cmd"><span class="c"># macOS / Linux</span>
+cd ~/Documents
+claude</span></div></div>
+  <div class="step"><div class="n">3</div><div><b>Add the VIBE FX marketplace, then install the plugin.</b> Type these into Claude Code:
+    <span class="cmd"><span class="p">&gt;</span> /plugin marketplace add ./vibe-fx
+<span class="p">&gt;</span> /plugin install vibe-fx@vibe-fx</span>
+    Choose <b>Install for you</b> when asked. If Claude Code says <i>Run /reload-plugins to apply</i>, run <code>/reload-plugins</code>.</div></div>
+  <div class="step"><div class="n">4</div><div><b>Check it worked.</b> Type <code>/vibe-fx</code>. You should see six commands: <code>setup</code>, <code>edit</code>, <code>effects</code>, <code>cover</code>, <code>style</code> and <code>doctor</code>.</div></div>
+  <div class="note"><b>From your shell instead:</b> <code>claude plugin marketplace add ./vibe-fx</code> then <code>claude plugin install vibe-fx@vibe-fx</code>.<br>
+  <b>Windows:</b> use the full path, e.g. <code>/plugin marketplace add C:\Users\you\Documents\vibe-fx</code>. Always start a relative path with <code>./</code>, otherwise Claude Code treats it as a GitHub repository.<br>
+  <b>Claude desktop / claude.ai:</b> Customize → Plugins → Add → Upload plugin → choose the zip.</div>
+  <div class="foot"><span>VIBE FX · Tutorial</span><span>02</span></div>
+</section>
+
+<!-- 3 setup -->
+<section class="page">
+  <div class="kicker">03 · One time</div>
+  <h2>Set up <i>VIBE FX</i></h2>
+  <p class="lead">Start Claude Code in the folder where you keep your videos (it will make a <b>VIBE FX</b> folder there), then type:</p>
+  <span class="cmd"><span class="p">&gt;</span> /vibe-fx:setup</span>
+  <div class="step"><div class="n">1</div><div><b>The engine installs</b> (a few minutes, once per computer). This covers the speech model for captions, ffmpeg, the AI person cut-out and the effect renderer. The renderer uses Chrome or Edge if you have one; otherwise it downloads a private browser (~150 MB). Claude may ask to run commands: allow them.</div></div>
+  <div class="step"><div class="n">2</div><div><b>Paste your licence key</b> from the purchase email when Claude asks for it. One key usually covers two computers.</div></div>
+  <div class="step"><div class="n">3</div><div><b>Your workspace is created:</b>
+    <table style="margin-top:4pt">
+      <tr><th>Folder</th><th>What goes in it</th></tr>
+      <tr><td>inbox/</td><td>Raw videos to edit</td></tr>
+      <tr><td>output/</td><td>Finished reels, covers and post captions</td></tr>
+      <tr><td>brand/</td><td>Your logo and <code>brand.json</code> (colours, fonts, CTA, favourite effects)</td></tr>
+      <tr><td>music/ · broll/</td><td>Music you're allowed to use · extra clips to cut to</td></tr>
+      <tr><td>references/</td><td>Reels you love the style of (optional)</td></tr>
+      <tr><td>fonts/ · sounds/ · looks/</td><td>Your own fonts, sound effects and .cube colour grades</td></tr>
+    </table></div></div>
+  <div class="step"><div class="n">4</div><div><b>Answer one short message</b> about your name or handle, niche, vibe, language, brand colours and usual call to action. “You decide” is a fine answer. Claude saves it all as your brand.</div></div>
+  <div class="note">Setup also runs the <b>doctor</b>, a checklist of ✅. If any line shows ❌, Claude fixes it, or you can type <code>/vibe-fx:doctor</code> later.</div>
+  <div class="foot"><span>VIBE FX · Tutorial</span><span>03</span></div>
+</section>
+
+<!-- 4 first reel -->
+<section class="page">
+  <div class="kicker">04 · The workflow</div>
+  <h2>Make your <i>first reel</i></h2>
+  <div class="step"><div class="n">1</div><div><b>Drop a raw video into <code>inbox/</code>.</b> Vertical 9:16 talking heads work best. Silent fashion or b-roll clips work too.</div></div>
+  <div class="step"><div class="n">2</div><div><b>Say what you want</b>, in your own words:
+    <div class="quote">/vibe-fx:edit add Kintsugi on the intro, Film Leader as a transition and Laugh Waveform at 0:12</div>
+    <div class="quote">/vibe-fx:edit pick premium effects for my coffee review, warm and calm, Comment BEANS end card</div></div></div>
+  <div class="step"><div class="n">3</div><div><b>Claude prepares the edit.</b> It cuts pauses and retakes, writes captions, and runs a <b>colour match</b> to find which effect packs suit your footage. Then it places each effect on the words it illustrates, fills in your own text and numbers, and shows you a <b>storyboard</b> in plain words.</div></div>
+  <div class="step"><div class="n">4</div><div><b>Give notes or say “render it”.</b> Claude makes a quick preview, checks its own frames (nothing covering your face, colours that fit), and then renders the final. The reel, a cover and a post caption land in <code>output/</code>.</div></div>
+  <h3>The demo: one raw take, five effects</h3>
+  <div class="frames">
+    <figure><img src="img/f_0.9.jpg"><figcaption>0:00 · Bar Reveal<br>“Real talk on reels”</figcaption></figure>
+    <figure><img src="img/f_3.6.jpg"><figcaption>0:02 · Subtext<br>says vs. means</figcaption></figure>
+    <figure><img src="img/f_6.3.jpg"><figcaption>0:05 · Number Slam<br>“two seconds”</figcaption></figure>
+    <figure><img src="img/f_9.8.jpg"><figcaption>0:08 · KPI Tile<br>“10 times better”</figcaption></figure>
+    <figure><img src="img/f_12.0.jpg"><figcaption>0:11 · Carousel Slide<br>“let me show you”</figcaption></figure>
+    <figure><img src="img/f_14.8.jpg"><figcaption>0:13 · End card<br>Comment VIBEFX</figcaption></figure>
+  </div>
+  <p style="font-size:9pt;color:var(--muted)">The colour match picked the Daylight Studio pack for his white set and recoloured every accent to its copper. Total: 15.8 s, mixed to Instagram loudness (−14 LUFS).</p>
+  <div class="note">Each effect adds about 15–40 s to a render on a laptop. Previews are half size and faster, so iterate on previews and render the final once.</div>
+  <div class="foot"><span>VIBE FX · Tutorial</span><span>04</span></div>
+</section>
+
+<!-- 5 choosing -->
+<section class="page">
+  <div class="kicker">05 · The library</div>
+  <h2>Choosing <i>effects</i></h2>
+  <p>Browse and watch every effect in the <b>VIBE FX Effects Library</b> page, then copy the names into your prompt. Inside Claude Code:</p>
+  <span class="cmd"><span class="p">&gt;</span> /vibe-fx:effects                        <span class="c"># the whole library, grouped</span>
+<span class="p">&gt;</span> /vibe-fx:effects the coffee ring one    <span class="c"># find an effect you saw</span>
+<span class="p">&gt;</span> /vibe-fx:effects ideas for a price drop <span class="c"># suggestions for an idea</span>
+<span class="p">&gt;</span> /vibe-fx:effects which packs suit inbox/take3.mp4</span>
+  <h3>The 7 colour packs</h3>
+  <p>Each pack was designed for one kind of backdrop. The colour match ranks them for every video, so most effects come from the packs that belong in your footage.</p>
+  <table class="packs">
+    <tr><th>Pack</th><th>Effects</th><th>Best on</th><th>Accent</th></tr>
+    <tr><td>Noir Concrete</td><td>122</td><td>Dark rooms, concrete, low light. Fits most busy footage</td><td><span style="background:#FF5A1F"></span>ember</td></tr>
+    <tr><td>Daylight Studio</td><td>100</td><td>White or grey walls, clean studios, podcasts</td><td><span style="background:#B8703F"></span>copper</td></tr>
+    <tr><td>Darkroom Studio</td><td>100</td><td>Warm rooms, wood, plants, makers, coffee</td><td><span style="background:#E4572E"></span>vermilion</td></tr>
+    <tr><td>Lamplit Lounge</td><td>100</td><td>Cosy living rooms, lamps, books</td><td><span style="background:#FF9A3C"></span>lamp amber</td></tr>
+    <tr><td>Blush Editorial</td><td>100</td><td>Light pink sets, beauty, lifestyle</td><td><span style="background:#FF5A1F"></span>ember</td></tr>
+    <tr><td>Violet Hour</td><td>100</td><td>Violet or neon-night rooms, tech, music</td><td><span style="background:#FFB547"></span>saffron</td></tr>
+    <tr><td>Rouge Noir</td><td>100</td><td>Deep red sets, fashion, drama</td><td><span style="background:#E6CF9F"></span>champagne</td></tr>
+  </table>
+  <h3>Tips for great results</h3>
+  <ul class="check">
+    <li><b>Tie effects to words:</b> a number → data effects, an app or DM → UI mockups, one big word → text effects, an ending → person effects.</li>
+    <li><b>2–5 effects per 15–30 s</b>, each 1–2 s long. For a fast showcase reel, ask for one every ~1.5 s.</li>
+    <li><b>Person effects</b> (clones, cut-outs, collage) need you clearly in shot, framed head to waist.</li>
+    <li><b>Colour:</b> accents follow your footage by default. Say “use my brand colour” to switch, or “keep the pack colours”.</li>
+  </ul>
+  <div class="foot"><span>VIBE FX · Tutorial</span><span>05</span></div>
+</section>
+
+<!-- 6 notes & fixes -->
+<section class="page">
+  <div class="kicker">06 · Everyday use</div>
+  <h2>Notes, batches &amp; <i>fixes</i></h2>
+  <h3>Give notes like you would to an editor</h3>
+  <table>
+    <tr><th>You say</th><th>Claude does</th></tr>
+    <tr><td>“swap the intro effect”</td><td>Suggests 3 alternatives from the best-matching packs, then re-previews</td></tr>
+    <tr><td>“make it warmer”</td><td>Changes the look (colour grade) and re-checks the effect colours</td></tr>
+    <tr><td>“more effects in the middle”</td><td>Adds effects on the strongest phrases, at least 1.5 s apart</td></tr>
+    <tr><td>“remove where I laugh”</td><td>Cuts those words out and re-times every effect</td></tr>
+    <tr><td>“Comment GUIDE end card”</td><td>Adds the comment-box end card with your keyword</td></tr>
+  </table>
+  <h3>More commands</h3>
+  <table>
+    <tr><th>Command</th><th>What it's for</th></tr>
+    <tr><td><code>/vibe-fx:edit</code> do all my inbox videos</td><td>Batch: one storyboard summary, then every reel rendered</td></tr>
+    <tr><td><code>/vibe-fx:cover</code></td><td>Cover image and a ready-to-paste post caption with hashtags</td></tr>
+    <tr><td><code>/vibe-fx:style</code></td><td>Match a reference reel, design a custom effect, add your fonts, sounds or LUTs</td></tr>
+    <tr><td><code>/vibe-fx:doctor</code></td><td>Anything not working: installs, licence, renders, effects that look off</td></tr>
+  </table>
+  <h3>Common fixes</h3>
+  <table>
+    <tr><th>Problem</th><th>Fix</th></tr>
+    <tr><td><code>/vibe-fx</code> commands missing</td><td>Run <code>/reload-plugins</code>, or restart Claude Code. <code>claude plugin list</code> should show vibe-fx as enabled.</td></tr>
+    <tr><td>“python3 not found”</td><td>Install Python 3.11+ from python.org, then run <code>/vibe-fx:setup</code> again.</td></tr>
+    <tr><td>Licence key refused</td><td>Paste it exactly from the receipt. On an old computer, ask Claude to deactivate there to free the slot.</td></tr>
+    <tr><td>An effect covers your face</td><td>Say so. Claude moves it to a better moment or swaps it for a similar effect.</td></tr>
+  </table>
+  <h3>Updating</h3>
+  <p>When a new version arrives, replace the <code>vibe-fx</code> folder with the new one, then run <code>/plugin marketplace update vibe-fx</code> and <code>/reload-plugins</code>. Your workspace, brand and licence stay as they are.</p>
+  <div class="foot"><span>VIBE FX · Tutorial</span><span>06</span></div>
+</section>
+</body></html>

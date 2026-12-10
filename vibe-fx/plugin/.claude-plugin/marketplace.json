@@ -1,0 +1,11 @@
+{
+  "name": "vibe-fx",
+  "owner": {"name": "VIBE FX"},
+  "plugins": [
+    {
+      "name": "vibe-fx",
+      "source": "./",
+      "description": "722 premium, code-built video effects for your own reels, colour-matched to your footage."
+    }
+  ]
+}
