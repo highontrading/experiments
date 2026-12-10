@@ -2,3 +2,5 @@ build/frames/
 build/stills/
 build/*.png
 build/*.wav
+__pycache__/
+build/render.log
