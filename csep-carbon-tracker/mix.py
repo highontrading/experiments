@@ -10,11 +10,13 @@ cues += [(0.2, "paper", 0.6), (wt("hook", "noon") - 0.8, "paper", 0.6), (wt("hoo
          (wt("same", "nearly") + 0.1, "pop", 0.7), (wt("better", "better") - 0.3, "paper", 0.5), (wt("better", "smarter") - 0.3, "paper", 0.5),
          (wt("better", "cleaner") - 0.3, "paper", 0.5), (wt("cta", "carbontracker") - 0.1, "type", 0.5), (SC["end"]["t0"] + 0.6, "chime", 0.6)]
 ins, flt, mixes = [], [], []
-if os.path.exists("build/vo.mp3"):
-    ins += ["-i", "build/vo.mp3"]; flt.append(f"[{len(ins)//2-1}]adelay=400|400,apad,asplit[vo][vok]"); mixes.append("[vo]")
+VO = "build/vo_tight.wav" if os.path.exists("build/vo_tight.wav") else "build/vo.mp3"
+if os.path.exists(VO):
+    ins += ["-i", VO]; flt.append(f"[{len(ins)//2-1}]adelay=400|400,apad,asplit[vo][vok]"); mixes.append("[vo]")
 if os.path.exists("build/music.mp3"):
     ins += ["-i", "build/music.mp3"]; i = len(ins)//2 - 1
-    flt.append(f"[{i}]volume=0.55,afade=t=out:st=58.5:d=1.5[m0]")
+    ve = TL["sentences"][-1]["t1"]
+    flt.append(f"[{i}]volume='0.3+0.25*min(max((t-{ve:.2f})/1.5\\,0)\\,1)':eval=frame,afade=t=out:st=58.3:d=1.7[m0]")
     flt.append("[m0][vok]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=400[mus]" if "[vo]" in mixes else "[m0]anull[mus]")
     mixes.append("[mus]")
 elif "[vo]" in mixes:

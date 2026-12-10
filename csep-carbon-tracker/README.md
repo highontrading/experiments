@@ -6,12 +6,13 @@ with real photos and the tracker's **real data** for the week of 6–10 Dec 2026
 
 | File | What it is |
 | --- | --- |
-| `out/csep_carbon_tracker_explainer.mp4` | the film: 1920x1080, 30 fps, 60 s |
+| `out/csep_carbon_tracker_explainer.mp4` | the film: 1920x1080, 30 fps, 60 s, AAC 256k, -15 LUFS |
 | `vo.txt` | narration script (14 sentences, ~125 words) |
 | `timeline.py` | timing source of truth; reads the ElevenLabs alignment when present |
 | `stage.html`, `stage.js` | every frame as `renderAt(t)` |
 | `render.js` | headless Chromium renderer, 4 parallel workers |
 | `voice.py` | ElevenLabs: narration (latest TTS model, with timestamps), music, SFX |
+| `tighten.py` | shortens long pauses in the take (max 0.3 s), 1.05x tempo, remaps word timings |
 | `mix.py` | ducks music under the voice, places SFX from the timeline, -14 LUFS |
 | `prep_data.py` | compresses the tracker's 5-minute data into `data.js` |
 
@@ -36,3 +37,11 @@ with real photos and the tracker's **real data** for the week of 6–10 Dec 2026
 - Tracker screenshots and data: carbontracker.in (CSEP).
 - Wikimedia Commons (CC BY-SA): Satpuda Thermal Power Station, Sarni; Thermal power plant near
   Nagpur 02; Kanhan River near Khaparkheda TPS; CSEB Thermal Power Plant, Korba; Pavagada Solar Park 2020.
+
+## Audio (ElevenLabs)
+
+- Narration: Eleven v4, voice "Monika Sogam" (Indian English), generated with character timestamps.
+  The raw take ran 57.6 s; `tighten.py` brings it to 51.4 s and every scene and caption is timed
+  from the remapped word timings.
+- Music: ElevenLabs Music, 60 s instrumental, ducked ~12 dB under the voice, swells into the end card.
+- SFX: ElevenLabs sound generation (whoosh, paper, pop, tick, stamp, typing, chime), cued from the timeline.

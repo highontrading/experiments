@@ -1,3 +1,4 @@
 build/frames/
 build/stills/
 build/*.png
+build/*.wav

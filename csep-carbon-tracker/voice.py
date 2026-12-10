@@ -26,7 +26,7 @@ def latest_tts():
 def vo():
     model = latest_tts(); text = open("vo.txt").read().strip()
     r = call(f"/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128",
-             {"text": text, "model_id": model, "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True}})
+             {"text": text, "model_id": model, "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True, "speed": float(os.environ.get("VO_SPEED", "1.1"))}})
     open("build/vo.mp3", "wb").write(base64.b64decode(r["audio_base64"]))
     json.dump(r["alignment"], open("build/vo_align.json", "w"))
     print("VO", model, "->", r["alignment"]["character_end_times_seconds"][-1], "s")
@@ -41,7 +41,7 @@ def music():
 SFX = {
     "whoosh": ("fast airy whoosh transition, clean, modern motion graphics", 0.8),
     "paper": ("paper photo print slapped down on a table, short", 0.6),
-    "pop": ("soft UI pop, rounded, satisfying", 0.4),
+    "pop": ("soft UI pop, rounded, satisfying", 0.5),
     "tick": ("quick mechanical counter ticking, digits rolling down", 1.2),
     "stamp": ("heavy rubber stamp hit on paper, punchy", 0.5),
     "type": ("light keyboard typing, eight keystrokes", 1.4),

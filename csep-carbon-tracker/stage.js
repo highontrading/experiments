@@ -124,7 +124,8 @@ const chromeLine = el("div", "abs", chrome); css(chromeLine, { left: "70px", top
 const capEl = $("#cap");
 const KEY = /^(midnight|noon|860|520\.?|40|cleaner\.?|3\.|once|carbon|tracker:?|first|five|greenest,?|data\.|policy\.|grid\.|carbontracker)$/i;
 function chunks(s) { const out = []; let cur = []; for (const w of s.words) { cur.push(w); if (cur.length >= 7 || /[.,:?]$/.test(w.w) && cur.length >= 3) { out.push(cur); cur = []; } } if (cur.length) out.push(cur); return out; }
-const CAPS = TL.sentences.flatMap((s) => chunks(s).map((c) => ({ t0: c[0].t0, t1: c[c.length - 1].t1, words: c })));
+function mergeUrl(ws) { const out = []; for (let i = 0; i < ws.length; i++) { if (/^carbontracker$/i.test(ws[i].w) && ws[i + 1] && ws[i + 1].w === "dot" && ws[i + 2]) { out.push({ w: "carbontracker.in", t0: ws[i].t0, t1: ws[i + 2].t1 }); i += 2; } else out.push(ws[i]); } return out; }
+const CAPS = TL.sentences.flatMap((s) => chunks({ words: mergeUrl(s.words) }).map((c) => ({ t0: c[0].t0, t1: c[c.length - 1].t1, words: c })));
 function drawCaptions(t) {
   if (t >= SC.end.t0 - 0.2) { capEl.innerHTML = ""; return; }
   const c = CAPS.find((c, i) => t >= c.t0 - 0.05 && t < (CAPS[i + 1] ? Math.min(CAPS[i + 1].t0 - 0.05, c.t1 + 0.6) : c.t1 + 0.8));
