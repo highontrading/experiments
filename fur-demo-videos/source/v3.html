@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>FUR — Interfaith Confluence</title>
+<script src="engine.js"></script><script src="common.js"></script><script src="timeline.js"></script></head>
+<body><canvas id="c"></canvas>
+<script>
+const W = 1080, H = 1920; window.DURATION = TL.v3.end; window.FPS = 30;
+const c = TL.v3.cues, PH = TL.phr;
+let ctx;
+const STREAMS = ['#EDBA1C', '#E58B4A', '#FFF1DC', '#8FB3D9', '#86B37E'];
+const FX = W / 2, FY = H * 0.86;
+
+function streams(x, t, a) {
+  x.save(); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
+  STREAMS.forEach((col, k) => {
+    const sx = W * (0.06 + 0.22 * k), path = [];
+    for (let i = 0; i <= 80; i++) {
+      const u = i / 80, e = E.inOutSine(u);
+      const xx = E.lerp(sx, FX, e) + Math.sin(u * Math.PI * 2.2 + t * 0.5 + k * 1.3) * 90 * (1 - u) * (0.6 + 0.4 * Math.sin(k));
+      const yy = E.lerp(-60, FY - 60, u);
+      path.push([xx, yy]);
+    }
+    for (let l = 0; l < 7; l++) {
+      const off = (l - 3) * 7;
+      x.strokeStyle = E.rgba(col, (0.05 + (l === 3 ? 0.12 : 0)) * a); x.lineWidth = l === 3 ? 2.2 : 1.2;
+      x.beginPath(); path.forEach(([px, py], i) => { const w = off * (1 - i / 80); i ? x.lineTo(px + w, py) : x.moveTo(px + w, py); }); x.stroke();
+    }
+    // flowing sparks
+    x.setLineDash([3, 150 + k * 17]); x.lineDashOffset = -t * (110 + k * 12);
+    x.strokeStyle = E.rgba(col, 0.9 * a); x.lineWidth = 4;
+    x.beginPath(); path.forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py)); x.stroke(); x.setLineDash([]);
+    // soft glow pass
+    x.filter = 'blur(10px)'; x.strokeStyle = E.rgba(col, 0.18 * a); x.lineWidth = 16;
+    x.beginPath(); path.forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py)); x.stroke(); x.filter = 'none';
+  });
+  x.restore();
+}
+
+function scene(x, t) {
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#12060B'); g.addColorStop(0.55, '#3A0E1A'); g.addColorStop(1, '#5A1626');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  E.stars(x, t, 0.5, 301, 160, 0.5);
+  streams(x, t, E.smooth(E.prog(t, 0.2, 3.0)));
+  E.lamp(x, t, FX, FY + 50, 1.25, E.smooth(E.prog(t, 0.3, 2.0)), E.smooth(E.prog(t, 1.6, 3.0)));
+  E.motes(x, t, { n: 50, seed: 311, a: 0.7, size: 1.0 });
+  // text scrim
+  const sg = x.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, 700); sg.addColorStop(0, 'rgba(18,6,11,0.62)'); sg.addColorStop(1, 'rgba(18,6,11,0)');
+  x.fillStyle = sg; x.fillRect(0, 0, W, H);
+
+  label(x, 'Interfaith Confluence', W / 2, H * 0.1, t, 0.6, { size: 22, track: 9, out: c[2].s - 0.8 });
+  E.rule(x, W / 2, H * 0.12, 160, E.prog(t, 1.0, 2.2), E.C.gold, 1 - E.prog(t, c[2].s - 0.8, c[2].s - 0.2), false);
+
+  const q1 = '“I always believe that it is much better to have a variety of religions, a variety of philosophies, rather than one single religion or philosophy.”';
+  const g1 = [0, 14, 18, 23, 25], p1 = PH.v3_0.concat([10.0]);
+  const st1 = (k) => { let gi = 0; while (k >= g1[gi + 1]) gi++; const n = g1[gi + 1] - g1[gi]; const span = Math.max(0.3, (p1[gi + 1] - p1[gi]) - 0.5); return c[0].s + p1[gi] + (k - g1[gi]) * span / n; };
+  E.rwords(x, q1, W / 2, H * 0.4, t, 0, { size: 78, font: E.F.disp, italic: true, weight: 500, color: '#FFF6E8', maxW: 900, lh: 1.2, out: c[1].s - 0.7, starts: st1, dur: 0.8 });
+
+  const q2 = '“Each religion has certain unique ideas or techniques, and learning about them can only enrich one’s own faith.”';
+  const g2 = [0, 8, 18], p2 = PH.v3_1.concat([6.9]);
+  const st2 = (k) => { let gi = 0; while (k >= g2[gi + 1]) gi++; const n = g2[gi + 1] - g2[gi]; const span = Math.max(0.3, (p2[gi + 1] - p2[gi]) - 0.4); return c[1].s + p2[gi] + (k - g2[gi]) * span / n; };
+  E.rwords(x, q2, W / 2, H * 0.38, t, 0, { size: 78, font: E.F.disp, italic: true, weight: 500, color: '#FFF6E8', maxW: 900, lh: 1.2, out: c[2].s - 0.8, starts: st2, dur: 0.8 });
+  E.rule(x, W / 2, H * 0.55, 220, E.prog(t, c[1].e - 0.2, c[1].e + 0.8), E.C.gold, 1 - E.prog(t, c[2].s - 0.8, c[2].s - 0.2));
+  label(x, 'His Holiness the XIV Dalai Lama', W / 2, H * 0.59, t, c[1].e, { size: 20, track: 6, out: c[2].s - 0.8, color: '#F6D58C' });
+}
+
+function sceneEnd(x, t, t0) {
+  endCard(x, t, t0, { mandalaR: 0.5, my: 0.48 });
+  label(x, 'Interfaith Confluence', W / 2, H * 0.37, t, t0 + 0.1, { color: E.C.goldDeep, size: 22, track: 9 });
+  E.logo(x, E.img, W / 2, H * 0.46, 920, E.prog(t, t0 + 0.3, t0 + 2.6));
+  E.rule(x, W / 2, H * 0.54, 320, E.prog(t, t0 + 1.8, t0 + 3.0), E.C.goldDeep);
+  E.rtext(x, 'furhhdl.org', W / 2, H * 0.59, t, t0 + 2.2, { size: 40, font: E.F.body, color: E.C.maroon, track: 2 });
+  E.rtext(x, '@furhhdl', W / 2, H * 0.625, t, t0 + 2.5, { size: 26, font: E.F.body, italic: true, color: '#7A6A66' });
+}
+
+window.render = (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  E.layer(0, E.win(t, -1, c[2].s + 0.2, 1, 1.1), (x) => scene(x, t));
+  E.layer(0, E.win(t, c[2].s - 0.9, 99, 1.1, 1), (x) => sceneEnd(x, t, c[2].s - 0.4));
+  E.finish(ctx, t, { fade: Math.max(1 - E.prog(t, 0, 0.7), E.prog(t, 27.2, 28.5)), vignette: 0.4, grain: 0.06 });
+};
+boot(W, H).then(() => { ctx = E.ctx; });
+</script></body></html>

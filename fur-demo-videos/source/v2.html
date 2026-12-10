@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>FUR — Gurukul</title>
+<script src="engine.js"></script><script src="common.js"></script><script src="timeline.js"></script></head>
+<body><canvas id="c"></canvas>
+<script>
+const W = 1920, H = 1080; window.DURATION = TL.v2.end; window.FPS = 30;
+const c = TL.v2.cues, PH = TL.phr;
+let ctx;
+
+// ---------- icon sets (box ~300 centred on 0,0) ----------
+const T = (set, cx, cy, s) => set.map((pl) => pl.map(([x, y]) => [cx + x * s, cy + y * s]));
+const circ = (x, y, r, n = 60) => E.arcPts(x, y, r, -Math.PI / 2, Math.PI * 1.5, n);
+const ICONS = {
+  monastery: () => [
+    [[-170, 95], [170, 95]],
+    [[-120, 95], [-104, -5], [104, -5], [120, 95]],
+    [[-70, -5], [-70, -45], [70, -45], [70, -5]],
+    E.bez([-100, -45], [-60, -52], [-30, -78], [0, -88], 16).concat(E.bez([0, -88], [30, -78], [60, -52], [100, -45], 16).slice(1)),
+    [[0, -88], [0, -128]], circ(0, -134, 7, 24),
+    [[-70, 30], [-70, 55], [-50, 55], [-50, 30], [-70, 30]], [[-12, 40], [-12, 95]], [[12, 40], [12, 95]], E.arcPts(0, 40, 12, Math.PI, Math.PI * 2, 12),
+    [[50, 30], [50, 55], [70, 55], [70, 30], [50, 30]],
+    [[-104, 8], [104, 8]],
+  ],
+  wheel: () => {
+    const s = [circ(0, 0, 112, 90), circ(0, 0, 92, 80), circ(0, 0, 22, 30), circ(0, 0, 8, 16)];
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s.push([[Math.cos(a) * 22, Math.sin(a) * 22], [Math.cos(a) * 92, Math.sin(a) * 92]]); s.push(circ(Math.cos(a) * 124, Math.sin(a) * 124, 8, 16)); }
+    return s;
+  },
+  thangka: () => [
+    [[-125, -150], [125, -150]], [[-125, 150], [125, 150]],
+    [[-100, -140], [100, -140], [100, 140], [-100, 140], [-100, -140]],
+    [[-78, -112], [78, -112], [78, 96], [-78, 96], [-78, -112]],
+    circ(0, -8, 62, 60), circ(0, -8, 40, 50), circ(0, -8, 14, 24),
+    [[-44, -52], [44, -52], [44, 36], [-44, 36], [-44, -52]],
+    [[140, 40], [205, -60]], [[205, -60], [214, -74]],
+  ],
+  dramyin: () => [
+    circ(0, 70, 62, 70), circ(0, 70, 22, 30),
+    [[-20, 8], [-14, -120]], [[20, 8], [14, -120]],
+    E.bez([-14, -120], [-30, -150], [10, -175], [30, -150], 16),
+    E.bez([14, -120], [20, -130], [26, -140], [30, -150], 8),
+    [[-6, 120], [-4, -118]], [[0, 120], [0, -118]], [[6, 120], [4, -118]],
+    [[-26, -100], [-14, -100]], [[14, -100], [26, -100]],
+  ],
+  medicine: () => [
+    E.arcPts(0, 30, 100, 0, Math.PI, 60), [[-112, 30], [112, 30]],
+    [[-40, 128], [40, 128]],
+    [[30, -110], [-8, 18]], [[44, -106], [6, 22]], circ(37, -116, 10, 20),
+    E.bez([-140, -40], [-120, -110], [-70, -120], [-60, -110], 14).concat(E.bez([-60, -110], [-70, -60], [-110, -40], [-140, -40], 14).slice(1)),
+    [[-140, -40], [-80, -100]],
+    E.arcPts(120, -110, 34, Math.PI * 0.6, Math.PI * 1.9, 30), E.arcPts(136, -118, 28, Math.PI * 0.7, Math.PI * 1.85, 30),
+  ],
+  book: () => {
+    const s = [
+      E.bez([0, 60], [-50, 40], [-110, 40], [-150, 55], 20), [[-150, 55], [-150, -55]], E.bez([-150, -55], [-110, -70], [-50, -70], [0, -50], 20),
+      E.bez([0, 60], [50, 40], [110, 40], [150, 55], 20), [[150, 55], [150, -55]], E.bez([150, -55], [110, -70], [50, -70], [0, -50], 20),
+      [[0, -50], [0, 60]],
+    ];
+    for (let i = 0; i < 4; i++) { s.push([[-125, -35 + i * 22], [-25, -30 + i * 22]]); s.push([[25, -30 + i * 22], [125, -35 + i * 22]]); }
+    for (let i = -2; i <= 2; i++) { const a = -Math.PI / 2 + i * 0.32; s.push([[Math.cos(a) * 95, -60 + Math.sin(a) * 40], [Math.cos(a) * 140, -60 + Math.sin(a) * 85]]); }
+    return s;
+  },
+};
+const EXP = [
+  ['monastery', 'Live among monasteries', '& nunneries'],
+  ['wheel', 'Study Buddhist philosophy', '& practise meditation'],
+  ['thangka', 'Thangka painting, wood carving', '& Tibetan cuisine'],
+  ['dramyin', 'Tibetan opera', '& folk dance'],
+  ['medicine', 'Traditional Tibetan', 'medicine & astrology'],
+  ['book', 'Democracy & education', 'in exile'],
+];
+
+function hills(x, t, o = {}) {
+  const lt = t;
+  x.save(); E.camera(x, 1.14 - 0.05 * E.inOutSine(t / 24), -t * 3, 0);
+  E.sky(x, ['#9CB3C6', '#D6D2C6', '#F1DDBA', '#FAEBD2'], 0, H * 0.8);
+  E.sun(x, W * 0.22, H * 0.22, 44, 0.65, '#FFF0C8');
+  E.mountain(x, { seed: 151, baseY: H * 0.55, amp: 340, peaks: 4, rough: 1.5, colTop: '#C6CAD3', colBot: '#8893A4', snow: 0.95, snowCol: '#FFFFFF', haze: 0.4, hazeCol: '#E9E4DA', shift: 100 });
+  E.mistBand(x, t, H * 0.57, 100, 0.5, '#FFFFFF', 4);
+  E.mountain(x, { seed: 163, baseY: H * 0.69, amp: 180, peaks: 6, colTop: '#71907F', colBot: '#4C6658', haze: 0.35, hazeCol: '#E8E6DC', shift: 250 + t * 3 });
+  E.mistBand(x, t + 30, H * 0.74, 70, 0.35, '#FFFFFF', 8);
+  E.mountain(x, { seed: 171, baseY: H * 0.85, amp: 150, peaks: 8, colTop: '#35503F', colBot: '#22362A', shift: 50 + t * 8 });
+  x.restore();
+  E.prayerFlags(x, t, { x0: -80, y0: H * 0.04, x1: W + 80, y1: H * 0.12, sag: 140, n: 24, fw: 60, fh: 78, seed: 3, wind: 1.0 });
+  E.prayerFlags(x, t, { x0: W * 0.6, y0: -30, x1: W + 60, y1: H * 0.26, sag: 90, n: 12, fw: 84, fh: 108, seed: 8, wind: 1.3, shade: 0.06 });
+  E.motes(x, t, { n: 36, seed: 161, a: 0.6, col: '#FFF3D0' });
+}
+
+function sceneOpen(x, t) {
+  hills(x, t);
+  // soft centre scrim for type legibility
+  const g = x.createRadialGradient(W / 2, H * 0.46, 0, W / 2, H * 0.46, 780); g.addColorStop(0, 'rgba(30,12,16,0.46)'); g.addColorStop(1, 'rgba(30,12,16,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const c0 = c[0], c1 = c[1], c2 = c[2], ph = PH.v2_0;
+  // GURU / CHELA, then they swap places (roles reversed)
+  const sw = E.inOutCubic(E.prog(t, c1.s - 0.2, c1.s + 1.4));
+  const gx = E.lerp(W / 2 - 330, W / 2 + 330, sw), cx = E.lerp(W / 2 + 330, W / 2 - 330, sw);
+  const arc = Math.sin(sw * Math.PI) * 70;
+  const outA = c2.s - 0.4;
+  const word = (s, sub, xx, yy, t0) => { E.rtext(x, s, xx, yy, t, t0, { size: 130, font: E.F.disp, weight: 500, color: '#FFF6E8', track: 16, out: outA, shadow: 0.35 }); E.rtext(x, sub, xx, yy + 50, t, t0 + 0.3, { size: 26, font: E.F.body, italic: true, color: 'rgba(255,240,222,0.9)', out: outA, shadow: 0.3 }); };
+  word('GURU', 'the teacher', gx, H * 0.42 - arc, c0.s + 2.4);
+  word('CHELA', 'the student', cx, H * 0.42 + arc, c0.s + ph[2] - 0.1);
+  E.rule(x, W / 2, H * 0.42 - 38, 150, E.prog(t, c0.s + ph[1], c0.s + ph[1] + 1.2) * (1 - sw), E.C.gold, 1 - E.prog(t, outA, outA + 0.5));
+  E.rtext(x, 'What might we learn in return?', W / 2, H * 0.64, t, c1.s + 0.3, { size: 64, font: E.F.disp, italic: true, weight: 500, color: '#FFE9C2', out: outA, shadow: 0.4 });
+  // title
+  label(x, 'A journey inward', W / 2, H * 0.37, t, c2.s + 0.2, { out: 23.4, color: '#FFE3A6', shadow: 0.5 });
+  E.rtext(x, 'Gurukul', W / 2, H * 0.55, t, c2.s + 0.4, { size: 230, font: E.F.disp, weight: 500, color: '#FFF8EE', track: 10, out: 23.4, dur: 2.0, shadow: 0.4 });
+  E.rule(x, W / 2, H * 0.605, 460, E.prog(t, c2.s + 1.0, c2.s + 2.4), E.C.gold, 1 - E.prog(t, 23.4, 24));
+  E.rtext(x, 'Thirty years  ·  Students from across India  ·  Dharamshala', W / 2, H * 0.67, t, c2.s + PH.v2_0[0] + 6.0, { size: 30, font: E.F.body, italic: true, color: '#FFF1DC', out: 23.4, shadow: 0.45 });
+}
+
+function sceneExp(x, t) {
+  const g = x.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, W * 0.7); g.addColorStop(0, '#FFFBF4'); g.addColorStop(1, '#F0DECB');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // faint ridge line
+  x.strokeStyle = E.rgba(E.C.goldDeep, 0.22); x.lineWidth = 1.4;
+  const rp = []; for (let i = 0; i <= 120; i++) { const u = i / 120; rp.push([u * W, H * 0.86 - 120 * Math.abs(E.fbm1(u * 4 + t * 0.02, 17))]); }
+  E.drawPoly(x, rp, E.prog(t, 23.6, 26.5));
+  E.motes(x, t, { n: 30, seed: 181, col: E.C.goldDeep, a: 0.35, size: 0.8, speed: 0.5 });
+  EXP.forEach((e, i) => {
+    const ci = c[3 + i], st = ci.s - 0.5, en = (i < 5 ? c[4 + i].s : 46.2) - 0.55;
+    const a = E.win(t, st, en, 0.5, 0.5); if (a <= 0) return;
+    x.save(); x.globalAlpha = a;
+    const glow = x.createRadialGradient(W / 2, H * 0.37, 0, W / 2, H * 0.37, 300); glow.addColorStop(0, 'rgba(255,214,140,0.30)'); glow.addColorStop(1, 'rgba(255,214,140,0)'); x.fillStyle = glow; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#A0682A'; x.lineWidth = 3; x.lineCap = 'round'; x.lineJoin = 'round';
+    const sc = 1.15 + 0.04 * E.prog(t, st, en);
+    E.drawSet(x, T(ICONS[e[0]](), W / 2, H * 0.37, sc), E.prog(t, st + 0.1, st + 2.0), 0.55);
+    x.restore();
+    E.rtext(x, `0${i + 1}  /  06`, W / 2, H * 0.13, t, st + 0.1, { size: 20, font: E.F.body, track: 8, color: E.C.goldDeep, out: en - 0.5, outDur: 0.5 });
+    E.rtext(x, e[1], W / 2, H * 0.72, t, st + 0.25, { size: 76, font: E.F.disp, weight: 500, color: E.C.maroon, out: en - 0.5, outDur: 0.5 });
+    E.rtext(x, e[2], W / 2, H * 0.72 + 78, t, st + 0.4, { size: 76, font: E.F.disp, italic: true, weight: 500, color: E.C.maroon, out: en - 0.5, outDur: 0.5 });
+  });
+}
+
+function sceneGate(x, t, t0) {
+  const lt = t - t0;
+  x.fillStyle = '#0A0610'; x.fillRect(0, 0, W, H);
+  const zoom = 1 + 0.35 * E.inOutSine(E.prog(lt, 0, 6));
+  x.save(); E.camera(x, zoom);
+  const ng = x.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, 420); ng.addColorStop(0, '#3A1A40'); ng.addColorStop(0.6, '#1A0C22'); ng.addColorStop(1, 'rgba(10,6,16,0)');
+  x.fillStyle = ng; x.fillRect(0, 0, W, H);
+  x.save(); x.beginPath(); x.arc(W / 2, H * 0.45, 300, 0, 6.283); x.clip(); E.stars(x, t, 1, 71, 420, 1); x.restore();
+  x.strokeStyle = E.rgba(E.C.gold, 0.9); x.lineWidth = 2.2; E.drawPoly(x, circ(W / 2, H * 0.45, 300, 160), E.prog(lt, 0.2, 2.4));
+  x.strokeStyle = E.rgba(E.C.gold, 0.4); x.lineWidth = 1.2; E.drawPoly(x, circ(W / 2, H * 0.45, 322, 160), E.prog(lt, 0.6, 2.8));
+  E.mandalaDots(x, W / 2, H * 0.45, 345, 48, 0.5 * E.prog(lt, 1.6, 3), E.C.gold, lt * 0.05, 2.2);
+  x.restore();
+  E.motes(x, t, { n: 50, seed: 201, a: 0.6, col: '#FFE3A6', size: 0.8 });
+  E.rtext(x, 'A gateway to discover', W / 2, H * 0.84, t, c[9].s + 0.1, { size: 60, font: E.F.disp, italic: true, weight: 500, color: '#FFF1DC', out: 50.4 });
+  E.rtext(x, 'an inner universe.', W / 2, H * 0.84 + 66, t, c[9].s + 1.1, { size: 60, font: E.F.disp, italic: true, weight: 500, color: '#F3CF7A', out: 50.4 });
+}
+
+function sceneEnd(x, t, t0) {
+  endCard(x, t, t0, { my: 0.42 });
+  label(x, 'Gurukul', W / 2, H * 0.2, t, t0 + 0.1, { color: E.C.goldDeep, size: 24, track: 12 });
+  E.logo(x, E.img, W / 2, H * 0.38, 900, E.prog(t, t0 + 0.4, t0 + 3.0));
+  E.rule(x, W / 2, H * 0.535, 380, E.prog(t, t0 + 2.0, t0 + 3.2), E.C.goldDeep);
+  E.rtext(x, 'Applications & brochure', W / 2, H * 0.61, t, t0 + 2.4, { size: 30, font: E.F.body, italic: true, color: '#5A4A48' });
+  E.rtext(x, 'furhhdl.org/gurukul', W / 2, H * 0.67, t, t0 + 2.7, { size: 38, font: E.F.body, color: E.C.maroon, track: 2 });
+  E.rtext(x, 'བཀྲ་ཤིས་བདེ་ལེགས།', W / 2, H * 0.8, t, t0 + 3.4, { size: 40, font: E.F.tib, color: E.C.goldDeep });
+  E.rtext(x, 'TASHI DELEK', W / 2, H * 0.855, t, t0 + 3.7, { size: 16, font: E.F.body, color: '#8A7A74', track: 8 });
+}
+
+window.render = (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  E.layer(0, E.win(t, -1, 24.2, 1, 1.0), (x) => sceneOpen(x, t));
+  E.layer(0, E.win(t, 23.4, 46.4, 1.0, 0.9), (x) => sceneExp(x, t));
+  E.layer(0, E.win(t, 45.6, 51.4, 0.9, 1.0), (x) => sceneGate(x, t, 45.6));
+  E.layer(0, E.win(t, 50.4, 99, 1.1, 1), (x) => sceneEnd(x, t, 50.6));
+  E.finish(ctx, t, { fade: Math.max(1 - E.prog(t, 0, 0.8), E.prog(t, 57.6, 59)), vignette: 0.36, grain: 0.06 });
+};
+boot(W, H).then(() => { ctx = E.ctx; });
+</script></body></html>

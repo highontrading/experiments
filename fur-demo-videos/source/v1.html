@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>FUR — Universal Responsibility</title>
+<script src="engine.js"></script><script src="common.js"></script><script src="timeline.js"></script></head>
+<body><canvas id="c"></canvas>
+<script>
+const W = 1920, H = 1080; window.DURATION = TL.v1.end; window.FPS = 30;
+const c = TL.v1.cues, PH = TL.phr;
+let ctx;
+
+// ---------- Scene A: night → dawn, lamp → sun ----------
+function sceneA(x, t) {
+  const dawn = E.smooth(E.prog(t, 10, 25));
+  const pal = dawn < 0.5 ? E.mixPal(E.PAL.night, E.PAL.predawn, dawn * 2) : E.mixPal(E.PAL.predawn, E.PAL.dawn, (dawn - 0.5) * 2);
+  x.save(); E.camera(x, 1.02 + 0.06 * E.inOutSine(t / 26));
+  E.sky(x, pal, 0, H * 0.85);
+  E.stars(x, t, 1 - dawn * 1.4);
+  const sy = E.lerp(H * 0.86, H * 0.52, E.outCubic(E.prog(t, 14.5, 27)));
+  E.sun(x, W * 0.5, sy, 62, E.smooth(E.prog(t, 13, 19)));
+  const L = (a, b) => E.mix(a, b, dawn);
+  E.mountain(x, { seed: 11, baseY: H * 0.66, amp: 300, peaks: 5, rough: 1.2, colTop: L('#2C1C2C', '#C98F86'), colBot: L('#1C111C', '#8A5160'), shift: t * 4, snow: 0.15 + 0.6 * dawn, snowCol: L('#6A5A70', '#FFE6CF'), haze: 0.35 * dawn, hazeCol: '#F2A77A' });
+  E.mistBand(x, t, H * 0.68, 110, 0.12 + 0.18 * dawn, L('#3A2333', '#F5B98A'));
+  E.mountain(x, { seed: 23, baseY: H * 0.78, amp: 200, peaks: 7, colTop: L('#1A0F18', '#6E3446'), colBot: L('#120A10', '#4A1F30'), shift: t * 9, haze: 0.25 * dawn, hazeCol: '#D9826A' });
+  E.mountain(x, { seed: 37, baseY: H * 0.92, amp: 150, peaks: 9, colTop: L('#0D070B', '#3A1420'), colBot: L('#080406', '#220A12'), shift: t * 16 });
+  x.restore();
+  // lamp in foreground
+  const lampA = E.smooth(E.prog(t, 0.4, 2.4)) * (1 - E.smooth(E.prog(t, 14.0, 16.5)));
+  const flame = E.smooth(E.prog(t, 1.0, 2.2));
+  E.lamp(x, t, W / 2, H * 0.9, 1.05, lampA, flame);
+  // seed motes rising from the flame
+  E.motes(x, t, { n: 46, seed: 9, x0: W * 0.36, x1: W * 0.64, y0: H * 0.1, y1: H * 0.82, a: E.win(t, 7.0, 17.5, 2.0, 2.5), size: 1.1, speed: 1.6 });
+  E.motes(x, t, { n: 40, seed: 19, a: E.smooth(E.prog(t, 16, 21)) * 0.8, size: 0.9, col: '#FFE0A8' });
+
+  // ---- type ----
+  const c0 = c[0];
+  E.rtext(x, '1989', W / 2, H * 0.42, t, c0.s + 0.05, { size: 210, font: E.F.disp, weight: 500, color: '#F3CF7A', track: 34, out: c[1].s - 0.2, dur: 1.8, shadow: 0.4 });
+  label(x, 'The Nobel Peace Prize', W / 2, H * 0.42 + 76, t, c0.s + 1.2, { out: c[1].s - 0.2 });
+  E.rule(x, W / 2, H * 0.42 + 112, 300, E.prog(t, c0.s + 1.5, c0.s + 2.6), E.C.gold, 1 - E.prog(t, c[1].s - 0.2, c[1].s + 0.5));
+  E.rtext(x, 'Its funds became the seed of something lasting.', W / 2, H * 0.4, t, c[1].s + 0.5, { size: 58, font: E.F.disp, italic: true, weight: 500, color: 'rgba(255,240,220,0.92)', out: c[1].e + 0.4, shadow: 0.4 });
+
+  const c2 = c[2];
+  label(x, 'November 1990', W / 2, H * 0.26, t, c2.s + 0.1, { out: 16.8 });
+  E.rtext(x, 'The Foundation for', W / 2, H * 0.355, t, c2.s + 2.3, { size: 58, font: E.F.disp, italic: true, weight: 500, color: '#FFF3E2', out: 16.8, shadow: 0.45 });
+  E.rtext(x, 'Universal Responsibility', W / 2, H * 0.355 + 112, t, c2.s + 2.6, { size: 112, font: E.F.disp, weight: 500, color: '#FFF3E2', out: 16.8, dur: 1.5, shadow: 0.45, track: 2 });
+  E.rule(x, W / 2, H * 0.355 + 162, 520, E.prog(t, c2.s + 3.2, c2.s + 4.4), E.C.gold, 1 - E.prog(t, 16.8, 17.4));
+
+  label(x, 'Built on one conviction', W / 2, H * 0.155, t, c[3].s, { out: c[4].e + 1.4 });
+  const q = '“Universal responsibility is the real key to human survival.”';
+  const c4 = c[4]; const ph = PH.v1_4;
+  E.rwords(x, q, W / 2, H * 0.29, t, c4.s, { size: 84, font: E.F.disp, italic: true, weight: 500, color: '#FFF6E8', maxW: 1350, lh: 1.18, out: 25.3, shadow: 0.5,
+    starts: (k) => k < 2 ? c4.s + PH.v1_4[0] + k * 0.45 : c4.s + PH.v1_4[1] + (k - 2) * 0.22 });
+  label(x, 'His Holiness the XIV Dalai Lama', W / 2, H * 0.29 + 178, t, c4.e + 0.1, { out: 25.3, color: '#F6D58C' });
+}
+
+// ---------- Scene C: values on ivory ----------
+function sceneC(x, t) {
+  const g = x.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, W * 0.75); g.addColorStop(0, '#FFFBF4'); g.addColorStop(1, '#F1E0CF');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, H * 0.5); x.rotate(t * 0.015); x.translate(-W / 2, -H * 0.5);
+  x.strokeStyle = E.rgba(E.C.goldDeep, 0.17); x.lineWidth = 1.3; E.drawSet(x, E.mandalaSet(W / 2, H * 0.5, 620, 24), E.prog(t, 25.6, 33), 0.6);
+  E.mandalaDots(x, W / 2, H * 0.5, 620 * 0.9, 72, 0.18 * E.prog(t, 28, 31), E.C.goldDeep, 0, 2.4);
+  x.restore();
+  E.motes(x, t, { n: 36, seed: 41, col: E.C.goldDeep, a: 0.3, size: 0.8, speed: 0.5 });
+
+  const c5 = c[5], p5 = PH.v1_5, out5 = c[6].s - 0.4;
+  E.rtext(x, 'Non-sectarian.', W / 2 - 22, H * 0.45, t, c5.s + p5[0], { size: 92, font: E.F.disp, weight: 500, color: E.C.maroon, out: out5, align: 'right' });
+  E.rtext(x, 'Non-denominational.', W / 2 + 22, H * 0.45, t, c5.s + p5[1], { size: 92, font: E.F.disp, weight: 500, color: E.C.maroon, out: out5, align: 'left' });
+  E.rule(x, W / 2, H * 0.51, 640, E.prog(t, c5.s + p5[2] - 0.3, c5.s + p5[2] + 0.9), E.C.goldDeep, 1 - E.prog(t, out5, out5 + 0.6));
+  E.rtext(x, 'Rooted in the wisdom of India and Tibet', W / 2, H * 0.585, t, c5.s + p5[2], { size: 34, font: E.F.body, italic: true, color: '#5A4A48', out: out5 });
+
+  const c6 = c[6], p6 = PH.v1_6, out6 = 44.0;
+  label(x, 'What we nurture', W / 2, H * 0.25, t, c6.s - 0.2, { out: out6, color: E.C.goldDeep });
+  E.rule(x, W / 2, H * 0.285, 200, E.prog(t, c6.s, c6.s + 1), E.C.goldDeep, 1 - E.prog(t, out6, out6 + 0.6), false);
+  const P = [['I', 'Non-violence &', 'Coexistence'], ['II', 'Interfaith', 'Harmony'], ['III', 'Women’s Rights &', 'Gender Justice'], ['IV', 'Our Precious', 'Earth'], ['V', 'Science &', 'Buddhism']];
+  P.forEach((p, i) => {
+    const cx = W * (0.14 + 0.18 * i), t0 = c6.s + p6[i] - 0.15;
+    E.rtext(x, p[0], cx, H * 0.47, t, t0, { size: 86, font: E.F.disp, weight: 500, color: E.C.goldDeep, out: out6 + i * 0.06 });
+    E.rule(x, cx, H * 0.515, 90, E.prog(t, t0 + 0.2, t0 + 1.0), E.C.goldDeep, 1 - E.prog(t, out6, out6 + 0.6), false);
+    E.rtext(x, p[1], cx, H * 0.58, t, t0 + 0.15, { size: 30, font: E.F.body, color: E.C.maroon, out: out6 + i * 0.06 });
+    E.rtext(x, p[2], cx, H * 0.58 + 44, t, t0 + 0.25, { size: 30, font: E.F.body, color: E.C.maroon, out: out6 + i * 0.06 });
+  });
+}
+
+// ---------- D1: Gurukul — Dharamshala morning ----------
+function sceneGurukul(x, t, t0, out) {
+  const lt = t - t0;
+  x.save(); E.camera(x, 1.1 - 0.03 * E.inOutSine(lt / 8), -lt * 4, 0);
+  E.sky(x, ['#A9BFCF', '#DCD3C2', '#F4DDB3', '#FBEBD0'], 0, H * 0.8);
+  E.sun(x, W * 0.78, H * 0.2, 46, 0.7, '#FFF0C8');
+  E.mountain(x, { seed: 51, baseY: H * 0.56, amp: 330, peaks: 4, rough: 1.4, colTop: '#C9CCD4', colBot: '#8E98A8', snow: 0.95, snowCol: '#FFFFFF', haze: 0.35, hazeCol: '#E9E4DA', shift: 200 });
+  E.mistBand(x, t, H * 0.58, 90, 0.45, '#FFFFFF');
+  E.mountain(x, { seed: 63, baseY: H * 0.7, amp: 170, peaks: 7, colTop: '#6F8A7C', colBot: '#4D6658', haze: 0.3, hazeCol: '#E8E6DC', shift: 400 });
+  E.mountain(x, { seed: 71, baseY: H * 0.84, amp: 140, peaks: 9, colTop: '#36503F', colBot: '#24382B', shift: 100 });
+  x.restore();
+  E.prayerFlags(x, t, { x0: -60, y0: H * 0.06, x1: W + 60, y1: H * 0.16, sag: 150, n: 22, fw: 64, fh: 82, seed: 2, wind: 1.1 });
+  E.prayerFlags(x, t, { x0: W * 0.35, y0: -20, x1: W + 80, y1: H * 0.34, sag: 120, n: 14, fw: 86, fh: 110, seed: 5, wind: 1.3, shade: 0.08 });
+  E.motes(x, t, { n: 30, seed: 61, a: 0.6, col: '#FFF3D0' });
+  chapter(x, t, t0 + 0.6, out - 0.7, { idx: '01', title: 'Gurukul', sub: 'Learning from Tibet’s living heritage in Dharamshala', stat: '30', statLabel: 'Years' });
+}
+
+// ---------- D2: WISCOMP — ripples of peace ----------
+function sceneWiscomp(x, t, t0, out) {
+  const g = x.createRadialGradient(W * 0.6, H * 0.4, 0, W * 0.6, H * 0.4, W * 0.8); g.addColorStop(0, '#6B1A2A'); g.addColorStop(1, '#22070D');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  ripples(x, t - t0 + 6, [[W * 0.32, H * 0.36, 0], [W * 0.62, H * 0.28, 2.1], [W * 0.82, H * 0.52, 4.3], [W * 0.52, H * 0.56, 1.2], [W * 0.15, H * 0.6, 3.3]], '#E9C25A', 0.9);
+  E.motes(x, t, { n: 40, seed: 71, a: 0.7 });
+  chapter(x, t, t0 + 0.6, out - 0.7, { idx: '02', title: 'WISCOMP', sub: 'Women in Security, Conflict Management and Peace', stat: '1999', statSize: 120, statLabel: 'Since', scrim: true });
+}
+
+// ---------- D3: Fellowships — Nalanda arches ----------
+function sceneFellow(x, t, t0, out) {
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FFF9F0'); g.addColorStop(1, '#F0DCC6');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const lt = t - t0;
+  x.save(); E.camera(x, 1.0 + 0.03 * lt / 7);
+  x.strokeStyle = E.rgba('#9A4B2E', 0.55); x.lineWidth = 2; x.lineCap = 'round';
+  E.drawSet(x, archesSet(W / 2, H * 0.46, 7, 150, 300, 70), E.prog(t, t0 + 0.2, t0 + 3.6), 0.6);
+  x.restore();
+  const sg = x.createRadialGradient(W / 2, H * 0.32, 0, W / 2, H * 0.32, 500); sg.addColorStop(0, 'rgba(255,214,140,0.25)'); sg.addColorStop(1, 'rgba(255,214,140,0)'); x.fillStyle = sg; x.fillRect(0, 0, W, H);
+  E.motes(x, t, { n: 30, seed: 81, col: E.C.goldDeep, a: 0.4, size: 0.9 });
+  chapter(x, t, t0 + 0.6, out - 0.7, { idx: '03', title: 'Fellowships & Chairs', titleSize: 96, sub: 'Dalai Lama Studies · Nalanda Studies · Chairs at Indian universities', dark: true });
+}
+
+// ---------- D4: Films of the Spirit ----------
+function sceneFilms(x, t, t0, out) {
+  x.fillStyle = '#0E0709'; x.fillRect(0, 0, W, H);
+  const lt = t - t0;
+  // screen
+  const sx = W * 0.56, sy = H * 0.14, sw = W * 0.36, sh = sw * 9 / 16;
+  const scr = x.createLinearGradient(sx, sy, sx + sw, sy + sh); scr.addColorStop(0, '#F6C57A'); scr.addColorStop(0.5, '#E58B4A'); scr.addColorStop(1, '#6B1A2A');
+  x.save(); x.globalAlpha = 0.85 * E.smooth(E.prog(t, t0 + 0.3, t0 + 1.5)); x.fillStyle = scr; x.fillRect(sx, sy, sw, sh);
+  // tiny landscape inside the screen
+  x.beginPath(); x.rect(sx, sy, sw, sh); x.clip();
+  x.fillStyle = 'rgba(255,246,222,0.9)'; x.beginPath(); x.arc(sx + sw * 0.5, sy + sh * 0.62, 28, 0, 6.283); x.fill();
+  x.fillStyle = '#3A1420'; x.beginPath(); x.moveTo(sx, sy + sh);
+  for (let i = 0; i <= 40; i++) { const u = i / 40; x.lineTo(sx + u * sw, sy + sh * (0.68 - 0.22 * Math.abs(E.fbm1(u * 4 + lt * 0.05, 3)))); } x.lineTo(sx + sw, sy + sh); x.fill();
+  x.restore();
+  beam(x, t, W * 0.08, H * 0.1, sx + sw * 0.5, sy + sh * 0.5, sw * 0.62, E.smooth(E.prog(t, t0 + 0.2, t0 + 1.2)));
+  E.motes(x, t, { n: 60, seed: 91, x0: W * 0.1, x1: W * 0.75, y0: H * 0.05, y1: H * 0.6, col: '#FFEFD0', a: 0.55, size: 0.7, speed: 0.4 });
+  chapter(x, t, t0 + 0.6, out - 0.7, { idx: '04', title: 'Films of the Spirit', titleSize: 100, sub: 'Monthly screenings with the India International Centre', stat: '2018', statSize: 120, statLabel: 'Since' });
+}
+
+// ---------- E1: closing panorama ----------
+function sceneClose(x, t, t0) {
+  const lt = t - t0;
+  x.save(); E.camera(x, 1.1 - 0.06 * E.inOutSine(lt / 7));
+  E.sky(x, ['#E7A766', '#F4C989', '#FAE1B4', '#FFF1D6'], 0, H * 0.8);
+  E.sun(x, W * 0.5, H * 0.36, 70, 1, '#FFF2CC');
+  E.mountain(x, { seed: 11, baseY: H * 0.64, amp: 300, peaks: 5, rough: 1.2, colTop: '#E4B5A0', colBot: '#B77E7E', snow: 0.8, snowCol: '#FFF2E2', haze: 0.45, hazeCol: '#F8D3AE', shift: 160 + lt * 4 });
+  E.mistBand(x, t, H * 0.68, 110, 0.35, '#FFE6C8');
+  E.mountain(x, { seed: 23, baseY: H * 0.78, amp: 200, peaks: 7, colTop: '#9A5A62', colBot: '#6B3444', haze: 0.3, hazeCol: '#F0B693', shift: 300 + lt * 9 });
+  E.mountain(x, { seed: 37, baseY: H * 0.93, amp: 150, peaks: 9, colTop: '#4A1A28', colBot: '#2A0A12', shift: 500 + lt * 16 });
+  x.restore();
+  E.prayerFlags(x, t, { x0: -80, y0: H * 0.72, x1: W * 0.42, y1: H * 0.98, sag: 70, n: 12, fw: 70, fh: 90, seed: 7, wind: 1.2, shade: 0.35 });
+  E.motes(x, t, { n: 50, seed: 101, a: 0.8, col: '#FFF0CC' });
+  const c11 = c[11];
+  label(x, 'As His Holiness reminds us', W / 2, H * 0.27, t, c11.s + 0.15, { out: 76.0, color: '#7A2E33' });
+  E.rtext(x, 'Individuals can make a difference.', W / 2, H * 0.4, t, c11.s + PH.v1_11[1] - 0.1, { size: 104, font: E.F.disp, italic: true, weight: 500, color: '#45111C', out: 76.0, dur: 1.6 });
+}
+
+// ---------- E2: end card ----------
+function sceneEnd(x, t, t0) {
+  endCard(x, t, t0);
+  E.logo(x, E.img, W / 2, H * 0.44, 1000, E.prog(t, t0, t0 + 2.8));
+  E.rule(x, W / 2, H * 0.62, 420, E.prog(t, t0 + 2.0, t0 + 3.2), E.C.goldDeep);
+  E.rtext(x, 'furhhdl.org', W / 2, H * 0.69, t, t0 + 2.6, { size: 34, font: E.F.body, color: E.C.maroon, track: 3 });
+  E.rtext(x, 'NEW DELHI  ·  DHARAMSALA', W / 2, H * 0.745, t, t0 + 3.0, { size: 18, font: E.F.body, color: '#7A6A66', track: 7 });
+}
+
+window.render = (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const xf = 1.0;
+  E.layer(0, E.win(t, -1, 26.6, 1, xf), (x) => sceneA(x, t));
+  E.layer(0, E.win(t, 25.6, 44.9, xf, xf), (x) => sceneC(x, t));
+  E.layer(0, E.win(t, 44.0, 52.2, xf, xf), (x) => sceneGurukul(x, t, 44.0, 52.2));
+  E.layer(0, E.win(t, 51.4, 59.0, xf, xf), (x) => sceneWiscomp(x, t, 51.4, 59.0));
+  E.layer(0, E.win(t, 58.2, 65.4, xf, xf), (x) => sceneFellow(x, t, 58.2, 65.4));
+  E.layer(0, E.win(t, 64.6, 70.6, xf, xf), (x) => sceneFilms(x, t, 64.6, 70.6));
+  E.layer(0, E.win(t, 69.8, 77.0, 1.2, 1.2), (x) => sceneClose(x, t, 69.8));
+  E.layer(0, E.win(t, 75.8, 99, 1.2, 1), (x) => sceneEnd(x, t, 76.6));
+  E.finish(ctx, t, { fade: Math.max(1 - E.prog(t, 0, 0.8), E.prog(t, 84.6, 86)), vignette: 0.38, grain: 0.06 });
+};
+boot(W, H).then(() => { ctx = E.ctx; });
+</script></body></html>
