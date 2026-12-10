@@ -1,0 +1,8 @@
+whoosh1 | 0.6 | fast clean airy whoosh transition, short, modern, no tail
+whoosh2 | 0.6 | quick tight swish swipe transition, crisp, short
+riser | 1.5 | short tense rising synth swell building to a peak, cinematic, clean
+impact | 1.2 | deep cinematic sub boom impact with short tail, premium
+tick | 0.3 | single crisp UI click tick, clean, quiet
+shimmer | 1.0 | soft magical sparkle shimmer glitter, light, airy
+pop | 0.4 | soft round bubbly UI pop notification, clean
+glitch | 0.5 | short digital glitch stutter, crisp, modern
