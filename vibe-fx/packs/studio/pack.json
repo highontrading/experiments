@@ -1,0 +1,19 @@
+{
+ "id": "studio",
+ "name": "Daylight Studio",
+ "mood": "paper white, graphite-navy ink, walnut copper",
+ "accent": "B8703F",
+ "prefix": "sc_",
+ "count": 100,
+ "light": true,
+ "backdrop": {
+  "hex": "B7C6CA",
+  "lab": [
+   78.8,
+   -4.0,
+   -3.0
+  ],
+  "desc": "light grey / white seamless studio, daylight"
+ },
+ "best_for": "Clean creator studio, white walls, podcasts"
+}

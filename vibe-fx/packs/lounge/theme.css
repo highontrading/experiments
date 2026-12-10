@@ -1,0 +1,100 @@
+/* VIBE FX: "dark luxury" design system. Every effect uses these tokens so the library reads as one product. */
+@font-face { font-family: "Serif"; src: url(/assets/fonts/InstrumentSerif-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Serif"; src: url(/assets/fonts/InstrumentSerif-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Fraunces"; src: url(/assets/fonts/Fraunces.woff2); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url(/assets/fonts/Fraunces-Italic.woff2); font-weight: 400; font-style: italic; }
+@font-face { font-family: "DMSerif"; src: url(/assets/fonts/DMSerifDisplay-Regular.ttf); font-style: normal; }
+@font-face { font-family: "DMSerif"; src: url(/assets/fonts/DMSerifDisplay-Italic.ttf); font-style: italic; }
+@font-face { font-family: "Mono"; src: url(/assets/fonts/IBMPlexMono-Medium.ttf); font-weight: 500; }
+@font-face { font-family: "Mono"; src: url(/assets/fonts/IBMPlexMono-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "SpaceMono"; src: url(/assets/fonts/SpaceMono-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "SpaceMono"; src: url(/assets/fonts/SpaceMono-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Hand"; src: url(/assets/fonts/Caveat-600.ttf); }
+@font-face { font-family: "Condensed"; src: url(/assets/fonts/Anton-Regular.ttf); }
+
+:root {
+  /* VIBE FX · LOUNGE ("Lamp Hour"): designed for the lamp-lit lounge (sage velvet sofa, gallery wall,
+     orange mushroom lamp, walnut sideboard). Espresso inks, warm parchment light, sage as the secondary,
+     and ONE accent: lamp amber, taken from the mushroom lamp. */
+  --ink: #120D09;          /* espresso-walnut black */
+  --coal: #1D1611;         /* raised surfaces (walnut) */
+  --graphite: #2B2219;     /* secondary surface */
+  --ivory: #F6EEDF;        /* warm parchment: primary text / light (matches the lamp-lit wall) */
+  --bone: #E4D5BC;         /* secondary light */
+  --lilac: #B4C29C;        /* (name kept for shared code) = SAGE LIGHT: secondary data, tinted hairlines */
+  --sage: #B4C29C;
+  --sage-deep: #6F8160;    /* the sofa's velvet */
+  --violet: #6F8160;       /* (name kept) = sage deep */
+  --muted: rgba(246, 238, 223, .60);
+  --faint: rgba(246, 238, 223, .32);
+  --hair: rgba(246, 238, 223, .18);
+  --ember: #FF9A3C;        /* THE accent: LAMP AMBER (mushroom lamp). One hit per effect. */
+  --saffron: #FF9A3C;
+  --amber: #FF9A3C;
+  --ember-soft: rgba(255, 154, 60, .20);
+  --gold: #E3C48E;         /* brass, rare (frames, lamp base) */
+  --champagne: linear-gradient(135deg, #FFF0D2 0%, #E3C48E 38%, #A87A3E 70%, #F3D9A4 100%);
+  --serif: "Serif", "Fraunces", Georgia, serif;
+  --sans: "Inter Display", "Inter", system-ui, sans-serif;
+  --mono: "Mono", "SpaceMono", monospace;
+  --glass: rgba(30, 22, 15, .50);
+  --glass-hi: rgba(255, 240, 215, .09);
+  --shadow: 0 30px 80px rgba(20, 10, 3, .55), 0 8px 24px rgba(20, 10, 3, .35);
+  --shadow-sm: 0 12px 30px rgba(20, 10, 3, .45);
+  --r: 28px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: var(--sans); color: var(--ivory); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+#frame { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+.saffron { color: var(--saffron); }
+.lilac, .sage { color: var(--sage); }
+.amber { color: var(--amber); }
+#world { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 0 0; will-change: transform; }
+#world > *, #frame > .L { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#bgL img, #vid img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.person { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background-size: 100% 100%; background-repeat: no-repeat; }
+.fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: none; }
+.abs { position: absolute; }
+canvas { position: absolute; left: 0; top: 0; }
+
+/* grade: vignette + grain (grain drawn on #grain each frame) */
+#grade { pointer-events: none; background: radial-gradient(120% 85% at 50% 42%, transparent 55%, rgba(18, 9, 3, .5) 100%); }
+#grain { mix-blend-mode: overlay; opacity: .22; }
+
+/* ---------------------------------------------------------------- reusable surfaces */
+.glass { background: var(--glass); border: 1px solid var(--hair); border-radius: var(--r);
+  backdrop-filter: blur(22px) saturate(1.25); -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi); }
+.card { background: linear-gradient(180deg, #241B13, #140E0A); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: var(--shadow); }
+.paper { background: var(--ivory); color: var(--ink); border-radius: 6px; box-shadow: var(--shadow); }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--hair); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.label { font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.ember { color: var(--ember); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 18px var(--ember); display: inline-block; }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+.serif i, .serif em { font-style: italic; }
+
+/* ---------------------------------------------------------------- reel chrome (HUD) */
+#HUD { pointer-events: none; }
+#hudBar { position: absolute; left: 72px; right: 72px; top: 132px; height: 3px; display: flex; gap: 6px; }
+#hudBar i { flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 237, 227, .16); overflow: hidden; position: relative; }
+#hudBar i b { position: absolute; inset: 0; background: var(--ivory); transform-origin: 0 50%; }
+#hudTop { position: absolute; left: 72px; right: 72px; top: 160px; display: flex; justify-content: space-between; align-items: center; }
+#hudBrand { font-family: var(--mono); font-weight: 700; font-size: 22px; letter-spacing: .28em; color: var(--ivory); display: flex; align-items: center; gap: 14px; }
+#hudCount { font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: .2em; color: var(--muted); }
+#hudCount b { color: var(--ivory); font-weight: 700; }
+#hudName { position: absolute; left: 66px; top: 196px; height: 120px; width: 950px; overflow: hidden; }
+#hudName .nm { position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: 96px; line-height: 116px; white-space: nowrap; color: var(--ivory); letter-spacing: -.015em; }
+#hudName .nm i { font-style: italic; color: var(--ivory); }
+#hudCat { position: absolute; left: 72px; top: 316px; font-family: var(--mono); font-size: 22px; letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }
+
+/* watermark (every frame, above everything, clear of the IG caption zone) */
+#wm { position: absolute; right: 132px; top: 1536px; font-family: var(--mono); font-weight: 500; font-size: 21px; letter-spacing: .12em;
+  color: rgba(246, 238, 223, .62); text-shadow: 0 1px 8px rgba(20, 10, 3, .55); z-index: 99; pointer-events: none; }
+/* lounge: soft warm scrim behind the HUD so it reads over the busy gallery wall */
+#HUD::before { content: ""; position: absolute; left: 0; top: 0; width: 1080px; height: 430px;
+  background: linear-gradient(180deg, rgba(18, 11, 6, .55) 0%, rgba(18, 11, 6, .32) 55%, rgba(18, 11, 6, 0) 100%); }

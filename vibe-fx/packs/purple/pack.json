@@ -1,0 +1,19 @@
+{
+ "id": "purple",
+ "name": "Violet Hour",
+ "mood": "aubergine glass, pearl type, saffron hit",
+ "accent": "FFB547",
+ "prefix": "pu_",
+ "count": 100,
+ "light": false,
+ "backdrop": {
+  "hex": "36326E",
+  "lab": [
+   24.3,
+   19.0,
+   -33.0
+  ],
+  "desc": "deep violet / indigo backdrop, neon-night rooms"
+ },
+ "best_for": "Tech, music, night-time energy"
+}

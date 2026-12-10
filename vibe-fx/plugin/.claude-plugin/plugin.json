@@ -1,0 +1,8 @@
+{
+  "name": "vibe-fx",
+  "displayName": "VIBE FX",
+  "version": "1.0.0",
+  "description": "722 premium, code-built video effects for your own reels. Drop a raw video, name the effects (or let Claude pick), get a finished 9:16 reel: effects colour-matched to your footage, designed sound cues, captions, cuts, cover and post caption. 7 colour packs: Noir Concrete, Daylight Studio, Darkroom Studio, Lamplit Lounge, Blush Editorial, Violet Hour, Rouge Noir.",
+  "author": {"name": "VIBE FX"},
+  "license": "Proprietary"
+}

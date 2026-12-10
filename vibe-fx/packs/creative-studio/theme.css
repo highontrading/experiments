@@ -1,0 +1,102 @@
+/* VIBE FX: "dark luxury" design system. Every effect uses these tokens so the library reads as one product. */
+@font-face { font-family: "Serif"; src: url(/assets/fonts/InstrumentSerif-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Serif"; src: url(/assets/fonts/InstrumentSerif-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Fraunces"; src: url(/assets/fonts/Fraunces.woff2); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url(/assets/fonts/Fraunces-Italic.woff2); font-weight: 400; font-style: italic; }
+@font-face { font-family: "DMSerif"; src: url(/assets/fonts/DMSerifDisplay-Regular.ttf); font-style: normal; }
+@font-face { font-family: "DMSerif"; src: url(/assets/fonts/DMSerifDisplay-Italic.ttf); font-style: italic; }
+@font-face { font-family: "Mono"; src: url(/assets/fonts/IBMPlexMono-Medium.ttf); font-weight: 500; }
+@font-face { font-family: "Mono"; src: url(/assets/fonts/IBMPlexMono-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "SpaceMono"; src: url(/assets/fonts/SpaceMono-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "SpaceMono"; src: url(/assets/fonts/SpaceMono-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Hand"; src: url(/assets/fonts/Caveat-600.ttf); }
+@font-face { font-family: "Condensed"; src: url(/assets/fonts/Anton-Regular.ttf); }
+
+:root {
+  /* VIBE FX · CREATIVE STUDIO ("Darkroom"): warm 35mm film, designed for the sunlit artist's studio
+     (cream plaster walls, walnut upright piano, books, children's drawings, Persian rug, khaki + ivory wardrobe).
+     Espresso inks, cream paper light, khaki/sepia mids and ONE accent: film-leader vermilion. */
+  --ink: #17110C;          /* espresso black (never pure black) */
+  --coal: #241A12;         /* raised surfaces (walnut) */
+  --graphite: #33261B;     /* secondary surface */
+  --ivory: #F4EBDD;        /* cream paper: primary text / light */
+  --cream: #F4EBDD;
+  --bone: #E2D3BB;         /* secondary light (aged paper) */
+  --tan: #C8A77A;          /* khaki, matches his trousers: secondary data, hairline tints */
+  --lilac: #C8A77A;        /* alias of --tan (kept so shared code works) */
+  --sepia: #8C6A48;        /* mid sepia / walnut highlight */
+  --violet: #8C6A48;       /* alias of --sepia */
+  --teal: #2F5B5E;         /* rare cool counterpoint (the dark poster on the wall); max one small use */
+  --muted: rgba(244, 235, 221, .62);
+  --faint: rgba(244, 235, 221, .32);
+  --hair: rgba(244, 235, 221, .22);   /* hairline borders */
+  --ember: #E4572E;        /* THE accent: film-leader VERMILION. One hit per effect. */
+  --vermilion: #E4572E;
+  --saffron: #E4572E;      /* alias (shared classes) */
+  --ember-soft: rgba(228, 87, 46, .20);
+  --gold: #E3C08A;         /* brass (piano pedals, lamp): rare luxe */
+  --champagne: linear-gradient(135deg, #FFF0D2 0%, #E3C08A 38%, #A97B42 70%, #F3D9A6 100%);
+  /* type */
+  --serif: "Serif", "Fraunces", Georgia, serif;
+  --sans: "Inter Display", "Inter", system-ui, sans-serif;
+  --mono: "Mono", "SpaceMono", monospace;
+  /* surfaces */
+  --glass: rgba(30, 20, 12, .50);
+  --glass-hi: rgba(255, 240, 220, .10);
+  --shadow: 0 30px 80px rgba(24, 12, 4, .55), 0 8px 24px rgba(24, 12, 4, .35);
+  --shadow-sm: 0 12px 30px rgba(24, 12, 4, .45);
+  --r: 28px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: var(--sans); color: var(--ivory); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+#frame { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+.saffron { color: var(--saffron); }
+.lilac { color: var(--lilac); }
+#world { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 0 0; will-change: transform; }
+#world > *, #frame > .L { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#bgL img, #vid img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.person { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background-size: 100% 100%; background-repeat: no-repeat; }
+.fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: none; }
+.abs { position: absolute; }
+canvas { position: absolute; left: 0; top: 0; }
+
+/* grade: vignette + grain (grain drawn on #grain each frame) */
+#grade { pointer-events: none; background: radial-gradient(120% 85% at 50% 46%, transparent 52%, rgba(28, 14, 4, .52) 100%), linear-gradient(180deg, rgba(255, 196, 140, .05), rgba(60, 30, 10, .06)); }
+#wm { position: absolute; left: 72px; top: 1540px; font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: .14em; color: rgba(244, 235, 221, .62); text-shadow: 0 1px 8px rgba(24, 12, 4, .55); pointer-events: none; }
+#grain { mix-blend-mode: overlay; opacity: .27; }
+
+/* ---------------------------------------------------------------- reusable surfaces */
+.glass { background: var(--glass); border: 1px solid var(--hair); border-radius: var(--r);
+  backdrop-filter: blur(22px) saturate(1.25); -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi); }
+.card { background: linear-gradient(180deg, #2A1E15, #1A120C); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: var(--shadow); }
+.paper { background: var(--ivory); color: var(--ink); border-radius: 6px; box-shadow: var(--shadow); }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--hair); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.label { font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.ember { color: var(--ember); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 18px var(--ember); display: inline-block; }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+.serif i, .serif em { font-style: italic; }
+
+/* ---------------------------------------------------------------- reel chrome (HUD) */
+#HUD { pointer-events: none; }
+#hudBar { position: absolute; left: 72px; right: 72px; top: 132px; height: 3px; display: flex; gap: 6px; }
+#hudBar i { flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 237, 227, .16); overflow: hidden; position: relative; }
+#hudBar i b { position: absolute; inset: 0; background: var(--ivory); transform-origin: 0 50%; }
+#hudTop { position: absolute; left: 72px; right: 72px; top: 160px; display: flex; justify-content: space-between; align-items: center; }
+#hudBrand { font-family: var(--mono); font-weight: 700; font-size: 22px; letter-spacing: .28em; color: var(--ivory); display: flex; align-items: center; gap: 14px; }
+#hudCount { font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: .2em; color: var(--muted); }
+#hudCount b { color: var(--ivory); font-weight: 700; }
+#hudName { position: absolute; left: 66px; top: 196px; height: 120px; width: 950px; overflow: hidden; }
+#hudName .nm { position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: 96px; line-height: 116px; white-space: nowrap; color: var(--ivory); letter-spacing: -.015em; }
+#hudName .nm i { font-style: italic; color: var(--ivory); }
+#hudCat { position: absolute; left: 72px; top: 316px; font-family: var(--mono); font-size: 22px; letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }
+
+/* creative studio: the wall behind the HUD is bright and busy, so the HUD sits on a soft espresso scrim */
+#HUD::before { content: ""; position: absolute; left: 0; top: 0; width: 1080px; height: 480px;
+  background: linear-gradient(180deg, rgba(23, 15, 9, .74) 0%, rgba(23, 15, 9, .55) 42%, rgba(23, 15, 9, .22) 74%, rgba(23, 15, 9, 0) 100%); }
+#hudName .nm, #hudBrand, #hudCount { text-shadow: 0 2px 18px rgba(23, 15, 9, .45); }

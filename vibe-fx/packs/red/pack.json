@@ -1,0 +1,19 @@
+{
+ "id": "red",
+ "name": "Rouge Noir",
+ "mood": "lacquer red with ivory and champagne",
+ "accent": "E6CF9F",
+ "prefix": "rd_",
+ "count": 100,
+ "light": false,
+ "backdrop": {
+  "hex": "64131C",
+  "lab": [
+   21.2,
+   35.0,
+   16.0
+  ],
+  "desc": "deep red / crimson backdrop"
+ },
+ "best_for": "Luxury fashion, perfume, drama"
+}

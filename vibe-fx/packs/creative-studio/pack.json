@@ -1,0 +1,19 @@
+{
+ "id": "creative-studio",
+ "name": "Darkroom Studio",
+ "mood": "espresso, cream paper, film-leader vermilion",
+ "accent": "E4572E",
+ "prefix": "cs_",
+ "count": 100,
+ "light": false,
+ "backdrop": {
+  "hex": "776855",
+  "lab": [
+   45.1,
+   1.0,
+   9.0
+  ],
+  "desc": "warm mid-tone studio, wood, plants, window light"
+ },
+ "best_for": "Makers, coffee, art, craft, analogue film"
+}

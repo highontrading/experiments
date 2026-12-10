@@ -1,0 +1,19 @@
+{
+ "id": "pink",
+ "name": "Blush Editorial",
+ "mood": "cream paper, bordeaux ink, ember on blush",
+ "accent": "FF5A1F",
+ "prefix": "pk_",
+ "count": 100,
+ "light": true,
+ "backdrop": {
+  "hex": "DC989E",
+  "lab": [
+   69.4,
+   26.0,
+   7.0
+  ],
+  "desc": "light blush pink backdrop"
+ },
+ "best_for": "Beauty, lifestyle, soft editorial"
+}

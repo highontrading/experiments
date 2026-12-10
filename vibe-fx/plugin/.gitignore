@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+dist/
+skills/edit/scripts/vibe_fx/license.json
+skills/edit/scripts/vibe_fx/web/

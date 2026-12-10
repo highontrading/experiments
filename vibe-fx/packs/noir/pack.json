@@ -1,0 +1,19 @@
+{
+ "id": "noir",
+ "name": "Noir Concrete",
+ "mood": "dark luxury: ink, ivory glass, one ember hit",
+ "accent": "FF5A1F",
+ "prefix": "",
+ "count": 122,
+ "light": false,
+ "backdrop": {
+  "hex": "1B2829",
+  "lab": [
+   14.9,
+   -4.0,
+   -3.0
+  ],
+  "desc": "dark charcoal / concrete room, low light"
+ },
+ "best_for": "Fashion film, Apple-style product video"
+}

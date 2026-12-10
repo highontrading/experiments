@@ -1,0 +1,7980 @@
+{
+ "arrows-circles": {
+  "status": "beta",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.17,
+   "in2": 1.62,
+   "in3": 1.94,
+   "after": 1.04
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "background-swap": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 80.64,
+   "in2": 90.15,
+   "in3": 22.91,
+   "after": 1.04
+  }
+ },
+ "banknote": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 71.76,
+   "in2": 75.99,
+   "in3": 77.01,
+   "after": 1.03
+  }
+ },
+ "bar-chart": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.08,
+   "in2": 16.75,
+   "in3": 16.12,
+   "after": 1.03
+  }
+ },
+ "blade-slice": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.95,
+   "in2": 50.6,
+   "in3": 48.07,
+   "after": 1.02
+  }
+ },
+ "blow-away": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 5.79,
+   "in2": 23.49,
+   "in3": 36.52,
+   "after": 1.02
+  }
+ },
+ "browser-window": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 92.05,
+   "in2": 93.46,
+   "in3": 68.63,
+   "after": 1.03
+  }
+ },
+ "burst": {
+  "status": "beta",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.98,
+   "in2": 1.24,
+   "in3": 1.08,
+   "after": 1.04
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "calendar": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.78,
+   "in2": 18.43,
+   "in3": 17.45,
+   "after": 1.03
+  }
+ },
+ "camera-shake": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 25.89,
+   "in2": 20.75,
+   "in3": 18.52,
+   "after": 1.02
+  }
+ },
+ "card-flip": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 115.11,
+   "in2": 145.38,
+   "in3": 147.04,
+   "after": 1.04
+  }
+ },
+ "cascade-type": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.01,
+   "in2": 3.7,
+   "in3": 3.7,
+   "after": 1.03
+  }
+ },
+ "checklist": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.39,
+   "in2": 16.24,
+   "in3": 15.44,
+   "after": 1.03
+  }
+ },
+ "chip-roll": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.63,
+   "in2": 4.95,
+   "in3": 5.76,
+   "after": 1.03
+  }
+ },
+ "clone-row": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.28,
+   "in2": 20.2,
+   "in3": 20.47,
+   "after": 1.03
+  }
+ },
+ "clone-trail": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.98,
+   "in2": 34.49,
+   "in3": 35.13,
+   "after": 1.03
+  }
+ },
+ "color-pop": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 18.61,
+   "in2": 25.52,
+   "in3": 37.21,
+   "after": 1.04
+  }
+ },
+ "comment-drop": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.17,
+   "in2": 6.06,
+   "in3": 11.46,
+   "after": 1.03
+  }
+ },
+ "comment-reply": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.18,
+   "in2": 13.0,
+   "in3": 12.29,
+   "after": 1.03
+  }
+ },
+ "confetti": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.78,
+   "in2": 2.1,
+   "in3": 1.95,
+   "after": 1.03
+  }
+ },
+ "cs_anamorphic-squeeze": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 87.77,
+   "in2": 70.13,
+   "in3": 114.81,
+   "after": 1.04
+  }
+ },
+ "cs_bean-drop": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 2.41,
+   "in2": 2.94,
+   "in3": 1.96,
+   "after": 1.03
+  }
+ },
+ "cs_book-page": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 32.95,
+   "in2": 63.65,
+   "in3": 61.05,
+   "after": 1.02
+  }
+ },
+ "cs_bookends": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 132.73,
+   "in2": 133.59,
+   "in3": 51.88,
+   "after": 1.02
+  }
+ },
+ "cs_bookmark": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.8,
+   "in2": 4.21,
+   "in3": 4.3,
+   "after": 1.03
+  }
+ },
+ "cs_brass-nameplate": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 24.04,
+   "in2": 39.91,
+   "in3": 41.38,
+   "after": 1.03
+  }
+ },
+ "cs_breeze": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.09,
+   "in2": 11.8,
+   "in3": 11.63,
+   "after": 1.03
+  }
+ },
+ "cs_brew-ratio": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.92,
+   "in2": 14.35,
+   "in3": 13.62,
+   "after": 1.03
+  }
+ },
+ "cs_caffeine-meter": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.92,
+   "in2": 3.33,
+   "in3": 4.05,
+   "after": 1.04
+  }
+ },
+ "cs_calligraphy": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 15.75,
+   "in2": 15.3,
+   "in3": 15.82,
+   "after": 1.03
+  }
+ },
+ "cs_canvas-stretch": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 67.82,
+   "in2": 97.32,
+   "in3": 99.81,
+   "after": 1.03
+  }
+ },
+ "cs_card-catalog": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.49,
+   "in2": 6.36,
+   "in3": 6.84,
+   "after": 1.04
+  }
+ },
+ "cs_chalk-menu": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.31,
+   "in2": 9.45,
+   "in3": 9.12,
+   "after": 1.03
+  }
+ },
+ "cs_chameleon": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 8.9,
+   "in2": 17.89,
+   "in3": 14.73,
+   "after": 1.03
+  }
+ },
+ "cs_charcoal": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 20.87,
+   "in2": 23.59,
+   "in3": 22.6,
+   "after": 1.03
+  }
+ },
+ "cs_chord-card": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 15.01,
+   "in2": 15.08,
+   "in3": 14.21,
+   "after": 1.03
+  }
+ },
+ "cs_coffee-ring": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 56.67,
+   "in2": 69.87,
+   "in3": 68.34,
+   "after": 1.04
+  }
+ },
+ "cs_colour-script": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.61,
+   "in2": 10.96,
+   "in3": 11.02,
+   "after": 1.03
+  }
+ },
+ "cs_composing-stick": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 6.79,
+   "in2": 5.45,
+   "in3": 4.66,
+   "after": 1.03
+  }
+ },
+ "cs_crayon-doodles": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.52,
+   "in2": 2.11,
+   "in3": 2.12,
+   "after": 1.02
+  }
+ },
+ "cs_crayon-redraw": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 48.38,
+   "in2": 50.43,
+   "in3": 51.55,
+   "after": 1.04
+  }
+ },
+ "cs_cross-process": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 29.9,
+   "in2": 35.3,
+   "in3": 35.35,
+   "after": 1.03
+  }
+ },
+ "cs_doodle-frame": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 2.69,
+   "in2": 4.52,
+   "in3": 4.54,
+   "after": 1.03
+  }
+ },
+ "cs_double-take": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.03,
+   "in2": 45.28,
+   "in3": 55.04,
+   "after": 1.02
+  }
+ },
+ "cs_drawing-alive": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 43.29,
+   "in2": 45.03,
+   "in3": 43.71,
+   "after": 1.02
+  }
+ },
+ "cs_drying-line": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 89.03,
+   "in2": 99.7,
+   "in3": 101.23,
+   "after": 1.02
+  }
+ },
+ "cs_exposure-hunt": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 75.01,
+   "in2": 84.67,
+   "in3": 9.6,
+   "after": 1.04
+  }
+ },
+ "cs_extraction-curve": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 11.02,
+   "in2": 11.03,
+   "in3": 11.58,
+   "after": 1.03
+  }
+ },
+ "cs_falling-sheets": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.48,
+   "in2": 3.61,
+   "in3": 8.55,
+   "after": 1.03
+  }
+ },
+ "cs_film-lab": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.99,
+   "in2": 3.43,
+   "in3": 10.0,
+   "after": 1.03
+  }
+ },
+ "cs_film-leader": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 2.51,
+   "in2": 5.21,
+   "in3": 5.31,
+   "after": 1.03
+  }
+ },
+ "cs_flying-books": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.35,
+   "in2": 5.69,
+   "in3": 5.19,
+   "after": 1.03
+  }
+ },
+ "cs_foreground-pass": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.69,
+   "in2": 83.04,
+   "in3": 22.41,
+   "after": 1.02
+  }
+ },
+ "cs_fridge-magnets": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.65,
+   "in2": 2.11,
+   "in3": 2.14,
+   "after": 1.04
+  }
+ },
+ "cs_gate-jump": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 27.44,
+   "in2": 55.98,
+   "in3": 43.04,
+   "after": 1.04
+  }
+ },
+ "cs_gesture-sketch": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 6.55,
+   "in2": 7.56,
+   "in3": 8.15,
+   "after": 1.03
+  }
+ },
+ "cs_glissando-wipe": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 49.74,
+   "in2": 77.69,
+   "in3": 47.65,
+   "after": 1.02
+  }
+ },
+ "cs_gold-leaf": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 11.42,
+   "in2": 11.37,
+   "in3": 11.36,
+   "after": 1.03
+  }
+ },
+ "cs_graph-paper": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.77,
+   "in2": 4.6,
+   "in3": 4.98,
+   "after": 1.04
+  }
+ },
+ "cs_index-card": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.28,
+   "in2": 2.29,
+   "in3": 2.46,
+   "after": 1.03
+  }
+ },
+ "cs_ink-spill": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.5,
+   "in2": 1.92,
+   "in3": 2.77,
+   "after": 1.04
+  }
+ },
+ "cs_ink-wells": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 42.99,
+   "in2": 51.21,
+   "in3": 51.87,
+   "after": 1.03
+  }
+ },
+ "cs_key-glow": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 44.84,
+   "in2": 58.03,
+   "in3": 57.13,
+   "after": 1.03
+  }
+ },
+ "cs_kintsugi": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 7.72,
+   "in2": 6.32,
+   "in3": 3.32,
+   "after": 1.03
+  }
+ },
+ "cs_latte-art": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 5.84,
+   "in2": 4.7,
+   "in3": 4.72,
+   "after": 1.03
+  }
+ },
+ "cs_laugh-track": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.18,
+   "in2": 1.43,
+   "in3": 2.36,
+   "after": 1.03
+  }
+ },
+ "cs_laugh-waveform": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 8.4,
+   "in2": 8.38,
+   "in3": 9.34,
+   "after": 1.03
+  }
+ },
+ "cs_lens-wipe": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.9,
+   "in2": 43.28,
+   "in3": 1.66,
+   "after": 1.03
+  }
+ },
+ "cs_letter-board": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.83,
+   "in2": 11.87,
+   "in3": 11.14,
+   "after": 1.03
+  }
+ },
+ "cs_linocut": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 11.93,
+   "in2": 56.32,
+   "in3": 56.41,
+   "after": 1.03
+  }
+ },
+ "cs_luggage-tag": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.21,
+   "in2": 4.92,
+   "in3": 5.22,
+   "after": 1.04
+  }
+ },
+ "cs_marble-roll": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 25.43,
+   "in2": 42.0,
+   "in3": 43.63,
+   "after": 1.03
+  }
+ },
+ "cs_metronome": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.21,
+   "in2": 3.54,
+   "in3": 3.57,
+   "after": 1.03
+  }
+ },
+ "cs_motion-study": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 30.77,
+   "in2": 36.15,
+   "in3": 38.69,
+   "after": 1.03
+  }
+ },
+ "cs_mug-label": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 45.64,
+   "in2": 43.18,
+   "in3": 45.83,
+   "after": 1.03
+  }
+ },
+ "cs_music-box": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 30.91,
+   "in2": 37.63,
+   "in3": 38.83,
+   "after": 1.03
+  }
+ },
+ "cs_note-trail": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.19,
+   "in2": 1.9,
+   "in3": 2.2,
+   "after": 1.03
+  }
+ },
+ "cs_page-riffle": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.49,
+   "in2": 3.63,
+   "in3": 2.35,
+   "after": 1.03
+  }
+ },
+ "cs_paint-by-numbers": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 59.49,
+   "in2": 50.19,
+   "in3": 51.44,
+   "after": 1.04
+  }
+ },
+ "cs_paint-tube-type": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.21,
+   "in2": 4.5,
+   "in3": 4.64,
+   "after": 1.03
+  }
+ },
+ "cs_paper-collage": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 25.82,
+   "in2": 21.38,
+   "in3": 1.01,
+   "after": 1.04
+  }
+ },
+ "cs_paper-plane": {
+  "status": "beta",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.31,
+   "in2": 1.65,
+   "in3": 1.76,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "cs_photo-corners": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 40.09,
+   "in2": 52.66,
+   "in3": 51.59,
+   "after": 1.03
+  }
+ },
+ "cs_photocopy": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.8,
+   "in2": 50.18,
+   "in3": 50.08,
+   "after": 1.03
+  }
+ },
+ "cs_piano-hammers": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.27,
+   "in2": 3.07,
+   "in3": 3.5,
+   "after": 1.03
+  }
+ },
+ "cs_piano-lid": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 30.62,
+   "in2": 123.6,
+   "in3": 1.58,
+   "after": 1.03
+  }
+ },
+ "cs_piano-roll": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.96,
+   "in2": 3.96,
+   "in3": 4.05,
+   "after": 1.03
+  }
+ },
+ "cs_pinhole": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 91.81,
+   "in2": 100.76,
+   "in3": 101.97,
+   "after": 1.03
+  }
+ },
+ "cs_pointillism": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 8.81,
+   "in2": 13.9,
+   "in3": 12.42,
+   "after": 1.03
+  }
+ },
+ "cs_print-dialog": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.94,
+   "in2": 17.28,
+   "in3": 11.31,
+   "after": 1.03
+  }
+ },
+ "cs_projector-stall": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 63.23,
+   "in2": 69.58,
+   "in3": 12.78,
+   "after": 1.03
+  }
+ },
+ "cs_push-process": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.47,
+   "in2": 19.73,
+   "in3": 20.03,
+   "after": 1.03
+  }
+ },
+ "cs_recital-programme": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.4,
+   "in2": 4.52,
+   "in3": 5.09,
+   "after": 1.04
+  }
+ },
+ "cs_record-sleeve": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 24.94,
+   "in2": 79.63,
+   "in3": 78.94,
+   "after": 1.03
+  }
+ },
+ "cs_roast-label": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.22,
+   "in2": 7.33,
+   "in3": 7.47,
+   "after": 1.03
+  }
+ },
+ "cs_rug-bloom": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 51.27,
+   "in2": 63.21,
+   "in3": 65.21,
+   "after": 1.03
+  }
+ },
+ "cs_scan-document": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 47.89,
+   "in2": 67.01,
+   "in3": 80.39,
+   "after": 1.03
+  }
+ },
+ "cs_scratchboard": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 122.27,
+   "in2": 85.29,
+   "in3": 88.29,
+   "after": 1.03
+  }
+ },
+ "cs_scribble-out": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.51,
+   "in2": 17.52,
+   "in3": 10.47,
+   "after": 1.04
+  }
+ },
+ "cs_service-bell": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.96,
+   "in2": 2.3,
+   "in3": 2.25,
+   "after": 1.04
+  }
+ },
+ "cs_shelf-finder": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 46.47,
+   "in2": 45.62,
+   "in3": 73.94,
+   "after": 1.03
+  }
+ },
+ "cs_shelf-slide": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 56.84,
+   "in2": 94.31,
+   "in3": 53.42,
+   "after": 1.04
+  }
+ },
+ "cs_shelf-stats": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.79,
+   "in2": 3.28,
+   "in3": 3.19,
+   "after": 1.03
+  }
+ },
+ "cs_shutter-angle": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 4.99,
+   "in2": 6.51,
+   "in3": 5.03,
+   "after": 1.03
+  }
+ },
+ "cs_sketch-app": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.64,
+   "in2": 5.5,
+   "in3": 5.44,
+   "after": 1.04
+  }
+ },
+ "cs_smile-detect": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.55,
+   "in2": 6.93,
+   "in3": 9.8,
+   "after": 1.03
+  }
+ },
+ "cs_snooze": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 7.21,
+   "in2": 7.8,
+   "in3": 8.68,
+   "after": 1.03
+  }
+ },
+ "cs_spirit-level": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 30.52,
+   "in2": 16.5,
+   "in3": 5.96,
+   "after": 1.04
+  }
+ },
+ "cs_studio-cat": {
+  "status": "beta",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.45,
+   "in2": 1.77,
+   "in3": 1.79,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "cs_sun-patch": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 33.83,
+   "in2": 33.84,
+   "in3": 31.52,
+   "after": 1.03
+  }
+ },
+ "cs_tape-measure": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 6.67,
+   "in2": 7.36,
+   "in3": 7.36,
+   "after": 1.03
+  }
+ },
+ "cs_tintype": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 37.84,
+   "in2": 48.11,
+   "in3": 50.04,
+   "after": 1.04
+  }
+ },
+ "cs_tip-jar": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 11.32,
+   "in2": 11.37,
+   "in3": 11.77,
+   "after": 1.03
+  }
+ },
+ "cs_tlr-viewfinder": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 110.37,
+   "in2": 110.26,
+   "in3": 104.67,
+   "after": 1.02
+  }
+ },
+ "cs_tracing-paper": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 46.87,
+   "in2": 46.69,
+   "in3": 47.43,
+   "after": 1.03
+  }
+ },
+ "cs_type-specimen": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 6.68,
+   "in2": 7.39,
+   "in3": 7.93,
+   "after": 1.03
+  }
+ },
+ "cs_unboxing-title": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.66,
+   "in2": 5.93,
+   "in3": 8.94,
+   "after": 1.03
+  }
+ },
+ "cs_word-cloud": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.51,
+   "in2": 10.74,
+   "in3": 10.38,
+   "after": 1.03
+  }
+ },
+ "cs_woven-type": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 49.54,
+   "in2": 51.79,
+   "in3": 52.56,
+   "after": 1.02
+  }
+ },
+ "cs_zoetrope": {
+  "status": "ready",
+  "pack": "creative-studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.07,
+   "in2": 5.04,
+   "in3": 5.22,
+   "after": 1.02
+  }
+ },
+ "day-dial": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.52,
+   "in2": 13.21,
+   "in3": 16.9,
+   "after": 1.03
+  }
+ },
+ "dm-chat": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.07,
+   "in2": 13.21,
+   "in3": 16.15,
+   "after": 1.03
+  }
+ },
+ "dolly-zoom": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.23,
+   "in2": 16.07,
+   "in3": 23.5,
+   "after": 1.03
+  }
+ },
+ "emoji-rain": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.88,
+   "in2": 3.48,
+   "in3": 3.3,
+   "after": 1.03
+  }
+ },
+ "extruded-3d": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.74,
+   "in2": 8.97,
+   "in3": 8.97,
+   "after": 1.03
+  }
+ },
+ "file-drop": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.22,
+   "in2": 6.24,
+   "in3": 5.55,
+   "after": 1.03
+  }
+ },
+ "film-burn": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 29.5,
+   "in2": 57.68,
+   "in3": 32.75,
+   "after": 1.04
+  }
+ },
+ "film-strip": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 70.83,
+   "in2": 93.63,
+   "in3": 91.42,
+   "after": 1.04
+  }
+ },
+ "follower-counter": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.78,
+   "in2": 18.69,
+   "in3": 19.0,
+   "after": 1.03
+  }
+ },
+ "frame-break": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 54.48,
+   "in2": 102.22,
+   "in3": 100.94,
+   "after": 1.02
+  }
+ },
+ "freeze-frame": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 20.23,
+   "in2": 62.72,
+   "in3": 64.54,
+   "after": 1.03
+  }
+ },
+ "giant-scale": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 28.02,
+   "in2": 43.31,
+   "in3": 45.17,
+   "after": 1.03
+  }
+ },
+ "glass-text": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.56,
+   "in2": 4.08,
+   "in3": 3.92,
+   "after": 1.03
+  }
+ },
+ "glitch": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 13.88,
+   "in2": 7.36,
+   "in3": 7.11,
+   "after": 1.02
+  }
+ },
+ "glow-outline": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 61.01,
+   "in2": 60.88,
+   "in3": 61.49,
+   "after": 1.03
+  }
+ },
+ "grease-pencil": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.24,
+   "in2": 1.78,
+   "in3": 2.37,
+   "after": 1.03
+  }
+ },
+ "head-stack": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.58,
+   "in2": 4.54,
+   "in3": 4.8,
+   "after": 1.03
+  }
+ },
+ "hologram": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 28.44,
+   "in2": 56.25,
+   "in3": 59.91,
+   "after": 1.04
+  }
+ },
+ "icon-strike": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.29,
+   "in2": 11.88,
+   "in3": 12.13,
+   "after": 1.03
+  }
+ },
+ "impact-frame": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 79.92,
+   "in2": 78.08,
+   "in3": 74.94,
+   "after": 1.02
+  }
+ },
+ "incoming-call": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 43.34,
+   "in2": 50.42,
+   "in3": 51.07,
+   "after": 1.03
+  }
+ },
+ "interior-tile": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 53.93,
+   "in2": 85.24,
+   "in3": 92.75,
+   "after": 1.02
+  }
+ },
+ "karaoke-captions": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.72,
+   "in2": 3.97,
+   "in3": 4.31,
+   "after": 1.03
+  }
+ },
+ "kinetic-type": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.46,
+   "in2": 11.03,
+   "in3": 13.6,
+   "after": 1.03
+  }
+ },
+ "knockout-captions": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.16,
+   "in2": 8.03,
+   "in3": 10.2,
+   "after": 1.03
+  }
+ },
+ "kpi-tile": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.49,
+   "in2": 13.43,
+   "in3": 12.83,
+   "after": 1.03
+  }
+ },
+ "layer-explode": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 102.58,
+   "in2": 132.74,
+   "in3": 132.11,
+   "after": 1.03
+  }
+ },
+ "letter-dive": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 142.13,
+   "in2": 141.5,
+   "in3": 12.08,
+   "after": 1.03
+  }
+ },
+ "letterbox-reveal": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.29,
+   "in2": 129.79,
+   "in3": 110.7,
+   "after": 1.02
+  }
+ },
+ "light-leak": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 15.01,
+   "in2": 32.7,
+   "in3": 19.88,
+   "after": 1.03
+  }
+ },
+ "light-rays": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 50.82,
+   "in2": 53.62,
+   "in3": 53.41,
+   "after": 1.03
+  }
+ },
+ "like-burst": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.89,
+   "in2": 2.42,
+   "in3": 2.54,
+   "after": 1.03
+  }
+ },
+ "line-chart": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 18.36,
+   "in2": 18.99,
+   "in3": 18.92,
+   "after": 1.03
+  }
+ },
+ "live-cursor": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.39,
+   "in2": 2.4,
+   "in3": 26.12,
+   "after": 1.02
+  }
+ },
+ "loading-bar": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.21,
+   "in2": 12.24,
+   "in3": 11.5,
+   "after": 1.03
+  }
+ },
+ "ls_ampersand": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.22,
+   "in2": 2.57,
+   "in3": 3.43,
+   "after": 1.03
+  }
+ },
+ "ls_app-switcher": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 66.86,
+   "in2": 76.03,
+   "in3": 82.47,
+   "after": 1.02
+  }
+ },
+ "ls_applause-sign": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.66,
+   "in2": 5.78,
+   "in3": 5.43,
+   "after": 1.03
+  }
+ },
+ "ls_arc-diagram": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 20.54,
+   "in2": 23.23,
+   "in3": 23.51,
+   "after": 1.03
+  }
+ },
+ "ls_audio-guide": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.69,
+   "in2": 7.15,
+   "in3": 6.95,
+   "after": 1.03
+  }
+ },
+ "ls_bead-curtain": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 21.76,
+   "in2": 25.61,
+   "in3": 1.06,
+   "after": 1.02
+  }
+ },
+ "ls_bevel-mat": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 26.28,
+   "in2": 30.42,
+   "in3": 29.92,
+   "after": 1.03
+  }
+ },
+ "ls_book-spines": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.11,
+   "in2": 1.62,
+   "in3": 1.84,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_calculator": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.72,
+   "in2": 8.71,
+   "in3": 11.1,
+   "after": 1.03
+  }
+ },
+ "ls_candle-timer": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.17,
+   "in2": 2.6,
+   "in3": 2.51,
+   "after": 1.03
+  }
+ },
+ "ls_candlelight": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 53.52,
+   "in2": 77.65,
+   "in3": 77.2,
+   "after": 1.03
+  }
+ },
+ "ls_chess-move": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.65,
+   "in2": 6.32,
+   "in3": 6.85,
+   "after": 1.03
+  }
+ },
+ "ls_chord-diagram": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.68,
+   "in2": 13.69,
+   "in3": 13.53,
+   "after": 1.03
+  }
+ },
+ "ls_cocktail-menu": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.68,
+   "in2": 9.88,
+   "in3": 8.96,
+   "after": 1.03
+  }
+ },
+ "ls_context-menu": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 7.96,
+   "in2": 78.14,
+   "in3": 78.27,
+   "after": 1.04
+  }
+ },
+ "ls_cookie-banner": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.79,
+   "in2": 18.57,
+   "in3": 17.56,
+   "after": 1.03
+  }
+ },
+ "ls_crooked-frames": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.54,
+   "in2": 11.72,
+   "in3": 11.04,
+   "after": 1.03
+  }
+ },
+ "ls_cushion-bounce": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 27.36,
+   "in2": 16.15,
+   "in3": 1.65,
+   "after": 1.04
+  }
+ },
+ "ls_cushion-stitch": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.27,
+   "in2": 1.25,
+   "in3": 1.26,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_darkroom": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 109.35,
+   "in2": 109.42,
+   "in3": 106.52,
+   "after": 1.03
+  }
+ },
+ "ls_dominoes": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.26,
+   "in2": 1.2,
+   "in3": 1.18,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_doorbell": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 15.91,
+   "in2": 15.56,
+   "in3": 14.67,
+   "after": 1.03
+  }
+ },
+ "ls_drawer-reveal": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.11,
+   "in2": 1.65,
+   "in3": 1.53,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_drop-request": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.67,
+   "in2": 13.69,
+   "in3": 12.42,
+   "after": 1.03
+  }
+ },
+ "ls_ex-libris": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.97,
+   "in2": 4.09,
+   "in3": 3.29,
+   "after": 1.03
+  }
+ },
+ "ls_floor-plan": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.1,
+   "in2": 18.66,
+   "in3": 17.59,
+   "after": 1.03
+  }
+ },
+ "ls_focus-mode": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.26,
+   "in2": 65.51,
+   "in3": 65.38,
+   "after": 1.03
+  }
+ },
+ "ls_fortune-cookie": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.96,
+   "in2": 7.25,
+   "in3": 8.04,
+   "after": 1.03
+  }
+ },
+ "ls_frame-bars": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.02,
+   "in2": 5.16,
+   "in3": 4.96,
+   "after": 1.03
+  }
+ },
+ "ls_frame-hop": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 33.65,
+   "in2": 31.47,
+   "in3": 32.56,
+   "after": 1.04
+  }
+ },
+ "ls_gallery-split": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 20.67,
+   "in2": 22.17,
+   "in3": 22.89,
+   "after": 1.03
+  }
+ },
+ "ls_golden-ratio": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.1,
+   "in2": 1.71,
+   "in3": 2.4,
+   "after": 1.03
+  }
+ },
+ "ls_hardcover": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 61.14,
+   "in2": 112.09,
+   "in3": 61.7,
+   "after": 1.02
+  }
+ },
+ "ls_hex-map": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.34,
+   "in2": 14.3,
+   "in3": 13.73,
+   "after": 1.03
+  }
+ },
+ "ls_ice-cube": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.82,
+   "in2": 3.42,
+   "in3": 3.39,
+   "after": 1.03
+  }
+ },
+ "ls_lamp-beam": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 21.2,
+   "in2": 23.69,
+   "in3": 23.38,
+   "after": 1.03
+  }
+ },
+ "ls_lamp-bloom": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 28.98,
+   "in2": 30.51,
+   "in3": 29.46,
+   "after": 1.03
+  }
+ },
+ "ls_library-card": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.15,
+   "in2": 6.68,
+   "in3": 6.61,
+   "after": 1.03
+  }
+ },
+ "ls_light-painting": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 57.0,
+   "in2": 56.99,
+   "in3": 56.53,
+   "after": 1.03
+  }
+ },
+ "ls_live-photo": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 80.01,
+   "in2": 79.8,
+   "in3": 83.54,
+   "after": 1.02
+  }
+ },
+ "ls_living-frames": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.14,
+   "in2": 1.7,
+   "in3": 1.8,
+   "after": 1.04
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_look-up": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.09,
+   "in2": 17.8,
+   "in3": 16.37,
+   "after": 1.03
+  }
+ },
+ "ls_magic-eraser": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.74,
+   "in2": 11.72,
+   "in3": 25.75,
+   "after": 1.03
+  }
+ },
+ "ls_marimekko": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.99,
+   "in2": 14.85,
+   "in3": 16.0,
+   "after": 1.03
+  }
+ },
+ "ls_matchbook": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.49,
+   "in2": 8.17,
+   "in3": 9.03,
+   "after": 1.03
+  }
+ },
+ "ls_memories": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.77,
+   "in2": 7.85,
+   "in3": 8.22,
+   "after": 1.03
+  }
+ },
+ "ls_napkin-sketch": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.3,
+   "in2": 8.44,
+   "in3": 8.47,
+   "after": 1.03
+  }
+ },
+ "ls_network-graph": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.43,
+   "in2": 2.73,
+   "in3": 2.66,
+   "after": 1.03
+  }
+ },
+ "ls_oil-study": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 10.61,
+   "in2": 28.41,
+   "in3": 24.98,
+   "after": 1.04
+  }
+ },
+ "ls_palm-orb": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.62,
+   "in2": 1.67,
+   "in3": 1.78,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_paper-diorama": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 32.56,
+   "in2": 35.15,
+   "in3": 36.44,
+   "after": 1.03
+  }
+ },
+ "ls_parliament-chart": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.53,
+   "in2": 17.94,
+   "in3": 17.14,
+   "after": 1.03
+  }
+ },
+ "ls_password-strength": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 37.29,
+   "in2": 37.45,
+   "in3": 36.54,
+   "after": 1.02
+  }
+ },
+ "ls_pattern-repeat": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.97,
+   "in2": 14.91,
+   "in3": 15.17,
+   "after": 1.03
+  }
+ },
+ "ls_picture-lights": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.58,
+   "in2": 2.27,
+   "in3": 2.58,
+   "after": 1.03
+  }
+ },
+ "ls_pillow-toss": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.24,
+   "in2": 38.63,
+   "in3": 19.11,
+   "after": 1.02
+  }
+ },
+ "ls_pin-and-string": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.12,
+   "in2": 1.43,
+   "in3": 1.47,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_podcast-player": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.58,
+   "in2": 14.91,
+   "in3": 14.4,
+   "after": 1.03
+  }
+ },
+ "ls_pop-quiz": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.35,
+   "in2": 13.3,
+   "in3": 13.57,
+   "after": 1.03
+  }
+ },
+ "ls_pull-to-refresh": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 61.23,
+   "in2": 66.18,
+   "in3": 65.7,
+   "after": 1.03
+  }
+ },
+ "ls_pyrography": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 7.1,
+   "in2": 8.75,
+   "in3": 9.24,
+   "after": 1.03
+  }
+ },
+ "ls_radio-tuner": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.74,
+   "in2": 10.81,
+   "in3": 10.66,
+   "after": 1.03
+  }
+ },
+ "ls_recipe-card": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.83,
+   "in2": 12.93,
+   "in3": 12.9,
+   "after": 1.03
+  }
+ },
+ "ls_reserved-sign": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.61,
+   "in2": 2.54,
+   "in3": 2.56,
+   "after": 1.03
+  }
+ },
+ "ls_reupholster": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.36,
+   "in2": 19.67,
+   "in3": 13.64,
+   "after": 1.03
+  }
+ },
+ "ls_rotary-dial": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.36,
+   "in2": 7.53,
+   "in3": 7.28,
+   "after": 1.03
+  }
+ },
+ "ls_rsvp": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.38,
+   "in2": 16.36,
+   "in3": 16.52,
+   "after": 1.03
+  }
+ },
+ "ls_salon-grid": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 32.98,
+   "in2": 60.15,
+   "in3": 60.19,
+   "after": 1.02
+  }
+ },
+ "ls_salon-hang": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.65,
+   "in2": 13.01,
+   "in3": 6.91,
+   "after": 1.03
+  }
+ },
+ "ls_screen-time": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.87,
+   "in2": 14.83,
+   "in3": 14.59,
+   "after": 1.03
+  }
+ },
+ "ls_seat-shift": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 19.76,
+   "in2": 35.61,
+   "in3": 9.39,
+   "after": 1.04
+  }
+ },
+ "ls_shade-type": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 28.55,
+   "in2": 40.1,
+   "in3": 39.75,
+   "after": 1.03
+  }
+ },
+ "ls_shadow-puppet": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.96,
+   "in2": 2.46,
+   "in3": 1.96,
+   "after": 1.03
+  }
+ },
+ "ls_sheet-music": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.79,
+   "in2": 14.73,
+   "in3": 15.22,
+   "after": 1.03
+  }
+ },
+ "ls_shelf-letters": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.56,
+   "in2": 1.1,
+   "in3": 1.08,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_skip-intro": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.36,
+   "in2": 12.86,
+   "in3": 9.15,
+   "after": 1.02
+  }
+ },
+ "ls_smart-home": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.94,
+   "in2": 22.86,
+   "in3": 53.72,
+   "after": 1.03
+  }
+ },
+ "ls_sofa-sink": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 5.99,
+   "in2": 32.34,
+   "in3": 13.29,
+   "after": 1.03
+  }
+ },
+ "ls_software-update": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.36,
+   "in2": 14.67,
+   "in3": 104.67,
+   "after": 1.04
+  }
+ },
+ "ls_spinning-globe": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.2,
+   "in2": 1.19,
+   "in3": 3.01,
+   "after": 1.03
+  }
+ },
+ "ls_split-the-bill": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.63,
+   "in2": 12.11,
+   "in3": 11.49,
+   "after": 1.03
+  }
+ },
+ "ls_stack-chart": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.15,
+   "in2": 1.25,
+   "in3": 1.26,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_stained-glass": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 22.01,
+   "in2": 35.76,
+   "in3": 34.33,
+   "after": 1.03
+  }
+ },
+ "ls_steam-script": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.23,
+   "in2": 1.31,
+   "in3": 1.3,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_string-art": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 33.62,
+   "in2": 30.89,
+   "in3": 24.31,
+   "after": 1.03
+  }
+ },
+ "ls_sunburst": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.66,
+   "in2": 12.57,
+   "in3": 11.84,
+   "after": 1.03
+  }
+ },
+ "ls_synonyms": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 5.23,
+   "in2": 11.86,
+   "in3": 4.32,
+   "after": 1.03
+  }
+ },
+ "ls_telegram": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 18.33,
+   "in2": 17.78,
+   "in3": 18.65,
+   "after": 1.03
+  }
+ },
+ "ls_throw-blanket": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 66.02,
+   "in2": 62.02,
+   "in3": 1.01,
+   "after": 1.02
+  }
+ },
+ "ls_up-next": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.89,
+   "in2": 4.87,
+   "in3": 6.46,
+   "after": 1.02
+  }
+ },
+ "ls_velvet-rope": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.98,
+   "in2": 2.85,
+   "in3": 3.09,
+   "after": 1.03
+  }
+ },
+ "ls_velvet-script": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.11,
+   "in2": 1.25,
+   "in3": 1.21,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_velvet-wipe": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 4.14,
+   "in2": 59.9,
+   "in3": 16.5,
+   "after": 1.02
+  }
+ },
+ "ls_voice-ripples": {
+  "status": "beta",
+  "pack": "lounge",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.1,
+   "in2": 1.22,
+   "in3": 1.2,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "ls_wall-decal": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.24,
+   "in2": 2.37,
+   "in3": 1.33,
+   "after": 1.03
+  }
+ },
+ "ls_wallpaper": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 19.68,
+   "in2": 28.96,
+   "in3": 27.75,
+   "after": 1.03
+  }
+ },
+ "ls_waveform-print": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 42.73,
+   "in2": 43.36,
+   "in3": 46.97,
+   "after": 1.03
+  }
+ },
+ "ls_whos-watching": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 126.13,
+   "in2": 122.05,
+   "in3": 9.3,
+   "after": 1.02
+  }
+ },
+ "ls_wifi-card": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.99,
+   "in2": 42.39,
+   "in3": 43.53,
+   "after": 1.03
+  }
+ },
+ "ls_wine-label": {
+  "status": "ready",
+  "pack": "lounge",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.17,
+   "in2": 10.46,
+   "in3": 10.39,
+   "after": 1.03
+  }
+ },
+ "magazine-cover": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.95,
+   "in2": 12.22,
+   "in3": 13.47,
+   "after": 1.04
+  }
+ },
+ "map-pin": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 22.4,
+   "in2": 25.25,
+   "in3": 26.88,
+   "after": 1.03
+  }
+ },
+ "marker-highlight": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 18.72,
+   "in2": 18.27,
+   "in3": 18.85,
+   "after": 1.03
+  }
+ },
+ "mirror-twin": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 26.38,
+   "in2": 40.63,
+   "in3": 43.35,
+   "after": 1.03
+  }
+ },
+ "neon-sign": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.05,
+   "in2": 6.15,
+   "in3": 6.29,
+   "after": 1.03
+  }
+ },
+ "notification-stack": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.82,
+   "in2": 12.25,
+   "in3": 15.18,
+   "after": 1.03
+  }
+ },
+ "number-slam": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.24,
+   "in2": 8.6,
+   "in3": 8.64,
+   "after": 1.03
+  }
+ },
+ "orbit-cards": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.56,
+   "in2": 8.65,
+   "in3": 10.31,
+   "after": 1.03
+  }
+ },
+ "orbit-ring": {
+  "status": "beta",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.34,
+   "in2": 1.35,
+   "in3": 1.35,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "outline-fill": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 30.69,
+   "in2": 34.06,
+   "in3": 39.92,
+   "after": 1.03
+  }
+ },
+ "page-curl": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.99,
+   "in2": 54.26,
+   "in3": 42.86,
+   "after": 1.04
+  }
+ },
+ "paper-tear": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 4.27,
+   "in2": 29.94,
+   "in3": 42.48,
+   "after": 1.02
+  }
+ },
+ "particles": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.34,
+   "in2": 5.44,
+   "in3": 7.95,
+   "after": 1.03
+  }
+ },
+ "phone-frame": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 56.28,
+   "in2": 78.32,
+   "in3": 78.07,
+   "after": 1.04
+  }
+ },
+ "phone-in-hand": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 56.68,
+   "in2": 79.04,
+   "in3": 79.27,
+   "after": 1.04
+  }
+ },
+ "picture-dive": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 29.15,
+   "in2": 60.86,
+   "in3": 2.3,
+   "after": 1.03
+  }
+ },
+ "pk_add-to-bag": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.13,
+   "in2": 10.82,
+   "in3": 11.26,
+   "after": 1.03
+  }
+ },
+ "pk_anagram": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.2,
+   "in2": 6.46,
+   "in3": 7.81,
+   "after": 1.03
+  }
+ },
+ "pk_balance-scale": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.54,
+   "in2": 4.23,
+   "in3": 4.76,
+   "after": 1.03
+  }
+ },
+ "pk_bobblehead": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.03,
+   "in2": 9.84,
+   "in3": 10.11,
+   "after": 1.03
+  }
+ },
+ "pk_brush-stroke": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.55,
+   "in2": 6.77,
+   "in3": 9.89,
+   "after": 1.03
+  }
+ },
+ "pk_business-card": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.66,
+   "in2": 8.68,
+   "in3": 14.21,
+   "after": 1.03
+  }
+ },
+ "pk_butterflies": {
+  "status": "beta",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.99,
+   "in2": 1.46,
+   "in3": 1.51,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "pk_cardboard-standee": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 18.24,
+   "in2": 12.02,
+   "in3": 11.97,
+   "after": 1.03
+  }
+ },
+ "pk_cast-shadow-type": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.05,
+   "in2": 9.15,
+   "in3": 8.5,
+   "after": 1.03
+  }
+ },
+ "pk_champagne": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.98,
+   "in2": 1.97,
+   "in3": 2.12,
+   "after": 1.03
+  }
+ },
+ "pk_cloud-drift": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 6.78,
+   "in2": 29.21,
+   "in3": 28.48,
+   "after": 1.03
+  }
+ },
+ "pk_colourway": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.65,
+   "in2": 14.42,
+   "in3": 21.62,
+   "after": 1.03
+  }
+ },
+ "pk_comic-bubble": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.29,
+   "in2": 4.94,
+   "in3": 5.35,
+   "after": 1.03
+  }
+ },
+ "pk_compact-mirror": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 5.63,
+   "in2": 29.15,
+   "in3": 28.98,
+   "after": 1.03
+  }
+ },
+ "pk_compare-table": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 20.58,
+   "in2": 22.39,
+   "in3": 22.49,
+   "after": 1.03
+  }
+ },
+ "pk_coupon": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 21.35,
+   "in2": 20.31,
+   "in3": 17.1,
+   "after": 1.03
+  }
+ },
+ "pk_crossword": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 22.84,
+   "in2": 21.63,
+   "in3": 22.31,
+   "after": 1.03
+  }
+ },
+ "pk_daisy-chain": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.54,
+   "in2": 5.76,
+   "in3": 5.81,
+   "after": 1.03
+  }
+ },
+ "pk_diary-entry": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 21.46,
+   "in2": 20.44,
+   "in3": 21.08,
+   "after": 1.03
+  }
+ },
+ "pk_donut-split": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 22.94,
+   "in2": 22.01,
+   "in3": 22.58,
+   "after": 1.03
+  }
+ },
+ "pk_dutch-angle": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 29.63,
+   "in2": 32.02,
+   "in3": 32.68,
+   "after": 1.03
+  }
+ },
+ "pk_elastic-type": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.91,
+   "in2": 3.49,
+   "in3": 3.2,
+   "after": 1.03
+  }
+ },
+ "pk_envelope": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.61,
+   "in2": 22.31,
+   "in3": 27.64,
+   "after": 1.03
+  }
+ },
+ "pk_fabric-flag": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 5.81,
+   "in2": 10.21,
+   "in3": 10.05,
+   "after": 1.03
+  }
+ },
+ "pk_filter-carousel": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.1,
+   "in2": 11.32,
+   "in3": 11.19,
+   "after": 1.03
+  }
+ },
+ "pk_fingerprint": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 9.76,
+   "in2": 9.89,
+   "in3": 10.61,
+   "after": 1.03
+  }
+ },
+ "pk_fitting-room": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 25.86,
+   "in2": 45.25,
+   "in3": 45.6,
+   "after": 1.04
+  }
+ },
+ "pk_floor-gloss": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.32,
+   "in2": 11.52,
+   "in3": 11.38,
+   "after": 1.03
+  }
+ },
+ "pk_fluted-glass": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 20.07,
+   "in2": 21.74,
+   "in3": 20.27,
+   "after": 1.03
+  }
+ },
+ "pk_foil-balloons": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.02,
+   "in2": 4.74,
+   "in3": 5.09,
+   "after": 1.03
+  }
+ },
+ "pk_gift-box": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 41.84,
+   "in2": 50.73,
+   "in3": 18.84,
+   "after": 1.03
+  }
+ },
+ "pk_gold-signature": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.14,
+   "in2": 1.84,
+   "in3": 2.05,
+   "after": 1.03
+  }
+ },
+ "pk_golden-hour": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 21.53,
+   "in2": 27.81,
+   "in3": 30.0,
+   "after": 1.03
+  }
+ },
+ "pk_goo-wipe": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 23.03,
+   "in2": 84.01,
+   "in3": 11.09,
+   "after": 1.03
+  }
+ },
+ "pk_gum-pop": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.74,
+   "in2": 5.78,
+   "in3": 3.16,
+   "after": 1.03
+  }
+ },
+ "pk_halftone-portrait": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 52.58,
+   "in2": 52.07,
+   "in3": 47.81,
+   "after": 1.03
+  }
+ },
+ "pk_hanging-sign": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.56,
+   "in2": 9.42,
+   "in3": 10.85,
+   "after": 1.03
+  }
+ },
+ "pk_icing-script": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 2.56,
+   "in2": 7.34,
+   "in3": 6.6,
+   "after": 1.03
+  }
+ },
+ "pk_ink-line-art": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 42.84,
+   "in2": 75.5,
+   "in3": 76.03,
+   "after": 1.03
+  }
+ },
+ "pk_iris-out": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 5.38,
+   "in2": 40.9,
+   "in3": 39.1,
+   "after": 1.03
+  }
+ },
+ "pk_jigsaw": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 12.96,
+   "in2": 30.17,
+   "in3": 12.82,
+   "after": 1.04
+  }
+ },
+ "pk_keyhole": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 17.49,
+   "in2": 74.5,
+   "in3": 73.39,
+   "after": 1.03
+  }
+ },
+ "pk_lace-frame": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.73,
+   "in2": 18.14,
+   "in3": 18.04,
+   "after": 1.03
+  }
+ },
+ "pk_lens-reflection": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 57.95,
+   "in2": 82.02,
+   "in3": 87.25,
+   "after": 1.03
+  }
+ },
+ "pk_letter-tiles": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 4.4,
+   "in2": 8.18,
+   "in3": 8.91,
+   "after": 1.03
+  }
+ },
+ "pk_lipstick-script": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 2.84,
+   "in2": 5.1,
+   "in3": 5.8,
+   "after": 1.03
+  }
+ },
+ "pk_locket": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 29.01,
+   "in2": 31.33,
+   "in3": 31.4,
+   "after": 1.03
+  }
+ },
+ "pk_lookbook-number": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.15,
+   "in2": 2.59,
+   "in3": 3.22,
+   "after": 1.03
+  }
+ },
+ "pk_marble-statue": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 5.89,
+   "in2": 30.59,
+   "in3": 29.38,
+   "after": 1.03
+  }
+ },
+ "pk_mind-map": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.23,
+   "in2": 2.41,
+   "in3": 3.16,
+   "after": 1.03
+  }
+ },
+ "pk_mood-board": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 2.05,
+   "in2": 11.37,
+   "in3": 13.26,
+   "after": 1.03
+  }
+ },
+ "pk_not-a-robot": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.08,
+   "in2": 10.92,
+   "in3": 11.46,
+   "after": 1.03
+  }
+ },
+ "pk_nutrition-label": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.05,
+   "in2": 11.89,
+   "in3": 11.97,
+   "after": 1.03
+  }
+ },
+ "pk_paint-drip": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 19.06,
+   "in2": 108.01,
+   "in3": 99.5,
+   "after": 1.03
+  }
+ },
+ "pk_paint-roller": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.11,
+   "in2": 5.47,
+   "in3": 9.85,
+   "after": 1.03
+  }
+ },
+ "pk_pearl-type": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.15,
+   "in2": 3.34,
+   "in3": 3.63,
+   "after": 1.03
+  }
+ },
+ "pk_peony-bloom": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.01,
+   "in2": 6.16,
+   "in3": 6.1,
+   "after": 1.03
+  }
+ },
+ "pk_perfume-campaign": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.24,
+   "in2": 15.17,
+   "in3": 18.89,
+   "after": 1.03
+  }
+ },
+ "pk_petal-fall": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 4.27,
+   "in2": 7.42,
+   "in3": 5.71,
+   "after": 1.03
+  }
+ },
+ "pk_photo-picker": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 38.11,
+   "in2": 36.42,
+   "in3": 37.32,
+   "after": 1.03
+  }
+ },
+ "pk_photo-tag": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.22,
+   "in2": 4.56,
+   "in3": 4.29,
+   "after": 1.03
+  }
+ },
+ "pk_plane-window": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 60.72,
+   "in2": 51.63,
+   "in3": 50.87,
+   "after": 1.03
+  }
+ },
+ "pk_pop-up-card": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.33,
+   "in2": 50.83,
+   "in3": 50.13,
+   "after": 1.03
+  }
+ },
+ "pk_portrait-lighting": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 6.95,
+   "in2": 22.6,
+   "in3": 71.52,
+   "after": 1.03
+  }
+ },
+ "pk_postage-stamp": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 55.14,
+   "in2": 68.94,
+   "in3": 68.8,
+   "after": 1.03
+  }
+ },
+ "pk_pricing-tiers": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 15.22,
+   "in2": 23.28,
+   "in3": 22.97,
+   "after": 1.03
+  }
+ },
+ "pk_prize-rosette": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.25,
+   "in2": 3.52,
+   "in3": 3.42,
+   "after": 1.03
+  }
+ },
+ "pk_pro-mist": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.16,
+   "in2": 20.8,
+   "in3": 29.41,
+   "after": 1.03
+  }
+ },
+ "pk_profile-card": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 22.93,
+   "in2": 22.99,
+   "in3": 23.89,
+   "after": 1.03
+  }
+ },
+ "pk_pull-cord": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 56.28,
+   "in2": 25.61,
+   "in3": 25.61,
+   "after": 1.03
+  }
+ },
+ "pk_punch-card": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 20.0,
+   "in2": 18.99,
+   "in3": 19.05,
+   "after": 1.03
+  }
+ },
+ "pk_pyramid": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.84,
+   "in2": 5.65,
+   "in3": 5.82,
+   "after": 1.03
+  }
+ },
+ "pk_reaction-bar": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.65,
+   "in2": 16.23,
+   "in3": 8.21,
+   "after": 1.03
+  }
+ },
+ "pk_ripple-drop": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.19,
+   "in2": 5.41,
+   "in3": 2.48,
+   "after": 1.03
+  }
+ },
+ "pk_roller-shutter": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.5,
+   "in2": 63.82,
+   "in3": 31.42,
+   "after": 1.03
+  }
+ },
+ "pk_save-to-collection": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.57,
+   "in2": 30.74,
+   "in3": 36.18,
+   "after": 1.03
+  }
+ },
+ "pk_sequin-shimmer": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.63,
+   "in2": 12.55,
+   "in3": 13.48,
+   "after": 1.03
+  }
+ },
+ "pk_settings-toggle": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 22.59,
+   "in2": 21.99,
+   "in3": 23.51,
+   "after": 1.03
+  }
+ },
+ "pk_sewing-pattern": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.27,
+   "in2": 5.17,
+   "in3": 5.54,
+   "after": 1.03
+  }
+ },
+ "pk_shadow-box": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 51.21,
+   "in2": 49.16,
+   "in3": 48.72,
+   "after": 1.03
+  }
+ },
+ "pk_share-sheet": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 34.63,
+   "in2": 33.24,
+   "in3": 33.68,
+   "after": 1.03
+  }
+ },
+ "pk_shop-window": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 28.93,
+   "in2": 39.0,
+   "in3": 39.93,
+   "after": 1.03
+  }
+ },
+ "pk_slider-sticker": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.38,
+   "in2": 11.45,
+   "in3": 11.5,
+   "after": 1.03
+  }
+ },
+ "pk_slope-chart": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 20.73,
+   "in2": 20.9,
+   "in3": 21.4,
+   "after": 1.03
+  }
+ },
+ "pk_sound-on": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.92,
+   "in2": 5.2,
+   "in3": 5.75,
+   "after": 1.03
+  }
+ },
+ "pk_split-bar": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 24.91,
+   "in2": 23.34,
+   "in3": 23.72,
+   "after": 1.03
+  }
+ },
+ "pk_star-filter": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.7,
+   "in2": 9.33,
+   "in3": 9.57,
+   "after": 1.03
+  }
+ },
+ "pk_sticky-note": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.54,
+   "in2": 2.64,
+   "in3": 2.79,
+   "after": 1.03
+  }
+ },
+ "pk_story-frame": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 41.0,
+   "in2": 50.86,
+   "in3": 50.85,
+   "after": 1.03
+  }
+ },
+ "pk_story-highlights": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.35,
+   "in2": 12.73,
+   "in3": 14.09,
+   "after": 1.03
+  }
+ },
+ "pk_streak-grid": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 24.74,
+   "in2": 24.45,
+   "in3": 24.67,
+   "after": 1.03
+  }
+ },
+ "pk_string-lights": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.2,
+   "in2": 3.7,
+   "in3": 7.7,
+   "after": 1.03
+  }
+ },
+ "pk_stripe-wipe": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 38.95,
+   "in2": 71.58,
+   "in3": 53.51,
+   "after": 1.03
+  }
+ },
+ "pk_tally-marks": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.6,
+   "in2": 5.81,
+   "in3": 5.98,
+   "after": 1.03
+  }
+ },
+ "pk_tilt-shift-miniature": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.23,
+   "in2": 19.05,
+   "in3": 22.11,
+   "after": 1.03
+  }
+ },
+ "pk_vanity-mirror": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 22.5,
+   "in2": 25.59,
+   "in3": 27.95,
+   "after": 1.03
+  }
+ },
+ "pk_verified": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 1.0,
+   "in1": 2.43,
+   "in2": 2.52,
+   "in3": 2.37,
+   "after": 1.03
+  }
+ },
+ "pk_vertical-title": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.6,
+   "in2": 2.8,
+   "in3": 2.82,
+   "after": 1.03
+  }
+ },
+ "pk_washi-tape": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.63,
+   "in2": 5.18,
+   "in3": 5.53,
+   "after": 1.03
+  }
+ },
+ "pk_wax-seal": {
+  "status": "ready",
+  "pack": "pink",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.5,
+   "in2": 5.75,
+   "in3": 5.61,
+   "after": 1.03
+  }
+ },
+ "polaroid": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 42.15,
+   "in2": 50.86,
+   "in3": 52.71,
+   "after": 1.03
+  }
+ },
+ "poll": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.03,
+   "in2": 14.84,
+   "in3": 14.94,
+   "after": 1.03
+  }
+ },
+ "post-card": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 42.39,
+   "in2": 41.1,
+   "in3": 41.29,
+   "after": 1.03
+  }
+ },
+ "post-wall": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 61.04,
+   "in2": 68.38,
+   "in3": 68.73,
+   "after": 1.03
+  }
+ },
+ "predict-keys": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 24.58,
+   "in2": 26.72,
+   "in3": 26.48,
+   "after": 1.03
+  }
+ },
+ "press-front": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 65.99,
+   "in2": 66.33,
+   "in3": 67.29,
+   "after": 1.02
+  }
+ },
+ "price-tag": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.62,
+   "in2": 6.86,
+   "in3": 7.27,
+   "after": 1.03
+  }
+ },
+ "progress-ring": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.39,
+   "in2": 6.12,
+   "in3": 6.2,
+   "after": 1.03
+  }
+ },
+ "prompt-bar": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.46,
+   "in2": 6.18,
+   "in3": 11.61,
+   "after": 1.03
+  }
+ },
+ "pu_3d-print": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 29.16,
+   "in2": 14.48,
+   "in3": 5.47,
+   "after": 1.02
+  }
+ },
+ "pu_anamorphic-flare": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 8.72,
+   "in2": 16.58,
+   "in3": 9.03,
+   "after": 1.03
+  }
+ },
+ "pu_ar-try-on": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 43.03,
+   "in2": 43.92,
+   "in3": 44.35,
+   "after": 1.03
+  }
+ },
+ "pu_arch-frame": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 18.75,
+   "in2": 68.74,
+   "in3": 71.07,
+   "after": 1.03
+  }
+ },
+ "pu_area-chart": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.48,
+   "in2": 1.42,
+   "in3": 2.04,
+   "after": 1.03
+  }
+ },
+ "pu_aurora": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 31.39,
+   "in2": 35.19,
+   "in3": 35.36,
+   "after": 1.03
+  }
+ },
+ "pu_band-shift": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.69,
+   "in2": 27.53,
+   "in3": 6.2,
+   "after": 1.04
+  }
+ },
+ "pu_battery": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.31,
+   "in2": 4.41,
+   "in3": 3.58,
+   "after": 1.03
+  }
+ },
+ "pu_bauhaus-shapes": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.47,
+   "in2": 6.41,
+   "in3": 6.29,
+   "after": 1.03
+  }
+ },
+ "pu_before-after": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 6.0,
+   "in2": 9.08,
+   "in3": 7.58,
+   "after": 1.03
+  }
+ },
+ "pu_billboard": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 30.29,
+   "in2": 118.46,
+   "in3": 117.92,
+   "after": 1.02
+  }
+ },
+ "pu_blueprint": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 91.55,
+   "in2": 104.77,
+   "in3": 104.33,
+   "after": 1.03
+  }
+ },
+ "pu_bubble-chart": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.72,
+   "in2": 3.45,
+   "in3": 3.54,
+   "after": 1.03
+  }
+ },
+ "pu_bullet-time": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 16.86,
+   "in2": 18.35,
+   "in3": 21.42,
+   "after": 1.02
+  }
+ },
+ "pu_candlestick": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.26,
+   "in2": 1.28,
+   "in3": 2.84,
+   "after": 1.03
+  }
+ },
+ "pu_channel-flip": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 26.48,
+   "in2": 17.33,
+   "in3": 20.5,
+   "after": 1.03
+  }
+ },
+ "pu_cipher-decode": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.36,
+   "in2": 2.62,
+   "in3": 3.85,
+   "after": 1.03
+  }
+ },
+ "pu_circle-type": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.98,
+   "in2": 2.95,
+   "in3": 2.86,
+   "after": 1.03
+  }
+ },
+ "pu_code-editor": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.91,
+   "in2": 13.91,
+   "in3": 14.83,
+   "after": 1.03
+  }
+ },
+ "pu_compass": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.58,
+   "in2": 5.08,
+   "in3": 4.89,
+   "after": 1.03
+  }
+ },
+ "pu_constellation": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 38.42,
+   "in2": 43.37,
+   "in3": 43.8,
+   "after": 1.03
+  }
+ },
+ "pu_crop-handles": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 50.13,
+   "in2": 65.87,
+   "in3": 49.54,
+   "after": 1.03
+  }
+ },
+ "pu_cube-turn": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 75.15,
+   "in2": 77.2,
+   "in3": 28.01,
+   "after": 1.02
+  }
+ },
+ "pu_definition": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 22.22,
+   "in2": 23.07,
+   "in3": 23.23,
+   "after": 1.03
+  }
+ },
+ "pu_dot-wipe": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 47.76,
+   "in2": 130.11,
+   "in3": 1.01,
+   "after": 1.02
+  }
+ },
+ "pu_duotone": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.56,
+   "in2": 51.11,
+   "in3": 48.83,
+   "after": 1.03
+  }
+ },
+ "pu_exposure-bracket": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 29.25,
+   "in2": 40.97,
+   "in3": 38.15,
+   "after": 1.03
+  }
+ },
+ "pu_fill-meter": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.9,
+   "in2": 12.43,
+   "in3": 14.29,
+   "after": 1.03
+  }
+ },
+ "pu_fireflies": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 36.89,
+   "in2": 41.46,
+   "in3": 41.43,
+   "after": 1.03
+  }
+ },
+ "pu_flight-arcs": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 15.35,
+   "in2": 15.6,
+   "in3": 14.96,
+   "after": 1.03
+  }
+ },
+ "pu_floor-type": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.78,
+   "in2": 2.49,
+   "in3": 2.78,
+   "after": 1.04
+  }
+ },
+ "pu_focal-length": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.07,
+   "in2": 40.82,
+   "in3": 51.68,
+   "after": 1.04
+  }
+ },
+ "pu_fold": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 61.0,
+   "in2": 130.12,
+   "in3": 64.94,
+   "after": 1.03
+  }
+ },
+ "pu_font-shuffle": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.14,
+   "in2": 5.97,
+   "in3": 6.14,
+   "after": 1.03
+  }
+ },
+ "pu_frosted-glass": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 24.17,
+   "in2": 33.39,
+   "in3": 33.25,
+   "after": 1.03
+  }
+ },
+ "pu_funnel": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.22,
+   "in2": 11.75,
+   "in3": 11.5,
+   "after": 1.03
+  }
+ },
+ "pu_glass-figure": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 5.61,
+   "in2": 53.82,
+   "in3": 53.94,
+   "after": 1.03
+  }
+ },
+ "pu_go-live": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.91,
+   "in2": 2.3,
+   "in3": 4.45,
+   "after": 1.03
+  }
+ },
+ "pu_grade-panel": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.67,
+   "in2": 15.56,
+   "in3": 33.53,
+   "after": 1.03
+  }
+ },
+ "pu_histogram": {
+  "status": "beta",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.33,
+   "in2": 1.35,
+   "in3": 1.65,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "pu_hourglass": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.5,
+   "in2": 4.14,
+   "in3": 4.0,
+   "after": 1.03
+  }
+ },
+ "pu_ink-dissolve": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 8.09,
+   "in2": 30.58,
+   "in3": 27.86,
+   "after": 1.04
+  }
+ },
+ "pu_island-alert": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.12,
+   "in2": 27.77,
+   "in3": 23.63,
+   "after": 1.03
+  }
+ },
+ "pu_kaleidoscope": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 47.94,
+   "in2": 49.3,
+   "in3": 48.79,
+   "after": 1.02
+  }
+ },
+ "pu_laser-grid": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 23.9,
+   "in2": 23.75,
+   "in3": 24.48,
+   "after": 1.04
+  }
+ },
+ "pu_lava-lamp": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.67,
+   "in2": 2.27,
+   "in3": 1.95,
+   "after": 1.03
+  }
+ },
+ "pu_levitate": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 7.1,
+   "in2": 31.18,
+   "in3": 29.51,
+   "after": 1.04
+  }
+ },
+ "pu_listening": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.52,
+   "in2": 3.08,
+   "in3": 7.05,
+   "after": 1.03
+  }
+ },
+ "pu_lock-screen": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 27.14,
+   "in2": 78.79,
+   "in3": 79.86,
+   "after": 1.02
+  }
+ },
+ "pu_long-exposure": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 30.35,
+   "in2": 27.87,
+   "in3": 34.11,
+   "after": 1.03
+  }
+ },
+ "pu_lower-third": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.81,
+   "in2": 5.92,
+   "in3": 5.88,
+   "after": 1.03
+  }
+ },
+ "pu_match-cut": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 32.29,
+   "in2": 42.01,
+   "in3": 31.66,
+   "after": 1.02
+  }
+ },
+ "pu_mirror-ball": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 57.68,
+   "in2": 60.05,
+   "in3": 59.89,
+   "after": 1.03
+  }
+ },
+ "pu_moonrise": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 14.67,
+   "in2": 30.3,
+   "in3": 29.5,
+   "after": 1.03
+  }
+ },
+ "pu_order-tracker": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.05,
+   "in2": 10.27,
+   "in3": 9.79,
+   "after": 1.03
+  }
+ },
+ "pu_origami-cranes": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.38,
+   "in2": 2.2,
+   "in3": 1.53,
+   "after": 1.03
+  }
+ },
+ "pu_pairing-card": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 18.68,
+   "in2": 18.26,
+   "in3": 17.25,
+   "after": 1.03
+  }
+ },
+ "pu_parallax-drift": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 54.22,
+   "in2": 75.34,
+   "in3": 75.68,
+   "after": 1.04
+  }
+ },
+ "pu_passcode": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 57.64,
+   "in2": 58.13,
+   "in3": 29.27,
+   "after": 1.04
+  }
+ },
+ "pu_passport": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 43.47,
+   "in2": 44.55,
+   "in3": 45.31,
+   "after": 1.03
+  }
+ },
+ "pu_pearl-orbs": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.87,
+   "in2": 2.95,
+   "in3": 2.96,
+   "after": 1.03
+  }
+ },
+ "pu_photo-booth": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.1,
+   "in2": 45.08,
+   "in3": 10.58,
+   "after": 1.03
+  }
+ },
+ "pu_pictogram": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 15.23,
+   "in2": 15.48,
+   "in3": 17.41,
+   "after": 1.03
+  }
+ },
+ "pu_pixel-reveal": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 21.75,
+   "in2": 8.74,
+   "in3": 8.52,
+   "after": 1.02
+  }
+ },
+ "pu_pop-art-quad": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 36.9,
+   "in2": 77.99,
+   "in3": 77.91,
+   "after": 1.02
+  }
+ },
+ "pu_prism": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.98,
+   "in2": 14.45,
+   "in3": 10.49,
+   "after": 1.03
+  }
+ },
+ "pu_radar-chart": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 24.7,
+   "in2": 34.82,
+   "in3": 36.22,
+   "after": 1.03
+  }
+ },
+ "pu_receipt": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.23,
+   "in2": 7.53,
+   "in3": 9.44,
+   "after": 1.03
+  }
+ },
+ "pu_sankey": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.66,
+   "in2": 13.78,
+   "in3": 13.5,
+   "after": 1.03
+  }
+ },
+ "pu_scatter-plot": {
+  "status": "beta",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.27,
+   "in2": 1.78,
+   "in3": 1.9,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "pu_screenshot": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 30.42,
+   "in2": 7.33,
+   "in3": 9.22,
+   "after": 1.03
+  }
+ },
+ "pu_searchlights": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 54.06,
+   "in2": 55.01,
+   "in3": 55.41,
+   "after": 1.03
+  }
+ },
+ "pu_slide-mount": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 93.15,
+   "in2": 92.95,
+   "in3": 93.35,
+   "after": 1.02
+  }
+ },
+ "pu_soap-bubbles": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.56,
+   "in2": 2.26,
+   "in3": 1.67,
+   "after": 1.03
+  }
+ },
+ "pu_spirograph": {
+  "status": "beta",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.26,
+   "in2": 1.41,
+   "in3": 1.48,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "pu_split-diopter": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 40.52,
+   "in2": 52.19,
+   "in3": 53.2,
+   "after": 1.03
+  }
+ },
+ "pu_step-out": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 28.57,
+   "in2": 39.28,
+   "in3": 8.68,
+   "after": 1.03
+  }
+ },
+ "pu_stop-motion": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 16.44,
+   "in2": 16.88,
+   "in3": 19.46,
+   "after": 1.02
+  }
+ },
+ "pu_stopwatch": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.51,
+   "in2": 13.92,
+   "in3": 13.24,
+   "after": 1.03
+  }
+ },
+ "pu_sundial-shadow": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.4,
+   "in2": 4.83,
+   "in3": 6.24,
+   "after": 1.03
+  }
+ },
+ "pu_swipe-right": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 57.6,
+   "in2": 68.58,
+   "in3": 74.79,
+   "after": 1.03
+  }
+ },
+ "pu_tap-to-pay": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 15.8,
+   "in2": 16.27,
+   "in3": 16.37,
+   "after": 1.03
+  }
+ },
+ "pu_tile-flip": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 40.22,
+   "in2": 60.69,
+   "in3": 1.82,
+   "after": 1.02
+  }
+ },
+ "pu_tilt-up": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 72.07,
+   "in2": 59.27,
+   "in3": 51.97,
+   "after": 1.04
+  }
+ },
+ "pu_tiny-me": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 2.55,
+   "in2": 2.52,
+   "in3": 2.52,
+   "after": 1.03
+  }
+ },
+ "pu_tracking-expand": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.65,
+   "in2": 2.16,
+   "in3": 2.24,
+   "after": 1.04
+  }
+ },
+ "pu_trading-card": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 48.53,
+   "in2": 62.59,
+   "in3": 65.2,
+   "after": 1.03
+  }
+ },
+ "pu_translate": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.38,
+   "in2": 5.31,
+   "in3": 4.72,
+   "after": 1.03
+  }
+ },
+ "pu_treemap": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.57,
+   "in2": 17.86,
+   "in3": 18.19,
+   "after": 1.03
+  }
+ },
+ "pu_triverse-grid": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 33.86,
+   "in2": 37.04,
+   "in3": 38.96,
+   "after": 1.03
+  }
+ },
+ "pu_turntable": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 11.27,
+   "in2": 66.31,
+   "in3": 13.63,
+   "after": 1.03
+  }
+ },
+ "pu_type-wrap": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.52,
+   "in2": 3.15,
+   "in3": 3.29,
+   "after": 1.03
+  }
+ },
+ "pu_venn": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.76,
+   "in2": 2.93,
+   "in3": 3.32,
+   "after": 1.03
+  }
+ },
+ "pu_viewfinder-rec": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.62,
+   "in2": 1.72,
+   "in3": 13.68,
+   "after": 1.04
+  }
+ },
+ "pu_volume-slider": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.82,
+   "in2": 3.83,
+   "in3": 11.88,
+   "after": 1.03
+  }
+ },
+ "pu_watch-rings": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.89,
+   "in2": 5.85,
+   "in3": 5.45,
+   "after": 1.03
+  }
+ },
+ "pu_wayfinder": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.96,
+   "in2": 2.2,
+   "in3": 2.17,
+   "after": 1.04
+  }
+ },
+ "pu_weight-shift": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.09,
+   "in2": 2.5,
+   "in3": 2.88,
+   "after": 1.03
+  }
+ },
+ "pu_wireframe-scan": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.88,
+   "in2": 59.2,
+   "in3": 33.35,
+   "after": 1.04
+  }
+ },
+ "pu_word-morph": {
+  "status": "ready",
+  "pack": "purple",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.14,
+   "in2": 3.92,
+   "in3": 2.47,
+   "after": 1.03
+  }
+ },
+ "punch-zoom": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 45.98,
+   "in2": 42.56,
+   "in3": 44.58,
+   "after": 1.04
+  }
+ },
+ "push-in": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 29.65,
+   "in2": 57.09,
+   "in3": 72.07,
+   "after": 1.02
+  }
+ },
+ "question-box": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.55,
+   "in2": 10.64,
+   "in3": 10.6,
+   "after": 1.03
+  }
+ },
+ "quote-card": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 36.37,
+   "in2": 38.97,
+   "in3": 40.29,
+   "after": 1.03
+  }
+ },
+ "rack-focus": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 4.01,
+   "in2": 32.49,
+   "in3": 32.22,
+   "after": 1.03
+  }
+ },
+ "ransom-cut": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 31.99,
+   "in2": 30.67,
+   "in3": 29.5,
+   "after": 1.03
+  }
+ },
+ "rating-stars": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 18.28,
+   "in2": 18.8,
+   "in3": 18.92,
+   "after": 1.03
+  }
+ },
+ "rd_ascii-body": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 61.2,
+   "in2": 85.46,
+   "in3": 92.13,
+   "after": 1.03
+  }
+ },
+ "rd_auction-lot": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.31,
+   "in2": 13.0,
+   "in3": 12.65,
+   "after": 1.03
+  }
+ },
+ "rd_barcode-scan": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.68,
+   "in2": 16.83,
+   "in3": 17.83,
+   "after": 1.03
+  }
+ },
+ "rd_barrel-roll": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 39.09,
+   "in2": 80.62,
+   "in3": 24.1,
+   "after": 1.04
+  }
+ },
+ "rd_boarding-pass": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.03,
+   "in2": 10.17,
+   "in3": 11.39,
+   "after": 1.03
+  }
+ },
+ "rd_bokeh-drift": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 9.52,
+   "in2": 19.24,
+   "in3": 21.84,
+   "after": 1.03
+  }
+ },
+ "rd_cameo": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 121.27,
+   "in2": 121.47,
+   "in3": 121.6,
+   "after": 1.03
+  }
+ },
+ "rd_caustics": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 19.47,
+   "in2": 36.9,
+   "in3": 36.82,
+   "after": 1.03
+  }
+ },
+ "rd_cel-shade": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 90.58,
+   "in2": 90.36,
+   "in3": 90.03,
+   "after": 1.04
+  }
+ },
+ "rd_chapter-card": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 134.12,
+   "in2": 136.96,
+   "in3": 136.39,
+   "after": 1.03
+  }
+ },
+ "rd_clapperboard": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 33.74,
+   "in2": 33.68,
+   "in3": 33.25,
+   "after": 1.03
+  }
+ },
+ "rd_clock-wipe": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.84,
+   "in2": 20.15,
+   "in3": 9.39,
+   "after": 1.03
+  }
+ },
+ "rd_colour-swatch": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.4,
+   "in2": 5.3,
+   "in3": 5.28,
+   "after": 1.03
+  }
+ },
+ "rd_contact-sheet": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 83.29,
+   "in2": 103.77,
+   "in3": 102.79,
+   "after": 1.02
+  }
+ },
+ "rd_contour-map": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.02,
+   "in2": 20.78,
+   "in3": 22.21,
+   "after": 1.03
+  }
+ },
+ "rd_countdown": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 48.01,
+   "in2": 48.92,
+   "in3": 48.33,
+   "after": 1.02
+  }
+ },
+ "rd_crown-drop": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.53,
+   "in2": 8.94,
+   "in3": 8.92,
+   "after": 1.03
+  }
+ },
+ "rd_datamosh-melt": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 10.27,
+   "in2": 25.52,
+   "in3": 7.03,
+   "after": 1.02
+  }
+ },
+ "rd_deboss": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.23,
+   "in2": 3.31,
+   "in3": 3.0,
+   "after": 1.03
+  }
+ },
+ "rd_dice-roll": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.24,
+   "in2": 2.66,
+   "in3": 2.79,
+   "after": 1.03
+  }
+ },
+ "rd_dimension-lines": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.37,
+   "in2": 4.11,
+   "in3": 6.46,
+   "after": 1.04
+  }
+ },
+ "rd_dossier": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.01,
+   "in2": 26.63,
+   "in3": 26.99,
+   "after": 1.03
+  }
+ },
+ "rd_double-exposure": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 43.39,
+   "in2": 50.48,
+   "in3": 51.78,
+   "after": 1.03
+  }
+ },
+ "rd_drop-cap": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 38.33,
+   "in2": 37.04,
+   "in3": 37.15,
+   "after": 1.03
+  }
+ },
+ "rd_droste": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.08,
+   "in2": 34.72,
+   "in3": 29.11,
+   "after": 1.02
+  }
+ },
+ "rd_echo-type": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.82,
+   "in2": 5.02,
+   "in3": 4.98,
+   "after": 1.03
+  }
+ },
+ "rd_electric-arcs": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 11.32,
+   "in2": 9.78,
+   "in3": 8.95,
+   "after": 1.04
+  }
+ },
+ "rd_equalizer": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 25.43,
+   "in2": 25.73,
+   "in3": 25.64,
+   "after": 1.03
+  }
+ },
+ "rd_face-unlock": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 39.71,
+   "in2": 40.44,
+   "in3": 39.67,
+   "after": 1.03
+  }
+ },
+ "rd_fisheye": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 49.22,
+   "in2": 55.12,
+   "in3": 50.93,
+   "after": 1.02
+  }
+ },
+ "rd_flip-book": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 88.17,
+   "in2": 77.35,
+   "in3": 83.73,
+   "after": 1.02
+  }
+ },
+ "rd_foil-emboss": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 15.64,
+   "in2": 16.99,
+   "in3": 18.6,
+   "after": 1.03
+  }
+ },
+ "rd_gallery-placard": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.98,
+   "in2": 11.69,
+   "in3": 14.32,
+   "after": 1.03
+  }
+ },
+ "rd_gilded-frame": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 31.79,
+   "in2": 18.12,
+   "in3": 18.02,
+   "after": 1.03
+  }
+ },
+ "rd_glass-shatter": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 44.25,
+   "in2": 42.54,
+   "in3": 15.99,
+   "after": 1.03
+  }
+ },
+ "rd_gloss-sweep": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.4,
+   "in2": 20.8,
+   "in3": 5.97,
+   "after": 1.04
+  }
+ },
+ "rd_halo": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.17,
+   "in2": 7.2,
+   "in3": 8.65,
+   "after": 1.03
+  }
+ },
+ "rd_hand-held-text": {
+  "status": "beta",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.18,
+   "in2": 1.14,
+   "in3": 1.16,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "rd_heart-monitor": {
+  "status": "beta",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.26,
+   "in2": 1.66,
+   "in3": 1.72,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "rd_label-maker": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.47,
+   "in2": 13.04,
+   "in3": 10.75,
+   "after": 1.03
+  }
+ },
+ "rd_leaderboard": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 15.8,
+   "in2": 18.62,
+   "in3": 16.7,
+   "after": 1.03
+  }
+ },
+ "rd_lenticular": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 68.57,
+   "in2": 112.9,
+   "in3": 68.2,
+   "after": 1.03
+  }
+ },
+ "rd_letter-window": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 57.82,
+   "in2": 115.04,
+   "in3": 114.31,
+   "after": 1.03
+  }
+ },
+ "rd_lineup": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.36,
+   "in2": 6.95,
+   "in3": 6.91,
+   "after": 1.03
+  }
+ },
+ "rd_liquid-chrome": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 23.03,
+   "in2": 55.04,
+   "in3": 55.84,
+   "after": 1.03
+  }
+ },
+ "rd_loupe": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 24.79,
+   "in2": 27.87,
+   "in3": 27.82,
+   "after": 1.03
+  }
+ },
+ "rd_marquee-bulbs": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.86,
+   "in2": 14.88,
+   "in3": 15.07,
+   "after": 1.03
+  }
+ },
+ "rd_monogram-wall": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.68,
+   "in2": 3.69,
+   "in3": 3.06,
+   "after": 1.03
+  }
+ },
+ "rd_negative-split": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 28.89,
+   "in2": 70.6,
+   "in3": 61.67,
+   "after": 1.03
+  }
+ },
+ "rd_news-ticker": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 11.96,
+   "in2": 17.2,
+   "in3": 17.36,
+   "after": 1.03
+  }
+ },
+ "rd_nine-grid": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.95,
+   "in2": 57.4,
+   "in3": 66.5,
+   "after": 1.04
+  }
+ },
+ "rd_now-playing": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.63,
+   "in2": 12.19,
+   "in3": 11.89,
+   "after": 1.03
+  }
+ },
+ "rd_opening-credits": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 39.7,
+   "in2": 45.37,
+   "in3": 46.01,
+   "after": 1.03
+  }
+ },
+ "rd_origami-fold": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 58.84,
+   "in2": 138.02,
+   "in3": 70.57,
+   "after": 1.02
+  }
+ },
+ "rd_outfit-callouts": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.55,
+   "in2": 16.57,
+   "in3": 16.55,
+   "after": 1.03
+  }
+ },
+ "rd_paparazzi": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 53.83,
+   "in2": 40.35,
+   "in3": 21.43,
+   "after": 1.03
+  }
+ },
+ "rd_paper-tunnel": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 29.97,
+   "in2": 47.05,
+   "in3": 47.92,
+   "after": 1.03
+  }
+ },
+ "rd_pendulum": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 34.03,
+   "in2": 25.05,
+   "in3": 16.76,
+   "after": 1.02
+  }
+ },
+ "rd_pixel-sort": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 18.3,
+   "in2": 21.07,
+   "in3": 20.96,
+   "after": 1.03
+  }
+ },
+ "rd_press-badge": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.47,
+   "in2": 9.44,
+   "in3": 9.47,
+   "after": 1.03
+  }
+ },
+ "rd_projector": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 73.28,
+   "in2": 73.32,
+   "in3": 73.73,
+   "after": 1.03
+  }
+ },
+ "rd_puppet-strings": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.14,
+   "in2": 9.59,
+   "in3": 11.91,
+   "after": 1.03
+  }
+ },
+ "rd_radar-ping": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 22.78,
+   "in2": 24.05,
+   "in3": 26.73,
+   "after": 1.04
+  }
+ },
+ "rd_rain-glass": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 16.16,
+   "in2": 17.55,
+   "in3": 17.52,
+   "after": 1.03
+  }
+ },
+ "rd_red-carpet": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.52,
+   "in2": 12.47,
+   "in3": 13.79,
+   "after": 1.03
+  }
+ },
+ "rd_redacted": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 23.32,
+   "in2": 22.83,
+   "in3": 23.2,
+   "after": 1.03
+  }
+ },
+ "rd_rim-light": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 52.95,
+   "in2": 49.79,
+   "in3": 55.08,
+   "after": 1.03
+  }
+ },
+ "rd_rolling-shutter": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 26.4,
+   "in2": 20.96,
+   "in3": 3.95,
+   "after": 1.04
+  }
+ },
+ "rd_rose-line": {
+  "status": "beta",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.17,
+   "in2": 1.34,
+   "in3": 1.54,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "rd_roulette": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.86,
+   "in2": 13.38,
+   "in3": 13.31,
+   "after": 1.03
+  }
+ },
+ "rd_scratch-off": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.23,
+   "in2": 17.58,
+   "in3": 19.37,
+   "after": 1.03
+  }
+ },
+ "rd_screenprint": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 23.38,
+   "in2": 37.08,
+   "in3": 38.49,
+   "after": 1.03
+  }
+ },
+ "rd_silhouette": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 81.68,
+   "in2": 82.64,
+   "in3": 82.71,
+   "after": 1.04
+  }
+ },
+ "rd_silhouette-echo": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.73,
+   "in2": 18.22,
+   "in3": 18.96,
+   "after": 1.03
+  }
+ },
+ "rd_silk-flow": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.29,
+   "in2": 27.33,
+   "in3": 23.4,
+   "after": 1.03
+  }
+ },
+ "rd_silk-ribbon": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.6,
+   "in2": 6.51,
+   "in3": 5.25,
+   "after": 1.03
+  }
+ },
+ "rd_slice-type": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.83,
+   "in2": 4.65,
+   "in3": 3.04,
+   "after": 1.04
+  }
+ },
+ "rd_slit-scan": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.04,
+   "in2": 20.49,
+   "in3": 7.17,
+   "after": 1.03
+  }
+ },
+ "rd_slot-machine": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 15.18,
+   "in2": 17.4,
+   "in3": 19.32,
+   "after": 1.03
+  }
+ },
+ "rd_snow-globe": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 20.14,
+   "in2": 43.02,
+   "in3": 43.54,
+   "after": 1.03
+  }
+ },
+ "rd_speed-gauge": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 11.46,
+   "in2": 13.44,
+   "in3": 11.4,
+   "after": 1.04
+  }
+ },
+ "rd_stencil-spray": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.44,
+   "in2": 5.51,
+   "in3": 4.99,
+   "after": 1.03
+  }
+ },
+ "rd_step-print": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 45.02,
+   "in2": 37.54,
+   "in3": 45.62,
+   "after": 1.04
+  }
+ },
+ "rd_stitch-type": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 13.23,
+   "in2": 13.68,
+   "in3": 15.93,
+   "after": 1.03
+  }
+ },
+ "rd_strike-replace": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 4.64,
+   "in2": 5.51,
+   "in3": 5.85,
+   "after": 1.03
+  }
+ },
+ "rd_strip-shuffle": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 38.84,
+   "in2": 54.74,
+   "in3": 15.79,
+   "after": 1.04
+  }
+ },
+ "rd_subtitles": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 38.75,
+   "in2": 39.01,
+   "in3": 38.78,
+   "after": 1.03
+  }
+ },
+ "rd_system-alert": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 64.15,
+   "in2": 65.92,
+   "in3": 26.61,
+   "after": 1.04
+  }
+ },
+ "rd_tall-stretch": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 14.08,
+   "in2": 17.2,
+   "in3": 9.52,
+   "after": 1.04
+  }
+ },
+ "rd_target-lock": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 53.38,
+   "in2": 65.49,
+   "in3": 74.37,
+   "after": 1.04
+  }
+ },
+ "rd_tarot-card": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 102.8,
+   "in2": 109.86,
+   "in3": 110.53,
+   "after": 1.03
+  }
+ },
+ "rd_thermal-vision": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 63.93,
+   "in2": 88.95,
+   "in3": 89.87,
+   "after": 1.04
+  }
+ },
+ "rd_ticket-stub": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.53,
+   "in2": 16.13,
+   "in3": 14.86,
+   "after": 1.03
+  }
+ },
+ "rd_velvet-curtain": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 102.86,
+   "in2": 133.15,
+   "in3": 70.69,
+   "after": 1.03
+  }
+ },
+ "rd_venetian-blinds": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 70.97,
+   "in2": 133.15,
+   "in3": 66.22,
+   "after": 1.02
+  }
+ },
+ "rd_vinyl": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 39.64,
+   "in2": 49.97,
+   "in3": 48.22,
+   "after": 1.03
+  }
+ },
+ "rd_vortex": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.01,
+   "in2": 6.85,
+   "in3": 7.92,
+   "after": 1.02
+  }
+ },
+ "rd_wax-drip": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.58,
+   "in2": 4.11,
+   "in3": 5.71,
+   "after": 1.03
+  }
+ },
+ "rd_weather-widget": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.02,
+   "in2": 12.61,
+   "in3": 12.54,
+   "after": 1.03
+  }
+ },
+ "rd_window-light": {
+  "status": "ready",
+  "pack": "red",
+  "diff": {
+   "before": 1.0,
+   "in1": 47.75,
+   "in2": 46.06,
+   "in3": 41.09,
+   "after": 1.03
+  }
+ },
+ "reel-cascade": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 41.07,
+   "in2": 45.87,
+   "in3": 43.81,
+   "after": 1.03
+  }
+ },
+ "retro-tv": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 67.51,
+   "in2": 69.2,
+   "in3": 68.61,
+   "after": 1.02
+  }
+ },
+ "rewind": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 24.07,
+   "in2": 26.99,
+   "in3": 27.46,
+   "after": 1.04
+  }
+ },
+ "room-doors": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 41.09,
+   "in2": 128.2,
+   "in3": 126.47,
+   "after": 1.02
+  }
+ },
+ "sc_alt-text": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.54,
+   "in2": 6.51,
+   "in3": 6.31,
+   "after": 1.03
+  }
+ },
+ "sc_aperture": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.96,
+   "in2": 25.64,
+   "in3": 34.03,
+   "after": 1.03
+  }
+ },
+ "sc_arc-lamp": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.45,
+   "in2": 2.21,
+   "in3": 29.2,
+   "after": 1.03
+  }
+ },
+ "sc_aspect-switch": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.47,
+   "in2": 43.27,
+   "in3": 21.37,
+   "after": 1.03
+  }
+ },
+ "sc_bar-reveal": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.44,
+   "in2": 2.89,
+   "in3": 6.86,
+   "after": 1.03
+  }
+ },
+ "sc_bayer-dither": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 25.0,
+   "in2": 24.17,
+   "in3": 21.51,
+   "after": 1.04
+  }
+ },
+ "sc_beeswarm": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.31,
+   "in2": 8.85,
+   "in3": 8.75,
+   "after": 1.03
+  }
+ },
+ "sc_bento-grid": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 16.35,
+   "in2": 59.91,
+   "in3": 58.23,
+   "after": 1.04
+  }
+ },
+ "sc_bird-perch": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.4,
+   "in2": 1.33,
+   "in3": 1.31,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_boom-mic": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.22,
+   "in2": 5.25,
+   "in3": 5.52,
+   "after": 1.03
+  }
+ },
+ "sc_boomerang": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 11.1,
+   "in2": 14.21,
+   "in3": 8.91,
+   "after": 1.04
+  }
+ },
+ "sc_box-plot": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.24,
+   "in2": 8.4,
+   "in3": 7.73,
+   "after": 1.03
+  }
+ },
+ "sc_bullet-graph": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.49,
+   "in2": 10.15,
+   "in3": 10.16,
+   "after": 1.03
+  }
+ },
+ "sc_bump-chart": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.11,
+   "in2": 10.4,
+   "in3": 9.49,
+   "after": 1.03
+  }
+ },
+ "sc_calder-mobile": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.34,
+   "in2": 1.25,
+   "in3": 1.97,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_call-sheet": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.63,
+   "in2": 11.05,
+   "in3": 10.71,
+   "after": 1.03
+  }
+ },
+ "sc_camera-back": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 34.99,
+   "in2": 51.75,
+   "in3": 51.46,
+   "after": 1.03
+  }
+ },
+ "sc_carousel-slide": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 33.53,
+   "in2": 44.34,
+   "in3": 50.13,
+   "after": 1.03
+  }
+ },
+ "sc_cassette": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.56,
+   "in2": 10.77,
+   "in3": 11.08,
+   "after": 1.03
+  }
+ },
+ "sc_chair-wipe": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 4.19,
+   "in2": 45.5,
+   "in3": 48.18,
+   "after": 1.04
+  }
+ },
+ "sc_colour-checker": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.98,
+   "in2": 10.51,
+   "in3": 10.57,
+   "after": 1.03
+  }
+ },
+ "sc_contour-type": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.19,
+   "in2": 1.27,
+   "in3": 1.3,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_coverage": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 7.71,
+   "in2": 47.25,
+   "in3": 61.22,
+   "after": 1.04
+  }
+ },
+ "sc_cross-stitch": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 19.46,
+   "in2": 34.51,
+   "in3": 35.97,
+   "after": 1.03
+  }
+ },
+ "sc_diagonal-split": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 32.38,
+   "in2": 36.24,
+   "in3": 36.54,
+   "after": 1.03
+  }
+ },
+ "sc_drag-drop": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.3,
+   "in2": 24.02,
+   "in3": 32.11,
+   "after": 1.03
+  }
+ },
+ "sc_dumbbell": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.25,
+   "in2": 8.64,
+   "in3": 7.84,
+   "after": 1.03
+  }
+ },
+ "sc_dust-sheet": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 19.59,
+   "in2": 21.28,
+   "in3": 1.87,
+   "after": 1.04
+  }
+ },
+ "sc_film-gate": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 50.77,
+   "in2": 54.69,
+   "in3": 52.51,
+   "after": 1.03
+  }
+ },
+ "sc_float-card": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 31.78,
+   "in2": 41.52,
+   "in3": 40.35,
+   "after": 1.04
+  }
+ },
+ "sc_floating-shelf": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.58,
+   "in2": 1.74,
+   "in3": 1.87,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_flowchart": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.62,
+   "in2": 3.25,
+   "in3": 7.47,
+   "after": 1.03
+  }
+ },
+ "sc_focus-peaking": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.78,
+   "in2": 5.41,
+   "in3": 5.51,
+   "after": 1.03
+  }
+ },
+ "sc_footnote": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.1,
+   "in2": 4.24,
+   "in3": 4.21,
+   "after": 1.03
+  }
+ },
+ "sc_gaffer-marks": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.13,
+   "in2": 1.51,
+   "in3": 1.65,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_gallery-print": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 37.16,
+   "in2": 37.61,
+   "in3": 38.4,
+   "after": 1.03
+  }
+ },
+ "sc_gantt": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.74,
+   "in2": 10.24,
+   "in3": 9.72,
+   "after": 1.03
+  }
+ },
+ "sc_glass-vitrine": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.22,
+   "in2": 14.97,
+   "in3": 15.4,
+   "after": 1.03
+  }
+ },
+ "sc_hairline-border": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.09,
+   "in2": 1.51,
+   "in3": 1.63,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_hang-art": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.62,
+   "in2": 3.88,
+   "in3": 4.38,
+   "after": 1.03
+  }
+ },
+ "sc_headline-stack": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.52,
+   "in2": 5.59,
+   "in3": 6.7,
+   "after": 1.03
+  }
+ },
+ "sc_ink-bleed-type": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.93,
+   "in2": 1.87,
+   "in3": 1.93,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_interview-qa": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.35,
+   "in2": 1.93,
+   "in3": 2.34,
+   "after": 1.03
+  }
+ },
+ "sc_lantern": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.52,
+   "in2": 3.32,
+   "in3": 5.13,
+   "after": 1.03
+  }
+ },
+ "sc_layers-panel": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.0,
+   "in2": 11.32,
+   "in3": 14.06,
+   "after": 1.03
+  }
+ },
+ "sc_light-meter": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.49,
+   "in2": 9.29,
+   "in3": 9.08,
+   "after": 1.03
+  }
+ },
+ "sc_light-switch": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.99,
+   "in2": 128.24,
+   "in3": 22.48,
+   "after": 1.03
+  }
+ },
+ "sc_lighting-diagram": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.15,
+   "in2": 10.72,
+   "in3": 17.95,
+   "after": 1.03
+  }
+ },
+ "sc_line-relief": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 73.81,
+   "in2": 74.18,
+   "in3": 74.95,
+   "after": 1.03
+  }
+ },
+ "sc_lollipop": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.39,
+   "in2": 1.51,
+   "in3": 2.01,
+   "after": 1.03
+  }
+ },
+ "sc_low-poly": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 1.46,
+   "in2": 5.38,
+   "in3": 5.31,
+   "after": 1.04
+  }
+ },
+ "sc_marching-ants": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.11,
+   "in2": 1.55,
+   "in3": 15.22,
+   "after": 1.03
+  }
+ },
+ "sc_mask-morph": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 56.41,
+   "in2": 61.92,
+   "in3": 53.43,
+   "after": 1.03
+  }
+ },
+ "sc_matte-box": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 61.74,
+   "in2": 66.23,
+   "in3": 66.6,
+   "after": 1.03
+  }
+ },
+ "sc_misprint": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.69,
+   "in2": 6.94,
+   "in3": 6.76,
+   "after": 1.03
+  }
+ },
+ "sc_morse": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.13,
+   "in2": 1.27,
+   "in3": 2.12,
+   "after": 1.03
+  }
+ },
+ "sc_nd-filter": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 73.49,
+   "in2": 100.06,
+   "in3": 110.93,
+   "after": 1.03
+  }
+ },
+ "sc_number-line": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.13,
+   "in2": 2.41,
+   "in3": 2.77,
+   "after": 1.03
+  }
+ },
+ "sc_org-chart": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.25,
+   "in2": 2.23,
+   "in3": 3.89,
+   "after": 1.03
+  }
+ },
+ "sc_pan-scan": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 92.69,
+   "in2": 96.85,
+   "in3": 97.07,
+   "after": 1.03
+  }
+ },
+ "sc_paper-shred": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 11.44,
+   "in2": 28.01,
+   "in3": 23.78,
+   "after": 1.03
+  }
+ },
+ "sc_picture-in-picture": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.16,
+   "in2": 9.02,
+   "in3": 9.58,
+   "after": 1.03
+  }
+ },
+ "sc_pin-art": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 53.69,
+   "in2": 53.24,
+   "in3": 54.28,
+   "after": 1.03
+  }
+ },
+ "sc_plant-grow": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.21,
+   "in2": 3.45,
+   "in3": 3.53,
+   "after": 1.03
+  }
+ },
+ "sc_plinth": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.34,
+   "in2": 1.37,
+   "in3": 1.39,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_point-cloud": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 28.92,
+   "in2": 84.66,
+   "in3": 63.56,
+   "after": 1.03
+  }
+ },
+ "sc_posture": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.5,
+   "in2": 6.32,
+   "in3": 5.9,
+   "after": 1.03
+  }
+ },
+ "sc_pressure-map": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.35,
+   "in2": 5.7,
+   "in3": 6.25,
+   "after": 1.03
+  }
+ },
+ "sc_quadrant": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.11,
+   "in2": 2.36,
+   "in3": 2.87,
+   "after": 1.03
+  }
+ },
+ "sc_radial-bars": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.39,
+   "in2": 2.48,
+   "in3": 2.45,
+   "after": 1.03
+  }
+ },
+ "sc_ridgeline": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.26,
+   "in2": 11.19,
+   "in3": 11.13,
+   "after": 1.03
+  }
+ },
+ "sc_rotate-reframe": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 93.45,
+   "in2": 92.35,
+   "in3": 92.19,
+   "after": 1.03
+  }
+ },
+ "sc_rug-unroll": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.25,
+   "in2": 3.04,
+   "in3": 2.99,
+   "after": 1.03
+  }
+ },
+ "sc_ruler-guides": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.26,
+   "in2": 5.17,
+   "in3": 5.4,
+   "after": 1.03
+  }
+ },
+ "sc_seamless-swap": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.94,
+   "in2": 13.85,
+   "in3": 13.46,
+   "after": 1.03
+  }
+ },
+ "sc_seat-map": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.69,
+   "in2": 10.04,
+   "in3": 10.92,
+   "after": 1.03
+  }
+ },
+ "sc_side-table": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.11,
+   "in2": 1.19,
+   "in3": 1.15,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_softbox": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.87,
+   "in2": 56.14,
+   "in3": 8.39,
+   "after": 1.03
+  }
+ },
+ "sc_spec-sheet": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 8.39,
+   "in2": 8.63,
+   "in3": 8.7,
+   "after": 1.03
+  }
+ },
+ "sc_speech-trail": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.06,
+   "in2": 1.2,
+   "in3": 1.22,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_spirit-lift": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 3.88,
+   "in2": 14.35,
+   "in3": 12.65,
+   "after": 1.03
+  }
+ },
+ "sc_stabilise": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.58,
+   "in2": 14.43,
+   "in3": 13.1,
+   "after": 1.03
+  }
+ },
+ "sc_stepper": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.74,
+   "in2": 10.23,
+   "in3": 9.63,
+   "after": 1.03
+  }
+ },
+ "sc_studio-booking": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.91,
+   "in2": 11.66,
+   "in3": 11.35,
+   "after": 1.03
+  }
+ },
+ "sc_subtext": {
+  "status": "beta",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.4,
+   "in2": 1.65,
+   "in3": 1.95,
+   "after": 1.03
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "sc_teleprompter": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 23.16,
+   "in2": 25.6,
+   "in3": 25.11,
+   "after": 1.03
+  }
+ },
+ "sc_thermostat": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.2,
+   "in2": 13.69,
+   "in3": 14.59,
+   "after": 1.03
+  }
+ },
+ "sc_thirds-snap": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 33.92,
+   "in2": 42.6,
+   "in3": 44.21,
+   "after": 1.03
+  }
+ },
+ "sc_throne": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 6.86,
+   "in2": 15.17,
+   "in3": 14.24,
+   "after": 1.03
+  }
+ },
+ "sc_timecode-jog": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.89,
+   "in2": 21.47,
+   "in3": 22.92,
+   "after": 1.03
+  }
+ },
+ "sc_upload-queue": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.9,
+   "in2": 8.54,
+   "in3": 7.88,
+   "after": 1.03
+  }
+ },
+ "sc_video-call": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 1.0,
+   "in1": 16.98,
+   "in2": 45.37,
+   "in3": 45.94,
+   "after": 1.04
+  }
+ },
+ "sc_waffle-chart": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.12,
+   "in2": 8.44,
+   "in3": 8.15,
+   "after": 1.03
+  }
+ },
+ "sc_wall-clock": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.35,
+   "in2": 2.3,
+   "in3": 2.6,
+   "after": 1.03
+  }
+ },
+ "sc_walnut-type": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.55,
+   "in2": 3.88,
+   "in3": 3.64,
+   "after": 1.03
+  }
+ },
+ "sc_watercolour": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.37,
+   "in2": 31.93,
+   "in3": 32.17,
+   "after": 1.03
+  }
+ },
+ "sc_waterfall": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.2,
+   "in2": 11.09,
+   "in3": 10.09,
+   "after": 1.03
+  }
+ },
+ "sc_word-ladder": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.33,
+   "in2": 1.98,
+   "in3": 3.2,
+   "after": 1.03
+  }
+ },
+ "sc_zebras": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.42,
+   "in2": 4.41,
+   "in3": 4.32,
+   "after": 1.03
+  }
+ },
+ "sc_zoom-knob": {
+  "status": "ready",
+  "pack": "studio",
+  "diff": {
+   "before": 0.99,
+   "in1": 2.28,
+   "in2": 40.41,
+   "in3": 45.82,
+   "after": 1.03
+  }
+ },
+ "screenplay-page": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 82.44,
+   "in2": 82.35,
+   "in3": 83.28,
+   "after": 1.03
+  }
+ },
+ "search-suggest": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.43,
+   "in2": 17.01,
+   "in3": 15.67,
+   "after": 1.03
+  }
+ },
+ "shadow-double": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 6.54,
+   "in2": 13.25,
+   "in3": 13.19,
+   "after": 1.03
+  }
+ },
+ "shockwave": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 25.44,
+   "in2": 8.04,
+   "in3": 7.71,
+   "after": 1.03
+  }
+ },
+ "sketch-words": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 10.92,
+   "in2": 12.07,
+   "in3": 12.06,
+   "after": 1.03
+  }
+ },
+ "smoke-fog": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 9.0,
+   "in2": 12.16,
+   "in3": 12.03,
+   "after": 1.03
+  }
+ },
+ "sparkles": {
+  "status": "beta",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 1.38,
+   "in2": 1.18,
+   "in3": 1.2,
+   "after": 1.04
+  },
+  "note": "subtle on this footage: small or light elements that were designed for its pack's backdrop; best on footage that matches the pack"
+ },
+ "speed-lines": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 60.22,
+   "in2": 60.11,
+   "in3": 59.77,
+   "after": 1.03
+  }
+ },
+ "speed-ramp": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 19.55,
+   "in2": 23.55,
+   "in3": 23.97,
+   "after": 1.04
+  }
+ },
+ "split-flap": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.98,
+   "in2": 15.91,
+   "in3": 15.15,
+   "after": 1.03
+  }
+ },
+ "split-screen": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 38.54,
+   "in2": 70.46,
+   "in3": 69.35,
+   "after": 1.04
+  }
+ },
+ "spotlight-isolate": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 68.61,
+   "in2": 67.0,
+   "in3": 67.97,
+   "after": 1.03
+  }
+ },
+ "stat-bars": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 14.04,
+   "in2": 14.44,
+   "in3": 14.23,
+   "after": 1.03
+  }
+ },
+ "sticker-outline": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 19.84,
+   "in2": 36.02,
+   "in3": 35.45,
+   "after": 1.03
+  }
+ },
+ "sticker-pack": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 7.29,
+   "in2": 8.02,
+   "in3": 8.3,
+   "after": 1.03
+  }
+ },
+ "storyboard-deck": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 107.33,
+   "in2": 100.34,
+   "in3": 101.87,
+   "after": 1.03
+  }
+ },
+ "strobe-clones": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 4.76,
+   "in2": 26.92,
+   "in3": 30.25,
+   "after": 1.03
+  }
+ },
+ "text-behind": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 3.78,
+   "in2": 8.65,
+   "in3": 12.64,
+   "after": 1.03
+  }
+ },
+ "text-inside-body": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 67.31,
+   "in2": 70.96,
+   "in3": 69.99,
+   "after": 1.03
+  }
+ },
+ "timeline": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 34.49,
+   "in2": 34.19,
+   "in3": 33.82,
+   "after": 1.03
+  }
+ },
+ "title-card-dive": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 145.88,
+   "in2": 145.78,
+   "in3": 59.57,
+   "after": 1.03
+  }
+ },
+ "triptych": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 77.47,
+   "in2": 110.57,
+   "in3": 113.09,
+   "after": 1.02
+  }
+ },
+ "typewriter": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 30.57,
+   "in2": 30.53,
+   "in3": 31.14,
+   "after": 1.04
+  }
+ },
+ "versus": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 26.16,
+   "in2": 29.28,
+   "in3": 27.2,
+   "after": 1.03
+  }
+ },
+ "vhs": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 17.72,
+   "in2": 12.08,
+   "in3": 11.94,
+   "after": 1.04
+  }
+ },
+ "voice-note": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 5.91,
+   "in2": 6.19,
+   "in3": 6.3,
+   "after": 1.03
+  }
+ },
+ "whip-pan": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 10.68,
+   "in2": 32.37,
+   "in3": 9.54,
+   "after": 1.04
+  }
+ },
+ "window-frame": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 52.34,
+   "in2": 55.31,
+   "in3": 56.21,
+   "after": 1.02
+  }
+ },
+ "word-stamp": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 12.99,
+   "in2": 9.05,
+   "in3": 12.58,
+   "after": 1.03
+  }
+ },
+ "xray-scan": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 0.99,
+   "in1": 32.47,
+   "in2": 33.48,
+   "in3": 18.79,
+   "after": 1.03
+  }
+ },
+ "zoom-through": {
+  "status": "ready",
+  "pack": "noir",
+  "diff": {
+   "before": 1.0,
+   "in1": 40.46,
+   "in2": 151.0,
+   "in3": 14.77,
+   "after": 1.02
+  }
+ }
+}

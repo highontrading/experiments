@@ -1,0 +1,19 @@
+{
+ "id": "lounge",
+ "name": "Lamplit Lounge",
+ "mood": "walnut, parchment and sage, lamp-amber hit",
+ "accent": "FF9A3C",
+ "prefix": "ls_",
+ "count": 100,
+ "light": false,
+ "backdrop": {
+  "hex": "4E4A33",
+  "lab": [
+   31.4,
+   0.0,
+   12.0
+  ],
+  "desc": "warm dim living room, wood and lamps"
+ },
+ "best_for": "Home, cosy talk, books, interiors"
+}

@@ -1,0 +1,89 @@
+/* VIBE FX: "dark luxury" design system. Every effect uses these tokens so the library reads as one product. */
+@font-face { font-family: "Serif"; src: url(/assets/fonts/InstrumentSerif-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Serif"; src: url(/assets/fonts/InstrumentSerif-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Fraunces"; src: url(/assets/fonts/Fraunces.woff2); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url(/assets/fonts/Fraunces-Italic.woff2); font-weight: 400; font-style: italic; }
+@font-face { font-family: "DMSerif"; src: url(/assets/fonts/DMSerifDisplay-Regular.ttf); font-style: normal; }
+@font-face { font-family: "DMSerif"; src: url(/assets/fonts/DMSerifDisplay-Italic.ttf); font-style: italic; }
+@font-face { font-family: "Mono"; src: url(/assets/fonts/IBMPlexMono-Medium.ttf); font-weight: 500; }
+@font-face { font-family: "Mono"; src: url(/assets/fonts/IBMPlexMono-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "SpaceMono"; src: url(/assets/fonts/SpaceMono-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "SpaceMono"; src: url(/assets/fonts/SpaceMono-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Hand"; src: url(/assets/fonts/Caveat-600.ttf); }
+@font-face { font-family: "Condensed"; src: url(/assets/fonts/Anton-Regular.ttf); }
+
+:root {
+  /* colour */
+  --ink: #0B0708;          /* deepest black, warm */
+  --coal: #141416;         /* raised surfaces */
+  --graphite: #1E1E21;
+  --ivory: #F2EDE3;        /* primary text / light */
+  --bone: #D9D2C5;         /* secondary light */
+  --muted: rgba(242, 237, 227, .56);
+  --faint: rgba(242, 237, 227, .28);
+  --hair: rgba(242, 237, 227, .16);   /* hairline borders */
+  /* RED pack ("Rouge Noir"): no orange on crimson. The single accent is champagne; ivory and ink do the work. */
+  --ember: #E6CF9F;        /* champagne: THE accent on red, one hit per effect (name kept for engine compatibility) */
+  --champagne: #E6CF9F;
+  --ember-soft: rgba(230, 207, 159, .20);
+  --gold: #C9A46A;         /* deeper metallic, very rare */
+  --oxblood: #2A060B;      /* darkest red surface */
+  --lacquer: #6E101B;      /* backdrop-matched mid red (tonal cards, shadows) */
+  --crimson: #9E1C2A;      /* backdrop highlight red */
+  --rose: #E9B9B5;         /* pale blush, data second series only */
+  /* type */
+  --serif: "Serif", "Fraunces", Georgia, serif;          /* display headlines, italic for emphasis */
+  --sans: "Inter Display", "Inter", system-ui, sans-serif; /* UI, captions */
+  --mono: "Mono", "SpaceMono", monospace;                /* labels, numbers, meta */
+  /* surfaces */
+  --glass: rgba(24, 6, 9, .55);   /* oxblood-tinted dark glass */
+  --glass-hi: rgba(255, 255, 255, .06);
+  --shadow: 0 30px 80px rgba(20, 0, 4, .55), 0 8px 24px rgba(20, 0, 4, .35);
+  --shadow-sm: 0 12px 30px rgba(0, 0, 0, .45);
+  --r: 28px;               /* card radius */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: var(--sans); color: var(--ivory); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+#frame { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+#world { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 0 0; will-change: transform; }
+#world > *, #frame > .L { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#bgL img, #vid img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.person { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background-size: 100% 100%; background-repeat: no-repeat; }
+.fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: none; }
+.abs { position: absolute; }
+canvas { position: absolute; left: 0; top: 0; }
+
+/* grade: vignette + grain (grain drawn on #grain each frame) */
+#grade { pointer-events: none; background: radial-gradient(120% 85% at 50% 42%, transparent 55%, rgba(14, 0, 3, .55) 100%); }
+#grain { mix-blend-mode: overlay; opacity: .22; }
+
+/* ---------------------------------------------------------------- reusable surfaces */
+.glass { background: var(--glass); border: 1px solid var(--hair); border-radius: var(--r);
+  backdrop-filter: blur(22px) saturate(1.25); -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi); }
+.card { background: linear-gradient(180deg, #1D0C0F, #120709); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: var(--shadow); }
+.paper { background: var(--ivory); color: var(--ink); border-radius: 6px; box-shadow: var(--shadow); }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--hair); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.label { font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.ember { color: var(--ember); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ivory); box-shadow: 0 0 14px rgba(242,237,227,.6); display: inline-block; }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+.serif i, .serif em { font-style: italic; }
+
+/* ---------------------------------------------------------------- reel chrome (HUD) */
+#HUD { pointer-events: none; }
+#hudBar { position: absolute; left: 72px; right: 72px; top: 132px; height: 3px; display: flex; gap: 6px; }
+#hudBar i { flex: 1; height: 3px; border-radius: 2px; background: rgba(242, 237, 227, .16); overflow: hidden; position: relative; }
+#hudBar i b { position: absolute; inset: 0; background: var(--ivory); transform-origin: 0 50%; }
+#hudTop { position: absolute; left: 72px; right: 72px; top: 160px; display: flex; justify-content: space-between; align-items: center; }
+#hudBrand { font-family: var(--mono); font-weight: 700; font-size: 22px; letter-spacing: .28em; color: var(--ivory); display: flex; align-items: center; gap: 14px; }
+#hudCount { font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: .2em; color: var(--muted); }
+#hudCount b { color: var(--ivory); font-weight: 700; }
+#hudName { position: absolute; left: 66px; top: 196px; height: 120px; width: 950px; overflow: hidden; }
+#hudName .nm { position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: 96px; line-height: 116px; white-space: nowrap; color: var(--ivory); letter-spacing: -.015em; }
+#hudName .nm i { font-style: italic; color: var(--ivory); }
+#hudCat { position: absolute; left: 72px; top: 316px; font-family: var(--mono); font-size: 22px; letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }
