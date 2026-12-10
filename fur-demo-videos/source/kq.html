@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>FUR — On Kindness</title>
+<script src="engine.js"></script><script src="common.js"></script><script src="kq_timeline.js"></script></head>
+<body><canvas id="c"></canvas>
+<script>
+const W = 1920, H = 1080; window.FPS = 30; window.DURATION = 60;
+// narration starts
+const S = [9.0, 16.0, 25.2, 32.6]; const D = KQ.map((k) => k.d); const P = KQ.map((k) => [0].concat(k.pauses.slice(0, -1)));
+const Ecue = (i) => S[i] + D[i];
+const N = 108, GAP = 0.075;
+let ctx, PAPER, CLOTH;
+
+// ---------- textures ----------
+function makePaper() {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const g = x.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, W * 0.75); g.addColorStop(0, '#FBF3E7'); g.addColorStop(1, '#EBD9C2');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // mottling
+  for (let k = 0; k < 3; k++) { x.save(); x.globalAlpha = 0.05; x.globalCompositeOperation = 'multiply'; x.scale(2 + k * 2, 2 + k * 2); x.fillStyle = x.createPattern(E.grain[k], 'repeat'); x.filter = 'blur(2px)'; x.fillRect(0, 0, W, H); x.restore(); }
+  // lokta fibres
+  const r = E.rng(77); x.lineCap = 'round';
+  for (let i = 0; i < 2600; i++) {
+    const px = r() * W, py = r() * H, len = 6 + r() * 34, a = r() * 6.28, cv = (r() - 0.5) * 12;
+    x.strokeStyle = r() < 0.7 ? `rgba(150,110,70,${0.05 + r() * 0.08})` : `rgba(255,255,250,${0.25 + r() * 0.3})`; x.lineWidth = 0.4 + r() * 0.8;
+    x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a) * len / 2 + cv, py + Math.sin(a) * len / 2 - cv, px + Math.cos(a) * len, py + Math.sin(a) * len); x.stroke();
+  }
+  return c;
+}
+function makeCloth() {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const g = x.createRadialGradient(W * 0.6, H * 0.45, 0, W * 0.6, H * 0.45, W * 0.8); g.addColorStop(0, '#6A1B2B'); g.addColorStop(0.55, '#45111C'); g.addColorStop(1, '#1E060C');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // weave
+  x.globalAlpha = 0.07; for (let y = 0; y < H; y += 3) { x.fillStyle = y % 6 ? '#000' : '#C8606A'; x.fillRect(0, y, W, 1); }
+  for (let xx = 0; xx < W; xx += 3) { x.fillStyle = xx % 6 ? '#000' : '#B04A55'; x.fillRect(xx, 0, 1, H); }
+  x.globalAlpha = 1;
+  // soft folds of the robe
+  for (let k = 0; k < 7; k++) {
+    const fx = (k / 7) * W * 1.3 - W * 0.15, lg = x.createLinearGradient(fx - 160, 0, fx + 160, 0);
+    lg.addColorStop(0, 'rgba(0,0,0,0)'); lg.addColorStop(0.5, k % 2 ? 'rgba(255,170,150,0.05)' : 'rgba(0,0,0,0.12)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.save(); x.translate(fx, H / 2); x.rotate(0.35); x.translate(-fx, -H / 2); x.fillStyle = lg; x.fillRect(fx - 160, -H, 320, H * 3); x.restore();
+  }
+  return c;
+}
+
+// ---------- mala ----------
+const angOf = (i) => Math.PI / 2 + GAP + (i / (N - 1)) * (2 * Math.PI - 2 * GAP); // 0 = beginning (bottom-left side), N-1 = end
+function bead(x, cx, cy, r, lit, appear, lightAng) {
+  if (appear <= 0) return; const s = r * E.outCubic(appear);
+  // shadow
+  x.fillStyle = 'rgba(10,0,4,0.45)'; x.beginPath(); x.ellipse(cx + s * 0.25, cy + s * 0.45, s * 1.05, s * 0.8, 0, 0, 6.283); x.fill();
+  if (lit > 0.01) { const gg = x.createRadialGradient(cx, cy, 0, cx, cy, s * 4.2); gg.addColorStop(0, `rgba(255,200,110,${0.42 * lit})`); gg.addColorStop(1, 'rgba(255,200,110,0)'); x.fillStyle = gg; x.beginPath(); x.arc(cx, cy, s * 4.2, 0, 6.283); x.fill(); }
+  const hx = cx + Math.cos(lightAng) * s * 0.42, hy = cy + Math.sin(lightAng) * s * 0.42;
+  const base = E.mix('#4A2A18', '#E2A23C', lit), mid = E.mix('#6B4228', '#F6CF7A', lit), hi = E.mix('#C99A74', '#FFF6DA', lit);
+  const g = x.createRadialGradient(hx, hy, s * 0.05, cx, cy, s);
+  g.addColorStop(0, hi); g.addColorStop(0.25, mid); g.addColorStop(0.8, base); g.addColorStop(1, E.mix('#2A160C', '#9A6420', lit));
+  x.fillStyle = g; x.beginPath(); x.arc(cx, cy, s, 0, 6.283); x.fill();
+  // seed texture dimples (bodhi seed feel)
+  x.fillStyle = `rgba(30,12,4,${0.18 * (1 - lit)})`; for (let k = 0; k < 4; k++) { const a = k * 1.7 + cx * 0.01; x.beginPath(); x.arc(cx + Math.cos(a) * s * 0.45, cy + Math.sin(a) * s * 0.45, s * 0.12, 0, 6.283); x.fill(); }
+}
+function mala(x, t, o) {
+  const { cx, cy, R, appearAt, litOf, lightAng, threadP, rot = 0 } = o;
+  const br = Math.min(13, R * Math.PI / N * 0.92);
+  // thread
+  x.save(); x.strokeStyle = 'rgba(214,120,60,0.75)'; x.lineWidth = 1.6;
+  const tp = E.inOutSine(threadP); if (tp > 0) { x.beginPath(); x.arc(cx, cy, R, Math.PI / 2 + GAP * 0.5 + rot, Math.PI / 2 + GAP * 0.5 + rot + (2 * Math.PI - GAP) * tp); x.stroke(); }
+  x.restore();
+  // guru bead + tassel
+  const ga = Math.PI / 2 + rot, gx = cx + Math.cos(ga) * R, gy = cy + Math.sin(ga) * R;
+  const gp = E.smooth(E.prog(threadP, 0.85, 1));
+  if (gp > 0) {
+    x.save(); x.globalAlpha = gp;
+    for (let k = 0; k < 26; k++) { const sw = Math.sin(t * 0.9 + k * 0.4) * 5; x.strokeStyle = k % 3 ? 'rgba(232,150,40,0.85)' : 'rgba(180,60,40,0.8)'; x.lineWidth = 1.3; x.beginPath(); x.moveTo(gx + (k - 13) * 0.9, gy + br * 1.6); x.quadraticCurveTo(gx + (k - 13) * 1.6 + sw * 0.5, gy + br * 4, gx + (k - 13) * 2.2 + sw, gy + br * 7.5 + (k % 4) * 3); x.stroke(); }
+    x.fillStyle = '#B8461F'; x.fillRect(gx - br * 0.9, gy + br * 1.2, br * 1.8, br * 0.8);
+    x.restore();
+    bead(x, gx, gy, br * 1.45, Math.max(litOf(0), litOf(N - 1)) * 0.8, gp, lightAng);
+  }
+  for (let i = 0; i < N; i++) {
+    const a = angOf(i) + rot, bx = cx + Math.cos(a) * R, by = cy + Math.sin(a) * R;
+    bead(x, bx, by, br, litOf(i), E.prog(t, appearAt(i), appearAt(i) + 0.5), lightAng);
+  }
+}
+// soft cradle arcs ("hands") around a span of beads
+function cradle(x, cx, cy, R, i0, i1, a, rot = 0) {
+  if (a <= 0) return; const a0 = angOf(i0) + rot, a1 = angOf(i1) + rot;
+  x.save(); x.lineCap = 'round';
+  [[R + 34, 2.2], [R - 34, 2.2], [R + 50, 1]].forEach(([rr, lw], k) => {
+    x.strokeStyle = E.rgba('#F6D58C', a * (k === 2 ? 0.35 : 0.8)); x.lineWidth = lw; x.shadowColor = 'rgba(255,200,120,0.9)'; x.shadowBlur = 18;
+    const m = (a0 + a1) / 2, h = (a1 - a0) / 2 * E.outCubic(a);
+    x.beginPath(); x.arc(cx, cy, rr, m - h, m + h); x.stroke();
+  });
+  x.restore();
+}
+
+// ---------- scenes ----------
+function scenePaper(x, t, kind) {
+  x.drawImage(PAPER, 0, 0);
+  x.save(); x.translate(W / 2, H / 2); x.rotate(t * 0.01); x.translate(-W / 2, -H / 2);
+  x.strokeStyle = E.rgba(E.C.goldDeep, 0.1); x.lineWidth = 1.2; E.drawSet(x, E.mandalaSet(W / 2, H / 2, 700, 24), kind === 'open' ? E.prog(t, 0, 6) : 1, 0.6); x.restore();
+  E.motes(x, t, { n: 34, seed: 501, col: E.C.goldDeep, a: 0.35, size: 0.9, speed: 0.4 });
+  if (kind === 'open') {
+    E.rtext(x, 'WORDS OF HIS HOLINESS THE DALAI LAMA', W / 2, H * 0.4, t, 1.0, { size: 20, track: 9, color: E.C.goldDeep, out: 5.6 });
+    E.rule(x, W / 2, H * 0.435, 240, E.prog(t, 1.3, 2.4), E.C.goldDeep, 1 - E.prog(t, 5.6, 6.2));
+    E.rtext(x, 'On Kindness', W / 2, H * 0.56, t, 1.6, { size: 150, font: E.F.disp, italic: true, weight: 500, color: E.C.maroon, out: 5.6, dur: 1.8 });
+  } else {
+    const t0 = 46.4;
+    const q = 'Right from the moment of our birth, we are under the care and kindness of our parents, and later in life, when we are oppressed by sickness and become old, we are again dependent on the kindness of others. Since at the beginning and end of our lives we are so dependent on others’ kindness, how can it be that in the middle we neglect kindness towards others?';
+    E.rwords(x, q, W / 2, H * 0.38, t, t0, { size: 54, font: E.F.disp, weight: 500, color: E.C.maroon, maxW: 1500, lh: 1.3, perWord: 0.035, dur: 0.9,
+      wordStyle: (w) => /kindness/i.test(w) ? { color: '#B07A12', italic: true } : null });
+    E.rule(x, W / 2, H * 0.655, 260, E.prog(t, t0 + 2.6, t0 + 3.6), E.C.goldDeep);
+    E.rtext(x, 'HIS HOLINESS THE XIV DALAI LAMA', W / 2, H * 0.705, t, t0 + 3.0, { size: 20, track: 8, color: '#6A4A40' });
+    E.logo(x, E.img, W / 2, H * 0.855, 520, E.prog(t, t0 + 4.2, t0 + 6.4), 0.9);
+  }
+}
+
+function sceneMala(x, t) {
+  x.drawImage(CLOTH, 0, 0);
+  // ring placement: right side, then centred & larger for the question
+  const mv = E.inOutCubic(E.prog(t, 30.4, 32.6));
+  const cx = E.lerp(W * 0.69, W * 0.5, mv), cy = H * 0.5, R = E.lerp(330, 400, mv);
+  const lightAng = -2.3 + Math.sin(t * 0.15) * 0.5;
+  // life progress along the ring (0..1)
+  const life = t < S[1] ? 0.12 * E.smooth(E.prog(t, S[0], Ecue(0))) : 0.12 + 0.88 * E.inOutSine(E.prog(t, S[1], S[1] + P[1][2] + 0.4));
+  const appearAt = (i) => { const f = i / (N - 1); if (f <= 0.12) return S[0] + f / 0.12 * (D[0] - 0.6); return S[1] + E.lerp(0, P[1][2] + 0.4, Math.acos(1 - 2 * ((f - 0.12) / 0.88)) / Math.PI) - 0.2; };
+  const begin = E.smooth(E.prog(t, S[0] + P[0][1], S[0] + P[0][1] + 1.6));
+  const end = E.smooth(E.prog(t, S[1] + P[1][2], S[1] + P[1][2] + 1.6));
+  // cascade into the middle after the question
+  const casc = E.prog(t, Ecue(3) + 0.6, Ecue(3) + 5.6);
+  const litOf = (i) => {
+    const f = i / (N - 1); let l = 0;
+    if (f < 0.14) l = Math.max(l, begin * (1 - E.smooth(E.prog(f, 0.08, 0.14))));
+    if (f > 0.86) l = Math.max(l, end * E.smooth(E.prog(f, 0.86, 0.92)));
+    const dm = Math.min(f, 1 - f) * 2; // 0 at ends, 1 at middle
+    l = Math.max(l, E.smooth(E.prog(casc * 1.15 - dm, 0, 0.15)));
+    // middle "neglect" dims a touch during the question
+    return l;
+  };
+  // ambient light pool
+  const pool = x.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 1.6); pool.addColorStop(0, `rgba(255,190,120,${0.06 + 0.12 * casc})`); pool.addColorStop(1, 'rgba(255,190,120,0)');
+  x.fillStyle = pool; x.fillRect(0, 0, W, H);
+  mala(x, t, { cx, cy, R, appearAt, litOf, lightAng, threadP: E.prog(t, 7.0, 9.2) });
+  // travelling life-light
+  if (t > S[0] - 0.3 && t < S[1] + P[1][2] + 1.8) {
+    const a = angOf(Math.round(life * (N - 1))) , px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
+    const la = E.win(t, S[0] - 0.3, S[1] + P[1][2] + 1.8, 0.8, 1.2) * (t > S[1] + P[1][1] && t < S[1] + P[1][2] ? 0.55 : 1);
+    const lg = x.createRadialGradient(px, py, 0, px, py, 60); lg.addColorStop(0, `rgba(255,246,220,${0.95 * la})`); lg.addColorStop(0.2, `rgba(255,210,130,${0.5 * la})`); lg.addColorStop(1, 'rgba(255,200,120,0)');
+    x.fillStyle = lg; x.beginPath(); x.arc(px, py, 60, 0, 6.283); x.fill();
+  }
+  cradle(x, cx, cy, R, 0, 12, E.win(t, S[0] + P[0][1] - 0.2, Ecue(2) + 0.6, 1.6, 1.0));
+  cradle(x, cx, cy, R, N - 13, N - 1, E.win(t, S[1] + P[1][2] - 0.2, Ecue(2) + 0.6, 1.6, 1.0));
+  // labels at beginning & end
+  const la = E.win(t, S[2] + 0.2, Ecue(2) + 0.8, 0.8, 0.8);
+  const lab = (s, i, dx, al) => { const a = angOf(i); E.text(x, s, cx + Math.cos(a) * (R + 92) + dx, cy + Math.sin(a) * (R + 92), { size: 17, track: 7, color: '#F6D58C', a: al, align: 'center' }); };
+  lab('BEGINNING', 5, -30, la); lab('END', N - 6, 20, E.win(t, S[2] + P[2][1] - 1.6, Ecue(2) + 0.8, 0.8, 0.8) * (t > S[2] + 1.2 ? 1 : 0));
+  E.text(x, 'THE MIDDLE', cx, cy - R - 54, { size: 17, track: 7, color: '#F6D58C', a: E.win(t, S[3] + 0.2, Ecue(3) + 3.2, 0.8, 0.8) });
+  // depth bokeh
+  E.motes(x, t, { n: 16, seed: 601, a: 0.25, size: 4.5, speed: 0.25, col: '#FFC98A' });
+  E.motes(x, t, { n: 40, seed: 602, a: 0.5, size: 0.8, speed: 0.5 });
+
+  // ---- type ----
+  const st = { font: E.F.disp, weight: 500, color: '#FBEFDF', maxW: 760, lh: 1.22, align: 'left', size: 66, dur: 0.9, shadow: 0.35,
+    wordStyle: (w) => /kindness/i.test(w) ? { color: '#F3C969', italic: true } : null };
+  const LX = 150;
+  const timed = (i, groups) => (k) => { let g = 0; while (g + 1 < groups.length && k >= groups[g + 1][0]) g++; const [k0, ts] = groups[g]; const k1 = g + 1 < groups.length ? groups[g + 1][0] : groups.wEnd; const te = g + 1 < groups.length ? groups[g + 1][1] : D[i]; return S[i] + ts + (k - k0) * Math.max(0.12, (te - ts - 0.35) / (k1 - k0)); };
+  const g0 = [[0, 0], [7, P[0][1]]]; g0.wEnd = 17;
+  E.rwords(x, 'Right from the moment of our birth, we are under the care and kindness of our parents,', LX, H * 0.5, t, 0, { ...st, out: S[1] - 0.6, starts: timed(0, g0) });
+  const g1 = [[0, 0], [4, P[1][1]], [13, P[1][2]]]; g1.wEnd = 22;
+  E.rwords(x, 'and later in life, when we are oppressed by sickness and become old, we are again dependent on the kindness of others.', LX, H * 0.5, t, 0, { ...st, size: 60, out: S[2] - 0.6, starts: timed(1, g1) });
+  const g2 = [[0, 0], [9, P[2][1]]]; g2.wEnd = 16;
+  E.rwords(x, 'Since at the beginning and end of our lives we are so dependent on others’ kindness,', LX, H * 0.5, t, 0, { ...st, out: 30.2, starts: timed(2, g2) });
+  const g3 = [[0, 0], [8, P[3][1]]]; g3.wEnd = 13;
+  E.rwords(x, 'how can it be that in the middle we neglect kindness towards others?', cx, cy, t, 0, { ...st, align: 'center', maxW: 600, size: 74, lh: 1.16, out: 43.2, starts: timed(3, g3) });
+}
+
+window.render = (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  if (t < 7.6) E.layer(0, 1, (x) => scenePaper(x, t, 'open'));
+  if (t > 44.6) E.layer(0, 1, (x) => scenePaper(x, t, 'end'));
+  if (t > 5.8 && t < 46.4) {
+    const irisIn = E.inOutCubic(E.prog(t, 5.8, 7.6)), irisOut = E.inOutCubic(E.prog(t, 44.6, 46.4));
+    const cxI = t < 20 ? W * 0.69 : W * 0.5;
+    E.layer(1, 1, (x) => {
+      sceneMala(x, t);
+      const rr = (t < 20 ? irisIn : 1 - irisOut) * Math.hypot(W, H) * 0.75;
+      x.globalCompositeOperation = 'destination-in';
+      const g = x.createRadialGradient(cxI, H / 2, Math.max(0, rr - 160), cxI, H / 2, rr + 1);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    });
+  }
+  E.finish(ctx, t, { fade: Math.max(1 - E.prog(t, 0, 1.0), E.prog(t, 58.6, 60)), vignette: 0.36, grain: 0.06 });
+};
+boot(W, H, async () => { PAPER = makePaper(); CLOTH = makeCloth(); }).then(() => { ctx = E.ctx; });
+</script></body></html>

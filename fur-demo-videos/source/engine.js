@@ -307,7 +307,7 @@
     const { size, font = E.F.body, weight = 400, italic = false, maxW, track = 0 } = o;
     ctx.save(); ctx.font = `${italic ? 'italic ' : ''}${weight} ${size}px ${font}`; ctx.letterSpacing = track + 'px';
     const words = str.split(' '); const sp = ctx.measureText(' ').width; const lines = [[]]; let lw = 0;
-    words.forEach((w) => { const ww = ctx.measureText(w).width; if (lw + ww > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ w, ww }); lw += ww + sp; });
+    words.forEach((w, wi) => { const st = o.wordStyle ? o.wordStyle(w, wi) : null; if (st) ctx.font = `${(st.italic ?? italic) ? 'italic ' : ''}${weight} ${size}px ${font}`; const ww = ctx.measureText(w).width; if (st) ctx.font = `${italic ? 'italic ' : ''}${weight} ${size}px ${font}`; if (lw + ww > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ w, ww }); lw += ww + sp; });
     ctx.restore(); return { lines, sp };
   };
   E.rwords = (ctx, str, cx, cy, t, t0, o = {}) => {
@@ -320,7 +320,7 @@
       let x = align === 'center' ? cx - lw / 2 : cx;
       ln.forEach((w) => {
         const st = starts ? starts(k) : t0 + k * perWord; const p = E.outCubic(E.prog(t, st, st + dur));
-        E.text(ctx, w.w, x, y, { ...o, align: 'left', a: (o.a ?? 1) * p * q, blur: (1 - p) * 8 + (1 - q) * 5, dy: (1 - p) * 14 });
+        const ws = o.wordStyle ? o.wordStyle(w.w, k) : null; E.text(ctx, w.w, x, y, { ...o, ...(ws || {}), align: 'left', a: (o.a ?? 1) * p * q, blur: (1 - p) * 8 + (1 - q) * 5, dy: (1 - p) * 14 });
         x += w.ww + sp; k++;
       });
       y += size * lh;
