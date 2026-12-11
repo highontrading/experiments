@@ -8,7 +8,7 @@ Demo films made for **furhhdl.org**. Every frame is drawn in code in the Foundat
 | 2 | `FUR_02_Gurukul_16x9.mp4` | 1920×1080 · 30 fps | 0:59 | Programme film / Gurukul call for applications |
 | 3 | `FUR_03_Interfaith-Confluence_9x16.mp4` | 1080×1920 · 30 fps | 0:28 | Instagram / Reels / Shorts quote reel |
 | 4 | `FUR_04_On-Kindness_Quote_16x9.mp4` | 1920×1080 · 30 fps | 1:00 | Animated quote: "On Kindness" (mala-bead concept, v1) |
-| 6 | `FUR_06_On-Kindness_Paper-Collage_9x16.mp4` | 1080×1920 · 30 fps | 0:43 | Animated quote: "On Kindness" in Vox-style paper-collage motion graphics (v2) |
+| 6 | `FUR_06_On-Kindness_Paper-Collage_9x16.mp4` | 1080×1920 · 30 fps | 0:43 | Animated quote: "On Kindness", paper-collage motion graphics with one continuous camera move (v3) |
 
 Audio: English narration (ElevenLabs), original instrumental score, and a synthesised Tibetan singing bowl on key moments. Mixed to −16 LUFS for web and social.
 
@@ -73,7 +73,9 @@ Audio: English narration (ElevenLabs), original instrumental score, and a synthe
 
 Quote: *"Right from the moment of our birth, we are under the care and kindness of our parents, and later in life, when we are oppressed by sickness and become old, we are again dependent on the kindness of others. Since at the beginning and end of our lives we are so dependent on others' kindness, how can it be that in the middle we neglect kindness towards others?"* — His Holiness the XIV Dalai Lama
 
-**Style.** Vox-style editorial collage. Monochrome photo cut-outs with torn paper-sticker borders and soft drop shadows sit on graph paper or a dark, warm fog. Playfair Display italic type builds word by word, in sync with the narration. One saffron accent word per scene, with hand-drawn marker underlines and circles. Calendar pages and Tibetan prayer slips (*om mani padme hum*) flutter past. A code-drawn prayer-bead mala swings as a pendulum in the opening.
+**Style.** Vox-style editorial collage, built as one continuous world with no cuts. The camera glides slowly from scene to scene with smooth easing, while parallax layers move at different depths and every frame is motion-blurred from several sub-frames. Paper scenes meet dark scenes at torn paper edges, so moving between them feels like sliding from one sheet of paper onto another. Soft lotus petals drift past the lens during each glide.
+
+Monochrome photo cut-outs sit on graph paper or a dark, warm fog. They have torn paper-sticker borders and soft drop shadows, and they keep floating gently. Playfair Display italic type blurs in word by word, in sync with the narration. One saffron key word per scene has a soft glow and a hand-drawn underline or circle. A code-drawn prayer-bead mala swings as a pendulum in the opening.
 
 **Scene by scene:**
 
@@ -85,11 +87,11 @@ Quote: *"Right from the moment of our birth, we are under the care and kindness 
 | sickness and old age | hands on a cane |
 | dependent on others | an old hand held |
 | beginning and end | a life drawn as a saffron thread, with BEGINNING and END tags |
-| in the middle | the camera pushes into the empty middle of the thread |
+| in the middle | the ends soften and blur while a saffron light pulses in the empty middle of the thread |
 | we neglect kindness | a rose drains of colour, and the word *kindness* dims |
 | close | two butter lamps are lit and *kindness* glows again, then the Foundation logo |
 
-**Sound.** Kept calm and minimal: the same narration, the meditative score and two singing-bowl strikes (at the opening and when the lamps light), plus very faint paper rustles on the paper transitions.
+**Sound.** Kept calm and minimal: the same narration and meditative score, singing-bowl strikes at the opening, when the lamps light and on the logo, and a very soft airy swell under each camera glide.
 
 **Photo credits.** All CC0 / public domain, via rawpixel. Each item is listed with its rawpixel ID:
 - small hand in a parent's palm: 5903916
@@ -101,7 +103,7 @@ Quote: *"Right from the moment of our birth, we are under the care and kindness 
 
 **Fonts.** Playfair Display, Libre Baskerville and Noto Serif Tibetan (all SIL Open Font License).
 
-Source: `source/kq2.html` with `source/kq2_words.js`, which holds the word timings for the narration. Cut-outs are in `source/img2/`.
+Source: `source/kq3.html` with `source/kq3_lib.js` and `source/kq2_words.js`, which holds the word timings for the narration. Cut-outs are in `source/img2/`. The earlier cut-based version is kept as `source/kq2.html`.
 
 ## Before public release — please confirm with the Foundation
 

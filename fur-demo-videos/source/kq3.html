@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>FUR — On Kindness (continuous collage)</title>
+<style>
+@font-face{font-family:"Playfair Display";src:url("../fonts/PlayfairDisplay.woff2") format("woff2");font-weight:400 900;font-style:normal}
+@font-face{font-family:"Playfair Display";src:url("../fonts/PlayfairDisplay-Italic.woff2") format("woff2");font-weight:400 900;font-style:italic}
+@font-face{font-family:"Libre Baskerville";src:url("../fonts/LibreBaskerville[wght].ttf");font-weight:400 700;font-style:normal}
+@font-face{font-family:"Noto Serif Tibetan";src:url("../fonts/NotoSerifTibetan[wght].ttf");font-weight:100 900}
+html,body{margin:0;background:#000;overflow:hidden} canvas{display:block}
+</style>
+<script src="engine.js"></script><script src="kq2_words.js"></script><script src="kq3_lib.js"></script></head>
+<body><canvas id="c"></canvas>
+<script>
+// One continuous collage world. The camera glides between scenes (no cuts);
+// parallax layers, sub-frame motion blur, everything drifts gently at all times.
+const W = 1080, H = 1920; window.FPS = 30; window.DURATION = 43;
+const O = [4.6, 11.4, 20.2, 26.9];
+const wt = (l, i) => O[l] + WT[l][i][1];
+const SAF = '#E0892B', SAF_P = '#D4762A', INK = '#2B2526', CREAM = '#F3ECE2', DULL = '#6E625C';
+const FT = '"Playfair Display"', FB = '"Libre Baskerville"';
+let ctx, IMG = {}, SPR = {}, GRIDPAT, GRIDTILE, FOG, PET = [], FRAME, BGB;
+
+// ---------------------------------------------------------------- world
+const SC = [
+  { x: 0, y: 0, bg: 'grid', fn: sIntro }, { x: 0, y: 1850, bg: 'dark', fn: sBirth }, { x: 0, y: 3700, bg: 'grid', fn: sParents },
+  { x: 1300, y: 3700, bg: 'dark', fn: sLater }, { x: 1300, y: 5550, bg: 'grid', fn: sOld }, { x: 1300, y: 7400, bg: 'dark', fn: sOthers },
+  { x: 2600, y: 7400, bg: 'grid', fn: sLine }, { x: 2600, y: 9250, bg: 'dark', fn: sNeglect }, { x: 2600, y: 11100, bg: 'dark', fn: sLamps },
+];
+// glide i : SC[i] -> SC[i+1]
+const GL = [[3.1, 4.85], [6.1, 7.7], [9.75, 11.5], [12.3, 13.8], [15.25, 16.8], [18.4, 20.15], [28.35, 29.95], [31.1, 32.8]];
+const ss = (u) => { u = E.clamp(u); return u * u * u * (u * (u * 6 - 15) + 10); }; // smootherstep (C2)
+const T_END = 38.0; // dissolve to logo card
+function camAt(t) {
+  let x = SC[0].x, y = SC[0].y;
+  GL.forEach(([a, b], i) => { const u = ss(E.prog(t, a, b)); x += (SC[i + 1].x - SC[i].x) * u; y += (SC[i + 1].y - SC[i].y) * u; });
+  // slow breathing drift so the frame is never static
+  x += 12 * Math.sin(t * 2 * Math.PI / 17); y += 22 * Math.sin(t * 2 * Math.PI / 13 + 0.7);
+  const z = 1 + 0.012 * Math.sin(t * 2 * Math.PI / 11) + 0.05 * (ss(E.prog(t, 25.6, 28.3)) - ss(E.prog(t, 28.35, 29.95)));
+  return { x, y, z };
+}
+// place a layer with parallax p relative to a scene; local (0,0) = screen centre when the camera rests on the scene
+const VIS = (cam, s) => 1 - E.smooth(E.prog(Math.hypot(cam.x - s.x, cam.y - s.y), 520, 1000));
+function P(x, cam, s, p = 1) { x.translate(W / 2, H / 2); x.scale(cam.z, cam.z); x.translate(-(cam.x - s.x) * p, -(cam.y - s.y) * p); }
+
+// ---------------------------------------------------------------- textures
+function makeGridTile() {
+  const T = 384, c = sprite(T, T, () => {}), x = c.getContext('2d');
+  x.fillStyle = '#EEE8DE'; x.fillRect(0, 0, T, T);
+  // seamless mottling: blur a 3x3 repeat, keep the centre
+  const big = sprite(T * 3, T * 3, (b) => { b.fillStyle = b.createPattern(E.grain[1], 'repeat'); b.fillRect(0, 0, T * 3, T * 3); });
+  x.save(); x.globalAlpha = 0.06; x.globalCompositeOperation = 'multiply'; x.filter = 'blur(1.6px)'; x.drawImage(big, -T, -T); x.restore();
+  x.lineWidth = 1;
+  for (let v = 0; v < T; v += 32) {
+    const maj = v % 192 === 0; x.strokeStyle = maj ? 'rgba(80,70,62,0.11)' : 'rgba(80,70,62,0.055)';
+    x.beginPath(); x.moveTo(v + 0.5, 0); x.lineTo(v + 0.5, T); x.stroke(); x.beginPath(); x.moveTo(0, v + 0.5); x.lineTo(T, v + 0.5); x.stroke();
+  }
+  const r = E.rng(31); x.lineCap = 'round';
+  for (let i = 0; i < 120; i++) {
+    const px = r() * T, py = r() * T, len = 5 + r() * 24, a = r() * 6.28, col = r() < 0.7 ? `rgba(140,110,80,${0.03 + r() * 0.05})` : `rgba(255,255,252,${0.2 + r() * 0.3})`, lw = 0.4 + r() * 0.7;
+    for (const ox of [-T, 0, T]) for (const oy of [-T, 0, T]) { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); x.moveTo(px + ox, py + oy); x.lineTo(px + ox + Math.cos(a) * len, py + oy + Math.sin(a) * len); x.stroke(); }
+  }
+  return c;
+}
+function makeFog() {
+  const c = sprite(W, H, () => {}), x = c.getContext('2d'); const r = E.rng(9);
+  for (let i = 0; i < 42; i++) {
+    const px = r() * W, py = r() * H, rr = 180 + r() * 420, a = 0.025 + r() * 0.05;
+    for (const ox of [-W, 0, W]) for (const oy of [-H, 0, H]) {
+      const g = x.createRadialGradient(px + ox, py + oy, 0, px + ox, py + oy, rr); g.addColorStop(0, `rgba(205,170,160,${a})`); g.addColorStop(1, 'rgba(205,170,160,0)');
+      x.fillStyle = g; x.fillRect(px + ox - rr, py + oy - rr, rr * 2, rr * 2);
+    }
+  }
+  return c;
+}
+function makePetals() {
+  // soft lotus petals that sweep past the lens during glides
+  const mk = (col, hi) => sprite(260, 520, (x, w, h) => {
+    const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, hi); g.addColorStop(1, col);
+    x.fillStyle = g; x.beginPath(); x.moveTo(w / 2, 8); x.bezierCurveTo(w * 1.02, h * 0.3, w * 0.9, h * 0.8, w / 2, h - 8); x.bezierCurveTo(w * 0.1, h * 0.8, -w * 0.02, h * 0.3, w / 2, 8); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,0.08)'; x.lineWidth = 2; x.beginPath(); x.moveTo(w / 2, 30); x.quadraticCurveTo(w * 0.56, h * 0.5, w / 2, h - 30); x.stroke();
+  });
+  const dark = mk('#1C0A0E', '#3A1419'), saf = mk('#B8541F', '#E89A4A');
+  PET = [blurred(dark, 3), blurred(saf, 4), blurred(dark, 9), blurred(saf, 12)];
+}
+function drawBg(x, type, cam, t) {
+  if (type === 'grid') {
+    const m = new DOMMatrix().translate(W / 2, H / 2).scale(cam.z).translate(-cam.x * 0.9 - W / 2, -cam.y * 0.9 - H / 2);
+    GRIDPAT.setTransform(m); x.fillStyle = GRIDPAT; x.fillRect(0, 0, W, H);
+    const g = x.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.5, H * 0.78);
+    g.addColorStop(0, 'rgba(255,253,248,0.35)'); g.addColorStop(0.55, 'rgba(255,253,248,0)'); g.addColorStop(1, 'rgba(70,50,40,0.22)');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+  } else {
+    const g = x.createRadialGradient(W * 0.5, H * 0.42, 0, W * 0.5, H * 0.5, H * 0.78);
+    g.addColorStop(0, '#3A2427'); g.addColorStop(0.5, '#221517'); g.addColorStop(1, '#0C0708');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.save(); x.globalCompositeOperation = 'screen';
+    [[0.5, 0.9, 6], [0.32, 0.7, -9]].forEach(([p, a, v]) => {
+      const ox = ((-(cam.x * p + v * t)) % W + W) % W, oy = ((-(cam.y * p)) % H + H) % H; x.globalAlpha = a;
+      for (const dx of [-W, 0]) for (const dy of [-H, 0]) x.drawImage(FOG, ox + dx, oy + dy);
+    });
+    x.restore();
+  }
+}
+function background(x, cam, t) {
+  let bi = 0, bd = 1e9; SC.forEach((sc, i) => { const d = Math.hypot(sc.x - cam.x, sc.y - cam.y); if (d < bd) { bd = d; bi = i; } });
+  drawBg(x, SC[bi].bg, cam, t);
+  [bi - 1, bi + 1].forEach((j) => {
+    if (j < 0 || j >= SC.length || SC[j].bg === SC[bi].bg) return;
+    const A = SC[bi], B = SC[j], dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    const mx = W / 2 + ((A.x + B.x) / 2 - cam.x) * cam.z, my = H / 2 + ((A.y + B.y) / 2 - cam.y) * cam.z;
+    if ((W / 2 - mx) * ux + (H / 2 - my) * uy < -1700) return; // boundary far beyond the frame
+    const path = new Path2D(), edge = [];
+    for (let sp = -2300; sp <= 2300; sp += 14) {
+      const sw = sp / cam.z, e = (E.fbm1(sw * 0.0035, 5 + j, 4) * 34 + E.noise1(sw * 0.045, 9 + j) * 5) * cam.z;
+      edge.push([mx + nx * sp + ux * e, my + ny * sp + uy * e]);
+    }
+    edge.forEach((p, k) => (k ? path.lineTo(p[0], p[1]) : path.moveTo(p[0], p[1])));
+    path.lineTo(mx + nx * 2300 + ux * 4200, my + ny * 2300 + uy * 4200); path.lineTo(mx - nx * 2300 + ux * 4200, my - ny * 2300 + uy * 4200); path.closePath();
+    const paperFar = B.bg === 'grid';
+    if (paperFar) {
+      // paper sheet lies over the dark ground: shadow falls toward the dark side
+      x.save(); x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 46; x.shadowOffsetX = -ux * 14; x.shadowOffsetY = -uy * 14; x.fillStyle = '#E9E2D6'; x.fill(path); x.restore();
+      x.save(); x.clip(path); drawBg(x, 'grid', cam, t); x.restore();
+    } else {
+      // dark ground beyond the torn edge of the current sheet: draw dark there, then the sheet's shadow on it
+      x.save(); x.clip(path); drawBg(x, 'dark', cam, t);
+      const inv = new Path2D(); inv.moveTo(edge[0][0], edge[0][1]); edge.forEach((p) => inv.lineTo(p[0], p[1]));
+      inv.lineTo(mx + nx * 2300 - ux * 4200, my + ny * 2300 - uy * 4200); inv.lineTo(mx - nx * 2300 - ux * 4200, my - ny * 2300 - uy * 4200); inv.closePath();
+      x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 46; x.shadowOffsetX = ux * 14; x.shadowOffsetY = uy * 14; x.fillStyle = '#000'; x.fill(inv); x.restore();
+    }
+    x.save(); x.strokeStyle = 'rgba(255,251,242,0.75)'; x.lineWidth = 2.2 * cam.z; x.beginPath(); edge.forEach((p, k) => (k ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]))); x.stroke(); x.restore();
+  });
+}
+function petals(x, cam, t) {
+  GL.forEach(([a, b], i) => {
+    if (t < a - 0.6 || t > b + 0.6) return;
+    const A = SC[i], B = SC[i + 1], dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    const M = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }, u = E.prog(t, a, b);
+    const set = [[1, -140, 660, 0.85, 0, 1.7], [-1, 260, 680, 0.7, 1, 1.5], [1, 520, 600, 0.5, 3, 1.9]];
+    set.forEach(([side, along, out, sc, k, p], j) => {
+      const wx = M.x + ux * along + nx * out * side, wy = M.y + uy * along + ny * out * side;
+      const sx = W / 2 + (wx - cam.x) * p * cam.z, sy = H / 2 + (wy - cam.y) * p * cam.z;
+      if (sx < -500 || sx > W + 500 || sy < -600 || sy > H + 600) return;
+      const img = PET[k];
+      x.save(); x.translate(sx, sy); x.rotate((j % 2 ? -1 : 1) * (0.5 + 0.9 * u) + Math.atan2(ny, nx) * side); x.scale(sc, sc);
+      x.globalAlpha = 0.85; x.drawImage(img, -img.width / 2, -img.height / 2); x.restore();
+    });
+  });
+}
+
+// ---------------------------------------------------------------- elements
+function sticker(x, img, cx, cy, w, o = {}) {
+  const { rot = 0, a = 1, dark = false, t = 0, seed = 0, amp = 1 } = o; if (a <= 0.003 || !img) return;
+  const fy = Math.sin(t * 0.9 + seed) * 9 * amp, fx = Math.sin(t * 0.6 + seed * 2) * 5 * amp, fr = Math.sin(t * 0.5 + seed) * 0.012 * amp;
+  const h = w * img.height / img.width;
+  x.save(); x.globalAlpha *= a; x.translate(cx + fx, cy + fy); x.rotate(rot + fr);
+  x.shadowColor = dark ? 'rgba(0,0,0,0.6)' : 'rgba(40,24,16,0.32)'; x.shadowBlur = 34; x.shadowOffsetX = 7; x.shadowOffsetY = 22 + fy * 0.4;
+  x.drawImage(img, -w / 2, -h / 2, w, h); x.restore();
+}
+// word-synced italic phrase (local coords). Slow blur-in, gentle rise, glow on the key word.
+function phrase(x, t, l, rows, cy, o = {}) {
+  const col = o.color || CREAM, qOut = o.out ? E.smooth(E.prog(t, o.out, o.out + 0.7)) : 0, q = 1 - qOut;
+  if (q <= 0.002) return; let y = cy - qOut * 40;
+  rows.forEach(([i0, i1, size], r) => {
+    if (r) y += rows[r - 1][2] * 0.30 + size * 0.86 + 8;
+    x.save(); x.font = `italic 500 ${size}px ${FT}`; x.letterSpacing = '0px';
+    const ws = []; for (let i = i0; i <= i1; i++) ws.push(WT[l][i][0]);
+    const sp = x.measureText(' ').width, wd = ws.map((w) => x.measureText(w).width); x.restore();
+    const tot = wd.reduce((s, v) => s + v, 0) + sp * (ws.length - 1); let xx = (o.cx ?? 0) - tot / 2;
+    ws.forEach((w, k) => {
+      const i = i0 + k, st = wt(l, i) - 0.16, p = 1 - Math.pow(1 - E.prog(t, st, st + 0.95), 4);
+      const acc = o.acc && o.acc.includes(i), c = acc ? (o.accColor || SAF) : col;
+      E.text(x, w, xx, y, { size, font: FT, italic: true, weight: 500, color: c, align: 'left', a: p * q * (o.a ?? 1), blur: (1 - p) * 14 + qOut * 10, dy: (1 - p) * 22, shadow: o.shadow || 0 });
+      if (acc && o.glow !== false) {
+        const gp = E.smooth(E.prog(t, st + 0.35, st + 1.4)) * q;
+        x.save(); x.globalCompositeOperation = o.dark === false ? 'multiply' : 'screen'; x.globalAlpha = (o.dark === false ? 0.18 : 0.5) * gp;
+        E.text(x, w, xx, y, { size, font: FT, italic: true, weight: 500, color: o.dark === false ? '#E8A060' : '#FFB25A', align: 'left', blur: 18 }); x.restore();
+      }
+      if (o.mark && o.mark.i === i) marker(x, xx, y + size * 0.16, wd[k], E.prog(t, o.mark.t, o.mark.t + 0.9), o.mark.col || SAF, q);
+      xx += wd[k] + sp;
+    });
+  });
+}
+// slow drifting objects inside a local region (no wrapping pops: fade at region edge)
+function drift(x, t, set, o) {
+  const r = E.rng(o.seed), n = o.n; const its = [];
+  for (let i = 0; i < n; i++) its.push({ z: r(), x0: (r() - 0.5) * o.rx * 2, y0: o.bands[i % o.bands.length] + (r() - 0.5) * o.bandH, ph: r() * 6.28, vph: 0.5 + r() * 0.9, r0: r() * 6.28, vr: (r() - 0.5) * 0.5, k: Math.floor(r() * 50), vx: o.vx * (0.6 + r() * 0.8) });
+  its.sort((a, b) => a.z - b.z).forEach((it) => {
+    const span = o.rx * 2 + 400; let px = ((it.x0 + it.vx * t) % span + span * 1.5) % span - span / 2;
+    const fade = 1 - E.smooth(E.prog(Math.abs(px), o.rx - 120, o.rx + 100));
+    const py = it.y0 + Math.sin(t * 0.7 + it.ph) * 26;
+    const bank = it.z < 0.3 ? set + 'BB' : it.z < 0.55 ? set + 'B' : set, arr = SPR[bank], img = arr[it.k % arr.length];
+    const sc = (o.scale || 1) * (0.5 + it.z * 0.6), flip = Math.cos(it.ph + it.vph * t), fx = Math.sign(flip) * Math.max(0.15, Math.abs(flip));
+    x.save(); x.globalAlpha *= fade * (o.a ?? 1) * (0.45 + 0.55 * it.z); x.translate(px, py); x.rotate(it.r0 + it.vr * t); x.scale(sc * fx, sc);
+    if (it.z >= 0.55) { x.shadowColor = 'rgba(0,0,0,0.3)'; x.shadowBlur = 16; x.shadowOffsetY = 10; }
+    x.drawImage(img, -img.width / 2, -img.height / 2); x.restore();
+  });
+}
+
+// ---------------------------------------------------------------- scenes (local coords, centre = 0,0)
+function sIntro(x, t, cam, s) {
+  x.save(); P(x, cam, s, 1);
+  const drop = ss(E.prog(t, 0.1, 2.4)), amp = 0.1 * (0.6 + 0.4 * Math.exp(-t / 3));
+  const ang = amp * Math.sin(t * 2 * Math.PI / 3.4 + 0.4) * E.smooth(E.prog(t, 0.3, 1.8));
+  malaPendulum(x, t, 0, -1000 - (1 - drop) * 900, 300, ang, 1, true, 1.55);
+  x.restore();
+  x.save(); P(x, cam, s, 1.12);
+  E.rtext(x, 'On', 0, 330, t, 1.0, { size: 92, font: FT, italic: true, weight: 500, color: INK, dur: 1.4, rise: 22 });
+  E.rtext(x, 'Kindness', 0, 510, t, 1.35, { size: 196, font: FT, italic: true, weight: 500, color: SAF_P, dur: 1.6, rise: 26 });
+  E.rule(x, 0, 596, 360, E.smooth(E.prog(t, 1.9, 3.1)), '#B9A898', 1, true);
+  E.rtext(x, 'WORDS OF HIS HOLINESS THE DALAI LAMA', 0, 666, t, 2.1, { size: 26, font: FB, track: 7, color: '#5A4E49', dur: 1.4 });
+  x.restore();
+}
+function sBirth(x, t, cam, s) {
+  x.save(); P(x, cam, s, 0.8); x.globalAlpha *= VIS(cam, s); glow(x, 0, 240, 1000, 0.95); motes(x, t, 0, 560, 900, 36, 0.7, 2); x.restore();
+  x.save(); P(x, cam, s, 1); sticker(x, IMG.baby, 0, 330, 900, { rot: -0.03, dark: true, t, seed: 1 }); x.restore();
+  x.save(); P(x, cam, s, 1.12); phrase(x, t, 0, [[0, 3, 88], [4, 6, 112]], -430, { acc: [6], shadow: 0.35 }); x.restore();
+}
+function sParents(x, t, cam, s) {
+  x.save(); P(x, cam, s, 1); sticker(x, IMG.mother, 10, 340, 760, { rot: 0.022, t, seed: 2 }); x.restore();
+  x.save(); P(x, cam, s, 1.12); phrase(x, t, 0, [[7, 11, 82], [12, 13, 136], [14, 16, 84]], -680, { color: INK, accColor: SAF_P, acc: [13], dark: false, mark: { i: 13, t: wt(0, 13) + 0.55, col: SAF_P } }); x.restore();
+}
+function sLater(x, t, cam, s) {
+  x.save(); P(x, cam, s, 0.75); x.globalAlpha *= VIS(cam, s); glow(x, 0, 0, 760, 0.4, '230,170,140'); drift(x, t, 'cal', { seed: 14, n: 6, rx: 760, bands: [-640, 620, -420, 460], bandH: 220, vx: -55, scale: 1.0, a: 0.8 }); x.restore();
+  x.save(); P(x, cam, s, 1.25); x.globalAlpha *= VIS(cam, s); drift(x, t, 'cal', { seed: 3, n: 3, rx: 760, bands: [-760, 760, 300], bandH: 120, vx: -80, scale: 1.15 }); x.restore();
+  x.save(); P(x, cam, s, 1.12); phrase(x, t, 1, [[0, 1, 116], [2, 3, 116]], -70, { acc: [3], shadow: 0.55 }); x.restore();
+}
+function sOld(x, t, cam, s) {
+  x.save(); P(x, cam, s, 1); sticker(x, IMG.cane, 20, 440, 920, { rot: -0.035, t, seed: 3 }); x.restore();
+  x.save(); P(x, cam, s, 1.12); phrase(x, t, 1, [[4, 7, 80], [8, 9, 120], [10, 12, 100]], -650, { color: INK, accColor: SAF_P, acc: [12], dark: false }); x.restore();
+}
+function sOthers(x, t, cam, s) {
+  x.save(); P(x, cam, s, 0.8); x.globalAlpha *= VIS(cam, s); glow(x, 0, 300, 900, 0.85); motes(x, t, 0, 640, 900, 30, 0.55, 8); x.restore();
+  x.save(); P(x, cam, s, 1); sticker(x, IMG.care, 0, 370, 820, { rot: 0.03, dark: true, t, seed: 4 }); x.restore();
+  x.save(); P(x, cam, s, 1.12); phrase(x, t, 1, [[13, 16, 80], [17, 19, 116], [20, 21, 92]], -590, { acc: [19], shadow: 0.35, mark: { i: 19, t: wt(1, 19) + 0.5 } }); x.restore();
+}
+function sLine(x, t, cam, s) {
+  const Y = 250, X0 = -460, X1 = 460;
+  const mid = ss(E.prog(t, wt(3, 4) - 0.4, wt(3, 7) + 0.6));        // focus on the middle
+  x.save(); P(x, cam, s, 1);
+  const endA = 1 - 0.5 * mid;
+  x.save(); if (mid > 0.02) x.filter = `blur(${(3.5 * mid).toFixed(2)}px)`;
+  sticker(x, IMG.baby, -300, 70, 330, { rot: -0.05, t, seed: 5, amp: 0.6, a: endA * E.smooth(E.prog(t, wt(2, 3) - 0.6, wt(2, 3) + 0.4)) });
+  sticker(x, IMG.cane, 300, 76, 340, { rot: 0.04, t, seed: 6, amp: 0.6, a: endA * E.smooth(E.prog(t, wt(2, 5) - 0.6, wt(2, 5) + 0.4)) });
+  ring(x, -300, 76, 215, 160, E.prog(t, wt(2, 12), wt(2, 12) + 1.1), SAF_P, 6, -0.1, endA);
+  ring(x, 300, 80, 222, 165, E.prog(t, wt(2, 14), wt(2, 14) + 1.1), SAF_P, 6, 0.08, endA);
+  x.restore();
+  // the thread of a life
+  const lp = E.inOutSine(E.prog(t, wt(2, 0) - 0.2, wt(2, 6) + 0.5));
+  x.save(); x.strokeStyle = '#C86A2C'; x.lineWidth = 4; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(X0, Y); for (let k = 1; k <= 80; k++) { const u = k / 80; if (u > lp) break; x.lineTo(E.lerp(X0, X1, u), Y + Math.sin(u * 9) * 1.5); } x.stroke();
+  x.fillStyle = '#C86A2C'; x.globalAlpha = E.smooth(E.prog(lp, 0, 0.05)); x.beginPath(); x.arc(X0, Y, 9, 0, 6.283); x.fill(); x.globalAlpha = E.smooth(E.prog(lp, 0.95, 1)); x.beginPath(); x.arc(X1, Y, 9, 0, 6.283); x.fill(); x.globalAlpha = 1;
+  x.strokeStyle = 'rgba(43,37,38,0.3)'; x.lineWidth = 2; for (let k = 1; k < 12; k++) { const u = k / 12; if (u > lp) break; x.beginPath(); x.moveTo(E.lerp(X0, X1, u), Y - 10); x.lineTo(E.lerp(X0, X1, u), Y + 10); x.stroke(); }
+  x.restore();
+  x.save(); x.globalAlpha *= endA; tag(x, 'BEGINNING', -310, Y + 72, E.smooth(E.prog(t, wt(2, 3), wt(2, 3) + 0.9)), -0.04); tag(x, 'END', 310, Y + 72, E.smooth(E.prog(t, wt(2, 5), wt(2, 5) + 0.9)), 0.03); x.restore();
+  if (mid > 0) {
+    glow(x, 0, Y, 420, 0.9 * mid, '230,140,60');
+    x.save(); x.strokeStyle = INK; x.globalAlpha = 0.7 * mid; x.lineWidth = 2.2; x.setLineDash([10, 9]);
+    E.drawPoly(x, [[-150, Y + 44], [-150, Y + 60], [0, Y + 60], [0, Y + 76], [0, Y + 60], [150, Y + 60], [150, Y + 44]], E.inOutSine(mid)); x.restore();
+    tag(x, 'THE MIDDLE', 0, Y + 132, E.smooth(E.prog(mid, 0.4, 1)), -0.02);
+    const pulse = 0.5 + 0.5 * Math.sin((t - wt(3, 7)) * 3);
+    x.save(); x.fillStyle = SAF_P; x.globalAlpha = mid; x.beginPath(); x.arc(0, Y, 11 + 3 * pulse, 0, 6.283); x.fill();
+    x.globalAlpha = mid * 0.3 * (1 - pulse); x.beginPath(); x.arc(0, Y, 26 + 24 * (1 - pulse), 0, 6.283); x.fill(); x.restore();
+  }
+  x.restore();
+  x.save(); P(x, cam, s, 1.12);
+  phrase(x, t, 2, [[0, 3, 86], [4, 8, 86]], -630, { color: INK, accColor: SAF_P, acc: [3, 5], dark: false, out: wt(2, 9) - 0.75 });
+  phrase(x, t, 2, [[9, 12, 86], [13, 15, 104]], -630, { color: INK, accColor: SAF_P, acc: [15], dark: false, out: wt(3, 0) - 0.75 });
+  phrase(x, t, 3, [[0, 3, 94], [4, 7, 94]], -630, { color: INK, accColor: SAF_P, acc: [7], dark: false });
+  x.restore();
+}
+function sNeglect(x, t, cam, s) {
+  const fade = E.smooth(E.prog(t, wt(3, 9), wt(3, 12) + 1.0));
+  x.save(); P(x, cam, s, 0.75); x.globalAlpha *= VIS(cam, s); glow(x, 0, 380, 820, 0.75 * (1 - 0.6 * fade)); drift(x, t, 'tib', { seed: 21, n: 4, rx: 640, bands: [-120, 160], bandH: 260, vx: 18, scale: 0.8, a: 0.5 }); x.restore();
+  x.save(); P(x, cam, s, 1);
+  sticker(x, IMG.rose, -10, 420, 960, { rot: -0.02, dark: true, t, seed: 7 });
+  sticker(x, IMG.roseMono, -10, 420, 960, { rot: -0.02, dark: true, t, seed: 7, a: fade });
+  x.restore();
+  x.save(); P(x, cam, s, 1.12);
+  phrase(x, t, 3, [[8, 9, 84]], -570, { shadow: 0.35 });
+  phrase(x, t, 3, [[10, 10, 176]], -380, { acc: [10], accColor: E.mix(SAF, DULL, fade), shadow: 0.35, glow: fade < 0.5 });
+  phrase(x, t, 3, [[11, 12, 84]], -240, { shadow: 0.35 });
+  x.restore();
+}
+function sLamps(x, t, cam, s) {
+  const f1 = E.prog(t, 33.0, 34.1), f2 = E.prog(t, 33.5, 34.6), lit = E.smooth(Math.max(f1 * 0.6, (f1 + f2) / 2));
+  x.save(); P(x, cam, s, 0.8); x.globalAlpha *= VIS(cam, s); glow(x, 0, 220, 1200, 1.25 * lit); motes(x, t, 0, 300, 700, 38, 0.8 * lit, 11); x.restore();
+  x.save(); P(x, cam, s, 1);
+  const lw = 900, lh = lw * IMG.lamps.height / IMG.lamps.width, cy = 480 + Math.sin(t * 0.6) * 5, lx = -lw / 2, ly = cy - lh / 2, rim = ly + lh * 0.045;
+  flame(x, t, lx + lw * 0.2435, rim + 16, 1.9, f1, 3); flame(x, t, lx + lw * 0.7575, rim + 16, 1.9, f2, 8);
+  x.save(); x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 34; x.shadowOffsetY = 22; x.drawImage(IMG.lamps, lx, ly, lw, lh); x.restore();
+  x.save(); x.globalCompositeOperation = 'soft-light'; x.globalAlpha = 0.55 * lit; const lg = x.createRadialGradient(0, rim, 0, 0, rim, 700); lg.addColorStop(0, '#FFC070'); lg.addColorStop(1, 'rgba(255,192,112,0)'); x.fillStyle = lg; x.fillRect(lx, ly - 40, lw, lh + 60); x.restore();
+  glow(x, lx + lw * 0.2435, rim - 40, 260, 1.4 * f1); glow(x, lx + lw * 0.7575, rim - 40, 260, 1.4 * f2);
+  x.restore();
+  x.save(); P(x, cam, s, 1.12);
+  E.rtext(x, 'kindness', 0, -260, t, 33.8, { size: 184, font: FT, italic: true, weight: 500, color: SAF, dur: 2.0, rise: 26 });
+  x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = 0.5 * E.smooth(E.prog(t, 34.3, 36.0)); E.text(x, 'kindness', 0, -260, { size: 184, font: FT, italic: true, weight: 500, color: '#FFB860', blur: 26 }); x.restore();
+  E.rule(x, 0, -170, 300, E.smooth(E.prog(t, 35.0, 36.4)), '#9C7A5C', 1, true);
+  E.rtext(x, 'HIS HOLINESS THE XIV DALAI LAMA', 0, -100, t, 35.3, { size: 24, font: FB, track: 7, color: '#D9C9B6', dur: 1.6 });
+  x.restore();
+}
+function logoCard(x, t) {
+  const a = ss(E.prog(t, T_END, T_END + 1.8)); if (a <= 0) return;
+  x.save(); x.globalAlpha = a;
+  const cam = { x: 0, y: 40 * (t - T_END), z: 1.03 - 0.03 * ss(E.prog(t, T_END, T_END + 3)) }; drawBg(x, 'grid', cam, t);
+  E.logo(x, IMG.logo, W / 2, 900, 820, E.prog(t, T_END + 1.0, T_END + 3.2));
+  E.rule(x, W / 2, 1060, 320, E.smooth(E.prog(t, T_END + 2.0, T_END + 3.2)), '#B9A898', 1, true);
+  E.rtext(x, 'furhhdl.org', W / 2, 1126, t, T_END + 2.4, { size: 30, font: FB, track: 4, color: '#6E625C', dur: 1.4 });
+  x.restore();
+}
+
+function frame(x, t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; x.globalCompositeOperation = 'source-over';
+  const cam = camAt(t);
+  if (t < T_END + 1.9) {
+    background(x, cam, t);
+    SC.forEach((s) => { if (Math.abs(cam.x - s.x) < 1900 && Math.abs(cam.y - s.y) < 2700) s.fn(x, t, cam, s); });
+    petals(x, cam, t);
+  }
+  logoCard(x, t);
+}
+
+const SHUTTER = 0.5 / 30;
+window.render = (t) => {
+  const fx = FRAME.getContext('2d');
+  const c0 = camAt(Math.max(0, t - SHUTTER / 2)), c1 = camAt(t + SHUTTER / 2);
+  const px = Math.hypot(c1.x - c0.x, c1.y - c0.y) * 1.2 + 6, SUB = Math.max(4, Math.min(14, Math.ceil(px / 2.8)));
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over';
+  for (let k = 0; k < SUB; k++) {
+    const tk = Math.max(0, t + (k / (SUB - 1) - 0.5) * SHUTTER);
+    fx.save(); frame(fx, tk); fx.restore();
+    ctx.globalAlpha = 1 / (k + 1); ctx.drawImage(FRAME, 0, 0);
+  }
+  ctx.globalAlpha = 1;
+  const fade = Math.max(1 - E.smooth(E.prog(t, 0, 0.9)), E.smooth(E.prog(t, DURATION - 1.1, DURATION)));
+  E.finish(ctx, t, { vignette: 0.28, grain: 0.055, fade });
+};
+
+(async () => {
+  E.init(W, H); ctx = E.ctx;
+  await Promise.all(['italic 500 40px "Playfair Display"', '500 40px "Playfair Display"', '400 20px "Libre Baskerville"', '400 20px "Noto Serif Tibetan"'].map((f) => document.fonts.load(f, 'Aaༀ་མ')));
+  await document.fonts.ready;
+  [IMG.baby, IMG.mother, IMG.cane, IMG.care, IMG.rose, IMG.roseMono, IMG.lamps, IMG.logo] = await Promise.all(['img2/baby.png', 'img2/mother.png', 'img2/cane.png', 'img2/care.png', 'img2/rose.png', 'img2/rose_mono.png', 'img2/lamps.png', 'logo.png'].map((n) => E.loadImg(n)));
+  GRIDTILE = makeGridTile(); GRIDPAT = ctx.createPattern(GRIDTILE, 'repeat'); FOG = makeFog(); makePetals(); makeSprites();
+  FRAME = sprite(W, H, () => {}); BGB = sprite(W, H, () => {});
+  window.READY = true;
+})();
+</script></body></html>
