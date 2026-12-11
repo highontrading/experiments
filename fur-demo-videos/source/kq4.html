@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>FUR — On Kindness (v4)</title>
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url("../fonts/CormorantGaramond[wght].ttf");font-weight:300 700;font-style:normal}
+@font-face{font-family:"Cormorant Garamond";src:url("../fonts/CormorantGaramond-Italic[wght].ttf");font-weight:300 700;font-style:italic}
+@font-face{font-family:"Libre Baskerville";src:url("../fonts/LibreBaskerville[wght].ttf");font-weight:400 700;font-style:normal}
+html,body{margin:0;background:#000;overflow:hidden} canvas{display:block}
+</style>
+<script src="engine.js"></script><script src="kq4_vo.js"></script></head>
+<body><canvas id="c"></canvas>
+<script>
+// "On Kindness" v4 — slow, still, reverent.
+// Gold line drawings trace themselves over a lacquer-maroon ground, the photograph
+// dissolves in beneath them, and the words of the quote arrive with the voice.
+const W = 1080, H = 1920; window.FPS = 30; window.DURATION = 82;
+const FD = '"Cormorant Garamond"', FB = '"Libre Baskerville"';
+const CREAM = '#F3E9DA', GOLD = '#E9BE4E', GOLD_D = '#B8903A', DIM = '#7A5A4A';
+let ctx, IMG = {}, LA = {}, MOTES = [];
+const ss = (u) => { u = E.clamp(u); return u * u * u * (u * (u * 6 - 15) + 10); };
+const win = (t, a, b, fi = 1.4, fo = 1.4) => ss(E.prog(t, a, a + fi)) * (1 - ss(E.prog(t, b - fo, b)));
+
+// ---------------------------------------------------------------- scenes
+// photo scenes: [key, start, end, centreY, scale]
+const PHOTO = [
+  { k: 'baby', a: 6.2, b: 12.8, cy: 800, s: 1.0, ph: 0 },
+  { k: 'mother', a: 11.6, b: 19.6, cy: 800, s: 1.0, ph: 1 },
+  { k: 'old', a: 18.6, b: 23.9, cy: 800, s: 1.0, ph: 2 },
+  { k: 'cane', a: 22.8, b: 28.9, cy: 800, s: 1.0, ph: 3 },
+  { k: 'care', a: 27.8, b: 35.0, cy: 800, s: 1.0, ph: 4 },
+  { k: 'rose', a: 52.6, b: 59.8, cy: 820, s: 1.0, ph: -1 },
+];
+const MALA = { a: 34.0, b: 53.8 };
+const QUOTE = { a: 58.6, b: 77.2 };
+const LOGO = 76.2;
+
+// ---------------------------------------------------------------- ground
+function ground(x, t) {
+  const g = x.createRadialGradient(W / 2, 820, 60, W / 2, 900, 1250);
+  g.addColorStop(0, '#3E1019'); g.addColorStop(0.55, '#250810'); g.addColorStop(1, '#0F0307');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // faint lacquer texture
+  x.save(); x.globalAlpha = 0.05; x.globalCompositeOperation = 'overlay'; x.fillStyle = x.createPattern(E.grain[3], 'repeat'); x.fillRect(0, 0, W, H); x.restore();
+}
+function lightPool(x, cx, cy, r, a, col = '#7A2A22') {
+  if (a <= 0) return; const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+  g.addColorStop(0, E.rgba(col, 0.55 * a)); g.addColorStop(1, E.rgba(col, 0)); x.fillStyle = g; x.fillRect(cx - r, cy - r, r * 2, r * 2);
+}
+function makeMotes() { const r = E.rng(77); for (let i = 0; i < 46; i++) MOTES.push({ x: r() * W, y: r() * H, s: 0.6 + r() * 1.8, v: 4 + r() * 10, ph: r() * 6.28, a: 0.15 + r() * 0.35 }); }
+function motes(x, t, a) {
+  x.save(); x.globalCompositeOperation = 'screen';
+  MOTES.forEach((m) => {
+    const y = ((m.y - t * m.v) % H + H) % H, xx = m.x + Math.sin(t * 0.21 + m.ph) * 18;
+    const tw = 0.5 + 0.5 * Math.sin(t * 0.7 + m.ph * 3); const al = a * m.a * tw; if (al < 0.01) return;
+    const g = x.createRadialGradient(xx, y, 0, xx, y, m.s * 5); g.addColorStop(0, `rgba(255,214,140,${al})`); g.addColorStop(1, 'rgba(255,214,140,0)');
+    x.fillStyle = g; x.fillRect(xx - m.s * 5, y - m.s * 5, m.s * 10, m.s * 10);
+  });
+  x.restore();
+}
+// thin thangka-style mount line
+function mount(x, a) {
+  if (a <= 0) return; x.save(); x.globalAlpha = a; x.strokeStyle = 'rgba(233,190,78,0.28)'; x.lineWidth = 1.2;
+  const m = 46; x.strokeRect(m, m, W - 2 * m, H - 2 * m);
+  x.strokeStyle = 'rgba(233,190,78,0.12)'; x.strokeRect(m + 9, m + 9, W - 2 * m - 18, H - 2 * m - 18);
+  x.fillStyle = 'rgba(233,190,78,0.4)';
+  [[m, m], [W - m, m], [m, H - m], [W - m, H - m]].forEach(([px, py]) => { x.save(); x.translate(px, py); x.rotate(Math.PI / 4); x.fillRect(-3.5, -3.5, 7, 7); x.restore(); });
+  x.restore();
+}
+
+// ---------------------------------------------------------------- line-art reveal
+async function loadLA(k) {
+  const [ph, ink, tm] = await Promise.all([`pl/${k}_photo.png`, `pl/${k}_ink.png`, `pl/${k}_time.png`].map(E.loadImg));
+  const w = ink.width, h = ink.height;
+  const rd = (im) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(im, 0, 0); return g.getImageData(0, 0, w, h).data; };
+  const di = rd(ink), dt = rd(tm); const n = w * h; const I = new Float32Array(n), T = new Float32Array(n); const idx = [];
+  for (let i = 0; i < n; i++) { I[i] = di[i * 4] / 255; T[i] = dt[i * 4] / 255; if (I[i] > 0.02) idx.push(i); }
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d'); const id = cx.createImageData(w, h);
+  LA[k] = { ph, w, h, I, T, idx: Int32Array.from(idx), cv, cx, id, last: null };
+}
+// p: draw progress 0..1, sheen: band position 0..1 (or <0 none)
+function lineLayer(k, p, sheen) {
+  const L = LA[k]; const key = p.toFixed(4) + '|' + sheen.toFixed(3); if (L.last === key) return L.cv; L.last = key;
+  const d = L.id.data, { I, T, idx, w, h } = L; d.fill(0);
+  const sp = sheen * (w + h * 0.6) * 1.3 - 0.15 * (w + h);
+  for (let j = 0; j < idx.length; j++) {
+    const i = idx[j]; const u = (p - T[i]) / 0.035; if (u <= 0) continue;
+    const r = u >= 1 ? 1 : u; const tip = u < 2.2 ? 1 - u / 2.2 : 0; // bright pen tip at the drawing front
+    const px = i % w, py = (i / w) | 0;
+    let sh = 0; if (sheen > 0) { const dd = (px + py * 0.6 - sp) / 90; sh = Math.exp(-dd * dd); }
+    const b = Math.min(1, 0.0 + tip * 0.6 + sh * 0.55);
+    const o = i * 4; d[o] = 233 + (255 - 233) * b; d[o + 1] = 186 + (246 - 186) * b; d[o + 2] = 74 + (214 - 74) * b; d[o + 3] = 255 * I[i] * r;
+  }
+  L.cx.putImageData(L.id, 0, 0); return L.cv;
+}
+function photoScene(x, t, S) {
+  const a = win(t, S.a, S.b, 1.5, 1.5); if (a <= 0) return;
+  const L = LA[S.k], u = E.prog(t, S.a, S.b);
+  const z = S.s * (1.0 + 0.055 * ss(u)), dy = -18 * u;
+  const pDraw = E.inOutSine(E.prog(t, S.a + 0.2, S.a + 3.0));
+  const pPh = ss(E.prog(t, S.a + 1.7, S.a + 4.2));
+  const lineA = 1 - 0.74 * ss(E.prog(t, S.a + 3.2, S.a + 5.2));
+  const sheen = E.prog(t, S.a + 2.4, S.a + 4.6);
+  x.save(); x.globalAlpha = a;
+  lightPool(x, W / 2, S.cy, 760, a * (0.4 + 0.6 * pPh));
+  x.translate(W / 2, S.cy + dy); x.scale(z, z);
+  if (pPh > 0) {
+    x.save(); x.globalAlpha = a * pPh; if (pPh < 0.98) x.filter = `blur(${((1 - pPh) * 7).toFixed(2)}px)`;
+    x.drawImage(L.ph, -L.w / 2, -L.h / 2); x.restore();
+  }
+  if (pDraw > 0 && lineA > 0.01) {
+    x.save(); x.globalAlpha = a * lineA; x.globalCompositeOperation = pPh > 0.5 ? 'screen' : 'source-over';
+    x.drawImage(lineLayer(S.k, pDraw, sheen > 0 && sheen < 1 ? sheen : -1), -L.w / 2, -L.h / 2); x.restore();
+  }
+  x.restore();
+}
+
+// ---------------------------------------------------------------- captions (the quote, word by word with the voice)
+const GOLDW = /^(birth|kindness|others|beginning|end|middle|care)/i;
+function wordStyle(w) { return GOLDW.test(w) ? { italic: true, color: GOLD, weight: 500 } : null; }
+function caption(x, t, i, cy, o = {}) {
+  const P = PH[i]; const end = o.out ?? (P.words[P.words.length - 1][2] + (o.hold ?? 2.6));
+  const q = 1 - ss(E.prog(t, end, end + 1.2)); if (t < P.words[0][1] - 0.1 || q <= 0) return;
+  const size = o.size ?? 70, lh = o.lh ?? 1.22, maxW = o.maxW ?? 880;
+  const str = P.words.map((w) => w[0].replace("'", '’')).join(' ');
+  const fo = { size, font: FD, weight: 500, maxW, wordStyle };
+  const { lines, sp } = E.layoutWords(x, str, fo);
+  let y = cy - (lines.length * size * lh) / 2 + size * 0.8, k = 0;
+  lines.forEach((ln) => {
+    const lw = ln.reduce((s, w) => s + w.ww, 0) + sp * (ln.length - 1); let xx = W / 2 - lw / 2;
+    ln.forEach((w) => {
+      const st = P.words[k][1] - 0.05, p = E.outCubic(E.prog(t, st, st + 0.75)); const ws = wordStyle(w.w);
+      const col = ws ? ws.color : CREAM;
+      if (ws && p > 0) { x.save(); x.globalCompositeOperation = 'screen'; E.text(x, w.w, xx, y, { size, font: FD, weight: 500, italic: true, color: '#FFB24A', align: 'left', a: 0.45 * p * q, blur: 14 }); x.restore(); }
+      E.text(x, w.w, xx, y, { size, font: FD, weight: ws ? 500 : 500, italic: !!ws, color: col, align: 'left', a: p * q, blur: (1 - p) * 6 + (1 - q) * 4, dy: (1 - p) * 10, shadow: 0.5 });
+      xx += w.ww + sp; k++;
+    });
+    y += size * lh;
+  });
+}
+
+// ---------------------------------------------------------------- intro
+let LOTUS;
+function intro(x, t) {
+  const a = 1 - ss(E.prog(t, 5.8, 7.2)); if (a <= 0) return;
+  x.save(); x.globalAlpha = a;
+  lightPool(x, W / 2, 760, 620, ss(E.prog(t, 0.2, 3)));
+  const z = 1 + 0.03 * ss(E.prog(t, 0, 7.2)); x.translate(W / 2, 860); x.scale(z, z); x.translate(-W / 2, -860);
+  x.save(); x.strokeStyle = GOLD; x.lineWidth = 2.2; x.lineCap = 'round'; x.lineJoin = 'round'; x.shadowColor = 'rgba(255,190,80,0.55)'; x.shadowBlur = 10;
+  E.drawSet(x, LOTUS, E.prog(t, 0.5, 3.6), 0.55); x.restore();
+  E.rtext(x, 'On', W / 2 - 220, 1060, t, 2.5, { size: 96, font: FD, weight: 400, color: CREAM, align: 'left', dur: 1.6, rise: 12 });
+  x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = 0.5 * ss(E.prog(t, 3.0, 4.6)); E.text(x, 'Kindness', W / 2 - 84, 1060, { size: 96, font: FD, italic: true, weight: 500, color: '#FFB24A', align: 'left', blur: 18 }); x.restore();
+  E.rtext(x, 'Kindness', W / 2 - 84, 1060, t, 2.85, { size: 96, font: FD, italic: true, weight: 500, color: GOLD, align: 'left', dur: 1.6, rise: 12 });
+  E.rule(x, W / 2, 1120, 260, ss(E.prog(t, 3.4, 4.6)), GOLD_D, 0.9, true);
+  E.rtext(x, 'WORDS OF HIS HOLINESS', W / 2, 1186, t, 3.8, { size: 22, font: FB, track: 7, color: '#D8C6AE', dur: 1.5 });
+  E.rtext(x, 'THE XIV DALAI LAMA', W / 2, 1222, t, 4.0, { size: 22, font: FB, track: 7, color: '#D8C6AE', dur: 1.5 });
+  x.restore();
+}
+
+// ---------------------------------------------------------------- mala (108 beads)
+const MC = { x: W / 2, y: 780, R: 352 };
+const NB = 108, SLOT = 2 * Math.PI / (NB + 1);
+const beadPos = (k) => { const an = Math.PI / 2 + k * SLOT; return [MC.x + Math.cos(an) * MC.R, MC.y + Math.sin(an) * MC.R]; };
+const wT = (i, j) => PH[i].words[j][1];
+function beadLit(k, t) {
+  const d = Math.min(k, NB + 1 - k); // 1..54 distance from the guru bead
+  const tb = wT(5, 3), te = wT(5, 5), ts = wT(6, 3), tc = 50.4;
+  let L = 0;
+  if (k <= 3) L = Math.max(L, ss((t - tb - (k - 1) * 0.15) / 0.7));
+  if (k >= NB - 2) L = Math.max(L, ss((t - te - (NB - k) * 0.15) / 0.7));
+  if (d <= 24) L = Math.max(L, ss((t - ts - (d - 1) * 0.1) / 0.8));
+  L = Math.max(L, ss((t - tc - Math.max(0, d - 24) * 0.075) / 0.9));
+  return L;
+}
+function mala(x, t) {
+  const a = win(t, MALA.a, MALA.b, 1.5, 1.6); if (a <= 0) return;
+  // camera: settle, push to the top beads for "the middle", release for the question
+  const push = ss(E.prog(t, 43.6, 46.4)) - ss(E.prog(t, 47.0, 49.8));
+  const z = 1 + 0.03 * ss(E.prog(t, MALA.a, MALA.b)) + 0.42 * push;
+  const fy = E.lerp(MC.y, MC.y - MC.R, push); // focus point
+  x.save(); x.globalAlpha = a;
+  lightPool(x, W / 2, MC.y, 820, 0.7);
+  x.translate(W / 2, E.lerp(MC.y, 700, push)); x.scale(z, z); x.translate(-W / 2, -fy);
+  // thread
+  const pT = E.inOutSine(E.prog(t, MALA.a + 0.4, MALA.a + 3.2));
+  x.save(); x.strokeStyle = 'rgba(233,190,78,0.42)'; x.lineWidth = 1.4;
+  E.drawPoly(x, E.arcPts(MC.x, MC.y, MC.R, Math.PI / 2, Math.PI / 2 + Math.PI * 2, 220), pT); x.restore();
+  // guru bead + tassel
+  const g = beadPos(0); const pg = ss(E.prog(t, MALA.a + 0.3, MALA.a + 1.6));
+  const gl = Math.max(beadLit(1, t), beadLit(NB, t));
+  x.save(); x.strokeStyle = E.rgba(GOLD, 0.7 * pg); x.lineWidth = 1.3; x.lineCap = 'round';
+  for (let i = -4; i <= 4; i++) { const sw = Math.sin(t * 0.8 + i) * 3; const pts = E.bez([g[0] + i * 2, g[1] + 18], [g[0] + i * 4, g[1] + 60], [g[0] + i * 7 + sw, g[1] + 100], [g[0] + i * 9 + sw * 1.5, g[1] + 150], 16); E.drawPoly(x, pts, E.prog(t, MALA.a + 1.0, MALA.a + 2.6)); }
+  x.restore();
+  bead(x, g[0], g[1], 17, pg, gl * 0.9);
+  // beads appear along the thread
+  for (let k = 1; k <= NB; k++) {
+    const d = Math.min(k, NB + 1 - k); const st = MALA.a + 0.8 + (d - 1) * 0.042;
+    const pa = ss(E.prog(t, st, st + 0.5)); if (pa <= 0) continue;
+    const [bx, by] = beadPos(k); bead(x, bx, by, 9.5, pa, beadLit(k, t));
+  }
+  // labels
+  const b1 = beadPos(4), b2 = beadPos(NB - 3);
+  label(x, t, 'beginning', b1[0] - 40, b1[1] + 86, b1, wT(5, 3), 'right', 49.4);
+  label(x, t, 'end', b2[0] + 40, b2[1] + 86, b2, wT(5, 5), 'left', 49.4);
+  const top = beadPos(55);
+  const pm = E.outCubic(E.prog(t, wT(7, 7) - 0.1, wT(7, 7) + 1.2)), qm = 1 - ss(E.prog(t, 48.6, 49.8));
+  if (pm > 0 && qm > 0) {
+    x.save(); x.strokeStyle = E.rgba(CREAM, 0.45 * pm * qm); x.lineWidth = 1; x.beginPath(); x.moveTo(top[0], top[1] - 22); x.lineTo(top[0], top[1] - 22 - 50 * pm); x.stroke(); x.restore();
+    E.text(x, 'the middle', top[0], top[1] - 92, { size: 40, font: FD, italic: true, weight: 500, color: '#CDB9A2', a: pm * qm, blur: (1 - pm) * 6, dy: (1 - pm) * 8 });
+  }
+  x.restore();
+  // "how can it be that in the middle" — set inside the circle, riding with the camera
+  x.save(); x.globalAlpha = a; caption(x, t, 7, E.lerp(MC.y, 700, push) + (MC.y - fy) * z + 10, { out: 46.9, size: 60, maxW: 560 }); x.restore();
+  // the question, set inside the circle (screen space at rest)
+  const q = PH[8].words, qa = 1 - ss(E.prog(t, 52.2, 53.4));
+  if (t > q[0][1] - 0.2 && qa > 0) {
+    x.save(); x.globalAlpha = a * qa;
+    const row = (str, y, st, o) => { const p = E.outCubic(E.prog(t, st, st + 0.9)); E.text(x, str, W / 2, y, { size: 64, font: FD, weight: 500, color: CREAM, a: p, blur: (1 - p) * 8, dy: (1 - p) * 12, shadow: 0.5, ...o }); };
+    row('we neglect', MC.y - 70, q[0][1]);
+    const pk = E.outCubic(E.prog(t, q[2][1], q[2][1] + 1.1));
+    x.save(); x.globalCompositeOperation = 'screen'; E.text(x, 'kindness', W / 2, MC.y + 52, { size: 124, font: FD, italic: true, weight: 500, color: '#FFB24A', a: 0.5 * pk, blur: 22 }); x.restore();
+    row('kindness', MC.y + 52, q[2][1], { size: 124, italic: true, color: GOLD });
+    row('towards others?', MC.y + 140, q[3][1]);
+    x.restore();
+  }
+}
+function bead(x, bx, by, r, pa, lit) {
+  const s = 0.6 + 0.4 * E.outCubic(pa);
+  x.save(); x.globalAlpha *= pa; x.translate(bx, by); x.scale(s, s);
+  if (lit > 0.01) { const g = x.createRadialGradient(0, 0, 0, 0, 0, r * 4.2); g.addColorStop(0, `rgba(255,200,110,${0.42 * lit})`); g.addColorStop(1, 'rgba(255,200,110,0)'); x.fillStyle = g; x.fillRect(-r * 4.2, -r * 4.2, r * 8.4, r * 8.4); }
+  const f = x.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.1, 0, 0, r);
+  f.addColorStop(0, E.mix('#3A1A16', '#FFE6A8', lit)); f.addColorStop(0.6, E.mix('#2A0C10', '#E0A63E', lit)); f.addColorStop(1, E.mix('#1A0508', '#8A5A1E', lit));
+  x.fillStyle = f; x.beginPath(); x.arc(0, 0, r, 0, 6.283); x.fill();
+  x.strokeStyle = E.rgba(GOLD, 0.55 + 0.35 * lit); x.lineWidth = 1.3; x.stroke();
+  x.restore();
+}
+function label(x, t, str, lx, ly, b, t0, align, tout) {
+  const p = E.outCubic(E.prog(t, t0 - 0.05, t0 + 1.1)), q = 1 - ss(E.prog(t, tout, tout + 1.2)); if (p <= 0 || q <= 0) return;
+  x.save(); x.globalAlpha *= q; x.strokeStyle = E.rgba(CREAM, 0.45 * p); x.lineWidth = 1;
+  const ex = align === 'right' ? lx + 14 : lx - 14;
+  x.beginPath(); x.moveTo(b[0], b[1] + 16); x.lineTo(E.lerp(b[0], ex, p), E.lerp(b[1] + 16, ly - 14, p)); x.stroke();
+  E.text(x, str, lx, ly + 12, { size: 42, font: FD, italic: true, weight: 500, color: GOLD, align, a: p, blur: (1 - p) * 6 });
+  x.restore();
+}
+
+// ---------------------------------------------------------------- full quotation card
+const QTXT = [
+  'Right from the moment of our birth, we are under the care and kindness of our parents, and later in life, when we are oppressed by sickness and become old, we are again dependent on the kindness of others.',
+  'Since at the beginning and end of our lives we are so dependent on others’ kindness, how can it be that in the middle we neglect kindness towards others?',
+];
+let QLAY;
+function quoteCard(x, t) {
+  const a = win(t, QUOTE.a, QUOTE.b, 1.8, 1.6); if (a <= 0) return;
+  const size = 54, lh = 1.34, maxW = 900;
+  const ws = (w) => (/^kindness/i.test(w) ? { italic: true, color: GOLD } : null);
+  if (!QLAY) QLAY = QTXT.map((s) => E.layoutWords(x, s, { size, font: FD, weight: 500, maxW, wordStyle: ws }));
+  const nL = QLAY.reduce((s, l) => s + l.lines.length, 0); const gap = 34;
+  const totalH = nL * size * lh + gap; const top = 930 - totalH / 2;
+  const z = 1 + 0.018 * ss(E.prog(t, QUOTE.a, QUOTE.b));
+  x.save(); x.globalAlpha = a; x.translate(W / 2, 960); x.scale(z, z); x.translate(-W / 2, -960);
+  lightPool(x, W / 2, 900, 900, 0.6);
+  // opening mark
+  const pm = E.outCubic(E.prog(t, QUOTE.a + 0.6, QUOTE.a + 2.2));
+  E.text(x, '“', W / 2, top - 30, { size: 170, font: FD, weight: 500, color: GOLD, a: pm * 0.9, blur: (1 - pm) * 8 });
+  let y = top + size * 0.85, li = 0;
+  QLAY.forEach((lay, pi) => {
+    lay.lines.forEach((ln) => {
+      const st = QUOTE.a + 1.4 + li * 0.42; const p = E.outCubic(E.prog(t, st, st + 1.4));
+      const lw = ln.reduce((s, w) => s + w.ww, 0) + lay.sp * (ln.length - 1); let xx = W / 2 - lw / 2;
+      ln.forEach((w) => {
+        const s2 = ws(w.w);
+        if (s2) { x.save(); x.globalCompositeOperation = 'screen'; E.text(x, w.w, xx, y, { size, font: FD, italic: true, weight: 500, color: '#FFB24A', align: 'left', a: 0.4 * p, blur: 12 }); x.restore(); }
+        E.text(x, w.w, xx, y, { size, font: FD, weight: 500, italic: !!s2, color: s2 ? GOLD : CREAM, align: 'left', a: p, blur: (1 - p) * 6, dy: (1 - p) * 10 });
+        xx += w.ww + lay.sp;
+      });
+      y += size * lh; li++;
+    });
+    if (pi === 0) y += gap;
+  });
+  const sa = QUOTE.a + 1.4 + nL * 0.42 + 0.8;
+  E.rule(x, W / 2, y + 20, 240, ss(E.prog(t, sa, sa + 1.4)), GOLD_D, 0.9, true);
+  E.rtext(x, 'HIS HOLINESS THE XIV DALAI LAMA', W / 2, y + 86, t, sa + 0.5, { size: 23, font: FB, track: 6, color: '#D8C6AE', dur: 1.6 });
+  x.restore();
+}
+
+// ---------------------------------------------------------------- logo card (cream, brand colours)
+function logoCard(x, t) {
+  const a = ss(E.prog(t, LOGO, LOGO + 2.2)); if (a <= 0) return;
+  x.save(); x.globalAlpha = a;
+  const g = x.createRadialGradient(W / 2, 900, 100, W / 2, 960, 1200); g.addColorStop(0, '#FDF4EC'); g.addColorStop(1, '#EADBCB');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.save(); x.globalAlpha = 0.05; x.globalCompositeOperation = 'multiply'; x.fillStyle = x.createPattern(E.grain[2], 'repeat'); x.fillRect(0, 0, W, H); x.restore();
+  E.logo(x, IMG.logo, W / 2, 900, 820, E.prog(t, LOGO + 1.2, LOGO + 3.6));
+  E.rule(x, W / 2, 1065, 300, ss(E.prog(t, LOGO + 2.4, LOGO + 3.6)), '#B9A07A', 1, true);
+  E.rtext(x, 'furhhdl.org', W / 2, 1130, t, LOGO + 2.8, { size: 30, font: FB, track: 4, color: '#6E5A4E', dur: 1.4 });
+  x.restore();
+}
+
+// ---------------------------------------------------------------- frame
+window.render = (t) => {
+  const x = ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; x.globalCompositeOperation = 'source-over';
+  ground(x, t);
+  motes(x, t, 0.8);
+  intro(x, t);
+  PHOTO.forEach((S) => photoScene(x, t, S));
+  mala(x, t);
+  quoteCard(x, t);
+  // captions (screen space, below the image)
+  const CY = 1520;
+  caption(x, t, 0, CY, { out: 11.2 });
+  caption(x, t, 1, CY, { out: 18.2 });
+  caption(x, t, 2, CY, { out: 22.6 });
+  caption(x, t, 3, CY, { out: 27.6 });
+  caption(x, t, 4, CY, { out: 33.6 });
+  caption(x, t, 5, 1500, { out: 39.2 });
+  caption(x, t, 6, 1500, { out: 43.4 });
+  mount(x, 0.9 * (1 - ss(E.prog(t, LOGO, LOGO + 1.5))));
+  logoCard(x, t);
+  const fade = Math.max(1 - ss(E.prog(t, 0, 1.2)), ss(E.prog(t, DURATION - 1.4, DURATION)));
+  E.finish(x, t, { vignette: E.lerp(0.5, 0.12, ss(E.prog(t, LOGO, LOGO + 2.2))), grain: 0.05, fade });
+};
+
+(async () => {
+  E.init(W, H); ctx = E.ctx;
+  await Promise.all(['500 40px "Cormorant Garamond"', 'italic 500 40px "Cormorant Garamond"', '400 40px "Cormorant Garamond"', '400 20px "Libre Baskerville"'].map((f) => document.fonts.load(f, 'Aa')));
+  await document.fonts.ready;
+  IMG.logo = await E.loadImg('logo.png');
+  await Promise.all(['baby', 'mother', 'old', 'cane', 'care', 'rose'].map(loadLA));
+  LOTUS = E.lotusSet(W / 2, 860, 1.55);
+  makeMotes();
+  window.READY = true;
+})();
+</script></body></html>

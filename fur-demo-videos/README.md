@@ -1,6 +1,6 @@
 # Foundation for Universal Responsibility of His Holiness the Dalai Lama — Demo Films
 
-Demo films made for **furhhdl.org**. Every frame is drawn in code in the Foundation's own colours and type, apart from the public-domain (CC0) photo cut-outs in film 6. There is no AI-generated likeness of His Holiness.
+Demo films made for **furhhdl.org**. Every frame is drawn in code in the Foundation's own colours and type, apart from the public-domain (CC0) photographs in film 6. There is no AI-generated likeness of His Holiness.
 
 | # | File | Format | Length | Purpose |
 |---|------|--------|--------|---------|
@@ -8,7 +8,7 @@ Demo films made for **furhhdl.org**. Every frame is drawn in code in the Foundat
 | 2 | `FUR_02_Gurukul_16x9.mp4` | 1920×1080 · 30 fps | 0:59 | Programme film / Gurukul call for applications |
 | 3 | `FUR_03_Interfaith-Confluence_9x16.mp4` | 1080×1920 · 30 fps | 0:28 | Instagram / Reels / Shorts quote reel |
 | 4 | `FUR_04_On-Kindness_Quote_16x9.mp4` | 1920×1080 · 30 fps | 1:00 | Animated quote: "On Kindness" (mala-bead concept, v1) |
-| 6 | `FUR_06_On-Kindness_Paper-Collage_9x16.mp4` | 1080×1920 · 30 fps | 0:43 | Animated quote: "On Kindness", paper-collage motion graphics with one continuous camera move (v3) |
+| 6 | `FUR_06_On-Kindness_Gold-Line_9x16.mp4` | 1080×1920 · 30 fps | 1:22 | Animated quote: "On Kindness". Gold line drawings become photographs, kinetic type follows the voice, a 108-bead mala graphic, and the full quotation card (v4) |
 
 Audio: English narration (ElevenLabs), original instrumental score, and a synthesised Tibetan singing bowl on key moments. Mixed to −16 LUFS for web and social.
 
@@ -69,41 +69,65 @@ Audio: English narration (ElevenLabs), original instrumental score, and a synthe
 
 *Note:* the site's wording of the second quote is "unique ideas or technique". The narration says "techniques", and the on-screen text matches the narration.
 
-## 6 · On Kindness — paper-collage edition
+## 6 · On Kindness — gold-line edition (v4)
 
 Quote: *"Right from the moment of our birth, we are under the care and kindness of our parents, and later in life, when we are oppressed by sickness and become old, we are again dependent on the kindness of others. Since at the beginning and end of our lives we are so dependent on others' kindness, how can it be that in the middle we neglect kindness towards others?"* — His Holiness the XIV Dalai Lama
 
-**Style.** Vox-style editorial collage, built as one continuous world with no cuts. The camera glides slowly from scene to scene with smooth easing, while parallax layers move at different depths and every frame is motion-blurred from several sub-frames. Paper scenes meet dark scenes at torn paper edges, so moving between them feels like sliding from one sheet of paper onto another. Soft lotus petals drift past the lens during each glide.
+**Style.** Slow and reverent, on a single lacquer-maroon ground with faint gold dust and a thin thangka-style mount line.
 
-Monochrome photo cut-outs sit on graph paper or a dark, warm fog. They have torn paper-sticker borders and soft drop shadows, and they keep floating gently. Playfair Display italic type blurs in word by word, in sync with the narration. One saffron key word per scene has a soft glow and a hand-drawn underline or circle. A code-drawn prayer-bead mala swings as a pendulum in the opening.
+- Each image begins as a **gold line drawing that traces itself**. A bright pen-tip glow travels along each stroke and a soft sheen passes over the finished lines.
+- The **photograph then dissolves in beneath** the lines, and the lines settle to a faint gilded edge.
+- Photographs are full frames, not cut-outs. Each is graded to one warm sepia duotone and lit like a key-lit subject, falling off softly into darkness. The rose keeps its red.
+- Scenes change only by slow 1.5 s cross-dissolves, with a gentle 5% push-in on each one. There are no fast cuts, whip moves or motion blur.
+
+**Typography.** The quote is the hero.
+
+- Each phrase appears word by word in Cormorant Garamond, exactly as it is spoken.
+- *care*, *kindness*, *birth*, *others*, *beginning*, *end* and *middle* are set in gold italic with a soft glow.
+- The narration is split into nine phrases with pauses between them, so every line can be read.
+- The film closes on a **full quotation card** that holds for about 15 seconds, so the whole quote can be read at leisure, with the attribution below it.
 
 **Scene by scene:**
 
-| Narration | Visual |
-|---|---|
-| birth | a small hand rests in a parent's palm |
-| care of parents | archival mother and child |
-| later in life | flying calendar pages |
-| sickness and old age | hands on a cane |
-| dependent on others | an old hand held |
-| beginning and end | a life drawn as a saffron thread, with BEGINNING and END tags |
-| in the middle | the ends soften and blur while a saffron light pulses in the empty middle of the thread |
-| we neglect kindness | a rose drains of colour, and the word *kindness* dims |
-| close | two butter lamps are lit and *kindness* glows again, then the Foundation logo |
+| Time | Narration | Visual |
+|---|---|---|
+| 0:00 | — | gold lotus draws itself; title *On Kindness* |
+| 0:06 | Right from the moment of our birth, | a small hand in a parent's palm, drawn then photographed |
+| 0:12 | we are under the care and kindness of our parents, | 1920s mother and child; gold silhouette outline then portrait |
+| 0:19 | and later in life, | old hands at rest |
+| 0:23 | when we are oppressed by sickness and become old, | hands on a cane |
+| 0:28 | we are again dependent on the kindness of others. | an old hand held in a younger one |
+| 0:34 | Since at the beginning and end of our lives | a gold **108-bead mala** threads itself. The beads either side of the guru bead light up, labelled *beginning* and *end* |
+| 0:40 | we are so dependent on others' kindness, | light spreads up the mala from both ends |
+| 0:44 | how can it be that in the middle | the camera rises slowly to the unlit beads at the top: *the middle* |
+| 0:47 | we neglect kindness towards others? | the question sits inside the circle. Then the light flows into the middle and the whole mala glows |
+| 0:52 | — | a hand offering a rose, drawn then photographed |
+| 0:58 | — | the full quotation card, held for reading |
+| 1:16 | — | Foundation logo on a cream card |
 
-**Sound.** Kept calm and minimal: the same narration and meditative score, singing-bowl strikes at the opening, when the lamps light and on the logo, and a very soft airy swell under each camera glide.
+**Sound.** Premium, organic sounds only, with no whooshes or risers.
+
+- The narration is ducked over a meditative score.
+- A large singing bowl opens the film and returns under the quotation card.
+- Soft tingsha cymbals sound as drawings begin, and a distant temple bell sounds as the mala appears and on the logo.
+- A slow ambient swell plays as the mala fills with light, and delicate wind chimes play under the rose.
+- The sound effects were generated with ElevenLabs. The mix is about −16 LUFS.
 
 **Photo credits.** All CC0 / public domain, via rawpixel. Each item is listed with its rawpixel ID:
 - small hand in a parent's palm: 5903916
 - *Mother and baby* (1920s–30s): 9868659
 - hands on a cane: 5921519
-- held hands: 5964427
 - hands and rose: 3304466
-- *Pair of Butter Lamps*, The Metropolitan Museum of Art: 12490937
+- old hands at rest: 5914311
+- an old hand held in a younger one: 5963988
 
-**Fonts.** Playfair Display, Libre Baskerville and Noto Serif Tibetan (all SIL Open Font License).
+**Fonts.** Cormorant Garamond and Libre Baskerville (SIL Open Font License).
 
-Source: `source/kq3.html` with `source/kq3_lib.js` and `source/kq2_words.js`, which holds the word timings for the narration. Cut-outs are in `source/img2/`. The earlier cut-based version is kept as `source/kq2.html`.
+**Source.**
+- `source/kq4.html` is the page; `source/kq4_vo.js` holds the phrase and word timings.
+- `source/pl/` holds the graded photos, line art and stroke-timing maps, made with `source/tools/photoline.py` (XDoG line extraction plus geodesic draw-on timing).
+- `source/kq4_mix.sh` is the audio mix.
+- Earlier versions are kept as `source/kq2.html` (collage cuts) and `source/kq3.html` (continuous camera).
 
 ## Before public release — please confirm with the Foundation
 
