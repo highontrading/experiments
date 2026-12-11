@@ -1,12 +1,14 @@
 # Foundation for Universal Responsibility of His Holiness the Dalai Lama — Demo Films
 
-Three demo films made for **furhhdl.org**. Every frame is drawn in code in the Foundation's own colours and type. There is no stock footage and no AI-generated likeness of His Holiness.
+Demo films made for **furhhdl.org**. Every frame is drawn in code in the Foundation's own colours and type, apart from the public-domain (CC0) photo cut-outs in film 6. There is no AI-generated likeness of His Holiness.
 
 | # | File | Format | Length | Purpose |
 |---|------|--------|--------|---------|
 | 1 | `FUR_01_Universal-Responsibility_16x9.mp4` | 1920×1080 · 30 fps | 1:26 | Flagship brand film: origin, mission, programmes |
 | 2 | `FUR_02_Gurukul_16x9.mp4` | 1920×1080 · 30 fps | 0:59 | Programme film / Gurukul call for applications |
 | 3 | `FUR_03_Interfaith-Confluence_9x16.mp4` | 1080×1920 · 30 fps | 0:28 | Instagram / Reels / Shorts quote reel |
+| 4 | `FUR_04_On-Kindness_Quote_16x9.mp4` | 1920×1080 · 30 fps | 1:00 | Animated quote: "On Kindness" (mala-bead concept, v1) |
+| 6 | `FUR_06_On-Kindness_Paper-Collage_9x16.mp4` | 1080×1920 · 30 fps | 0:43 | Animated quote: "On Kindness" in Vox-style paper-collage motion graphics (v2) |
 
 Audio: English narration (ElevenLabs), original instrumental score, and a synthesised Tibetan singing bowl on key moments. Mixed to −16 LUFS for web and social.
 
@@ -66,6 +68,40 @@ Audio: English narration (ElevenLabs), original instrumental score, and a synthe
 > Interfaith Confluence. The Foundation for Universal Responsibility.
 
 *Note:* the site's wording of the second quote is "unique ideas or technique". The narration says "techniques", and the on-screen text matches the narration.
+
+## 6 · On Kindness — paper-collage edition
+
+Quote: *"Right from the moment of our birth, we are under the care and kindness of our parents, and later in life, when we are oppressed by sickness and become old, we are again dependent on the kindness of others. Since at the beginning and end of our lives we are so dependent on others' kindness, how can it be that in the middle we neglect kindness towards others?"* — His Holiness the XIV Dalai Lama
+
+**Style.** Vox-style editorial collage. Monochrome photo cut-outs with torn paper-sticker borders and soft drop shadows sit on graph paper or a dark, warm fog. Playfair Display italic type builds word by word, in sync with the narration. One saffron accent word per scene, with hand-drawn marker underlines and circles. Calendar pages and Tibetan prayer slips (*om mani padme hum*) flutter past. A code-drawn prayer-bead mala swings as a pendulum in the opening.
+
+**Scene by scene:**
+
+| Narration | Visual |
+|---|---|
+| birth | a small hand rests in a parent's palm |
+| care of parents | archival mother and child |
+| later in life | flying calendar pages |
+| sickness and old age | hands on a cane |
+| dependent on others | an old hand held |
+| beginning and end | a life drawn as a saffron thread, with BEGINNING and END tags |
+| in the middle | the camera pushes into the empty middle of the thread |
+| we neglect kindness | a rose drains of colour, and the word *kindness* dims |
+| close | two butter lamps are lit and *kindness* glows again, then the Foundation logo |
+
+**Sound.** Kept calm and minimal: the same narration, the meditative score and two singing-bowl strikes (at the opening and when the lamps light), plus very faint paper rustles on the paper transitions.
+
+**Photo credits.** All CC0 / public domain, via rawpixel. Each item is listed with its rawpixel ID:
+- small hand in a parent's palm: 5903916
+- *Mother and baby* (1920s–30s): 9868659
+- hands on a cane: 5921519
+- held hands: 5964427
+- hands and rose: 3304466
+- *Pair of Butter Lamps*, The Metropolitan Museum of Art: 12490937
+
+**Fonts.** Playfair Display, Libre Baskerville and Noto Serif Tibetan (all SIL Open Font License).
+
+Source: `source/kq2.html` with `source/kq2_words.js`, which holds the word timings for the narration. Cut-outs are in `source/img2/`.
 
 ## Before public release — please confirm with the Foundation
 
