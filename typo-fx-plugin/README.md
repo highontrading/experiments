@@ -1,6 +1,6 @@
 # Typo FX
 
-400 motion typography styles for talking-head reels, packaged as a Claude plugin.
+412 motion typography styles for talking-head reels, packaged as a Claude plugin.
 Drop in a raw video, and Claude puts typography on it that moves with your words.
 
 ## Install
@@ -24,18 +24,18 @@ Needs ffmpeg, Node.js 18+ and Python 3.9+ on the computer (setup tells you if on
 |---|---|
 | `/typo-fx:setup` | First-time install + your brand |
 | `/typo-fx:edit` | Put typography on a video |
-| `/typo-fx:effects` | Browse the 400 styles and 17 looks, see previews |
+| `/typo-fx:effects` | Browse the 412 styles and 20 looks, see previews |
 | `/typo-fx:style` | Match a reference reel, save your own look, or build a new style |
 
 ## What's inside
 
-- **200 caption styles**: premium subtitle typography that runs with your speech.
+- **212 caption styles**: premium subtitle typography that runs with your speech.
 - **200 poster styles**: big typographic posters that build as you talk, often behind you.
-- Five families: warm editorial, Swiss minimal, soft beauty, bold cinema, neon tech.
-- **17 looks** (Finance Bold, Podcast Clean, Beauty Luxe, Tech Neon, Street Poster, …).
+- Six families: warm editorial, Swiss minimal, soft beauty, bold cinema, neon tech, and **Kinetic**: big, smooth, mixed-size lockups with motion-blur entrances, focus pulls and text behind you, made for real talking-head footage.
+- **20 looks** (Kinetic Smooth, Kinetic Hype, Finance Bold, Podcast Clean, Beauty Luxe, Tech Neon, Street Poster, …).
 - AI cut-out for text behind you, word-by-word sync from speech recognition, storyboard before render.
 
-Free edition: 30 styles and the Starter look. Pro: everything.
+Free edition: 33 styles (including 3 Kinetic captions) and the two starter looks. Pro: everything.
 
 ## For the maintainer
 

@@ -1,8 +1,8 @@
 {
  "name": "Typo FX",
  "version": 1,
- "count": 400,
- "free_count": 30,
+ "count": 412,
+ "free_count": 33,
  "preview_base": "https://github.com/highontrading/experiments/raw/claude/bold-newton-d3hxcm/vibe-fx-captions/out/reels/",
  "fields": {
   "collection": "captions = subtitle-style typography that runs with the speech; poster = big typography that builds a full poster frame",
@@ -3248,6 +3248,439 @@
     "t0": 22.59,
     "t1": 27.34
    }
+  },
+  {
+   "id": "kn-color-sweep",
+   "name": "Color Sweep",
+   "collection": "captions",
+   "family": "emphasis",
+   "scene": "kinetic",
+   "desc": "Two or three lines of big heavy white words; a feathered gradient of colour sweeps through each word as it is spoken and the word gives a small soft pop, so the whole line fills in time with the voice.",
+   "use": "CTAs, quotes and full sentences that need to be read in full; karaoke-style energy without the boxes.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold"
+   ],
+   "energy": "medium",
+   "niche": [
+    "marketing",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "cta",
+    "quote",
+    "body"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-color-sweep.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-depth-behind",
+   "name": "Depth Behind",
+   "collection": "captions",
+   "family": "person",
+   "scene": "kinetic",
+   "desc": "The key word in giant colour caps racks into focus behind the speaker's head and shoulders, the person cutting in front of it, while the small words land crisp in front; the words after it settle at chest height.",
+   "use": "Hooks, big claims and reveals where the speaker should feel inside the typography.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold"
+   ],
+   "energy": "high",
+   "niche": [
+    "design",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "hook",
+    "key-point"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": true,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-depth-behind.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-echo-trail",
+   "name": "Echo Trail",
+   "collection": "captions",
+   "family": "kinetic",
+   "scene": "kinetic",
+   "desc": "The key word zooms in from small while a stack of translucent coloured echoes rushes in from larger sizes and collapses into it, leaving a faint echo outline; small words fade up in white.",
+   "use": "Big numbers, product names and hook words that need a satisfying arrival; music and hype reels.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold"
+   ],
+   "energy": "high",
+   "niche": [
+    "finance",
+    "business",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "stat",
+    "key-point",
+    "hook"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-echo-trail.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-focus-word",
+   "name": "Focus Word",
+   "collection": "captions",
+   "family": "reveal",
+   "scene": "kinetic",
+   "desc": "One spoken word at a time in clean white at chest height, each easing out of a soft blur and settling with a whisper of scale; key words come in bigger and in colour.",
+   "use": "The running body caption between big moments: podcasts, explainers, anything with lots of words.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold"
+   ],
+   "energy": "low",
+   "niche": [
+    "education",
+    "podcast",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "body"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-focus-word.js",
+   "tier": "free"
+  },
+  {
+   "id": "kn-letter-cascade",
+   "name": "Letter Cascade",
+   "collection": "captions",
+   "family": "kinetic",
+   "scene": "kinetic",
+   "desc": "The key word's letters fall into place one after another, each on a short vertical motion streak with a soft springy landing, under small white words that fade up; the stack drops away when the phrase ends.",
+   "use": "Energetic list items, reveals and punchlines; good on music and comedy reels.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold"
+   ],
+   "energy": "high",
+   "niche": [
+    "education",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "key-point",
+    "list"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-letter-cascade.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-neon-bloom",
+   "name": "Neon Bloom",
+   "collection": "captions",
+   "family": "emphasis",
+   "scene": "kinetic",
+   "desc": "A stacked lockup where the key word blooms out of a blurred neon glow in a pink-to-violet gradient and keeps a soft halo that breathes with the voice; the small words land white with a faint glow.",
+   "use": "Nightlife, music, beauty and tech reels; dark or colourful footage where a glow reads well.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold",
+    "techy",
+    "dreamy"
+   ],
+   "energy": "medium",
+   "niche": [
+    "tech",
+    "beauty",
+    "entertainment",
+    "marketing",
+    "lifestyle"
+   ],
+   "moments": [
+    "key-point",
+    "hook"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-neon-bloom.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-scale-wave",
+   "name": "Scale Wave",
+   "collection": "captions",
+   "family": "voice",
+   "scene": "kinetic",
+   "desc": "A stacked lockup where a smooth swell rolls through the key word letter by letter as it is spoken, then the word gently breathes with the loudness of the voice; small words float up in white.",
+   "use": "Satisfying ASMR-style captions for beauty, food, lifestyle and chill talking reels.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold"
+   ],
+   "energy": "low",
+   "niche": [
+    "beauty",
+    "food",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "key-point",
+    "body"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-scale-wave.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-serif-mix",
+   "name": "Serif Mix",
+   "collection": "captions",
+   "family": "layout",
+   "scene": "kinetic",
+   "desc": "Mixed-font lockup: small heavy white sans words overlapping a giant black-italic serif key word in warm orange or yellow, whose letters roll up into place one after another.",
+   "use": "Lifestyle, fashion, food and storytelling reels that want a magazine feel with kinetic energy.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold",
+    "elegant"
+   ],
+   "energy": "medium",
+   "niche": [
+    "fashion",
+    "food",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "key-point",
+    "story",
+    "quote"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins",
+    "Playfair Display"
+   ],
+   "file": "styles/kinetic/kn-serif-mix.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-smear-swap",
+   "name": "Smear Swap",
+   "collection": "captions",
+   "family": "kinetic",
+   "scene": "kinetic",
+   "desc": "One or two big words at a time ride a continuous left-flowing current: every new phrase streaks in from the right on a leaning motion smear while the last one streaks out to the left.",
+   "use": "Fast-talking reels, lists and rapid-fire lines where the captions should flow like a carousel.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold"
+   ],
+   "energy": "high",
+   "niche": [
+    "education",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "list",
+    "body"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-smear-swap.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-soft-rise",
+   "name": "Soft Rise",
+   "collection": "captions",
+   "family": "reveal",
+   "scene": "kinetic",
+   "desc": "A stacked lockup where every word glides up out of an invisible line mask, blurred at first and coming into focus as it settles; the phrase drifts up and dissolves when it ends. Slow, smooth, satisfying.",
+   "use": "Calm, aesthetic and storytelling reels; any line that should feel smooth and premium rather than loud.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold"
+   ],
+   "energy": "low",
+   "niche": [
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "key-point",
+    "story",
+    "body"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-soft-rise.js",
+   "tier": "free"
+  },
+  {
+   "id": "kn-stretch-snap",
+   "name": "Stretch Snap",
+   "collection": "captions",
+   "family": "kinetic",
+   "scene": "kinetic",
+   "desc": "Each word lands horizontally stretched and soft-focused, then snaps to its true width on an elastic spring with a tiny squash; the key word is huge in cyan, the rest small white.",
+   "use": "Tech, gaming and hype lines, product names and anything that should feel springy and satisfying.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold",
+    "fun"
+   ],
+   "energy": "high",
+   "niche": [
+    "business",
+    "tech",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "key-point",
+    "list"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-stretch-snap.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-whip-stack",
+   "name": "Whip Stack",
+   "collection": "captions",
+   "family": "kinetic",
+   "scene": "kinetic",
+   "desc": "Big mixed-size caption lockup: the key word huge in colour, the rest small white, every word whipping in sideways on a smooth motion-blur streak and the whole stack whipping out when the phrase ends.",
+   "use": "Hooks and punchy talking-head lines; the signature kinetic caption for fast, satisfying reels.",
+   "mood": [
+    "kinetic",
+    "smooth",
+    "bold"
+   ],
+   "energy": "high",
+   "niche": [
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "hook",
+    "key-point"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-whip-stack.js",
+   "tier": "free"
   },
   {
    "id": "lr-amber-italic",

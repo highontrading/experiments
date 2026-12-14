@@ -10,6 +10,7 @@
     "chair-studio": { ink: "#1b2227", dark: "#1b2227", accent: "#8a5a3c", light: true },
     "blush-pink":   { ink: "#4a1026", dark: "#4a1026", accent: "#c2185b", light: true },
     "rouge-red":    { ink: "#f8ece0", dark: "#16070a", accent: "#ffcf9e", light: false },
+    "kinetic":      { ink: "#ffffff", dark: "#111111", accent: "#ff2d48", light: false },
   };
   const STYLES = {};
   const VFX = { STYLES, PAL, W, H };
@@ -122,6 +123,8 @@
       t, lt, dur, p: U.clamp(lt / dur), inP: U.clamp(lt / 0.35), outP: U.inv(dur - 0.28, dur, lt),
       words, text: words.map(w => w.w).join(" "), W, H, bg: sbg, pal,
       seed: (seg.seed || 0) + 1, head, body,
+      brand: !!(cfg.brandPal && seg.brand !== false),   // true when the creator's brand colours are in pal
+      opt: seg.opt || {},                                // per-line style options from the plan ("opt": {...})
       amp: (tt = t) => voiceAmp(tt), fps: cfg.fps || 30, index: segs.indexOf(seg),
       footage: F.cv, zoom: X.z,
       img: (a) => IMG[a] || null,          // a declared asset image (or null)

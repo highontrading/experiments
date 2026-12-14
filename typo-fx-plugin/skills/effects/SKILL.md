@@ -1,6 +1,6 @@
 ---
 name: effects
-description: Browse the Typo FX library of 400 motion typography styles and 17 ready looks, filter by mood, niche, energy, moment (hook, stat, list, quote, CTA) or text-behind-you, show previews, and suggest styles for a video idea. Use when the user asks what typography styles or looks exist, wants ideas, wants to see a style, or asks which style fits their content.
+description: Browse the Typo FX library of 412 motion typography styles and 20 ready looks, filter by mood, niche, energy, moment (hook, stat, list, quote, CTA) or text-behind-you, show previews, and suggest styles for a video idea. Use when the user asks what typography styles or looks exist, wants ideas, wants to see a style, or asks which style fits their content.
 ---
 
 # Typo FX: browse the library
@@ -12,10 +12,10 @@ CATALOG = ${CLAUDE_SKILL_DIR}/../edit/library/catalog.json
 
 ## What's in it
 
-- **400 styles** in two collections: **captions** (200, premium subtitle typography that runs with the speech) and **poster** (200, big typographic posters that build as you speak, often with the text behind you).
+- **412 styles** in two collections: **captions** (212, including the 12 **Kinetic** captions `kn-…`: big smooth mixed-size lockups for any talking-head footage, premium subtitle typography that runs with the speech) and **poster** (200, big typographic posters that build as you speak, often with the text behind you).
 - Five scene families, 80 styles each: warm editorial (living-room), Swiss minimal (chair-studio), soft beauty (blush-pink), bold cinema (rouge-red), neon tech (violet).
-- **17 looks** (presets) that combine a hook, a body style, accents and a CTA: `python3 "<ENGINE>" presets`.
-- Free tier: 30 styles (`--free`). The full pack has all 400.
+- **20 looks** (presets) that combine a hook, a body style, accents and a CTA: `python3 "<ENGINE>" presets`.
+- Free tier: 33 styles (`--free`). The full pack has all 412.
 
 ## How to answer
 

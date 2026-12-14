@@ -1,0 +1,92 @@
+{
+ "kn-focus-word": {
+  "tier": "free",
+  "moments": [
+   "body"
+  ],
+  "energy": "low"
+ },
+ "kn-whip-stack": {
+  "tier": "free",
+  "moments": [
+   "hook",
+   "key-point"
+  ],
+  "energy": "high"
+ },
+ "kn-soft-rise": {
+  "tier": "free",
+  "moments": [
+   "key-point",
+   "story",
+   "body"
+  ],
+  "energy": "low"
+ },
+ "kn-depth-behind": {
+  "moments": [
+   "hook",
+   "key-point"
+  ],
+  "energy": "high"
+ },
+ "kn-neon-bloom": {
+  "moments": [
+   "key-point",
+   "hook"
+  ],
+  "energy": "medium"
+ },
+ "kn-serif-mix": {
+  "moments": [
+   "key-point",
+   "story",
+   "quote"
+  ],
+  "energy": "medium"
+ },
+ "kn-letter-cascade": {
+  "moments": [
+   "key-point",
+   "list"
+  ],
+  "energy": "high"
+ },
+ "kn-stretch-snap": {
+  "moments": [
+   "key-point",
+   "list"
+  ],
+  "energy": "high"
+ },
+ "kn-echo-trail": {
+  "moments": [
+   "stat",
+   "key-point",
+   "hook"
+  ],
+  "energy": "high"
+ },
+ "kn-smear-swap": {
+  "moments": [
+   "list",
+   "body"
+  ],
+  "energy": "high"
+ },
+ "kn-scale-wave": {
+  "moments": [
+   "key-point",
+   "body"
+  ],
+  "energy": "low"
+ },
+ "kn-color-sweep": {
+  "moments": [
+   "cta",
+   "quote",
+   "body"
+  ],
+  "energy": "medium"
+ }
+}

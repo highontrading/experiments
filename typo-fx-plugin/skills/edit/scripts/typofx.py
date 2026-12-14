@@ -509,6 +509,7 @@ def build_timeline(jd, args):
         if s.get("zoom"):
             src = {"zoom": float(s["zoom"]), "punch": True, "fx": s.get("fx", 0.5), "fy": s.get("fy", 0.4)}
         segs.append({"style": st, "a": a, "b": b, "seed": k, "src": src, "brand": s.get("brand", True), "cutout": e.get("cutout", False),
+                     "opt": s.get("opt", {}),
                      "words": [{"w": s.get("text_override", {}).get(str(i), words[i]["w"]), "emph": i in em_idx, "t0": words[i]["t0"], "t1": words[i]["t1"]} for i in idx]})
     segs.sort(key=lambda x: x["a"])
     for i in range(1, len(segs)):

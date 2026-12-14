@@ -31,6 +31,7 @@
 
 - A segment covers one line (`"line": 3`), several lines (`"line": [2, 3]`, keep it ≤ 14 words) or exact words (`"words": [31, 38]`). Segments must not overlap. Lines with no segment, or `"style": null`, show the plain video.
 - `emph`: the key words (strings or word numbers). Many styles colour, enlarge or slam these. Leave it out and the engine picks one.
+- `opt` (optional, per line): options the style reads. Every **Kinetic** style (`kn-…`) takes `accent` / `accent2` (hex colours for the key word), `ink` (colour of the small words), `y` (0–1, where the caption block is centred; default sits under the chin) and `heroes` (how many key words get the giant treatment, default 1). Example: `"opt": {"accent": "#ffe14a", "heroes": 2, "y": 0.6}`. Use `y` to keep captions clear of anything else on screen.
 - `zoom` (1.0–1.35) punches the footage in at the start of that line; `fx`/`fy` (0–1) move the zoom centre. Use on hooks and big moments only.
 - `text_override`: show different text for a word number (numbers as digits, brand spelling) without touching the transcript.
 - `brand_colors: true` recolours styles with `brand.json` colours (`ink`, `dark`, `accent`). Off by default: every style ships with its own designed palette.
@@ -70,3 +71,8 @@ Matching lines to moments:
 5. **Never cover the face.** Cut-out styles are safe; for others check the storyboard and change style or `fy`.
 6. **Short lines read best.** If a line has more than ~12 words, split it by words into two segments.
 7. Respect `brand.json`: preset, favourites, avoid, notes.
+
+## Kinetic captions (`kn-…`)
+
+Twelve caption styles made for real talking-head footage: big mixed-size lockups (the key word huge in colour, the rest small white), smooth motion-blur entrances, soft focus pulls, text behind the speaker. They work on any footage. A good recipe: `kn-depth-behind` on the hook, `kn-focus-word` as the running body, then rotate `kn-whip-stack`, `kn-soft-rise`, `kn-serif-mix`, `kn-neon-bloom`, `kn-stretch-snap`, `kn-echo-trail`, `kn-letter-cascade`, `kn-smear-swap`, `kn-scale-wave` on key lines and finish with `kn-color-sweep` on the CTA. Mark the key word in `emph`; on a light shirt or wall pick a dark or saturated `accent`.
+

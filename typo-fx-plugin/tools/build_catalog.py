@@ -34,6 +34,7 @@ SCENE = {
     "blush-pink": "soft pink beauty set",
     "rouge-red": "bold red cinema set",
     "violet": "violet neon creative set",
+    "kinetic": "any footage (made for real talking-head video)",
 }
 MOOD_BG = {
     ("captions", "living-room"): ["warm", "editorial", "cozy"],
@@ -41,6 +42,7 @@ MOOD_BG = {
     ("captions", "blush-pink"): ["soft", "luxury", "feminine"],
     ("captions", "rouge-red"): ["bold", "dramatic", "cinematic"],
     ("captions", "violet"): ["futuristic", "neon", "techy"],
+    ("captions", "kinetic"): ["kinetic", "smooth", "bold"],
     ("poster", "living-room"): ["handmade", "warm", "playful"],
     ("poster", "chair-studio"): ["minimal", "artsy", "clean"],
     ("poster", "blush-pink"): ["playful", "cute", "soft"],
@@ -80,7 +82,8 @@ NICHE_KW = [
     ("relationships", r"love|dating|relationship|heart|crush|valentine"),
 ]
 NICHE_BG = {"living-room": ["lifestyle", "education"], "chair-studio": ["design", "business"], "blush-pink": ["beauty", "lifestyle"],
-            "rouge-red": ["motivation", "entertainment"], "violet": ["tech", "entertainment"]}
+            "rouge-red": ["motivation", "entertainment"], "violet": ["tech", "entertainment"],
+            "kinetic": ["entertainment", "lifestyle"]}
 MOMENT = {   # the edit moments a style suits best (used by the edit skill to pick per line)
     "hook": r"hook|announce|big idea|title|cover|scroll|opening|headline|first line|stop",
     "key-point": r"key (word|point)|the one|important|punchline|highlight|emphasis|screenshot",
