@@ -202,6 +202,33 @@ function drawGrain(F, amt) {
 
 // ---------------------------------------------------------------- frame
 let F = 0;
+// Side cards must never sit on the creator's face: measure the cards' layout boxes (untransformed, so the effect's own
+// slide-in animation doesn't matter), map them with the OV matrix, and if they touch the face push the whole layer
+// sideways to the nearer clear side that still fits on screen. Returns the [x, y] shift in page px.
+function ovClear(o, face) {
+  const k = o[0], M = 64;   // M: breathing room around the head (page px)
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  OVL.querySelectorAll(".fx > *").forEach(e => {
+    if (!e.offsetWidth || !e.offsetHeight) return;
+    x0 = Math.min(x0, e.offsetLeft); y0 = Math.min(y0, e.offsetTop);
+    x1 = Math.max(x1, e.offsetLeft + e.offsetWidth); y1 = Math.max(y1, e.offsetTop + e.offsetHeight);
+  });
+  if (x1 < x0) return undefined;                          // nothing on screen yet: measure again next frame
+  if (x1 - x0 > 760) return [0, 0];                       // a full-width card: leave it
+  const r = [k * x0 + o[1], k * y0 + o[2], k * x1 + o[1], k * y1 + o[2]];
+  const f = [face[0] - M, face[1] - M, face[2] + M, face[3] + M];
+  if (r[2] <= f[0] || r[0] >= f[2] || r[3] <= f[1] || r[1] >= f[3]) return [0, 0];
+  const left = f[0] - r[2], right = f[2] - r[0];          // shifts that clear the face on each side
+  const fitsL = r[0] + left >= 24, fitsR = r[2] + right <= 1056;
+  const cx = (r[0] + r[2]) / 2, fcx = (face[0] + face[2]) / 2;
+  const order = cx < fcx ? [[left, fitsL], [right, fitsR]] : [[right, fitsR], [left, fitsL]];
+  for (const [d, ok] of order) if (ok) return [d, 0];
+  // too wide to sit beside this head: drop it below the chin (over the chest), or as far aside as the screen allows
+  const down = f[3] - r[1];
+  if (r[3] + down <= 1700) return [0, down];
+  return [cx < fcx ? 24 - r[0] : 1056 - r[2], 0];
+}
+
 window.renderAt = async (t) => {
   F = Math.round(t * FPS);
   NEED = [];
@@ -250,7 +277,9 @@ window.renderAt = async (t) => {
   WORLD.style.transform = [wT, camT].filter(Boolean).join(" ") || "none";
   if (wd && wd.ov) {   // cards that sit beside the person follow them too, at a gentler scale so they keep their size
     const o = wd.ov; OVL.style.transformOrigin = "0 0";
-    OVL.style.transform = `matrix(${o[0].toFixed(6)},0,0,${o[0].toFixed(6)},${o[1].toFixed(3)},${o[2].toFixed(3)})`;
+    if (wd.face && wd.dx === undefined) wd.dx = ovClear(o, wd.face);
+    const sh = wd.dx || [0, 0];
+    OVL.style.transform = `matrix(${o[0].toFixed(6)},0,0,${o[0].toFixed(6)},${(o[1] + sh[0]).toFixed(3)},${(o[2] + sh[1]).toFixed(3)})`;
   }
   WORLD.style.filter = c.blur > 0.05 ? `blur(${c.blur.toFixed(2)}px)` : "none";
   hudUpdate(t, EDIT ? false : R.hud);

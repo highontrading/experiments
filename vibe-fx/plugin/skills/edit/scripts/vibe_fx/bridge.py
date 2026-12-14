@@ -301,7 +301,8 @@ def _page(job, k, eid, item, total_frames, track, accent, fontcss, world=None, t
            "cut": f"/job/cut{sub}", "plate": f"/job/plate_{k}.jpg", "srcFps": 30, "srcN": total_frames,
            "track": {"fps": 30, "frames": track}, "categories": {}, "reel": {"id": "edit", "vol": "", "items": [item]}}
     if world:
-        cfg["world"] = {"s": world["s"], "tx": world["tx"], "ty": world["ty"], "ov": world.get("ov")}
+        cfg["world"] = {"s": world["s"], "tx": world["tx"], "ty": world["ty"], "ov": world.get("ov"),
+                        "face": world.get("face")}
     if theme:
         q = f"?theme={theme}&pack={pack}"
     else:
@@ -547,7 +548,10 @@ def anchor(ref, user):
     bx = min(max(ux - k * (s * ux + tx), 30 - 60 * k), 1050 - 960 * k)
     by = min(max(uy - k * (s * uy + ty), 100 - 140 * k), 1820 - 1580 * k)
     ov = [round(k, 5), round(bx, 2), round(by, 2)]
-    return {"s": round(s, 4), "tx": round(tx, 2), "ty": round(ty, 2), "R": min(2.0, 1.0 / s), "ov": ov}
+    fh = user[2] * 1.15                       # face box -> head incl. hair and ears
+    face = [round(ux - fh * 0.5), round(uy - fh * 0.62), round(ux + fh * 0.5), round(uy + fh * 0.5)]
+    return {"s": round(s, 4), "tx": round(tx, 2), "ty": round(ty, 2), "R": min(2.0, 1.0 / s), "ov": ov,
+            "face": face}
 
 
 def _warp_set(job, k, w, frames, track, RW, RH):
