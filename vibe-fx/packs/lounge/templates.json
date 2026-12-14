@@ -1,0 +1,152 @@
+[
+ {
+  "id": "ls_r01",
+  "effects": [
+   "ls_frame-hop",
+   "ls_shelf-letters",
+   "ls_podcast-player",
+   "ls_pin-and-string",
+   "ls_radio-tuner",
+   "ls_salon-grid",
+   "ls_darkroom",
+   "ls_library-card",
+   "ls_skip-intro",
+   "ls_arc-diagram"
+  ]
+ },
+ {
+  "id": "ls_r02",
+  "effects": [
+   "ls_living-frames",
+   "ls_cushion-stitch",
+   "ls_memories",
+   "ls_stack-chart",
+   "ls_chess-move",
+   "ls_bead-curtain",
+   "ls_oil-study",
+   "ls_napkin-sketch",
+   "ls_up-next",
+   "ls_hex-map"
+  ]
+ },
+ {
+  "id": "ls_r03",
+  "effects": [
+   "ls_seat-shift",
+   "ls_matchbook",
+   "ls_live-photo",
+   "ls_floor-plan",
+   "ls_drawer-reveal",
+   "ls_throw-blanket",
+   "ls_string-art",
+   "ls_wine-label",
+   "ls_whos-watching",
+   "ls_parliament-chart"
+  ]
+ },
+ {
+  "id": "ls_r04",
+  "effects": [
+   "ls_cushion-bounce",
+   "ls_cocktail-menu",
+   "ls_look-up",
+   "ls_spinning-globe",
+   "ls_reupholster",
+   "ls_pillow-toss",
+   "ls_pattern-repeat",
+   "ls_recipe-card",
+   "ls_software-update",
+   "ls_sheet-music"
+  ]
+ },
+ {
+  "id": "ls_r05",
+  "effects": [
+   "ls_synonyms",
+   "ls_magic-eraser",
+   "ls_shadow-puppet",
+   "ls_waveform-print",
+   "ls_velvet-rope",
+   "ls_gallery-split",
+   "ls_sofa-sink",
+   "ls_drop-request",
+   "ls_salon-hang",
+   "ls_cookie-banner"
+  ]
+ },
+ {
+  "id": "ls_r06",
+  "effects": [
+   "ls_picture-lights",
+   "ls_smart-home",
+   "ls_light-painting",
+   "ls_candle-timer",
+   "ls_applause-sign",
+   "ls_golden-ratio",
+   "ls_ampersand",
+   "ls_context-menu",
+   "ls_crooked-frames",
+   "ls_password-strength"
+  ]
+ },
+ {
+  "id": "ls_r07",
+  "effects": [
+   "ls_velvet-script",
+   "ls_doorbell",
+   "ls_palm-orb",
+   "ls_sunburst",
+   "ls_dominoes",
+   "ls_velvet-wipe",
+   "ls_lamp-bloom",
+   "ls_ex-libris",
+   "ls_rsvp",
+   "ls_pull-to-refresh"
+  ]
+ },
+ {
+  "id": "ls_r08",
+  "effects": [
+   "ls_voice-ripples",
+   "ls_steam-script",
+   "ls_screen-time",
+   "ls_chord-diagram",
+   "ls_reserved-sign",
+   "ls_hardcover",
+   "ls_lamp-beam",
+   "ls_wall-decal",
+   "ls_calculator",
+   "ls_app-switcher"
+  ]
+ },
+ {
+  "id": "ls_r09",
+  "effects": [
+   "ls_stained-glass",
+   "ls_shade-type",
+   "ls_focus-mode",
+   "ls_network-graph",
+   "ls_ice-cube",
+   "ls_wallpaper",
+   "ls_candlelight",
+   "ls_fortune-cookie",
+   "ls_audio-guide",
+   "ls_split-the-bill"
+  ]
+ },
+ {
+  "id": "ls_r10",
+  "effects": [
+   "ls_pyrography",
+   "ls_book-spines",
+   "ls_wifi-card",
+   "ls_frame-bars",
+   "ls_rotary-dial",
+   "ls_bevel-mat",
+   "ls_paper-diorama",
+   "ls_telegram",
+   "ls_pop-quiz",
+   "ls_marimekko"
+  ]
+ }
+]

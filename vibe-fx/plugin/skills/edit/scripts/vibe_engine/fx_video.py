@@ -834,7 +834,10 @@ def ass_slice(ctx, e):
 def ass_blackout(ctx, e):
     a, b = ev_window(ctx, e, 1.2)
     if e.get("text"):
-        from .fx_text import ev_title
+        try:
+            from .fx_text import ev_title   # not shipped in the VIBE FX edition
+        except ImportError:
+            return a, b
         ev_title(ctx, dict({"style": "fade", "position": "center", "size": "l", "at": a, "dur": b - a}, **{k: v for k, v in e.items() if k not in ("type", "at", "until", "dur")}),
                  118, "center")
     return a, b

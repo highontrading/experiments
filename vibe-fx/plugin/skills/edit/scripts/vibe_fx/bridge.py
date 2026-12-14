@@ -311,8 +311,26 @@ def _modnet():
     return sess, sess.get_inputs()[0].name
 
 
+def _guided(guide, p, r, eps):
+    """Fast guided filter (He et al.): snaps a soft matte to the real edges of the frame (hair, sleeves, fingers).
+    Coefficients are solved at half size and applied at full size."""
+    import cv2
+    h, w = p.shape
+    gs = cv2.resize(guide, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
+    ps = cv2.resize(p, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
+    k = (2 * max(1, r // 2) + 1,) * 2
+    box = lambda x: cv2.boxFilter(x, -1, k)  # noqa: E731
+    mi, mp = box(gs), box(ps)
+    a = (box(gs * ps) - mi * mp) / (box(gs * gs) - mi * mi + eps)
+    b = mp - a * mi
+    a = cv2.resize(box(a), (w, h), interpolation=cv2.INTER_LINEAR)
+    b = cv2.resize(box(b), (w, h), interpolation=cv2.INTER_LINEAR)
+    return a * guide + b
+
+
 def _mask(sess, iname, rgb, prev=None, short=512):
-    """MODNet matte (short side `short`, 512 = final quality, 256 = preview / tracking) -> mask at the frame's size."""
+    """MODNet matte (short side `short`, 512 = final quality, 384 = preview, 256 = tracking) -> mask at the frame's
+    size, edge-refined with a guided filter on the frame itself so hair and edges follow the real picture."""
     import cv2
     import numpy as np
     h, w = rgb.shape[:2]
@@ -324,6 +342,9 @@ def _mask(sess, iname, rgb, prev=None, short=512):
     if prev is not None:
         m = 0.7 * m + 0.3 * prev
     al = cv2.resize(m, (w, h), interpolation=cv2.INTER_CUBIC)
+    if short >= 384 and min(h, w) >= 300:
+        g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255.0
+        al = _guided(g, al.astype(np.float32), max(4, int(round(min(h, w) / 135))), 2e-4)
     al = np.clip((al - 0.10) / 0.75, 0, 1)
     al = cv2.GaussianBlur(al, (3, 3), 0)
     return m, al
@@ -391,7 +412,7 @@ def _footage(base_path, look, wd, job, need_src, need_cut, need_head, RW, RH, pr
     sess = iname = None
     if need_cut or need_head:
         sess, iname = _modnet()
-    short = 256 if preview else 512
+    short = 384 if preview else 512
     fsz = RW * RH * 3
     track, prev, prev_i = {}, None, -9
     i = lo
@@ -567,6 +588,7 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
             log(f"🎞  VIBE FX footage: {len(need_src)} frames, {len(need_cut)} cut-outs ({time.time() - t0:.0f}s)")
             # 3 + 4. plates, then draw each effect
             scale = 0.5 if preview else RW / 1080.0
+            face_hits = []
             for p in plans:
                 k, s = p["k"], p["spec"]
                 if p["plate"] and not _plate(job, p["plate"], os.path.join(job, f"plate_{k}.jpg")):
@@ -581,6 +603,26 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
                     done[0] += 1
 
                 await _draw(browser, url, frames, out, scale, errs, prog)
+                # quality gate: a graphic (not a person transformation) must never sit on the face
+                cat_ = p["meta"].get("cat")
+                if cat_ not in ("camera", "frame") and frames:
+                    try:
+                        from . import director
+                        pick = frames[len(frames) // 6::max(1, len(frames) // 6)][:6]
+                        src = [os.path.join(job, "src", f"{n + 1:05d}.jpg") for n in pick]
+                        fxp = [os.path.join(out, f"{n + 1:05d}.jpg") for n in pick]
+                        ok_pairs = [(a, b) for a, b in zip(src, fxp) if os.path.exists(a) and os.path.exists(b)]
+                        if ok_pairs:
+                            share = director.covers_face([a for a, _ in ok_pairs], [b for _, b in ok_pairs])
+                            if cat_ != "person" and share >= 0.34:
+                                log(f"❌ VIBE FX {s['effect']} at {s['a']:.1f}s covers the speaker's face in "
+                                    f"{share:.0%} of its frames on this footage: swap it (fx-pick, same meaning).")
+                                face_hits.append(s["effect"])
+                            elif cat_ == "person" and share >= 0.5:
+                                log(f"⚠️  VIBE FX {s['effect']} at {s['a']:.1f}s changes the face in {share:.0%} of its "
+                                    f"frames: look at the stills; if a card or panel sits on the face, swap it.")
+                    except Exception as ex:
+                        log(f"(face check skipped for {s['effect']}: {type(ex).__name__})")
                 uniq = list(dict.fromkeys(errs))
                 if uniq:
                     log(f"⚠️  VIBE FX {s['effect']}: page reported {len(uniq)} error(s): {uniq[0][:160]}")

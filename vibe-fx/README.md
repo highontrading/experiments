@@ -15,6 +15,8 @@ vibe-fx/
   assets/fonts, sfx        fonts (OFL) and the 69-sound kit
   plugin/                  the Claude plugin source (skills + engine), see plugin/README.md
   tools/build.py           builds plugin web files, catalog, references and dist/vibe-fx-<version>.zip
+  tools/fxmeta.py          labels every effect: meanings (what it says), fit (full-body / any shot), still camera, role
+  packs/<pack>/templates.json  the library's reels as templates (10 effects each)
   tools/fx_check.py        conversion check: every effect on footage it was not designed for -> ready / beta / fail
   tools/qa/                status.json, report.md, overrides.json (manual review results)
   docs/AUTHORING.md        how to write an effect (the contract every pack follows)

@@ -1,0 +1,9701 @@
+{
+ "cs_anamorphic-squeeze": {
+  "name": "Anamorphic Squeeze",
+  "cat": "camera",
+  "meanings": [
+   "reveal",
+   "creative",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_bean-drop": {
+  "name": "Bean Drop",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "transition"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_book-page": {
+  "name": "Book Page",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "transition",
+   "quote"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_bookends": {
+  "name": "Bookends",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "struggle",
+   "hook"
+  ],
+  "fit": "full",
+  "fit_why": "standing",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_bookmark": {
+  "name": "Bookmark",
+  "cat": "ui",
+  "meanings": [
+   "ending",
+   "time",
+   "transition"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_brass-nameplate": {
+  "name": "Brass Nameplate",
+  "cat": "text",
+  "meanings": [
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_breeze": {
+  "name": "Breeze",
+  "cat": "decor",
+  "meanings": [
+   "comeback",
+   "time",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_brew-ratio": {
+  "name": "Brew Ratio",
+  "cat": "data",
+  "meanings": [
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_caffeine-meter": {
+  "name": "Caffeine Meter",
+  "cat": "data",
+  "meanings": [
+   "time",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_calligraphy": {
+  "name": "Calligraphy",
+  "cat": "text",
+  "meanings": [
+   "ending",
+   "emphasis",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_canvas-stretch": {
+  "name": "Canvas Stretch",
+  "cat": "frame",
+  "meanings": [
+   "idea",
+   "transition",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_card-catalog": {
+  "name": "Card Catalog",
+  "cat": "ui",
+  "meanings": [
+   "memory"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_chalk-menu": {
+  "name": "Chalk Menu",
+  "cat": "text",
+  "meanings": [
+   "money",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_chameleon": {
+  "name": "Chameleon",
+  "cat": "person",
+  "meanings": [
+   "growth",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "shelves",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_charcoal": {
+  "name": "Charcoal Study",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_chord-card": {
+  "name": "Chord Card",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "shelves",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_coffee-ring": {
+  "name": "Coffee Ring",
+  "cat": "frame",
+  "meanings": [
+   "time",
+   "transition",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_colour-script": {
+  "name": "Colour Script",
+  "cat": "data",
+  "meanings": [
+   "memory",
+   "feeling",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_composing-stick": {
+  "name": "Composing Stick",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_crayon-doodles": {
+  "name": "Crayon Doodles",
+  "cat": "decor",
+  "meanings": [
+   "growth",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_crayon-redraw": {
+  "name": "Crayon Redraw",
+  "cat": "person",
+  "meanings": [
+   "memory",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_cross-process": {
+  "name": "Cross Process",
+  "cat": "camera",
+  "meanings": [
+   "hook",
+   "memory",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_doodle-frame": {
+  "name": "Doodle Frame",
+  "cat": "frame",
+  "meanings": [
+   "creative",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_double-take": {
+  "name": "Double Take",
+  "cat": "camera",
+  "meanings": [
+   "emphasis",
+   "energy",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_drawing-alive": {
+  "name": "Drawing Alive",
+  "cat": "decor",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_drying-line": {
+  "name": "Drying Line",
+  "cat": "frame",
+  "meanings": [
+   "list",
+   "memory",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_exposure-hunt": {
+  "name": "Exposure Hunt",
+  "cat": "camera",
+  "meanings": [
+   "idea",
+   "reveal",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_extraction-curve": {
+  "name": "Extraction Curve",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "memory",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "shelves",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_falling-sheets": {
+  "name": "Falling Sheets",
+  "cat": "decor",
+  "meanings": [
+   "struggle",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_film-lab": {
+  "name": "Film Lab",
+  "cat": "ui",
+  "meanings": [
+   "number",
+   "time",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_film-leader": {
+  "name": "Film Leader",
+  "cat": "text",
+  "meanings": [
+   "transition",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_flying-books": {
+  "name": "Flying Books",
+  "cat": "decor",
+  "meanings": [
+   "idea",
+   "list",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "shelf",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_foreground-pass": {
+  "name": "Foreground Pass",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "reveal",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "shelves",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_fridge-magnets": {
+  "name": "Fridge Magnets",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "time",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "shelf",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_gate-jump": {
+  "name": "Gate Jump",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "idea",
+   "comeback"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_gesture-sketch": {
+  "name": "Gesture Sketch",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "creative",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_glissando-wipe": {
+  "name": "Glissando Wipe",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "tech",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_gold-leaf": {
+  "name": "Gold Leaf",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "identity",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_graph-paper": {
+  "name": "Graph Paper",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "number",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "shelves",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_index-card": {
+  "name": "Index Card",
+  "cat": "text",
+  "meanings": [
+   "quote",
+   "list",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_ink-spill": {
+  "name": "Ink Spill",
+  "cat": "decor",
+  "meanings": [
+   "hook",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_ink-wells": {
+  "name": "Ink Wells",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "number",
+   "growth"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_key-glow": {
+  "name": "Key Glow",
+  "cat": "decor",
+  "meanings": [
+   "list",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_kintsugi": {
+  "name": "Kintsugi",
+  "cat": "person",
+  "meanings": [
+   "comeback",
+   "struggle",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "thigh",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_latte-art": {
+  "name": "Latte Art",
+  "cat": "decor",
+  "meanings": [
+   "creative",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_laugh-track": {
+  "name": "Laugh Track",
+  "cat": "text",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_laugh-waveform": {
+  "name": "Laugh Waveform",
+  "cat": "data",
+  "meanings": [
+   "emphasis",
+   "tech",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_lens-wipe": {
+  "name": "Lens Wipe",
+  "cat": "camera",
+  "meanings": [
+   "comeback",
+   "transition",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_letter-board": {
+  "name": "Letter Board",
+  "cat": "text",
+  "meanings": [
+   "quote",
+   "reveal",
+   "emphasis"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_linocut": {
+  "name": "Linocut",
+  "cat": "person",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_luggage-tag": {
+  "name": "Luggage Tag",
+  "cat": "text",
+  "meanings": [
+   "idea",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_marble-roll": {
+  "name": "Marble Roll",
+  "cat": "decor",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_metronome": {
+  "name": "Metronome",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_motion-study": {
+  "name": "Motion Study",
+  "cat": "person",
+  "meanings": [
+   "struggle",
+   "time",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_mug-label": {
+  "name": "Mug Label",
+  "cat": "text",
+  "meanings": [
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_music-box": {
+  "name": "Music Box",
+  "cat": "decor",
+  "meanings": [
+   "memory",
+   "feeling",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_note-trail": {
+  "name": "Note Trail",
+  "cat": "decor",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_page-riffle": {
+  "name": "Page Riffle",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "transition",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_paint-by-numbers": {
+  "name": "Paint by Numbers",
+  "cat": "person",
+  "meanings": [
+   "list",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_paint-tube-type": {
+  "name": "Paint Tube Type",
+  "cat": "text",
+  "meanings": [
+   "idea",
+   "emphasis",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "shelves",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_paper-collage": {
+  "name": "Paper Collage",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_paper-plane": {
+  "name": "Paper Plane",
+  "cat": "decor",
+  "meanings": [
+   "idea",
+   "tech",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "lap",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_photo-corners": {
+  "name": "Photo Corners",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "ending",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_photocopy": {
+  "name": "Photocopy",
+  "cat": "person",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_piano-hammers": {
+  "name": "Piano Hammers",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_piano-lid": {
+  "name": "Piano Lid",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "reveal"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_piano-roll": {
+  "name": "Piano Roll",
+  "cat": "data",
+  "meanings": [
+   "time",
+   "number",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_pinhole": {
+  "name": "Pinhole",
+  "cat": "camera",
+  "meanings": [
+   "memory",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_pointillism": {
+  "name": "Pointillism",
+  "cat": "person",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_print-dialog": {
+  "name": "Print Dialog",
+  "cat": "ui",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_projector-stall": {
+  "name": "Projector Stall",
+  "cat": "camera",
+  "meanings": [
+   "struggle",
+   "feeling",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_push-process": {
+  "name": "Push Process",
+  "cat": "camera",
+  "meanings": [
+   "growth",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_recital-programme": {
+  "name": "Recital Programme",
+  "cat": "text",
+  "meanings": [
+   "transition",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_record-sleeve": {
+  "name": "Record Sleeve",
+  "cat": "frame",
+  "meanings": [
+   "hook",
+   "transition",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_roast-label": {
+  "name": "Roast Label",
+  "cat": "ui",
+  "meanings": [
+   "list",
+   "memory",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_rug-bloom": {
+  "name": "Rug Bloom",
+  "cat": "decor",
+  "meanings": [
+   "growth",
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_scan-document": {
+  "name": "Scan Document",
+  "cat": "ui",
+  "meanings": [
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_scratchboard": {
+  "name": "Scratchboard",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "creative",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_scribble-out": {
+  "name": "Scribble Out",
+  "cat": "person",
+  "meanings": [
+   "ending",
+   "tech",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_service-bell": {
+  "name": "Service Bell",
+  "cat": "decor",
+  "meanings": [
+   "emphasis",
+   "time",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_shelf-finder": {
+  "name": "Shelf Finder",
+  "cat": "ui",
+  "meanings": [
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "bookshelf",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_shelf-slide": {
+  "name": "Shelf Slide",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "list",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "shelves",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_shelf-stats": {
+  "name": "Shelf Stats",
+  "cat": "data",
+  "meanings": [
+   "list",
+   "struggle",
+   "time"
+  ],
+  "fit": "full",
+  "fit_why": "shelf",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_shutter-angle": {
+  "name": "Shutter Angle",
+  "cat": "camera",
+  "meanings": [
+   "creative",
+   "energy",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_sketch-app": {
+  "name": "Sketch App",
+  "cat": "ui",
+  "meanings": [
+   "idea",
+   "creative",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_smile-detect": {
+  "name": "Smile Detect",
+  "cat": "ui",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_snooze": {
+  "name": "Snooze",
+  "cat": "ui",
+  "meanings": [
+   "time",
+   "struggle",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_spirit-level": {
+  "name": "Spirit Level",
+  "cat": "camera",
+  "meanings": [
+   "comeback",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_studio-cat": {
+  "name": "Studio Cat",
+  "cat": "decor",
+  "meanings": [
+   "ending",
+   "feeling",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_sun-patch": {
+  "name": "Sun Patch",
+  "cat": "camera",
+  "meanings": [
+   "time",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "rug",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_tape-measure": {
+  "name": "Tape Measure",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "leg",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_tintype": {
+  "name": "Tintype",
+  "cat": "person",
+  "meanings": [
+   "memory",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_tip-jar": {
+  "name": "Tip Jar",
+  "cat": "ui",
+  "meanings": [
+   "list",
+   "question",
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_tlr-viewfinder": {
+  "name": "TLR Viewfinder",
+  "cat": "camera",
+  "meanings": [
+   "hook",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_tracing-paper": {
+  "name": "Tracing Paper",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "idea",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "cs_type-specimen": {
+  "name": "Type Specimen",
+  "cat": "text",
+  "meanings": [
+   "creative",
+   "identity",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_unboxing-title": {
+  "name": "Unboxing Title",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "tech",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "shelf",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_word-cloud": {
+  "name": "Word Cloud",
+  "cat": "data",
+  "meanings": [
+   "tech",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_woven-type": {
+  "name": "Woven Type",
+  "cat": "text",
+  "meanings": [
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "rug",
+  "camera": "any",
+  "role": "accent",
+  "pack": "creative-studio"
+ },
+ "cs_zoetrope": {
+  "name": "Zoetrope",
+  "cat": "person",
+  "meanings": [
+   "memory"
+  ],
+  "fit": "full",
+  "fit_why": "piano",
+  "camera": "any",
+  "role": "hero",
+  "pack": "creative-studio"
+ },
+ "ls_ampersand": {
+  "name": "Ampersand",
+  "cat": "text",
+  "meanings": [
+   "idea",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "knee",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_app-switcher": {
+  "name": "App Switcher",
+  "cat": "ui",
+  "meanings": [
+   "transition",
+   "tech",
+   "comeback"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_applause-sign": {
+  "name": "Applause Sign",
+  "cat": "decor",
+  "meanings": [
+   "growth",
+   "emphasis",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_arc-diagram": {
+  "name": "Arc Diagram",
+  "cat": "data",
+  "meanings": [
+   "list",
+   "idea",
+   "memory"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_audio-guide": {
+  "name": "Audio Guide",
+  "cat": "ui",
+  "meanings": [
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_bead-curtain": {
+  "name": "Bead Curtain",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_bevel-mat": {
+  "name": "Bevel Mat",
+  "cat": "frame",
+  "meanings": [
+   "identity",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_book-spines": {
+  "name": "Book Spines",
+  "cat": "text",
+  "meanings": [
+   "list",
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "stands",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_calculator": {
+  "name": "Calculator",
+  "cat": "ui",
+  "meanings": [
+   "money",
+   "time",
+   "number"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_candle-timer": {
+  "name": "Candle Timer",
+  "cat": "data",
+  "meanings": [
+   "time",
+   "tech",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "stands",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_candlelight": {
+  "name": "Candlelight",
+  "cat": "camera",
+  "meanings": [
+   "time",
+   "memory",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_chess-move": {
+  "name": "Chess Move",
+  "cat": "decor",
+  "meanings": [
+   "idea",
+   "compare",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "knees",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_chord-diagram": {
+  "name": "Chord Diagram",
+  "cat": "data",
+  "meanings": [
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_cocktail-menu": {
+  "name": "Cocktail Menu",
+  "cat": "text",
+  "meanings": [
+   "list",
+   "idea"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_context-menu": {
+  "name": "Context Menu",
+  "cat": "ui",
+  "meanings": [
+   "idea",
+   "time",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_cookie-banner": {
+  "name": "Cookie Banner",
+  "cat": "ui",
+  "meanings": [
+   "hook",
+   "quote",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_crooked-frames": {
+  "name": "Crooked Frames",
+  "cat": "decor",
+  "meanings": [
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_cushion-bounce": {
+  "name": "Cushion Bounce",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "comeback",
+   "idea"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_cushion-stitch": {
+  "name": "Cushion Stitch",
+  "cat": "text",
+  "meanings": [
+   "time",
+   "creative",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "cushion",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_darkroom": {
+  "name": "Darkroom",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "memory",
+   "idea"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_dominoes": {
+  "name": "Dominoes",
+  "cat": "decor",
+  "meanings": [
+   "money"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_doorbell": {
+  "name": "Doorbell",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "question",
+   "memory"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_drawer-reveal": {
+  "name": "Drawer Reveal",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "list",
+   "time"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "locked",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_drop-request": {
+  "name": "Drop Request",
+  "cat": "ui",
+  "meanings": [
+   "feeling",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_ex-libris": {
+  "name": "Ex Libris",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "identity",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_floor-plan": {
+  "name": "Floor Plan",
+  "cat": "data",
+  "meanings": [
+   "tech",
+   "list",
+   "struggle"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_focus-mode": {
+  "name": "Focus Mode",
+  "cat": "ui",
+  "meanings": [
+   "money",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_fortune-cookie": {
+  "name": "Fortune Cookie",
+  "cat": "text",
+  "meanings": [
+   "list",
+   "emphasis",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_frame-bars": {
+  "name": "Frame Bars",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "compare",
+   "time"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_frame-hop": {
+  "name": "Frame Hop",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "list",
+   "memory"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_gallery-split": {
+  "name": "Gallery Split",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "transition",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_golden-ratio": {
+  "name": "Golden Ratio",
+  "cat": "frame",
+  "meanings": [
+   "emphasis",
+   "creative",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_hardcover": {
+  "name": "Hardcover",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "struggle",
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_hex-map": {
+  "name": "Hex Map",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "number",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "knees",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_ice-cube": {
+  "name": "Ice Cube",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "emphasis",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_lamp-beam": {
+  "name": "Lamp Beam",
+  "cat": "camera",
+  "meanings": [
+   "idea",
+   "memory",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_lamp-bloom": {
+  "name": "Lamp Bloom",
+  "cat": "camera",
+  "meanings": [
+   "memory",
+   "idea",
+   "time"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_library-card": {
+  "name": "Library Card",
+  "cat": "text",
+  "meanings": [
+   "time",
+   "list",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_light-painting": {
+  "name": "Light Painting",
+  "cat": "person",
+  "meanings": [
+   "idea",
+   "creative",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_live-photo": {
+  "name": "Live Photo",
+  "cat": "ui",
+  "meanings": [
+   "memory",
+   "idea",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_living-frames": {
+  "name": "Living Frames",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "memory",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_look-up": {
+  "name": "Look Up",
+  "cat": "ui",
+  "meanings": [
+   "identity",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_magic-eraser": {
+  "name": "Magic Eraser",
+  "cat": "ui",
+  "meanings": [
+   "question",
+   "tech",
+   "compare"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "locked",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_marimekko": {
+  "name": "Marimekko",
+  "cat": "data",
+  "meanings": [
+   "time",
+   "money",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_matchbook": {
+  "name": "Matchbook",
+  "cat": "text",
+  "meanings": [
+   "idea",
+   "emphasis",
+   "reveal"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_memories": {
+  "name": "Memories",
+  "cat": "ui",
+  "meanings": [
+   "memory",
+   "time",
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_napkin-sketch": {
+  "name": "Napkin Sketch",
+  "cat": "text",
+  "meanings": [
+   "idea",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_network-graph": {
+  "name": "Network Graph",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "idea"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_oil-study": {
+  "name": "Oil Study",
+  "cat": "person",
+  "meanings": [
+   "time",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_palm-orb": {
+  "name": "Palm Orb",
+  "cat": "person",
+  "meanings": [
+   "idea",
+   "reveal",
+   "emphasis"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_paper-diorama": {
+  "name": "Paper Diorama",
+  "cat": "camera",
+  "meanings": [
+   "memory",
+   "transition",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_parliament-chart": {
+  "name": "Parliament Chart",
+  "cat": "data",
+  "meanings": [
+   "question",
+   "number",
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_password-strength": {
+  "name": "Password Strength",
+  "cat": "ui",
+  "meanings": [
+   "list",
+   "growth",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_pattern-repeat": {
+  "name": "Pattern Repeat",
+  "cat": "person",
+  "meanings": [
+   "time",
+   "identity",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_picture-lights": {
+  "name": "Picture Lights",
+  "cat": "text",
+  "meanings": [
+   "hook"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_pillow-toss": {
+  "name": "Pillow Toss",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "cushion",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_pin-and-string": {
+  "name": "Pin and String",
+  "cat": "data",
+  "meanings": [
+   "idea",
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_podcast-player": {
+  "name": "Podcast Player",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "transition"
+  ],
+  "fit": "full",
+  "fit_why": "knees",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_pop-quiz": {
+  "name": "Pop Quiz",
+  "cat": "ui",
+  "meanings": [
+   "hook",
+   "question",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_pull-to-refresh": {
+  "name": "Pull to Refresh",
+  "cat": "ui",
+  "meanings": [
+   "transition"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_pyrography": {
+  "name": "Pyrography",
+  "cat": "person",
+  "meanings": [
+   "memory",
+   "hook",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_radio-tuner": {
+  "name": "Radio Tuner",
+  "cat": "decor",
+  "meanings": [
+   "tech",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "knees",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_recipe-card": {
+  "name": "Recipe Card",
+  "cat": "text",
+  "meanings": [
+   "list",
+   "struggle"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_reserved-sign": {
+  "name": "Reserved Sign",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_reupholster": {
+  "name": "Reupholster",
+  "cat": "decor",
+  "meanings": [
+   "list",
+   "compare",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_rotary-dial": {
+  "name": "Rotary Dial",
+  "cat": "decor",
+  "meanings": [
+   "tech",
+   "number",
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_rsvp": {
+  "name": "RSVP",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "ending",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_salon-grid": {
+  "name": "Salon Grid",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "compare",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_salon-hang": {
+  "name": "Salon Hang",
+  "cat": "decor",
+  "meanings": [
+   "transition"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_screen-time": {
+  "name": "Screen Time",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "compare",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_seat-shift": {
+  "name": "Seat Shift",
+  "cat": "person",
+  "meanings": [
+   "transition",
+   "idea"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_shade-type": {
+  "name": "Shade Type",
+  "cat": "text",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_shadow-puppet": {
+  "name": "Shadow Puppet",
+  "cat": "person",
+  "meanings": [
+   "memory",
+   "idea"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_sheet-music": {
+  "name": "Sheet Music",
+  "cat": "data",
+  "meanings": [
+   "tech",
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "lap",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_shelf-letters": {
+  "name": "Shelf Letters",
+  "cat": "text",
+  "meanings": [
+   "tech",
+   "emphasis",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_skip-intro": {
+  "name": "Skip Intro",
+  "cat": "ui",
+  "meanings": [
+   "emphasis",
+   "memory",
+   "hook"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_smart-home": {
+  "name": "Smart Home",
+  "cat": "ui",
+  "meanings": [
+   "time",
+   "list",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_sofa-sink": {
+  "name": "Sofa Sink",
+  "cat": "person",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "cushion",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_software-update": {
+  "name": "Software Update",
+  "cat": "ui",
+  "meanings": [
+   "compare",
+   "idea",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_spinning-globe": {
+  "name": "Spinning Globe",
+  "cat": "data",
+  "meanings": [
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_split-the-bill": {
+  "name": "Split the Bill",
+  "cat": "ui",
+  "meanings": [
+   "money"
+  ],
+  "fit": "full",
+  "fit_why": "knee",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_stack-chart": {
+  "name": "Stack Chart",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "time",
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_stained-glass": {
+  "name": "Stained Glass",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "whole figure",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_steam-script": {
+  "name": "Steam Script",
+  "cat": "text",
+  "meanings": [
+   "time",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_string-art": {
+  "name": "String Art",
+  "cat": "person",
+  "meanings": [
+   "time",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_sunburst": {
+  "name": "Sunburst",
+  "cat": "data",
+  "meanings": [
+   "struggle",
+   "time",
+   "money"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_synonyms": {
+  "name": "Synonyms",
+  "cat": "text",
+  "meanings": [
+   "tech",
+   "idea",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_telegram": {
+  "name": "Telegram",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "tech",
+   "emphasis"
+  ],
+  "fit": "full",
+  "fit_why": "knee",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_throw-blanket": {
+  "name": "Throw Blanket",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "hem",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_up-next": {
+  "name": "Up Next",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "transition"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_velvet-rope": {
+  "name": "Velvet Rope",
+  "cat": "decor",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_velvet-script": {
+  "name": "Velvet Script",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "feeling",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_velvet-wipe": {
+  "name": "Velvet Wipe",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "feeling",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_voice-ripples": {
+  "name": "Voice Ripples",
+  "cat": "person",
+  "meanings": [
+   "quote",
+   "reveal",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_wall-decal": {
+  "name": "Wall Decal",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "feeling",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_wallpaper": {
+  "name": "Wallpaper",
+  "cat": "frame",
+  "meanings": [
+   "compare",
+   "tech",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "lounge"
+ },
+ "ls_waveform-print": {
+  "name": "Waveform Print",
+  "cat": "data",
+  "meanings": [
+   "tech",
+   "quote",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_whos-watching": {
+  "name": "Who's Watching",
+  "cat": "ui",
+  "meanings": [
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_wifi-card": {
+  "name": "Wi-Fi Card",
+  "cat": "ui",
+  "meanings": [
+   "ending",
+   "energy",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "stands",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "ls_wine-label": {
+  "name": "Wine Label",
+  "cat": "text",
+  "meanings": [
+   "idea",
+   "time",
+   "quote"
+  ],
+  "fit": "full",
+  "fit_why": "sofa",
+  "camera": "any",
+  "role": "accent",
+  "pack": "lounge"
+ },
+ "arrows-circles": {
+  "name": "Arrows & Circles",
+  "cat": "decor",
+  "meanings": [
+   "focus",
+   "identity",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "background-swap": {
+  "name": "Background Swap",
+  "cat": "person",
+  "meanings": [
+   "compare",
+   "time",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "banknote": {
+  "name": "Banknote",
+  "cat": "data",
+  "meanings": [
+   "money",
+   "number",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "bar-chart": {
+  "name": "Bar Chart",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "number",
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "blade-slice": {
+  "name": "Blade Slice",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "blow-away": {
+  "name": "Blow Away",
+  "cat": "person",
+  "meanings": [
+   "ending",
+   "time",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "browser-window": {
+  "name": "Browser Window",
+  "cat": "ui",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "burst": {
+  "name": "Burst",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "number",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "calendar": {
+  "name": "Calendar",
+  "cat": "data",
+  "meanings": [
+   "reveal",
+   "time"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "camera-shake": {
+  "name": "Camera Shake",
+  "cat": "camera",
+  "meanings": [
+   "reveal",
+   "emphasis",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "card-flip": {
+  "name": "Card Flip",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "transition",
+   "struggle"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "cascade-type": {
+  "name": "Cascade Type",
+  "cat": "text",
+  "meanings": [
+   "time",
+   "struggle"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "checklist": {
+  "name": "Checklist",
+  "cat": "data",
+  "meanings": [
+   "time",
+   "idea",
+   "list"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "chip-roll": {
+  "name": "Chip Roll",
+  "cat": "decor",
+  "meanings": [
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "clone-row": {
+  "name": "Clone Row",
+  "cat": "person",
+  "meanings": [
+   "list",
+   "growth",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "clone-trail": {
+  "name": "Clone Trail",
+  "cat": "person",
+  "meanings": [
+   "transition",
+   "idea",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "color-pop": {
+  "name": "Color Pop",
+  "cat": "person",
+  "meanings": [
+   "creative",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "comment-drop": {
+  "name": "Comment Drop",
+  "cat": "ui",
+  "meanings": [
+   "ending",
+   "tech",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "comment-reply": {
+  "name": "Comment Reply",
+  "cat": "ui",
+  "meanings": [
+   "question",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "confetti": {
+  "name": "Confetti",
+  "cat": "decor",
+  "meanings": [
+   "growth",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "day-dial": {
+  "name": "Day Dial",
+  "cat": "data",
+  "meanings": [
+   "time",
+   "reveal",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "dm-chat": {
+  "name": "DM Chat",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "question",
+   "emphasis"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "dolly-zoom": {
+  "name": "Dolly Zoom",
+  "cat": "camera",
+  "meanings": [
+   "idea",
+   "reveal",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "emoji-rain": {
+  "name": "Emoji Rain",
+  "cat": "decor",
+  "meanings": [
+   "tech",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "extruded-3d": {
+  "name": "Extruded 3D",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "file-drop": {
+  "name": "File Drop",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "reveal",
+   "ending"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "film-burn": {
+  "name": "Film Burn",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "ending",
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "film-strip": {
+  "name": "Film Strip",
+  "cat": "decor",
+  "meanings": [
+   "memory",
+   "transition",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "locked",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "follower-counter": {
+  "name": "Follower Counter",
+  "cat": "ui",
+  "meanings": [
+   "growth",
+   "number",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "frame-break": {
+  "name": "Frame Break",
+  "cat": "person",
+  "meanings": [
+   "ending",
+   "struggle"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "freeze-frame": {
+  "name": "Freeze Frame",
+  "cat": "camera",
+  "meanings": [
+   "hook",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "giant-scale": {
+  "name": "Giant Scale",
+  "cat": "person",
+  "meanings": [
+   "growth",
+   "hook",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "glass-text": {
+  "name": "Glass Text",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "tech",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "glitch": {
+  "name": "Glitch",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "glow-outline": {
+  "name": "Glow Outline",
+  "cat": "person",
+  "meanings": [
+   "identity",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "grease-pencil": {
+  "name": "Grease Pencil",
+  "cat": "decor",
+  "meanings": [
+   "list",
+   "struggle",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "head-stack": {
+  "name": "Head Stack",
+  "cat": "person",
+  "meanings": [
+   "time"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "hologram": {
+  "name": "Hologram",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "icon-strike": {
+  "name": "Icon Strike",
+  "cat": "decor",
+  "meanings": [
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "impact-frame": {
+  "name": "Impact Frame",
+  "cat": "camera",
+  "meanings": [
+   "emphasis",
+   "reveal",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "incoming-call": {
+  "name": "Incoming Call",
+  "cat": "ui",
+  "meanings": [
+   "hook",
+   "reveal",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "interior-tile": {
+  "name": "Interior Tile",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "karaoke-captions": {
+  "name": "Karaoke Captions",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "quote",
+   "emphasis"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "kinetic-type": {
+  "name": "Kinetic Type",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "energy",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "knockout-captions": {
+  "name": "Knockout Captions",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "tech",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "kpi-tile": {
+  "name": "KPI Tile",
+  "cat": "data",
+  "meanings": [
+   "number",
+   "growth",
+   "time"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "layer-explode": {
+  "name": "Layer Explode",
+  "cat": "person",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "letter-dive": {
+  "name": "Letter Dive",
+  "cat": "text",
+  "meanings": [
+   "transition",
+   "hook"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "letterbox-reveal": {
+  "name": "Letterbox Reveal",
+  "cat": "camera",
+  "meanings": [
+   "hook",
+   "time",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "light-leak": {
+  "name": "Light Leak",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "memory",
+   "time"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "light-rays": {
+  "name": "Light Rays",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "like-burst": {
+  "name": "Like Burst",
+  "cat": "ui",
+  "meanings": [
+   "question"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "line-chart": {
+  "name": "Line Chart",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "live-cursor": {
+  "name": "Live Cursor",
+  "cat": "ui",
+  "meanings": [
+   "hook",
+   "tech",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "loading-bar": {
+  "name": "Loading Bar",
+  "cat": "ui",
+  "meanings": [
+   "compare",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "magazine-cover": {
+  "name": "Magazine Cover",
+  "cat": "text",
+  "meanings": [
+   "compare",
+   "reveal",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "map-pin": {
+  "name": "Map Pin",
+  "cat": "data",
+  "meanings": [
+   "creative",
+   "reveal"
+  ],
+  "fit": "full",
+  "fit_why": "stands",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "marker-highlight": {
+  "name": "Marker Highlight",
+  "cat": "text",
+  "meanings": [
+   "memory",
+   "list",
+   "quote"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "mirror-twin": {
+  "name": "Mirror Twin",
+  "cat": "person",
+  "meanings": [
+   "compare",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "neon-sign": {
+  "name": "Neon Sign",
+  "cat": "text",
+  "meanings": [
+   "tech",
+   "feeling",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "stands",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "notification-stack": {
+  "name": "Notification Stack",
+  "cat": "ui",
+  "meanings": [
+   "number",
+   "tech",
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "number-slam": {
+  "name": "Number Slam",
+  "cat": "text",
+  "meanings": [
+   "growth",
+   "number",
+   "money"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "orbit-cards": {
+  "name": "Orbit Cards",
+  "cat": "person",
+  "meanings": [
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "orbit-ring": {
+  "name": "Orbit Ring",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "tech",
+   "emphasis"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "outline-fill": {
+  "name": "Outline Fill",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "reveal",
+   "money"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "page-curl": {
+  "name": "Page Curl",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "paper-tear": {
+  "name": "Paper Tear",
+  "cat": "camera",
+  "meanings": [
+   "ending",
+   "reveal",
+   "transition"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "particles": {
+  "name": "Particles",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "emphasis",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "phone-frame": {
+  "name": "Phone Frame",
+  "cat": "ui",
+  "meanings": [
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "phone-in-hand": {
+  "name": "Phone In Hand",
+  "cat": "frame",
+  "meanings": [
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "picture-dive": {
+  "name": "Picture Dive",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "polaroid": {
+  "name": "Polaroid",
+  "cat": "frame",
+  "meanings": [
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "poll": {
+  "name": "Poll",
+  "cat": "ui",
+  "meanings": [
+   "question",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "post-card": {
+  "name": "Post Card",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "number",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "post-wall": {
+  "name": "Post Wall",
+  "cat": "ui",
+  "meanings": [
+   "growth",
+   "tech",
+   "time"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "predict-keys": {
+  "name": "Predict Keys",
+  "cat": "ui",
+  "meanings": [
+   "hook",
+   "tech",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "press-front": {
+  "name": "Press Front",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "struggle",
+   "emphasis"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "price-tag": {
+  "name": "Price Tag",
+  "cat": "data",
+  "meanings": [
+   "money",
+   "list",
+   "struggle"
+  ],
+  "fit": "full",
+  "fit_why": "hem",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "progress-ring": {
+  "name": "Progress Ring",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "prompt-bar": {
+  "name": "Prompt Bar",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "creative",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "punch-zoom": {
+  "name": "Punch Zoom",
+  "cat": "camera",
+  "meanings": [
+   "emphasis",
+   "reveal",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "push-in": {
+  "name": "Push In",
+  "cat": "camera",
+  "meanings": [
+   "hook",
+   "emphasis",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "question-box": {
+  "name": "Question Box",
+  "cat": "ui",
+  "meanings": [
+   "question"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "quote-card": {
+  "name": "Quote Card",
+  "cat": "text",
+  "meanings": [
+   "quote",
+   "emphasis",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "rack-focus": {
+  "name": "Rack Focus",
+  "cat": "camera",
+  "meanings": [
+   "reveal",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "ransom-cut": {
+  "name": "Ransom Cut",
+  "cat": "text",
+  "meanings": [
+   "struggle",
+   "list",
+   "emphasis"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "rating-stars": {
+  "name": "Rating Stars",
+  "cat": "data",
+  "meanings": [
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "reel-cascade": {
+  "name": "Reel Cascade",
+  "cat": "frame",
+  "meanings": [
+   "tech",
+   "time"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "retro-tv": {
+  "name": "Retro TV",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "time",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "standing",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "rewind": {
+  "name": "Rewind",
+  "cat": "camera",
+  "meanings": [
+   "compare",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "room-doors": {
+  "name": "Room Doors",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "growth",
+   "list"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "screenplay-page": {
+  "name": "Screenplay Page",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "search-suggest": {
+  "name": "Search Suggest",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "hook",
+   "question"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "shadow-double": {
+  "name": "Shadow Double",
+  "cat": "person",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "shockwave": {
+  "name": "Shockwave",
+  "cat": "decor",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "sketch-words": {
+  "name": "Sketch Words",
+  "cat": "text",
+  "meanings": [
+   "idea",
+   "tech",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "smoke-fog": {
+  "name": "Smoke & Fog",
+  "cat": "decor",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "sparkles": {
+  "name": "Sparkles",
+  "cat": "decor",
+  "meanings": [
+   "creative",
+   "focus",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "speed-lines": {
+  "name": "Speed Lines",
+  "cat": "decor",
+  "meanings": [
+   "energy",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "standing",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "speed-ramp": {
+  "name": "Speed Ramp",
+  "cat": "camera",
+  "meanings": [
+   "emphasis",
+   "reveal",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "split-flap": {
+  "name": "Split Flap",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "emphasis",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "split-screen": {
+  "name": "Split Screen",
+  "cat": "camera",
+  "meanings": [
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "spotlight-isolate": {
+  "name": "Spotlight",
+  "cat": "person",
+  "meanings": [
+   "hook"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "stat-bars": {
+  "name": "Stat Bars",
+  "cat": "data",
+  "meanings": [
+   "number",
+   "creative",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "sticker-outline": {
+  "name": "Sticker Outline",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "identity",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "sticker-pack": {
+  "name": "Sticker Pack",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "storyboard-deck": {
+  "name": "Storyboard Deck",
+  "cat": "decor",
+  "meanings": [
+   "memory"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "strobe-clones": {
+  "name": "Strobe Clones",
+  "cat": "person",
+  "meanings": [
+   "list",
+   "energy",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "text-behind": {
+  "name": "Text Behind",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "identity",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "text-inside-body": {
+  "name": "Text Inside Body",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "timeline": {
+  "name": "Timeline",
+  "cat": "data",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "title-card-dive": {
+  "name": "Title Card Dive",
+  "cat": "text",
+  "meanings": [
+   "transition",
+   "hook",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "triptych": {
+  "name": "Triptych",
+  "cat": "camera",
+  "meanings": [
+   "tech",
+   "creative",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "typewriter": {
+  "name": "Typewriter",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "quote"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "versus": {
+  "name": "Versus",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "vhs": {
+  "name": "VHS",
+  "cat": "camera",
+  "meanings": [
+   "memory",
+   "time",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "voice-note": {
+  "name": "Voice Note",
+  "cat": "ui",
+  "meanings": [
+   "quote",
+   "tech",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "whip-pan": {
+  "name": "Whip Pan",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "idea",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "window-frame": {
+  "name": "Window Frame",
+  "cat": "frame",
+  "meanings": [
+   "tech",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "word-stamp": {
+  "name": "Word Stamp",
+  "cat": "text",
+  "meanings": [
+   "money",
+   "ending",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "noir"
+ },
+ "xray-scan": {
+  "name": "X-Ray Scan",
+  "cat": "person",
+  "meanings": [
+   "list",
+   "struggle",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "head to toe",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "zoom-through": {
+  "name": "Zoom Through",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "idea",
+   "struggle"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "noir"
+ },
+ "pk_add-to-bag": {
+  "name": "Add to Bag",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "money",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_anagram": {
+  "name": "Anagram",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "list",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_balance-scale": {
+  "name": "Balance Scale",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_bobblehead": {
+  "name": "Bobblehead",
+  "cat": "person",
+  "meanings": [
+   "focus",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_brush-stroke": {
+  "name": "Brush Stroke",
+  "cat": "text",
+  "meanings": [
+   "compare",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_business-card": {
+  "name": "Business Card",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "hook",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_butterflies": {
+  "name": "Butterflies",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "compare",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_cardboard-standee": {
+  "name": "Cardboard Standee",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "tech",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "leg",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_cast-shadow-type": {
+  "name": "Cast Shadow Type",
+  "cat": "text",
+  "meanings": [
+   "time",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_champagne": {
+  "name": "Champagne",
+  "cat": "decor",
+  "meanings": [
+   "growth",
+   "reveal"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_cloud-drift": {
+  "name": "Cloud Drift",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_colourway": {
+  "name": "Colourway",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "list",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "hem",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_comic-bubble": {
+  "name": "Comic Bubble",
+  "cat": "text",
+  "meanings": [
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_compact-mirror": {
+  "name": "Compact Mirror",
+  "cat": "person",
+  "meanings": [
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_compare-table": {
+  "name": "Compare Table",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_coupon": {
+  "name": "Coupon",
+  "cat": "decor",
+  "meanings": [
+   "money",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_crossword": {
+  "name": "Crossword",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "question",
+   "hook"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_daisy-chain": {
+  "name": "Daisy Chain",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "growth",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_diary-entry": {
+  "name": "Diary Entry",
+  "cat": "text",
+  "meanings": [
+   "memory",
+   "idea",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_donut-split": {
+  "name": "Donut Split",
+  "cat": "data",
+  "meanings": [
+   "list",
+   "struggle",
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_dutch-angle": {
+  "name": "Dutch Angle",
+  "cat": "camera",
+  "meanings": [
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_elastic-type": {
+  "name": "Elastic Type",
+  "cat": "text",
+  "meanings": [
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_envelope": {
+  "name": "Envelope",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "tech",
+   "hook"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_fabric-flag": {
+  "name": "Fabric Flag",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "tech",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "hem",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_filter-carousel": {
+  "name": "Filter Carousel",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_fingerprint": {
+  "name": "Fingerprint",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_fitting-room": {
+  "name": "Fitting Room",
+  "cat": "frame",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_floor-gloss": {
+  "name": "Floor Gloss",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "tech",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_fluted-glass": {
+  "name": "Fluted Glass",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_foil-balloons": {
+  "name": "Foil Balloons",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "growth"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_gift-box": {
+  "name": "Gift Box",
+  "cat": "frame",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "full",
+  "fit_why": "standing",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_gold-signature": {
+  "name": "Gold Signature",
+  "cat": "text",
+  "meanings": [
+   "ending",
+   "identity",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_golden-hour": {
+  "name": "Golden Hour",
+  "cat": "camera",
+  "meanings": [
+   "time",
+   "memory",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_goo-wipe": {
+  "name": "Goo Wipe",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "comeback",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_gum-pop": {
+  "name": "Gum Pop",
+  "cat": "decor",
+  "meanings": [
+   "emphasis",
+   "reveal",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_halftone-portrait": {
+  "name": "Halftone Portrait",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_hanging-sign": {
+  "name": "Hanging Sign",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "money",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_icing-script": {
+  "name": "Icing Script",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_ink-line-art": {
+  "name": "Ink Line Art",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "idea",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_iris-out": {
+  "name": "Iris Out",
+  "cat": "frame",
+  "meanings": [
+   "ending",
+   "emphasis",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_jigsaw": {
+  "name": "Jigsaw",
+  "cat": "frame",
+  "meanings": [
+   "hook",
+   "idea",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_keyhole": {
+  "name": "Keyhole",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_lace-frame": {
+  "name": "Lace Frame",
+  "cat": "frame",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_lens-reflection": {
+  "name": "Lens Reflection",
+  "cat": "person",
+  "meanings": [
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_letter-tiles": {
+  "name": "Letter Tiles",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "quote",
+   "time"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_lipstick-script": {
+  "name": "Lipstick Script",
+  "cat": "text",
+  "meanings": [
+   "ending",
+   "hook",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_locket": {
+  "name": "Locket",
+  "cat": "frame",
+  "meanings": [
+   "list",
+   "focus",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_lookbook-number": {
+  "name": "Lookbook Number",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "tech",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_marble-statue": {
+  "name": "Marble Statue",
+  "cat": "person",
+  "meanings": [
+   "time",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_mind-map": {
+  "name": "Mind Map",
+  "cat": "data",
+  "meanings": [
+   "idea",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_mood-board": {
+  "name": "Mood Board",
+  "cat": "decor",
+  "meanings": [
+   "hook",
+   "creative",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_not-a-robot": {
+  "name": "Not a Robot",
+  "cat": "ui",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_nutrition-label": {
+  "name": "Nutrition Label",
+  "cat": "data",
+  "meanings": [
+   "list",
+   "struggle",
+   "number"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_paint-drip": {
+  "name": "Paint Drip",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_paint-roller": {
+  "name": "Paint Roller",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "ending"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_pearl-type": {
+  "name": "Pearl Type",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_peony-bloom": {
+  "name": "Peony Bloom",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "compare",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_perfume-campaign": {
+  "name": "Perfume Campaign",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_petal-fall": {
+  "name": "Petal Fall",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "compare",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_photo-picker": {
+  "name": "Photo Picker",
+  "cat": "ui",
+  "meanings": [
+   "compare",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_photo-tag": {
+  "name": "Photo Tag",
+  "cat": "ui",
+  "meanings": [
+   "creative",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "trousers",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_plane-window": {
+  "name": "Plane Window",
+  "cat": "frame",
+  "meanings": [
+   "hook",
+   "tech",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_pop-up-card": {
+  "name": "Pop-up Card",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "focus",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "standing",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_portrait-lighting": {
+  "name": "Portrait Lighting",
+  "cat": "camera",
+  "meanings": [
+   "hook",
+   "emphasis"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_postage-stamp": {
+  "name": "Postage Stamp",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "feeling",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_pricing-tiers": {
+  "name": "Pricing Tiers",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "money",
+   "list"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_prize-rosette": {
+  "name": "Prize Rosette",
+  "cat": "decor",
+  "meanings": [
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_pro-mist": {
+  "name": "Pro-Mist",
+  "cat": "camera",
+  "meanings": [
+   "memory",
+   "ending",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_profile-card": {
+  "name": "Profile Card",
+  "cat": "ui",
+  "meanings": [
+   "hook",
+   "energy",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_pull-cord": {
+  "name": "Pull Cord",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "reveal",
+   "idea"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_punch-card": {
+  "name": "Punch Card",
+  "cat": "ui",
+  "meanings": [
+   "time",
+   "reveal",
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_pyramid": {
+  "name": "Pyramid",
+  "cat": "data",
+  "meanings": [
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_reaction-bar": {
+  "name": "Reaction Bar",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "question"
+  ],
+  "fit": "full",
+  "fit_why": "trousers",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_ripple-drop": {
+  "name": "Ripple Drop",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_roller-shutter": {
+  "name": "Roller Shutter",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "transition"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_save-to-collection": {
+  "name": "Save to Collection",
+  "cat": "ui",
+  "meanings": [
+   "ending",
+   "time",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_sequin-shimmer": {
+  "name": "Sequin Shimmer",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "focus",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_settings-toggle": {
+  "name": "Settings Toggle",
+  "cat": "ui",
+  "meanings": [
+   "compare",
+   "growth",
+   "idea"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_sewing-pattern": {
+  "name": "Sewing Pattern",
+  "cat": "person",
+  "meanings": [
+   "number",
+   "reveal",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "hem",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_shadow-box": {
+  "name": "Shadow Box",
+  "cat": "frame",
+  "meanings": [
+   "memory"
+  ],
+  "fit": "full",
+  "fit_why": "standing",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_share-sheet": {
+  "name": "Share Sheet",
+  "cat": "ui",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_shop-window": {
+  "name": "Shop Window",
+  "cat": "frame",
+  "meanings": [
+   "tech",
+   "creative",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "standing",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_slider-sticker": {
+  "name": "Slider Sticker",
+  "cat": "ui",
+  "meanings": [
+   "number",
+   "question",
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_slope-chart": {
+  "name": "Slope Chart",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "growth",
+   "time"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_sound-on": {
+  "name": "Sound On",
+  "cat": "ui",
+  "meanings": [
+   "hook",
+   "tech",
+   "reveal"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_split-bar": {
+  "name": "Split Bar",
+  "cat": "data",
+  "meanings": [
+   "list",
+   "struggle",
+   "money"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_star-filter": {
+  "name": "Star Filter",
+  "cat": "camera",
+  "meanings": [
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_sticky-note": {
+  "name": "Sticky Note",
+  "cat": "text",
+  "meanings": [
+   "list",
+   "quote",
+   "idea"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_story-frame": {
+  "name": "Story Frame",
+  "cat": "ui",
+  "meanings": [
+   "memory",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_story-highlights": {
+  "name": "Story Highlights",
+  "cat": "ui",
+  "meanings": [
+   "memory",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_streak-grid": {
+  "name": "Streak Grid",
+  "cat": "data",
+  "meanings": [
+   "time",
+   "tech",
+   "growth"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_string-lights": {
+  "name": "String Lights",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_stripe-wipe": {
+  "name": "Stripe Wipe",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_tally-marks": {
+  "name": "Tally Marks",
+  "cat": "data",
+  "meanings": [
+   "number",
+   "time",
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_tilt-shift-miniature": {
+  "name": "Tilt-Shift Miniature",
+  "cat": "camera",
+  "meanings": [
+   "tech",
+   "focus",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_vanity-mirror": {
+  "name": "Vanity Mirror",
+  "cat": "frame",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "pink"
+ },
+ "pk_verified": {
+  "name": "Verified",
+  "cat": "ui",
+  "meanings": [
+   "hook",
+   "identity",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_vertical-title": {
+  "name": "Vertical Title",
+  "cat": "text",
+  "meanings": [
+   "transition",
+   "identity",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_washi-tape": {
+  "name": "Washi Tape",
+  "cat": "text",
+  "meanings": [
+   "list",
+   "creative",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pk_wax-seal": {
+  "name": "Wax Seal",
+  "cat": "decor",
+  "meanings": [
+   "ending",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "pink"
+ },
+ "pu_3d-print": {
+  "name": "3D Print",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "identity",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_anamorphic-flare": {
+  "name": "Anamorphic Flare",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "tech",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_ar-try-on": {
+  "name": "AR Try-On",
+  "cat": "ui",
+  "meanings": [
+   "identity",
+   "creative",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_arch-frame": {
+  "name": "Arch Frame",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "tech",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_area-chart": {
+  "name": "Area Chart",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "number",
+   "money"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_aurora": {
+  "name": "Aurora",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_band-shift": {
+  "name": "Band Shift",
+  "cat": "person",
+  "meanings": [
+   "transition",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_battery": {
+  "name": "Battery",
+  "cat": "ui",
+  "meanings": [
+   "growth",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_bauhaus-shapes": {
+  "name": "Bauhaus Shapes",
+  "cat": "decor",
+  "meanings": [
+   "emphasis",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_before-after": {
+  "name": "Before After",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "creative",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_billboard": {
+  "name": "Billboard",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "tech",
+   "growth"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_blueprint": {
+  "name": "Blueprint",
+  "cat": "person",
+  "meanings": [
+   "list",
+   "struggle",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_bubble-chart": {
+  "name": "Bubble Chart",
+  "cat": "data",
+  "meanings": [
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_bullet-time": {
+  "name": "Bullet Time",
+  "cat": "camera",
+  "meanings": [
+   "emphasis",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_candlestick": {
+  "name": "Candlestick Chart",
+  "cat": "data",
+  "meanings": [
+   "money",
+   "growth",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_channel-flip": {
+  "name": "Channel Flip",
+  "cat": "frame",
+  "meanings": [
+   "list",
+   "compare",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_cipher-decode": {
+  "name": "Cipher Decode",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "tech",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_circle-type": {
+  "name": "Circle Type",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "tech",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_code-editor": {
+  "name": "Code Editor",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_compass": {
+  "name": "Compass",
+  "cat": "data",
+  "meanings": [
+   "idea",
+   "emphasis",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_constellation": {
+  "name": "Constellation",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_crop-handles": {
+  "name": "Crop Handles",
+  "cat": "ui",
+  "meanings": [
+   "focus",
+   "energy",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_cube-turn": {
+  "name": "Cube Turn",
+  "cat": "frame",
+  "meanings": [
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_definition": {
+  "name": "Definition",
+  "cat": "text",
+  "meanings": [
+   "quote",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_dot-wipe": {
+  "name": "Dot Wipe",
+  "cat": "frame",
+  "meanings": [
+   "struggle",
+   "ending",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_duotone": {
+  "name": "Duotone Print",
+  "cat": "person",
+  "meanings": [
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_exposure-bracket": {
+  "name": "Exposure Bracket",
+  "cat": "camera",
+  "meanings": [
+   "hook",
+   "tech",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_fill-meter": {
+  "name": "Fill Meter",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "reveal",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "sneakers",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_fireflies": {
+  "name": "Fireflies",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "hook",
+   "ending"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_flight-arcs": {
+  "name": "Flight Arcs",
+  "cat": "data",
+  "meanings": [
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_floor-type": {
+  "name": "Floor Type",
+  "cat": "text",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_focal-length": {
+  "name": "Focal Length",
+  "cat": "camera",
+  "meanings": [
+   "ending",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "full body",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_fold": {
+  "name": "Fold",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "idea",
+   "struggle"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_font-shuffle": {
+  "name": "Font Shuffle",
+  "cat": "text",
+  "meanings": [
+   "list",
+   "identity",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "trousers",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_frosted-glass": {
+  "name": "Frosted Glass",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_funnel": {
+  "name": "Funnel",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "money",
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_glass-figure": {
+  "name": "Glass Figure",
+  "cat": "person",
+  "meanings": [
+   "feeling",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_go-live": {
+  "name": "Go Live",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "time",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_grade-panel": {
+  "name": "Grade Panel",
+  "cat": "ui",
+  "meanings": [
+   "compare",
+   "emphasis",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_histogram": {
+  "name": "Histogram",
+  "cat": "data",
+  "meanings": [
+   "number"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_hourglass": {
+  "name": "Hourglass",
+  "cat": "data",
+  "meanings": [
+   "time",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_ink-dissolve": {
+  "name": "Ink Dissolve",
+  "cat": "person",
+  "meanings": [
+   "hook"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_island-alert": {
+  "name": "Island Alert",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "tech",
+   "struggle"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_kaleidoscope": {
+  "name": "Kaleidoscope",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_laser-grid": {
+  "name": "Laser Grid",
+  "cat": "decor",
+  "meanings": [
+   "tech",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_lava-lamp": {
+  "name": "Lava Lamp",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "feeling",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_levitate": {
+  "name": "Levitate",
+  "cat": "person",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_listening": {
+  "name": "Listening",
+  "cat": "ui",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_lock-screen": {
+  "name": "Lock Screen",
+  "cat": "frame",
+  "meanings": [
+   "tech",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_long-exposure": {
+  "name": "Long Exposure",
+  "cat": "camera",
+  "meanings": [
+   "reveal",
+   "focus",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_lower-third": {
+  "name": "Lower Third",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "tech",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_match-cut": {
+  "name": "Match Cut",
+  "cat": "frame",
+  "meanings": [
+   "struggle",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_mirror-ball": {
+  "name": "Mirror Ball",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "tech",
+   "time"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_moonrise": {
+  "name": "Moonrise",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "reveal",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_order-tracker": {
+  "name": "Order Tracker",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "number",
+   "list"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_origami-cranes": {
+  "name": "Origami Cranes",
+  "cat": "decor",
+  "meanings": [
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_pairing-card": {
+  "name": "Pairing Card",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_parallax-drift": {
+  "name": "Parallax Drift",
+  "cat": "camera",
+  "meanings": [
+   "reveal",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_passcode": {
+  "name": "Passcode",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "money",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_passport": {
+  "name": "Passport",
+  "cat": "frame",
+  "meanings": [
+   "transition"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_pearl-orbs": {
+  "name": "Pearl Orbs",
+  "cat": "decor",
+  "meanings": [
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_photo-booth": {
+  "name": "Photo Booth",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "tech",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_pictogram": {
+  "name": "Pictogram",
+  "cat": "data",
+  "meanings": [
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_pixel-reveal": {
+  "name": "Pixel Reveal",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "compare",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_pop-art-quad": {
+  "name": "Pop Art Quad",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_prism": {
+  "name": "Prism",
+  "cat": "camera",
+  "meanings": [
+   "idea",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_radar-chart": {
+  "name": "Radar Chart",
+  "cat": "data",
+  "meanings": [
+   "number",
+   "list",
+   "struggle"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_receipt": {
+  "name": "Receipt",
+  "cat": "ui",
+  "meanings": [
+   "list",
+   "struggle",
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_sankey": {
+  "name": "Sankey Flow",
+  "cat": "data",
+  "meanings": [
+   "number",
+   "money",
+   "list"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_scatter-plot": {
+  "name": "Scatter Plot",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "compare",
+   "number"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_screenshot": {
+  "name": "Screenshot",
+  "cat": "ui",
+  "meanings": [
+   "ending",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_searchlights": {
+  "name": "Searchlights",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_slide-mount": {
+  "name": "Slide Mount",
+  "cat": "frame",
+  "meanings": [
+   "list",
+   "memory",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_soap-bubbles": {
+  "name": "Soap Bubbles",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "transition",
+   "idea"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_spirograph": {
+  "name": "Spirograph",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "emphasis",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_split-diopter": {
+  "name": "Split Diopter",
+  "cat": "camera",
+  "meanings": [
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_step-out": {
+  "name": "Step Out",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "list",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_stop-motion": {
+  "name": "Stop Motion",
+  "cat": "camera",
+  "meanings": [
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_stopwatch": {
+  "name": "Stopwatch",
+  "cat": "ui",
+  "meanings": [
+   "time",
+   "list",
+   "compare"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_sundial-shadow": {
+  "name": "Sundial Shadow",
+  "cat": "person",
+  "meanings": [
+   "time",
+   "compare"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_swipe-right": {
+  "name": "Swipe Right",
+  "cat": "ui",
+  "meanings": [
+   "question",
+   "time",
+   "idea"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_tap-to-pay": {
+  "name": "Tap to Pay",
+  "cat": "ui",
+  "meanings": [
+   "money",
+   "tech",
+   "ending"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_tile-flip": {
+  "name": "Tile Flip",
+  "cat": "frame",
+  "meanings": [
+   "transition"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_tilt-up": {
+  "name": "Tilt Up",
+  "cat": "camera",
+  "meanings": [
+   "reveal",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sneakers",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_tiny-me": {
+  "name": "Tiny Me",
+  "cat": "person",
+  "meanings": [
+   "idea",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_tracking-expand": {
+  "name": "Tracking Expand",
+  "cat": "text",
+  "meanings": [
+   "growth",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_trading-card": {
+  "name": "Trading Card",
+  "cat": "frame",
+  "meanings": [
+   "number",
+   "hook",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_translate": {
+  "name": "Translate",
+  "cat": "text",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_treemap": {
+  "name": "Treemap",
+  "cat": "data",
+  "meanings": [
+   "list",
+   "struggle",
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_triverse-grid": {
+  "name": "Triverse Grid",
+  "cat": "frame",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_turntable": {
+  "name": "Turntable",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "hook",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_type-wrap": {
+  "name": "Type Wrap",
+  "cat": "text",
+  "meanings": [
+   "memory",
+   "tech",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_venn": {
+  "name": "Venn",
+  "cat": "data",
+  "meanings": [
+   "emphasis",
+   "idea"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_viewfinder-rec": {
+  "name": "Viewfinder REC",
+  "cat": "frame",
+  "meanings": [
+   "identity",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_volume-slider": {
+  "name": "Volume Slider",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "energy",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_watch-rings": {
+  "name": "Watch Rings",
+  "cat": "ui",
+  "meanings": [
+   "growth",
+   "time",
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "lap",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_wayfinder": {
+  "name": "Wayfinder",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "transition",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_weight-shift": {
+  "name": "Weight Shift",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "growth"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "pu_wireframe-scan": {
+  "name": "Wireframe Scan",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "reveal",
+   "number"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "purple"
+ },
+ "pu_word-morph": {
+  "name": "Word Morph",
+  "cat": "text",
+  "meanings": [
+   "compare",
+   "idea",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "purple"
+ },
+ "rd_ascii-body": {
+  "name": "ASCII Body",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "number",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "head to toe",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_auction-lot": {
+  "name": "Auction Lot",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "money",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_barcode-scan": {
+  "name": "Barcode Scan",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "tech",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_barrel-roll": {
+  "name": "Barrel Roll",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "reveal",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_boarding-pass": {
+  "name": "Boarding Pass",
+  "cat": "ui",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_bokeh-drift": {
+  "name": "Bokeh Drift",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_cameo": {
+  "name": "Cameo",
+  "cat": "frame",
+  "meanings": [
+   "time",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_caustics": {
+  "name": "Caustics",
+  "cat": "decor",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_cel-shade": {
+  "name": "Cel Shade",
+  "cat": "person",
+  "meanings": [
+   "transition",
+   "focus",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_chapter-card": {
+  "name": "Chapter Card",
+  "cat": "text",
+  "meanings": [
+   "memory",
+   "struggle",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_clapperboard": {
+  "name": "Clapperboard",
+  "cat": "ui",
+  "meanings": [
+   "transition",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_clock-wipe": {
+  "name": "Clock Wipe",
+  "cat": "frame",
+  "meanings": [
+   "time",
+   "compare",
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_colour-swatch": {
+  "name": "Colour Swatch",
+  "cat": "data",
+  "meanings": [
+   "list",
+   "struggle",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_contact-sheet": {
+  "name": "Contact Sheet",
+  "cat": "frame",
+  "meanings": [
+   "ending",
+   "compare",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_contour-map": {
+  "name": "Contour Map",
+  "cat": "decor",
+  "meanings": [
+   "memory"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_countdown": {
+  "name": "Countdown",
+  "cat": "data",
+  "meanings": [
+   "hook",
+   "reveal",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_crown-drop": {
+  "name": "Crown Drop",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_datamosh-melt": {
+  "name": "Datamosh Melt",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "reveal",
+   "struggle"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_deboss": {
+  "name": "Deboss",
+  "cat": "text",
+  "meanings": [
+   "identity",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_dice-roll": {
+  "name": "Dice Roll",
+  "cat": "decor",
+  "meanings": [
+   "struggle"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_dimension-lines": {
+  "name": "Dimension Lines",
+  "cat": "data",
+  "meanings": [
+   "tech",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_dossier": {
+  "name": "Dossier",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "hook",
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_double-exposure": {
+  "name": "Double Exposure",
+  "cat": "person",
+  "meanings": [
+   "creative",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_drop-cap": {
+  "name": "Drop Cap",
+  "cat": "text",
+  "meanings": [
+   "memory",
+   "hook",
+   "quote"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_droste": {
+  "name": "Droste",
+  "cat": "frame",
+  "meanings": [
+   "idea",
+   "transition",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_echo-type": {
+  "name": "Echo Type",
+  "cat": "text",
+  "meanings": [
+   "idea",
+   "hook"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_electric-arcs": {
+  "name": "Electric Arcs",
+  "cat": "decor",
+  "meanings": [
+   "hook",
+   "tech",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_equalizer": {
+  "name": "Equalizer",
+  "cat": "data",
+  "meanings": [
+   "reveal",
+   "list",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_face-unlock": {
+  "name": "Face Unlock",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "tech",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_fisheye": {
+  "name": "Fisheye",
+  "cat": "camera",
+  "meanings": [
+   "emphasis",
+   "energy",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_flip-book": {
+  "name": "Flip Book",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "transition"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_foil-emboss": {
+  "name": "Foil Emboss",
+  "cat": "text",
+  "meanings": [
+   "tech",
+   "identity",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_gallery-placard": {
+  "name": "Gallery Placard",
+  "cat": "ui",
+  "meanings": [
+   "creative",
+   "identity",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_gilded-frame": {
+  "name": "Gilded Frame",
+  "cat": "frame",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "stands",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_glass-shatter": {
+  "name": "Glass Shatter",
+  "cat": "frame",
+  "meanings": [
+   "hook",
+   "reveal",
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_gloss-sweep": {
+  "name": "Gloss Sweep",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "transition",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_halo": {
+  "name": "Halo",
+  "cat": "decor",
+  "meanings": [
+   "tech",
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_hand-held-text": {
+  "name": "Hand-Held Text",
+  "cat": "text",
+  "meanings": [
+   "tech",
+   "identity",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_heart-monitor": {
+  "name": "Heart Monitor",
+  "cat": "data",
+  "meanings": [
+   "number",
+   "energy",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_label-maker": {
+  "name": "Label Maker",
+  "cat": "text",
+  "meanings": [
+   "identity",
+   "feeling",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_leaderboard": {
+  "name": "Leaderboard",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "number",
+   "comeback"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_lenticular": {
+  "name": "Lenticular",
+  "cat": "frame",
+  "meanings": [
+   "compare",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_letter-window": {
+  "name": "Letter Window",
+  "cat": "text",
+  "meanings": [
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_lineup": {
+  "name": "Lineup",
+  "cat": "data",
+  "meanings": [
+   "hook",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_liquid-chrome": {
+  "name": "Liquid Chrome",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "growth",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "trousers",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_loupe": {
+  "name": "Loupe",
+  "cat": "camera",
+  "meanings": [
+   "identity",
+   "focus",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_marquee-bulbs": {
+  "name": "Marquee Bulbs",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "time",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_monogram-wall": {
+  "name": "Monogram Wall",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "identity",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_negative-split": {
+  "name": "Negative Split",
+  "cat": "camera",
+  "meanings": [
+   "compare",
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_news-ticker": {
+  "name": "News Ticker",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "emphasis",
+   "struggle"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_nine-grid": {
+  "name": "Nine Grid",
+  "cat": "frame",
+  "meanings": [
+   "list",
+   "struggle",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_now-playing": {
+  "name": "Now Playing",
+  "cat": "ui",
+  "meanings": [
+   "creative",
+   "feeling",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_opening-credits": {
+  "name": "Opening Credits",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "tech",
+   "time"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_origami-fold": {
+  "name": "Origami Fold",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "struggle",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_outfit-callouts": {
+  "name": "Outfit Callouts",
+  "cat": "data",
+  "meanings": [
+   "list",
+   "struggle",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_paparazzi": {
+  "name": "Paparazzi",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_paper-tunnel": {
+  "name": "Paper Tunnel",
+  "cat": "decor",
+  "meanings": [
+   "hook",
+   "list",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_pendulum": {
+  "name": "Pendulum",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "tech",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_pixel-sort": {
+  "name": "Pixel Sort",
+  "cat": "camera",
+  "meanings": [
+   "reveal",
+   "transition",
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_press-badge": {
+  "name": "Press Badge",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_projector": {
+  "name": "Projector",
+  "cat": "text",
+  "meanings": [
+   "transition",
+   "hook",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_puppet-strings": {
+  "name": "Puppet Strings",
+  "cat": "person",
+  "meanings": [
+   "struggle",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_radar-ping": {
+  "name": "Radar Ping",
+  "cat": "data",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_rain-glass": {
+  "name": "Rain on Glass",
+  "cat": "decor",
+  "meanings": [
+   "ending"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_red-carpet": {
+  "name": "Red Carpet",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "tech",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_redacted": {
+  "name": "Redacted",
+  "cat": "text",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_rim-light": {
+  "name": "Rim Light",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "identity",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_rolling-shutter": {
+  "name": "Rolling Shutter",
+  "cat": "camera",
+  "meanings": [
+   "tech",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_rose-line": {
+  "name": "Rose Line",
+  "cat": "decor",
+  "meanings": [
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_roulette": {
+  "name": "Roulette",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_scratch-off": {
+  "name": "Scratch Off",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_screenprint": {
+  "name": "Screenprint",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "tech",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_silhouette-echo": {
+  "name": "Silhouette Echo",
+  "cat": "person",
+  "meanings": [
+   "emphasis",
+   "reveal",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_silhouette": {
+  "name": "Silhouette",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "hook"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_silk-flow": {
+  "name": "Silk Flow",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "transition",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "hem",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_silk-ribbon": {
+  "name": "Silk Ribbon",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "ending",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_slice-type": {
+  "name": "Slice Type",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "energy",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_slit-scan": {
+  "name": "Slit Scan",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "time",
+   "memory"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_slot-machine": {
+  "name": "Slot Machine",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "struggle",
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "legs",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_snow-globe": {
+  "name": "Snow Globe",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "memory",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_speed-gauge": {
+  "name": "Speed Gauge",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "energy"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_stencil-spray": {
+  "name": "Stencil Spray",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "emphasis",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_step-print": {
+  "name": "Step-Print Smear",
+  "cat": "camera",
+  "meanings": [
+   "memory",
+   "time",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_stitch-type": {
+  "name": "Stitch Type",
+  "cat": "text",
+  "meanings": [
+   "creative",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_strike-replace": {
+  "name": "Strike and Replace",
+  "cat": "text",
+  "meanings": [
+   "compare",
+   "emphasis"
+  ],
+  "fit": "full",
+  "fit_why": "trousers",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_strip-shuffle": {
+  "name": "Strip Shuffle",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "reveal",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_subtitles": {
+  "name": "Subtitles",
+  "cat": "text",
+  "meanings": [
+   "tech",
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_system-alert": {
+  "name": "System Alert",
+  "cat": "ui",
+  "meanings": [
+   "question",
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_tall-stretch": {
+  "name": "Tall Stretch",
+  "cat": "person",
+  "meanings": [
+   "growth",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "feet",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_target-lock": {
+  "name": "Target Lock",
+  "cat": "camera",
+  "meanings": [
+   "focus",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_tarot-card": {
+  "name": "Tarot Card",
+  "cat": "frame",
+  "meanings": [
+   "compare",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_thermal-vision": {
+  "name": "Thermal Vision",
+  "cat": "camera",
+  "meanings": [
+   "tech",
+   "energy",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_ticket-stub": {
+  "name": "Ticket Stub",
+  "cat": "ui",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_velvet-curtain": {
+  "name": "Velvet Curtain",
+  "cat": "frame",
+  "meanings": [
+   "hook",
+   "reveal",
+   "time"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_venetian-blinds": {
+  "name": "Venetian Blinds",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "struggle",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_vinyl": {
+  "name": "Vinyl",
+  "cat": "ui",
+  "meanings": [
+   "reveal",
+   "list",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_vortex": {
+  "name": "Vortex",
+  "cat": "frame",
+  "meanings": [
+   "transition"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "red"
+ },
+ "rd_wax-drip": {
+  "name": "Wax Drip Type",
+  "cat": "text",
+  "meanings": [
+   "reveal",
+   "emphasis"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_weather-widget": {
+  "name": "Weather Widget",
+  "cat": "ui",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "rd_window-light": {
+  "name": "Window Light",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "red"
+ },
+ "sc_alt-text": {
+  "name": "Alt Text",
+  "cat": "text",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_aperture": {
+  "name": "Aperture Ring",
+  "cat": "camera",
+  "meanings": [
+   "creative",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_arc-lamp": {
+  "name": "Arc Lamp",
+  "cat": "decor",
+  "meanings": [
+   "quote",
+   "feeling",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_aspect-switch": {
+  "name": "Aspect Switch",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_bar-reveal": {
+  "name": "Bar Reveal",
+  "cat": "text",
+  "meanings": [
+   "transition",
+   "emphasis",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_bayer-dither": {
+  "name": "Bayer Dither",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "comeback",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_beeswarm": {
+  "name": "Beeswarm",
+  "cat": "data",
+  "meanings": [
+   "number",
+   "compare"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_bento-grid": {
+  "name": "Bento Grid",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "hook",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_bird-perch": {
+  "name": "Bird Perch",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_boom-mic": {
+  "name": "Boom Mic",
+  "cat": "decor",
+  "meanings": [
+   "tech",
+   "creative",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_boomerang": {
+  "name": "Boomerang",
+  "cat": "camera",
+  "meanings": [
+   "tech",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_box-plot": {
+  "name": "Box Plot",
+  "cat": "data",
+  "meanings": [
+   "time",
+   "money",
+   "number"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_bullet-graph": {
+  "name": "Bullet Graph",
+  "cat": "data",
+  "meanings": [
+   "growth",
+   "money",
+   "number"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_bump-chart": {
+  "name": "Bump Chart",
+  "cat": "data",
+  "meanings": [
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_calder-mobile": {
+  "name": "Hanging Mobile",
+  "cat": "decor",
+  "meanings": [
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_call-sheet": {
+  "name": "Call Sheet",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "time",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_camera-back": {
+  "name": "Camera Back",
+  "cat": "camera",
+  "meanings": [
+   "reveal",
+   "identity",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "shoe",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_carousel-slide": {
+  "name": "Carousel Slide",
+  "cat": "frame",
+  "meanings": [
+   "compare",
+   "reveal",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_cassette": {
+  "name": "Mixtape",
+  "cat": "ui",
+  "meanings": [
+   "list",
+   "memory",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_chair-wipe": {
+  "name": "Chair Wipe",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "energy",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_colour-checker": {
+  "name": "Colour Checker",
+  "cat": "decor",
+  "meanings": [
+   "struggle",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_contour-type": {
+  "name": "Contour Type",
+  "cat": "text",
+  "meanings": [
+   "ending",
+   "identity",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_coverage": {
+  "name": "Coverage",
+  "cat": "camera",
+  "meanings": [
+   "emphasis",
+   "creative",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_cross-stitch": {
+  "name": "Cross Stitch",
+  "cat": "person",
+  "meanings": [
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_diagonal-split": {
+  "name": "Diagonal Split",
+  "cat": "frame",
+  "meanings": [
+   "emphasis",
+   "feeling",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_drag-drop": {
+  "name": "Drag and Drop",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "locked",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_dumbbell": {
+  "name": "Dumbbell Chart",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "number",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_dust-sheet": {
+  "name": "Dust Sheet",
+  "cat": "decor",
+  "meanings": [
+   "reveal",
+   "compare",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_film-gate": {
+  "name": "Film Gate",
+  "cat": "frame",
+  "meanings": [
+   "memory",
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_float-card": {
+  "name": "Float Card",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "list",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_floating-shelf": {
+  "name": "Floating Shelf",
+  "cat": "decor",
+  "meanings": [
+   "list",
+   "hook",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "shelf",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_flowchart": {
+  "name": "Flowchart",
+  "cat": "data",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_focus-peaking": {
+  "name": "Focus Peaking",
+  "cat": "camera",
+  "meanings": [
+   "creative",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_footnote": {
+  "name": "Footnote",
+  "cat": "text",
+  "meanings": [
+   "quote",
+   "emphasis",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_gaffer-marks": {
+  "name": "Gaffer Marks",
+  "cat": "decor",
+  "meanings": [
+   "tech",
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_gallery-print": {
+  "name": "Gallery Print",
+  "cat": "frame",
+  "meanings": [
+   "reveal",
+   "transition",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_gantt": {
+  "name": "Gantt Bars",
+  "cat": "data",
+  "meanings": [
+   "idea",
+   "time",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_glass-vitrine": {
+  "name": "Glass Vitrine",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "tech",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_hairline-border": {
+  "name": "Hairline Border",
+  "cat": "frame",
+  "meanings": [
+   "quote",
+   "tech",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_hang-art": {
+  "name": "Hang Art",
+  "cat": "decor",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_headline-stack": {
+  "name": "Headline Stack",
+  "cat": "text",
+  "meanings": [
+   "list",
+   "hook",
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_ink-bleed-type": {
+  "name": "Ink Bleed Type",
+  "cat": "text",
+  "meanings": [
+   "transition",
+   "feeling",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_interview-qa": {
+  "name": "Interview Q&A",
+  "cat": "text",
+  "meanings": [
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_lantern": {
+  "name": "Paper Lantern",
+  "cat": "decor",
+  "meanings": [
+   "idea",
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_layers-panel": {
+  "name": "Layers Panel",
+  "cat": "ui",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "locked",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_light-meter": {
+  "name": "Light Meter",
+  "cat": "ui",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_light-switch": {
+  "name": "Light Switch",
+  "cat": "ui",
+  "meanings": [
+   "compare",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_lighting-diagram": {
+  "name": "Lighting Diagram",
+  "cat": "ui",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_line-relief": {
+  "name": "Line Relief",
+  "cat": "person",
+  "meanings": [
+   "hook",
+   "number",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_lollipop": {
+  "name": "Lollipop Chart",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "tech",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_low-poly": {
+  "name": "Low Poly",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_marching-ants": {
+  "name": "Marching Ants",
+  "cat": "ui",
+  "meanings": [
+   "tech",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "locked",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_mask-morph": {
+  "name": "Mask Morph",
+  "cat": "frame",
+  "meanings": [
+   "hook",
+   "feeling"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_matte-box": {
+  "name": "Matte Flags",
+  "cat": "frame",
+  "meanings": [
+   "emphasis",
+   "creative",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_misprint": {
+  "name": "Misprint",
+  "cat": "text",
+  "meanings": [
+   "emphasis"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_morse": {
+  "name": "Morse Code",
+  "cat": "text",
+  "meanings": [
+   "tech",
+   "reveal",
+   "emphasis"
+  ],
+  "fit": "full",
+  "fit_why": "lamp",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_nd-filter": {
+  "name": "ND Filter",
+  "cat": "camera",
+  "meanings": [
+   "list",
+   "time",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "sits",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_number-line": {
+  "name": "Number Line",
+  "cat": "data",
+  "meanings": [
+   "number",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_org-chart": {
+  "name": "Org Chart",
+  "cat": "data",
+  "meanings": [
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_pan-scan": {
+  "name": "Pan and Scan",
+  "cat": "camera",
+  "meanings": [
+   "reveal",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_paper-shred": {
+  "name": "Paper Shred",
+  "cat": "person",
+  "meanings": [
+   "idea",
+   "struggle",
+   "comeback"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_picture-in-picture": {
+  "name": "Picture in Picture",
+  "cat": "frame",
+  "meanings": [
+   "time",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_pin-art": {
+  "name": "Pin Art",
+  "cat": "person",
+  "meanings": [
+   "reveal",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_plant-grow": {
+  "name": "Plant Grow",
+  "cat": "decor",
+  "meanings": [
+   "growth",
+   "time",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_plinth": {
+  "name": "Plinth",
+  "cat": "decor",
+  "meanings": [
+   "idea",
+   "reveal",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_point-cloud": {
+  "name": "Point Cloud",
+  "cat": "person",
+  "meanings": [
+   "tech",
+   "transition",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_posture": {
+  "name": "Posture Check",
+  "cat": "data",
+  "meanings": [
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "seated",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_pressure-map": {
+  "name": "Pressure Map",
+  "cat": "data",
+  "meanings": [
+   "struggle",
+   "number",
+   "identity"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_quadrant": {
+  "name": "Quadrant",
+  "cat": "data",
+  "meanings": [
+   "idea",
+   "compare",
+   "growth"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_radial-bars": {
+  "name": "Radial Bars",
+  "cat": "data",
+  "meanings": [
+   "number",
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "sitting",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_ridgeline": {
+  "name": "Ridgeline",
+  "cat": "data",
+  "meanings": [
+   "compare",
+   "time",
+   "money"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_rotate-reframe": {
+  "name": "Rotate Reframe",
+  "cat": "camera",
+  "meanings": [
+   "transition",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_rug-unroll": {
+  "name": "Rug Unroll",
+  "cat": "decor",
+  "meanings": [
+   "tech",
+   "feeling",
+   "creative"
+  ],
+  "fit": "full",
+  "fit_why": "rug",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_ruler-guides": {
+  "name": "Ruler Guides",
+  "cat": "ui",
+  "meanings": [
+   "list",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_seamless-swap": {
+  "name": "Paper Roll",
+  "cat": "frame",
+  "meanings": [
+   "transition",
+   "compare",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "floor",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_seat-map": {
+  "name": "Seat Map",
+  "cat": "ui",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_side-table": {
+  "name": "Side Table",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "feeling",
+   "focus"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_softbox": {
+  "name": "Softbox Flash",
+  "cat": "decor",
+  "meanings": [
+   "compare",
+   "growth",
+   "reveal"
+  ],
+  "fit": "full",
+  "fit_why": "stands",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_spec-sheet": {
+  "name": "Spec Sheet",
+  "cat": "ui",
+  "meanings": [
+   "list",
+   "struggle",
+   "number"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_speech-trail": {
+  "name": "Speech Trail",
+  "cat": "text",
+  "meanings": [
+   "quote",
+   "emphasis"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_spirit-lift": {
+  "name": "Spirit Lift",
+  "cat": "person",
+  "meanings": [
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "seated",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_stabilise": {
+  "name": "Stabilise",
+  "cat": "camera",
+  "meanings": [
+   "compare",
+   "struggle",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_stepper": {
+  "name": "Stepper",
+  "cat": "ui",
+  "meanings": [
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_studio-booking": {
+  "name": "Studio Booking",
+  "cat": "ui",
+  "meanings": [
+   "ending",
+   "reveal",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_subtext": {
+  "name": "Subtext",
+  "cat": "text",
+  "meanings": [
+   "compare",
+   "emphasis",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_teleprompter": {
+  "name": "Teleprompter",
+  "cat": "ui",
+  "meanings": [
+   "time",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_thermostat": {
+  "name": "Thermostat",
+  "cat": "ui",
+  "meanings": [
+   "feeling",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_thirds-snap": {
+  "name": "Thirds Snap",
+  "cat": "camera",
+  "meanings": [
+   "hook",
+   "list",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_throne": {
+  "name": "Throne Rise",
+  "cat": "person",
+  "meanings": [
+   "tech"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_timecode-jog": {
+  "name": "Timecode Jog",
+  "cat": "camera",
+  "meanings": [
+   "creative",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_upload-queue": {
+  "name": "Upload Queue",
+  "cat": "ui",
+  "meanings": [
+   "reveal"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_video-call": {
+  "name": "Video Call",
+  "cat": "ui",
+  "meanings": [
+   "feeling",
+   "identity"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_waffle-chart": {
+  "name": "Waffle Chart",
+  "cat": "data",
+  "meanings": [
+   "number"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_wall-clock": {
+  "name": "Wall Clock",
+  "cat": "decor",
+  "meanings": [
+   "time",
+   "feeling",
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_walnut-type": {
+  "name": "Walnut Type",
+  "cat": "text",
+  "meanings": [
+   "emphasis",
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_watercolour": {
+  "name": "Watercolour",
+  "cat": "person",
+  "meanings": [
+   "memory",
+   "creative",
+   "feeling"
+  ],
+  "fit": "full",
+  "fit_why": "chair",
+  "camera": "locked",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_waterfall": {
+  "name": "Waterfall Chart",
+  "cat": "data",
+  "meanings": [
+   "money",
+   "time",
+   "list"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_word-ladder": {
+  "name": "Word Ladder",
+  "cat": "text",
+  "meanings": [
+   "growth",
+   "list",
+   "idea"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ },
+ "sc_zebras": {
+  "name": "Zebra Stripes",
+  "cat": "camera",
+  "meanings": [
+   "creative"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "hero",
+  "pack": "studio"
+ },
+ "sc_zoom-knob": {
+  "name": "Zoom Knob",
+  "cat": "ui",
+  "meanings": [
+   "emphasis",
+   "energy",
+   "focus"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "studio"
+ }
+}

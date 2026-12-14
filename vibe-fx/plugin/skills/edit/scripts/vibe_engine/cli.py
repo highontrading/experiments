@@ -9,7 +9,7 @@ import time
 from . import ai, render
 from .core import (DEFAULT_BRAND, LIB, VERSION, WS_DIRS, VibeError, build_segments, captions_reg, die, ensure_fonts,
                    ffmpeg, ffmpeg_candidates, find_ws, fmt_ts, fonts_reg, has_libass, info, job_dir, lib, load_json,
-                   looks_reg, presets_reg, probe, reset_ffmpeg, resolve_job, run_ff, save_json, set_ws, slug,
+                   looks_reg, probe, reset_ffmpeg, resolve_job, run_ff, save_json, set_ws, slug,
                    sounds_reg, timeline_text, transcribe, TimeMap, ws_paths)
 
 PIP_PKGS = ["faster-whisper", "imageio-ffmpeg", "fonttools", "onnxruntime", "numpy"]
@@ -115,7 +115,7 @@ def cmd_doctor(a):
         row(False, "Font tools missing (own fonts less precise)", "python3 vibe.py install", soft=True)
     if ai.available():
         mp = ai.model_path()
-        row(os.path.exists(mp), "AI cut-out (text behind you, stickers, background swap)" +
+        row(os.path.exists(mp), "AI cut-out (person effects)" +
             ("" if os.path.exists(mp) else " — model downloads on first use"), "python3 vibe.py install", soft=True)
     else:
         row(False, "AI cut-out runtime missing (text-behind / cut-out effects disabled)", "python3 vibe.py install", soft=True)
@@ -132,8 +132,7 @@ def cmd_doctor(a):
     fonts = fonts_reg()
     nuser = sum(1 for f in fonts.values() if f.get("_user"))
     row(len(fonts) > 10, f"Library: {len(fonts)} fonts ({nuser} yours), {len(sounds_reg())} sounds, "
-        f"{len(captions_reg())} caption styles, {len(looks_reg())} looks, {len(render.KNOWN)} effect types, "
-        f"{len(presets_reg())} preset combos")
+        f"{len(captions_reg())} caption styles, {len(looks_reg())} looks")
     row(os.path.exists(os.path.join(ws, "vibe.json")), f"Workspace: {ws}",
         "python3 vibe.py init \"<folder>\"  (creates inbox/, output/, brand/ …)")
     try:
@@ -240,10 +239,11 @@ def cmd_prep(a):
         save_json(edit_path, {
             "format": a.format or "9:16",
             "reframe": {"mode": "crop", "x": 0.5, "y": 0.5},
-            "look": brand.get("look", "punchy"),
+            "look": brand.get("look", "clean-neutral"),
+            "template": None,
             "cuts": {"remove_pauses": True, "max_pause": 0.45, "remove_fillers": True, "drop_words": [], "drop": [],
                      **({"hold_end": hold} if hold > 0 else {})},
-            "captions": {"enabled": True, "style": brand.get("caption_style", "bold-pop"), "emphasis": []},
+            "captions": {"enabled": True, "style": brand.get("caption_style", "vibe"), "emphasis": []},
             "audio": {"denoise": False, "loudness": -14},
             "events": [],
         })
@@ -260,6 +260,113 @@ def cmd_prep(a):
     info(f"📁 Job: {name}  ({jd})")
     info("\n--- Edited timeline (output time) ---")
     info(tl if tl else "(no speech detected)")
+    try:
+        _studio_summary(jd, src, top=3)
+    except Exception as ex:  # the shot check is advice, never a blocker
+        info(f"\n(shot check skipped: {type(ex).__name__}: {str(ex)[:160]})")
+
+
+# --------------------------------------------------------------------------- VIBE FX studio: shot, templates, picking
+
+def _job_or_video(x, ws=None):
+    """(job folder or None, source video) from a job name/folder or a video path."""
+    if os.path.isfile(x):
+        return None, os.path.abspath(x)
+    if os.path.isdir(x) and os.path.exists(os.path.join(x, "job.json")):
+        jd = x
+    else:
+        _, jd = resolve_job(argparse.Namespace(job=x, ws=ws))
+    return jd, load_json(os.path.join(jd, "job.json"))["source"]
+
+
+def _studio(jd, src):
+    """shot + colour match + catalog for a job (both cached in the job folder)."""
+    vf = render.vibe_fx
+    if not vf:
+        die("VIBE FX effect files are missing: reinstall the VIBE FX plugin.")
+    from vibe_fx import director, palette
+    s = director.shot(src, jd)
+    m = palette.match_cached(src, vf.bridge.packs(), jd)
+    return s, m, vf.catalog(), director
+
+
+def _studio_summary(jd, src, top=3):
+    s, m, cat, director = _studio(jd, src)
+    pk = render.vibe_fx.bridge.packs()
+    ok = sum(1 for e in cat.values() if director.fits(e, s)[0])
+    info(f"\n🎥 Shot: {s['say']}. {ok} of {len(cat)} effects fit.")
+    info(f"🎨 Colour: footage #{m['bg']['hex']} → {pk[m['packs'][0][0]]['name']} first; accent #{m['accent']} "
+         f"({m['accent_name']}) for effects and caption highlights.")
+    rk = director.rank_templates(s, m, cat)[:top]
+    info("📐 Best templates: " + " · ".join(f"{t['id']} {t['name']} ({t['fit']}/{t['total']} fit)" for t in rk))
+
+
+def cmd_shot(a):
+    jd, src = _job_or_video(a.job, getattr(a, 'ws', None))
+    s, m, cat, director = _studio(jd, src)
+    if a.json:
+        print(json.dumps(s))
+        return
+    ok = sum(1 for e in cat.values() if director.fits(e, s)[0])
+    info(f"Shot: {s['say']}\n  framing={s['framing']} camera={s['camera']} (motion {s['camera_score']}) "
+         f"light={'yes' if s['light'] else 'no'} · {ok} of {len(cat)} effects fit")
+    if s["framing"] in ("half", "close"):
+        info("  Tip: films framed head to toe with a still camera unlock every effect in the library.")
+
+
+def cmd_templates(a):
+    vf = render.vibe_fx
+    if not vf:
+        die("VIBE FX effect files are missing: reinstall the VIBE FX plugin.")
+    from vibe_fx import director
+    cat = vf.catalog()
+    if a.id:
+        t = director.template(a.id)
+        if not t:
+            die(f"No template '{a.id}'. Run `templates`.")
+        info(f"{t['id']} — {t['name']} ({t['pack']} pack)")
+        s = None
+        if a.job:
+            jd, src = _job_or_video(a.job, getattr(a, 'ws', None))
+            s = director.shot(src, jd)
+        for e in t["effects"]:
+            m = cat.get(e) or {}
+            ok, why = director.fits(m, s)
+            info(f"  {'✓' if ok else '✗'} {e:26s} {m.get('name', '')[:22]:22s} {'/'.join(m.get('meanings') or []):28s} "
+                 f"{m.get('use', '')[:70]}" + ("" if ok else f"  [{why}]"))
+        return
+    if a.job:
+        jd, src = _job_or_video(a.job, getattr(a, 'ws', None))
+        s, m, cat, director = _studio(jd, src)
+        rows = director.rank_templates(s, m, cat)[: a.n]
+        info(f"Templates for this video (shot: {s['framing']}, colour: best pack {m['packs'][0][0]}):")
+    else:
+        rows = [dict(t, fit=len(t["effects"]), total=len(t["effects"])) for t in director.templates()]
+        info(f"{len(rows)} templates (the library's reels as recipes). Add a job to rank them for a video.")
+    for t in rows:
+        names = ", ".join((cat.get(e) or {}).get("name", e) for e in t["effects"][:5])
+        info(f"  {t['id']:8s} {t['name']:24s} {t['fit']:2d}/{t['total']} fit · {names}…")
+
+
+def cmd_fx_pick(a):
+    jd, src = _job_or_video(a.job, getattr(a, 'ws', None))
+    s, m, cat, director = _studio(jd, src)
+    if a.meaning not in director.MEANINGS:
+        die(f"Unknown meaning '{a.meaning}'. One of: {', '.join(director.MEANINGS)}")
+    edit = load_json(os.path.join(jd, "edit.json"), {}) if jd else {}
+    tid = a.template or edit.get("template")
+    tpl = director.template(tid) if tid else None
+    packs = [tpl["pack"]] if tpl else []
+    packs += [k for k, _ in m["packs"] if k not in packs][: max(0, a.packs - len(packs))]
+    used = {e.get("effect") for e in edit.get("events") or [] if e.get("type") == "fx"}
+    rows = director.pick(a.meaning, cat, s, packs, tpl, used, n=a.n)
+    info(f"'{a.meaning}' ({director.MEANINGS[a.meaning]}) · template {tid or '—'} · packs {', '.join(packs)}:")
+    if not rows:
+        info("  nothing fits: try a nearby meaning, or add a pack with --packs 3")
+    for eid, mm, in_t in rows:
+        p = ", ".join(f"{k}={json.dumps(v, ensure_ascii=False)[:30]}" for k, v in (mm.get("params") or {}).items())
+        info(f"  {'★' if in_t else ' '} {eid:26s} {mm['name'][:22]:22s} {mm['cat']:7s} {mm['use'][:90]}"
+             + (f"\n{'':32s}params: {p}" if p else ""))
 
 
 def cmd_fix(a):
@@ -336,18 +443,13 @@ def cmd_list(a):
         info(f"\nFONTS ({len(reg)})")
         for k, v in reg.items():
             info(f"  {k:24s} {v.get('desc', '')}{mark(v)}")
-    if what in ("effects", "all"):
+    if what in ("basics", "all"):
         docs = render.all_effect_docs()
-        info(f"\nEFFECTS ({len(docs)} types; full options in reference/edit-plan.md)")
+        info(f"\nBASIC EDITS ({len(docs)}; options in reference/edit-plan.md)")
         for k in sorted(docs):
             info(f"  {k:16s} {docs[k]}")
     if what in ("fx", "all"):
         list_fx(a)
-    if what in ("presets", "all"):
-        reg = presets_reg()
-        info(f"\nPRESET COMBOS ({len(reg)})  — use {{\"type\": \"<name>\", \"at\": …, \"text\": …}}")
-        for k, v in reg.items():
-            info(f"  {k:18s} {v.get('desc', '')}{mark(v)}")
 
 
 FX_CATS = {"person": "Person · AI cut-out", "camera": "Camera & video", "text": "Text & titles", "ui": "UI mockups",
@@ -369,6 +471,9 @@ def list_fx(a):
              f"\n  {m['desc']}\n  Use: {m['use']}")
         if pk:
             info(f"  Designed for: {pk.get('backdrop', {}).get('desc', '')} · accent #{pk.get('accent')}")
+        info(f"  Means: {', '.join(m.get('meanings') or [])} · fits: "
+             f"{'full-body shots' if m.get('fit') == 'full' else 'any shot'}"
+             f"{', still camera' if m.get('camera') == 'locked' else ''} · role: {m.get('role', '')}")
         info(f"  Needs: {', '.join(m.get('needs') or []) or 'nothing (works on any shot)'}")
         info(f"  Params: {json.dumps(m.get('params') or {}, ensure_ascii=False)}")
         info(f'  Event: {{"type": "fx", "effect": "{a.id}", "at": "<phrase>", "dur": {m.get("dur", 1.2)}'
@@ -378,6 +483,7 @@ def list_fx(a):
     rows = [(k, m) for k, m in sorted(cat.items(), key=lambda x: (x[1]["cat"], x[0]))
             if (not getattr(a, "cat", None) or m["cat"] == a.cat)
             and (not getattr(a, "pack", None) or m.get("pack") == a.pack)
+            and (not getattr(a, "meaning", None) or a.meaning in (m.get("meanings") or []))
             and (not q or q in (k + " " + m["name"] + " " + m["desc"] + " " + m["use"]).lower())]
     info(f"\nVIBE FX — PREMIUM EFFECTS ({len(rows)} of {len(cat)}) — "
          f"use {{\"type\": \"fx\", \"effect\": \"<id>\", \"at\": …}}; `list fx --id <id>` for params")
@@ -430,7 +536,7 @@ def cmd_activate(a):
 
 
 def cmd_save(a):
-    """Save a caption style / look / effect preset into the workspace's styles/ folder."""
+    """Save a caption style / look into the workspace's styles/ folder."""
     ws = find_ws(a.ws)
     set_ws(ws)
     try:
@@ -438,17 +544,12 @@ def cmd_save(a):
     except json.JSONDecodeError as e:
         die(f"Style must be valid JSON ({e})")
     name = slug(a.name)
-    if a.kind == "effect":
-        path = os.path.join(ws, "styles", "effects", f"{name}.json")
-        if "events" not in data:
-            die('An effect preset needs "events": [...] (and optional "params", "desc").')
-        save_json(path, data)
-    else:
+    if True:
         fname = {"caption": "captions.json", "look": "looks.json"}[a.kind]
         path = os.path.join(ws, "styles", fname)
         cur = load_json(path, {}) or {}
         if a.kind == "caption":
-            base = dict(captions_reg().get(data.pop("base", "bold-pop"), {}))
+            base = dict(captions_reg().get(data.pop("base", "vibe"), {}))
             base.pop("_user", None)
             base.update(data)
             data = base
@@ -554,10 +655,11 @@ def main(argv=None):
 
     p = sp.add_parser("list")
     p.add_argument("what", nargs="?", default="all",
-                   choices=["all", "captions", "looks", "sfx", "sounds", "fonts", "effects", "presets", "fx"])
+                   choices=["all", "captions", "looks", "sfx", "sounds", "fonts", "basics", "fx"])
     p.add_argument("--ws")
     p.add_argument("--cat", help="fx: only this category (person, camera, text, ui, data, decor, frame)")
     p.add_argument("--find", help="fx: search name / description")
+    p.add_argument("--meaning", help="fx: only effects that carry this meaning (see reference/vibe-fx.md)")
     p.add_argument("--id", help="fx: full details of one effect")
     p.add_argument("--pack", help="fx: only this colour pack (noir, red, pink, purple, lounge, studio, creative-studio)")
     p.set_defaults(fn=cmd_list)
@@ -566,13 +668,35 @@ def main(argv=None):
     p.add_argument("video")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_fx_match)
+    p = sp.add_parser("shot", help="framing, camera and light of a video: which effects fit it")
+    p.add_argument("job", help="job name/folder or a video file")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--ws")
+    p.set_defaults(fn=cmd_shot)
+
+    p = sp.add_parser("templates", help="the library's reels as templates, ranked for a video")
+    p.add_argument("job", nargs="?", help="job name/folder or a video file (ranks the templates for it)")
+    p.add_argument("--id", help="show one template's effects (✓ fits this video, ✗ doesn't)")
+    p.add_argument("--n", type=int, default=8)
+    p.add_argument("--ws")
+    p.set_defaults(fn=cmd_templates)
+
+    p = sp.add_parser("fx-pick", help="effects that carry a meaning and fit this video, template first")
+    p.add_argument("job")
+    p.add_argument("meaning")
+    p.add_argument("--template")
+    p.add_argument("--packs", type=int, default=2, help="how many colour-matched packs to search (default 2)")
+    p.add_argument("--n", type=int, default=6)
+    p.add_argument("--ws")
+    p.set_defaults(fn=cmd_fx_pick)
+
     p = sp.add_parser("activate")
     p.add_argument("key", nargs="?", default="")
     p.add_argument("--remove", action="store_true", help="forget the key on this computer")
     p.set_defaults(fn=cmd_activate)
 
     p = sp.add_parser("save")
-    p.add_argument("kind", choices=["caption", "look", "effect"])
+    p.add_argument("kind", choices=["caption", "look"])
     p.add_argument("name")
     p.add_argument("json", help="JSON text or a .json file")
     p.add_argument("--ws")
