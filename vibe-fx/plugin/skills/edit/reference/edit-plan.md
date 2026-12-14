@@ -38,7 +38,7 @@ Every `at` / `until` accepts: seconds `4.2` · from the end `-3` · `"0:04.5"` �
 | key | values |
 |---|---|
 | `format` | `"9:16"` (Reels/Shorts; VIBE FX effects render only here), `"16:9"`, `"1:1"`, `"4:5"` |
-| `reframe` | `mode`: `crop` (fill; `x`/`y` 0–1 choose the part of a landscape video to keep), `fit-blur`, `fit`; `zoom` 1.0–1.3 |
+| `reframe` | Set by prep from the kind of video. `mode`: `crop` (fill; `x`/`y` 0–1 choose the part of a landscape video to keep), `track` (podcast: `keys: [[source_seconds, x], …]`, a camera cut to each speaker; edit a key to change who is on screen), `fit-blur`, `fit`; `zoom` 1.0–1.3 |
 | `template` | template id (`templates <job>`): its pack and its effects come first in `fx-pick` |
 | `look` | a look name (below; `clean-neutral` default: effects are designed on true colours), a user LUT in `looks/`, or `{"filter": "…"}` |
 | `cuts` | `remove_pauses`, `max_pause` (0.3 tight … 0.7 relaxed), `remove_fillers`, `drop_words` [[from,to]], `drop` [[start,end]] source secs, `start`/`end`, `pad_before`/`pad_after` |
@@ -153,6 +153,8 @@ All fonts render at the same visual size for the same `size` (auto-normalised). 
 | "other template" | `template`, then re-pick the beats |
 | "warmer / cooler" | `look` `warm`/`warm-film` · `cool`/`nordic` |
 | "my face is cut off" | `reframe.x`/`y` or `fit-blur` |
+| "show both of us" / "keep it wide" (podcast) | `reframe: {"mode": "fit-blur"}` |
+| "stay on me longer" (podcast) | edit or remove that speaker's `track` key |
 | "music too loud" | `music.volume` 0.08 |
 | "noisy audio" | `audio.denoise: true` |
 | "no sounds" | `auto_sfx: false` and `"fx": {"sfx_volume": 0}` |

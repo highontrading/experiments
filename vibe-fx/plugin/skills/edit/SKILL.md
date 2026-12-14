@@ -44,6 +44,11 @@ wasn't replaced, use `scripts/vibe.py` next to this SKILL.md. Before your first 
 - Attached file → copy it into `inbox/`. Nothing named → newest file in `inbox/`. Several → batch (below).
 - `python3 "<ENGINE>" prep "inbox/<video>" --name <short-name>` (Hindi/Hinglish: `--lang hi`, `--model medium`).
   Prep transcribes, auto-cuts pauses and fillers, and runs the **shot check** and **colour match**. It ends with:
+  - 🧩 the kind of video, framed for 9:16 automatically:
+    - **talking** (one person): a landscape shot is cropped around them.
+    - **podcast** (two or more people in a wide shot): the vertical crop cuts to whoever is talking, holding each
+      shot at least 2 s. The user can ask for "keep it wide" → `"reframe": {"mode": "fit-blur"}`.
+    - **product / screen / b-roll** (nobody on camera): only effects that don't need a person are offered.
   - 🎥 the framing (full body / half body / close-up), whether the camera is still, and how many effects fit,
   - 🎨 the pack made for footage like this and the accent colour (used by effects AND caption highlights),
   - 📐 the 3 best templates for this video.
@@ -57,6 +62,19 @@ wasn't replaced, use `scripts/vibe.py` next to this SKILL.md. Before your first 
 - Otherwise take the #1 from prep (or `templates <job>`): the user doesn't have to choose. Mention which one in one line.
 - Put it in `edit.json` → `"template": "<id>"`. The template decides the pack (colours, type, surfaces) and which
   effects come first.
+
+## Three ways to work (all go through the same `check`)
+
+1. **AI decides** (the user just says "edit it" / "add effects"): `fx-draft <job> --write` drafts the beats from the
+   script (lines that carry a number, a reveal, a list, a before/after, the hook, the ending…) with one effect each,
+   from the best template, already respecting the pacing rules. Then do Steps 3–4 as a *review* of that draft: read
+   each beat against the words, swap with `fx-pick` where the picture doesn't match, drop beats that add nothing,
+   fill `params` with the speaker's words.
+2. **Template** ("use Daylight Studio 03"): `fx-draft <job> --template <id> --write`, then review the same way. The
+   draft picks from that template first, then its pack.
+3. **Named effects** ("Kintsugi on the intro, Film Leader at 0:05"): place exactly what they named. `check` still
+   reviews it; if a named effect doesn't fit the shot, say why in one line and offer the closest `fx-pick` that does.
+   Only add effects they didn't name if they asked you to fill the rest.
 
 ## Step 3 — read the script, mark the beats
 

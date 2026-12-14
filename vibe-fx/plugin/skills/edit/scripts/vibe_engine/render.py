@@ -115,7 +115,7 @@ def build_plan(ws, jd, edit, fmt, preview, force_front=None, drop_types=()):
         ctx.lines = [l for l in ctx.lines if not str(l[0]).startswith("cap:")]
         captions.build_captions(ctx, {"style": "vibe"}, hide)
     return {"job": job, "pr": pr, "W": W, "H": H, "RW": RW, "RH": RH, "segs": segs, "tm": tm, "ctx": ctx,
-            "events": events, "brand": brand, "fmt": fmt}
+            "events": events, "brand": brand, "fmt": fmt, "edit": edit}
 
 
 def write_ass(ctx, path, behind):
@@ -156,7 +156,7 @@ def base_chain(G, plan, src_idx, edit):
     pr, segs = plan["pr"], plan["segs"]
     sel = select_expr(segs, 0.5 / FPS)
     G.push(f"[{src_idx}:v]setpts=PTS-STARTPTS,fps={FPS},select='{sel}',setpts=N/{FPS}/TB,"
-           + fx_video.reframe_filter(pr, G.RW, G.RH, edit.get("reframe")) + "[v0]")
+           + fx_video.reframe_filter(pr, G.RW, G.RH, edit.get("reframe"), plan["tm"]) + "[v0]")
     G.cur = "v0"
 
 
@@ -581,7 +581,9 @@ def check_fx(plan):
             a_, b_ = ev_window(ctx, e, FX_DUR)
             items.append({"effect": str(e.get("effect") or ""), "a": a_, "b": b_, "at": e.get("at"),
                           "meaning": e.get("meaning")})
-        for level, msg in director.review(items, cat, s, plan["tm"].duration, words=bool(ctx.words)):
+        rf = (plan.get("edit") or {}).get("reframe") or {}
+        cuts = [t for t, _ in fx_video.track_x(rf, plan["tm"])][1:] if rf.get("mode") == "track" else []
+        for level, msg in director.review(items, cat, s, plan["tm"].duration, words=bool(ctx.words), cuts=cuts):
             info(("❌ " if level == "error" else "⚠️  ") + msg)
             issues += 1
     except Exception as ex:
@@ -721,7 +723,7 @@ def cmd_cover(a):
     out_name = slug((edit.get("output") or {}).get("name") or job["name"])
     os.makedirs(ws_paths(ws)["output"], exist_ok=True)
     out = os.path.join(ws_paths(ws)["output"], f"{out_name}-cover.jpg")
-    rf = fx_video.reframe_filter(pr, W, H, edit.get("reframe"))
+    rf = fx_video.reframe_filter(pr, W, H, edit.get("reframe"), at=t_src)
     vf = f"[0:v]{rf}[r];[r]{lf}ass=cover.ass:fontsdir={fontsdir}[o]"
     run_ff(["-ss", f"{t_src:.3f}", "-i", job["source"], "-frames:v", "1", "-filter_complex", vf, "-map", "[o]",
             "-q:v", "2", out], cwd=jd, desc="cover")

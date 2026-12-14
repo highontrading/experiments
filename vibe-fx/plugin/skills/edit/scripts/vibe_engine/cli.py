@@ -236,9 +236,17 @@ def cmd_prep(a):
                                              "created": time.strftime("%Y-%m-%d %H:%M")})
     edit_path = os.path.join(jd, "edit.json")
     if not os.path.exists(edit_path) or a.reset:
+        rf = {"mode": "crop", "x": 0.5, "y": 0.5}
+        try:   # what kind of video (talking / podcast / product) and where the vertical crop goes
+            from vibe_fx import framing
+            fa = framing.analyse(src, jd, pr)
+            rf = fa["reframe"]
+            info(f"🧩 {fa['say']}")
+        except Exception as ex:
+            info(f"(framing check skipped: {type(ex).__name__})")
         save_json(edit_path, {
             "format": a.format or "9:16",
-            "reframe": {"mode": "crop", "x": 0.5, "y": 0.5},
+            "reframe": rf,
             "look": brand.get("look", "clean-neutral"),
             "template": None,
             "cuts": {"remove_pauses": True, "max_pause": 0.45, "remove_fillers": True, "drop_words": [], "drop": [],
@@ -367,6 +375,43 @@ def cmd_fx_pick(a):
         p = ", ".join(f"{k}={json.dumps(v, ensure_ascii=False)[:30]}" for k, v in (mm.get("params") or {}).items())
         info(f"  {'★' if in_t else ' '} {eid:26s} {mm['name'][:22]:22s} {mm['cat']:7s} {mm['use'][:90]}"
              + (f"\n{'':32s}params: {p}" if p else ""))
+
+
+def cmd_fx_draft(a):
+    """AI decides: read the script, choose the few lines that need a visual, and an effect for each."""
+    jd, src = _job_or_video(a.job, getattr(a, 'ws', None))
+    if not jd:
+        die("fx-draft needs a prepped job (run prep first).")
+    s, m, cat, director = _studio(jd, src)
+    edit_path = os.path.join(jd, "edit.json")
+    edit = load_json(edit_path, {})
+    job = load_json(os.path.join(jd, "job.json"))
+    words = load_json(os.path.join(jd, "words.json"), [])
+    if not words:
+        die("No speech in this video: place effects by time instead (\"at\": seconds), or name them.")
+    segs = build_segments(words, job["probe"]["duration"], edit.get("cuts"))
+    tm = TimeMap(segs)
+    tid = a.template or edit.get("template")
+    if not tid:
+        rk = director.rank_templates(s, m, cat)
+        tid = rk[0]["id"] if rk else None
+    tpl = director.template(tid) if tid else None
+    packs = ([tpl["pack"]] if tpl else []) + [k for k, _ in m["packs"] if not tpl or k != tpl["pack"]][:1]
+    rf = edit.get("reframe") or {}
+    from .fx_video import track_x
+    cuts = [t for t, _ in track_x(rf, tm)][1:] if rf.get("mode") == "track" else []
+    lines = director.lines_from_words(tm.words(words))
+    ev = director.draft(lines, cat, s, tpl, packs, tm.duration, cuts, max_fx=a.max)
+    info(f"Draft for {tm.duration:.1f}s · template {tid or '—'} · {len(ev)} effect(s):")
+    for e in ev:
+        info(f"  {e['effect']:26s} at \"{e['at']}\"  · {e['why']}")
+    if a.write:
+        keep = [e for e in edit.get("events") or [] if e.get("type") != "fx"]
+        edit["events"] = keep + [{k: v for k, v in e.items() if k != "why"} for e in ev]
+        if tid and not edit.get("template"):
+            edit["template"] = tid
+        save_json(edit_path, edit)
+        info(f"Written to {edit_path} (other events kept). Read it against the script, then `check`.")
 
 
 def cmd_fix(a):
@@ -681,6 +726,13 @@ def main(argv=None):
     p.add_argument("--ws")
     p.set_defaults(fn=cmd_templates)
 
+    p = sp.add_parser("fx-draft", help="AI decides: draft effects for the lines of the script that need a visual")
+    p.add_argument("job")
+    p.add_argument("--template")
+    p.add_argument("--max", type=int)
+    p.add_argument("--write", action="store_true")
+    p.add_argument("--ws")
+    p.set_defaults(fn=cmd_fx_draft)
     p = sp.add_parser("fx-pick", help="effects that carry a meaning and fit this video, template first")
     p.add_argument("job")
     p.add_argument("meaning")
