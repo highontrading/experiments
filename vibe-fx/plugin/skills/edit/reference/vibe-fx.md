@@ -1,6 +1,6 @@
 # VIBE FX: templates, meanings and placement
 
-722 effects in 7 colour packs, 72 templates. Library with previews: https://claude.ai/artifact/LQHfWVGg1RyTqTddK24x8h
+724 effects in 8 colour packs, 72 templates. Library with previews: https://claude.ai/artifact/LQHfWVGg1RyTqTddK24x8h
 
 ## Templates
 
@@ -87,7 +87,7 @@ Every effect is labelled with the ideas it shows (first = primary). Mark each be
 
 | meaning | the beat sounds like | effects |
 |---|---|---|
-| `hook` | opening hook / intro | 75 |
+| `hook` | opening hook / intro | 76 |
 | `number` | a number, stat or result | 52 |
 | `money` | money, price, sale | 37 |
 | `time` | time passing, deadline, routine | 90 |
@@ -103,12 +103,12 @@ Every effect is labelled with the ideas it shows (first = primary). Mark each be
 | `comeback` | resilience, comeback, healing | 11 |
 | `feeling` | emotion, mood, calm, love, humour | 182 |
 | `memory` | memory, story, nostalgia | 65 |
-| `tech` | app, phone, AI, online, social | 141 |
+| `tech` | app, phone, AI, online, social | 143 |
 | `creative` | art, design, music, making | 193 |
 | `focus` | look at this, attention, detail | 50 |
-| `energy` | hype, speed, impact | 54 |
+| `energy` | hype, speed, impact | 55 |
 | `transition` | topic or scene change | 85 |
-| `ending` | ending, call to action, sign-off | 31 |
+| `ending` | ending, call to action, sign-off | 32 |
 | `identity` | introducing a person, brand or product | 96 |
 
 ## Fit

@@ -50,6 +50,21 @@
 const CFG = window.CFG, FPS = CFG.fps, T = CFG.T, W = 1080, H = 1920;
 const SF = CFG.srcFps, SN1 = CFG.srcN - 1;   // footage frame rate + last footage frame (reel: 24 / 359)
 const EDIT = CFG.mode === "edit";           // inside Vibe Editor: no HUD, no grain/vignette, per-use params
+// In edit mode the footage images (frames, cut-outs, masks, plate) are served at the render size (half size in a
+// preview, up to 2x when anchored), but effects that sample them on a canvas were written for 1080x1920 sources.
+// Map canvas reads of job images back to 1080-px coordinates so every effect lines up at any size.
+if (EDIT) {
+  const DI = CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) {
+    const nw = im && im.naturalWidth, nh = im && im.naturalHeight;
+    if (!nw || nw === 1080 || !/\/job\//.test(im.src || "")) return DI.call(this, im, ...a);
+    const f = nw / 1080;
+    if (a.length === 2) return DI.call(this, im, 0, 0, nw, nh, a[0], a[1], 1080, nh / f);
+    if (a.length === 4) return DI.call(this, im, ...a);
+    if (a.length === 8) return DI.call(this, im, a[0] * f, a[1] * f, a[2] * f, a[3] * f, a[4], a[5], a[6], a[7]);
+    return DI.call(this, im, ...a);
+  };
+}
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const prog = (t, t0, d) => clamp((t - t0) / d);
 const lerp = (a, b, p) => a + (b - a) * p;

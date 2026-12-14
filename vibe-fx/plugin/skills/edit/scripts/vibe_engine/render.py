@@ -4,6 +4,7 @@ import math
 import os
 import shutil
 import time
+import subprocess
 import traceback
 
 from . import ai, captions, fx_video
@@ -46,9 +47,64 @@ def all_effect_docs():
 
 # --------------------------------------------------------------------------- plan
 
+ENDCARD_DUR = 2.6
+HOOK_DUR = 1.8
+
+
+def _ensure_hold(jd, job, hold):
+    """The end card needs footage after the last word: hold the last frame (and silence) for `hold` seconds, once,
+    as a copy of the source in the job folder (the same thing `prep --hold-end` does)."""
+    if float(job.get("hold") or 0) >= hold - 0.01:
+        return job
+    from .core import ffmpeg, probe
+    src = job.get("orig_source") or job["source"]
+    held = os.path.join(jd, "source_hold.mp4")
+    pr = probe(src)
+    af = ["-af", f"apad=pad_dur={hold}"] if pr["has_audio"] else []
+    r = subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", src, "-vf", f"tpad=stop_mode=clone:stop_duration={hold}",
+                        *af, "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                        "-b:a", "192k", held], capture_output=True)
+    if r.returncode != 0:
+        warn("Could not make room for the end card — it will sit over the last words instead.")
+        return job
+    job.update({"orig_source": src, "source": held, "probe": probe(held), "hold": hold})
+    save_json(os.path.join(jd, "job.json"), {k: v for k, v in job.items() if not k.startswith("_")})
+    return job
+
+
+def finishing_events(edit, tm, words):
+    """edit.json "hook" and "endcard" -> VIBE FX Core events (Hook Title at the start, End Card after the last word)."""
+    out = []
+    hk = edit.get("hook")
+    if isinstance(hk, str):
+        hk = {"text": hk}
+    if isinstance(hk, dict) and hk.get("text") and not hk.get("disabled"):
+        d = num(hk.get("dur"), HOOK_DUR)
+        out.append({"type": "fx", "effect": "vx_hook-title", "at": 0.0, "dur": d, "meaning": "hook",
+                    "params": {"title": hk["text"], "kicker": hk.get("kicker", ""), "tone": hk.get("tone", "auto")}})
+    ec = edit.get("endcard")
+    if isinstance(ec, str):
+        ec = {"keyword": ec}
+    if isinstance(ec, dict) and not ec.get("disabled"):
+        d = num(ec.get("dur"), ENDCARD_DUR)
+        last = max((w["end"] for w in tm.words(words)), default=0.0)
+        a = max(last + 0.15, tm.duration - d)
+        prm = {k: ec[k] for k in ("before", "keyword", "after", "handle", "dm", "follow") if ec.get(k)}
+        out.append({"type": "fx", "effect": "vx_end-card", "at": round(a, 3), "dur": round(tm.duration - a, 3),
+                    "meaning": "ending", "params": prm, "theme": ec.get("theme")})
+    return out
+
+
 def build_plan(ws, jd, edit, fmt, preview, force_front=None, drop_types=()):
     job = load_json(os.path.join(jd, "job.json"))
     job["_jd"] = jd
+    ec = edit.get("endcard")
+    ec = {"keyword": ec} if isinstance(ec, str) else ec
+    if isinstance(ec, dict) and not ec.get("disabled"):
+        job = _ensure_hold(jd, job, num(ec.get("dur"), ENDCARD_DUR))
+        job["_jd"] = jd
+        if job.get("hold"):
+            edit.setdefault("cuts", {})["hold_end"] = job["hold"]
     words = load_json(os.path.join(jd, "words.json"), [])
     brand = load_brand(ws)
     for k, v in (edit.get("brand_override") or {}).items():
@@ -73,7 +129,7 @@ def build_plan(ws, jd, edit, fmt, preview, force_front=None, drop_types=()):
         if t in drop_types or "__captions_only__" in drop_types:
             continue
         clean.append(e)
-    events = clean
+    events = clean + [e for e in finishing_events(edit, tm, words) if "fx" not in drop_types]
     hide = []
     for i, e in enumerate(events):
         typ = e.get("type")

@@ -36,10 +36,13 @@ template's effects with ✓/✗ for this video.
   `fx-pick <job> money` (only effects that fit that video). Suggest 3, one line each.
 - Details and params: `list fx --id <id>` (meanings, which shots it fits, params).
 
-## Preview one on their footage
+## Preview effects on their footage (contact sheet)
 
-Copy the job's plan, add the effect on a phrase, `render <job> --preview --edit <copy>`, `stills <job> --times <middle
-of its window>`, show the frame. No job yet → run **edit** on a short clip first.
+The library page shows effects on our model. Buyers decide faster on their OWN clip:
+`fx-sheet <job or video> --template <id>` (a template's effects) or `--effects id1,id2,…` (up to 10) renders one frame
+of each effect on their footage, recoloured to it, into `output/<name>-effects-sheet.jpg`. Show it. Effects that don't
+fit the clip are listed as left out. Takes about 20 s per effect. To see one moving: copy the job's plan, add the
+effect on a phrase, `render <job> --preview --edit <copy>`.
 
 ## Fit, in plain words
 

@@ -744,3 +744,8 @@
 - `rd_ticket-stub` · Ticket Stub · ui · reveal · any shot · — · {"title": "Rouge Noir", "sub": "The Private Screening", "seat": "Row C · Seat 08", "no": "Nº 0812"} · Launches, premieres, events, drops and 'you're in' moments: the invitation that gets torn on the spot.
 - `rd_vinyl` · Vinyl · ui · reveal/list/creative · any shot · head · {"ring": "ROUGE NOIR  ·  SIDE A  ·  33⅓ RPM  ·  STEREO  ·  ", "title": "Side A"} · Music drops, playlists, 'on repeat' and new release moments: turns him into the record everyone is playing.
 - `rd_weather-widget` · Weather Widget · ui · feeling · any shot · — · {"city": "Paris", "from": 12, "to": 24, "cond": "Clear", "sub": "golden hour", "hi": 26, "lo": 14} · Location, mood and 'today in…' beats, travel vlogs, or any line about the weather, the season or the vibe.
+
+## VIBE FX Core (`core`, 2): light grey / white seamless studio, daylight
+
+- `vx_hook-title` · Hook Title · text · hook/tech · any shot · cut, head · {"title": "Nobody tells you *this*", "kicker": "Reels · Nº 01", "tone": "auto"} · Opening hook: the first line of the video as a title the viewer reads in the first second, text behind you.
+- `vx_end-card` · End Card · ui · ending/tech/energy · any shot · — · {"before": "Comment", "keyword": "VIBEFX", "after": "and I'll DM you", "handle": "@vibe.fx", "dm": "sent you a message", "follow": "Follow for more"} · Ending and call to action: 'comment KEYWORD and I'll DM you', lead magnets, follow for more.

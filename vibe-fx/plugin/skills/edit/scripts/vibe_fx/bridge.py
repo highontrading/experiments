@@ -294,12 +294,14 @@ def _font_css(web):
     return "".join(css)
 
 
-def _page(job, k, eid, item, total_frames, track, accent, fontcss, world=None, theme=None):
+def _page(job, k, eid, item, total_frames, track, accent, fontcss, world=None, theme=None, light=None):
     pack = pack_of(eid)
     sub = f"_{k}" if world else ""
     cfg = {"mode": "edit", "fps": 30, "T": total_frames / 30.0, "src": f"/job/src{sub}", "mask": f"/job/mask{sub}",
            "cut": f"/job/cut{sub}", "plate": f"/job/plate_{k}.jpg", "srcFps": 30, "srcN": total_frames,
            "track": {"fps": 30, "frames": track}, "categories": {}, "reel": {"id": "edit", "vol": "", "items": [item]}}
+    if light is not None:
+        cfg["light"] = bool(light)     # footage tone: effects that set type straight on the footage pick ink or ivory
     if world:
         cfg["world"] = {"s": world["s"], "tx": world["tx"], "ty": world["ty"], "ov": world.get("ov"),
                         "face": world.get("face")}
@@ -646,6 +648,12 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
     srv = _serve(web, job, themes)
     host = f"http://127.0.0.1:{srv.server_address[1]}"
 
+    try:
+        from . import palette as _pal
+        light = _pal.footage_colour(base_path)["lab"][0] > 60
+    except Exception:
+        light = None
+
     def theme_key(spec):
         """Theme transfer for this effect (the video's colours), registered with the server; None = as designed."""
         if spec.get("theme", "video") != "video":
@@ -673,7 +681,7 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
                 if s.get("params"):
                     item["params"] = s["params"]
                 url = host + _page(job, k, s["effect"], item, total_frames, {}, s.get("accent"), fontcss,
-                                   theme=theme_key(s))
+                                   theme=theme_key(s), light=light)
                 # first pass with an approximate window just to read the effect's lead-in / tail
                 meta, _ = await _probe_and_meta(probe_ctx, url, [])
                 m = meta.get(s["effect"])
@@ -720,7 +728,12 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
                 tr0 = {f: track[f] for f in sorted(used) if f in track}
                 # person anchoring: effects drawn around the library's model get the creator moved into their space
                 w = None
-                if anchor_on and (p["meta"].get("fit") == "full" or set(p["meta"].get("needs") or []) & {"cut", "head", "plate"}):
+                # (graphics that only use the cut-out to tuck behind the person, such as a clock on the wall or a
+                # title, keep their designed size and place: scaling them with the person pushes them off screen)
+                mt = p["meta"]
+                wraps = (mt.get("fit") == "full" or mt.get("cat") in ("person", "camera", "frame")
+                         or set(mt.get("needs") or []) & {"head", "plate"})
+                if anchor_on and wraps and not s["effect"].startswith("vx_"):
                     w = anchor(pack_face(pack_of(s["effect"])), _user_face(job, p["src"] | p["cut"] or set(range(p["n0"], p["n1"] + 1)), RW))
                 sub = ""
                 if w:
@@ -731,7 +744,7 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
                     shutil.copyfile(os.path.join(job, "src" + sub, f"{p['n0'] + 1:05d}.jpg"), os.path.join(job, f"plate_{k}.jpg"))
                 tr = {str(f): v for f, v in tr0.items()}
                 url = host + _page(job, k, s["effect"], p["item"], total_frames, tr, s.get("accent"), fontcss, w,
-                                   theme=theme_key(s))
+                                   theme=theme_key(s), light=light)
                 out = os.path.join(job, f"frames_{k}")
                 frames = list(range(p["n0"], p["n1"] + 1))
                 errs, done, t1 = [], [0], time.time()
@@ -745,7 +758,8 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
                     await _draw(browser, url, frames, out, scale, errs, prog)
                 # quality gate: a graphic (not a person transformation) must never sit on the face
                 cat_ = p["meta"].get("cat")
-                if cat_ not in ("camera", "frame") and frames:
+                takeover = s["effect"] in ("vx_end-card",)    # full-screen by design: the footage is the backdrop
+                if cat_ not in ("camera", "frame") and frames and not takeover:
                     try:
                         from . import director
                         pick = frames[len(frames) // 6::max(1, len(frames) // 6)][:6]

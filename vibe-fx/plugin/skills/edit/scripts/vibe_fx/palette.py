@@ -90,6 +90,8 @@ def footage_colour(video, n=8):
 def rank_packs(bg_lab, packs):
     out = []
     for k, p in packs.items():
+        if p.get("utility"):
+            continue
         pl = p["backdrop"]["lab"]
         d = math.sqrt((2 * (pl[0] - bg_lab[0])) ** 2 + (pl[1] - bg_lab[1]) ** 2 + (pl[2] - bg_lab[2]) ** 2)
         out.append((k, round(d, 1)))

@@ -352,7 +352,7 @@ def review(items, cat, s, duration, words=True, cuts=()):
         if it.get("meaning") and it["meaning"] not in (m.get("meanings") or []):
             out.append(("warn", f"{tag} is labelled '{it['meaning']}' but the effect is made for "
                                 f"{', '.join(m.get('meanings') or []) or 'other ideas'}: check it really says that."))
-        if words and not isinstance(it.get("at"), str):
+        if words and not isinstance(it.get("at"), str) and not eid.startswith("vx_"):
             out.append(("warn", f"{tag} is placed by seconds, not on the spoken phrase it illustrates."))
         for prev in items[:i]:
             pm = cat.get(prev["effect"]) or {}
@@ -431,16 +431,18 @@ def line_meanings(text, first=False, last=False):
     return [k for _, k in sorted(ms, reverse=True)]
 
 
-def draft(lines, cat, s, tpl=None, packs=(), duration=None, cuts=(), fx_dur=1.6, max_fx=None):
+def draft(lines, cat, s, tpl=None, packs=(), duration=None, cuts=(), fx_dur=1.6, max_fx=None, fixed=()):
     """Choose the few lines that most need a visual and an effect for each. Returns
     [{"type": "fx", "effect", "at", "dur", "meaning", "why"}], already passing review() without errors."""
     if not lines:
         return []
     duration = duration or lines[-1]["b"]
-    budget = max_fx or max(1, min(6, int(duration / SECONDS_PER_FX)))
+    fixed = list(fixed)           # effects already placed (hook title, end card): drafted ones must work around them
+    budget = (max_fx or max(1, min(6, int(duration / SECONDS_PER_FX)))) - len(fixed)
+    taken = {f.get("meaning") for f in fixed}
     cand = []
     for i, ln in enumerate(lines):
-        ms = line_meanings(ln["text"], i == 0, i == len(lines) - 1)
+        ms = [x for x in line_meanings(ln["text"], i == 0, i == len(lines) - 1) if x not in taken]
         if not ms:
             continue
         score = WEIGHT.get(ms[0], 1.0) + 0.25 * (len(ms) - 1) + (0.8 if i == 0 else 0)
@@ -459,7 +461,7 @@ def draft(lines, cat, s, tpl=None, packs=(), duration=None, cuts=(), fx_dur=1.6,
                     if a < c < a + fx_dur:
                         a = c + 0.05
                 item = {"effect": eid, "a": a, "b": a + fx_dur, "at": ln["at"], "meaning": meaning}
-                errs = [x for x in review(sorted(chosen + [item], key=lambda x: x["a"]), cat, s, duration, cuts=cuts)
+                errs = [x for x in review(sorted(fixed + chosen + [item], key=lambda x: x["a"]), cat, s, duration, cuts=cuts)
                         if (x[0] == "error" and "too busy" not in x[1])
                         or "full-picture" in x[1] or "in a row" in x[1]]
                 if errs:

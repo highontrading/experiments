@@ -33,7 +33,7 @@ REF = os.path.join(PLUG, "skills", "edit", "reference")
 DIST = os.path.join(ROOT, "dist")
 STATUS = os.path.join(ROOT, "tools", "qa", "status.json")
 FXMETA = os.path.join(ROOT, "tools", "qa", "fxmeta.json")   # meanings / fit / role per effect (tools/fxmeta.py)
-PACK_ORDER = ["noir", "studio", "creative-studio", "lounge", "pink", "purple", "red"]
+PACK_ORDER = ["noir", "studio", "creative-studio", "lounge", "pink", "purple", "red", "core"]
 CATS = [("person", "Person · AI cut-out"), ("camera", "Camera & video"), ("text", "Text & titles"), ("ui", "UI mockups"),
         ("data", "Data & infographics"), ("decor", "Decor & graphics"), ("frame", "Frames & transitions")]
 CATALOG_URL = "https://claude.ai/artifact/LQHfWVGg1RyTqTddK24x8h"

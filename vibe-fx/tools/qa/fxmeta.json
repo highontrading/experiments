@@ -1,4 +1,31 @@
 {
+ "vx_end-card": {
+  "name": "End Card",
+  "cat": "ui",
+  "meanings": [
+   "ending",
+   "tech",
+   "energy"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "core"
+ },
+ "vx_hook-title": {
+  "name": "Hook Title",
+  "cat": "text",
+  "meanings": [
+   "hook",
+   "tech"
+  ],
+  "fit": "any",
+  "fit_why": "",
+  "camera": "any",
+  "role": "accent",
+  "pack": "core"
+ },
  "cs_anamorphic-squeeze": {
   "name": "Anamorphic Squeeze",
   "cat": "camera",

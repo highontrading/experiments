@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -401,7 +402,11 @@ def cmd_fx_draft(a):
     from .fx_video import track_x
     cuts = [t for t, _ in track_x(rf, tm)][1:] if rf.get("mode") == "track" else []
     lines = director.lines_from_words(tm.words(words))
-    ev = director.draft(lines, cat, s, tpl, packs, tm.duration, cuts, max_fx=a.max)
+    fixed = []
+    for e in render.finishing_events(edit, tm, words):
+        a_ = float(e["at"])
+        fixed.append({"effect": e["effect"], "a": a_, "b": a_ + float(e["dur"]), "at": "", "meaning": e["meaning"]})
+    ev = director.draft(lines, cat, s, tpl, packs, tm.duration, cuts, max_fx=a.max, fixed=fixed)
     info(f"Draft for {tm.duration:.1f}s · template {tid or '—'} · {len(ev)} effect(s):")
     for e in ev:
         info(f"  {e['effect']:26s} at \"{e['at']}\"  · {e['why']}")
@@ -412,6 +417,131 @@ def cmd_fx_draft(a):
             edit["template"] = tid
         save_json(edit_path, edit)
         info(f"Written to {edit_path} (other events kept). Read it against the script, then `check`.")
+
+
+def cmd_fx_sheet(a):
+    """Contact sheet: several effects on the buyer's own clip, one labelled frame each, recoloured to the video."""
+    import shutil
+    import tempfile
+    jd, src = _job_or_video(a.job, getattr(a, 'ws', None))
+    s, m, cat, director = _studio(jd, src)
+    vf = render.vibe_fx
+    if a.effects:
+        ids = [x.strip() for x in a.effects.split(",") if x.strip()]
+    else:
+        tid = a.template
+        if not tid:
+            rk = director.rank_templates(s, m, cat)
+            tid = rk[0]["id"] if rk else None
+        t = director.template(tid) if tid else None
+        if not t:
+            die("Name effects (--effects a,b,c) or a template (--template <id>).")
+        ids = t["effects"]
+    bad = [x for x in ids if x not in cat]
+    if bad:
+        die(f"Unknown effect(s): {', '.join(bad)}. Use `list fx`.")
+    fitting = [x for x in ids if director.fits(cat[x], s)[0]]
+    skipped = [x for x in ids if x not in fitting]
+    ids = fitting[: a.n]
+    if not ids:
+        die("None of those effects fit this video.")
+    edit = load_json(os.path.join(jd, "edit.json"), {}) if jd else {}
+    pr = probe(src)
+    tmp = tempfile.mkdtemp(prefix="vibefx-sheet-")
+    try:
+        W, H = 540, 960
+        dur = min(pr["duration"], 12.0)
+        t0 = max(0.0, min(dur - 2.0, dur * 0.35))
+        base = os.path.join(tmp, "base.mp4")
+        from .fx_video import reframe_filter
+        rf = reframe_filter(pr, W, H, edit.get("reframe") or (s.get("reframe") or {}), at=t0)
+        run_ff(["-i", src, "-t", f"{dur:.3f}", "-vf", f"fps=30,{rf}", "-an", "-c:v", "libx264", "-crf", "16",
+                "-preset", "veryfast", "-pix_fmt", "yuv420p", base], desc="sheet base")
+        acc = (m.get("accent") or "").lstrip("#")
+        specs = [{"effect": e, "a": t0, "b": t0 + 1.4, "params": {}, "accent": acc, "sfx": False, "theme": "video"}
+                 for e in ids]
+        clips = vf.prepare(specs, base, "", tmp, W, H, int(round(dur * 30)), True, log=info)
+        from PIL import Image, ImageDraw, ImageFont
+        cells = []
+        for c in clips:
+            n = c.n0 + int((c.n1 - c.n0) * 0.55)
+            f = os.path.join(c.frames_dir, f"{n + 1:05d}.jpg")
+            if os.path.exists(f):
+                cells.append((c.eid, Image.open(f).convert("RGB").resize((360, 640))))
+        if not cells:
+            die("Nothing rendered.")
+        cols = min(5, len(cells))
+        rows = (len(cells) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * 380 + 20, rows * 700 + 20), (16, 15, 14))
+        d = ImageDraw.Draw(sheet)
+        try:
+            fnt = ImageFont.truetype(os.path.join(vf.bridge.web_root(), "assets", "fonts", "IBMPlexMono-Medium.ttf"), 18)
+        except Exception:
+            fnt = ImageFont.load_default()
+        for i, (eid, im) in enumerate(cells):
+            x, y = 20 + (i % cols) * 380, 20 + (i // cols) * 700
+            sheet.paste(im, (x, y))
+            d.text((x, y + 650), f"{cat[eid]['name'].upper()}  ·  {eid}", fill=(236, 228, 214), font=fnt)
+        ws = find_ws(a.ws or os.path.dirname(jd or src))
+        name = slug(os.path.basename(jd) if jd else os.path.splitext(os.path.basename(src))[0])
+        out = os.path.join(ws_paths(ws)["output"], f"{name}-effects-sheet.jpg")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        sheet.save(out, quality=90)
+        info(f"🖼  {len(cells)} effects on this clip, recoloured to it → {out}")
+        if skipped:
+            info(f"   left out (don't fit this video): {', '.join(skipped)}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+TASTE = [
+    "Every face is clear: no card, chart or type sits on the speaker's face (a Hook Title tucked behind the hair is fine).",
+    "Every word on screen is readable at phone size and spelled right; params carry the speaker's own words, no defaults.",
+    "Colours look native to this video: no colour that appears nowhere else in the frame, one accent at most.",
+    "Nothing is cut off at the frame edges or hidden under Instagram's buttons (right ~120 px, bottom ~320 px).",
+    "Each effect says something the words say at that moment; no two effects say the same thing.",
+    "The edit breathes: clean footage between effects, the opening line lands in the first second, the end card is last.",
+]
+
+
+def cmd_taste(a):
+    """Taste pass before delivery: one frame from the middle of every effect in the last render, labelled, plus the
+    checklist to judge it by. Open the sheet and fix anything that fails before the user sees the video."""
+    ws, jd = resolve_job(a)
+    lr = load_json(os.path.join(jd, "last_render.json"))
+    win = sorted((load_json(os.path.join(jd, "fx-windows.json"), {}) or {}).get("fx") or [], key=lambda w: w["from"])
+    if not lr:
+        die("Render first.")
+    src = lr["file"]
+    shots = [("opening", 0.4)] + [(f"{w['name']} {w['from']:.1f}s", w["from"] + 0.55 * (w["to"] - w["from"])) for w in win]
+    shots.append(("last frame", max(0.0, lr["duration"] - 0.2)))
+    from PIL import Image, ImageDraw, ImageFont
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="vibefx-taste-")
+    cells = []
+    for i, (lab, t) in enumerate(shots):
+        f = os.path.join(tmp, f"{i:02d}.jpg")
+        run_ff(["-ss", f"{t:.3f}", "-i", src, "-frames:v", "1", "-vf", "scale=360:640", "-q:v", "3", f], desc="taste")
+        if os.path.exists(f):
+            cells.append((lab, Image.open(f).convert("RGB")))
+    cols = min(5, len(cells))
+    rows = (len(cells) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * 380 + 20, rows * 690 + 20), (16, 15, 14))
+    d = ImageDraw.Draw(sheet)
+    try:
+        fnt = ImageFont.truetype(os.path.join(render.vibe_fx.bridge.web_root(), "assets", "fonts", "IBMPlexMono-Medium.ttf"), 17)
+    except Exception:
+        fnt = ImageFont.load_default()
+    for i, (lab, im) in enumerate(cells):
+        x, y = 20 + (i % cols) * 380, 20 + (i // cols) * 690
+        sheet.paste(im, (x, y))
+        d.text((x, y + 648), lab.upper()[:34], fill=(236, 228, 214), font=fnt)
+    out = os.path.join(jd, "taste.jpg")
+    sheet.save(out, quality=88)
+    shutil.rmtree(tmp, ignore_errors=True)
+    info(f"👁  Taste sheet ({len(cells)} frames) → {out}\nOpen it and check:")
+    for i, line in enumerate(TASTE, 1):
+        info(f"  {i}. {line}")
 
 
 def cmd_fix(a):
@@ -726,6 +856,17 @@ def main(argv=None):
     p.add_argument("--ws")
     p.set_defaults(fn=cmd_templates)
 
+    p = sp.add_parser("taste", help="taste pass: a frame from every effect in the last render + the checklist")
+    p.add_argument("job", nargs="?", default="latest")
+    p.add_argument("--ws")
+    p.set_defaults(fn=cmd_taste)
+    p = sp.add_parser("fx-sheet", help="contact sheet: effects (a template or a list) on this clip, one frame each")
+    p.add_argument("job")
+    p.add_argument("--template")
+    p.add_argument("--effects")
+    p.add_argument("--n", type=int, default=10)
+    p.add_argument("--ws")
+    p.set_defaults(fn=cmd_fx_sheet)
     p = sp.add_parser("fx-draft", help="AI decides: draft effects for the lines of the script that need a visual")
     p.add_argument("job")
     p.add_argument("--template")

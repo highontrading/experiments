@@ -112,6 +112,20 @@ the claim, the twist) in `captions.emphasis`. Captions hide automatically during
 
 Then `python3 "<ENGINE>" check <job>`. Fix every ❌ (wrong fit, the same idea twice, too close, too busy). Read the ⚠️.
 
+## Step 4b — opening and ending (by default)
+
+- **Hook Title** (text behind you): `"hook": {"text": "Nobody tells you *this*", "kicker": "Reels · Lesson 01"}`.
+  The first spoken line, shortened to 2–6 words, `*word*` in italic. It sits above the head with the last line tucked
+  behind the hair, ink on light footage and ivory on dark. Needs a person on camera; for product/screen videos use a
+  `hook` effect from `fx-pick` instead. Skip it if the user's first second is already strong or they say no titles.
+- **End Card** (call to action): `"endcard": {"keyword": "VIBEFX", "handle": "@theirhandle"}` (optional `before`,
+  `after`, `dm`, `follow`). The engine holds the last frame for 2.6 s after the last word and plays the card there:
+  headline, the keyword typed into a comment box, a heart, a DM notification, a follow pill. Use the creator's own
+  keyword and handle from brand.json (`cta`); ask once if there is none. "No end card" → leave it out.
+- Both are recoloured to the video like every effect, and `fx-draft` plans around them.
+- **Music** (optional): their own track from `music/` → `"audio": {"music": {"file": "<name>", "volume": 0.12}}`,
+  ducked under the voice. The bundle ships no music.
+
 ## Step 5 — storyboard → preview → look → final
 
 1. Show a short storyboard in plain words:
@@ -126,6 +140,9 @@ Then `python3 "<ENGINE>" check <job>`. Fix every ❌ (wrong fit, the same idea t
    Read the render notes: a ❌ "covers the speaker's face" or ⚠️ "changes the face" means swap that effect for another
    with the same meaning (`fx-pick`). Also swap anything that clashes with the footage or reads as cheap.
 3. Final: `render <job>` → `output/<name>.mp4` (1080×1920, 30 fps, −14 LUFS). If something was skipped, say so plainly.
+4. **Taste pass (always, before the user sees it):** `taste <job>` → open `taste.jpg` (a frame from every effect) and
+   go through its 6-point checklist. Fix anything that fails (swap, move, shorten, fill params), re-render, re-check.
+   Never deliver a video you haven't looked at this way.
 
 ## Step 6 — cover + caption (by default)
 

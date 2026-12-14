@@ -38,6 +38,8 @@ Every `at` / `until` accepts: seconds `4.2` · from the end `-3` · `"0:04.5"` �
 | key | values |
 |---|---|
 | `format` | `"9:16"` (Reels/Shorts; VIBE FX effects render only here), `"16:9"`, `"1:1"`, `"4:5"` |
+| `hook` | Hook Title at 0 s: `text` (`*word*` italic), `kicker`, `tone` auto/light/dark, `dur` 1.8 |
+| `endcard` | End Card after the last word (last frame held): `keyword`, `handle`, `before`, `after`, `dm`, `follow`, `dur` 2.6 |
 | `reframe` | Set by prep from the kind of video. `mode`: `crop` (fill; `x`/`y` 0–1 choose the part of a landscape video to keep), `track` (podcast: `keys: [[source_seconds, x], …]`, a camera cut to each speaker; edit a key to change who is on screen), `fit-blur`, `fit`; `zoom` 1.0–1.3 |
 | `template` | template id (`templates <job>`): its pack and its effects come first in `fx-pick` |
 | `look` | a look name (below; `clean-neutral` default: effects are designed on true colours), a user LUT in `looks/`, or `{"filter": "…"}` |
