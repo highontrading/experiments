@@ -36,7 +36,9 @@ FX.def("sc_bayer-dither", {
     const draw = () => {
       if (s.tok !== F) return;
       // work only on the person's bounding area (with margin)
-      const X0 = 100, Y0 = 480, X1 = 880, Y1 = 1660;
+      const bd = k.body || [100, 480, 880, 1660];
+      const X0 = Math.max(0, Math.min(100, bd[0] - 60)), Y0 = Math.max(0, Math.min(480, bd[1] - 60));
+      const X1 = Math.min(1080, Math.max(880, bd[2] + 60)), Y1 = Math.min(1920, Math.max(1660, bd[3] + 60));
       const w = Math.ceil((X1 - X0) / cell), h = Math.ceil((Y1 - Y0) / cell);
       s.sm.width = w; s.sm.height = h; s.out.width = w; s.out.height = h;
       s.smx.imageSmoothingEnabled = true; s.smx.imageSmoothingQuality = "high";

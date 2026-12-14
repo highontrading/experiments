@@ -8,8 +8,9 @@ The engine talks to this package through:
     vibe_fx.catalog()              -> {id: {name, cat, pack, desc, use, needs, params, dur}}
     vibe_fx.prepare(...)           -> list of FxClip (frames on disk + window + sounds), see bridge.prepare
     vibe_fx.palette.match(video)   -> colour packs ranked for this footage + a matched accent
+    vibe_fx.director               -> shot check, templates, meaning-based picking, the anti-slop review
 """
-from . import bridge, palette  # noqa: F401
+from . import bridge, director, palette  # noqa: F401
 from .bridge import FX_DEFAULT_DUR, FxClip, available, catalog, prepare, web_root  # noqa: F401
 
 __version__ = "2.0.0"

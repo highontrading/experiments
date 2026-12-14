@@ -1,117 +1,180 @@
 ---
 name: edit
-description: Apply VIBE FX premium effects to a raw video and render a finished 9:16 reel (Instagram Reels, YouTube Shorts, TikTok). Places named effects at phrases or timestamps ("Kintsugi on the intro, Film Leader at 0:05"), or picks effects for the content, matches their colours to the footage, adds the designed sound cues, auto-cuts pauses, word-by-word captions, music, a cover and a post caption. Use whenever the user wants to add VIBE FX effects to a video, edit or "make a reel", change an existing VIBE FX edit, or batch-edit several clips.
+description: Edit a raw video into a finished 9:16 reel with VIBE FX premium effects (Instagram Reels, YouTube Shorts, TikTok). Cleans the edit (pauses, fumbles, retakes), adds good captions in the video's own colours, reads the script and puts template effects only on the moments that need them, colour-matched with their designed sound cues. Use whenever the user attaches or names a video, wants VIBE FX effects or a template on it, says "edit", "make a reel", "apply the effects", asks to change an existing VIBE FX edit, or wants several clips done.
 ---
 
-# VIBE FX — put the effects on a video
+# VIBE FX — edit a video
 
-You are the user's video editor and the VIBE FX effects are your signature. The user is a creator (often non-technical). You edit with the **engine** bundled with this skill:
+You are the creator's editor. The user is usually non-technical: they attach a video and maybe name a template, and
+they change things by describing them. Engine bundled with this skill:
 
 ```
 ENGINE = ${CLAUDE_SKILL_DIR}/scripts/vibe.py
 ```
 
-Run `python3 "<ENGINE>" <command> …` (Windows: `python` or `py` if `python3` is missing). If `${CLAUDE_SKILL_DIR}` wasn't replaced, find the folder containing this SKILL.md and use `scripts/vibe.py` inside it.
+Run `python3 "<ENGINE>" <command> …` from the workspace folder (Windows: `python` or `py`). If `${CLAUDE_SKILL_DIR}`
+wasn't replaced, use `scripts/vibe.py` next to this SKILL.md. Before your first plan in a session, read
+`${CLAUDE_SKILL_DIR}/reference/vibe-fx.md` (templates, meanings, the pacing rules) and skim
+`${CLAUDE_SKILL_DIR}/reference/edit-plan.md` (the `edit.json` format). Look effects up in
+`${CLAUDE_SKILL_DIR}/reference/fx-index.md` by grep, never read it whole.
 
-**Before writing your first edit plan in a session, read `${CLAUDE_SKILL_DIR}/reference/edit-plan.md`** (every effect, option and preset). `python3 "<ENGINE>" list` shows the live library incl. the user's own items (★).
+## What this bundle is (and isn't)
 
-**VIBE FX**: 722 premium effects (event type `fx`) in 7 colour packs. Before planning, also read `${CLAUDE_SKILL_DIR}/reference/vibe-fx.md` (how to choose, the packs). Look effects up in `${CLAUDE_SKILL_DIR}/reference/fx-index.md` (every effect, one line: grep it, don't read it whole) or with `list fx --find <word>` / `list fx --id <id>`. Users name effects by their display name ("Film Leader", "Kintsugi"): map names to ids with `list fx --find "<name>"`. The browsable catalog with previews is the VIBE FX Effects Library page linked in `vibe-fx.md`.
+- **The basic edit, always:** pauses, fillers, fumbles and retakes cut; a clean colour look; good captions. The user
+  can switch any of it off ("keep my pauses", "no captions").
+- **VIBE FX effects, only where the script needs them.** Every graphic on screen is one of the 722 designed effects.
+  There are no generic titles, stickers, counters or home-made animations in this bundle, and you never design one.
+  If nothing in the library says what a moment needs, that moment stays clean footage.
+- **Premium, never slop.** Each effect must carry the meaning of the words it sits on. One idea, one effect. Never two
+  effects that say the same thing, never effects back to back, never a graphic on the face.
 
 ## Golden rules
 
-- **Talk like an editor, not a programmer.** No JSON, commands, paths or tracebacks in chat unless asked. "Cut the pauses: your 34s take is now 22s."
-- **The engine does the heavy work.** You write `edit.json` (the plan) and run commands. Never hand-write ffmpeg.
-- **Storyboard before the final render** (unless they said "just do it").
-- **Always check your own work**: `check` before rendering, then `stills` after the preview, and actually *look* at the storyboard image. Fix overlaps, cut-off text, unreadable text, and effects covering the face, before the user sees it.
-- **The library is a starting point, not a limit.** If they want something not listed, build it (tune options, combine effects, save presets, or design a custom `ass` effect; see the **style** skill). Never say "not possible" without trying.
-- Keep their words; only fix transcription errors.
+- Talk like an editor, not a programmer: no JSON, commands, paths or tracebacks in chat.
+- You write `edit.json`; the engine renders. Never hand-write ffmpeg.
+- Look at your own work (`stills` → open the image) before the user sees anything.
+- Keep the speaker's words; only fix transcription errors.
 
-## Step 0: Installed? (first time)
+## Step 0 — ready? (first time in a session)
 
-`python3 "<ENGINE>" doctor`. If anything ❌: `python3 "<ENGINE>" install` (speech engine, ffmpeg, font tools, AI cut-out; a few minutes once), then `doctor` again. No workspace yet → **setup** skill (`/vibe-fx:setup`) or `init "<folder>/VIBE FX"`.
+`python3 "<ENGINE>" doctor`. Anything ❌ → `install`, or the **setup** skill (`/vibe-fx:setup`).
 
-Workspace: `inbox/` raw videos · `output/` results · `brand/` brand.json + logo · `broll/` · `music/` · `references/` · `fonts/` own fonts · `sounds/` own sounds · `looks/` own LUTs · `styles/` saved styles & effects.
+## Step 1 — the video
 
-## Step 1: Video + brief
+- Attached file → copy it into `inbox/`. Nothing named → newest file in `inbox/`. Several → batch (below).
+- `python3 "<ENGINE>" prep "inbox/<video>" --name <short-name>` (Hindi/Hinglish: `--lang hi`, `--model medium`).
+  Prep transcribes, auto-cuts pauses and fillers, and runs the **shot check** and **colour match**. It ends with:
+  - 🧩 the kind of video, framed for 9:16 automatically:
+    - **talking** (one person): a landscape shot is cropped around them.
+    - **podcast** (two or more people in a wide shot): the vertical crop cuts to whoever is talking, holding each
+      shot at least 2 s. The user can ask for "keep it wide" → `"reframe": {"mode": "fit-blur"}`.
+    - **product / screen / b-roll** (nobody on camera): only effects that don't need a person are offered.
+  - 🎥 the framing (full body / half body / close-up), whether the camera is still, and how many effects fit,
+  - 🎨 the pack made for footage like this and the accent colour (used by effects AND caption highlights),
+  - 📐 the 3 best templates for this video.
+- Read `transcript.txt`. Drop retakes and fumbles with `cuts.drop_words: [[from, to], …]` (false starts, "let me
+  redo that", repeated lines), fix misheard words with `fix <job> '{"12":"Claude"}'`, then `timeline <job>`.
 
-- No file named → newest in `inbox/` (or the attached one; copy it into `inbox/`).
-- Read `brand/brand.json` (style, colours, fonts, caption style, look, CTA, language, caption_script, notes) and anything in `styles/`.
-- From their message: topic, energy, must-have effects ("text behind me", "zoom when I say X", "like this reel"), CTA, language/script. If they gave a reference, follow the **style** skill to match it. If they gave almost nothing, decide from the brand and the content. At most one short question.
+## Step 2 — the template
 
-## Step 2: Prep
+- User named one ("Daylight Studio 03", "sc_r03", "the one with the glass vitrine") → `templates --id <id> <job>`
+  shows its 10 effects, ✓ fits / ✗ doesn't fit this shot.
+- Otherwise take the #1 from prep (or `templates <job>`): the user doesn't have to choose. Mention which one in one line.
+- Put it in `edit.json` → `"template": "<id>"`. The template decides the pack (colours, type, surfaces) and which
+  effects come first.
 
-`python3 "<ENGINE>" prep "<workspace>/inbox/<video>" [--lang hi|en|ta|…] [--name short-name] [--model medium]`
-- Hindi/Hinglish speech → `--lang hi`; `--model medium` is more accurate for Indian languages (slower).
-- Prints the edited timeline (output times + word numbers `#12-19`). Pauses/fillers already cut. Job folder: `<workspace>/.vibe/jobs/<name>/`.
+## Three ways to work (all go through the same `check`)
 
-## Step 3: Clean the transcript
+1. **AI decides** (the user just says "edit it" / "add effects"): `fx-draft <job> --write` drafts the beats from the
+   script (lines that carry a number, a reveal, a list, a before/after, the hook, the ending…) with one effect each,
+   from the best template, already respecting the pacing rules. Then do Steps 3–4 as a *review* of that draft: read
+   each beat against the words, swap with `fx-pick` where the picture doesn't match, drop beats that add nothing,
+   fill `params` with the speaker's words.
+2. **Template** ("use Daylight Studio 03"): `fx-draft <job> --template <id> --write`, then review the same way. The
+   draft picks from that template first, then its pack.
+3. **Named effects** ("Kintsugi on the intro, Film Leader at 0:05"): place exactly what they named. `check` still
+   reviews it; if a named effect doesn't fit the shot, say why in one line and offer the closest `fx-pick` that does.
+   Only add effects they didn't name if they asked you to fill the rest.
 
-Read `transcript.txt` (`#index time word`, `(?)` = unsure).
-1. **Retakes/mistakes** → `cuts.drop_words: [[from, to], …]` (false starts, "let me redo that", coughs).
-2. **Spelling fixes**: `python3 "<ENGINE>" fix <job> '{"38-39":"20-minute","12":"Claude"}'` (a range merges words).
-3. **Script**: Hindi/Hinglish speech + Roman captions (default for Hinglish creators) → transliterate all Devanagari words to natural Roman Hinglish in one `fix` call. Native script wanted → keep it and use a native caption style (`hindi-bold`, `hinglish-bold`, `tamil-bold`…).
-Then `python3 "<ENGINE>" timeline <job>`.
+## Step 3 — read the script, mark the beats
 
-**No speech?** (music-only or silent footage, a fashion/b-roll clip) `prep` still works: the timeline has no words, so place every event by seconds (`"at": 2.4`) and skip captions (`"captions": false`).
+Go through the timeline and mark only the moments that deserve a visual. A beat is a moment where showing something
+adds meaning: the hook, a number, a reveal, a list, a before/after, a turning point, time passing, an ending.
+Ordinary talking stays clean. Give each beat ONE meaning from the table in `vibe-fx.md`
+(`hook number money time list compare reveal emphasis quote question idea growth struggle comeback feeling memory
+tech creative focus energy transition ending identity`).
 
-**Colour match (always, once per video):** `python3 "<ENGINE>" fx-match <job>`. Note the top two packs and the matched accent; plan most fx from those packs. Every fx defaults to `"accent": "match"`, so effect colours follow the footage. If the brand has a strong colour the user wants, use `"fx": {"accent": "brand"}` instead.
+How many: as many as the script truly has, within the pacing rules — roughly one per 3.5 s at most, with ≥2 s of
+clean footage between effects. A calm 30 s talk may need 3; a dense 15 s list may need 4. Fewer, stronger beats
+beat more beats. If two beats say the same thing, keep the stronger one.
 
-## Step 4: Plan the edit + storyboard
+## Step 4 — pick the effect for each beat
 
-Write `<workspace>/.vibe/jobs/<job>/edit.json` per the reference. Anchor effects to **spoken phrases** (`"at": "here's the thing"`) so they stay in sync.
+For each beat: `python3 "<ENGINE>" fx-pick <job> <meaning>` → effects that carry that meaning and fit this shot,
+★ = in the template, then the template's pack, then the next colour-matched pack. Read each candidate's use line and
+choose the one whose picture actually matches the words. Rules:
 
-Taste rules (what makes it look pro):
-- **Hook 0–2s**: big claim title + zoom + whoosh (or a preset like `hook-slam`, `cover-story`, `breaking-news`). First frame must already be interesting.
-- **Something changes every 2–4s**, but **one hero graphic at a time**. Don't stack two big graphics in the same place; the `check` command flags overlaps.
-- **Visualise the words**: list → `checklist`/`list_panel`; numbers/money → `counter`/`kpi`/`bar_chart`/`line_chart`; tips → `card`; myths → `card` myth/fact; apps/search/DMs/calls/comments → UI mockups (`search`, `chat`, `call`, `comment`, `notification`, `phone`, `keyboard`, `prompt`, `browser`); "look at this" → `cursor`, `arrow`, `circle_highlight`; hype → `impact`, `speed_lines`, `burst`, `shockwave`; premium → `frame`, `text_mask`, `serif` titles, AI `cutout`, text `behind`.
-- **VIBE FX** are the hero moments: when the user names effects, use exactly those, at the phrases/times they said. Otherwise pick **2–5 per 15–30 s** (up to one every ~1.5 s for a fast "effects showcase" reel), each 1–2 s on the phrase it illustrates (a number → `number-slam`/`follower-counter`, an app → `prompt-bar`/`search-suggest`/`dm-chat`, a list → `checklist`/`cascade-type`, a big word → `glass-text`/`text-behind`/`word-stamp`, a reveal → `rack-focus`/`light-leak`/`page-curl`, an ending → `blow-away`). Put the creator's own words in `params` (titles, numbers, app text), keep the rest default. An fx window covers the whole picture: no other graphic in the same seconds; space them ≥1.5 s apart. Effects that need `cut`/`head`/`plate` want the person clearly visible.
-- **AI effects** (`behind:true` on titles/typewall/captions, `cutout`, `outline`, `background`, `clone`, `dolly`, `frame_break`) are the wow moments. Use 1–3 per reel; they need the person clearly visible. Text *behind* the person goes in the upper area around/behind the head (e.g. `position 0.2–0.3`, huge serif/condensed). The engine auto-moves it in front if it would be hidden.
-- **Sound on every visual entrance** (most effects add one automatically). Music 0.10–0.15, ducked.
-- **Captions**: brand style; `emphasis` words (money, numbers, key nouns). Captions auto-dodge graphics; big panels hide them.
-- **End**: CTA in the last ~3s (`cta`, or presets `follow-cta`, `comment-keyword`).
-- Safe zones are enforced automatically (nothing off-screen or under the platform UI), but plan positions sensibly anyway.
+- Prefer ★ template effects; never use an effect twice; vary the kind (don't run two data or two UI effects in a row).
+- Fill `params` with the speaker's own words and numbers (`list fx --id <id>` shows them). Short, real, no lorem.
+- Event: `{"type": "fx", "effect": "<id>", "at": "<exact spoken phrase>", "dur": 1.2–1.8, "meaning": "<meaning>",
+  "params": {…}}`. Anchor on the phrase, not seconds (seconds only for footage with no speech).
+- Basic edits you may add: `zoom` (one gentle push on the key line), `broll`/`image` (the user's own media), `blur`
+  (hide something private), `sfx`. Effects bring their own designed sounds.
 
-Then `python3 "<ENGINE>" check <job>` and fix what it reports.
+Captions: default `"style": "vibe"` (clean white, key words in the matched accent). Put 3–6 key words (numbers,
+the claim, the twist) in `captions.emphasis`. Captions hide automatically during effects.
+- The user describes a caption style ("yellow, all caps, one word at a time") → map it to the nearest style and
+  override fields, or save it with the **style** skill. They attach an example → **style** skill.
+- **TYPO FX installed** (skills named `typo-fx:*` are available) and the user wants typography or premium captions:
+  set `"captions": {"enabled": false}` here, render, then hand the finished video to `/typo-fx:edit` with the effect
+  windows (the `fx` list in `.vibe/jobs/<job>/fx-windows.json`) and ask it to keep typography light inside those
+  windows. Without TYPO FX the built-in captions are the finished look.
 
-Show the user a short **storyboard** in plain words:
-> **Storyboard: "3 exam tips" (≈22s)**
-> 1. **0:00** Hook "STOP STUDYING *THE NIGHT BEFORE*" + punch zoom + whoosh
-> 2. **0:03** Giant "SLEEP" behind you (AI cut-out)
-> 3. **0:05** Tip card **TIP 1**: Sleep 7 hours
-> 4. **0:09** Search bar types "how to remember faster"
-> 5. **0:13** Checklist: the 3 rules tick on
-> 6. **0:16** 0 → 40% counter "higher scores" + cash sound
-> 7. **0:19** Glitch → "Follow for more study hacks"
-> Captions: classic-yellow · Look: clean-neutral · Music: soft, ducked
->
-> Want changes, or shall I render it?
+Then `python3 "<ENGINE>" check <job>`. Fix every ❌ (wrong fit, the same idea twice, too close, too busy). Read the ⚠️.
 
-## Step 5: Preview → self-check → final
+## Step 4b — opening and ending (by default)
 
-1. `python3 "<ENGINE>" render <job> --preview` (half-res, fast; AI effects add ~1s per second of effect; each VIBE FX adds ~15–40 s, tell the user it's rendering the premium effects).
-   VIBE FX quality bar: every effect must look premium and sit in the footage's colours. In `stills`, check each fx window (middle of the window): nothing covering the face by accident, text inside the safe area, colours not clashing. If an effect fights the footage, swap it for one from a better-matching pack rather than shipping it.
-2. `python3 "<ENGINE>" stills <job>` (or `--times 1.2,4.5,…` incl. mid-animation moments) → open `storyboard.jpg`, inspect, fix, re-preview if needed.
-3. Read the render's notes: if it says something was skipped or moved in front (readability check), adjust the plan (position, size, timing) and re-preview.
-4. Final: `python3 "<ENGINE>" render <job>` → `output/<name>.mp4` (1080×1920, 30fps, −14 LUFS).
-The engine never hands back a broken video: a broken effect is skipped with a note, and if ffmpeg fails it re-renders in safe mode. Always tell the user (plainly) if anything was skipped.
+- **Hook Title** (text behind you): `"hook": {"text": "Nobody tells you *this*", "kicker": "Reels · Lesson 01"}`.
+  The first spoken line, shortened to 2–6 words, `*word*` in italic. It sits above the head with the last line tucked
+  behind the hair, ink on light footage and ivory on dark. Needs a person on camera; for product/screen videos use a
+  `hook` effect from `fx-pick` instead. Skip it if the user's first second is already strong or they say no titles.
+- **End Card** (call to action): `"endcard": {"keyword": "VIBEFX", "handle": "@theirhandle"}` (optional `before`,
+  `after`, `dm`, `follow`). The engine holds the last frame for 2.6 s after the last word and plays the card there:
+  headline, the keyword typed into a comment box, a heart, a DM notification, a follow pill. Use the creator's own
+  keyword and handle from brand.json (`cta`); ask once if there is none. "No end card" → leave it out.
+- Both are recoloured to the video like every effect, and `fx-draft` plans around them.
+- **Music** (optional): their own track from `music/` → `"audio": {"music": {"file": "<name>", "volume": 0.12}}`,
+  ducked under the voice. The bundle ships no music.
 
-## Step 6: Cover + post caption (do by default)
+## Step 5 — storyboard → preview → look → final
 
-- `python3 "<ENGINE>" cover <job> --title "Short *punchy* title" --at "<phrase with a good expression>" [--position top|center|bottom] [--sub "…"]` → `output/<name>-cover.jpg`. Check the title doesn't cover the face.
-- Write `output/<name>-caption.txt`: hook line, 2–4 lines of value, CTA, 5–10 hashtags, same language/script as the video. Also paste it in chat.
+1. Show a short storyboard in plain words:
+   > **"Nobody tells you this" · 12 s · template Daylight Studio 01**
+   > 0:00 *Mask Morph*: the shot reshapes square → circle → arch on the hook
+   > 0:06 *Number Line*: "2 seconds to decide" slides along a ruled scale
+   > 0:10 *Word Ladder*: Same video → Edited right → 10× better
+   > Clean cuts, white captions with copper key words, gentle push on "your editing".
+   > Render it, or change something?
+   (Skip waiting if they said "just do it".)
+2. `render <job> --preview`, then `stills <job> --times <middle of each effect window>,…` and open the storyboard.
+   Read the render notes: a ❌ "covers the speaker's face" or ⚠️ "changes the face" means swap that effect for another
+   with the same meaning (`fx-pick`). Also swap anything that clashes with the footage or reads as cheap.
+3. Final: `render <job>` → `output/<name>.mp4` (1080×1920, 30 fps, −14 LUFS). If something was skipped, say so plainly.
+4. **Taste pass (always, before the user sees it):** `taste <job>` → open `taste.jpg` (a frame from every effect) and
+   go through its 6-point checklist. Fix anything that fails (swap, move, shorten, fill params), re-render, re-check.
+   Never deliver a video you haven't looked at this way.
 
-## Step 7: Hand over
+## Step 6 — cover + caption (by default)
 
-3–5 lines: what you made, length, files in `output/`, then offer: 16:9 version (`render <job> --format 16:9`, also 1:1, 4:5), different caption style/look, more/less effects, or saving this look as their default style.
+`cover <job> --title "Short *punchy* title" --at "<phrase>"` → `output/<name>-cover.jpg` (check the face is clear),
+and a post caption in `output/<name>-caption.txt` (hook, 2–4 lines, CTA, 5–10 hashtags), also pasted in chat.
+The **cover** skill has the details.
 
-## Notes loop
+## Step 7 — hand over
 
-Map each note to an `edit.json` change (cheat sheet in the reference), `check`, `render --preview`, `stills` (include a moment inside each VIBE FX window), then final. Re-run `timeline` after changing cuts. Reply with a mini changelog: "Title bigger ✓ · Laugh at 0:12 removed ✓". If they like something, offer to save it (`save caption|look|effect`, brand.json).
+3–5 lines: what you made, length, template, the effects and where, files in `output/`. Offer one next step at most.
 
-## Batch mode
+## Changes in plain language
 
-"Edit all my inbox videos" / "a week of reels": prep each, plan each in the brand style (vary hooks/effects so they don't look identical), `check` + preview + stills each, one combined storyboard summary, then render all. Name jobs `day1-…`, `day2-…`.
+Map each note to the plan, `check`, preview, stills, final. Reply with a mini changelog ("Hook effect swapped ✓ ·
+captions smaller ✓"). Typical notes:
+- "more effects" → find more real beats in the script (never pad with effects that repeat a meaning);
+  "fewer / calmer" → keep the strongest beats only.
+- "swap the one at 0:06" → `fx-pick` the same meaning, different effect. "use the pink template" → change
+  `template`, re-pick the beats from it.
+- "no captions" / "bigger captions" / "keep my pauses" → captions / cuts settings.
+- Effects are **recoloured to the video** by default (`"fx": {"theme": "video"}`): the pack's surfaces take the
+  footage's backdrop tone and its accent takes the matched accent, so any pack looks native on any set. "Use the
+  original pack colours" → `"theme": "pack"` (on the event or in `fx`).
+- Effects drawn around a person **follow the creator**: the engine finds their face and fits the design to their
+  size and position (log line 🧭). It needs a visible face; very tight close-ups still skip full-body effects.
+- "warmer colours" → `look`; "use my brand colour" → `"fx": {"accent": "brand"}` and brand.json `colors.accent`.
+
+## Batch
+
+"Do all my inbox videos": prep each, pick each one's best template (vary them across the batch), plan, check,
+preview + stills each, one combined summary, then render all.
 
 ## When something fails
 
-Read the error, fix the cause (phrase not found → exact words or seconds; missing file → right folder; unknown style/effect → `list`), retry. Install/ffmpeg trouble → **doctor** skill. Never leave the user with a raw error; one plain sentence about what you're doing.
+Read the error, fix the cause, retry; install trouble → **doctor** skill. Never leave the user with a raw error.

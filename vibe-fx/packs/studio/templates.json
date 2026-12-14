@@ -1,0 +1,152 @@
+[
+ {
+  "id": "sc_r01",
+  "effects": [
+   "sc_glass-vitrine",
+   "sc_teleprompter",
+   "sc_waffle-chart",
+   "sc_seamless-swap",
+   "sc_speech-trail",
+   "sc_coverage",
+   "sc_calder-mobile",
+   "sc_seat-map",
+   "sc_bayer-dither",
+   "sc_hairline-border"
+  ]
+ },
+ {
+  "id": "sc_r02",
+  "effects": [
+   "sc_low-poly",
+   "sc_video-call",
+   "sc_lollipop",
+   "sc_morse",
+   "sc_softbox",
+   "sc_boomerang",
+   "sc_spec-sheet",
+   "sc_bento-grid",
+   "sc_rug-unroll",
+   "sc_word-ladder"
+  ]
+ },
+ {
+  "id": "sc_r03",
+  "effects": [
+   "sc_cross-stitch",
+   "sc_layers-panel",
+   "sc_bump-chart",
+   "sc_picture-in-picture",
+   "sc_arc-lamp",
+   "sc_zebras",
+   "sc_interview-qa",
+   "sc_thermostat",
+   "sc_quadrant",
+   "sc_mask-morph"
+  ]
+ },
+ {
+  "id": "sc_r04",
+  "effects": [
+   "sc_line-relief",
+   "sc_ruler-guides",
+   "sc_gantt",
+   "sc_bird-perch",
+   "sc_focus-peaking",
+   "sc_contour-type",
+   "sc_carousel-slide",
+   "sc_marching-ants",
+   "sc_waterfall",
+   "sc_wall-clock"
+  ]
+ },
+ {
+  "id": "sc_r05",
+  "effects": [
+   "sc_spirit-lift",
+   "sc_light-meter",
+   "sc_beeswarm",
+   "sc_gaffer-marks",
+   "sc_aspect-switch",
+   "sc_footnote",
+   "sc_matte-box",
+   "sc_posture",
+   "sc_boom-mic",
+   "sc_zoom-knob"
+  ]
+ },
+ {
+  "id": "sc_r06",
+  "effects": [
+   "sc_throne",
+   "sc_flowchart",
+   "sc_bar-reveal",
+   "sc_camera-back",
+   "sc_plant-grow",
+   "sc_light-switch",
+   "sc_diagonal-split",
+   "sc_org-chart",
+   "sc_ink-bleed-type",
+   "sc_paper-shred"
+  ]
+ },
+ {
+  "id": "sc_r07",
+  "effects": [
+   "sc_colour-checker",
+   "sc_radial-bars",
+   "sc_gallery-print",
+   "sc_hang-art",
+   "sc_rotate-reframe",
+   "sc_call-sheet",
+   "sc_stepper",
+   "sc_dumbbell",
+   "sc_aperture",
+   "sc_watercolour"
+  ]
+ },
+ {
+  "id": "sc_r08",
+  "effects": [
+   "sc_pressure-map",
+   "sc_stabilise",
+   "sc_timecode-jog",
+   "sc_alt-text",
+   "sc_upload-queue",
+   "sc_misprint",
+   "sc_lantern",
+   "sc_film-gate",
+   "sc_box-plot",
+   "sc_drag-drop"
+  ]
+ },
+ {
+  "id": "sc_r09",
+  "effects": [
+   "sc_thirds-snap",
+   "sc_nd-filter",
+   "sc_cassette",
+   "sc_number-line",
+   "sc_walnut-type",
+   "sc_chair-wipe",
+   "sc_subtext",
+   "sc_dust-sheet",
+   "sc_bullet-graph",
+   "sc_lighting-diagram"
+  ]
+ },
+ {
+  "id": "sc_r10",
+  "effects": [
+   "sc_floating-shelf",
+   "sc_headline-stack",
+   "sc_pan-scan",
+   "sc_side-table",
+   "sc_plinth",
+   "sc_float-card",
+   "sc_ridgeline",
+   "sc_pin-art",
+   "sc_point-cloud",
+   "sc_studio-booking"
+  ]
+ }
+]

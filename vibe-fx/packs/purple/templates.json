@@ -1,0 +1,152 @@
+[
+ {
+  "id": "pu_r01",
+  "effects": [
+   "pu_ink-dissolve",
+   "pu_anamorphic-flare",
+   "pu_lower-third",
+   "pu_grade-panel",
+   "pu_candlestick",
+   "pu_tilt-up",
+   "pu_aurora",
+   "pu_swipe-right",
+   "pu_arch-frame",
+   "pu_duotone"
+  ]
+ },
+ {
+  "id": "pu_r02",
+  "effects": [
+   "pu_wireframe-scan",
+   "pu_cipher-decode",
+   "pu_bullet-time",
+   "pu_receipt",
+   "pu_funnel",
+   "pu_moonrise",
+   "pu_viewfinder-rec",
+   "pu_levitate",
+   "pu_watch-rings",
+   "pu_weight-shift"
+  ]
+ },
+ {
+  "id": "pu_r03",
+  "effects": [
+   "pu_tiny-me",
+   "pu_kaleidoscope",
+   "pu_code-editor",
+   "pu_flight-arcs",
+   "pu_laser-grid",
+   "pu_pixel-reveal",
+   "pu_floor-type",
+   "pu_band-shift",
+   "pu_tap-to-pay",
+   "pu_constellation"
+  ]
+ },
+ {
+  "id": "pu_r04",
+  "effects": [
+   "pu_before-after",
+   "pu_hourglass",
+   "pu_blueprint",
+   "pu_parallax-drift",
+   "pu_definition",
+   "pu_pearl-orbs",
+   "pu_tile-flip",
+   "pu_crop-handles",
+   "pu_radar-chart",
+   "pu_frosted-glass"
+  ]
+ },
+ {
+  "id": "pu_r05",
+  "effects": [
+   "pu_step-out",
+   "pu_long-exposure",
+   "pu_type-wrap",
+   "pu_ar-try-on",
+   "pu_scatter-plot",
+   "pu_mirror-ball",
+   "pu_fold",
+   "pu_volume-slider",
+   "pu_sundial-shadow",
+   "pu_translate"
+  ]
+ },
+ {
+  "id": "pu_r06",
+  "effects": [
+   "pu_pop-art-quad",
+   "pu_stop-motion",
+   "pu_tracking-expand",
+   "pu_listening",
+   "pu_sankey",
+   "pu_fireflies",
+   "pu_photo-booth",
+   "pu_go-live",
+   "pu_bubble-chart",
+   "pu_3d-print"
+  ]
+ },
+ {
+  "id": "pu_r07",
+  "effects": [
+   "pu_glass-figure",
+   "pu_prism",
+   "pu_word-morph",
+   "pu_pairing-card",
+   "pu_compass",
+   "pu_lava-lamp",
+   "pu_cube-turn",
+   "pu_battery",
+   "pu_slide-mount",
+   "pu_pictogram"
+  ]
+ },
+ {
+  "id": "pu_r08",
+  "effects": [
+   "pu_turntable",
+   "pu_split-diopter",
+   "pu_circle-type",
+   "pu_screenshot",
+   "pu_area-chart",
+   "pu_searchlights",
+   "pu_channel-flip",
+   "pu_stopwatch",
+   "pu_trading-card",
+   "pu_fill-meter"
+  ]
+ },
+ {
+  "id": "pu_r09",
+  "effects": [
+   "pu_exposure-bracket",
+   "pu_font-shuffle",
+   "pu_order-tracker",
+   "pu_treemap",
+   "pu_soap-bubbles",
+   "pu_triverse-grid",
+   "pu_island-alert",
+   "pu_passport",
+   "pu_spirograph",
+   "pu_focal-length"
+  ]
+ },
+ {
+  "id": "pu_r10",
+  "effects": [
+   "pu_wayfinder",
+   "pu_passcode",
+   "pu_histogram",
+   "pu_bauhaus-shapes",
+   "pu_match-cut",
+   "pu_venn",
+   "pu_origami-cranes",
+   "pu_billboard",
+   "pu_lock-screen",
+   "pu_dot-wipe"
+  ]
+ }
+]

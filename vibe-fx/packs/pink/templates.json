@@ -1,0 +1,152 @@
+[
+ {
+  "id": "pk_r01",
+  "effects": [
+   "pk_marble-statue",
+   "pk_cloud-drift",
+   "pk_elastic-type",
+   "pk_add-to-bag",
+   "pk_petal-fall",
+   "pk_tilt-shift-miniature",
+   "pk_nutrition-label",
+   "pk_keyhole",
+   "pk_colourway",
+   "pk_wax-seal"
+  ]
+ },
+ {
+  "id": "pk_r02",
+  "effects": [
+   "pk_halftone-portrait",
+   "pk_settings-toggle",
+   "pk_fabric-flag",
+   "pk_gift-box",
+   "pk_donut-split",
+   "pk_dutch-angle",
+   "pk_vanity-mirror",
+   "pk_diary-entry",
+   "pk_butterflies",
+   "pk_iris-out"
+  ]
+ },
+ {
+  "id": "pk_r03",
+  "effects": [
+   "pk_ink-line-art",
+   "pk_not-a-robot",
+   "pk_gold-signature",
+   "pk_champagne",
+   "pk_slope-chart",
+   "pk_pop-up-card",
+   "pk_golden-hour",
+   "pk_washi-tape",
+   "pk_sequin-shimmer",
+   "pk_story-highlights"
+  ]
+ },
+ {
+  "id": "pk_r04",
+  "effects": [
+   "pk_cardboard-standee",
+   "pk_comic-bubble",
+   "pk_postage-stamp",
+   "pk_peony-bloom",
+   "pk_streak-grid",
+   "pk_star-filter",
+   "pk_reaction-bar",
+   "pk_cast-shadow-type",
+   "pk_lace-frame",
+   "pk_prize-rosette"
+  ]
+ },
+ {
+  "id": "pk_r05",
+  "effects": [
+   "pk_jigsaw",
+   "pk_story-frame",
+   "pk_envelope",
+   "pk_brush-stroke",
+   "pk_ripple-drop",
+   "pk_compare-table",
+   "pk_foil-balloons",
+   "pk_lens-reflection",
+   "pk_punch-card",
+   "pk_pro-mist"
+  ]
+ },
+ {
+  "id": "pk_r06",
+  "effects": [
+   "pk_portrait-lighting",
+   "pk_photo-picker",
+   "pk_paint-drip",
+   "pk_shop-window",
+   "pk_balance-scale",
+   "pk_sticky-note",
+   "pk_bobblehead",
+   "pk_fluted-glass",
+   "pk_coupon",
+   "pk_profile-card"
+  ]
+ },
+ {
+  "id": "pk_r07",
+  "effects": [
+   "pk_plane-window",
+   "pk_pricing-tiers",
+   "pk_icing-script",
+   "pk_crossword",
+   "pk_mind-map",
+   "pk_pyramid",
+   "pk_pull-cord",
+   "pk_fitting-room",
+   "pk_lipstick-script",
+   "pk_verified"
+  ]
+ },
+ {
+  "id": "pk_r08",
+  "effects": [
+   "pk_floor-gloss",
+   "pk_filter-carousel",
+   "pk_anagram",
+   "pk_gum-pop",
+   "pk_tally-marks",
+   "pk_business-card",
+   "pk_shadow-box",
+   "pk_paint-roller",
+   "pk_sound-on",
+   "pk_perfume-campaign"
+  ]
+ },
+ {
+  "id": "pk_r09",
+  "effects": [
+   "pk_sewing-pattern",
+   "pk_share-sheet",
+   "pk_hanging-sign",
+   "pk_compact-mirror",
+   "pk_split-bar",
+   "pk_goo-wipe",
+   "pk_letter-tiles",
+   "pk_daisy-chain",
+   "pk_fingerprint",
+   "pk_mood-board"
+  ]
+ },
+ {
+  "id": "pk_r10",
+  "effects": [
+   "pk_lookbook-number",
+   "pk_slider-sticker",
+   "pk_vertical-title",
+   "pk_roller-shutter",
+   "pk_save-to-collection",
+   "pk_locket",
+   "pk_photo-tag",
+   "pk_pearl-type",
+   "pk_stripe-wipe",
+   "pk_string-lights"
+  ]
+ }
+]

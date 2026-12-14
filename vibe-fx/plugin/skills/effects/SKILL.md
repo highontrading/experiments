@@ -1,51 +1,52 @@
 ---
 name: effects
-description: Browse the VIBE FX library (722 premium video effects in 7 colour packs - person cut-out, camera, text, UI mockups, data, decor, frames and transitions), find an effect by name or idea, suggest effects for a video or topic, see which packs suit a video's colours, or preview an effect on the user's own footage. Use when the user asks what effects there are, wants ideas, names an effect they saw, or wants to preview one.
+description: Browse VIBE FX (722 premium effects in 7 colour packs and 72 templates), see which templates suit a video, find an effect by name, idea or meaning, or preview one on the user's own footage. Use when the user asks what effects or templates there are, wants ideas, names an effect or template they saw, or wants to preview one.
 ---
 
-# VIBE FX — the effects library
+# VIBE FX — templates & effects
 
 Engine: `${CLAUDE_SKILL_DIR}/../edit/scripts/vibe.py` (run with `python3`; Windows `python`/`py`).
-References: `${CLAUDE_SKILL_DIR}/../edit/reference/vibe-fx.md` (packs and how to choose) and
+References: `${CLAUDE_SKILL_DIR}/../edit/reference/vibe-fx.md` (templates, meanings, pacing rules) and
 `${CLAUDE_SKILL_DIR}/../edit/reference/fx-index.md` (all 722, one line each: grep it, don't read it whole).
+Never paste terminal output; present it in plain words. Previews of every effect and template: the VIBE FX Effects
+Library (link in `vibe-fx.md`).
 
-## Show the library
+## The library in one breath
 
-Never paste raw terminal output. Present a friendly overview:
+**72 templates** (the library's reels as recipes: one colour pack, 10 effects) across **7 packs**, each designed for a
+kind of backdrop:
+- **Noir Concrete**: dark luxury glass, ivory serif, ember. Dark or busy footage.
+- **Daylight Studio**: paper white, graphite ink, walnut copper. Light, clean studios and white walls.
+- **Darkroom Studio**: espresso, cream paper, vermilion. Warm rooms, makers, analogue.
+- **Lamplit Lounge**: walnut, parchment, sage, lamp amber. Cosy home talk.
+- **Blush Editorial**: cream paper, bordeaux ink. Beauty, lifestyle, light pink sets.
+- **Violet Hour**: aubergine glass, pearl type, saffron. Tech, music, night.
+- **Rouge Noir**: lacquer red, ivory, champagne. Luxury fashion, drama.
 
-**💎 VIBE FX: 722 premium effects, 7 colour packs**
-- **Noir Concrete** (122): dark luxury glass and ivory serif type, ember accent. Fits most dark or busy footage.
-- **Daylight Studio** (100): paper white, graphite ink, walnut copper. Light, clean studios and white walls.
-- **Darkroom Studio** (100): espresso, cream paper, film-leader vermilion. Warm rooms, makers, coffee, analogue.
-- **Lamplit Lounge** (100): walnut, parchment, sage, lamp amber. Cosy home talk, books, interiors.
-- **Blush Editorial** (100): cream paper, bordeaux ink. Beauty, lifestyle, light pink sets.
-- **Violet Hour** (100): aubergine glass, pearl type, saffron. Tech, music, night energy.
-- **Rouge Noir** (100): lacquer red, ivory, champagne. Luxury fashion, drama, red sets.
+## Which template for my video?
 
-Then by type, with 3–4 highlights each (pick from `list fx --cat <cat>`): ✂️ Person (AI cut-out) · 🎥 Camera & video ·
-🔤 Text & titles · 📱 UI mockups · 📊 Data · ✨ Decor · 🎞 Frames & transitions.
-
-Point them to the **VIBE FX Effects Library** page (link in `vibe-fx.md`) to watch every effect's preview.
+`templates <job or video>` ranks them (the pack made for footage like this first, then how many of its effects fit
+the shot). Say the top 3 in one line each, with what the viewer sees. `templates --id <id> <job>` lists one
+template's effects with ✓/✗ for this video.
 
 ## Find an effect
 
-- By name the user saw ("the coffee ring one"): `python3 "<ENGINE>" list fx --find "coffee"` → confirm the id.
-- By type/pack: `list fx --cat ui --pack studio`. Full details and params: `list fx --id <id>`.
-- By idea ("something for a price drop"): grep `fx-index.md` for the idea's words (price, sale, number, coupon…) and
-  suggest 3 options with one line each on what the viewer sees.
+- By name ("the coffee ring one"): `list fx --find coffee` → confirm the id.
+- By what it should say ("something for a price"): `list fx --meaning money --pack <pack>` or, with a video,
+  `fx-pick <job> money` (only effects that fit that video). Suggest 3, one line each.
+- Details and params: `list fx --id <id>` (meanings, which shots it fits, params).
 
-## Suggest effects for a video
+## Preview effects on their footage (contact sheet)
 
-1. If they have the video: `python3 "<ENGINE>" fx-match "<video or job folder>"` → say in one line which packs suit
-   its colours ("your white studio suits Daylight Studio and Noir best").
-2. From the topic and tone, suggest 4–6 effects from those packs, each with *when* to use it ("Counter Slam when you
-   say the number", "Film Leader as the transition into tip 2").
-3. Offer to apply them (the **edit** skill) or save the picks to `brand/brand.json` → `"fx_favourites": [...]`.
+The library page shows effects on our model. Buyers decide faster on their OWN clip:
+`fx-sheet <job or video> --template <id>` (a template's effects) or `--effects id1,id2,…` (up to 10) renders one frame
+of each effect on their footage, recoloured to it, into `output/<name>-effects-sheet.jpg`. Show it. Effects that don't
+fit the clip are listed as left out. Takes about 20 s per effect. To see one moving: copy the job's plan, add the
+effect on a phrase, `render <job> --preview --edit <copy>`.
 
-## Preview an effect on their footage
+## Fit, in plain words
 
-Add it to a copy of an existing job's plan, `render <job> --preview --edit <copy>`, `stills <job> --times <t>` with a
-time in the middle of its window, and show the frame. A new user without a job: run **edit** on any short clip first.
-
-Want something that isn't in the library? Build it as a custom effect (see the **style** skill), or note it for the
-next VIBE FX update.
+Some effects are drawn around a head-to-toe shot (legs, lap, floor, furniture) and some rebuild the empty room
+(need a still camera). The edit checks every video and only uses effects that fit it. If a user wants one that
+doesn't fit their video, tell them why and how to film for it (vertical, still camera, full body in frame).
+Nothing outside the library is built: if no effect says what they want, say so and offer the nearest.

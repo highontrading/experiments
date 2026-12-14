@@ -1,0 +1,182 @@
+[
+ {
+  "id": "nc_r01",
+  "effects": [
+   "layer-explode",
+   "quote-card",
+   "browser-window",
+   "camera-shake",
+   "checklist",
+   "confetti",
+   "interior-tile",
+   "clone-trail",
+   "outline-fill",
+   "phone-frame"
+  ]
+ },
+ {
+  "id": "nc_r02",
+  "effects": [
+   "blow-away",
+   "cascade-type",
+   "post-wall",
+   "blade-slice",
+   "calendar",
+   "light-rays",
+   "picture-dive",
+   "hologram",
+   "magazine-cover",
+   "live-cursor"
+  ]
+ },
+ {
+  "id": "nc_r03",
+  "effects": [
+   "sticker-outline",
+   "title-card-dive",
+   "loading-bar",
+   "freeze-frame",
+   "timeline",
+   "sticker-pack",
+   "polaroid",
+   "orbit-ring",
+   "word-stamp",
+   "poll"
+  ]
+ },
+ {
+  "id": "nc_r04",
+  "effects": [
+   "frame-break",
+   "sketch-words",
+   "follower-counter",
+   "punch-zoom",
+   "stat-bars",
+   "burst",
+   "phone-in-hand",
+   "xray-scan",
+   "extruded-3d",
+   "post-card"
+  ]
+ },
+ {
+  "id": "nc_r05",
+  "effects": [
+   "head-stack",
+   "letter-dive",
+   "search-suggest",
+   "whip-pan",
+   "progress-ring",
+   "film-strip",
+   "screenplay-page",
+   "mirror-twin",
+   "typewriter",
+   "comment-drop"
+  ]
+ },
+ {
+  "id": "nc_r06",
+  "effects": [
+   "giant-scale",
+   "neon-sign",
+   "comment-reply",
+   "room-doors",
+   "rating-stars",
+   "storyboard-deck",
+   "retro-tv",
+   "shadow-double",
+   "knockout-captions",
+   "incoming-call"
+  ]
+ },
+ {
+  "id": "nc_r07",
+  "effects": [
+   "strobe-clones",
+   "marker-highlight",
+   "question-box",
+   "impact-frame",
+   "versus",
+   "shockwave",
+   "card-flip",
+   "clone-row",
+   "ransom-cut",
+   "dm-chat"
+  ]
+ },
+ {
+  "id": "nc_r08",
+  "effects": [
+   "glow-outline",
+   "glass-text",
+   "voice-note",
+   "rack-focus",
+   "banknote",
+   "speed-lines",
+   "page-curl",
+   "background-swap",
+   "press-front",
+   "predict-keys"
+  ]
+ },
+ {
+  "id": "nc_r09",
+  "effects": [
+   "spotlight-isolate",
+   "karaoke-captions",
+   "prompt-bar",
+   "film-burn",
+   "day-dial",
+   "smoke-fog",
+   "window-frame",
+   "color-pop",
+   "kinetic-type",
+   "notification-stack"
+  ]
+ },
+ {
+  "id": "nc_r10",
+  "effects": [
+   "text-behind",
+   "number-slam",
+   "like-burst",
+   "speed-ramp",
+   "line-chart",
+   "emoji-rain",
+   "reel-cascade",
+   "text-inside-body",
+   "split-flap",
+   "file-drop"
+  ]
+ },
+ {
+  "id": "nc_r11",
+  "effects": [
+   "orbit-cards",
+   "paper-tear",
+   "map-pin",
+   "chip-roll",
+   "rewind",
+   "kpi-tile",
+   "icon-strike",
+   "split-screen",
+   "bar-chart",
+   "particles"
+  ]
+ },
+ {
+  "id": "nc_r12",
+  "effects": [
+   "light-leak",
+   "price-tag",
+   "sparkles",
+   "glitch",
+   "arrows-circles",
+   "triptych",
+   "grease-pencil",
+   "dolly-zoom",
+   "vhs",
+   "push-in"
+  ]
+ }
+]

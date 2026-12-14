@@ -230,9 +230,48 @@ def zoom_expr(ctx, zooms, shake):
     return z, x, y
 
 
-def reframe_filter(pr, W, H, rf):
+def track_x(rf, tm=None, at=None):
+    """For a "track" reframe: [(output_time, x)] (or the x at source time `at`)."""
+    keys = sorted((float(t), float(x)) for t, x in (rf or {}).get("keys") or [])
+    if at is not None:
+        x = keys[0][1] if keys else 0.5
+        for t, kx in keys:
+            if t <= at + 1e-6:
+                x = kx
+        return x
+    if tm is None:
+        return keys
+    out = []
+    for t, x in keys:
+        o = tm.to_out(t)
+        if o is None:     # the cut removed this moment: the change happens where the footage resumes
+            nxt = [oo for (a, b), oo in zip(tm.segs, tm.offs) if a > t]
+            o = nxt[0] if nxt else None
+        if o is None:
+            continue
+        if out and abs(out[-1][0] - o) < 1e-3:
+            out[-1] = (o, x)
+        else:
+            out.append((o, x))
+    return out
+
+
+def reframe_filter(pr, W, H, rf, tm=None, at=None):
     mode = (rf or {}).get("mode", "crop")
     fx, fy = float((rf or {}).get("x", 0.5)), float((rf or {}).get("y", 0.5))
+    if mode == "track":
+        if at is not None or tm is None:
+            fx = track_x(rf, at=at or 0.0)
+        else:
+            ks = track_x(rf, tm)
+            if len(ks) > 1:
+                expr = f"{ks[-1][1]:.4f}"
+                for (t0, x0), (t1, _) in reversed(list(zip(ks, ks[1:]))):
+                    expr = f"if(lt(t\\,{t1:.3f})\\,{x0:.4f}\\,{expr})"
+                return (f"scale={W}:{H}:force_original_aspect_ratio=increase,"
+                        f"crop={W}:{H}:(iw-{W})*{expr}:(ih-{H})*{fy},setsar=1")
+            fx = ks[0][1] if ks else 0.5
+        mode = "crop"
     if mode in ("fit-blur", "blur"):
         return (f"split[rf_bg][rf_fg];[rf_bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                 f"boxblur=luma_radius=40:luma_power=2,eq=brightness=-0.08[rf_bg2];"
@@ -834,7 +873,10 @@ def ass_slice(ctx, e):
 def ass_blackout(ctx, e):
     a, b = ev_window(ctx, e, 1.2)
     if e.get("text"):
-        from .fx_text import ev_title
+        try:
+            from .fx_text import ev_title   # not shipped in the VIBE FX edition
+        except ImportError:
+            return a, b
         ev_title(ctx, dict({"style": "fade", "position": "center", "size": "l", "at": a, "dur": b - a}, **{k: v for k, v in e.items() if k not in ("type", "at", "until", "dur")}),
                  118, "center")
     return a, b

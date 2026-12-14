@@ -1,0 +1,152 @@
+[
+ {
+  "id": "cs_r01",
+  "effects": [
+   "cs_paper-collage",
+   "cs_fridge-magnets",
+   "cs_crayon-doodles",
+   "cs_caffeine-meter",
+   "cs_glissando-wipe",
+   "cs_exposure-hunt",
+   "cs_woven-type",
+   "cs_service-bell",
+   "cs_sketch-app",
+   "cs_foreground-pass"
+  ]
+ },
+ {
+  "id": "cs_r02",
+  "effects": [
+   "cs_ink-spill",
+   "cs_luggage-tag",
+   "cs_graph-paper",
+   "cs_coffee-ring",
+   "cs_recital-programme",
+   "cs_card-catalog",
+   "cs_paint-by-numbers",
+   "cs_double-take",
+   "cs_crayon-redraw",
+   "cs_drawing-alive"
+  ]
+ },
+ {
+  "id": "cs_r03",
+  "effects": [
+   "cs_mug-label",
+   "cs_scribble-out",
+   "cs_snooze",
+   "cs_chameleon",
+   "cs_brass-nameplate",
+   "cs_shelf-slide",
+   "cs_laugh-waveform",
+   "cs_anamorphic-squeeze",
+   "cs_note-trail",
+   "cs_tip-jar"
+  ]
+ },
+ {
+  "id": "cs_r04",
+  "effects": [
+   "cs_tintype",
+   "cs_spirit-level",
+   "cs_tlr-viewfinder",
+   "cs_bookends",
+   "cs_extraction-curve",
+   "cs_gesture-sketch",
+   "cs_chord-card",
+   "cs_bean-drop",
+   "cs_latte-art",
+   "cs_gold-leaf"
+  ]
+ },
+ {
+  "id": "cs_r05",
+  "effects": [
+   "cs_cross-process",
+   "cs_piano-hammers",
+   "cs_paint-tube-type",
+   "cs_photocopy",
+   "cs_piano-lid",
+   "cs_shelf-stats",
+   "cs_breeze",
+   "cs_pinhole",
+   "cs_smile-detect",
+   "cs_word-cloud"
+  ]
+ },
+ {
+  "id": "cs_r06",
+  "effects": [
+   "cs_scratchboard",
+   "cs_motion-study",
+   "cs_letter-board",
+   "cs_piano-roll",
+   "cs_projector-stall",
+   "cs_film-lab",
+   "cs_metronome",
+   "cs_tracing-paper",
+   "cs_chalk-menu",
+   "cs_studio-cat"
+  ]
+ },
+ {
+  "id": "cs_r07",
+  "effects": [
+   "cs_charcoal",
+   "cs_tape-measure",
+   "cs_key-glow",
+   "cs_film-leader",
+   "cs_scan-document",
+   "cs_marble-roll",
+   "cs_record-sleeve",
+   "cs_shelf-finder",
+   "cs_canvas-stretch",
+   "cs_gate-jump"
+  ]
+ },
+ {
+  "id": "cs_r08",
+  "effects": [
+   "cs_kintsugi",
+   "cs_type-specimen",
+   "cs_bookmark",
+   "cs_doodle-frame",
+   "cs_ink-wells",
+   "cs_rug-bloom",
+   "cs_shutter-angle",
+   "cs_composing-stick",
+   "cs_flying-books",
+   "cs_photo-corners"
+  ]
+ },
+ {
+  "id": "cs_r09",
+  "effects": [
+   "cs_pointillism",
+   "cs_lens-wipe",
+   "cs_unboxing-title",
+   "cs_falling-sheets",
+   "cs_brew-ratio",
+   "cs_calligraphy",
+   "cs_push-process",
+   "cs_page-riffle",
+   "cs_drying-line",
+   "cs_print-dialog"
+  ]
+ },
+ {
+  "id": "cs_r10",
+  "effects": [
+   "cs_linocut",
+   "cs_paper-plane",
+   "cs_sun-patch",
+   "cs_roast-label",
+   "cs_book-page",
+   "cs_music-box",
+   "cs_index-card",
+   "cs_laugh-track",
+   "cs_colour-script",
+   "cs_zoetrope"
+  ]
+ }
+]

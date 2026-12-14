@@ -15,5 +15,13 @@
   ],
   "desc": "deep violet / indigo backdrop, neon-night rooms"
  },
- "best_for": "Tech, music, night-time energy"
+ "best_for": "Tech, music, night-time energy",
+ "person": {
+  "face": [
+   532,
+   468,
+   167
+  ],
+  "note": "face box centre x, y and height (px in 1080x1920) of the model in this pack's base clip; effects are anchored to it"
+ }
 }

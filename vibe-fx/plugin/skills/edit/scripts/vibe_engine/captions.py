@@ -10,10 +10,10 @@ ANIMS = ["pop", "fade", "karaoke", "typewriter", "single", "blob", "bounce", "sl
 
 def resolve_style(ctx, cfg):
     styles = captions_reg()
-    name = cfg.get("style") or ctx.brand.get("caption_style") or "bold-pop"
+    name = cfg.get("style") or ctx.brand.get("caption_style") or "vibe"
     if name not in styles:
-        warn(f"Caption style '{name}' not found — using bold-pop. (Run `list captions`.)")
-        name = "bold-pop"
+        warn(f"Caption style '{name}' not found — using vibe. (Run `list captions`.)")
+        name = "vibe"
     st = dict(styles[name])
     for k, v in cfg.items():
         if k not in ("style", "enabled", "emphasis", "behind", "hide_during"):

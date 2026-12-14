@@ -1,0 +1,20 @@
+{
+ "id": "core",
+ "name": "VIBE FX Core",
+ "mood": "neutral editorial: ink, ivory, one accent; recoloured to every video",
+ "accent": "B8703F",
+ "prefix": "vx_",
+ "count": 2,
+ "light": true,
+ "backdrop": {
+  "hex": "B7C6CA",
+  "lab": [
+   78.8,
+   -4.0,
+   -3.0
+  ],
+  "desc": "light grey / white seamless studio, daylight"
+ },
+ "best_for": "Finishing pieces on any video: hook title, end card",
+ "utility": true
+}

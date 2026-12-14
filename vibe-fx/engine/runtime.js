@@ -50,6 +50,21 @@
 const CFG = window.CFG, FPS = CFG.fps, T = CFG.T, W = 1080, H = 1920;
 const SF = CFG.srcFps, SN1 = CFG.srcN - 1;   // footage frame rate + last footage frame (reel: 24 / 359)
 const EDIT = CFG.mode === "edit";           // inside Vibe Editor: no HUD, no grain/vignette, per-use params
+// In edit mode the footage images (frames, cut-outs, masks, plate) are served at the render size (half size in a
+// preview, up to 2x when anchored), but effects that sample them on a canvas were written for 1080x1920 sources.
+// Map canvas reads of job images back to 1080-px coordinates so every effect lines up at any size.
+if (EDIT) {
+  const DI = CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) {
+    const nw = im && im.naturalWidth, nh = im && im.naturalHeight;
+    if (!nw || nw === 1080 || !/\/job\//.test(im.src || "")) return DI.call(this, im, ...a);
+    const f = nw / 1080;
+    if (a.length === 2) return DI.call(this, im, 0, 0, nw, nh, a[0], a[1], 1080, nh / f);
+    if (a.length === 4) return DI.call(this, im, ...a);
+    if (a.length === 8) return DI.call(this, im, a[0] * f, a[1] * f, a[2] * f, a[3] * f, a[4], a[5], a[6], a[7]);
+    return DI.call(this, im, ...a);
+  };
+}
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const prog = (t, t0, d) => clamp((t - t0) / d);
 const lerp = (a, b, p) => a + (b - a) * p;
@@ -202,6 +217,33 @@ function drawGrain(F, amt) {
 
 // ---------------------------------------------------------------- frame
 let F = 0;
+// Side cards must never sit on the creator's face: measure the cards' layout boxes (untransformed, so the effect's own
+// slide-in animation doesn't matter), map them with the OV matrix, and if they touch the face push the whole layer
+// sideways to the nearer clear side that still fits on screen. Returns the [x, y] shift in page px.
+function ovClear(o, face) {
+  const k = o[0], M = 64;   // M: breathing room around the head (page px)
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  OVL.querySelectorAll(".fx > *").forEach(e => {
+    if (!e.offsetWidth || !e.offsetHeight) return;
+    x0 = Math.min(x0, e.offsetLeft); y0 = Math.min(y0, e.offsetTop);
+    x1 = Math.max(x1, e.offsetLeft + e.offsetWidth); y1 = Math.max(y1, e.offsetTop + e.offsetHeight);
+  });
+  if (x1 < x0) return undefined;                          // nothing on screen yet: measure again next frame
+  if (x1 - x0 > 760) return [0, 0];                       // a full-width card: leave it
+  const r = [k * x0 + o[1], k * y0 + o[2], k * x1 + o[1], k * y1 + o[2]];
+  const f = [face[0] - M, face[1] - M, face[2] + M, face[3] + M];
+  if (r[2] <= f[0] || r[0] >= f[2] || r[3] <= f[1] || r[1] >= f[3]) return [0, 0];
+  const left = f[0] - r[2], right = f[2] - r[0];          // shifts that clear the face on each side
+  const fitsL = r[0] + left >= 24, fitsR = r[2] + right <= 1056;
+  const cx = (r[0] + r[2]) / 2, fcx = (face[0] + face[2]) / 2;
+  const order = cx < fcx ? [[left, fitsL], [right, fitsR]] : [[right, fitsR], [left, fitsL]];
+  for (const [d, ok] of order) if (ok) return [d, 0];
+  // too wide to sit beside this head: drop it below the chin (over the chest), or as far aside as the screen allows
+  const down = f[3] - r[1];
+  if (r[3] + down <= 1700) return [0, down];
+  return [cx < fcx ? 24 - r[0] : 1056 - r[2], 0];
+}
+
 window.renderAt = async (t) => {
   F = Math.round(t * FPS);
   NEED = [];
@@ -240,9 +282,20 @@ window.renderAt = async (t) => {
   }
   // camera
   const c = R.cam, tr = trackAt(R.ft) || tr0, ox = c.ox ?? tr.head[0], oy = c.oy ?? (tr.head[1] + tr.head[3]) / 2;
-  WORLD.style.transform = (c.s !== 1 || c.x || c.y || c.r)
+  const camT = (c.s !== 1 || c.x || c.y || c.r)
     ? `translate(${(c.x + ox).toFixed(2)}px, ${(c.y + oy).toFixed(2)}px) rotate(${c.r.toFixed(3)}deg) scale(${c.s.toFixed(5)}) translate(${(-ox).toFixed(2)}px, ${(-oy).toFixed(2)}px)`
-    : "none";
+    : "";
+  // edit mode, person anchoring: the footage was served in the effect's own "design space" (the creator scaled and
+  // moved so their face sits where the library's model sat); the world is mapped back here, so the footage shows
+  // exactly as shot while everything the effect drew around the model lands on the creator.
+  const wd = CFG.world, wT = wd ? `matrix(${(1 / wd.s).toFixed(6)},0,0,${(1 / wd.s).toFixed(6)},${(-wd.tx / wd.s).toFixed(3)},${(-wd.ty / wd.s).toFixed(3)})` : "";
+  WORLD.style.transform = [wT, camT].filter(Boolean).join(" ") || "none";
+  if (wd && wd.ov) {   // cards that sit beside the person follow them too, at a gentler scale so they keep their size
+    const o = wd.ov; OVL.style.transformOrigin = "0 0";
+    if (wd.face && wd.dx === undefined) wd.dx = ovClear(o, wd.face);
+    const sh = wd.dx || [0, 0];
+    OVL.style.transform = `matrix(${o[0].toFixed(6)},0,0,${o[0].toFixed(6)},${(o[1] + sh[0]).toFixed(3)},${(o[2] + sh[1]).toFixed(3)})`;
+  }
   WORLD.style.filter = c.blur > 0.05 ? `blur(${c.blur.toFixed(2)}px)` : "none";
   hudUpdate(t, EDIT ? false : R.hud);
   ids("grade").style.opacity = EDIT ? 0 : R.grade.vignette;

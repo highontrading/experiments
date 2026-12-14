@@ -4,9 +4,10 @@ import math
 import os
 import shutil
 import time
+import subprocess
 import traceback
 
-from . import ai, captions, fx_text, fx_video, presets
+from . import ai, captions, fx_video
 from .core import num  # noqa: F401
 from .core import (FPS, SR, WARNINGS, VibeError, build_segments, die, ensure_fonts, find_ws, info, load_brand,
                    load_json, probe, resolve_job, run_ff, save_json, set_ws, slug, sound_path, TimeMap, warn, ws_paths)
@@ -20,22 +21,13 @@ FX_DUR = vibe_fx.FX_DEFAULT_DUR if vibe_fx else 1.2
 
 FORMATS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
 
-_MODULES = [fx_text, presets]
-for _name in ("fx_ui", "fx_data", "fx_decor"):
-    try:
-        _MODULES.append(importlib.import_module(f".{_name}", __package__))
-    except ImportError:
-        pass
-    except Exception as _ex:  # a broken add-on module must never take the engine down
-        print(f"⚠️  Effect pack '{_name}' failed to load and was skipped: {_ex}", flush=True)
-
+# VIBE FX edition: the basic editing stack + the VIBE FX effects, nothing else. The older generic graphics (titles,
+# cards, counters, UI mockups, charts, stickers, preset combos, raw ASS designs) are not part of this bundle: every
+# graphic on screen is a designed VIBE FX effect.
+BASIC = {"zoom", "broll", "image", "blur", "sfx"}
 ASS_HANDLERS = {}
-HIDE_CAPTIONS = set()
-for _m in _MODULES:
-    ASS_HANDLERS.update(getattr(_m, "EVENTS", {}))
-    HIDE_CAPTIONS |= set(getattr(_m, "HIDE_CAPTIONS", set()))
-HIDE_CAPTIONS |= fx_video.HIDE_CAPTIONS | {"cutout", "sticker", "frame_break", "fx"}
-KNOWN = set(ASS_HANDLERS) | set(fx_video.ASS_EVENTS) | fx_video.VIDEO_TYPES | ai.AI_TYPES | {"sfx", "preset", "fx"}
+HIDE_CAPTIONS = {"fx"}
+KNOWN = BASIC | {"fx"}
 
 _VIDEO_ALL = set(fx_video.VIDEO_TYPES) - {"broll", "image", "overlay"}
 SAFE_LEVELS = [
@@ -49,21 +41,76 @@ SAFE_LEVELS = [
 
 
 def all_effect_docs():
-    docs = {}
-    for m in _MODULES + [fx_video, ai]:
-        docs.update(getattr(m, "DOCS", {}))
-    return docs
+    docs = getattr(fx_video, "DOCS", {})
+    return {k: docs.get(k, "") for k in sorted(BASIC)}
 
 
 # --------------------------------------------------------------------------- plan
 
+ENDCARD_DUR = 2.6
+HOOK_DUR = 1.8
+
+
+def _ensure_hold(jd, job, hold):
+    """The end card needs footage after the last word: hold the last frame (and silence) for `hold` seconds, once,
+    as a copy of the source in the job folder (the same thing `prep --hold-end` does)."""
+    if float(job.get("hold") or 0) >= hold - 0.01:
+        return job
+    from .core import ffmpeg, probe
+    src = job.get("orig_source") or job["source"]
+    held = os.path.join(jd, "source_hold.mp4")
+    pr = probe(src)
+    af = ["-af", f"apad=pad_dur={hold}"] if pr["has_audio"] else []
+    r = subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", src, "-vf", f"tpad=stop_mode=clone:stop_duration={hold}",
+                        *af, "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                        "-b:a", "192k", held], capture_output=True)
+    if r.returncode != 0:
+        warn("Could not make room for the end card — it will sit over the last words instead.")
+        return job
+    job.update({"orig_source": src, "source": held, "probe": probe(held), "hold": hold})
+    save_json(os.path.join(jd, "job.json"), {k: v for k, v in job.items() if not k.startswith("_")})
+    return job
+
+
+def finishing_events(edit, tm, words):
+    """edit.json "hook" and "endcard" -> VIBE FX Core events (Hook Title at the start, End Card after the last word)."""
+    out = []
+    hk = edit.get("hook")
+    if isinstance(hk, str):
+        hk = {"text": hk}
+    if isinstance(hk, dict) and hk.get("text") and not hk.get("disabled"):
+        d = num(hk.get("dur"), HOOK_DUR)
+        out.append({"type": "fx", "effect": "vx_hook-title", "at": 0.0, "dur": d, "meaning": "hook",
+                    "params": {"title": hk["text"], "kicker": hk.get("kicker", ""), "tone": hk.get("tone", "auto")}})
+    ec = edit.get("endcard")
+    if isinstance(ec, str):
+        ec = {"keyword": ec}
+    if isinstance(ec, dict) and not ec.get("disabled"):
+        d = num(ec.get("dur"), ENDCARD_DUR)
+        last = max((w["end"] for w in tm.words(words)), default=0.0)
+        a = max(last + 0.15, tm.duration - d)
+        prm = {k: ec[k] for k in ("before", "keyword", "after", "handle", "dm", "follow") if ec.get(k)}
+        out.append({"type": "fx", "effect": "vx_end-card", "at": round(a, 3), "dur": round(tm.duration - a, 3),
+                    "meaning": "ending", "params": prm, "theme": ec.get("theme")})
+    return out
+
+
 def build_plan(ws, jd, edit, fmt, preview, force_front=None, drop_types=()):
     job = load_json(os.path.join(jd, "job.json"))
+    job["_jd"] = jd
+    ec = edit.get("endcard")
+    ec = {"keyword": ec} if isinstance(ec, str) else ec
+    if isinstance(ec, dict) and not ec.get("disabled"):
+        job = _ensure_hold(jd, job, num(ec.get("dur"), ENDCARD_DUR))
+        job["_jd"] = jd
+        if job.get("hold"):
+            edit.setdefault("cuts", {})["hold_end"] = job["hold"]
     words = load_json(os.path.join(jd, "words.json"), [])
     brand = load_brand(ws)
     for k, v in (edit.get("brand_override") or {}).items():
         brand[k] = dict(brand.get(k, {}), **v) if isinstance(v, dict) else v
     pr = job["probe"]
+    resolve_accent(brand, job["source"], jd)
     W, H = FORMATS[fmt]
     RW, RH = (W // 2 // 2 * 2, H // 2 // 2 * 2) if preview else (W, H)
     segs = build_segments(words, pr["duration"], edit.get("cuts"))
@@ -71,17 +118,18 @@ def build_plan(ws, jd, edit, fmt, preview, force_front=None, drop_types=()):
     ctx = Ctx(W, H, brand, tm.words(words), tm.duration, preview)
     ctx.force_front = set(force_front or ())
     raw = [dict(e) for e in (edit.get("events") or []) if isinstance(e, dict) and not e.get("disabled")]
-    events = presets.expand(ctx, raw, KNOWN)
     clean = []
-    for e in events:
+    for e in raw:
         t = e.get("type")
         if t not in KNOWN:
-            warn(f"Unknown effect type '{t}' — skipped. (Run `list effects`.)")
+            if t:
+                warn(f"'{t}' is not part of VIBE FX — skipped. Use a VIBE FX effect (`fx-pick`) or a basic edit "
+                     f"({', '.join(sorted(BASIC))}).")
             continue
         if t in drop_types or "__captions_only__" in drop_types:
             continue
         clean.append(e)
-    events = clean
+    events = clean + [e for e in finishing_events(edit, tm, words) if "fx" not in drop_types]
     hide = []
     for i, e in enumerate(events):
         typ = e.get("type")
@@ -119,11 +167,11 @@ def build_plan(ws, jd, edit, fmt, preview, force_front=None, drop_types=()):
     try:
         captions.build_captions(ctx, edit.get("captions", {}), hide)
     except Exception as ex:
-        warn(f"Captions style failed ({ex}) — falling back to bold-pop.")
+        warn(f"Captions style failed ({ex}) — falling back to the VIBE default.")
         ctx.lines = [l for l in ctx.lines if not str(l[0]).startswith("cap:")]
-        captions.build_captions(ctx, {"style": "bold-pop"}, hide)
+        captions.build_captions(ctx, {"style": "vibe"}, hide)
     return {"job": job, "pr": pr, "W": W, "H": H, "RW": RW, "RH": RH, "segs": segs, "tm": tm, "ctx": ctx,
-            "events": events, "brand": brand, "fmt": fmt}
+            "events": events, "brand": brand, "fmt": fmt, "edit": edit}
 
 
 def write_ass(ctx, path, behind):
@@ -164,7 +212,7 @@ def base_chain(G, plan, src_idx, edit):
     pr, segs = plan["pr"], plan["segs"]
     sel = select_expr(segs, 0.5 / FPS)
     G.push(f"[{src_idx}:v]setpts=PTS-STARTPTS,fps={FPS},select='{sel}',setpts=N/{FPS}/TB,"
-           + fx_video.reframe_filter(pr, G.RW, G.RH, edit.get("reframe")) + "[v0]")
+           + fx_video.reframe_filter(pr, G.RW, G.RH, edit.get("reframe"), plan["tm"]) + "[v0]")
     G.cur = "v0"
 
 
@@ -270,7 +318,7 @@ def build_graph(plan, edit, ws, jd, preview, drop, base_path=None, mask_path=Non
     ctx, events = plan["ctx"], plan["events"]
     G = fx_video.Graph(plan["RW"], plan["RH"], plan["tm"].duration, jd, preview)
     src = plan["job"]["source"]
-    look = edit.get("look", plan["brand"].get("look", "punchy"))
+    look = edit.get("look", plan["brand"].get("look", "clean-neutral"))
     if base_path:
         bidx = G.add_input(["-i", base_path])
         G.push(f"[{bidx}:v]null[v0]")
@@ -465,6 +513,15 @@ def _render_once(ws, jd, edit, fmt, preview, drop, a, wd):
     return out
 
 
+def resolve_accent(brand, src, jd):
+    """brand accent "match" (the default): caption highlights and effect accents take the colour matched to the
+    footage (VIBE FX palette match); a warm ivory if the footage can't be read."""
+    if str(brand.get("colors", {}).get("accent", "")).lower() in ("match", "auto", ""):
+        acc = _fx_match_accent(src, jd)
+        brand["colors"]["accent"] = ("#" + acc) if acc else "#E9E4D8"
+    return brand
+
+
 def _fx_match_accent(base_path, wd):
     """Accent colour matched to this video's own colours (VIBE FX palette match), "" if it can't be read."""
     try:
@@ -482,13 +539,24 @@ def render_fx(plan, edit, wd, base_path, preview):
     if plan["fmt"] != "9:16":
         warn(f"✨ VIBE FX effects are made for vertical 9:16 video — skipped in the {plan['fmt']} version.")
         return []
-    look = edit.get("look", plan["brand"].get("look", "punchy"))
+    look = edit.get("look", plan["brand"].get("look", "clean-neutral"))
     fxo = edit.get("fx") or {}
     specs = []
+    shot, cat = None, {}
+    try:
+        from vibe_fx import director
+        shot, cat = director.shot(plan["job"]["source"], plan["job"].get("_jd")), vibe_fx.catalog()
+    except Exception:
+        director = None
     for e in plan["events"]:
         if e.get("type") != "fx":
             continue
         a, b = ev_window(ctx, e, FX_DUR)
+        if director and shot and e.get("effect") in cat:
+            ok, why = director.fits(cat[e["effect"]], shot)
+            if not ok and not e.get("force"):
+                warn(f"✨ {cat[e['effect']]['name']} at {a:.1f}s skipped: {why}.")
+                continue
         acc = str(e.get("accent") or fxo.get("accent") or "match").strip()
         if acc.lower() == "brand":
             acc = str(plan["brand"].get("colors", {}).get("accent", ""))
@@ -499,7 +567,8 @@ def render_fx(plan, edit, wd, base_path, preview):
         acc = acc.lstrip("#")
         specs.append({"effect": str(e.get("effect") or e.get("name") or ""), "a": a, "b": b,
                       "params": e.get("params") or {}, "accent": acc if len(acc) == 6 else "",
-                      "sfx_gain": num(e.get("sfx_volume"), num(fxo.get("sfx_volume"), 1.0)), "sfx": e.get("sfx", True)})
+                      "sfx_gain": num(e.get("sfx_volume"), num(fxo.get("sfx_volume"), 1.0)), "sfx": e.get("sfx", True),
+                      "theme": str(e.get("theme") or fxo.get("theme") or "video")})
     try:
         clips = vibe_fx.prepare(specs, base_path, fx_video.look_chain(look, wd), wd, plan["RW"], plan["RH"],
                                 int(round(tm.duration * FPS)), preview, log=info)
@@ -508,6 +577,12 @@ def render_fx(plan, edit, wd, base_path, preview):
         if os.environ.get("VIBE_DEBUG"):
             traceback.print_exc()
         return []
+    try:   # for a typography pass afterwards (TYPO FX): where the effects are, in output seconds
+        save_json(os.path.join(plan["job"]["_jd"], "fx-windows.json"),
+                  {"fx": [{"effect": c.eid, "name": (cat.get(c.eid) or {}).get("name", c.eid), "from": round(c.a, 2),
+                           "to": round(c.b, 2)} for c in clips]})
+    except Exception:
+        pass
     want = {(s["effect"], round(s["a"], 3)): s for s in specs}
     for c in clips:
         s = want.get((c.eid, round(c.a, 3)))
@@ -552,6 +627,23 @@ def check_fx(plan):
                 info(f"⚠️  fx {eid} ({a_:.1f}–{b_:.1f}s) overlaps fx {pid} — only the later one will show there.")
                 issues += 1
         wins.append((a_, b_, eid))
+    # the director's review: fit to this shot, the same idea twice, pacing, density
+    try:
+        from vibe_fx import director
+        jd = plan["job"].get("_jd")
+        s = director.shot(plan["job"]["source"], jd) if jd else None
+        items = []
+        for e in fxe:
+            a_, b_ = ev_window(ctx, e, FX_DUR)
+            items.append({"effect": str(e.get("effect") or ""), "a": a_, "b": b_, "at": e.get("at"),
+                          "meaning": e.get("meaning")})
+        rf = (plan.get("edit") or {}).get("reframe") or {}
+        cuts = [t for t, _ in fx_video.track_x(rf, plan["tm"])][1:] if rf.get("mode") == "track" else []
+        for level, msg in director.review(items, cat, s, plan["tm"].duration, words=bool(ctx.words), cuts=cuts):
+            info(("❌ " if level == "error" else "⚠️  ") + msg)
+            issues += 1
+    except Exception as ex:
+        info(f"(effect review skipped: {type(ex).__name__}: {str(ex)[:120]})")
     return issues
 
 
@@ -652,7 +744,7 @@ def cmd_cover(a):
     job = load_json(os.path.join(jd, "job.json"))
     words = load_json(os.path.join(jd, "words.json"), [])
     edit = load_json(os.path.join(jd, "edit.json"), {})
-    brand = load_brand(ws)
+    brand = resolve_accent(load_brand(ws), job["source"], jd)
     pr = job["probe"]
     fmt = a.format or edit.get("format", "9:16")
     W, H = FORMATS.get(fmt, FORMATS["9:16"])
@@ -682,12 +774,12 @@ def cmd_cover(a):
                 esc(a.sub.upper()), layer=5)
     write_ass(ctx, os.path.join(jd, "cover.ass"), behind=False)
     fontsdir = os.path.relpath(ensure_fonts(ws), jd).replace("\\", "/")
-    lk = fx_video.look_chain(edit.get("look", brand.get("look", "punchy")), jd)
+    lk = fx_video.look_chain(edit.get("look", brand.get("look", "clean-neutral")), jd)
     lf = (lk + ",") if lk else ""
     out_name = slug((edit.get("output") or {}).get("name") or job["name"])
     os.makedirs(ws_paths(ws)["output"], exist_ok=True)
     out = os.path.join(ws_paths(ws)["output"], f"{out_name}-cover.jpg")
-    rf = fx_video.reframe_filter(pr, W, H, edit.get("reframe"))
+    rf = fx_video.reframe_filter(pr, W, H, edit.get("reframe"), at=t_src)
     vf = f"[0:v]{rf}[r];[r]{lf}ass=cover.ass:fontsdir={fontsdir}[o]"
     run_ff(["-ss", f"{t_src:.3f}", "-i", job["source"], "-frames:v", "1", "-filter_complex", vf, "-map", "[o]",
             "-q:v", "2", out], cwd=jd, desc="cover")

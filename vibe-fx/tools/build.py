@@ -32,7 +32,8 @@ WEB = os.path.join(SCRIPTS, "vibe_fx", "web")
 REF = os.path.join(PLUG, "skills", "edit", "reference")
 DIST = os.path.join(ROOT, "dist")
 STATUS = os.path.join(ROOT, "tools", "qa", "status.json")
-PACK_ORDER = ["noir", "studio", "creative-studio", "lounge", "pink", "purple", "red"]
+FXMETA = os.path.join(ROOT, "tools", "qa", "fxmeta.json")   # meanings / fit / role per effect (tools/fxmeta.py)
+PACK_ORDER = ["noir", "studio", "creative-studio", "lounge", "pink", "purple", "red", "core"]
 CATS = [("person", "Person · AI cut-out"), ("camera", "Camera & video"), ("text", "Text & titles"), ("ui", "UI mockups"),
         ("data", "Data & infographics"), ("decor", "Decor & graphics"), ("frame", "Frames & transitions")]
 CATALOG_URL = "https://claude.ai/artifact/LQHfWVGg1RyTqTddK24x8h"
@@ -44,6 +45,20 @@ def load_packs():
         p = json.load(open(os.path.join(ROOT, "packs", k, "pack.json"), encoding="utf-8"))
         p["effects"] = sorted(os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, "packs", k, "effects", "*.js")))
         out[k] = p
+    return out
+
+
+def load_templates(packs):
+    """packs/<pack>/templates.json: the library's reels as recipes (10 effects each, in the order the reel plays them)."""
+    out = []
+    for k, p in packs.items():
+        f = os.path.join(ROOT, "packs", k, "templates.json")
+        if not os.path.exists(f):
+            continue
+        shipped = set(p["effects"])
+        for i, t in enumerate(json.load(open(f, encoding="utf-8"))):
+            eff = [e for e in t["effects"] if e in shipped]
+            out.append({"id": t["id"], "pack": k, "name": t.get("name") or f"{p['name']} {i + 1:02d}", "effects": eff})
     return out
 
 
@@ -89,6 +104,7 @@ def build_web(packs, include):
     if missing:
         print("  ! sounds referenced but missing:", ", ".join(missing))
     json.dump(packs, open(os.path.join(WEB, "packs.json"), "w", encoding="utf-8"), indent=1)
+    json.dump(load_templates(packs), open(os.path.join(WEB, "templates.json"), "w", encoding="utf-8"), indent=1)
     if skipped:
         print(f"  left out {len(skipped)} effect(s) by QA status:", ", ".join(f"{e} ({s})" for e, s in skipped[:12]),
               "…" if len(skipped) > 12 else "")
@@ -106,46 +122,58 @@ def read_catalog():
         m["status"] = st.get("status", "ready")
         if st.get("note"):
             m["note"] = st["note"]
+    fm = json.load(open(FXMETA, encoding="utf-8")) if os.path.exists(FXMETA) else {}
+    for k, m in meta.items():
+        x = fm.get(k) or {}
+        m["meanings"] = x.get("meanings") or ["emphasis"]
+        m["fit"] = x.get("fit", "any")
+        m["camera"] = x.get("camera", "locked" if "plate" in (m.get("needs") or []) else "any")
+        m["role"] = x.get("role", "hero" if m["cat"] in ("person", "camera", "frame") else "accent")
     return meta
 
 
 def write_refs(meta, packs):
-    """reference/vibe-fx.md (how to choose, per pack + category) and reference/fx-index.md (every effect, one line)."""
+    """reference/vibe-fx.md (templates, meanings, the placement rules) and reference/fx-index.md (every effect, one line)."""
+    sys.path.insert(0, SCRIPTS)
+    from vibe_fx import director
     n = len(meta)
-    L = ["# VIBE FX: choosing effects", "",
-         f"{n} premium effects in {len(packs)} colour packs. Event: `{{\"type\": \"fx\", \"effect\": \"<id>\", \"at\": \"<phrase>\", "
-         "\"dur\": 1.2, \"params\": {…}, \"accent\": \"match\"}}`. Options and rules: `edit-plan.md` → *VIBE FX*.", "",
-         f"Browse with previews: the VIBE FX Effects Library ({CATALOG_URL}). Find effects here with "
-         "`list fx --find <word>`, `list fx --cat <cat> --pack <pack>`, `list fx --id <id>`, or grep `fx-index.md`.", "",
-         "## 1. Match the footage first", "",
-         "Run `fx-match <job folder or video>` once per video. It prints the footage colour, the packs ranked by how close "
-         "their designed backdrop is, and the accent that `\"accent\": \"match\"` (the default) will use. "
-         "Pick most effects from the **top 2 packs**; `noir` (dark glass, ivory type) also sits well on most dark or busy footage. "
-         "Light packs (`studio`, `pink`) want light footage; dark packs (`noir`, `red`, `purple`, `lounge`) want dark or mid footage.", "",
-         "| pack | name | designed for | look | accent | effects |", "|---|---|---|---|---|---|"]
-    for k, p in packs.items():
-        L.append(f"| `{k}` | {p['name']} | {p['backdrop']['desc']} | {p['mood']} | #{p['accent']} | {len(p['effects'])} |")
-    L += ["", "## 2. Pick by what is being said", "",
-          "- a number or money → data effects (counters, gauges, charts) · an app, search, DM or AI prompt → UI effects",
-          "- a list → checklist / cascade effects · one big word → text effects (`params.word`) · a reveal → camera / frame effects",
-          "- an ending or exit → person effects that remove or transform the speaker (need a clear, full person in shot)",
-          "- 2–5 effects per 15–30 s reel, each 1–2 s on the phrase it illustrates, ≥1.5 s apart.", "",
-          "**needs**: `cut` AI person cut-out · `head` follows the head · `plate` rebuilds the empty room behind the person · "
-          "none = works on any shot (screen recordings, b-roll, no person). Effects with `cut`/`plate` want one person, "
-          "clearly visible, not cropped at the head.", "",
-          "**params**: put the speaker's own words in (titles, numbers, app text). Omitted keys keep the defaults in `fx-index.md`.", "",
-          "## 3. Counts", "", "| category | " + " | ".join(packs) + " | all |", "|---|" + "---|" * (len(packs) + 1)]
-    for c, title in CATS:
-        row = [sum(1 for m in meta.values() if m["cat"] == c and m.get("pack") == k) for k in packs]
-        L.append(f"| {title} | " + " | ".join(str(x) for x in row) + f" | {sum(row)} |")
+    tpls = load_templates(packs)
+    L = ["# VIBE FX: templates, meanings and placement", "",
+         f"{n} effects in {len(packs)} colour packs, {len(tpls)} templates. Library with previews: {CATALOG_URL}", "",
+         "## Templates", "",
+         "A template is one of the library's reels used as a recipe: its pack (colours, type, surfaces) and its 10 "
+         "effects, preferred in that order. `templates <job>` ranks them for a video (colour match first, then how many "
+         "of its effects fit the shot). The user may name one (\"the Daylight Studio 03 template\", \"sc_r03\").", "",
+         "| template | pack | effects |", "|---|---|---|"]
+    for t in tpls:
+        L.append(f"| `{t['id']}` {t['name']} | {t['pack']} | " + ", ".join(meta[e]["name"] for e in t["effects"] if e in meta) + " |")
+    L += ["", "## Meanings", "",
+          "Every effect is labelled with the ideas it shows (first = primary). Mark each beat of the script with one "
+          "meaning, then `fx-pick <job> <meaning>` finds the effect that says it.", "",
+          "| meaning | the beat sounds like | effects |", "|---|---|---|"]
+    for k, v in director.MEANINGS.items():
+        L.append(f"| `{k}` | {v} | {sum(1 for m in meta.values() if k in (m.get('meanings') or []))} |")
+    L += ["", "## Fit", "",
+          f"- `fit: full` ({sum(1 for m in meta.values() if m.get('fit') == 'full')} effects): drawn around a head-to-toe shot "
+          "(legs, lap, floor, furniture). Only offered when the shot check says the full body is in frame.",
+          f"- `camera: locked` ({sum(1 for m in meta.values() if m.get('camera') == 'locked')}): rebuilds the empty room "
+          "behind the person, needs a still camera.",
+          "- `needs: cut / head`: AI cut-out or head tracking, needs one person clearly in shot.", "",
+          "## Pacing rules (enforced by `check`)", "",
+          f"- at least {director.MIN_GAP:.0f}s of clean footage between two effects; at most one effect per "
+          f"{director.SECONDS_PER_FX:.1f}s on average (fewer is fine: only where the script needs one)",
+          f"- never the same effect twice; never two effects with the same meaning within {director.SAME_MEANING_GAP:.0f}s",
+          f"- two full-picture (hero) effects need {director.HERO_GAP:.0f}s between them; vary the kind of graphic",
+          "- every effect sits on the spoken phrase it illustrates, with the speaker's own words in its params", ""]
     beta = sorted(k for k, m in meta.items() if m.get("status") == "beta")
     if beta:
-        L += ["", f"**Beta** ({len(beta)}): rendered fine on test footage but lean on the original reel's framing; "
-                   "check them in the preview stills: " + ", ".join(f"`{b}`" for b in beta)]
+        L += [f"**Beta** ({len(beta)}): subtle on light footage; check them in the preview stills: "
+              + ", ".join(f"`{b}`" for b in beta)]
     open(os.path.join(REF, "vibe-fx.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 
     I = ["# VIBE FX index: every effect, one line", "",
-         "`id` · Name · category · pack · needs · params (defaults) · when to use. Full details: `list fx --id <id>`.", ""]
+         "`id` · Name · category · meanings · fit · needs · params (defaults) · when to use. Grep it; `list fx --id <id>` "
+         "for one effect.", ""]
     for k, p in packs.items():
         rows = sorted(((e, meta[e]) for e in p["effects"] if e in meta), key=lambda x: (x[1]["cat"], x[0]))
         I += [f"## {p['name']} (`{k}`, {len(rows)}): {p['backdrop']['desc']}", ""]
@@ -154,8 +182,12 @@ def write_refs(meta, packs):
             if len(pr) > 160:
                 pr = pr[:157] + "…"
             use = re.sub(r"\s+", " ", m.get("use") or "")[:150]
+            fit = "full-body" if m.get("fit") == "full" else "any shot"
+            if m.get("camera") == "locked":
+                fit += ", still camera"
             beta = " · beta" if m.get("status") == "beta" else ""
-            I.append(f"- `{e}` · {m['name']} · {m['cat']} · {', '.join(m.get('needs') or []) or '—'} · {pr} · {use}{beta}")
+            I.append(f"- `{e}` · {m['name']} · {m['cat']} · {'/'.join(m.get('meanings') or [])} · {fit} · "
+                     f"{', '.join(m.get('needs') or []) or '—'} · {pr} · {use}{beta}")
         I.append("")
     open(os.path.join(REF, "fx-index.md"), "w", encoding="utf-8").write("\n".join(I))
 

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: First-time setup for VIBE FX. Installs the engine (ffmpeg, speech model, AI cut-out, the effect renderer), activates the licence key, creates the "VIBE FX" workspace folder, and saves the creator's brand (colours, fonts, caption style, CTA, favourite effects). Use when the user is new, says "set up", "get started", "install", "activate", or wants to change their brand style.
+description: First-time setup for VIBE FX. Installs the engine (ffmpeg, speech model, AI cut-out, the effect renderer), activates the licence key, creates the "VIBE FX" workspace folder, and saves the creator's brand (language, caption style, colour). Use when the user is new, says "set up", "get started", "install", "activate", or wants to change their brand style.
 ---
 
 # VIBE FX — setup
@@ -38,46 +38,49 @@ Tell them what the folders are for, briefly:
 - **fonts**: their own fonts (.ttf/.otf), usable in every caption and effect
 - **sounds**: their own sound effects (.wav/.mp3)
 - **looks**: their own colour grades (.cube LUT files)
-- **styles**: where their saved caption styles, looks and custom effects live (Claude fills this)
+- **styles**: their saved caption styles and looks (Claude fills this)
 
-## 3. Build their style profile
+## 3. Their brand (short)
 
-Ask these in **one** friendly message (they can answer in any order, Hinglish is fine, "you decide" is fine):
+Ask in **one** friendly message ("you decide" is fine for every answer):
 
-1. Your name / Instagram handle?
-2. What are your videos about (niche)?
-3. What vibe? (e.g. energetic, calm & premium, funny, techy, aesthetic)
-4. Language you speak in videos, and captions in **Roman** (e.g. "Exam se pehle") or **native script** (e.g. "परीक्षा से पहले")?
-5. Brand colours (or "pick for me")?
-6. Your usual call-to-action (e.g. "Follow for more", "Comment GUIDE")?
-7. Any reels you love the style of? Drop them in **references/** (or send links/screenshots).
+1. Name / handle, and what the videos are about?
+2. Language you speak in, and captions in **Roman** ("Exam se pehle") or **native script** ("परीक्षा से पहले")?
+3. Captions: the VIBE default (clean white, key words in the video's own colour), plain white, or describe / attach a
+   caption style you like? (Attached examples → **style** skill.)
+4. A brand colour for effects and caption highlights, or let each video's colours decide (recommended)?
 
-If they added references (videos or screenshots), follow the **style** skill (`/vibe-fx:style`): study them, match captions/titles/effects/colour/sound, build anything missing, and save it as their own style. Otherwise pick from the library (`python3 "<ENGINE>" list`: 47 caption styles, 36 looks, 50 sounds, 70+ fonts, 90+ effects, preset combos).
-
-Then write `<workspace>/brand/brand.json`:
+Write `<workspace>/brand/brand.json` (only what they answered; everything else keeps the defaults):
 
 ```json
 {
   "name": "Priya", "handle": "priya.studies", "niche": "study tips for college students",
-  "vibe": "energetic, friendly", "language": "hi", "caption_script": "roman",
-  "colors": {"accent": "#FFD400", "accent2": "#8B5CF6", "text": "#FFFFFF", "dark": "#111111", "card": "#FFFFFF"},
-  "fonts": {"title": "poppins-black", "body": "inter-extrabold", "serif": "instrument-serif-italic"},
-  "caption_style": "bold-pop", "look": "punchy",
-  "cta": "Follow for daily study hacks", "logo": "logo.png",
-  "notes": ["Likes fast cuts", "Always zoom on the punchline"]
+  "language": "hi", "caption_script": "roman",
+  "colors": {"accent": "match"},
+  "caption_style": "vibe", "look": "clean-neutral",
+  "notes": []
 }
 ```
 
-- `language`: `en`, `hi`, `ta`, `te`, `bn`, `mr`, `gu`, `kn`, `ml`, `pa` … or `auto`.
-- Fonts are keys from `list fonts`. Their own .ttf/.otf files in `fonts/` (or `brand/`) are registered automatically; `python3 "<ENGINE>" fonts` shows the key to use.
-- Accent colour drives caption highlights, title accents, cards, CTA. Choose high-contrast colours that read on video (yellow, lime, cyan, hot pink, orange, purple).
-- `notes`: add preferences they mention over time ("hates emojis", "keep it under 30s").
-- `fx_favourites` (optional): VIBE FX ids they love (`["film-leader", "cs_kintsugi"]`); the edit skill reaches for these first.
-- VIBE FX colours follow each video automatically (`"accent": "match"`). If they'd rather every effect uses their brand
-  accent, add `"fx": {"accent": "brand"}` to brand.json and the edit skill copies it into each plan.
+- `colors.accent`: `"match"` (default) = effects and caption key words take the colour matched to each video. A hex
+  (`"#C9A46A"`) = their brand colour everywhere.
+- `caption_style`: `vibe` (default), `white` (plain white), `vibe-serif`, `clean`, `minimal`, `elegant`, `aesthetic`,
+  `magazine`… or a style saved with the **style** skill.
+- `fx_favourites` (optional): effect ids they love; `templates` (optional): template ids they like.
+- `notes`: preferences they mention over time ("keep it under 30 s", "no zooms").
+- If they also own **TYPO FX**, note `"typography": "typo-fx"` so the edit hands captions to it.
 
-Show a 4-line summary of their style ("Captions: bold yellow pop · Look: punchy · Fonts: Poppins Black · CTA: …") and say they can change anything anytime.
+Show a 3-line summary and say they can change anything anytime, in plain words.
 
-## 4. First reel
+## 4. How to film for VIBE FX (tell them once)
 
-Finish with: "You're all set! 🎬 Drop a raw video in **inbox** and tell me something like: *add Kintsugi on the intro, Film Leader as a transition and Laugh Waveform at 0:12*, or just *pick premium effects for my coffee review*. Browse every effect in the VIBE FX Effects Library." If they already have a video, offer to start right away (follow the **edit** skill).
+The effects were designed on **vertical, still-camera, head-to-toe** shots. Every one of the 722 works on video like
+that; waist-up or handheld video still gets the effects that fit it (the edit checks each video automatically).
+Good light, one person clearly in frame, a little space above the head.
+
+## 5. First reel
+
+Finish with: "You're all set! 🎬 Attach a raw video (or drop it in **inbox**) and say *edit this*, or name a template
+you liked in the VIBE FX Effects Library (*use Daylight Studio 03*). I'll clean the edit, add captions and put the
+template's effects on the moments in your script that need them." If they already have a video, start right away
+(follow the **edit** skill).
