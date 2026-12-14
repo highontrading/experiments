@@ -31,6 +31,8 @@ MEANINGS = {
     "identity": "introducing a person, brand or product",
 }
 
+ANCHOR_MIN = 0.45   # smallest scale the person anchoring may use (see bridge.anchor)
+
 # pacing (seconds): what keeps an edit premium instead of busy
 MIN_GAP = 2.0          # clean footage between two effect windows
 SAME_MEANING_GAP = 8.0  # the same idea shown twice needs this much air (or it reads as a repeat)
@@ -223,8 +225,8 @@ def describe(s):
     if not s["person"]:
         return "no person in shot: effects that cut out or follow a person are left out"
     f = {"full": "full body in frame (every effect fits)",
-         "half": "half body / waist up: effects drawn around a full-body shot are left out",
-         "close": "close-up: effects drawn around a full-body shot are left out"}[s["framing"]]
+         "half": "half body / waist up: effects re-anchor to the person; a few drawn for wide shots are left out",
+         "close": "close-up: effects drawn for wide shots are left out"}[s["framing"]]
     c = "" if s["camera"] == "locked" else "; the camera moves, so effects that rebuild the empty room are left out"
     return f + c
 
@@ -237,7 +239,12 @@ def fits(m, s):
     if not s.get("person") and needs & {"cut", "head", "plate"}:
         return False, "needs a person in shot"
     if m.get("fit") == "full" and s.get("framing") not in ("full", None):
-        return False, f"drawn around a full-body shot (this one is {s.get('framing')})"
+        # effects drawn around the library's model are re-anchored onto the creator (bridge.anchor) as long as the
+        # creator is not more than ~2.2x closer than the model was
+        ref = bridge.pack_face(m.get("pack"))
+        fh = s.get("face_h")
+        if not (ref and fh and ref[2] / (fh * 1920.0) >= ANCHOR_MIN):
+            return False, f"drawn around a wider shot than this one ({s.get('framing')}): the person is too close"
     if m.get("camera") == "locked" and s.get("camera") == "moving":
         return False, "needs a still camera (it rebuilds the empty room)"
     return True, ""

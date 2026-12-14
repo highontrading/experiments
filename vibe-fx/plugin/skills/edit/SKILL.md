@@ -128,6 +128,11 @@ captions smaller ✓"). Typical notes:
 - "swap the one at 0:06" → `fx-pick` the same meaning, different effect. "use the pink template" → change
   `template`, re-pick the beats from it.
 - "no captions" / "bigger captions" / "keep my pauses" → captions / cuts settings.
+- Effects are **recoloured to the video** by default (`"fx": {"theme": "video"}`): the pack's surfaces take the
+  footage's backdrop tone and its accent takes the matched accent, so any pack looks native on any set. "Use the
+  original pack colours" → `"theme": "pack"` (on the event or in `fx`).
+- Effects drawn around a person **follow the creator**: the engine finds their face and fits the design to their
+  size and position (log line 🧭). It needs a visible face; very tight close-ups still skip full-body effects.
 - "warmer colours" → `look`; "use my brand colour" → `"fx": {"accent": "brand"}` and brand.json `colors.accent`.
 
 ## Batch

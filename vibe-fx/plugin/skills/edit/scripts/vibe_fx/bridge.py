@@ -205,6 +205,7 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
     """/job/... -> this render's work folder, everything else -> the effect files.
     `?accent=RRGGBB&pack=<id>` on .js/.css swaps that pack's accent for another colour (brand or footage match)."""
     web = job = None
+    themes = {}       # key -> palette.theme_spec, for ?theme=<key> (the video's own colours)
     MIME = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".png": "image/png",
             ".webp": "image/webp", ".ttf": "font/ttf", ".otf": "font/otf", ".woff2": "font/woff2", ".json": "application/json",
             ".svg": "image/svg+xml"}
@@ -228,7 +229,11 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
             data = f.read()
         qs = urllib.parse.parse_qs(u.query)
         acc = qs.get("accent", [""])[0]
-        if acc and ext in (".js", ".css") and re.fullmatch(r"[0-9A-Fa-f]{6}", acc):
+        th = qs.get("theme", [""])[0]
+        if th and ext in (".js", ".css") and th in self.themes:
+            from . import palette
+            data = palette.retheme(data.decode("utf-8"), self.themes[th]).encode("utf-8")
+        elif acc and ext in (".js", ".css") and re.fullmatch(r"[0-9A-Fa-f]{6}", acc):
             data = recolor(data.decode("utf-8"), acc, pack_accent(qs.get("pack", ["noir"])[0])).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", self.MIME.get(ext, "application/octet-stream"))
@@ -248,8 +253,8 @@ def recolor(src, acc, old=EMBER):
     return src
 
 
-def _serve(web, job):
-    h = type("H", (_Handler,), {"web": web, "job": job})
+def _serve(web, job, themes=None):
+    h = type("H", (_Handler,), {"web": web, "job": job, "themes": themes if themes is not None else {}})
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv
@@ -289,12 +294,18 @@ def _font_css(web):
     return "".join(css)
 
 
-def _page(job, k, eid, item, total_frames, track, accent, fontcss):
+def _page(job, k, eid, item, total_frames, track, accent, fontcss, world=None, theme=None):
     pack = pack_of(eid)
-    cfg = {"mode": "edit", "fps": 30, "T": total_frames / 30.0, "src": "/job/src", "mask": "/job/mask", "cut": "/job/cut",
-           "plate": f"/job/plate_{k}.jpg", "srcFps": 30, "srcN": total_frames, "track": {"fps": 30, "frames": track},
-           "categories": {}, "reel": {"id": "edit", "vol": "", "items": [item]}}
-    q = f"?accent={accent}&pack={pack}" if accent and accent.upper() != pack_accent(pack).upper() else ""
+    sub = f"_{k}" if world else ""
+    cfg = {"mode": "edit", "fps": 30, "T": total_frames / 30.0, "src": f"/job/src{sub}", "mask": f"/job/mask{sub}",
+           "cut": f"/job/cut{sub}", "plate": f"/job/plate_{k}.jpg", "srcFps": 30, "srcN": total_frames,
+           "track": {"fps": 30, "frames": track}, "categories": {}, "reel": {"id": "edit", "vol": "", "items": [item]}}
+    if world:
+        cfg["world"] = {"s": world["s"], "tx": world["tx"], "ty": world["ty"], "ov": world.get("ov")}
+    if theme:
+        q = f"?theme={theme}&pack={pack}"
+    else:
+        q = f"?accent={accent}&pack={pack}" if accent and accent.upper() != pack_accent(pack).upper() else ""
     html = PAGE.format(q=q, cfg=json.dumps(cfg), eid=eid, fontcss=fontcss, pack=pack)
     name = f"page_{k}.html"
     with open(os.path.join(job, name), "w", encoding="utf-8") as f:
@@ -455,14 +466,14 @@ def _footage(base_path, look, wd, job, need_src, need_cut, need_head, RW, RH, pr
     return track
 
 
-def _plate(job, frames, out):
+def _plate(job, frames, out, sub=""):
     """Soft empty-set plate: per-pixel median of the frames where the person is not, holes inpainted."""
     import cv2
     import numpy as np
     ims, ms = [], []
     for f in frames:
-        s = cv2.imread(os.path.join(job, "src", f"{f + 1:05d}.jpg"))
-        m = cv2.imread(os.path.join(job, "mask", f"{f + 1:05d}.png"), 0)
+        s = cv2.imread(os.path.join(job, "src" + sub, f"{f + 1:05d}.jpg"))
+        m = cv2.imread(os.path.join(job, "mask" + sub, f"{f + 1:05d}.png"), 0)
         if s is None or m is None:
             continue
         ims.append(s)
@@ -493,6 +504,86 @@ def _plate(job, frames, out):
     return True
 
 
+# --------------------------------------------------------------------------- person anchoring
+
+def pack_face(pack):
+    """The face box (cx, cy, h in 1080x1920 px) of the model in the pack's base clip, or None."""
+    return ((packs().get(pack) or {}).get("person") or {}).get("face")
+
+
+def _user_face(job, frames, RW):
+    """Median face box of the creator over a few of these (raw, already extracted) frames, in 1080x1920 px."""
+    import cv2
+    import numpy as np
+    from . import director
+    pick = sorted(frames)
+    pick = [pick[i] for i in sorted({0, len(pick) // 2, len(pick) - 1})] if pick else []
+    ims = [cv2.imread(os.path.join(job, "src", f"{f + 1:05d}.jpg")) for f in pick]
+    ims = [im for im in ims if im is not None]
+    boxes = [b for b in director.face_boxes(ims) if b]
+    if not boxes:
+        return None
+    x, y, w, h = np.median(np.array(boxes, float), 0) * (1080.0 / RW)
+    return x + w / 2, y + h / 2, h
+
+
+def anchor(ref, user):
+    """Similarity (s, tx, ty) taking the creator's frame into the effect's design space (their face onto the model's).
+    Only shrinks (the creator is closer than the model, the usual case) and keeps the whole frame covered once mapped
+    back, so the footage never shows an edge. None when no anchoring is needed or possible."""
+    if not ref or not user:
+        return None
+    s = ref[2] / user[2]
+    if s >= 0.97:          # already at (or wider than) the model's framing: draw as designed
+        return None
+    s = max(s, 0.4)
+    tx = min(max(ref[0] - s * user[0], 0.0), 1080 * (1 - s))
+    ty = min(max(ref[1] - s * user[1], 0.0), 1920 * (1 - s))
+    # side cards (OV layer): map the model's face onto the creator's face with a gentler scale, so cards keep a
+    # readable size and stay beside the face instead of growing with the world
+    # ... and never past the edges: the design's safe area (x 60-960, y 140-1580) must stay on screen
+    k = min(1.0 / s, 1.1)
+    ux, uy = user[0], user[1]
+    bx = min(max(ux - k * (s * ux + tx), 30 - 60 * k), 1050 - 960 * k)
+    by = min(max(uy - k * (s * uy + ty), 100 - 140 * k), 1820 - 1580 * k)
+    ov = [round(k, 5), round(bx, 2), round(by, 2)]
+    return {"s": round(s, 4), "tx": round(tx, 2), "ty": round(ty, 2), "R": min(2.0, 1.0 / s), "ov": ov}
+
+
+def _warp_set(job, k, w, frames, track, RW, RH):
+    """Copy this effect's footage into its design space (src_k, mask_k, cut_k at R x size) and map the track."""
+    import cv2
+    import numpy as np
+    R, s = w["R"], w["s"]
+    u = RW / 1080.0
+    M = np.float32([[s * R, 0, w["tx"] * u * R], [0, s * R, w["ty"] * u * R]])
+    size = (int(round(RW * R)), int(round(RH * R)))
+    for d in ("src", "mask", "cut"):
+        os.makedirs(os.path.join(job, f"{d}_{k}"), exist_ok=True)
+    for f in frames:
+        name = f"{f + 1:05d}"
+        for d, ext, flag, border in (("src", ".jpg", cv2.IMREAD_COLOR, cv2.BORDER_REPLICATE),
+                                     ("mask", ".png", cv2.IMREAD_GRAYSCALE, cv2.BORDER_CONSTANT),
+                                     ("cut", ".webp", cv2.IMREAD_UNCHANGED, cv2.BORDER_CONSTANT)):
+            p = os.path.join(job, d, name + ext)
+            if not os.path.exists(p):
+                continue
+            im = cv2.imread(p, flag)
+            if im is None:
+                continue
+            out = cv2.warpAffine(im, M, size, flags=cv2.INTER_CUBIC if d == "src" else cv2.INTER_LINEAR,
+                                 borderMode=border, borderValue=0)
+            prm = [cv2.IMWRITE_JPEG_QUALITY, 94] if ext == ".jpg" else [cv2.IMWRITE_WEBP_QUALITY, 92] if ext == ".webp" else []
+            cv2.imwrite(os.path.join(job, f"{d}_{k}", name + ext), out, prm)
+    tw = {}
+    for f, row in track.items():
+        hx, top, hw, chin = row["head"]
+        x0, y0, x1, y1 = row["body"]
+        tw[f] = {"head": [round(s * hx + w["tx"], 1), round(s * top + w["ty"], 1), round(s * hw, 1), round(s * chin + w["ty"], 1)],
+                 "body": [round(s * x0 + w["tx"]), round(s * y0 + w["ty"]), round(s * x1 + w["tx"]), round(s * y1 + w["ty"])]}
+    return tw
+
+
 # --------------------------------------------------------------------------- browser passes
 
 async def _probe_and_meta(ctx_b, url, times):
@@ -508,7 +599,8 @@ async def _probe_and_meta(ctx_b, url, times):
     return meta, used
 
 
-async def _draw(browser, url, frames, out_dir, scale, errs, progress):
+async def _draw(browser, url, frames, out_dir, scale, errs, progress, size=None):
+    """size: (w, h) to bring the screenshots back to when the page renders supersampled (person anchoring)."""
     os.makedirs(out_dir, exist_ok=True)
     queue = list(frames)
 
@@ -522,7 +614,15 @@ async def _draw(browser, url, frames, out_dir, scale, errs, progress):
         while queue:
             n = queue.pop(0)
             await pg.evaluate("t => window.renderAt(t)", n / 30.0)
-            await pg.screenshot(path=os.path.join(out_dir, f"{n + 1:05d}.jpg"), type="jpeg", quality=92)
+            fp = os.path.join(out_dir, f"{n + 1:05d}.jpg")
+            if size:
+                import cv2
+                import numpy as np
+                png = await pg.screenshot(type="png")
+                im = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
+                cv2.imwrite(fp, cv2.resize(im, size, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 92])
+            else:
+                await pg.screenshot(path=fp, type="jpeg", quality=92)
             progress()
         await ctx_b.close()
 
@@ -538,8 +638,24 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
     web = web_root()
     job = os.path.join(wd, "fx")
     os.makedirs(job, exist_ok=True)
-    srv = _serve(web, job)
+    themes = {}
+    srv = _serve(web, job, themes)
     host = f"http://127.0.0.1:{srv.server_address[1]}"
+
+    def theme_key(spec):
+        """Theme transfer for this effect (the video's colours), registered with the server; None = as designed."""
+        if spec.get("theme", "video") != "video":
+            return None
+        pk = pack_of(spec["effect"])
+        key = f"{pk}-{(spec.get('accent') or pack_accent(pk)).upper()}"
+        if key not in themes:
+            try:
+                from . import palette
+                themes[key] = palette.theme_spec(base_path, pk, packs(), spec.get("accent") or None)
+            except Exception as ex:
+                log(f"(theme skipped: {type(ex).__name__})")
+                return None
+        return key
     fontcss = _font_css(web)
     clips = []
     try:
@@ -552,10 +668,14 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
                 item = {"id": s["effect"], "name": s["effect"], "cat": "", "t0": s["a"], "t1": s["b"]}
                 if s.get("params"):
                     item["params"] = s["params"]
-                url = host + _page(job, k, s["effect"], item, total_frames, {}, s.get("accent"), fontcss)
+                url = host + _page(job, k, s["effect"], item, total_frames, {}, s.get("accent"), fontcss,
+                                   theme=theme_key(s))
                 # first pass with an approximate window just to read the effect's lead-in / tail
                 meta, _ = await _probe_and_meta(probe_ctx, url, [])
                 m = meta.get(s["effect"])
+                if m:   # labels from the catalog (fit, role, meanings) next to the page's own metadata
+                    m = dict(m, **{x: v for x, v in (catalog().get(s["effect"]) or {}).items()
+                                   if x in ("fit", "camera", "role", "meanings")})
                 if not m:
                     log(f"⚠️  VIBE FX: unknown effect '{s['effect']}' — skipped.")
                     continue
@@ -589,12 +709,25 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
             # 3 + 4. plates, then draw each effect
             scale = 0.5 if preview else RW / 1080.0
             face_hits = []
+            anchor_on = os.environ.get("VIBE_FX_ANCHOR", "1") != "0"
             for p in plans:
                 k, s = p["k"], p["spec"]
-                if p["plate"] and not _plate(job, p["plate"], os.path.join(job, f"plate_{k}.jpg")):
-                    shutil.copyfile(os.path.join(job, "src", f"{p['n0'] + 1:05d}.jpg"), os.path.join(job, f"plate_{k}.jpg"))
-                tr = {str(f): track[f] for f in sorted(p["src"] | p["cut"] | p["head"]) if f in track}
-                url = host + _page(job, k, s["effect"], p["item"], total_frames, tr, s.get("accent"), fontcss)
+                used = p["src"] | p["cut"] | p["head"]
+                tr0 = {f: track[f] for f in sorted(used) if f in track}
+                # person anchoring: effects drawn around the library's model get the creator moved into their space
+                w = None
+                if anchor_on and (p["meta"].get("fit") == "full" or set(p["meta"].get("needs") or []) & {"cut", "head", "plate"}):
+                    w = anchor(pack_face(pack_of(s["effect"])), _user_face(job, p["src"] | p["cut"] or set(range(p["n0"], p["n1"] + 1)), RW))
+                sub = ""
+                if w:
+                    tr0 = _warp_set(job, k, w, sorted(used | set(p["plate"])), tr0, RW, RH)
+                    sub = f"_{k}"
+                    log(f"🧭 VIBE FX {s['effect']}: anchored to the creator (scale {w['s']:.2f})")
+                if p["plate"] and not _plate(job, p["plate"], os.path.join(job, f"plate_{k}.jpg"), sub):
+                    shutil.copyfile(os.path.join(job, "src" + sub, f"{p['n0'] + 1:05d}.jpg"), os.path.join(job, f"plate_{k}.jpg"))
+                tr = {str(f): v for f, v in tr0.items()}
+                url = host + _page(job, k, s["effect"], p["item"], total_frames, tr, s.get("accent"), fontcss, w,
+                                   theme=theme_key(s))
                 out = os.path.join(job, f"frames_{k}")
                 frames = list(range(p["n0"], p["n1"] + 1))
                 errs, done, t1 = [], [0], time.time()
@@ -602,7 +735,10 @@ async def _run(specs, base_path, look, wd, RW, RH, total_frames, preview, log):
                 def prog():
                     done[0] += 1
 
-                await _draw(browser, url, frames, out, scale, errs, prog)
+                if w:
+                    await _draw(browser, url, frames, out, scale * w["R"], errs, prog, size=(RW, RH))
+                else:
+                    await _draw(browser, url, frames, out, scale, errs, prog)
                 # quality gate: a graphic (not a person transformation) must never sit on the face
                 cat_ = p["meta"].get("cat")
                 if cat_ not in ("camera", "frame") and frames:

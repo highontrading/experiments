@@ -511,7 +511,8 @@ def render_fx(plan, edit, wd, base_path, preview):
         acc = acc.lstrip("#")
         specs.append({"effect": str(e.get("effect") or e.get("name") or ""), "a": a, "b": b,
                       "params": e.get("params") or {}, "accent": acc if len(acc) == 6 else "",
-                      "sfx_gain": num(e.get("sfx_volume"), num(fxo.get("sfx_volume"), 1.0)), "sfx": e.get("sfx", True)})
+                      "sfx_gain": num(e.get("sfx_volume"), num(fxo.get("sfx_volume"), 1.0)), "sfx": e.get("sfx", True),
+                      "theme": str(e.get("theme") or fxo.get("theme") or "video")})
     try:
         clips = vibe_fx.prepare(specs, base_path, fx_video.look_chain(look, wd), wd, plan["RW"], plan["RH"],
                                 int(round(tm.duration * FPS)), preview, log=info)

@@ -240,9 +240,18 @@ window.renderAt = async (t) => {
   }
   // camera
   const c = R.cam, tr = trackAt(R.ft) || tr0, ox = c.ox ?? tr.head[0], oy = c.oy ?? (tr.head[1] + tr.head[3]) / 2;
-  WORLD.style.transform = (c.s !== 1 || c.x || c.y || c.r)
+  const camT = (c.s !== 1 || c.x || c.y || c.r)
     ? `translate(${(c.x + ox).toFixed(2)}px, ${(c.y + oy).toFixed(2)}px) rotate(${c.r.toFixed(3)}deg) scale(${c.s.toFixed(5)}) translate(${(-ox).toFixed(2)}px, ${(-oy).toFixed(2)}px)`
-    : "none";
+    : "";
+  // edit mode, person anchoring: the footage was served in the effect's own "design space" (the creator scaled and
+  // moved so their face sits where the library's model sat); the world is mapped back here, so the footage shows
+  // exactly as shot while everything the effect drew around the model lands on the creator.
+  const wd = CFG.world, wT = wd ? `matrix(${(1 / wd.s).toFixed(6)},0,0,${(1 / wd.s).toFixed(6)},${(-wd.tx / wd.s).toFixed(3)},${(-wd.ty / wd.s).toFixed(3)})` : "";
+  WORLD.style.transform = [wT, camT].filter(Boolean).join(" ") || "none";
+  if (wd && wd.ov) {   // cards that sit beside the person follow them too, at a gentler scale so they keep their size
+    const o = wd.ov; OVL.style.transformOrigin = "0 0";
+    OVL.style.transform = `matrix(${o[0].toFixed(6)},0,0,${o[0].toFixed(6)},${o[1].toFixed(3)},${o[2].toFixed(3)})`;
+  }
   WORLD.style.filter = c.blur > 0.05 ? `blur(${c.blur.toFixed(2)}px)` : "none";
   hudUpdate(t, EDIT ? false : R.hud);
   ids("grade").style.opacity = EDIT ? 0 : R.grade.vignette;

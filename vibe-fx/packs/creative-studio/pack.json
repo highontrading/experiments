@@ -15,5 +15,13 @@
   ],
   "desc": "warm mid-tone studio, wood, plants, window light"
  },
- "best_for": "Makers, coffee, art, craft, analogue film"
+ "best_for": "Makers, coffee, art, craft, analogue film",
+ "person": {
+  "face": [
+   426,
+   796,
+   145
+  ],
+  "note": "face box centre x, y and height (px in 1080x1920) of the model in this pack's base clip; effects are anchored to it"
+ }
 }
