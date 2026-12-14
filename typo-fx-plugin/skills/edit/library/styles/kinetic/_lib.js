@@ -174,5 +174,57 @@
     fn(); c.restore();
   };
 
+
+  // ------------------------------------------------- glass / inverse (crisp, no blur) ----
+  // Screen-space items: { s, font, x, y (baseline), asc, a, sc, rot, pv (scale pivot above baseline) }.
+  // From a lockup: K.items(L, top, S) -> one item per word, x/y on screen.
+  K.items = (L, top, S, cx0 = null) => L.rows.flatMap(r => r.items.map(it => ({
+    s: it.s, font: it.font, size: it.size, x: (cx0 == null ? S.W / 2 : cx0) + it.cx, y: top + r.y, asc: it.asc, desc: it.desc,
+    width: it.width, w: it.w, hero: it.hero, tuck: it.tuck, row: r, a: 1, sc: 1, pv: it.asc * 0.5,
+  })));
+  // split an item into letter items (same font), each with its own j
+  K.split = (c, it) => K.letters(c, it.s, it.font).map(l => Object.assign({}, it, { s: l.ch, x: it.x + l.cx, j: l.j, n: it.s.length, width: l.w }));
+  // draw items with one fill (a colour, or fn(ctx, it) -> style); mode "stroke" strokes instead
+  K.drawItems = (ctx, items, fill, mode = "fill", lw = 3) => items.forEach(it => {
+    if (!(it.a > 0.003)) return;
+    ctx.save(); ctx.globalAlpha *= Math.min(1, it.a); ctx.font = it.font; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    const pv = it.pv || 0; ctx.translate(it.x, it.y - pv); if (it.rot) ctx.rotate(it.rot); if (it.sc && it.sc !== 1) ctx.scale(it.sc, it.sc);
+    const f = typeof fill === "function" ? fill(ctx, it) : fill;
+    if (mode === "stroke") { ctx.strokeStyle = f; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.strokeText(it.s, 0, pv); }
+    else { ctx.fillStyle = f; ctx.fillText(it.s, 0, pv); }
+    ctx.restore();
+  });
+  // Tinted glass letters: the footage behind them is magnified and shifted (refraction), tinted, then lit with a
+  // top highlight and a crisp rim. Everything stays pin-sharp.
+  K.glass = (c, S, items, o = {}) => {
+    o = Object.assign({ tint: "#ff2d48", tintA: 1, mag: 1.08, dx: 0, dy: -10, rim: 0.55, hi: 0.32, shadow: 0.3, lift: 0.28 }, o);
+    const vis = items.filter(it => it.a > 0.003); if (!vis.length) return;
+    let cx = 0, cy = 0; vis.forEach(it => { cx += it.x; cy += it.y - it.asc * 0.5; }); cx /= vis.length; cy /= vis.length;
+    if (o.shadow > 0) {
+      c.save(); c.shadowColor = `rgba(0,0,0,${o.shadow})`; c.shadowBlur = 26; c.shadowOffsetX = 10000; c.shadowOffsetY = 12;
+      c.translate(-10000, 0); K.drawItems(c, vis, "#000"); c.restore();
+    }
+    const G = U.layer("kn-glass", S.W, S.H), g = G.c;
+    g.setTransform(o.mag, 0, 0, o.mag, cx - cx * o.mag + o.dx, cy - cy * o.mag + o.dy);
+    g.drawImage(S.footage, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = o.tintA; g.globalCompositeOperation = "multiply"; g.fillStyle = o.tint; g.fillRect(0, 0, S.W, S.H);
+    g.globalAlpha = o.lift; g.globalCompositeOperation = "screen"; g.fillRect(0, 0, S.W, S.H);
+    const M = U.layer("kn-glass-mask", S.W, S.H); K.drawItems(M.c, vis, "#000");   // one mask for all letters
+    g.globalAlpha = 1; g.globalCompositeOperation = "destination-in"; g.drawImage(M.cv, 0, 0);
+    g.globalCompositeOperation = "source-over";
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(G.cv, 0, 0); c.restore();
+    c.save(); c.globalCompositeOperation = "screen";
+    K.drawItems(c, vis, (ctx, it) => { const pv = it.pv || 0, gr = ctx.createLinearGradient(0, pv - it.asc, 0, pv);
+      gr.addColorStop(0, `rgba(255,255,255,${o.hi})`); gr.addColorStop(0.45, "rgba(255,255,255,0)"); gr.addColorStop(1, `rgba(255,255,255,${o.hi * 0.35})`); return gr; });
+    c.restore();
+    if (o.edge) { c.save(); K.drawItems(c, vis, `rgba(0,0,0,${o.edge})`, "stroke", 6); c.restore(); }
+    if (o.rim > 0) { c.save(); K.drawItems(c, vis, `rgba(255,255,255,${o.rim})`, "stroke", 2.4); c.restore(); }
+  };
+  // Inverse letters: whatever is under them flips to its negative; where letters overlap they flip back.
+  K.invert = (c, items, col = "#ffffff") => { c.save(); c.globalCompositeOperation = "difference"; K.drawItems(c, items, col); c.restore(); };
+  // crisp entrance helpers
+  K.ease = { out: t => U.outExpo(t), back: t => U.outBack(U.clamp(t), 1.25) };
+
   window.KN = K;
 })();

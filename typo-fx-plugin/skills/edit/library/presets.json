@@ -327,6 +327,23 @@
    "every": 1
   },
   {
+   "id": "glass-inverse",
+   "name": "Glass & Inverse",
+   "for": "premium immersive captions: see-through glass, inverse overlaps, text weaving in front of and behind you",
+   "energy": "medium",
+   "tier": "pro",
+   "hook": "kn-glass-tint",
+   "body": "kn-inverse-ink",
+   "accents": [
+    "kn-shape-block",
+    "kn-see-through",
+    "kn-glass-clear",
+    "kn-front-back"
+   ],
+   "cta": "kn-glass-tint",
+   "every": 1
+  },
+  {
    "id": "starter-free",
    "name": "Starter (free)",
    "for": "anyone trying Typo FX; uses only free styles",
@@ -355,7 +372,7 @@
    "body": "kn-focus-word",
    "accents": [
     "kn-soft-rise",
-    "kn-whip-stack"
+    "kn-glass-tint"
    ],
    "cta": "kn-soft-rise",
    "every": 2

@@ -1,8 +1,8 @@
 {
  "name": "Typo FX",
  "version": 1,
- "count": 412,
- "free_count": 33,
+ "count": 418,
+ "free_count": 34,
  "preview_base": "https://github.com/highontrading/experiments/raw/claude/bold-newton-d3hxcm/vibe-fx-captions/out/reels/",
  "fields": {
   "collection": "captions = subtitle-style typography that runs with the speech; poster = big typography that builds a full poster frame",
@@ -3393,6 +3393,150 @@
    "tier": "free"
   },
   {
+   "id": "kn-front-back",
+   "name": "Front & Back",
+   "collection": "captions",
+   "family": "person",
+   "scene": "kinetic",
+   "desc": "The key word is threaded through the speaker: every other letter sits behind them in tinted glass and the rest in front in solid colour, so the word weaves around the body. Letters drop in one by one with a soft bounce, small words in white above. Crisp, no blur.",
+   "use": "Hooks and punchlines where the speaker should feel physically inside the caption.",
+   "mood": [
+    "immersive",
+    "kinetic",
+    "bold"
+   ],
+   "energy": "high",
+   "niche": [
+    "marketing",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "hook",
+    "key-point"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": true,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-front-back.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-glass-clear",
+   "name": "Clear Glass",
+   "collection": "captions",
+   "family": "material",
+   "scene": "kinetic",
+   "desc": "The key word as a slab of clear glass at chest height: the footage behind it is magnified and bent like through a lens, with a cool lit top, bright rim and soft drop shadow. The letters spring in one after another and the small words rise in solid white. Pin-sharp, no blur.",
+   "use": "Premium, calm and tech reels; product names, key terms and anything that should feel glossy.",
+   "mood": [
+    "translucent",
+    "glossy",
+    "premium",
+    "kinetic"
+   ],
+   "energy": "low",
+   "niche": [
+    "business",
+    "tech",
+    "marketing",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "key-point",
+    "hook"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-glass-clear.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-glass-tint",
+   "name": "Tinted Glass",
+   "collection": "captions",
+   "family": "person",
+   "scene": "kinetic",
+   "desc": "The key word in giant caps made of tinted glass: you see the room through the letters, refracted and coloured, with a lit top edge and a crisp rim. It sits behind the speaker's head when there is room above it (in front, still see-through, on close-ups) while the small words land solid white in front. Letters pop in one by one; no blur.",
+   "use": "Hooks and big claims on any talking-head footage; the premium translucent caption look.",
+   "mood": [
+    "translucent",
+    "premium",
+    "kinetic",
+    "bold"
+   ],
+   "energy": "medium",
+   "niche": [
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "hook",
+    "key-point"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": true,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-glass-tint.js",
+   "tier": "free"
+  },
+  {
+   "id": "kn-inverse-ink",
+   "name": "Inverse Ink",
+   "collection": "captions",
+   "family": "inverse",
+   "scene": "kinetic",
+   "desc": "A tight, overlapping lockup of a colour key word and white words; wherever the words overlap, the letters flip to their exact negative colour, so the stack looks cut and layered like print. Words rise in crisp and swap with a clean lift, no blur.",
+   "use": "Bold, graphic captions for creators who want something nobody else has; hooks and key lines.",
+   "mood": [
+    "inverse",
+    "graphic",
+    "bold",
+    "kinetic"
+   ],
+   "energy": "medium",
+   "niche": [
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "key-point",
+    "hook",
+    "body"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": false,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-inverse-ink.js",
+   "tier": "pro"
+  },
+  {
    "id": "kn-letter-cascade",
    "name": "Letter Cascade",
    "collection": "captions",
@@ -3503,6 +3647,41 @@
    "tier": "pro"
   },
   {
+   "id": "kn-see-through",
+   "name": "See-Through Stack",
+   "collection": "captions",
+   "family": "layout",
+   "scene": "kinetic",
+   "desc": "Translucent words stacked tightly so they overlap: the colour key word and the white words are see-through, so the overlaps and the room show through every letter. Words glide in from alternating sides and settle without blur; the key word tucks behind the speaker.",
+   "use": "Dense, layered captions with depth; lifestyle, fashion and storytelling reels.",
+   "mood": [
+    "translucent",
+    "layered",
+    "kinetic"
+   ],
+   "energy": "medium",
+   "niche": [
+    "fashion",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "key-point",
+    "story"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": true,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-see-through.js",
+   "tier": "pro"
+  },
+  {
    "id": "kn-serif-mix",
    "name": "Serif Mix",
    "collection": "captions",
@@ -3539,6 +3718,43 @@
     "Playfair Display"
    ],
    "file": "styles/kinetic/kn-serif-mix.js",
+   "tier": "pro"
+  },
+  {
+   "id": "kn-shape-block",
+   "name": "Shape Block",
+   "collection": "captions",
+   "family": "layout",
+   "scene": "kinetic",
+   "desc": "The phrase builds a solid typographic shape: every row is scaled to exactly the same width, so big and small words lock into one block. Rows alternate between tinted glass, solid white and outline, the upper rows behind the speaker and the lower rows in front. Rows slide in from alternating sides, crisp.",
+   "use": "Statements, hooks and quotes that should look like a designed poster built around the speaker.",
+   "mood": [
+    "graphic",
+    "poster",
+    "translucent",
+    "inverse"
+   ],
+   "energy": "medium",
+   "niche": [
+    "design",
+    "entertainment",
+    "lifestyle"
+   ],
+   "moments": [
+    "hook",
+    "quote",
+    "key-point"
+   ],
+   "language": [
+    "en",
+    "hinglish-roman"
+   ],
+   "cutout": true,
+   "portable": true,
+   "fonts": [
+    "Poppins"
+   ],
+   "file": "styles/kinetic/kn-shape-block.js",
    "tier": "pro"
   },
   {

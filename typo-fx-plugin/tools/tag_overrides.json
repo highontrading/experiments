@@ -88,5 +88,84 @@
    "body"
   ],
   "energy": "medium"
+ },
+ "kn-glass-tint": {
+  "moments": [
+   "hook",
+   "key-point"
+  ],
+  "energy": "medium",
+  "mood": [
+   "translucent",
+   "premium",
+   "kinetic",
+   "bold"
+  ],
+  "tier": "free"
+ },
+ "kn-glass-clear": {
+  "moments": [
+   "key-point",
+   "hook"
+  ],
+  "energy": "low",
+  "mood": [
+   "translucent",
+   "glossy",
+   "premium",
+   "kinetic"
+  ]
+ },
+ "kn-inverse-ink": {
+  "moments": [
+   "key-point",
+   "hook",
+   "body"
+  ],
+  "energy": "medium",
+  "mood": [
+   "inverse",
+   "graphic",
+   "bold",
+   "kinetic"
+  ]
+ },
+ "kn-see-through": {
+  "moments": [
+   "key-point",
+   "story"
+  ],
+  "energy": "medium",
+  "mood": [
+   "translucent",
+   "layered",
+   "kinetic"
+  ]
+ },
+ "kn-shape-block": {
+  "moments": [
+   "hook",
+   "quote",
+   "key-point"
+  ],
+  "energy": "medium",
+  "mood": [
+   "graphic",
+   "poster",
+   "translucent",
+   "inverse"
+  ]
+ },
+ "kn-front-back": {
+  "moments": [
+   "hook",
+   "key-point"
+  ],
+  "energy": "high",
+  "mood": [
+   "immersive",
+   "kinetic",
+   "bold"
+  ]
  }
 }

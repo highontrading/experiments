@@ -3,7 +3,7 @@
     python3 tools/package.py [--out dist]
 
 dist/typo-fx-free.zip   the 30 free styles (+ the helper libs, fonts, textures they need), starter look only
-dist/typo-fx-pro.zip    all 412 styles and every look
+dist/typo-fx-pro.zip    all 418 styles and every look
 
 The free zip really does not contain the pro styles, so the gate can't be bypassed by editing a file.
 """
@@ -51,7 +51,7 @@ def make_free(tree):
     pj = tree / ".claude-plugin" / "plugin.json"
     meta = json.loads(pj.read_text())
     meta["displayName"] = "Typo FX Free"
-    meta["description"] = "33 free motion typography styles from Typo FX for talking-head reels: drop in a raw video, get typography synced to your words, text behind you, storyboard and a finished 9:16 reel. The full pack has 412 styles and 20 looks."
+    meta["description"] = "34 free motion typography styles from Typo FX for talking-head reels: drop in a raw video, get typography synced to your words, text behind you, storyboard and a finished 9:16 reel. The full pack has 418 styles and 21 looks."
     pj.write_text(json.dumps(meta, indent=2))
 
 
