@@ -1,0 +1,97 @@
+"""Run the VIBE FX engine with a per-frame matte cache.
+
+The engine runs its AI matte model on every cut-out frame of every render. For 200 styles over 4 clips that
+is the same ~170 frames per clip matted again and again (≈4 min per reel). This wrapper keeps the raw
+model output per (clip, cut, reframe, frame, size) under $VFX_MATTE_CACHE and reuses it; the grade, effects
+and everything else are still rendered per style. It patches the running process only, the plugin files
+are not touched.
+
+    VFX_MATTE_CACHE=/home/user/vfx-ws/matte/<key> python3 vfxrun.py render <job> --edit plan.json
+"""
+import inspect
+import os
+import sys
+
+ENGINE = "/root/.claude/plugins/synced/74f9fb4e-54c6-46fc-b018-a3707af7e8e4_cc95731b-4d6e-4461-a267-c1f8fc836df4/vibe-fx/skills/edit/scripts"
+sys.path.insert(0, ENGINE)
+
+from vibe_fx import bridge  # noqa: E402
+
+CACHE = os.environ.get("VFX_MATTE_CACHE")
+
+
+def _cmask(sess, iname, rgb, prev, short, i):
+    import cv2
+    import numpy as np
+    h, w = rgb.shape[:2]
+    path = os.path.join(CACHE, f"{short}_{w}x{h}_{i:05d}.npy")
+    m = None
+    if os.path.exists(path):
+        try:
+            m = np.load(path).astype(np.float32)
+        except Exception:
+            m = None
+    if m is None:
+        lng = int(round(short * max(h, w) / min(h, w) / 32)) * 32
+        mw, mh = (short, lng) if h >= w else (lng, short)
+        x = cv2.resize(rgb, (mw, mh), interpolation=cv2.INTER_AREA).astype(np.float32)
+        x = ((x / 255.0 - 0.5) / 0.5).transpose(2, 0, 1)[None]
+        m = np.clip(sess.run(None, {iname: x})[0][0, 0], 0, 1)
+        tmp = path + f".{os.getpid()}.tmp.npy"
+        np.save(tmp, m.astype(np.float16))
+        os.replace(tmp, path)
+    if prev is not None:
+        m = 0.7 * m + 0.3 * prev
+    al = cv2.resize(m, (w, h), interpolation=cv2.INTER_CUBIC)
+    al = np.clip((al - 0.10) / 0.75, 0, 1)
+    al = cv2.GaussianBlur(al, (3, 3), 0)
+    return m, al
+
+
+class _LazySess:
+    """Load the matte model only if a frame is missing from the cache."""
+    def __init__(self):
+        self.s = None
+
+    def run(self, out, feed):
+        if self.s is None:
+            self.s, self.name = _orig_modnet()
+        return self.s.run(out, {self.name: next(iter(feed.values()))})
+
+
+def _lazy_modnet():
+    return _LazySess(), "input"
+
+
+if CACHE:
+    os.makedirs(CACHE, exist_ok=True)
+    src = inspect.getsource(bridge._footage)
+    a = "_, al = _mask(sess, iname, rgb, None, 256)"
+    b = "m, al = _mask(sess, iname, rgb, prev if prev_i == i - 1 else None, short)"
+    assert a in src and b in src, "engine changed: matte cache disabled"
+    src = src.replace(a, "_, al = _cmask(sess, iname, rgb, None, 256, i)").replace(
+        b, "m, al = _cmask(sess, iname, rgb, prev if prev_i == i - 1 else None, short, i)")
+    src = src.replace("sess, iname = _modnet()", "sess, iname = _lazy_modnet()")
+    bridge._cmask = _cmask
+    _orig_modnet = bridge._modnet
+    bridge._lazy_modnet = _lazy_modnet
+    exec(compile(src, bridge.__file__, "exec"), bridge.__dict__)
+
+
+# Seven creative-studio effects read their per-use params from `k.params` (the frame context), but the runtime
+# hands them over as `this.params` (frame() is called on the merged definition), so their text never changed.
+# Serve those files with the lookup pointed at `this.params`; nothing else changes.
+_fix = inspect.getsource(bridge._Handler.do_GET)
+_hook = "            data = f.read()"
+assert _hook in _fix, "engine changed: params fix disabled"
+_fix = _fix.replace(_hook, _hook + "\n        if ext == '.js' and b'k.params' in data and '/effects/' in p.replace(os.sep, '/'):\n"
+                    "            data = data.replace(b'k.params', b'this.params')")
+_ns = {}
+exec(compile("class _X:\n" + _fix, bridge.__file__, "exec"), bridge.__dict__, _ns)
+bridge._Handler.do_GET = _ns["_X"].do_GET
+
+from vibe_engine.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.argv[0] = os.path.join(ENGINE, "vibe.py")
+    main()

@@ -1,0 +1,459 @@
+{
+"cs_anamorphic-squeeze": [
+"39"
+],
+"cs_card-catalog": [
+"name",
+"line1",
+"line2",
+"code"
+],
+"cs_extraction-curve": [
+"value"
+],
+"cs_record-sleeve": [
+"title",
+"sub"
+],
+"cs_shelf-stats": [
+"Design",
+"Archive",
+"Music"
+],
+"cs_snooze": [
+"3"
+],
+"cs_type-specimen": [
+"glyphs",
+"font"
+],
+"cs_word-cloud": [
+"curious",
+"maker",
+"warm",
+"playful",
+"analog",
+"calm",
+"coffee",
+"honest",
+"dreamer",
+"studio",
+"laughs",
+"pianist",
+"riser",
+"kind"
+],
+"interior-tile": [
+"0",
+"0",
+"0",
+"2",
+"0",
+"7",
+"0",
+"0",
+"0",
+"2"
+],
+"like-burst": [
+"count"
+],
+"ls_audio-guide": [
+"meta"
+],
+"ls_bead-curtain": [
+"strands"
+],
+"ls_doorbell": [
+"20"
+],
+"ls_floor-plan": [
+"1"
+],
+"ls_frame-hop": [
+"frame"
+],
+"ls_gallery-split": [
+"tone"
+],
+"ls_live-photo": [
+"21"
+],
+"ls_living-frames": [
+"frames"
+],
+"ls_oil-study": [
+"strokes"
+],
+"ls_pull-to-refresh": [
+"20"
+],
+"ls_salon-grid": [
+"panels"
+],
+"ls_smart-home": [
+"scene"
+],
+"ls_string-art": [
+"nails",
+"chords"
+],
+"ls_synonyms": [
+"chosen"
+],
+"ls_waveform-print": [
+"0"
+],
+"neon-sign": [
+"left",
+"right"
+],
+"pk_balance-scale": [
+"left",
+"right"
+],
+"pk_bobblehead": [
+"title",
+"edition"
+],
+"pk_colourway": [
+"colours"
+],
+"pk_coupon": [
+"amount",
+"code"
+],
+"pk_fabric-flag": [
+"word",
+"word2",
+"tag"
+],
+"pk_fingerprint": [
+"label"
+],
+"pk_fluted-glass": [
+"ribs"
+],
+"pk_goo-wipe": [
+"color"
+],
+"pk_icing-script": [
+"word"
+],
+"pk_jigsaw": [
+"cols",
+"rows",
+"last"
+],
+"pk_lipstick-script": [
+"word"
+],
+"pk_lookbook-number": [
+"look"
+],
+"pk_paint-drip": [
+"word",
+"label"
+],
+"pk_pearl-type": [
+"word"
+],
+"pk_photo-picker": [
+"title",
+"picks"
+],
+"pk_portrait-lighting": [
+"modes"
+],
+"pk_pricing-tiers": [
+"tiers"
+],
+"pk_profile-card": [
+"name",
+"handle",
+"followers"
+],
+"pk_sewing-pattern": [
+"title"
+],
+"pk_shop-window": [
+"shop",
+"line"
+],
+"pk_split-bar": [
+"Sneakers",
+"Trousers",
+"Shades",
+"Tee"
+],
+"pk_sticky-note": [
+"line1",
+"self",
+"line2",
+"line3"
+],
+"progress-ring": [
+"0"
+],
+"pu_3d-print": [
+"layers"
+],
+"pu_ar-try-on": [
+"product",
+"finishes"
+],
+"pu_area-chart": [
+"metric",
+"total",
+"unit",
+"growth"
+],
+"pu_band-shift": [
+"bands",
+"amplitude"
+],
+"pu_blueprint": [
+"title"
+],
+"pu_bubble-chart": [
+"title",
+"data"
+],
+"pu_channel-flip": [
+"order"
+],
+"pu_circle-type": [
+"outer",
+"inner"
+],
+"pu_code-editor": [
+"file",
+"color"
+],
+"pu_constellation": [
+"name",
+"meta"
+],
+"pu_crop-handles": [
+"ratio",
+"9"
+],
+"pu_fill-meter": [
+"value",
+"label"
+],
+"pu_fireflies": [
+"count"
+],
+"pu_flight-arcs": [
+"route",
+"km"
+],
+"pu_floor-type": [
+"word",
+"sub"
+],
+"pu_focal-length": [
+"from",
+"to"
+],
+"pu_font-shuffle": [
+"word"
+],
+"pu_glass-figure": [
+"label"
+],
+"pu_go-live": [
+"viewers",
+"comments"
+],
+"pu_island-alert": [
+"title",
+"sub"
+],
+"pu_kaleidoscope": [
+"wedges"
+],
+"pu_listening": [
+"title",
+"artist",
+"meta",
+"3"
+],
+"pu_match-cut": [
+"order"
+],
+"pu_order-tracker": [
+"order",
+"item"
+],
+"pu_passport": [
+"surname",
+"given",
+"date"
+],
+"pu_pearl-orbs": [
+"count"
+],
+"pu_photo-booth": [
+"caption",
+"date"
+],
+"pu_pixel-reveal": [
+"steps"
+],
+"pu_pop-art-quad": [
+"labels"
+],
+"pu_sankey": [
+"source",
+"outcomes"
+],
+"pu_scatter-plot": [
+"xLabel",
+"yLabel",
+"r2"
+],
+"pu_screenshot": [
+"label"
+],
+"pu_searchlights": [
+"beams"
+],
+"pu_spirograph": [
+"R",
+"r",
+"d"
+],
+"pu_split-diopter": [
+"near",
+"far"
+],
+"pu_stop-motion": [
+"fps"
+],
+"pu_stopwatch": [
+"stopAt",
+"laps"
+],
+"pu_tap-to-pay": [
+"merchant",
+"amount",
+"item",
+"last4"
+],
+"pu_tile-flip": [
+"cols",
+"rows"
+],
+"pu_tiny-me": [
+"title",
+"scale",
+"heightCm"
+],
+"pu_tracking-expand": [
+"word"
+],
+"pu_trading-card": [
+"name",
+"rating",
+"stats"
+],
+"pu_translate": [
+"en"
+],
+"pu_treemap": [
+"total",
+"items"
+],
+"pu_turntable": [
+"label"
+],
+"pu_type-wrap": [
+"text"
+],
+"pu_volume-slider": [
+"from",
+"to"
+],
+"rd_barcode-scan": [
+"code",
+"item"
+],
+"rd_barrel-roll": [
+"turns"
+],
+"rd_cel-shade": [
+"fps"
+],
+"rd_countdown": [
+"from"
+],
+"rd_dimension-lines": [
+"height",
+"span",
+"head",
+"unit"
+],
+"rd_dossier": [
+"file",
+"alias"
+],
+"rd_monogram-wall": [
+"letters"
+],
+"rd_pixel-sort": [
+"threshold"
+],
+"rd_rain-glass": [
+"drops"
+],
+"rd_stencil-spray": [
+"word"
+],
+"rd_ticket-stub": [
+"title"
+],
+"rd_vinyl": [
+"title"
+],
+"sc_bayer-dither": [
+"steps"
+],
+"sc_bump-chart": [
+"weeks"
+],
+"sc_focus-peaking": [
+"dist"
+],
+"sc_lighting-diagram": [
+"title"
+],
+"sc_pan-scan": [
+"85"
+],
+"sc_ridgeline": [
+"title"
+],
+"sc_rotate-reframe": [
+"16"
+],
+"sc_seat-map": [
+"20"
+],
+"sc_studio-booking": [
+"title"
+],
+"sc_thermostat": [
+"unit"
+],
+"sc_video-call": [
+"title"
+],
+"sc_waterfall": [
+"unit"
+],
+"voice-note": [
+"09"
+]
+}
