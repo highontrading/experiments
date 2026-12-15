@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBE FX Editing Library</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="A dark, film-style catalog of twelve complete video editing styles for vertical reels, each applied to the same raw talking clip. Every style combines a colour grade, camera moves, cuts, captions, typography, motion graphics, transitions and sound. Compare the raw take with any edit, see where the cuts and sound cues land, filter by group, hover to play, and open a style to read its full recipe. Like an editing preset pack, a reel template library or a lookbook of edit styles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A0A0B;--raise:#141416;--line:rgba(242,237,227,.13);--ink:#F2EDE3;--mute:rgba(242,237,227,.62);--faint:rgba(242,237,227,.4);--ember:#FF5A1F;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1360px;margin:0 auto}
+h1{font:400 clamp(44px,6vw,84px)/1 var(--serif);letter-spacing:-.02em;margin:0}
+h1 em,h2 em{font-style:italic}
+h2{font:400 clamp(34px,4vw,52px)/1.05 var(--serif);margin:0 0 8px;letter-spacing:-.02em}
+.lede{color:var(--mute);max-width:600px;margin:14px 0 0;font-size:17px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:680px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font:400 44px/1 var(--serif)}
+.stat span{color:var(--faint);font-size:14px}
+
+/* hero compare */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start;margin-top:28px}
+.pane{position:relative}
+.pane video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block;border:1px solid var(--line)}
+.lab{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px;color:var(--mute)}
+.lab b{font:400 22px/1.1 var(--serif);color:var(--ink)}
+.side h3{font:400 clamp(36px,3.6vw,52px)/1 var(--serif);margin:4px 0 10px;letter-spacing:-.02em}
+.side .gp{color:var(--ember);font-size:14px;font-weight:600}
+.side p{color:var(--mute);margin:0 0 16px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pk{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px var(--sans);cursor:pointer}
+.pk[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid rgba(242,237,227,.35)}
+
+/* timeline */
+.tl{margin-top:6px}
+.tl h4{font:600 14px var(--sans);margin:14px 0 6px;color:var(--ink)}
+.tl h4 span{color:var(--faint);font-weight:500;margin-left:6px}
+.trk{position:relative;height:30px;border-radius:8px;background:repeating-linear-gradient(135deg,rgba(242,237,227,.07) 0 6px,transparent 6px 12px);border:1px solid var(--line);overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;background:var(--ember);border-right:1px solid var(--bg)}
+.beat{position:absolute;top:0;bottom:0;border-right:1px solid var(--bg);font-size:12px;font-weight:600;color:var(--bg);padding:6px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cut{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.cues{position:relative;height:28px;margin-top:4px}
+.cue{position:absolute;bottom:0;width:2px;border-radius:2px;background:var(--ink);opacity:.75}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:4px;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+
+/* bar + grid */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);border-top:1px solid var(--line);padding-block:14px}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.chip{flex:none;font:500 14px var(--sans);color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--ink);border-color:rgba(242,237,227,.3)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.55;margin-left:6px}
+.search{height:44px;width:min(320px,100%);background:var(--raise);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:16px var(--sans);padding:0 18px}
+.search:focus,.chip:focus-visible,.tile:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:22px}
+.tile{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--raise);cursor:pointer;border:1px solid var(--line);padding:0;color:inherit;text-align:left;font:inherit}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile video{opacity:0;transition:opacity .2s}
+.tile.on video{opacity:1}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 14px 13px;background:linear-gradient(transparent,rgba(0,0,0,.86))}
+.tile .nm{font:400 27px/1.05 var(--serif);display:block}
+.tile .ct{font-size:13px;color:var(--mute);display:block;margin-top:4px}
+.tile .no{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);background:rgba(10,10,11,.62);border-radius:999px;padding:3px 10px 3px 7px;backdrop-filter:blur(8px)}
+.empty{color:var(--mute);padding:60px 0;text-align:center;display:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.step{border-top:2px solid var(--ember);padding-top:14px}
+.step b{display:block;font:400 26px/1.1 var(--serif);margin-bottom:6px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.code{display:flex;gap:10px;align-items:center;margin-top:22px;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 18px}
+.code pre{margin:0;flex:1;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--mute);overflow-x:auto}
+footer{color:var(--faint);font-size:14px;border-top:1px solid var(--line)}
+
+/* dialog */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(1080px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.8);backdrop-filter:blur(6px)}
+.rel{position:relative}
+.dlg{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;background:var(--raise);border:1px solid var(--line);border-radius:22px;padding:22px;max-height:92vh;overflow:auto}
+.dlg video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
+.dt .gp{color:var(--ember);font-size:14px;font-weight:600}
+.dt h3{font:400 clamp(40px,5vw,62px)/1 var(--serif);margin:6px 0 14px;letter-spacing:-.02em}
+.dt p{margin:0 0 14px;color:var(--mute)}
+.dt p b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
+.rec{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 16px}
+.rec th{text-align:left;vertical-align:top;font-weight:600;color:var(--ink);padding:9px 16px 9px 0;border-top:1px solid var(--line);white-space:nowrap;width:1%}
+.rec td{color:var(--mute);padding:9px 0;border-top:1px solid var(--line)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mute)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px var(--sans);cursor:pointer;flex:none}
+.btn.pri{background:var(--ember);border-color:var(--ember);color:#fff}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--raise);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.dlg{grid-template-columns:1fr;padding:16px}.dlg video{max-width:300px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile .nm{font-size:21px}.stats{gap:18px}.stat b{font-size:30px}.stat span{font-size:12px}.bar .wrap{flex-direction:column;align-items:stretch;gap:10px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.chips::-webkit-scrollbar{display:none}.search{width:100%}.pick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pk{flex:none}.lab b{font-size:18px}.steps{grid-template-columns:1fr}.rec th{white-space:normal;width:5.5em}}
+@media(prefers-reduced-motion:reduce){.tile video{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>VIBE FX <em>Editing Library</em></h1>
+      <p class="lede">Twelve complete editing styles for 9:16 reels. Each one is a full recipe, with its own grade, camera, cuts, captions, type, motion graphics, transitions and sound. All twelve are applied here to the same raw phone clip.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="hero">
+    <div class="pane">
+      <video id="rawv" src="raw/walk.mp4" poster="posters/raw.jpg" playsinline controls preload="metadata"></video>
+      <div class="lab"><b>Raw take</b><span>15.0 s, as shot</span></div>
+    </div>
+    <div class="pane">
+      <video id="edv" playsinline controls loop muted autoplay preload="auto"></video>
+      <div class="lab"><b id="edn">Edit</b><span id="edd">9.9 s</span></div>
+    </div>
+    <div class="side">
+      <span class="gp" id="hg"></span>
+      <h3 id="hn"></h3>
+      <p id="hd"></p>
+      <div class="pick" id="pick" role="toolbar" aria-label="Choose an editing style to compare"></div>
+      <div class="tl">
+        <h4>The clean cut <span>15.0 s raw → <span id="cdur"></span> s kept</span></h4>
+        <div class="trk" id="srcbar"></div>
+        <div class="axis"><span>0 s</span><span>raw</span><span>15 s</span></div>
+        <h4>Where this style hits <span id="ccount"></span></h4>
+        <div class="trk" id="outbar"></div>
+        <div class="cues" id="cuebar"></div>
+        <div class="axis"><span>0 s</span><span>edit</span><span id="oend"></span></div>
+        <div class="key"><span><i style="background:var(--ember)"></i>kept take</span><span><i style="background:repeating-linear-gradient(135deg,rgba(242,237,227,.3) 0 3px,transparent 3px 6px)"></i>removed (uh, um, dead air)</span><span><i style="background:var(--ink);width:3px"></i>jump cut</span><span><i style="background:var(--ink);opacity:.75;width:2px"></i>sound cue</span></div>
+      </div>
+      <div class="acts"><button class="btn pri" id="hopen">Open the full recipe</button></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="bar band"><div class="wrap">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter by group"></div>
+  <input class="search" id="q" type="search" placeholder="Search styles, fonts, sounds" aria-label="Search editing styles">
+</div></div>
+
+<main class="band"><div class="wrap">
+  <h2>All twelve <em>edits</em></h2>
+  <p class="sub">Hover a tile to play it muted, or open it to watch with sound and read the recipe.</p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No editing style matches that search.</p>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2>How a style <em>is built</em></h2>
+  <p class="sub">Every frame is drawn in code from the footage, a person cut-out and the word timings. That is why one recipe can be applied to any talking clip.</p>
+  <div class="steps">
+    <div class="step"><b>Prep</b><p>Speech-to-text gives word timings. The cut removes fillers and pauses over 0.45 s. An AI matte separates the speaker from the background, and a head track follows them.</p></div>
+    <div class="step"><b>Plan</b><p>A short plan marks the story beats in the speaker's own words: hook, detail, list, hand-off, payoff. It also lists the key words to emphasise.</p></div>
+    <div class="step"><b>Render</b><p>The style draws each beat in its own language: grade, camera moves, captions, titles behind or in front of the speaker, graphics, transitions on the jump cuts.</p></div>
+    <div class="step"><b>Sound</b><p>Sound effects land on cuts, words and graphics. A music bed is synthesised to the style's tempo and ducked under the voice. The mix is normalised to −14 LUFS for social.</p></div>
+  </div>
+  <div class="code"><pre id="cmd">python3 prep.py raw.mp4 --id myclip      # cut, captions, cut-out
+# write footage/myclip.plan.json          # beats + key words
+./make.sh myclip punch-cut neon-noir      # render + sound</pre><button class="btn" id="ccopy">Copy</button></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Footage: one raw 15-second phone clip, Dubai Marina, with its own voice. Fonts: open licence (OFL / Apache). Sound effects: VIBE FX library. Music beds: synthesised per style. Every frame rendered in code. @ideabro.studio</div></footer>
+
+<dialog id="dlg" aria-label="Editing style details"><div class="rel">
+  <div class="dlg">
+    <video id="dv" playsinline loop controls></video>
+    <div class="dt">
+      <span class="gp" id="dg"></span>
+      <h3 id="dn"></h3>
+      <p id="dd"></p>
+      <p><b>Use it for</b><span id="du"></span></p>
+      <table class="rec" id="drec"></table>
+      <div class="tags" id="dfonts"></div>
+      <p id="dmus"></p>
+      <div class="acts">
+        <button class="btn pri" id="dcopy">Copy recipe</button>
+        <button class="btn" id="dprev" aria-label="Previous style">← Prev</button>
+        <button class="btn" id="dnext" aria-label="Next style">Next →</button>
+      </div>
+    </div>
+  </div>
+  <button class="x" id="dx" aria-label="Close">×</button>
+</div></dialog>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const GROUPS = { social: "Social pace", playful: "Playful", cinematic: "Cinematic", editorial: "Editorial", retro: "Retro and tech" };
+const ROWS = [["grade", "Grade"], ["camera", "Camera"], ["cuts", "Cuts and transitions"], ["captions", "Captions"], ["type", "Typography"], ["motion", "Motion graphics"], ["sound", "Sound"]];
+const BEATS = { hook: "Hook", device: "Detail", list: "List", handoff: "Hand-off", payoff: "Payoff" };
+let S = [], F = null, cur = 0, group = "all", q = "", di = 0;
+
+const pct = (t, d) => (100 * t / d).toFixed(3) + "%";
+const tint = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+function hero(i) {
+  cur = i; const s = S[i];
+  for (const b of document.querySelectorAll(".pk")) b.setAttribute("aria-pressed", b.dataset.i == i);
+  $("hg").textContent = GROUPS[s.group];
+  $("hn").textContent = s.name;
+  $("hd").textContent = s.desc;
+  $("edn").textContent = s.name;
+  const v = $("edv"); v.poster = "posters/" + s.id + ".jpg"; v.src = "clips/" + s.id + ".mp4"; v.play().catch(() => {});
+  const d = F.dur + 0.5;
+  $("outbar").innerHTML = F.beats.map((b, k) => {
+    const a = b.t0 <= 0.3 ? 0 : b.t0, e = k < F.beats.length - 1 ? F.beats[k + 1].t0 : d;
+    return `<div class="beat" style="left:${pct(a, d)};width:${pct(e - a, d)};background:${tint(s.accent, 0.45 + 0.12 * (k % 2))};color:#0A0A0B">${esc(BEATS[b.type] || b.type)}</div>`;
+  }).join("") + F.cuts.map((c) => `<div class="cut" style="left:${pct(c, d)}"></div>`).join("");
+  const seen = {};
+  $("cuebar").innerHTML = s.cues.map((c) => { const k = Math.round(c.t * 10); const h = 10 + 6 * (seen[k] = (seen[k] || 0) + 1); return `<div class="cue" title="${esc(c.s)} at ${c.t.toFixed(2)} s" style="left:${pct(c.t, d)};height:${Math.min(h, 28)}px;background:${esc(s.accent)}"></div>`; }).join("");
+  $("ccount").textContent = `${s.cues.length} sound cues, ${F.cuts.length} jump cuts`;
+  $("oend").textContent = d.toFixed(1) + " s";
+}
+
+function tiles() {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  $("grid").innerHTML = S.map((s, i) => {
+    const hay = [s.name, s.id, s.desc, s.use, GROUPS[s.group], s.fonts.join(" "), Object.values(s.recipe).join(" "), s.cues.map((c) => c.s).join(" ")].join(" ").toLowerCase();
+    if ((group !== "all" && s.group !== group) || !words.every((w) => hay.includes(w))) return "";
+    n++;
+    return `<button class="tile" data-i="${i}" aria-label="${esc(s.name)} editing style"><img src="posters/${esc(s.id)}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="clips/${esc(s.id)}.mp4"></video><span class="no"><span class="dot" style="background:${esc(s.accent)}"></span>${String(i + 1).padStart(2, "0")}</span><span class="cap"><span class="nm">${esc(s.name)}</span><span class="ct">${esc(GROUPS[s.group])} · ${esc(s.fonts[0])}</span></span></button>`;
+  }).join("");
+  $("empty").style.display = n ? "none" : "block";
+}
+
+function chips() {
+  const count = (g) => g === "all" ? S.length : S.filter((s) => s.group === g).length;
+  $("chips").innerHTML = ["all", ...Object.keys(GROUPS)].map((g) => `<button class="chip" data-g="${g}" aria-pressed="${g === group}">${g === "all" ? "All styles" : GROUPS[g]}<i>${count(g)}</i></button>`).join("");
+}
+
+function recipeText(s) {
+  return `${s.name} editing style (VIBE FX Editing Library)\n${s.desc}\nUse it for: ${s.use}\n` + ROWS.map(([k, l]) => `${l}: ${s.recipe[k]}`).join("\n") + `\nFonts: ${s.fonts.join(", ")}\nMusic bed: ${s.music.kind}, ${s.music.bpm} bpm\nRender: ./make.sh <footage> ${s.id}`;
+}
+
+function open(i) {
+  di = (i + S.length) % S.length; const s = S[di];
+  $("dg").textContent = GROUPS[s.group];
+  $("dn").textContent = s.name;
+  $("dd").textContent = s.desc;
+  $("du").textContent = s.use;
+  $("drec").innerHTML = ROWS.map(([k, l]) => `<tr><th>${l}</th><td>${esc(s.recipe[k])}</td></tr>`).join("");
+  $("dfonts").innerHTML = s.fonts.map((f) => `<span class="tag">${esc(f)}</span>`).join("");
+  const kinds = [...new Set(s.cues.map((c) => c.s))];
+  $("dmus").innerHTML = `<b>Sound kit</b>${esc(kinds.join(", "))}, and a ${esc(s.music.kind)} music bed at ${esc(s.music.bpm)} bpm.`;
+  const v = $("dv"); v.poster = "posters/" + s.id + ".jpg"; v.src = "clips/" + s.id + ".mp4"; v.muted = false;
+  $("dcopy").textContent = "Copy recipe";
+  if (!$("dlg").open) $("dlg").showModal();
+  v.play().catch(() => {});
+  if (location.hash !== "#" + s.id) history.replaceState(null, "", "#" + s.id);
+}
+function close() { $("dv").pause(); $("dv").removeAttribute("src"); $("dv").load(); if ($("dlg").open) $("dlg").close(); }
+
+async function copy(btn, text) {
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+  catch { btn.textContent = "Copy blocked"; }
+  setTimeout(() => { btn.textContent = btn.id === "dcopy" ? "Copy recipe" : "Copy"; }, 1600);
+}
+
+function bind() {
+  $("pick").addEventListener("click", (e) => { const b = e.target.closest(".pk"); if (b) hero(+b.dataset.i); });
+  $("hopen").addEventListener("click", () => open(cur));
+  $("chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; group = b.dataset.g; chips(); tiles(); });
+  $("q").addEventListener("input", (e) => { q = e.target.value; tiles(); });
+  const g = $("grid");
+  g.addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) open(+t.dataset.i); });
+  g.addEventListener("pointerover", (e) => {
+    const t = e.target.closest(".tile"); if (!t || t.classList.contains("on") || e.pointerType === "touch") return;
+    const v = t.querySelector("video"); if (!v.src) v.src = v.dataset.src;
+    v.play().then(() => t.classList.add("on")).catch(() => {});
+  });
+  g.addEventListener("pointerout", (e) => {
+    const t = e.target.closest(".tile"); if (!t || t.contains(e.relatedTarget)) return;
+    t.classList.remove("on"); t.querySelector("video").pause();
+  });
+  $("dx").addEventListener("click", close);
+  $("dlg").addEventListener("close", () => { $("dv").pause(); if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+  $("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) close(); });
+  $("dprev").addEventListener("click", () => open(di - 1));
+  $("dnext").addEventListener("click", () => open(di + 1));
+  $("dcopy").addEventListener("click", (e) => copy(e.currentTarget, recipeText(S[di])));
+  $("ccopy").addEventListener("click", (e) => copy(e.currentTarget, $("cmd").textContent));
+  document.addEventListener("keydown", (e) => { if (!$("dlg").open) return; if (e.key === "ArrowLeft") open(di - 1); if (e.key === "ArrowRight") open(di + 1); });
+  window.addEventListener("hashchange", route);
+}
+function route() { const i = S.findIndex((s) => "#" + s.id === location.hash); if (i >= 0) open(i); }
+
+function start(cat) {
+  S = cat.styles; F = cat.footage[0];
+  const totalCues = S.reduce((a, s) => a + s.cues.length, 0);
+  $("stats").innerHTML = [[S.length, "editing styles"], [Object.keys(GROUPS).length, "groups"], [totalCues, "sound cues placed"], [F.dur.toFixed(1) + " s", "cut from 15.0 s"]].map(([b, l]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
+  $("cdur").textContent = F.dur.toFixed(1);
+  $("srcbar").innerHTML = F.segments.map((g) => `<div class="seg" style="left:${pct(g.src0, F.raw_dur)};width:${pct(g.src1 - g.src0, F.raw_dur)}"></div>`).join("");
+  $("pick").innerHTML = S.map((s, i) => `<button class="pk" data-i="${i}" aria-pressed="false"><span class="dot" style="background:${esc(s.accent)}"></span>${esc(s.name)}</button>`).join("");
+  $("edd").textContent = (F.dur + 0.5).toFixed(1) + " s, finished";
+  chips(); tiles(); bind();
+  hero(Math.max(0, S.findIndex((s) => s.id === "punch-cut")));
+  route();
+}
+
+fetch("catalog.json").then((r) => r.json()).then(start).catch(() => { $("grid").innerHTML = '<p class="empty" style="display:block">The style catalog did not load. Reload the page to try again.</p>'; });
+}
+</script>
+</body>
+</html>

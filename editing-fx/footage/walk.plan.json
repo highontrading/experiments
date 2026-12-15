@@ -1,0 +1,13 @@
+{
+  "id": "walk",
+  "title": "Walking the Marina",
+  "raw": "Man walking and talking, Dubai Marina promenade, golden hour, phone camera, 15 s",
+  "beats": [
+    {"type": "hook", "from": "walking", "to": "Marina,", "title": "Dubai Marina", "kicker": "Walking", "meta": "25.08° N · 55.14° E", "word": "DUBAI"},
+    {"type": "device", "from": "shooting", "to": "phone.", "title": "Shot on a phone", "word": "PHONE"},
+    {"type": "list", "from": "No", "to": "timeline.", "items": ["No editor", "No timeline"], "word": "NO EDIT"},
+    {"type": "handoff", "from": "give", "to": "Claude", "a": "Raw clip", "b": "Claude", "word": "CLAUDE"},
+    {"type": "payoff", "from": "just", "to": "want.", "title": "Just say what you want", "word": "WANT"}
+  ],
+  "emphasis": ["dubai", "marina", "phone", "editor", "timeline", "raw", "clip", "claude", "want"]
+}

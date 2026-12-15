@@ -1,0 +1,4 @@
+# intermediates (frames, mattes, model, renders before sound); rebuild with prep.py + make.sh
+build/
+node_modules/
+__pycache__/
