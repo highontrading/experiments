@@ -18,9 +18,9 @@ S("spinning-globe", "Spinning Globe", C, "editorial", "Atlas editorial: a spinni
   "riviera", cap("clean", font="montserrat-bold"), "pluck", [
     fx("ls_spinning-globe", 0.1, 2.1, place="Dubai Marina", country="UAE", lon=55.14, lat=25.08, km=0),
     fx("pu_flight-arcs", SH, 1.5, route="DXB → everywhere", km="0"),
-    fx("pu_compass", NE, 0.9, heading="NO EDITOR", label="N 25°"),
+    fx("pu_compass", NE, 0.9, heading=25, label="NNE"),
     title("raw clip → *Claude*", RC, 0.9, "slide", "dm-serif", 0.2, "l"),
-    fx("rd_weather-widget", JT, 1.9, city="Dubai", **{"from": "28°"}, to="31°", cond="Sunny", sub="perfect for filming", hi="31°", lo="24°")],
+    fx("rd_weather-widget", JT, 1.9, city="Dubai", **{"from": 28}, to=31, cond="Sunny", sub="perfect for filming", hi=31, lo=24)],
   use="Travel, geography, expat life.")
 
 S("phone-first", "Phone First", C, "creator", "Shot-on-phone honesty: a phone frame with likes, an aspect-ratio switch, a crop-handle reframe and a share sheet.",
@@ -29,7 +29,7 @@ S("phone-first", "Phone First", C, "creator", "Shot-on-phone honesty: a phone fr
     fx("phone-frame", SH, 1.6, handle="@marina.walks", likes="12.4K", comments="318", caption="shot on my phone"),
     fx("sc_aspect-switch", NE, 0.9),
     fx("pu_crop-handles", IG, 1.1, ratio="9:16"),
-    fx("pk_share-sheet", JT, 1.9, title="Send to Claude", link="raw_clip.mov", pick="Claude")],
+    fx("pk_share-sheet", JT, 1.9, title="Send to Claude", link="raw_clip.mov", pick=0)],
   use="Creator tips, phone filmmaking, workflows.")
 
 S("no-editor-checklist", "No Editor Checklist", C, "creator", "Clean creator explainer: a checklist of what you don't need, a struck-through timeline icon and a prompt hand-off.",
@@ -65,7 +65,7 @@ S("vlog-chapters", "Vlog Chapters", C, "creator", "Structured vlog: an agenda pa
   "punchy", cap("classic-yellow"), "pulse", [
     ev("list_panel", 0.1, dur=4.8, items=["The Marina", "The phone", "The edit"], times=[0.1, SH, NE], title="IN THIS VIDEO"),
     fx("sc_stepper", NE, 1.8, steps=["Shoot", "Send", "Done"]),
-    fx("ls_skip-intro", IG, 1.1, label="Skip editing", jump="→ Claude"),
+    fx("ls_skip-intro", IG, 1.1, label="Skip editing"),
     zoom("Claude", "punch", 1.14),
     fx("ls_up-next", JT, 1.9, title="What I want", meta="edited by Claude · 0:11")],
   use="Vlogs, multi-part stories, series.")
@@ -75,7 +75,7 @@ S("y2k-chrome-city", "Y2K Chrome City", C, "digital", "Glossy Y2K: chrome extrud
     fx("extruded-3d", 0.1, 2.1, word="MARINA"),
     fx("rd_pixel-sort", SH, 1.4, threshold=0.6),
     zoom("editor", "punch", 1.12),
-    fx("pk_lens-reflection", RC, 0.9, word="RAW", foot="clip 001"),
+    fx("pk_lens-reflection", RC, 0.9, word="RAW"),
     fx("pk_colourway", JT, 1.9, colours=["#C9D6FF", "#F2F2F2", "#9AA7C7"])],
   use="Fashion-tech, music, Y2K revival.")
 
@@ -102,7 +102,7 @@ S("street-cast", "Street Cast", C, "street", "Street-style casting: a lineup boa
 S("blueprint-route", "Blueprint Route", C, "art", "Architect's blueprint: him as a blueprint drawing, dimension lines, a floor plan of the route and a flowchart.",
   "nordic-film", cap("mono-code", hl="#8FD3FF"), "minimal", [
     fx("pu_blueprint", 0.1, 2.1, height="183 cm", title="MARINA WALK"),
-    fx("rd_dimension-lines", SH, 1.5, height="183", span="phone", head="eye line", unit="cm"),
+    fx("rd_dimension-lines", SH, 1.5, height="183", unit="cm"),
     fx("ls_floor-plan", NE, 1.8, title="Marina Walk", sub="no timeline required", here="YOU ARE HERE"),
     fx("sc_flowchart", RC, 0.9, start="Raw clip", ask="Edit?", result="Claude"),
     fx("pu_lower-third", JT, 1.9, first="Edited", last="by Claude", role="from one phone take", index="01")],
@@ -173,7 +173,7 @@ S("documentary-field-notes", "Documentary Field Notes", C, "cinema", "Observatio
 S("city-pop-sticker", "City Pop Sticker", C, "creator", "Bright city-pop: story stickers for location, a poll on editing, emoji rain and a word sticker.",
   "vivid", cap("bounce", hl="#FF4F9A"), "bouncy", [
     ev("story_sticker", 0.1, dur=2.1, style="location", text="Dubai Marina"),
-    fx("poll", SH, 1.5, question="Editor or phone?", a="Editor", b="Phone", pa=12, votes="2.4K"),
+    fx("poll", SH, 1.5, question="Editor or phone?", a="Editor", b="Phone", pa=12, votes=2400),
     fx("emoji-rain", NE, 0.9),
     ev("word_sticker", RC, dur=0.9, text="RAW", x=0.72, y=0.2),
     fx("pk_reaction-bar", JT, 1.9, message="what I want", **{"from": "Claude"}, label="sent")],
@@ -263,7 +263,7 @@ S("linen-mocha", "Linen Mocha", C, "luxury", "Mocha mousse quiet luxury: soft fo
     fx("rack-focus", 0.1, 2.0),
     title("just *walking around*", DM, 0.9, "blur", "instrument-serif-italic", 0.2, "l"),
     fx("cs_brass-nameplate", SH, 1.5, name="Marina Walk", sub="shot on a phone"),
-    fx("pk_wax-seal", RC, 0.9, mono="M", ring="DUBAI MARINA · RAW CLIP · ", caption="raw clip"),
+    fx("pk_wax-seal", RC, 0.9, mono="M", ring="DUBAI MARINA · RAW CLIP · ", caption="RAW|clip 001"),
     fx("cs_bookends", JT, 1.9, title="edited by Claude", vol="I")],
   use="Menswear, quiet luxury, lifestyle.")
 
@@ -303,11 +303,11 @@ S("stained-glass-pilgrim", "Stained Glass", C, "art", "Jewel-tone art pieces: a 
 
 S("live-stream-walk", "Live Stream Walk", C, "creator", "Going live on the walk: a go-live overlay, comments flying in, a follower counter and a live cursor.",
   "creator-pop", cap("fill-sweep", hl="#FF3B5C"), "bouncy", [
-    fx("pu_go-live", 0.1, 2.1, viewers="2.1K", comments=["Marina!!", "shot on phone?", "no way"]),
+    fx("pu_go-live", 0.1, 2.1, viewers=2100, comments=["Marina!!", "shot on phone?", "no way"]),
     fx("comment-reply", SH, 1.5, handle="@viewer", comment="what did you edit this with?", creator="@marina.walks", reply="nothing, it's raw"),
-    fx("like-burst", NE, 0.9, count="24K"),
+    fx("like-burst", NE, 0.9, count=24000),
     fx("live-cursor", RC, 0.9),
-    fx("follower-counter", JT, 1.9, handle="@marina.walks", **{"from": 9800}, to=12000, week="this week", label="followers")],
+    fx("follower-counter", JT, 1.9, handle="@marina.walks", **{"from": 9800}, to=12000, label="followers")],
   use="Live streams, creator growth, Q&A.")
 
 S("cinestill-dusk", "Cinestill Dusk", C, "film", "Cinestill 800T halation look, a light-painting trail, a rolling projector stall and a red rim halo.",
@@ -339,7 +339,7 @@ S("pop-art-quad", "Pop Art Quad", C, "art", "Warhol-style repeats: a pop-art qua
 
 S("old-film-explorer", "Old Film Explorer", C, "film", "Expedition reel: a projector title, a sepia moment, a hand-cranked step print and an explorer chapter card.",
   "sepia", cap("typewriter", font="special-elite"), "tape", [
-    fx("rd_projector", 0.1, 2.1, title="The Marina Expedition", sub="Reel One"),
+    fx("rd_projector", 0.1, 2.1, title="The Marina|Expedition", sub="Reel One"),
     fx("rd_step-print", SH, 1.5, fps=12, line="shot on a phone"),
     fx("cs_projector-stall", NE, 0.9),
     fx("rd_chapter-card", RC, 0.9, numeral="II", title="The Raw Clip", kicker="CHAPTER"),
@@ -374,7 +374,7 @@ S("paper-collage-city", "Paper Collage City", C, "craft", "Cut-paper collage: he
 S("brutalist-type", "Brutalist Type", C, "art", "Raw concrete typography: a giant word behind him, a deboss, a slice and an outline fill.",
   "silver-bw", cap("tall-single", font="anton"), "trap", [
     fx("text-behind", 0.1, 2.1, word="MARINA", left="DXB|25.08 N", right="RAW|CLIP 01"),
-    fx("rd_deboss", SH, 1.5, word="PHONE", note="shot on"),
+    fx("rd_deboss", SH, 1.5, word="PHONE", note="Blind deboss|shot on phone"),
     zoom("editor", "punch", 1.15),
     fx("rd_slice-type", RC, 0.9, word="RAW"),
     fx("outline-fill", JT, 1.9, word="CLAUDE")],
@@ -382,7 +382,7 @@ S("brutalist-type", "Brutalist Type", C, "art", "Raw concrete typography: a gian
 
 S("morning-run-club", "Morning Run Club", C, "street", "Sporty run-club edit: a stopwatch, watch rings, a heart monitor and a leaderboard.",
   "punchy", cap("kinetic", hl="#C6FF00"), "pulse", [
-    fx("pu_stopwatch", 0.1, 2.1, stopAt="0:15.00"),
+    fx("pu_stopwatch", 0.1, 2.1, stopAt=15.0),
     fx("pu_watch-rings", SH, 1.5, stat="1", unit="take"),
     fx("rd_heart-monitor", NE, 1.8, bpm=72),
     fx("rd_leaderboard", JT, 1.9, title="Best edit", me="Claude", rivals="@pace.club|@marina.runs|@early.miles|@dawn.crew")],
@@ -392,7 +392,7 @@ S("lens-wipe-luxe", "Lens Wipe Luxe", C, "cinema", "Lens-craft transitions: a le
   "cinematic", cap("blur-in", hl="#F4D9A6"), "drone", [
     fx("cs_lens-wipe", 0.1, 1.8),
     fx("cs_shutter-angle", SH, 1.5),
-    fx("pu_focal-length", NE, 1.8, **{"from": "24mm"}, to="85mm"),
+    fx("pu_focal-length", NE, 1.8, **{"from": 24}, to=85),
     title("raw clip, *to Claude*", RC, 0.9, "serif", "instrument-serif-italic", 0.2, "l"),
     fx("pk_iris-out", JT, 1.9, title="what I want", slate="FIN")],
   use="Filmmakers, cinematic B-roll, gear.")
@@ -410,7 +410,7 @@ S("ascii-signal", "ASCII Signal", C, "digital", "Terminal art: he renders as ASC
   "matte-black", cap("mono-code", hl="#00FF88"), "synth", [
     fx("rd_ascii-body", 0.1, 2.1, label="MARINA.EXE"),
     fx("sc_bayer-dither", SH, 1.5),
-    fx("rd_datamosh-melt", NE, 1.8, label="NO TIMELINE"),
+    fx("rd_datamosh-melt", NE, 1.8, label="NO TIMELINE|P 001 · MV 24 px"),
     fx("sc_point-cloud", JT, 1.9, step=6)],
   use="Coding, hacker aesthetic, electronic music.")
 
@@ -419,14 +419,14 @@ S("hello-marina-postcard", "Hello Marina", C, "soft", "Sweet souvenir edit: foil
     fx("pk_foil-balloons", 0.1, 2.0, word="MARINA"),
     fx("pk_string-lights", SH, 1.5),
     fx("pk_keyhole", NE, 1.8),
-    fx("pk_gold-signature", JT, 1.9, label="edited by Claude")],
+    fx("pk_gold-signature", JT, 1.9, label="EDITED BY CLAUDE|Nº 0001 · MARINA")],
   use="Couples, birthdays, sweet travel memories.")
 
 S("chess-move-strategy", "Strategy Move", C, "editorial", "Smart-move storytelling: a chess move, a quadrant chart, a balance and a calendar marked today.",
   "nordic", cap("clean", hl="#1F6FEB"), "minimal", [
     fx("ls_chess-move", 0.1, 2.1, notation="e4", word="the opening"),
     fx("sc_quadrant", SH, 1.5, up="Easy", down="Hard", left="Slow", right="Fast", tag="phone + Claude"),
-    fx("versus", NE, 1.8, left="Editor", leftVal="hours", right="Claude", rightVal="seconds", metric="TIME TO EDIT"),
+    fx("versus", NE, 1.8, left="Editor", leftVal=3, right="Claude", rightVal=97, metric="TIME TO EDIT"),
     fx("calendar", JT, 1.9, month="December", year=2026, firstWeekday=1, days=31, target=15, tag="EDITED")],
   use="Business, strategy, decision content.")
 

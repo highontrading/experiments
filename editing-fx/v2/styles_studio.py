@@ -66,7 +66,7 @@ S("gallery-sculpture", "Gallery Sculpture", C, "art", "He becomes the exhibit: m
     fx("pk_marble-statue", 0.2, 2.2, title="Figure in Ecru", meta="Concrete · 2026"),
     title("STUDY Nº 1", 2.6, 1.8, "fade", "instrument-serif", 0.14, "xl", behind=True),
     fx("pu_turntable", 4.6, 2.0),
-    fx("rd_gallery-placard", 7.0, 2.0, artist="Unknown", year="2026", medium="Cotton, wool, silver", lot="Room 04"),
+    fx("rd_gallery-placard", 7.0, 2.0, artist="Unknown", year="2026", medium="Cotton, wool,|silver", lot="Room 04"),
     zoom(9.2, "slow", 1.08),
     fx("pk_shadow-box", 10.4, 2.0, plaque="Nº 01 · Study in Ecru"),
     text("one of one.", 12.8, 2.0, "fade", "instrument-serif-italic", 0.84, "l")],

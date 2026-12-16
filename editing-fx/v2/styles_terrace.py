@@ -29,7 +29,7 @@ S("perfume-campaign", "Perfume Campaign", C, "luxury", "A fragrance-ad opener, s
     zoom(A1, "slow", 1.05, 1.1),
     title("*basics,* they said", A2, 1.0, "blur", "instrument-serif-italic", 0.2, "l"),
     fx("pk_star-filter", A3, 1.0, label="Then explain this", sub="star filter · 6 point"),
-    fx("pk_gold-signature", A4, 2.1, label="Edited by Claude"),
+    fx("pk_gold-signature", A4, 2.1, label="EDITED BY CLAUDE|Nº 0001 · DUBAI"),
     fx("pk_champagne", A5, 1.6, title="Not me.", sub="Claude.")],
   use="Beauty, fragrance, premium brand stories.")
 
@@ -38,16 +38,16 @@ S("gold-leaf-truth", "Gold Leaf Truth", C, "luxury", "Warm Gold 200 film, a gild
     fx("cs_gold-leaf", 0.1, 2.3, word="Lie", top="THE BIGGEST", sub="right now"),
     title("It only does *basics.*", A1, 1.1, "rise", "dm-serif", 0.2, "l"),
     fx("glass-text", A3, 1.0, word="Explain"),
-    fx("rd_foil-emboss", A4, 2.1, word="Claude", meta="EDITED THIS ENTIRE VIDEO"),
+    fx("rd_foil-emboss", A4, 2.1, word="Claude", meta="Hot foil|edited this entire video"),
     fx("rd_gilded-frame", A5, 1.6, title="Not me.", meta="Claude · 2026 · Dubai")],
   use="Premium personal brands, coaches, jewellery.", vol=0.1)
 
 S("tabloid-front-page", "Tabloid Front Page", C, "editorial", "Breaking-news energy: her claim on a front page, a punch on 'basics', a score card and a correction stamp.",
   "punchy", cap("boxed", up=True), "pulse", [
-    fx("press-front", 0.1, 2.3, paper="THE DAILY EDIT", headline="Biggest *lie* right now", kicker="BREAKING", deck="Is Claude editing all hype?"),
+    fx("press-front", 0.1, 2.3, paper="THE DAILY EDIT", headline="Biggest|*Lie*|Right Now", kicker="BREAKING", deck="Is Claude editing all hype?"),
     zoom("basics", "punch", 1.15),
     fx("rd_news-ticker", A2, 1.0, headline="It only does basics?", kicker="LIVE"),
-    fx("versus", A4, 2.1, left="Me", leftVal="0%", right="Claude", rightVal="100%", metric="OF THIS VIDEO EDITED"),
+    fx("versus", A4, 2.1, left="Me", leftVal=0, right="Claude", rightVal=100, metric="OF THIS VIDEO EDITED"),
     fx("rd_strike-replace", A5, 1.6, old="Me", word="Claude", label="CORRECTION")],
   use="Hot takes, news-style commentary, debunks.")
 
@@ -93,7 +93,7 @@ S("blush-editorial", "Blush Editorial", C, "soft", "Blush film tones, a vertical
     title("it only does *basics*", A1, 1.1, "blur", "instrument-serif-italic", 0.2, "l"),
     fx("pk_pro-mist", A3, 1.0, steps=["1/8", "1/4", "1/2"]),
     fx("pk_lace-frame", A4, 2.1, tag="edited by Claude"),
-    fx("pk_wax-seal", A5, 1.6, mono="C", ring="EDITED BY CLAUDE · NOT ME · ", caption="Not me. Claude.")],
+    fx("pk_wax-seal", A5, 1.6, mono="C", ring="EDITED BY CLAUDE · NOT ME · ", caption="Not me.|Claude.")],
   use="Beauty, soft lifestyle, feminine brands.")
 
 S("mood-board-muse", "Mood Board Muse", C, "craft", "Pinterest mood board come alive: pinned notes, washi tape, a sticky note and a paper-collage cut-out of her.",
@@ -111,7 +111,7 @@ S("creator-receipts", "Creator Receipts", C, "creator", "The comment-section edi
     fx("question-box", A1, 1.1, prompt="does Claude only do basics?", answer="watch this", handle="@terrace.talks"),
     fx("dm-chat", A3, 2.4, name="Skeptic", msg1="it only does basics", msg2="explain this then", reply="Claude edited this entire video."),
     zoom("video", "punch", 1.12),
-    fx("like-burst", A5, 1.6, count="100K")],
+    fx("like-burst", A5, 1.6, count=100000)],
   use="Replying to comments, creator debates.")
 
 S("pixel-dream", "Pixel Dream", C, "digital", "Cool digital grade, a pixel-build reveal, a cipher decoding 'BASICS', a dynamic-island alert and a code editor.",
@@ -127,7 +127,7 @@ S("riviera-boarding", "Riviera Boarding", C, "luxury", "Riviera summer tones, a 
   "riviera", cap("elegant"), "pluck", [
     fx("rd_boarding-pass", 0.1, 2.3, **{"from": "DXB"}, fromCity="Dubai", to="LIE", toCity="The Biggest Lie", flight="CL 001", date="15 DEC", gate="NOW", seat="1A"),
     title("only *basics?*", "basics", 1.2, "slide", "dm-serif", 0.2, "l"),
-    fx("pk_plane-window", A3, 1.0, seat="1A", label="Then explain this"),
+    fx("pk_plane-window", A3, 1.0, seat="1A", label="Then explain · this"),
     fx("cs_unboxing-title", A4, 2.1, kicker="NEW IN", title="Claude Edited", foot="THIS ENTIRE VIDEO"),
     fx("pk_roller-shutter", A5, 1.6, line1="not me.", word="Claude", line3="now open")],
   use="Travel, holiday, luxury lifestyle.")
@@ -170,7 +170,7 @@ S("neon-rooftop", "Neon Rooftop", C, "digital", "Daylight turned to neon: glowin
 
 S("old-hollywood", "Old Hollywood", C, "cinema", "Warm black-and-white with a projector title, an iris-out, a clapperboard and a 'FIN' chapter card.",
   "warm-bw", cap("elegant", hl="#EADBB8"), "piano", [
-    fx("rd_projector", 0.1, 2.2, title="The Biggest Lie", sub="Right now"),
+    fx("rd_projector", 0.1, 2.2, title="The Biggest|Lie", sub="Right now"),
     fx("pk_iris-out", A1, 1.1, title="Only basics?", slate="SCENE 2"),
     fx("rd_clapperboard", A3, 1.0, prod="THE EDIT", roll="01", scene="3", take="1", director="CLAUDE", camera="A", date="12.15.26"),
     title("edited by *Claude*", A4, 2.0, "fade", "serif-italic", 0.2, "l"),
@@ -224,7 +224,7 @@ S("tarot-reading", "Tarot Reading", C, "art", "Mystic espresso grade: the lie dr
 
 S("gallery-placard", "Gallery Placard", C, "art", "Museum-white restraint: a gallery placard, an archival print, a marble statue and a plinth label.",
   "natural", cap("minimal"), "minimal", [
-    fx("rd_gallery-placard", 0.1, 2.3, artist="Claude", year="2026", medium="The biggest lie, right now", lot="Nº 01"),
+    fx("rd_gallery-placard", 0.1, 2.3, artist="Claude", year="2026", medium="The biggest lie,|right now", lot="Nº 01"),
     fx("sc_gallery-print", A1, 1.1, title="Only Basics", meta="Archival pigment print", ed="1/1"),
     fx("pk_marble-statue", A3, 1.0, title="Explain This", meta="Marble, 2026"),
     fx("sc_hairline-border", A4, 2.1, fig="Fig. 3", caption="Claude edited this entire video."),
@@ -260,7 +260,7 @@ S("fluted-glass-spa", "Fluted Glass Spa", C, "luxury", "Ice-luxe grade seen thro
 
 S("comic-strip", "Comic Strip", C, "craft", "Pop-comic pages: a speech bubble 'LIE!', a halftone portrait, a pop-art quad and a bubble-gum pop.",
   "kodachrome", cap("comic"), "bouncy", [
-    fx("pk_comic-bubble", 0.1, 2.0, word="LIE!"),
+    fx("pk_comic-bubble", 0.1, 2.0, word="BIG|LIE!"),
     zoom("basics", "punch", 1.15),
     fx("pk_halftone-portrait", A2, 1.0, label="THINK?"),
     fx("pu_pop-art-quad", A4, 2.1, labels=["CLAUDE", "EDITED", "THIS", "VIDEO"]),
@@ -271,7 +271,7 @@ S("crimson-alert", "Crimson Alert", C, "cinema", "Thriller red grade: a negative
   "crimson-noir", cap("clean", up=True, hl="#E63946"), "drone", [
     fx("rd_negative-split", 0.1, 1.8),
     fx("rd_target-lock", A1, 1.1, label="MYTH", subject="BASICS", conf="0.02"),
-    fx("rd_thermal-vision", A3, 1.0, temp="41°", tag="HOT TAKE"),
+    fx("rd_thermal-vision", A3, 1.0, temp=41, tag="HOT TAKE"),
     fx("rd_silhouette", A4, 2.1),
     fx("rd_system-alert", A5, 1.6, title="Not me.", body="Claude edited this entire video.", no="Deny", yes="Accept")],
   use="Thrillers, exposés, dramatic reveals.")
@@ -280,7 +280,7 @@ S("luggage-tag-travel", "Luggage Tag Travel", C, "craft", "Superia travel film w
   "superia", cap("handwritten"), "pluck", [
     fx("cs_luggage-tag", 0.1, 2.0, word="LIE", sub="DXB → right now"),
     fx("pk_envelope", A1, 1.1, label="only basics?", word="Open"),
-    fx("pk_plane-window", A2, 1.0, seat="1A", label="that's what you think"),
+    fx("pk_plane-window", A2, 1.0, seat="1A", label="that's what · you think"),
     fx("rd_origami-fold", A4, 2.1, word="CLAUDE", caption="edited this entire video"),
     fx("pk_pop-up-card", A5, 1.6, cover="Not me", inside="Claude.", note="with love")],
   use="Travel diaries, gifting, wanderlust.")
@@ -323,7 +323,7 @@ S("lipstick-confession", "Lipstick Confession", C, "luxury", "Rose beauty grade,
 
 S("riso-screenprint", "Riso Screenprint", C, "art", "Two-colour print shop: a screenprint pass, a duotone proof, a dot wipe, a paint drip and a stripe wipe.",
   "sunset-pop", cap("kinetic", font="archivo-black"), "bouncy", [
-    fx("rd_screenprint", 0.1, 2.0, label="LIE · 01"),
+    fx("rd_screenprint", 0.1, 2.0, label="LIE · 01|Ink on ivory"),
     fx("pu_duotone", A1, 1.1, label="BASICS", proof="PROOF 2"),
     fx("pu_dot-wipe", A3, 1.0, label="EXPLAIN"),
     fx("pk_paint-drip", A4, 2.1, word="CLAUDE", label="edited this"),
@@ -381,7 +381,7 @@ S("data-receipt", "Data Receipt", C, "creator", "Numbers do the talking: a recei
     fx("rating-stars", A1, 1.1, score=1.0, reviews="“only basics”", product="Claude editing"),
     fx("progress-ring", A3, 1.0, value=100, label="edited", sub="by Claude"),
     fx("kpi-tile", A4, 2.1, label="VIDEO EDITED", value="100", unit="%", delta="+100"),
-    fx("follower-counter", A5, 1.6, handle="@claude", **{"from": 0}, to=100000, week="this week", label="believers")],
+    fx("follower-counter", A5, 1.6, handle="@claude", **{"from": 0}, to=100000, label="believers")],
   use="Results, business, growth content.")
 
 S("chalkboard-cafe", "Chalkboard Café", C, "craft", "Warm café board: a chalk menu special, a letter board, a mug label, latte art and a recipe card.",
@@ -434,23 +434,23 @@ S("auction-house", "Auction House", C, "luxury", "Matte-black auction: a lot car
     fx("rd_auction-lot", 0.1, 2.2, lot="001", title="The Biggest Lie", sub="Claude editing, right now", cur="$"),
     fx("price-tag", A1, 1.1, brand="CLAUDE", item="Basics", detail="only", price="0", currency="$", season="SS27"),
     fx("banknote", A3, 1.0, value="1", words="ONE *Entire* VIDEO", serial="CL 0001 2026", bank="RESERVE OF EDITS", signature="Claude"),
-    fx("rd_crown-drop", A4, 2.1, caption="Lot 1 · Claude edited"),
+    fx("rd_crown-drop", A4, 2.1, caption="Lot 1|Claude edited"),
     fx("rd_gloss-sweep", A5, 1.6, label="Claude.")],
   use="Luxury, collectibles, pricing and value.")
 
 S("podcast-clip", "Podcast Clip", C, "creator", "Audio-first clip: a voice note, a podcast player, now-listening card, an equaliser and a now-playing ending.",
   "matte", cap("fill-sweep"), "pulse", [
-    fx("voice-note", 0.1, 2.0, **{"from": "Her"}, total="0:15", time="now"),
+    fx("voice-note", 0.1, 2.0, **{"from": "Her"}, total=15, time="now"),
     fx("ls_podcast-player", A1, 1.1, show="The Edit", ep="EP 01", title="It only does basics?"),
     fx("ls_waveform-print", A3, 1.0, title="Then explain", no="EP 01", caption="Claude, on the record"),
     fx("rd_equalizer", A4, 2.1, label="EDITED BY CLAUDE", bpm=120),
-    fx("rd_now-playing", A5, 1.6, title="Not me.", artist="Claude", len="0:15")],
+    fx("rd_now-playing", A5, 1.6, title="Not me.", artist="Claude", len=15)],
   use="Podcasts, interviews, voice-led clips.")
 
 S("tilt-shift-world", "Tilt-Shift World", C, "art", "Ektachrome miniature world: tilt-shift, a tiny-me scale figure, a kaleidoscope, giant scale and a cube turn.",
   "ektachrome", cap("slide-up"), "bouncy", [
     fx("pk_tilt-shift-miniature", 0.1, 2.0),
-    fx("pu_tiny-me", A1, 1.1, title="Only basics?", scale="1:87", heightCm="2"),
+    fx("pu_tiny-me", A1, 1.1, title="Only basics?", heightCm="2"),
     fx("pu_kaleidoscope", A3, 1.0, wedges=8),
     fx("giant-scale", A4, 2.1),
     fx("pu_cube-turn", A5, 1.6)],
@@ -461,6 +461,6 @@ S("anagram-wordplay", "Anagram Wordplay", C, "editorial", "Clever type games in 
     fx("pk_anagram", 0.1, 2.0, **{"from": "CLAUDE"}, to="A CLUED"),
     fx("pk_letter-tiles", A1, 1.1, word="BASICS", score="12"),
     fx("pu_word-morph", A3, 1.0, **{"from": "basic"}, to="iconic"),
-    fx("ls_synonyms", A4, 2.1, key="edited", words=["cut", "graded", "crafted", "finished"], chosen="crafted"),
+    fx("ls_synonyms", A4, 2.1, key="edited", words=["cut", "graded", "crafted", "finished"], chosen=2),
     fx("cs_composing-stick", A5, 1.6, word="CLAUDE")],
   use="Writers, brands, clever hooks.")

@@ -345,7 +345,7 @@ S("museum-label", "Museum Label", C, "art", "He is the exhibit: glass vitrine, l
     fx("sc_glass-vitrine", 0.1, 2.1, no="EXHIBIT N° 01", title="The Pause", meta="2026 · Linen, sofa, lamplight"),
     fx("rd_loupe", SB, 1.0, label="Step back", spec="Detail 01"),
     text("really look", RL, 1.0, "fade", "inter-bold", 0.2, "m"),
-    fx("rd_gallery-placard", DR, 1.3, artist="Modern Life", year="2026", medium="The Daily Rush", lot="Room 2"),
+    fx("rd_gallery-placard", DR, 1.3, artist="Modern Life", year="2026", medium="The Daily|Rush", lot="Room 2"),
     fx("ls_audio-guide", TE, 2.0, stop="01", title="Take It Easy")],
   use="Museums, curators, art explainers.")
 
@@ -448,7 +448,7 @@ S("neon-lounge", "Neon Lounge", C, "digital", "After-dark neon bar: a neon sign,
     title("step *back*", SB, 1.0, "neon", "monoton", 0.2, "l"),
     fx("rd_marquee-bulbs", BP, 1.5, word="PAUSE", top="Now showing", bottom="The bigger picture"),
     zoom(DR, "pulse", 1.1),
-    fx("rd_electric-arcs", TE, 2.0, label="charged · take it easy")],
+    fx("rd_electric-arcs", TE, 2.0, label="Charged|take it easy")],
   use="Nightlife, music, bold after-dark edits.")
 
 S("tarot-pause", "Tarot Pause", C, "art", "Mystic reading: a tarot card turns, a crystal-ball spotlight, a fortune and candlelight.",
