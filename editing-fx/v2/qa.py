@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 WS = "/home/user/vfx-ws"
 OUT = f"{WS}/logs/qa.json"
 DEMO = re.compile(r"\b(vibe|velvet|rouge|maison|blush|nocturne|lamp hour|ideabro|theo hart|noah vale|milo|lisbon|"
-                  r"studio session|oversized|homo stilus|riviera)\b", re.I)
+                  r"studio session|oversized|homo stilus|riviera|undefined|NaN)\b", re.I)
 
 
 def scan(mp4):

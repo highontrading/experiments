@@ -25,7 +25,7 @@ S("chrome-myth-buster", "Chrome Myth Buster", C, "digital", "Cold chrome grade, 
 
 S("perfume-campaign", "Perfume Campaign", C, "luxury", "A fragrance-ad opener, soft star-filter glints and a gold signature, like a maison campaign.",
   "cream-fade", cap("elegant", hl="#E9D8B4"), "minimal", [
-    fx("pk_perfume-campaign", 0.1, 2.3, top="Maison Claude · Dubai", word="The Lie", sub="Eau de Edit · 15 sec"),
+    fx("pk_perfume-campaign", 0.1, 2.3, top="Maison Claude · Dubai", word="Eau de Claude", sub="Eau de Edit · 15 sec"),
     zoom(A1, "slow", 1.05, 1.1),
     title("*basics,* they said", A2, 1.0, "blur", "instrument-serif-italic", 0.2, "l"),
     fx("pk_star-filter", A3, 1.0, label="Then explain this", sub="star filter · 6 point"),
@@ -216,7 +216,7 @@ S("golden-hour-sunday", "Golden Hour Sunday", C, "soft", "Sunset gold on skin, a
 S("tarot-reading", "Tarot Reading", C, "art", "Mystic espresso grade: the lie drawn as a tarot card, a crossword clue, dice and a constellation of her name.",
   "espresso", cap("magazine"), "drone", [
     fx("rd_tarot-card", 0.1, 2.3, numeral="XVI", title="The Lie"),
-    fx("pk_crossword", A1, 1.1, word="BASICS", clue="What it only does (6)", num="7"),
+    fx("pk_crossword", A1, 1.1, word="BASICS", clue="A rosy glow (5)", num="7"),
     fx("rd_dice-roll", A3, 1.0, a=6, b=6, word="EXPLAIN"),
     fx("pu_constellation", A4, 2.1, name="Claude", meta="edited this entire video"),
     fx("rd_halo", A5, 1.6)],

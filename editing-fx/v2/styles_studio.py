@@ -85,7 +85,7 @@ S("magazine-cover-noir", "Magazine Cover", C, "editorial", "A monthly cover shoo
 
 S("perfume-ad", "Perfume Campaign", C, "luxury", "A fragrance spot: perfume campaign title, slow push, smoke, a glass vitrine and a gold signature.",
   "teal-noir", NOC, "drone", [
-    fx("pk_perfume-campaign", 0.2, 2.2, top="Eau de Parfum", word="Concrete", sub="Pour homme · 50 ml"),
+    fx("pk_perfume-campaign", 0.2, 2.2, top="Maison Béton · Studio", word="Eau de Béton", sub="Pour homme · 50 ml"),
     fx("smoke-fog", 2.8, 2.0),
     title("*Concrete*", 5.0, 2.0, "blur", "instrument-serif-italic", 0.14, "xl", behind=True),
     fx("sc_glass-vitrine", 7.2, 2.0, no="EXHIBIT N° 01", title="Concrete", meta="Pour homme · 2026"),
