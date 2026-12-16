@@ -85,7 +85,21 @@ _fix = inspect.getsource(bridge._Handler.do_GET)
 _hook = "            data = f.read()"
 assert _hook in _fix, "engine changed: params fix disabled"
 _fix = _fix.replace(_hook, _hook + "\n        if ext == '.js' and b'k.params' in data and '/effects/' in p.replace(os.sep, '/'):\n"
-                    "            data = data.replace(b'k.params', b'this.params')")
+                    "            data = data.replace(b'k.params', b'this.params')\n"
+                    "        if ext == '.js' and '/effects/' in p.replace(os.sep, '/'):\n"
+                    "            for _o, _n in _DETEXT.get(os.path.basename(p)[:-3], ()):\n"
+                    "                data = data.replace(_o.encode(), _n.encode())")
+# A few effects print sample-brand copy that no param reaches; serve them with neutral wording instead.
+bridge._DETEXT = {
+    "pu_code-editor": [(">subject.vibe</span>", ">scene.edit</span>")],
+    "pu_lock-screen": [("<span>VIBE</span>", "<span>LTE</span>")],
+    "rd_cameo": [("Nº 07 · Rouge Noir", "Nº 07 · Portrait")],
+    "rd_barcode-scan": [("Rouge Noir — Atelier", "Wardrobe — Look file")],
+    "marker-highlight": [(">VIBE FX<", ">EDITING FX<")],
+    "rd_boarding-pass": [("Rouge <i>Air</i>", "Marina <i>Air</i>")],
+    "pk_bobblehead": [("NO. 07 / 100 · BLUSH", "NO. 07 / 100 · LIMITED")],
+    "pu_constellation": [("<i>Homo</i> Stilus", "<i>The</i> Edit")],
+}
 _ns = {}
 exec(compile("class _X:\n" + _fix, bridge.__file__, "exec"), bridge.__dict__, _ns)
 bridge._Handler.do_GET = _ns["_X"].do_GET

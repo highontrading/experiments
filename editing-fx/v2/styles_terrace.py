@@ -98,7 +98,7 @@ S("blush-editorial", "Blush Editorial", C, "soft", "Blush film tones, a vertical
 
 S("mood-board-muse", "Mood Board Muse", C, "craft", "Pinterest mood board come alive: pinned notes, washi tape, a sticky note and a paper-collage cut-out of her.",
   "cream-fade", cap("serif-mix"), "pluck", [
-    fx("pk_mood-board", 0.1, 2.3, note1="the biggest lie", note2="right now", card="Claude editing"),
+    fx("pk_mood-board", 0.1, 2.3, note1="the biggest lie", note2="right now", card="Claude|edit Nº 01"),
     fx("pk_washi-tape", A1, 1.1, words=["only", "basics?"]),
     fx("pk_sticky-note", A2, 1.0, line1="that's what", line2="you think,", line3="right?"),
     fx("cs_paper-collage", A4, 2.1),

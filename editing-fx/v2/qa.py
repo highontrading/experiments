@@ -13,11 +13,11 @@ def scan(mp4):
     sid = os.path.basename(mp4)[:-4]
     hits = []
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run(["nice", "-n", "19", "ffmpeg", "-v", "error", "-i", mp4, "-vf", "fps=3,scale=720:-2", f"{d}/%04d.png"], check=True)
+        subprocess.run(["nice", "-n", "19", "ffmpeg", "-v", "error", "-i", mp4, "-vf", "fps=2,scale=720:-2", f"{d}/%04d.png"], check=True)
         for f in sorted(glob.glob(f"{d}/*.png")):
             txt = subprocess.run(["nice", "-n", "19", "tesseract", f, "-", "--psm", "11"], capture_output=True, text=True).stdout
             for m in DEMO.finditer(txt):
-                hits.append([round((int(os.path.basename(f)[:4]) - 1) / 3, 1), m.group(0)])
+                hits.append([round((int(os.path.basename(f)[:4]) - 1) / 2, 1), m.group(0)])
     return sid, {"mtime": os.path.getmtime(mp4), "hits": hits}
 
 
@@ -25,7 +25,7 @@ def main():
     qa = json.load(open(OUT)) if os.path.exists(OUT) else {}
     todo = [p for p in glob.glob(f"{WS}/output/*.mp4") if not os.path.basename(p).startswith("pilot")
             and qa.get(os.path.basename(p)[:-4], {}).get("mtime") != os.path.getmtime(p)]
-    with ThreadPoolExecutor(2) as ex:
+    with ThreadPoolExecutor(4) as ex:
         for sid, r in ex.map(scan, todo):
             qa[sid] = r
             json.dump(qa, open(OUT, "w"), indent=0)
