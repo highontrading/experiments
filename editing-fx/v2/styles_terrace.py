@@ -99,7 +99,7 @@ S("blush-editorial", "Blush Editorial", C, "soft", "Blush film tones, a vertical
 S("mood-board-muse", "Mood Board Muse", C, "craft", "Pinterest mood board come alive: pinned notes, washi tape, a sticky note and a paper-collage cut-out of her.",
   "cream-fade", cap("serif-mix"), "pluck", [
     fx("pk_mood-board", 0.1, 2.3, note1="the biggest lie", note2="right now", card="Claude|edit Nº 01"),
-    fx("pk_washi-tape", A1, 1.1, words=["only", "basics?"]),
+    fx("pk_washi-tape", A1, 1.1, words=["only", "basics?", "Nº 01 — the big lie"]),
     fx("pk_sticky-note", A2, 1.0, line1="that's what", line2="you think,", line3="right?"),
     fx("cs_paper-collage", A4, 2.1),
     fx("pk_postage-stamp", A5, 1.6, value="01", caption="Edited by Claude", city="Dubai")],
@@ -296,7 +296,7 @@ S("hologram-future", "Hologram Future", C, "digital", "Sci-fi interface: she tur
 
 S("ballet-pastel", "Ballet Pastel", C, "soft", "Pastel ballet softness: iced script, a daisy chain, pearl type, a heart locket and falling petals.",
   "pastel", cap("aesthetic", hl="#F4C6D7"), "piano", [
-    fx("pk_icing-script", 0.1, 2.0, word="the lie"),
+    fx("ls_velvet-script", 0.1, 2.0, word="lie"),
     fx("pk_daisy-chain", A1, 1.1, count=14),
     fx("pk_cast-shadow-type", A2, 1.0, word="think"),
     fx("pk_locket", A4, 2.1, monogram="C", inscription="edited this entire video"),
