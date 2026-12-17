@@ -1,0 +1,7 @@
+build/*
+!build/vo/
+!build/sfx/
+build/vo/l??.wav
+build/vo/l??_t.wav
+node_modules
+__pycache__/

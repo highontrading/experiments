@@ -1,0 +1,20 @@
+{
+  "voice": "6qL48o1LBmtR94hIYAQh",
+  "voice_name": "Monika Sogam (ElevenLabs, Indian English, narrative)",
+  "model": "eleven_multilingual_v2",
+  "lines": [
+    {"id": "l01", "text": "Close your eyes."},
+    {"id": "l02", "text": "Now... find a book you can read."},
+    {"id": "l03", "text": "For a blind girl, the world is full of books she cannot read."},
+    {"id": "l04", "text": "In 2007, their school in Kalaburagi closed without warning."},
+    {"id": "l05", "text": "One man refused to let their learning end."},
+    {"id": "l06", "text": "It began again in a single room. One teacher. One student."},
+    {"id": "l07", "text": "Today, more than seventy-five girls call Ambubai School home."},
+    {"id": "l08", "text": "And now, they have a library of their own."},
+    {"id": "l09", "text": "A Braille library."},
+    {"id": "l10", "text": "Here, every book is read with the fingertips."},
+    {"id": "l11", "text": "Six dots. Sixty-three patterns. A whole world, in their hands."},
+    {"id": "l12", "text": "Girls from this school have topped their class, found their voice in music, and dream of teaching English."},
+    {"id": "l13", "text": "Help us fill these shelves. Gift a Braille book."}
+  ]
+}
