@@ -11,6 +11,7 @@ cd "$(dirname "$0")"
 WHAT="${1:-all}"
 
 [[ -f build/img/whole_school.jpg ]] || python3 prep_images.py
+[[ -f build/clips/index.js ]] || python3 prep_clips.py
 [[ -f build/vo/l13_c.wav ]] || { python3 tools_vo.py && python3 tools_vo_tighten.py; }
 python3 film/timeline.py
 

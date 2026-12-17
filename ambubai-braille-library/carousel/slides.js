@@ -6,6 +6,9 @@ const W = 1080, H = 1350, DUR = 6.5;
 const S = +(new URLSearchParams(location.search).get("s") || 1);
 const cv = document.getElementById("cv"), c = cv.getContext("2d");
 const dot = K.dot;
+// real footage from the library opening (19 Dec 2024), by slide
+const USES = { 3: [{ name: "whole_school", at: 2.4 }], 4: [{ name: "library_sign", at: 0.4 }, { name: "fingertips", at: 0.8 }] }[S] || [];
+const vid = (name, t, still) => K.vidAt(USES, name, t) || IMG[still];
 
 function riseBraille(c, t, lay, t0, r, way, stagger = 0.05) {
   let ci = -1, last = "";
@@ -122,8 +125,8 @@ function slide3(c, t) {
   K.label(c, `${n}+ girls, ages 6 to 18.`, 160, 810, { font: F.sans(30, 700), color: C.blue, align: "left", alpha: a2 });
   K.label(c, "Free education, meals, care and a safe home.", 160, 850, { font: F.sans(30, 500), color: C.muted, align: "left", alpha: a2 });
   const p = spring(t, 2.6, 1.0, 5, 6.5), z = 1 + 0.05 * win(2.6, DUR, t);
-  if (p > 0) K.photo(c, IMG.whole_school, 560, 1060 + (1 - p) * 260, 860, 330,
-    { rot: -2 * p, zoom: z * 1.05, fy: 0.42, alpha: clamp(p * 2), radius: 24 });
+  if (p > 0) K.photo(c, vid("whole_school", t, "whole_school"), 560, 1060 + (1 - p) * 260, 860, 330,
+    { rot: -2 * p, zoom: 1.02, fy: 0.45, alpha: clamp(p * 2), radius: 24 });
   chrome(c, t, false);
 }
 
@@ -133,8 +136,8 @@ function slide4(c, t) {
   K.textBlock(c, t, { lines: ["Now, a library", "*of their own.*"], x: 80, y: 268, size: 100, lh: 108, align: "left", times: tl(0.25, 6, 0.1) });
   const z = 1 + 0.05 * win(0.6, DUR, t);
   const p1 = spring(t, 0.6, 1.0, 5, 6.5), p2 = spring(t, 1.05, 1.0, 5, 6.5);
-  if (p1 > 0) K.photo(c, IMG.girls_books, 410 - (1 - p1) * 700, 640, 640, 360, { rot: -3 - (1 - p1) * 6, zoom: z, fy: 0.62, alpha: clamp(p1 * 2), radius: 22 });
-  if (p2 > 0) K.photo(c, IMG.braille_reader, 815 + (1 - p2) * 500, 760, 380, 430, { rot: 4 + (1 - p2) * 8, zoom: z * 1.1, fx: 0.6, fy: 0.85, alpha: clamp(p2 * 2), radius: 22 });
+  if (p1 > 0) K.photo(c, vid("library_sign", t, "girls_books"), 410 - (1 - p1) * 700, 640, 640, 360, { rot: -3 - (1 - p1) * 6, zoom: 1.0, fy: 0.45, alpha: clamp(p1 * 2), radius: 22 });
+  if (p2 > 0) K.photo(c, vid("fingertips", t, "braille_reader"), 815 + (1 - p2) * 500, 760, 380, 430, { rot: 4 + (1 - p2) * 8, zoom: 1.5, fx: 0.6, fy: 0.95, alpha: clamp(p2 * 2), radius: 22 });
   const na = ss(1.9, 2.3, t);
   if (na > 0) {
     K.label(c, "read by touch", 840, 1030, { font: F.hand(50), color: C.navy, alpha: na });
@@ -190,7 +193,8 @@ function slide5(c, t) {
 }
 
 const SLIDES = [slide1, slide2, slide3, slide4, slide5];
-function renderAt(t) {
+async function renderAt(t) {
+  await K.vidPreload(USES, t);
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = "none";
   SLIDES[S - 1](c, t);
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = "none";

@@ -384,7 +384,45 @@ function arrow(c, x0, y0, x1, y1, p, color, lw = 4, bend = 0.25) {
   c.restore();
 }
 
-window.K = { clamp, lerp, win, smooth, ss, outCubic, outQuint, inCubic, inOut, outBack, spring, rnd,
+// ----------------------------------------------------------------- video --
+// Real footage is played from JPEG frame sequences (build/clips/<name>/f0001.jpg, 30 fps),
+// so every frame stays exact. A page lists its uses: { name, at } = clip starts at page time `at`.
+// renderAt awaits K.vidPreload(uses, t) before drawing; scenes then call K.vidAt(uses, name, t).
+const VC = new Map();
+let VBASE = "../build/clips/";
+function vidIndex(uses, name, t) {
+  const u = uses.find((u) => u.name === name && t >= u.at - 0.05 && t < (u.until ?? 1e9));
+  if (!u) return null;
+  const n = (window.CLIPS || {})[name] || 1;
+  return { name, i: Math.max(1, Math.min(n, Math.round((t - u.at) * 30 * (u.speed || 1)) + 1 + (u.skip || 0))) };
+}
+function vidLoad(name, i) {
+  const key = name + "/" + i;
+  if (VC.has(key)) return VC.get(key).p;
+  const img = new Image();
+  img.src = `${VBASE}${name}/f${String(i).padStart(4, "0")}.jpg`;
+  const entry = { img, ready: false, p: null };
+  entry.p = img.decode().then(() => { entry.ready = true; });
+  VC.set(key, entry);
+  if (VC.size > 120) VC.delete(VC.keys().next().value);
+  return entry.p;
+}
+function vidPreload(uses, t) {
+  const ps = [];
+  for (const u of uses) {
+    const v = vidIndex(uses, u.name, t);
+    if (v) { ps.push(vidLoad(v.name, v.i)); if (v.i < ((window.CLIPS || {})[v.name] || 1)) vidLoad(v.name, v.i + 1); }
+  }
+  return Promise.all(ps);
+}
+function vidAt(uses, name, t) {
+  const v = vidIndex(uses, name, t);
+  if (!v) return null;
+  const e = VC.get(v.name + "/" + v.i);
+  return e && e.ready ? e.img : null;
+}
+
+window.K = { vidPreload, vidAt, clamp, lerp, win, smooth, ss, outCubic, outQuint, inCubic, inOut, outBack, spring, rnd,
   C, F, IMG, loadImages, loadFonts, brailleCells, brailleLayout, dotXY, dot, ink, sprites,
   paper, grain, vignette, bgPaper, bgSky, bgFlat, textBlock, label, wrap, cover, rrect, photo,
   clipDots, clipCircle, scribble, arrow };

@@ -195,6 +195,9 @@ place(fx, faded(load("sfx/page.wav", -12), 0.02, 0.4), 5.25, 0.45)
 place(fx, faded(load("sfx/page.wav", -12), 0.02, 0.4), 30.45, 0.4)
 place(fx, faded(load("sfx/yard.wav", -20), 1.0, 1.4), 27.1, 0.7)
 place(fx, faded(load("sfx/book.wav", -12), 0.01, 0.5), Wd("l13", 8) + 0.05, 0.35)
+# the girls really singing at the opening (from the school's video), under "found their voice in music"
+real = buf()
+place(real, faded(hp(load("sfx/singing.wav", -6), 120), 0.9, 1.2), 46.2, 1.0)
 
 # ---------------------------------------------------------------------- vo --
 for k, v in TL["vo"].items():
@@ -223,6 +226,9 @@ fx = fx * 0.8 + verb(fx, 1.8, 0.45, 0.25, 4) * 0.2
 vo = vo + verb(vo, 1.2, 0.25, 0.08, 5)
 
 music = piano * 0.42 + pad * 1.1 + bass * 0.5 + bells * 0.6
+# the score steps back while the real singing plays
+music *= (1 - 0.55 * np.interp(np.arange(N) / SR, [45.8, 46.8, 53.2, 54.4], [0, 1, 1, 0]))[:, None]
+music = music + np.tanh(real * 2.6) * 0.75
 # section dynamics: hush in the hook, lift at the library, swell at the world, breathe out at the end
 tt = np.arange(N) / SR
 dyn = np.interp(tt, [0, 5, 10.2, 18.6, 30.3, 43.4, 46, 54.5, 58, 60], [0.75, 0.85, 0.8, 0.9, 1.08, 1.18, 1.05, 1.12, 1.0, 0.0])
@@ -248,6 +254,6 @@ if os.environ.get("STEMS"):
     m = music * duck[:, None]
     print("stem rms dB  music %.1f  (piano %.1f pad %.1f bass %.1f bells %.1f)  fx %.1f  vo %.1f" % (
         db(m), db(piano * 0.42), db(pad * 0.55), db(bass * 0.5), db(bells * 0.6), db(fx), db(vo)))
-    for a, b in [(0, 5), (10, 18), (30, 36), (43, 46), (54, 60)]:
+    for a, b in [(0, 5), (10, 18), (30, 36), (43, 46), (46.5, 54), (54, 60)]:
         i, j = int(a * SR), int(b * SR)
         print(f"  {a:>4}-{b:<4} music {db(m[i:j]):6.1f}  fx {db(fx[i:j]):6.1f}  vo {db(vo[i:j]):6.1f}")

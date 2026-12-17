@@ -8,6 +8,15 @@ const buf = document.createElement("canvas"); buf.width = W; buf.height = H;
 const bc = buf.getContext("2d");
 
 const V = (l) => TL.vo[l].t;
+// Real footage from the school's "braille library opening program" video (19 Dec 2024): clip, film time it starts.
+const USES = [
+  { name: "whole_school", at: 27.25 },
+  { name: "library_sign", at: 30.45, until: 33.7 },
+  { name: "shelves", at: 33.6 },
+  { name: "fingertips", at: 35.7 },
+  { name: "singing", at: 46.0 },
+];
+const vid = (name, t, still) => K.vidAt(USES, name, t) || IMG[still];
 const Wd = (l, i) => TL.words[l][Math.min(i, TL.words[l].length - 1)][1];
 const Ws = (l, idx) => idx.map((i) => Wd(l, i));
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -244,7 +253,7 @@ function S5(c, t) {
   // the whole school appears through a growing halftone
   const hp = win(reveal, reveal + 1.0, t);
   if (hp > 0) {
-    const sc = 1 + 0.04 * win(reveal, 30.7, t);
+    const sc = 1.02;
     c.save();
     if (hp < 1) {
       c.beginPath();
@@ -255,15 +264,16 @@ function S5(c, t) {
       }
       c.clip();
     }
-    K.photo(c, IMG.whole_school, 540, 720, 920, 612, { border: 0, radius: 30, zoom: sc, fy: 0.55, shadowBlur: hp >= 1 ? 50 : 0 });
+    const ws = vid("whole_school", t, "whole_school");
+    K.photo(c, ws, 540, 720, 920, 612, { border: 0, radius: 30, zoom: sc, fy: 0.5, shadowBlur: hp >= 1 ? 50 : 0 });
     c.restore();
-    if (hp >= 1) K.photo(c, IMG.whole_school, 540, 720, 920, 612, { radius: 30, zoom: sc, fy: 0.55 });
+    if (hp >= 1) K.photo(c, ws, 540, 720, 920, 612, { radius: 30, zoom: sc, fy: 0.5 });
   }
   // a few moments from school life
   const cards = [
     { k: "yoga", x: 190, y: 380, rot: -7, s: 280, at: 28.35, from: [-400, -60], fx: 0.5, fy: 0.45 },
     { k: "crafts", x: 895, y: 400, rot: 6, s: 280, at: 28.55, from: [400, -60], fx: 0.5, fy: 0.5 },
-    { k: "skipping", x: 205, y: 1035, rot: 5, s: 250, at: 28.8, from: [-380, 120], fx: 0.5, fy: 0.42 },
+    { k: "skipping", x: 200, y: 985, rot: 5, s: 236, at: 28.8, from: [-380, 120], fx: 0.5, fy: 0.42 },
   ];
   for (const k of cards) {
     const p = spring(t, k.at, 0.9, 5, 7);
@@ -289,10 +299,12 @@ function S6(c, t) {
     times: Ws("l08", [0, 1, 4, 5, 6, 7, 8]), out: [t9 - 0.35, t9 + 0.05] });
   K.textBlock(c, t, { lines: ["A *Braille Library.*"], x: 540, y: 400, size: 118, times: Ws("l09", [0, 1, 2]) });
   braille(c, t, s6br, { r: 7.8, t0: t9 + 0.25, stagger: 0.045, way: "sky" });
+  K.label(c, "OPENED 19 DECEMBER 2024", 540, 584, { font: F.sans(24, 700), color: C.blue, tracking: 4, alpha: ss(t9 + 0.7, t9 + 1.1, t) });
   const p1 = spring(t, 30.55, 1.0, 5, 6.5), p2 = spring(t, 31.25, 1.0, 5, 6.5);
   const zoom = 1 + 0.06 * win(30.5, 36.3, t);
-  if (p1 > 0) K.photo(c, IMG.girls_books, 520 - (1 - p1) * 900, 905, 860, 484,
-    { rot: -3 - (1 - p1) * 6, zoom, fy: 0.62, alpha: clamp(p1 * 2) });
+  const lib = t < t9 - 0.05 ? vid("library_sign", t, "girls_books") : vid("shelves", t, "girls_books");
+  if (p1 > 0) K.photo(c, lib, 520 - (1 - p1) * 900, 905, 860, 484,
+    { rot: -3 - (1 - p1) * 6, zoom: t < t9 - 0.05 ? 1.0 : 1.04, fy: 0.45, alpha: clamp(p1 * 2) });
   if (p2 > 0) K.photo(c, IMG.braille_pages, 700 + (1 - p2) * 700, 1335, 540, 600,
     { rot: 4 + (1 - p2) * 8, zoom: zoom * 1.05, fx: 0.55, fy: 0.42, alpha: clamp(p2 * 2) });
   const na = ss(t9 + 0.6, t9 + 1.1, t);
@@ -310,19 +322,8 @@ function S6(c, t) {
 function S7a(c, t) {
   K.bgPaper(c, W, H);
   const u = inOut(win(36.0, 40.6, t));
-  const zoom = 1.02 + 0.3 * u;
-  K.photo(c, IMG.braille_reader, 540, 790, 920, 1060, { zoom, fx: 0.6, fy: 0.86, rot: -0.6, radius: 30 });
-  // touch ripples where the fingers rest on the page
-  c.save(); c.beginPath(); c.roundRect(80, 260, 920, 1060, 30); c.clip();
-  const fx = lerp(612, 640, u), fy = lerp(1040, 1080, u);
-  for (const at of [37.0, 37.9, 38.8, 39.7]) {
-    const q = win(at, at + 1.5, t);
-    if (q > 0 && q < 1) {
-      c.globalAlpha = (1 - q) * 0.7; c.strokeStyle = "#fff"; c.lineWidth = 3;
-      c.beginPath(); c.ellipse(fx, fy, 20 + outCubic(q) * 150, (20 + outCubic(q) * 150) * 0.45, 0, 0, Math.PI * 2); c.stroke();
-    }
-  }
-  c.restore();
+  const zoom = 1.05 + 0.22 * u;
+  K.photo(c, vid("fingertips", t, "braille_reader"), 540, 790, 920, 1060, { zoom, fx: 0.58, fy: 0.95, rot: -0.6, radius: 30 });
   K.textBlock(c, t, { lines: ["Here, every book is read", "with the *fingertips.*"], x: 540, y: 1500, size: 82, lh: 96,
     times: Ws("l10", range(0, 7)) });
 }
@@ -432,20 +433,23 @@ function note(c, x, y, s, color) {
   c.restore();
 }
 const STATS = [
-  { y: 720, at: () => Wd("l12", 5), badge: "87%", title: "Topped her school", sub: "Shruthi \u00b7 SSLC exams, 2018" },
-  { y: 1030, at: () => Wd("l12", 8), badge: "note", title: "Found her voice in music", sub: "Deepa Nayak \u00b7 92.35% in Class 10" },
-  { y: 1340, at: () => Wd("l12", 12), badge: "Aa", title: "Dreams of teaching English", sub: "Shruthi \u00b7 aiming to be a professor" },
+  { y: 830, at: () => Wd("l12", 5), badge: "87%", title: "Topped her school", sub: "Shruthi \u00b7 SSLC exams, 2018" },
+  { y: 1120, at: () => Wd("l12", 8), badge: "note", title: "Found her voice in music", sub: "Deepa Nayak \u00b7 92.35% in Class 10" },
+  { y: 1410, at: () => Wd("l12", 12), badge: "Aa", title: "Dreams of teaching English", sub: "Shruthi \u00b7 aiming to be a professor" },
 ];
 function S8(c, t) {
   K.bgPaper(c, W, H);
-  K.textBlock(c, t, { lines: ["Girls from *this school*"], x: 540, y: 460, size: 86, times: Ws("l12", [0, 1, 2, 3]) });
+  const pv = spring(t, 46.2, 1.0, 5, 6.5);
+  if (pv > 0) K.photo(c, vid("singing", t, "stage"), 540, 360 - (1 - pv) * 120, 900, 380,
+    { rot: -1.5 * pv, zoom: 1.12, fy: 0.3, alpha: clamp(pv * 2), radius: 26 });
+  K.textBlock(c, t, { lines: ["Girls from *this school*"], x: 540, y: 670, size: 80, times: Ws("l12", [0, 1, 2, 3]) });
   for (const [i, s] of STATS.entries()) {
     const p = spring(t, s.at() - 0.1, 0.9, 5, 7);
     if (p <= 0) continue;
     const dx = (1 - p) * (i % 2 ? -260 : 260);
     c.save(); c.globalAlpha = clamp(p * 1.6); c.translate(540 + dx, s.y); c.rotate((1 - p) * (i % 2 ? -0.05 : 0.05));
     c.shadowColor = "rgba(11,37,69,0.16)"; c.shadowBlur = 44; c.shadowOffsetY = 16;
-    c.fillStyle = "#fff"; K.rrect(c, -460, -125, 920, 250, 36); c.fill(); c.shadowColor = "transparent";
+    c.fillStyle = "#fff"; K.rrect(c, -460, -122, 920, 244, 36); c.fill(); c.shadowColor = "transparent";
     // badge
     const bp = spring(t, s.at() + 0.1, 0.7, 5, 8);
     c.save(); c.translate(-325, 0); c.scale(bp, bp);
@@ -457,7 +461,7 @@ function S8(c, t) {
     K.label(c, s.sub, -195, 46, { font: F.sans(29, 500), color: C.muted, align: "left" });
     c.restore();
   }
-  K.label(c, "From the school\u2019s success stories", 540, 1580, { font: F.hand(48), color: C.muted, alpha: ss(52.6, 53.1, t) });
+  K.label(c, "From the school\u2019s success stories", 540, 1618, { font: F.hand(48), color: C.muted, alpha: ss(52.6, 53.1, t) });
 }
 
 // ------------------------------------------------------------------ S9 --
@@ -503,7 +507,8 @@ const SCENES = [
   { a: 53.9, b: 60.5, draw: S9, enter: { type: "dots", a: 53.9, b: 54.6, origin: [540, 1920], cell: 110 } },
 ];
 function reset(g) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = "none"; g.globalCompositeOperation = "source-over"; g.shadowColor = "transparent"; }
-function renderAt(t) {
+async function renderAt(t) {
+  await K.vidPreload(USES, t);
   reset(c);
   c.fillStyle = C.paper; c.fillRect(0, 0, W, H);
   for (const s of SCENES) {
@@ -530,7 +535,7 @@ function renderAt(t) {
 window.renderAt = renderAt;
 window.SLIDE_INFO = { dur: TL.dur, fps: TL.fps, w: W, h: H };
 const imgs = {};
-for (const k of ["braille_pages", "braille_reader", "girls_books", "whole_school", "skipping", "yoga", "crafts"]) imgs[k] = `../build/img/${k}.jpg`;
+for (const k of ["braille_pages", "braille_reader", "girls_books", "whole_school", "skipping", "yoga", "crafts", "stage"]) imgs[k] = `../build/img/${k}.jpg`;
 imgs.logo = "../build/img/logo.png";
 window.stageReady = Promise.all([K.loadFonts(), K.loadImages(imgs)]).then(() => { K.sprites("paper"); renderAt(0); });
 })();

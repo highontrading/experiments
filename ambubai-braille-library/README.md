@@ -14,7 +14,8 @@ Girls, about its new Braille library. The story, script and sources are in [STOR
 ## How it is made
 
 Every frame is drawn in code on a canvas (`renderAt(t)`) and rendered with headless Chromium,
-like `../vibe-editing-film`. No AI-generated pictures: the photos are the school's own.
+like `../vibe-editing-film`. No AI-generated pictures: the photos are the school's own, and the
+footage is from the school's video of the library opening (see STORY.md for which shots).
 
 | File | What it does |
 | --- | --- |
@@ -25,6 +26,8 @@ like `../vibe-editing-film`. No AI-generated pictures: the photos are the school
 | `carousel/slides.js` | the five carousel slides |
 | `render.js` | renders any stage page to PNG frames on 4 parallel pages |
 | `prep_images.py` | grades and upscales the school's photos (`assets/img`) into `build/img` |
+| `tools_clips.sh` | cuts and grades the five shots from the opening video into `assets/clips` (needs the video, from yt-dlp) |
+| `prep_clips.py` | turns `assets/clips/*.mp4` into 30 fps frame sequences in `build/clips`, which the canvas plays |
 | `tools_vo.py`, `tools_vo_tighten.py`, `tools_words.py` | record the VO with ElevenLabs, tighten long pauses, get word timings |
 | `tools_sfx.py` | the four ElevenLabs sound effects |
 | `make.sh` | the whole build |
