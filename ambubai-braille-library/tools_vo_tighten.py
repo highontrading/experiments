@@ -1,8 +1,8 @@
 """Shrink long pauses inside each trimmed VO line -> build/vo/<id>_c.wav, durations.json"""
 import numpy as np, glob, json
 from scipy.io import wavfile
-MAXP = {"l06": 0.62, "l11": 0.55, "l07": 0.14, "l13": 0.6}   # per-line max internal pause (s)
-DEF = 0.42
+MAXP = {"l06": 0.5, "l04": 0.45, "l14": 0.5}   # per-line max internal pause (s)
+DEF = 0.32
 info = {}
 for f in sorted(glob.glob("build/vo/l??_t.wav")):
     lid = f.split("/")[-1][:3]

@@ -1,88 +1,93 @@
-# SIX DOTS: the story
+# SIX DOTS: the story (v2)
 
 A sample impact campaign for **Mathoshree Ambubai Residential School for Blind Girls**
-(Kalaburagi, Karnataka; a unit of the Hyderabad Karnataka Disabled Welfare Society),
-built around the opening of the school's **Braille library**.
+(Kalaburagi, Karnataka; a unit of the Hyderabad Karnataka Disabled Welfare Society), built
+around the opening of the school's **Braille library on 19 December 2024**.
 
-**The idea.** A Braille cell is six raised dots. With those six dots a blind girl can read every
-letter, number and sign, and so open any book. The whole campaign is designed around that cell:
-embossed paper dots that rise as real (Grade 1, uncontracted) Braille spells words on screen,
-on white paper with the sky blue and brand blue of the school's website.
+**The idea.** A Braille cell is six raised dots, and with those six dots a blind girl can read
+the whole world. The film opens on that idea, tells the school's story in quick beats, and
+lands on one ask: gift a Braille book.
 
-**Rule for the copy.** Every fact comes from ambubaischoolforblindgirls.org (home page,
-Success Stories and Donate pages) or the school's own video of the library opening.
-No invented statistics, quotes or names.
+**Look.** Footage first: about 70% of the film is the school's own video of the library opening,
+cut to the beat of the score. Type is Anton (bold condensed caps) with Inter for labels; the
+colours are the school's blue, sky, white, navy and a yellow accent. Motion: words slam in on
+the voice, footage inside circles and inside the "75+", boiling white scribbles, polaroids with
+tape, stickers, caution tape for 2007, doors that open, whip pans and beat zoom punches.
 
-**Real footage.** Five shots come from the school's video *braille library opening program*
-(YouTube, 19 December 2024), cut and graded in `assets/clips`:
-
-| Clip | From the video | Used in |
-| --- | --- | --- |
-| `whole_school` | 32:01, the camera pulls back over the whole school | film 0:27 ("…call Ambubai School home"), carousel slide 3 |
-| `library_sign` | 1:26, the garlanded LIBRARY door | film 0:30 ("a library of their own"), carousel slide 4 |
-| `shelves` | 6:48, shelves of Braille books | film 0:34 ("A Braille library") |
-| `fingertips` | 8:52, a girl reading Braille with her fingertips | film 0:36 ("read with the fingertips"), carousel slide 4 |
-| `singing` | 12:16, girls singing at the ceremony (picture and sound) | film 0:46 ("found their voice in music") |
+**Rule for the copy.** Every fact comes from ambubaischoolforblindgirls.org or the school's
+opening video. No invented statistics, quotes or names. (v1, a calmer serif version, is in the
+git history.)
 
 ## Film: 60 s, 9:16 (`out/film/six_dots_ambubai_60s.mp4`)
 
 | Time | Voiceover (Monika Sogam, ElevenLabs) | Picture |
 | --- | --- | --- |
-| 0:00 | Close your eyes. | Raised Braille dots rise out of the paper and spell *close your eyes*, with small letters under each cell. |
-| 0:03 | Now… find a book you can read. | The dots sink and re-form: *find a book*. |
-| 0:05 | For a blind girl, the world is full of books she cannot read. | A printed book page (*Alice in Wonderland*, chapter one) slowly blurs until it is unreadable. |
-| 0:10 | In 2007, their school in Kalaburagi closed without warning. | Navy. "2007" rises digit by digit; eleven warm lights (the girls) go dark one by one. |
-| 0:15 | One man refused to let their learning end. | One light comes back on and pulses. *Mr. Dattu Agarwal stepped forward. A new school opened in June 2007.* |
-| 0:18 | It began again in a single room. One teacher. One student. | That light opens into a line drawing of one room; a teacher dot and a student dot appear, with hand-written labels. *Anuradha, the very first student, joined on 16 July 2007.* |
-| 0:25 | Today, more than seventy-five girls call Ambubai School home. | The student dot multiplies into 75 dots, counting up to "75+"; footage of the whole school appears through a halftone of dots as the camera pulls back, with moments of school life around it. |
-| 0:30 | And now, they have a library of their own. A Braille library. | Sky blue. Footage of the garlanded LIBRARY door, then its shelves of Braille books, beside a girl with a stack of Braille pages; the title in print and in Braille; *Opened 19 December 2024*. |
-| 0:36 | Here, every book is read with the fingertips. | Footage from the opening: a girl reads a Braille book with her fingertips while guests watch; the camera pushes in on her hands. |
-| 0:40 | Six dots. Sixty-three patterns. A whole world, in their hands. | One giant Braille cell: six dots rise and are numbered, then flick through all 63 patterns, land on *w*, and the camera pulls back to show it is one cell in a whole page of Braille. |
-| 0:46 | Girls from this school have topped their class, found their voice in music, and dream of teaching English. | Footage of the girls singing at the opening (their real voices under the narration), above three cards: Shruthi, 87%, topped the school (SSLC 2018); Deepa Nayak, 92.35% in Class 10, awards in singing; Shruthi, aiming to be an English professor. |
-| 0:54 | Help us fill these shelves. Gift a Braille book. | Brand blue. Marigold underline, the society's logo, the website, the 80G note, *thank you* in Braille. |
+| 0:00 | Most of these girls will never see this video. | Full-frame footage of the girls' faces; MOST OF THESE GIRLS / WILL **NEVER** / SEE THIS VIDEO slams in word by word. |
+| 0:03 | But give them six dots… | Blue. Six circles of footage pop in as a Braille cell (faces, the youngest girls, singing, fingertips, swings, the library door) inside white scribbles. SIX **DOTS.** |
+| 0:05 | …and they will read the whole world. | The circles collapse into a real Braille cell and a page of Braille spreads out. THE WHOLE **WORLD.** |
+| 0:08 | In 2007, their school shut down. Without warning. | Navy. "2007" slams in; caution tape (SCHOOL CLOSED • NO SCHOOL) whips across. |
+| 0:13 | One man refused to let it end. | The tape falls away; one yellow light comes on. ONE MAN / **REFUSED** TO LET IT END. *Mr. Dattu Agarwal stepped forward.* |
+| 0:16 | It restarted in one room. One teacher. One student. | The light opens into: 1 ROOM. 1 TEACHER. 1 STUDENT. on yellow bars. *Anuradha, the first student, joined on 16 July 2007.* |
+| 0:21 | Today, more than seventy-five girls call it home. | The drop: quick cuts of faces, then "75+" filled with footage of the whole school, counting up; GIRLS CALL IT **HOME.**; the 75+ swallows the frame into the footage. |
+| 0:25 | And on the nineteenth of December, 2024, they opened their very own Braille library. | A calendar sticker (19 DECEMBER 2024) slams over the school; the youngest girls light the lamp; the ribbon is cut (OPENED!); the LIBRARY door: BRAILLE **LIBRARY**, with Braille rising under it. |
+| 0:32 | Shelves of books they can read on their own. | Polaroids of the shelves and of a girl reading by fingertip; *by touch!*; ON THEIR OWN. on a yellow box. |
+| 0:36 | Girls from here top their class. | Girls receiving medals in a circle; stickers: 87% (Shruthi), 92.35% (Deepa Nayak, Class 10). **TOP** THEIR CLASS. |
+| 0:38 | They sing, on stage. | The girls singing at the opening, notes floating up; their real voices follow the line. *Deepa Nayak won awards for her singing.* |
+| 0:42 | They dream of teaching English. | A girl reading a Braille book. TEACHING **ENGLISH.** *Shruthi is studying to become an English professor.* |
+| 0:45 | Every book on these shelves opens a door. | Navy doors (the 2007 callback) swing open onto girls on the swings, dots flying out. OPENS A **DOOR.** |
+| 0:48 | *(music)* | Beat-cut montage: the lamp, the youngest girls, faces, singing, medals, the audience, the whole school. THEIR STORY / IS JUST / **BEGINNING.** |
+| 0:52 | Help us fill them. Gift a Braille book. | Blue. HELP US / FILL **THE SHELVES.**; footage of the school and the shelves in two circles; a GIFT A BRAILLE BOOK button that gets tapped; the logo, website, 80G, *thank you* in Braille. |
 
-Sound: an original score synthesized in code (felt piano, warm pad, bells) that darkens for 2007
-and lifts at the library reveal, stepping back for the girls' real singing at 0:46; ElevenLabs foley (fingertips on Braille paper, page turns, a
-distant schoolyard, a book on a shelf); a soft tick for each Braille cell as it rises.
-Mastered to −14 LUFS, −1.5 dBTP.
+**Sound.** Score from ElevenLabs Music (a composition plan: tense intro, dark 2007 section,
+build, a drop at "Today", lift, peak and resolve; about 118 bpm, so cuts land on its beats).
+Designed hits on every cut (impacts, whooshes, risers, tape slams, pops), ElevenLabs foley
+(page turn, fingertips, a distant schoolyard) and the girls' real singing from the video.
+Voice sits about 9 dB over the score; mastered to −14 LUFS.
+
+## Footage used (`assets/clips`, from the school's video, YouTube 6fGFMNTlHRU)
+
+| Clip | In the video | Clip | In the video |
+| --- | --- | --- | --- |
+| `faces`, `faces2` | 31:46, 31:54 girls' faces | `ribbon` | 6:31 the ribbon is cut |
+| `whole_school` | 32:01 camera pulls back over the school | `shelves` | 6:48 shelves of Braille books |
+| `wide_group` | 32:33 the whole school, wide | `reading` | 7:20 a girl reads a Braille book |
+| `little` | 32:11 the youngest girls | `fingertips` | 8:52 reading by fingertip |
+| `seated`, `crowd` | 2:50, 2:56 the audience | `swings` | 9:43 girls on the swings |
+| `portraits` | 0:53 Helen Keller and Louis Braille | `singing` | 12:16 girls singing (picture and sound) |
+| `building` | 0:41 the school building | `lamp` | 21:28 the youngest girls light the lamp |
+| `library_sign` | 1:26 the garlanded LIBRARY door | `medals` | 25:04 girls receive medals |
 
 ## Carousel: 5 video slides, 4:5 (`out/carousel/slide_01.mp4 … slide_05.mp4`)
 
 | Slide | Copy | What moves |
 | --- | --- | --- |
-| 1 · Hook | **What does a library look like when you *can't see it?*** / "library", in Braille / *swipe to find out* | Words arrive one by one; *library* rises in Braille; the photo of a girl with Braille pages slides in. |
-| 2 · Feel | **It feels like *six raised dots.*** / Braille turns every letter into a pattern of six raised dots, read by fingertip. | A giant cell raises all six numbered dots, then spells **b-o-o-k** letter by letter while the word builds underneath in small Braille. |
-| 3 · Story | **It began in *one room.*** / 2007: Their school closed without warning. Mr. Dattu Agarwal stepped forward. [1 room] [1 teacher] [1 student] / Today: 75+ girls, ages 6 to 18. Free education, meals, care and a safe home. | A timeline draws itself; the chips pop in; the count runs to 75; footage of the whole school rises in. |
-| 4 · Library | **Now, a library *of their own.*** / *"They helped me believe in myself."* Deepa Nayak, former student · 92.35% in Class 10 | Footage of the LIBRARY door and of a girl reading Braille by touch flies in; a hand-written *read by touch*; the quote card lifts in. |
-| 5 · CTA | **Help us fill *the shelves.*** ✓ A Braille book for the new library ✓ Braille slates, talking watches, white canes ✓ Meals, books and daily essentials / ambubaischoolforblindgirls.org / 80G | Checks tick in; the website and logo appear; *thank you* rises in Braille. |
+| 1 · Hook | MOST OF THESE GIRLS / WILL **NEVER** / SEE THIS POST. [SWIPE →] | Footage of the girls' faces; words slam in; the swipe pill pops. |
+| 2 · Six dots | SIX DOTS. = A WHOLE WORLD / Braille turns every letter into a pattern of six raised dots, read by fingertip. | Six footage circles pop in as a numbered Braille cell inside white scribbles. |
+| 3 · Story | 2007 · THEIR SCHOOL SHUT DOWN / IT RESTARTED IN 1 ROOM. 1 TEACHER. 1 STUDENT. / TODAY 75+ GIRLS CALL IT HOME. | Tape slides across; the 1s slam in on yellow bars; "75+" counts up, filled with footage of the school. |
+| 4 · Library | A BRAILLE LIBRARY **OF THEIR OWN.** / OPENED 19 DEC 2024 / "They helped me believe in myself." Deepa Nayak, former student · 92.35% in Class 10 | Polaroids of the ribbon cutting and of a girl reading by touch fly in; the date sticker pops. |
+| 5 · CTA | HELP US FILL THE **SHELVES.** ✓ A Braille book for the library ✓ Braille slates & talking watches ✓ Meals, books & daily essentials / AMBUBAISCHOOLFORBLINDGIRLS.ORG / 80G | Shelves footage in a scribbled circle; the list slides in; the website pill pops; *thank you* rises in Braille. |
 
-The slides are silent (Instagram lets you add music when you post). Each is 6.5 s, builds in,
-then holds; `still_0N.jpg` is the finished frame if a static version is needed.
+Slides are silent (add music in Instagram when posting).
 
 ### Post caption (ready to paste)
 
-> Close your eyes. Now find a book you can read.
+> Most of these girls will never see this post. But give them six dots, and they'll read the
+> whole world.
 >
-> For the girls at Mathoshree Ambubai Residential School for Blind Girls in Kalaburagi, every book
-> is read with the fingertips: six raised dots, 63 patterns, a whole world. This year they opened
-> a Braille library of their own.
->
-> Help us fill the shelves. Gift a Braille book, a Braille slate or a talking watch:
-> ambubaischoolforblindgirls.org (donations eligible under 80G).
+> On 19 December 2024, the girls of Mathoshree Ambubai Residential School for Blind Girls in
+> Kalaburagi opened a Braille library of their own. Help us fill the shelves: gift a Braille book,
+> a Braille slate or a talking watch at ambubaischoolforblindgirls.org (donations eligible under 80G).
 >
 > #BrailleLibrary #Braille #InclusiveEducation #VisuallyImpaired #GirlsEducation #Kalaburagi
 > #Karnataka #NGOIndia #DonateBooks #EveryGirlCanRead
 
-## Sources (all from ambubaischoolforblindgirls.org)
+## Sources
 
-- Home: founded June 2007 after a trust abruptly shut a school for blind girls; Mr. Dattu Agarwal
-  stepped forward with the Hyderabad Karnataka Disabled Welfare Society; free education, care and
-  residence for visually impaired girls aged 6 to 18; over 75 students; a Braille library.
-- Success Stories: Anuradha, the first student, joined 16 July 2007, when the school was a single
-  room with one teacher; Shruthi topped the school with 87% in SSLC (2018) and aims to become an
-  English professor; Deepa Nayak scored 92.35% in Class 10, won awards in singing, and said
-  "They helped me believe in myself."
-- Donate: in-kind gifts (Braille slates, talking watches, white canes…), essential supplies,
-  80G tax exemption.
-- YouTube: "braille library opening program" (the opening on 19 December 2024): the five clips above.
-- All photographs are the school's own, from its website (graded and upscaled to sit together).
+- ambubaischoolforblindgirls.org, Home: the 2007 closure, Mr. Dattu Agarwal and the Hyderabad
+  Karnataka Disabled Welfare Society, over 75 girls aged 6 to 18, free education and care.
+- Success Stories: Anuradha (first student, 16 July 2007, a single room with one teacher);
+  Shruthi (topped the school with 87% in SSLC 2018, aiming to be an English professor);
+  Deepa Nayak (92.35% in Class 10, awards in singing, "They helped me believe in myself.").
+- Donate: in-kind gifts (Braille slates, talking watches, white canes…), 80G.
+- The school's video "braille library opening program" (title card dated 19-12-2024): all footage.
+- Photographs from the website are kept in `assets/img` (used by v1).

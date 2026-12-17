@@ -13,7 +13,8 @@ for i, L in enumerate(lines):
         "text": L["text"], "model_id": S["model"],
         "previous_text": lines[i-1]["text"] if i else None,
         "next_text": lines[i+1]["text"] if i+1 < len(lines) else None,
-        "voice_settings": {"stability": 0.55, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True, "speed": L.get("speed", 0.92)},
+        "voice_settings": {**{"stability": 0.55, "similarity_boost": 0.8, "style": 0.15, "speed": 0.92}, **S.get("settings", {}),
+                           "use_speaker_boost": True, **({"speed": L["speed"]} if "speed" in L else {})},
     }
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{S['voice']}?output_format=mp3_44100_128",

@@ -1,209 +1,158 @@
-// SIX DOTS: 5-slide video carousel, 1080x1350 (4:5). Each slide builds in, then holds with live motion.
-//   stage.html?s=1..5
+// SIX DOTS (v2): 5-slide video carousel, 1080x1350 (4:5), in the film's v2 style.
+// Each slide builds in on a beat, then keeps moving (footage, boiling scribbles).   stage.html?s=1..5
 (function () {
-const { clamp, lerp, win, ss, outCubic, inOut, spring, C, F, IMG } = K;
+const { clamp, lerp, win, ss, outCubic, inOut, spring, rnd, IMG } = K;
+const { P, D, S } = FX;
 const W = 1080, H = 1350, DUR = 6.5;
-const S = +(new URLSearchParams(location.search).get("s") || 1);
+const SN = +(new URLSearchParams(location.search).get("s") || 1);
 const cv = document.getElementById("cv"), c = cv.getContext("2d");
-const dot = K.dot;
-// real footage from the library opening (19 Dec 2024), by slide
-const USES = { 3: [{ name: "whole_school", at: 2.4 }], 4: [{ name: "library_sign", at: 0.4 }, { name: "fingertips", at: 0.8 }] }[S] || [];
-const vid = (name, t, still) => K.vidAt(USES, name, t) || IMG[still];
+const tl = (start, n, st = 0.12) => Array.from({ length: n }, (_, i) => start + i * st);
 
-function riseBraille(c, t, lay, t0, r, way, stagger = 0.05) {
-  let ci = -1, last = "";
-  for (const d of lay.dots) {
-    const key = d.line + ":" + d.cell; if (key !== last) { ci++; last = key; }
-    if (d.on) dot(c, d.x, d.y, r, spring(t, t0 + ci * stagger + (d.n - 1) * 0.02, 0.75, 5, 8), way);
-  }
+const USES = {
+  1: [{ name: "faces", at: 0, speed: 0.35 }],
+  2: [["faces2", 0], ["little", 20], ["singing", 40], ["fingertips", 70], ["swings", 30], ["library_sign", 50]].map(([name, skip]) => ({ name, at: 0, skip, speed: 0.8 })),
+  3: [{ name: "whole_school", at: 0, speed: 0.9 }],
+  4: [{ name: "ribbon", at: 0, speed: 0.7 }, { name: "fingertips", at: 0, skip: 20, speed: 0.8 }],
+  5: [{ name: "wide_group", at: 0, speed: 0.7 }, { name: "shelves", at: 0, speed: 0.7 }],
+}[SN];
+const v = (name, t) => K.vidAt(USES, name, t);
+
+function bgBlue(c) {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1C86E8"); g.addColorStop(1, "#0757B5");
+  c.fillStyle = g; c.fillRect(0, 0, W, H); K.paper(c, W, H, 0.1);
 }
-// header: logo, school name, slide counter; footer: the pager, as raised dots
+function bgPale(c) {
+  c.fillStyle = "#EEF6FD"; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(540, 0, 0, 540, 0, 1200); g.addColorStop(0, "rgba(142,209,252,0.55)"); g.addColorStop(1, "rgba(142,209,252,0)");
+  c.fillStyle = g; c.fillRect(0, 0, W, H); K.paper(c, W, H, 0.12);
+}
+// header + pager (raised dots), light or dark
 function chrome(c, t, dark) {
-  const a = ss(0, 0.4, t);
-  c.save(); c.globalAlpha = a;
-  c.fillStyle = "#fff"; c.beginPath(); c.arc(92, 92, 34, 0, Math.PI * 2); c.fill();
-  c.drawImage(IMG.logo, 62, 62, 60, 60);
-  c.restore();
-  K.label(c, "AMBUBAI SCHOOL FOR BLIND GIRLS", 142, 101, { font: F.sans(22, 700), color: dark ? "#fff" : C.navy, align: "left", tracking: 2.5, alpha: a });
-  K.label(c, `${S} / 5`, 1000, 101, { font: F.sans(24, 600), color: dark ? "rgba(255,255,255,0.75)" : C.muted, align: "right", alpha: a });
+  const a = ss(0, 0.3, t), fg = dark ? "#fff" : P.navy;
+  c.save(); c.globalAlpha = a; c.fillStyle = "#fff"; c.beginPath(); c.arc(92, 92, 34, 0, Math.PI * 2); c.fill(); c.drawImage(IMG.logo, 62, 62, 60, 60); c.restore();
+  FX.caps(c, "AMBUBAI SCHOOL FOR BLIND GIRLS", 142, 101, { size: 22, color: fg, align: "left", tracking: 2.5, alpha: a });
+  FX.caps(c, `${SN}/5`, 1000, 101, { size: 24, color: fg, align: "right", tracking: 1, alpha: a });
   for (let i = 0; i < 5; i++) {
-    const x = 540 + (i - 2) * 34, y = 1292, on = i + 1 === S;
-    if (on) dot(c, x, y, 10, spring(t, 0.3, 0.7), dark ? "sky" : "ink");
-    else { c.save(); c.globalAlpha = a * 0.5; c.strokeStyle = dark ? "#fff" : C.muted; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 7, 0, Math.PI * 2); c.stroke(); c.restore(); }
+    const x = 540 + (i - 2) * 34, y = 1300;
+    if (i + 1 === SN) FX.wdot(c, x, y, 11, spring(t, 0.3, 0.6), dark ? P.yellow : P.blue);
+    else { c.save(); c.globalAlpha = a * 0.6; c.strokeStyle = fg; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 7, 0, Math.PI * 2); c.stroke(); c.restore(); }
   }
 }
-const tl = (start, n, st = 0.09) => Array.from({ length: n }, (_, i) => start + i * st);
 
-// ---------------------------------------------------------------- 1 hook --
-const s1br = K.brailleLayout(["library"], 84, 682, 26, { align: "left" });
+// ------------------------------------------------------------- 1 hook --
 function slide1(c, t) {
-  K.bgPaper(c, W, H);
-  K.textBlock(c, t, { lines: ["What does a", "library look like", "when you *can\u2019t*", "*see it?*"], x: 80, y: 268, size: 104, lh: 110,
-    align: "left", times: tl(0.25, 11, 0.09) });
-  riseBraille(c, t, s1br, 1.35, 9.5, "paper", 0.07);
-  K.label(c, "\u201clibrary\u201d, in Braille", 84, 790, { font: F.hand(40), color: C.muted, align: "left", alpha: ss(2.0, 2.5, t) });
-  const p = spring(t, 0.75, 1.0, 5, 6.5), z = 1 + 0.05 * win(0.7, DUR, t);
-  if (p > 0) K.photo(c, IMG.braille_pages, 790 + (1 - p) * 500, 1000 - (t - 0.7) * 3, 420, 470,
-    { rot: 5 + (1 - p) * 8, zoom: z, fx: 0.55, fy: 0.4, alpha: clamp(p * 2) });
-  const na = ss(2.4, 2.9, t);
-  if (na > 0) {
-    K.label(c, "swipe to find out", 250, 1110, { font: F.hand(54), color: C.navy, alpha: na });
-    const bob = Math.sin(t * 4) * 6;
-    K.arrow(c, 190, 1150, 470 + bob, 1160, win(2.5, 3.0, t), C.navy, 3.5, 0.12);
-  }
-  chrome(c, t, false);
+  FX.full(c, v("faces", t), W, H, { zoom: 1.02 + 0.05 * win(0, DUR, t), fy: 0.15 });
+  FX.shade(c, W, H, 520, 0.95);
+  FX.shade(c, W, H, 260, 0.5, true);
+  FX.slam(c, t, { lines: ["MOST OF THESE GIRLS", "WILL *NEVER*", "SEE THIS POST."], x: 540, y: 760, size: [84, 220, 130], lh: [205, 140], times: tl(0.25, 8, 0.11) });
+  FX.pill(c, 540, 1205, 380, 96, spring(t, 1.6, 0.5, 6, 8), -3, P.yellow, (g) => {
+    g.fillStyle = P.navy; g.font = D(56); g.textAlign = "center"; g.fillText("SWIPE \u2192", 0, 20); });
+  chrome(c, t, true);
 }
 
-// ---------------------------------------------------------------- 2 feel --
-const CELL = { x: 700, y: 560, p: 128 };
-const cellDots = [1, 2, 3, 4, 5, 6].map((n) => { const [dx, dy] = K.dotXY(n); return { n, x: CELL.x + dx * CELL.p, y: CELL.y + dy * CELL.p }; });
-const WORD = [{ ch: "b", d: [1, 2] }, { ch: "o", d: [1, 3, 5] }, { ch: "o", d: [1, 3, 5] }, { ch: "k", d: [1, 3] }];
-const T_LET = [2.0, 2.85, 3.7, 4.55];
+// ------------------------------------------------------- 2 six dots --
+const CELL = [[400, 500], [400, 770], [400, 1040], [680, 500], [680, 770], [680, 1040]];
+const FOC = [[0.5, 0.35], [0.5, 0.4], [0.45, 0.3], [0.58, 0.85], [0.5, 0.45], [0.5, 0.3]];
 function slide2(c, t) {
-  K.bgPaper(c, W, H);
-  K.textBlock(c, t, { lines: ["It feels like", "*six raised dots.*"], x: 80, y: 268, size: 100, lh: 108, align: "left", times: tl(0.25, 6, 0.1) });
-  // which letter is on the cell now
-  let li = -1; for (let i = 0; i < 4; i++) if (t >= T_LET[i]) li = i;
-  // the guides
-  c.save(); c.globalAlpha = ss(0.4, 0.8, t) * 0.55; c.strokeStyle = "#B8C4D4"; c.lineWidth = 2; c.setLineDash([5, 7]);
-  for (const d of cellDots) { c.beginPath(); c.arc(d.x, d.y, 44, 0, Math.PI * 2); c.stroke(); } c.restore();
-  for (const [i, d] of cellDots.entries()) {
-    let h;
-    if (li < 0) h = spring(t, 0.6 + i * 0.12, 0.7, 5, 8) * (1 - ss(1.75, 1.95, t));
-    else {
-      const on = WORD[li].d.includes(d.n), prevOn = li > 0 ? WORD[li - 1].d.includes(d.n) : false;
-      const up = spring(t, T_LET[li], 0.55, 5, 8);
-      h = on ? (prevOn ? 1 : up) : (prevOn ? 1 - ss(T_LET[li], T_LET[li] + 0.18, t) : 0);
-    }
-    dot(c, d.x, d.y, 44, h, "ink");
-    const la = ss(0.7 + i * 0.12, 1.0 + i * 0.12, t) * (1 - ss(1.7, 1.95, t));
-    K.label(c, String(d.n), d.n <= 3 ? d.x - 78 : d.x + 78, d.y + 10, { font: F.sans(28, 600), color: C.muted, alpha: la });
-  }
-  // the big letter beside the cell
-  if (li >= 0) {
-    const p = spring(t, T_LET[li], 0.6, 5, 8);
-    K.label(c, WORD[li].ch, 300, 800 + (1 - p) * 40, { font: F.serifI(330), color: C.blue, alpha: clamp(p * 1.4) });
-  }
-  // the word so far, in small braille with letters under it
-  WORD.forEach((w, i) => {
-    if (t < T_LET[i] + 0.35) return;
-    const x0 = 400 + i * 74;
-    const a = ss(T_LET[i] + 0.35, T_LET[i] + 0.7, t);
-    for (const n of w.d) { const [dx, dy] = K.dotXY(n); dot(c, x0 + dx * 22, 935 + dy * 22, 8, a, "paper"); }
-    K.label(c, w.ch, x0 + 11, 1040, { font: F.serif(40), color: C.navy, alpha: a });
+  bgBlue(c);
+  FX.scribbles(c, 540, 770, 300, 400, t, { n: 16, seed: 4, p: ss(0.2, 0.5, t) });
+  CELL.forEach(([x, y], i) => {
+    const p = spring(t, 0.25 + i * 0.09, 0.5, 6, 8);
+    if (p > 0) FX.circle(c, v(USES[i].name, t), x, y, 112 * clamp(p, 0, 1.15), { fx: FOC[i][0], fy: FOC[i][1], zoom: 1.25, border: 8 });
+    K.label(c, String(i + 1), i < 3 ? x - 170 : x + 170, y + 14, { font: D(44), color: P.yellow, alpha: ss(0.9 + i * 0.08, 1.2 + i * 0.08, t) });
   });
-  const ba = ss(1.2, 1.7, t);
-  K.label(c, "Braille turns every letter into a pattern", 80, 1140, { font: F.sans(32, 500), color: C.muted, align: "left", alpha: ba });
-  K.label(c, "of six raised dots, read by fingertip.", 80, 1184, { font: F.sans(32, 500), color: C.muted, align: "left", alpha: ba });
-  chrome(c, t, false);
+  FX.slam(c, t, { lines: ["SIX DOTS."], x: 80, y: 262, size: 140, align: "left", times: [0.2, 0.32] });
+  FX.caps(c, "= A WHOLE WORLD", 85, 312, { size: 30, color: P.yellow, align: "left", alpha: ss(1.0, 1.3, t) });
+  const ba = ss(1.4, 1.8, t);
+  K.label(c, "Braille turns every letter into a pattern of", 540, 1222, { font: S(30, 600), color: "#fff", alpha: ba });
+  K.label(c, "six raised dots, read by fingertip.", 540, 1260, { font: S(30, 600), color: "#fff", alpha: ba });
+  chrome(c, t, true);
 }
 
-// --------------------------------------------------------------- 3 story --
+// ----------------------------------------------------------- 3 story --
+function tapeStrip(c, y, rot, p, t, label) {
+  if (p <= 0) return;
+  c.save(); c.translate(540, y); c.rotate((rot * Math.PI) / 180); c.translate(lerp(-1500, 0, outCubic(clamp(p))), 0);
+  c.shadowColor = "rgba(0,0,0,0.3)"; c.shadowBlur = 20; c.shadowOffsetY = 8;
+  c.fillStyle = P.navy; c.fillRect(-900, -46, 1800, 92); c.shadowColor = "transparent";
+  c.fillStyle = P.yellow; c.font = D(62); c.textBaseline = "middle"; c.textAlign = "left";
+  c.fillText((label + "   \u2022   ").repeat(8), -900 - (t * 90) % 500, 4); c.restore();
+}
 function slide3(c, t) {
-  K.bgPaper(c, W, H);
-  K.textBlock(c, t, { lines: ["It began in", "*one room.*"], x: 80, y: 268, size: 100, lh: 108, align: "left", times: tl(0.25, 5, 0.1) });
-  // timeline spine
-  const lp = inOut(win(0.6, 2.2, t));
-  c.save(); c.strokeStyle = "#B8C4D4"; c.lineWidth = 3; c.beginPath(); c.moveTo(112, 450); c.lineTo(112, 450 + 290 * lp); c.stroke(); c.restore();
-  dot(c, 112, 450, 16, spring(t, 0.6, 0.7), "mari");
-  dot(c, 112, 740, 16, spring(t, 2.1, 0.7), "ink");
-  const a1 = ss(0.75, 1.2, t), a2 = ss(2.2, 2.7, t);
-  K.label(c, "2007", 160, 470, { font: F.serif(64), color: C.navy, align: "left", alpha: a1 });
-  K.label(c, "Their school closed without warning.", 160, 520, { font: F.sans(30, 500), color: C.muted, align: "left", alpha: a1 });
-  K.label(c, "Mr. Dattu Agarwal stepped forward.", 160, 560, { font: F.sans(30, 500), color: C.muted, align: "left", alpha: a1 });
-  // chips
-  ["1 room", "1 teacher", "1 student"].forEach((s, i) => {
-    const p = spring(t, 1.2 + i * 0.18, 0.6, 5, 8);
+  bgPale(c);
+  tapeStrip(c, 250, -4, win(0.2, 0.5, t), t, "2007 \u00b7 THEIR SCHOOL SHUT DOWN");
+  [["ROOM.", 0.7, 470], ["TEACHER.", 0.95, 620], ["STUDENT.", 1.2, 770]].forEach(([w, at, y]) => {
+    const p = spring(t, at, 0.45, 6, 9);
     if (p <= 0) return;
-    const x = 160 + i * 190;
-    c.save(); c.globalAlpha = clamp(p * 1.5); c.translate(x + 85, 620); c.scale(0.8 + 0.2 * p, 0.8 + 0.2 * p);
-    c.fillStyle = "#E3F1FC"; K.rrect(c, -85, -28, 170, 56, 28); c.fill(); c.restore();
-    K.label(c, s, x + 85, 630, { font: F.sans(26, 700), color: C.blue, alpha: clamp(p * 1.5) });
+    c.save(); c.globalAlpha = clamp(p * 3); const sc = lerp(1.5, 1, clamp(p, 0, 1.1));
+    c.translate(140, y); c.scale(sc, sc); c.translate(-140, -y);
+    c.font = D(170); c.fillStyle = P.blue; c.textAlign = "center"; c.fillText("1", 140, y + 62);
+    c.font = D(108); const ww = c.measureText(w).width;
+    FX.bar(c, 222, y - 42, ww + 30, 118, win(at, at + 0.3, t));
+    c.fillStyle = P.navy; c.textAlign = "left"; c.fillText(w, 236, y + 58); c.restore();
   });
-  K.label(c, "Today", 160, 760, { font: F.serif(64), color: C.navy, align: "left", alpha: a2 });
-  const n = Math.round(lerp(1, 75, outCubic(win(2.3, 3.4, t))));
-  K.label(c, `${n}+ girls, ages 6 to 18.`, 160, 810, { font: F.sans(30, 700), color: C.blue, align: "left", alpha: a2 });
-  K.label(c, "Free education, meals, care and a safe home.", 160, 850, { font: F.sans(30, 500), color: C.muted, align: "left", alpha: a2 });
-  const p = spring(t, 2.6, 1.0, 5, 6.5), z = 1 + 0.05 * win(2.6, DUR, t);
-  if (p > 0) K.photo(c, vid("whole_school", t, "whole_school"), 560, 1060 + (1 - p) * 260, 860, 330,
-    { rot: -2 * p, zoom: 1.02, fy: 0.45, alpha: clamp(p * 2), radius: 24 });
+  FX.caps(c, "IT RESTARTED IN", 540, 380, { size: 30, color: P.navy, alpha: ss(0.5, 0.8, t) });
+  const e = spring(t, 1.7, 0.5, 6, 8), n = Math.round(lerp(1, 75, outCubic(win(1.7, 2.3, t))));
+  FX.caps(c, "TODAY", 90, 905, { size: 30, color: P.blue, align: "left", alpha: ss(1.6, 1.9, t) });
+  if (e > 0) FX.knock(c, W, H, v("whole_school", t), n + "+", 330, 1210, 380, { scale: lerp(1.3, 1, clamp(e, 0, 1.1)), stroke: 6, strokeColor: P.blue, alpha: clamp(e * 3) });
+  FX.slam(c, t, { lines: ["GIRLS", "CALL IT", "_HOME._"], x: 640, y: 1010, size: 104, lh: [100, 110], align: "left", color: P.navy, boxText: P.navy, times: tl(2.3, 4, 0.14) });
   chrome(c, t, false);
 }
 
-// ------------------------------------------------------------- 4 library --
+// --------------------------------------------------------- 4 library --
 function slide4(c, t) {
-  K.bgSky(c, W, H);
-  K.textBlock(c, t, { lines: ["Now, a library", "*of their own.*"], x: 80, y: 268, size: 100, lh: 108, align: "left", times: tl(0.25, 6, 0.1) });
-  const z = 1 + 0.05 * win(0.6, DUR, t);
-  const p1 = spring(t, 0.6, 1.0, 5, 6.5), p2 = spring(t, 1.05, 1.0, 5, 6.5);
-  if (p1 > 0) K.photo(c, vid("library_sign", t, "girls_books"), 410 - (1 - p1) * 700, 640, 640, 360, { rot: -3 - (1 - p1) * 6, zoom: 1.0, fy: 0.45, alpha: clamp(p1 * 2), radius: 22 });
-  if (p2 > 0) K.photo(c, vid("fingertips", t, "braille_reader"), 815 + (1 - p2) * 500, 760, 380, 430, { rot: 4 + (1 - p2) * 8, zoom: 1.5, fx: 0.6, fy: 0.95, alpha: clamp(p2 * 2), radius: 22 });
-  const na = ss(1.9, 2.3, t);
-  if (na > 0) {
-    K.label(c, "read by touch", 840, 1030, { font: F.hand(50), color: C.navy, alpha: na });
-    K.arrow(c, 860, 990, 860, 955, win(2.0, 2.3, t), C.navy, 3.2, 0.3);
-  }
-  // quote card
-  const q = spring(t, 2.3, 0.9, 5, 7);
-  if (q > 0) {
-    c.save(); c.globalAlpha = clamp(q * 1.6); c.translate(540, 1150 + (1 - q) * 80);
-    c.shadowColor = "rgba(11,37,69,0.16)"; c.shadowBlur = 44; c.shadowOffsetY = 16;
-    c.fillStyle = "#fff"; K.rrect(c, -460, -100, 920, 200, 34); c.fill(); c.shadowColor = "transparent";
-    K.label(c, "\u201c", -400, 60, { font: F.serif(200), color: C.blue });
-    K.label(c, "They helped me believe in myself.", -320, -6, { font: F.serifI(50), color: C.navy, align: "left" });
-    K.label(c, "Deepa Nayak, former student \u00b7 92.35% in Class 10", -320, 48, { font: F.sans(26, 500), color: C.muted, align: "left" });
-    c.restore();
-  }
-  chrome(c, t, false);
+  bgBlue(c);
+  const p1 = spring(t, 0.25, 0.7, 6, 7), p2 = spring(t, 0.6, 0.7, 6, 7);
+  if (p1 > 0) FX.polaroid(c, v("ribbon", t), 400 - (1 - p1) * 800, 470, 560, 380, { rot: -5 - (1 - p1) * 8, fy: 0.4, zoom: 1.1, caption: "the ribbon is cut", capSize: 38 });
+  if (p2 > 0) FX.polaroid(c, v("fingertips", t), 770 + (1 - p2) * 800, 620, 380, 380, { rot: 5 + (1 - p2) * 8, fx: 0.58, fy: 0.95, zoom: 1.5, caption: "read by touch", capSize: 38 });
+  // the date sticker
+  const pc = spring(t, 1.0, 0.5, 6, 8);
+  FX.sticker(c, 160, 1000, 105, pc, -10, P.yellow, (g) => {
+    g.fillStyle = P.navy; g.textAlign = "center"; g.font = S(19, 800); g.fillText("OPENED", 0, -52);
+    g.font = D(60); g.fillText("19 DEC", 0, 14); g.font = D(42); g.fillText("2024", 0, 60); });
+  FX.slam(c, t, { lines: ["A BRAILLE LIBRARY", "*OF THEIR OWN.*"], x: 1000, y: 1060, size: [96, 104], lh: [104], align: "right", times: tl(1.3, 6, 0.1) });
+  const qa = ss(2.3, 2.7, t);
+  K.label(c, "\u201cThey helped me believe in myself.\u201d", 1000, 1210, { font: S(32, 700), color: "#fff", align: "right", alpha: qa });
+  FX.caps(c, "DEEPA NAYAK \u00b7 FORMER STUDENT \u00b7 92.35% IN CLASS 10", 1000, 1250, { size: 18, color: P.sky, align: "right", tracking: 2, alpha: qa });
+  chrome(c, t, true);
 }
 
-// ----------------------------------------------------------------- 5 cta --
-const s5br = K.brailleLayout(["thank you"], 540, 1200, 18);
-function check(c, x, y, p) {
-  c.save(); c.fillStyle = C.mari; c.beginPath(); c.arc(x, y, 24 * clamp(p * 1.3), 0, Math.PI * 2); c.fill();
-  c.strokeStyle = C.navy; c.lineWidth = 5; c.lineCap = c.lineJoin = "round";
-  const a = clamp(p * 2 - 0.4), b = clamp(p * 2 - 1.2);
-  if (a > 0) { c.beginPath(); c.moveTo(x - 10, y); c.lineTo(x - 10 + 7 * a, y + 7 * a); if (b > 0) c.lineTo(x - 3 + 14 * b, y + 7 - 16 * b); c.stroke(); }
-  c.restore();
-}
+// ------------------------------------------------------------- 5 cta --
+const TY = K.brailleLayout(["thank you"], 540, 1180, 14);
 function slide5(c, t) {
-  K.bgFlat(c, W, H, "#0A74DA", "#03479A", 0.12);
-  const g = c.createRadialGradient(540, 300, 0, 540, 300, 800);
-  g.addColorStop(0, "rgba(142,209,252,0.25)"); g.addColorStop(1, "rgba(142,209,252,0)");
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
-  K.textBlock(c, t, { lines: ["Help us fill", "*the shelves.*"], x: 80, y: 278, size: 112, lh: 118, align: "left", color: "#fff", accent: C.sky2, times: tl(0.25, 5, 0.1) });
-  ["A Braille book for the new library", "Braille slates, talking watches, white canes", "Meals, books and daily essentials"].forEach((s, i) => {
-    const at = 1.0 + i * 0.3, p = win(at, at + 0.5, t);
-    check(c, 108, 488 + i * 92, p);
-    K.label(c, s, 152, 498 + i * 92, { font: F.sans(34, 600), color: "#fff", align: "left", alpha: ss(at + 0.1, at + 0.5, t) });
+  bgBlue(c);
+  FX.caps(c, "HELP US", 80, 230, { size: 36, align: "left", alpha: ss(0.2, 0.4, t) });
+  FX.slam(c, t, { lines: ["FILL THE", "*SHELVES.*"], x: 80, y: 380, size: [150, 170], lh: [160], align: "left", times: tl(0.3, 3, 0.12) });
+  FX.scribbles(c, 840, 400, 160, 260, t, { n: 14, seed: 8, p: ss(0.6, 0.9, t) });
+  FX.circle(c, v("shelves", t), 840, 400, 150 * clamp(spring(t, 0.6, 0.6, 6, 7), 0, 1.1), { fy: 0.4, zoom: 1.3, border: 10 });
+  ["A BRAILLE BOOK FOR THE LIBRARY", "BRAILLE SLATES & TALKING WATCHES", "MEALS, BOOKS & DAILY ESSENTIALS"].forEach((s, i) => {
+    const at = 1.0 + i * 0.22, p = spring(t, at, 0.5, 6, 8);
+    if (p <= 0) return;
+    c.save(); c.globalAlpha = clamp(p * 2); c.translate(lerp(-300, 0, clamp(p, 0, 1.05)), 0);
+    c.fillStyle = "rgba(255,255,255,0.12)"; K.rrect(c, 80, 640 + i * 110 - 44, 920, 88, 44); c.fill();
+    c.fillStyle = P.yellow; c.beginPath(); c.arc(126, 640 + i * 110, 26, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = P.navy; c.lineWidth = 6; c.lineCap = c.lineJoin = "round";
+    c.beginPath(); c.moveTo(114, 641 + i * 110); c.lineTo(123, 650 + i * 110); c.lineTo(139, 630 + i * 110); c.stroke();
+    c.font = D(46); c.fillStyle = "#fff"; c.textAlign = "left"; c.fillText(s, 172, 657 + i * 110); c.restore();
   });
-  const a = ss(2.1, 2.6, t);
-  c.save(); c.globalAlpha = a * 0.3; c.fillStyle = "#fff"; c.fillRect(80, 790, 920, 2); c.restore();
-  K.label(c, "DONATE AT", 80, 860, { font: F.sans(22, 700), color: C.sky2, align: "left", tracking: 3, alpha: a });
-  K.label(c, "ambubaischoolforblindgirls.org", 80, 918, { font: F.sans(44, 800), color: "#fff", align: "left", alpha: a });
-  K.label(c, "Donations are eligible for tax exemption under 80G", 80, 966, { font: F.sans(26, 500), color: "#fff", align: "left", alpha: a * 0.72 });
-  const e = spring(t, 2.5, 0.9, 5, 7);
-  if (e > 0) {
-    c.save(); c.globalAlpha = clamp(e * 1.5); c.translate(540, 1095); c.scale(0.8 + 0.2 * e, 0.8 + 0.2 * e);
-    c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, 62, 0, Math.PI * 2); c.fill();
-    c.drawImage(IMG.logo, -56, -56, 112, 112); c.restore();
-  }
-  riseBraille(c, t, s5br, 2.9, 6.6, "blue", 0.06);
+  const a = ss(1.9, 2.3, t);
+  FX.pill(c, 540, 1040, 900, 120, spring(t, 1.9, 0.5, 6, 8), 0, P.yellow, (g) => {
+    g.fillStyle = P.navy; g.font = D(62); g.textAlign = "center"; g.fillText("AMBUBAISCHOOLFORBLINDGIRLS.ORG", 0, 22); });
+  K.label(c, "Donations are eligible for tax exemption under 80G", 540, 1130, { font: S(26, 600), color: "#fff", alpha: a * 0.85 });
+  let ci = -1, last = "";
+  for (const d of TY.dots) { if (d.cell !== last) { ci++; last = d.cell; } if (d.on) FX.wdot(c, d.x, d.y + 40, 6, spring(t, 2.4 + ci * 0.05, 0.5, 5, 8)); }
   chrome(c, t, true);
 }
 
 const SLIDES = [slide1, slide2, slide3, slide4, slide5];
+function reset(g) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = "none"; g.globalCompositeOperation = "source-over"; g.shadowColor = "transparent"; g.letterSpacing = "0px"; }
 async function renderAt(t) {
   await K.vidPreload(USES, t);
-  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = "none";
-  SLIDES[S - 1](c, t);
-  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = "none";
-  K.vignette(c, W, H, S === 5 ? 0.22 : 0.1);
-  K.grain(c, W, H, t, 0.06);
+  reset(c); SLIDES[SN - 1](c, t); reset(c);
+  K.vignette(c, W, H, 0.14);
+  K.grain(c, W, H, t, 0.07);
 }
 window.renderAt = renderAt;
 window.SLIDE_INFO = { dur: DUR, fps: 30, w: W, h: H };
-const imgs = { logo: "../build/img/logo.png" };
-for (const k of ["braille_pages", "braille_reader", "girls_books", "whole_school"]) imgs[k] = `../build/img/${k}.jpg`;
-window.stageReady = Promise.all([K.loadFonts(), K.loadImages(imgs)]).then(() => renderAt(0));
+window.stageReady = Promise.all([K.loadFonts(), document.fonts.load(D(100)), K.loadImages({ logo: "../build/img/logo.png" })]).then(() => renderAt(0));
 })();
