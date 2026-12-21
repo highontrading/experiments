@@ -470,12 +470,12 @@
      "t1": 16.0,
      "params": {
       "colors": [
-       "2440E6",
        "E4FF3A",
+       "2440E6",
        "FFFFFF",
        "0D0E11"
       ],
-      "end": "E4FF3A",
+      "end": "2440E6",
       "l1": "Doors",
       "l2": "are open",
       "enter": "iris",
