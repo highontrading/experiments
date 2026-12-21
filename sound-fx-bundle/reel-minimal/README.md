@@ -1,7 +1,8 @@
 # SOUND FX minimal showcase reel
 
-Solid black, thin white details, slow easing, no music: each of 21 bundle sounds plays alone over a faint room tone,
-with one quiet white element that reacts to it. 9:16, 1080x1920, **60 fps**, 43 s, -16 LUFS (kept dynamic for an
+Solid black, white details, quick smooth easing, no music: 29 bundle sounds (2-3 per pack, 2.6 s per pack) each play
+alone over a faint room tone, with a white element that reacts to it and a quiet backdrop per pack (guide lanes, a dot
+grid that ripples with impacts, a field of stars). 9:16, 1080x1920, **60 fps**, 32.5 s, -16 LUFS (kept dynamic for an
 ASMR feel), peaks under -1.5 dBTP.
 
 | file | what it is |
@@ -15,4 +16,5 @@ ASMR feel), peaks under -1.5 dBTP.
 | `render.js`, `make.sh` | frame renderer and build (`./make.sh stills` for a contact sheet) |
 
 Swap a sound by changing its id in `timeline.py` and its visual (`hairline`, `ring`, `climb`, `jitter`, `collapse`,
-`fill`, `toggle`, `letters`, `disc`, `glow`, `twinkle`, `ping`, `bounce`, `bloop`, `page`, `rain`), then `./make.sh`.
+`blips`, `fill`, `toggle`, `pop`, `letters`, `send`, `disc`, `stairs`, `twinkle`, `sparkle`, `ping`, `bounce`, `bonk`,
+`bloop`, `shutter`, `page`, `rain`), then `./make.sh`.

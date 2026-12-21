@@ -19,5 +19,5 @@ mkdir -p out
 ffmpeg -loglevel error -y -framerate 60 -i build/frames/f%04d.png -i build/sound.wav \
   -map 0:v -map 1:a -c:v libx264 -profile:v high -preset slow -crf 14 -tune animation -pix_fmt yuv420p -r 60 \
   -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest out/sound_fx_minimal.mp4
-ffmpeg -loglevel error -y -i build/frames/f2460.png -q:v 2 out/cover.jpg   # SOUND FX end card
+ffmpeg -loglevel error -y -i build/frames/f1890.png -q:v 2 out/cover.jpg   # SOUND FX end card
 echo "-> out/sound_fx_minimal.mp4, out/cover.jpg"

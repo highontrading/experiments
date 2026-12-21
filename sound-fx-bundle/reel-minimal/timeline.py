@@ -14,39 +14,49 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUNDLE = os.path.join(os.path.dirname(HERE), "dist", "SOUND FX")
 FPS, W, H = 60, 1080, 1920
-PACK_LEN = 3.4
-FIRST = 2.8
+PACK_LEN = 2.6
+FIRST = 1.8
 CTA = "link in bio"
 
 # (pack key, [(hit offset in s, sound id, gain dB, visual, extra)])
 PACKS = [
-    ("whoosh", [(0.8, "whoosh-silk-swish", -2, "hairline", {}),
-                (2.1, "whoosh-fast-swish-03", -4, "hairline", {"dir": -1, "y": 60})]),
-    ("impact", [(0.8, "impact-thud-01", -1, "ring", {"r": 220}),
-                (2.0, "impact-cinematic-boom-03", -5, "ring", {"r": 440, "slow": 1, "max_len": 2.4})]),
-    ("riser", [(2.2, "riser-reverse-cymbal-02", -4, "climb", {})]),
-    ("glitch", [(0.8, "glitch-glitch-burst-02", -8, "jitter", {}),
-                (2.0, "glitch-hologram-off", -6, "collapse", {"anchor": "start"})]),
-    ("ui", [(0.8, "ui-soft-click-01", 0, "fill", {}),
-            (2.0, "ui-toggle-on", -2, "toggle", {})]),
-    ("typing", [(0.5, "typing-typing-short", 0, "letters", {"anchor": "start", "text": "sound on"}),
-                (2.3, "typing-enter-key", -1, "send", {})]),
-    ("reward", [(0.8, "reward-coin-01", -5, "disc", {"anchor": "start"}),
-                (2.1, "reward-point-ding-02", -7, "glow", {"anchor": "start", "max_len": 1.3})]),
-    ("magic", [(0.7, "magic-twinkle-01", -5, "twinkle", {"anchor": "start"}),
-               (1.9, "magic-crystal-ping-01", -8, "ping", {"anchor": "start", "max_len": 1.5})]),
-    ("meme", [(0.8, "meme-boing-02", -5, "bounce", {"anchor": "start"}),
-              (2.2, "meme-bloop", -4, "bloop", {"anchor": "start"})]),
-    ("foley", [(0.8, "foley-page-flip-02", -1, "page", {}),
-               (1.7, "foley-rain", -9, "rain", {"anchor": "start", "max_len": 1.6})]),
+    ("whoosh", [(0.5, "whoosh-silk-swish", -2, "hairline", {"y": -150}),
+                (1.25, "whoosh-fast-swish-03", -4, "hairline", {"dir": -1, "y": 0}),
+                (2.0, "whoosh-air-whoosh-02", -5, "hairline", {"y": 150, "max_len": 1.0})]),
+    ("impact", [(0.45, "impact-thud-01", -1, "ring", {"r": 260}),
+                (1.15, "impact-punch-02", -3, "ring", {"r": 330, "rings": 2}),
+                (1.9, "impact-cinematic-boom-03", -5, "ring", {"r": 520, "rings": 3, "max_len": 1.6})]),
+    ("riser", [(0.95, "riser-uplifter-02", -3, "climb", {"bars": 5}),
+               (2.15, "riser-reverse-cymbal-02", -4, "climb", {"bars": 9})]),
+    ("glitch", [(0.45, "glitch-glitch-burst-02", -8, "jitter", {}),
+                (1.2, "glitch-byte-blips-01", -10, "blips", {"anchor": "start"}),
+                (1.95, "glitch-hologram-off", -6, "collapse", {"anchor": "start", "max_len": 0.9})]),
+    ("ui", [(0.4, "ui-soft-click-01", 0, "fill", {}),
+            (1.0, "ui-toggle-on", -2, "toggle", {}),
+            (1.6, "ui-pop-01", -3, "pop", {"k": 0}),
+            (1.8, "ui-pop-02", -3, "pop", {"k": 1}),
+            (2.0, "ui-pop-03", -3, "pop", {"k": 2})]),
+    ("typing", [(0.3, "typing-typing-short", 0, "letters", {"anchor": "start", "text": "sound on"}),
+                (1.85, "typing-enter-key", -1, "send", {})]),
+    ("reward", [(0.4, "reward-coin-01", -5, "disc", {"anchor": "start", "max_len": 0.9}),
+                (1.25, "reward-level-up-02", -9, "stairs", {"anchor": "start", "max_len": 1.2})]),
+    ("magic", [(0.4, "magic-twinkle-01", -5, "twinkle", {"anchor": "start", "max_len": 0.9}),
+               (1.1, "magic-sparkle-01", -7, "sparkle", {"anchor": "start", "max_len": 1.0}),
+               (1.9, "magic-crystal-ping-01", -9, "ping", {"anchor": "start", "max_len": 1.0})]),
+    ("meme", [(0.4, "meme-boing-02", -5, "bounce", {"anchor": "start"}),
+              (1.3, "meme-bonk", -4, "bonk", {"anchor": "start"}),
+              (2.0, "meme-bloop", -4, "bloop", {"anchor": "start"})]),
+    ("foley", [(0.4, "foley-camera-shutter-01", -2, "shutter", {"anchor": "start"}),
+               (1.1, "foley-page-flip-02", -1, "page", {}),
+               (1.65, "foley-rain", -9, "rain", {"anchor": "start", "max_len": 1.0})]),
 ]
-OUTRO_AT = FIRST + PACK_LEN * len(PACKS) + 0.2
+OUTRO_AT = FIRST + PACK_LEN * len(PACKS) + 0.15
 OUTRO = [
-    (OUTRO_AT + 0.6, "foley-water-drop-01", -3, "drop", {"anchor": "start", "max_len": 0.8}),
-    (OUTRO_AT + 2.2, "ui-soft-click-02", -2, "stats", {"anchor": "start"}),
-    (OUTRO_AT + 3.6, "ui-soft-click-01", -2, "cta", {"anchor": "start", "text": CTA}),
+    (OUTRO_AT + 0.45, "foley-water-drop-01", -3, "drop", {"anchor": "start", "max_len": 0.8}),
+    (OUTRO_AT + 1.45, "ui-soft-click-02", -2, "stats", {"anchor": "start"}),
+    (OUTRO_AT + 2.4, "ui-soft-click-01", -2, "cta", {"anchor": "start", "text": CTA}),
 ]
-DUR = round(OUTRO_AT + 6.0, 2)
+DUR = round(OUTRO_AT + 4.6, 2)
 
 
 def load(path):
@@ -90,7 +100,7 @@ def main():
         ev = {"hit": round(hit, 3), "start": start, "peak": round(pk, 3), "sound": sid, "label": s["name"],
               "wav": path, "secs": s["seconds"], "len": round(min(s["seconds"], extra.get("max_len", 99)), 3), "gain": gain, "viz": viz,
               "pack": pack, **{k: v for k, v in extra.items() if k != "anchor"}}
-        if viz == "letters":
+        if viz in ("letters", "blips", "stairs", "sparkle"):
             ev["onsets"] = [round(start + o, 3) for o in onsets(y, sr)]
         events.append(ev)
 
