@@ -123,7 +123,7 @@ V["06"] = {"bpm": 110, "music": MU("bed_30", 8.727, 1.0, 3), "frame": FR("#F4EEE
         B("type-tunnel", colors=["E2452B", "F3C63B", "9DB79A", "2F4A36"], end="F4EEE3", l1="Hello", l2="new identity", enter="iris", exit="left")),
     (look("coral", "2F4A36", zoom=1.1, flip=1), K, "F2A9B8", "P2", [
         B("focus-lock", word="Detail.", accent="F2A9B8", readout="f/2.0"), B("card-ring", cards=[["Logo", "star", "E2452B"], ["Type", "grid", "F3C63B"], ["Colour", "sun", "F2A9B8"], ["Motion", "play", "F4EEE3"], ["Voice", "mic", "9DB79A"], ["Print", "check", "1C1C22"]]),
-        B("title-behind", lead="design is a", word="Feeling", accent="F2A9B8"), B("giant-digits", value="01", unit="typeface", accent="F2A9B8"), B("karaoke", lines=["Take one", "thing", "away."], accent="F2A9B8")],
+        B("title-behind", lead="design is a", word="Feeling", accent="F2A9B8"), B("giant-digits", value="01", unit="typeface", accent="F2A9B8"), B("karaoke", lines=["Take one", "thing", "away."], accent="F2A9B8", theme="light")],
         B("type-wall", a="KERN", b="SPACE", hot="REPEAT", line="until it feels right", bg="F4EEE3", accent="E2452B", enter="right", exit="up")),
 ]}
 
