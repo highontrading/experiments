@@ -17,7 +17,7 @@ FX.def("type-orbit", {
     s.chars.forEach((q, i) => { const mid = (x + s.w[i] / 2) * kf / p.r; x += s.w[i];
       const th = Math.PI / 2 - mid + -rot, z = Math.sin(th), X = cx + Math.cos(th) * R, Y = cy + z * R * p.tilt + Math.sin(t * 1.3) * 6;
       const e = z >= 0 ? q.f : q.b, o = z >= 0 ? q.b : q.f; o.style.display = "none"; e.style.display = "block";
-      const sc = 0.86 + 0.2 * z, ap = clamp(a * 2.4 - i / s.chars.length * 1.2) * (1 - b);
+      const sc = 0.86 + 0.2 * z, ap = (s.bd ? clamp((a * 1.15 * Math.PI / 2 - Math.abs(Math.atan2(Math.cos(th), Math.abs(z)))) * 9) : clamp(a * 2.4 - i / s.chars.length * 1.2)) * (1 - b);
       e.style.transform = `translate(${(X - s.w[i] / 2).toFixed(2)}px, ${(Y - p.size / 2).toFixed(2)}px) skewY(${(-Math.cos(th) * p.tilt * 34 * Math.sign(z || 1)).toFixed(2)}deg) scale(${(z * sc * kf).toFixed(4)}, ${(sc * Math.min(1.25, Math.max(.8, kf))).toFixed(4)})`;
       e.style.opacity = (ap * (z >= 0 ? 1 : 0.42 + 0.2 * (1 + z))).toFixed(3); });
     if (s.bd) [Math.PI, 0].forEach((o0, i) => { const up = [], dn = [], g = clamp(a * 1.15), n = 48; for (let j = 0; j <= n; j++) { const th = o0 + Math.PI * (.5 + (j / n - .5) * g), z = Math.sin(th), X = cx + Math.cos(th) * R, Y = cy + z * R * p.tilt + Math.sin(t * 1.3) * 6, h = p.size * .66 * (.86 + .2 * z); up.push(`${X.toFixed(1)} ${(Y - h).toFixed(1)}`); dn.unshift(`${X.toFixed(1)} ${(Y + h).toFixed(1)}`); }
