@@ -57,6 +57,29 @@ person, highlighters and brackets around them, cuts on the beat). `edits/` build
 | `out/edits/grey.mp4` | Light-grey studio, armchair: "$1,000,000 business", ink blob "employees,", beam onto "just AI agents." |
 | `out/edits/montage_2x2.mp4` | All four at once in a 2x2 grid, like the reference |
 
+
+### Set B: classy edits (same four clips)
+
+Restraint over effects: editorial serif italic + grotesk + mono micro-labels, hairlines, precise mask and blur
+reveals, iOS-grade glass UI. Scored only with the premium UI kit below and a calm piano/pad bed
+(`footage/music/bed_classy.mp3`, ElevenLabs, 100 BPM).
+
+| Output | Beats |
+| --- | --- |
+| `out/edits/white_b.mp4` | editorial callouts ("Founder, 24 / Day 214 / Zero employees") → "*Consistency.*" behind the head → payment notifications stacking |
+| `out/edits/navy_b.mp4` | glass search field typing "how to scale without hiring" with results → fine-line revenue chart behind him (+212%) → 92% retention ring |
+| `out/edits/crimson_b.mp4` | "*Effortless.*" → compact week planner (12h saved) → assistant / calendar / payment notifications |
+| `out/edits/grey_b.mp4` | chat thread ("Can it run my inbox?" / "Already did.") → 4.2h ring → callouts |
+| `out/edits/montage_2x2_b.mp4` | all four at once |
+
+New in-scene effects: `serif-statement`, `callouts`, `notify-stack`, `search-bar`, `line-chart-behind`,
+`ring-metric`, `chat-thread`, `schedule-card`.
+
+**Premium UI sound kit (`mfxu-*`).** Tonal bodies and micro-transients only, no noise sweeps: no whooshes,
+swishes, risers or booms. `mfxu-tap`, `-click`, `-toggle`, `-key`/`-key-2`, `-tick`, `-chime-1…5` (warm FM bells on
+a Cmaj9 set, so any sequence is musical), `-confirm`, `-notify`, `-haptic`, `-settle`, `-pop`, `-select` (plucked),
+`-count`, `-glow` (a soft chord bloom), `-glass`. Set B uses nothing else.
+
 Pipeline:
 
 ```bash
@@ -64,6 +87,7 @@ python3 tools/gen_clips.py                  # raw 10 s 9:16 studio clips with om
 python3 tools/matte.py footage/white.mp4    # person cut-out + head track -> footage/white/{src,mask,cut,track.json}
 node tools/render.js edits/white.json out/edits/white.mp4      # the edit (beats placed on the clip's own timeline)
 python3 tools/score.py footage/music/bed.mp3 white navy crimson grey   # music bed under the SFX + the 2x2 montage
+python3 tools/score.py footage/music/bed_classy.mp3 white_b navy_b crimson_b grey_b --montage montage_2x2_b.mp4 --bed-db -11
 ```
 
 - The clips are AI-generated people, not real persons (`tools/gen_clips.py` has the prompts). Never name camera

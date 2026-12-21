@@ -1,0 +1,56 @@
+{
+ "hud": false,
+ "grain": 0.04,
+ "push": 0.025,
+ "crf": 20,
+ "T": 10.0,
+ "footage": "white",
+ "items": [
+  {
+   "effect": "callouts",
+   "t0": 0.25,
+   "t1": 3.3,
+   "params": {
+    "theme": "light",
+    "items": [
+     {
+      "at": "head",
+      "kick": "FOUNDER",
+      "text": "24, solo"
+     },
+     {
+      "at": "shoulderL",
+      "kick": "DAY 214",
+      "text": "building in public"
+     },
+     {
+      "at": "knee",
+      "kick": "TEAM",
+      "text": "Zero employees"
+     }
+    ]
+   }
+  },
+  {
+   "effect": "serif-statement",
+   "t0": 3.5,
+   "t1": 6.5,
+   "params": {
+    "label": "THE ONLY RULE",
+    "word": "Consistency.",
+    "theme": "light",
+    "size": 210,
+    "lift": 80,
+    "behind": true
+   }
+  },
+  {
+   "effect": "notify-stack",
+   "t0": 6.7,
+   "t1": 9.9,
+   "params": {
+    "theme": "light"
+   }
+  }
+ ]
+}

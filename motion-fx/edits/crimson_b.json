@@ -1,0 +1,65 @@
+{
+ "hud": false,
+ "grain": 0.04,
+ "push": 0.025,
+ "crf": 20,
+ "T": 10.0,
+ "footage": "crimson",
+ "items": [
+  {
+   "effect": "serif-statement",
+   "t0": 0.25,
+   "t1": 3.2,
+   "params": {
+    "label": "CHAPTER 03",
+    "word": "Effortless.",
+    "theme": "dark",
+    "size": 220,
+    "lift": 70,
+    "behind": true
+   }
+  },
+  {
+   "effect": "schedule-card",
+   "t0": 3.4,
+   "t1": 6.7,
+   "params": {
+    "theme": "dark"
+   }
+  },
+  {
+   "effect": "notify-stack",
+   "t0": 6.9,
+   "t1": 9.9,
+   "params": {
+    "theme": "dark",
+    "items": [
+     {
+      "app": "Assistant",
+      "time": "now",
+      "title": "Inbox cleared",
+      "body": "214 replies sent for you",
+      "icon": "mail",
+      "color": "8A7BFF"
+     },
+     {
+      "app": "Calendar",
+      "time": "now",
+      "title": "6 meetings booked",
+      "body": "Thu 10:00 \u00b7 Fri 14:30 \u00b7 +4",
+      "icon": "cal",
+      "color": "FF6B5E"
+     },
+     {
+      "app": "Payments",
+      "time": "now",
+      "title": "$4,200.00 received",
+      "body": "Invoice #318 paid",
+      "icon": "card",
+      "color": "1FB87A"
+     }
+    ]
+   }
+  }
+ ]
+}

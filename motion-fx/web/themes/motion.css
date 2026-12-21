@@ -83,3 +83,11 @@ canvas { position: absolute; left: 0; top: 0; }
 #HUD.light #hudBar i b { background: #0B0C0F; }
 @font-face { font-family: "Pixel"; src: url(/assets/fonts/Handjet.ttf); font-weight: 100 900; }
 :root { --pixel: "Pixel", "Grotesk", monospace; }
+@font-face { font-family: "Editorial"; src: url(/assets/fonts/InstrumentSerif-Regular.ttf); font-style: normal; }
+@font-face { font-family: "Editorial"; src: url(/assets/fonts/InstrumentSerif-Italic.ttf); font-style: italic; }
+:root { --serif: "Editorial", Georgia, serif; }
+/* classy surfaces (set B): restrained glass, hairlines, no neon */
+.mc-glass-l { background: rgba(255, 255, 255, .74); border: 1.5px solid rgba(255, 255, 255, .9); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);
+  box-shadow: 0 24px 60px rgba(20, 22, 30, .16), 0 2px 8px rgba(20, 22, 30, .06); color: #0D0E11; }
+.mc-glass-d { background: rgba(22, 24, 30, .58); border: 1.5px solid rgba(255, 255, 255, .14); backdrop-filter: blur(30px) saturate(1.5); -webkit-backdrop-filter: blur(30px) saturate(1.5);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .1); color: #F4F5F7; }

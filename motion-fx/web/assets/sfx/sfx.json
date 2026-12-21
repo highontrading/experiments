@@ -183,5 +183,105 @@
   "file": "mfx-tape-stop.wav",
   "seconds": 1.0,
   "desc": "Tape-stop slowdown (0.6 s): a scene freezing or winding down before a cut"
+ },
+ "mfxu-tap": {
+  "file": "mfxu-tap.wav",
+  "seconds": 0.44,
+  "desc": "Soft UI tap: a card or chip touching down (rounded, warm, no click harshness)"
+ },
+ "mfxu-click": {
+  "file": "mfxu-click.wav",
+  "seconds": 0.29,
+  "desc": "Crisp micro click: a precise selection, a cursor landing"
+ },
+ "mfxu-toggle": {
+  "file": "mfxu-toggle.wav",
+  "seconds": 0.42,
+  "desc": "Two-stage toggle switch: on"
+ },
+ "mfxu-key": {
+  "file": "mfxu-key.wav",
+  "seconds": 0.3,
+  "desc": "Soft keyboard tap (premium, low-key): one per letter or word"
+ },
+ "mfxu-key-2": {
+  "file": "mfxu-key-2.wav",
+  "seconds": 0.3,
+  "desc": "Second soft keyboard tap (alternate with mfxu-key)"
+ },
+ "mfxu-tick": {
+  "file": "mfxu-tick.wav",
+  "seconds": 0.225,
+  "desc": "Fine tick: a dial step, a list moving one row"
+ },
+ "mfxu-chime-1": {
+  "file": "mfxu-chime-1.wav",
+  "seconds": 2.1,
+  "desc": "Warm FM chime, step 1 of a Cmaj9 set: elements arriving in sequence"
+ },
+ "mfxu-chime-2": {
+  "file": "mfxu-chime-2.wav",
+  "seconds": 2.1,
+  "desc": "Warm FM chime, step 2 of a Cmaj9 set: elements arriving in sequence"
+ },
+ "mfxu-chime-3": {
+  "file": "mfxu-chime-3.wav",
+  "seconds": 2.1,
+  "desc": "Warm FM chime, step 3 of a Cmaj9 set: elements arriving in sequence"
+ },
+ "mfxu-chime-4": {
+  "file": "mfxu-chime-4.wav",
+  "seconds": 2.1,
+  "desc": "Warm FM chime, step 4 of a Cmaj9 set: elements arriving in sequence"
+ },
+ "mfxu-chime-5": {
+  "file": "mfxu-chime-5.wav",
+  "seconds": 2.1,
+  "desc": "Warm FM chime, step 5 of a Cmaj9 set: elements arriving in sequence"
+ },
+ "mfxu-confirm": {
+  "file": "mfxu-confirm.wav",
+  "seconds": 2.3,
+  "desc": "Confirm chime: two warm notes rising (success, sent, paid)"
+ },
+ "mfxu-notify": {
+  "file": "mfxu-notify.wav",
+  "seconds": 1.8,
+  "desc": "Elegant notification: a soft three-note mallet arpeggio"
+ },
+ "mfxu-haptic": {
+  "file": "mfxu-haptic.wav",
+  "seconds": 0.16,
+  "desc": "Subtle haptic thud: felt more than heard, for a panel or card settling"
+ },
+ "mfxu-settle": {
+  "file": "mfxu-settle.wav",
+  "seconds": 0.7,
+  "desc": "Soft settle: haptic + a muted click as a value locks"
+ },
+ "mfxu-pop": {
+  "file": "mfxu-pop.wav",
+  "seconds": 0.44,
+  "desc": "Soft rounded pop: a bubble or chip opening, gentle"
+ },
+ "mfxu-select": {
+  "file": "mfxu-select.wav",
+  "seconds": 1.1,
+  "desc": "Plucked select: a soft string pluck for a highlighted row or option"
+ },
+ "mfxu-count": {
+  "file": "mfxu-count.wav",
+  "seconds": 1.2,
+  "desc": "Soft counting ticks (0.8 s): a number rolling up, rounded and quiet"
+ },
+ "mfxu-glow": {
+  "file": "mfxu-glow.wav",
+  "seconds": 2.4,
+  "desc": "Gentle tonal bloom (0.9 s): a soft chord swelling as light or a glass surface comes up; no noise"
+ },
+ "mfxu-glass": {
+  "file": "mfxu-glass.wav",
+  "seconds": 1.3,
+  "desc": "Refined glass tap: a frosted card or tile landing, bright but soft"
  }
 }

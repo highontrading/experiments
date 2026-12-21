@@ -239,6 +239,88 @@
   "pack": "motion",
   "status": "ready"
  },
+ "callouts": {
+  "name": "Callouts",
+  "cat": "decor",
+  "desc": "Ringed anchor dots land on points of the speaker's body, hairline leader lines draw out from them and elbow to the side of the frame, and small label cards set with a mono kicker and a clean caption, one after another, like a fashion-editorial spread.",
+  "use": "Introducing a person or a setup ('Founder, 24 / Day 214 / Zero employees'): facts pinned to the frame, classy and precise.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfxu-click",
+    0.05,
+    -18,
+    0.3
+   ],
+   [
+    "mfxu-key",
+    0.32,
+    -22,
+    0.3
+   ],
+   [
+    "mfxu-click",
+    0.45,
+    -18,
+    -0.3
+   ],
+   [
+    "mfxu-key",
+    0.72,
+    -22,
+    -0.3
+   ],
+   [
+    "mfxu-click",
+    0.85,
+    -18,
+    0.3
+   ],
+   [
+    "mfxu-key",
+    1.12,
+    -22,
+    0.3
+   ],
+   [
+    "mfxu-chime-3",
+    1.2,
+    -22,
+    0
+   ],
+   [
+    "mfxu-tick",
+    2.7,
+    -24,
+    0
+   ]
+  ],
+  "params": {
+   "items": [
+    {
+     "at": "head",
+     "kick": "FOUNDER",
+     "text": "24, solo"
+    },
+    {
+     "at": "shoulderL",
+     "kick": "DAY 214",
+     "text": "of building in public"
+    },
+    {
+     "at": "knee",
+     "kick": "TEAM",
+     "text": "Zero employees"
+    }
+   ],
+   "theme": "light"
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 3,
+  "pack": "motion",
+  "status": "ready"
+ },
  "card-dive": {
   "name": "Card Dive",
   "cat": "transition",
@@ -319,6 +401,93 @@
   "pre": 0.02,
   "post": 0.06,
   "dur": 4,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "chat-thread": {
+  "name": "Chat Thread",
+  "cat": "ui",
+  "desc": "A typing indicator breathes inside a frosted bubble and becomes the incoming message, then the reply lands on the other side in the accent colour with a small 'Delivered' tick, a clean, believable product moment above the speaker.",
+  "use": "Q&A and proof ('Can it run my inbox?' / 'Already did. 214 replies sent.'), AI assistants, client messages.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfxu-pop",
+    0.05,
+    -20,
+    -0.3
+   ],
+   [
+    "mfxu-tick",
+    0.3,
+    -26,
+    -0.3
+   ],
+   [
+    "mfxu-tick",
+    0.5,
+    -26,
+    -0.3
+   ],
+   [
+    "mfxu-tap",
+    0.78,
+    -17,
+    -0.3
+   ],
+   [
+    "mfxu-chime-2",
+    0.8,
+    -21,
+    -0.3
+   ],
+   [
+    "mfxu-key",
+    1.25,
+    -24,
+    0.3
+   ],
+   [
+    "mfxu-key-2",
+    1.37,
+    -24,
+    0.3
+   ],
+   [
+    "mfxu-key",
+    1.49,
+    -24,
+    0.3
+   ],
+   [
+    "mfxu-notify",
+    1.7,
+    -18,
+    0.3
+   ],
+   [
+    "mfxu-click",
+    2.15,
+    -22,
+    0.3
+   ],
+   [
+    "mfxu-tick",
+    3.1,
+    -24,
+    0
+   ]
+  ],
+  "params": {
+   "incoming": "Can it run my inbox?",
+   "outgoing": "Already did. 214 replies sent.",
+   "accent": "2F6BFF",
+   "theme": "light",
+   "y": null
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 3.4,
   "pack": "motion",
   "status": "ready"
  },
@@ -641,6 +810,165 @@
   "pre": 0.04,
   "post": 0.1,
   "dur": 3.8,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "line-chart-behind": {
+  "name": "Line Chart Behind",
+  "cat": "data",
+  "desc": "A fine-line chart draws itself behind the speaker: hairline gridlines fade in, a smooth line climbs left to right with a soft gradient area under it, and the end point lands with a pulse and a value chip, the speaker's head sitting in front of the data like a keynote slide.",
+  "use": "Growth over time ('Revenue, last 12 months, +212%'): understated, credible, premium data.",
+  "needs": [
+   "cut"
+  ],
+  "sfx": [
+   [
+    "mfxu-click",
+    0,
+    -20,
+    0
+   ],
+   [
+    "mfxu-glow",
+    0.15,
+    -22,
+    0
+   ],
+   [
+    "mfxu-count",
+    0.35,
+    -21,
+    0
+   ],
+   [
+    "mfxu-settle",
+    1.35,
+    -16,
+    0.3
+   ],
+   [
+    "mfxu-confirm",
+    1.42,
+    -18,
+    0.3
+   ],
+   [
+    "mfxu-tick",
+    2.9,
+    -24,
+    0
+   ]
+  ],
+  "params": {
+   "label": "REVENUE Â· LAST 12 MONTHS",
+   "value": "+212%",
+   "points": [
+    0.1,
+    0.14,
+    0.12,
+    0.2,
+    0.26,
+    0.24,
+    0.36,
+    0.44,
+    0.5,
+    0.62,
+    0.74,
+    0.92
+   ],
+   "accent": "8FB4FF",
+   "theme": "dark",
+   "behind": true
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 3.2,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "notify-stack": {
+  "name": "Notify Stack",
+  "cat": "ui",
+  "desc": "Frosted-glass notifications arrive one after another above the speaker: each new one settles into the top slot with a soft spring and a gentle chime while the earlier ones recede behind it, scaled back and dimmed like a real lock-screen stack.",
+  "use": "Results arriving: payments, orders, bookings, replies ('Payment received $240'). The proof-of-traction beat.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfxu-notify",
+    0.05,
+    -17,
+    0
+   ],
+   [
+    "mfxu-haptic",
+    0.08,
+    -16,
+    0
+   ],
+   [
+    "mfxu-tap",
+    0.67,
+    -18,
+    0
+   ],
+   [
+    "mfxu-chime-3",
+    0.7,
+    -20,
+    0
+   ],
+   [
+    "mfxu-tap",
+    1.29,
+    -18,
+    0
+   ],
+   [
+    "mfxu-chime-5",
+    1.32,
+    -20,
+    0
+   ],
+   [
+    "mfxu-tick",
+    2.7,
+    -24,
+    0
+   ]
+  ],
+  "params": {
+   "items": [
+    {
+     "app": "Payments",
+     "time": "now",
+     "title": "Payment received",
+     "body": "$240.00 from Maya L.",
+     "icon": "card",
+     "color": "6E7BFF"
+    },
+    {
+     "app": "Payments",
+     "time": "now",
+     "title": "Payment received",
+     "body": "$1,180.00 from Northfield Co.",
+     "icon": "card",
+     "color": "6E7BFF"
+    },
+    {
+     "app": "Store",
+     "time": "now",
+     "title": "New order #2041",
+     "body": "3 items Â· $86.00",
+     "icon": "bag",
+     "color": "1FB87A"
+    }
+   ],
+   "theme": "light",
+   "gap": 0.62
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 3,
   "pack": "motion",
   "status": "ready"
  },
@@ -1164,6 +1492,170 @@
   "pack": "motion",
   "status": "ready"
  },
+ "ring-metric": {
+  "name": "Ring Metric",
+  "cat": "data",
+  "desc": "A hairline progress ring draws itself around a number that counts up with a soft tick and settles, a quiet track ring behind it, and a small label sets beneath; restrained and precise, like a health or analytics app.",
+  "use": "One percentage or one figure that matters ('92% client retention', '4.2h saved every day').",
+  "needs": [],
+  "sfx": [
+   [
+    "mfxu-tap",
+    0,
+    -19,
+    0
+   ],
+   [
+    "mfxu-count",
+    0.2,
+    -20,
+    0
+   ],
+   [
+    "mfxu-settle",
+    1.05,
+    -15,
+    0
+   ],
+   [
+    "mfxu-chime-4",
+    1.08,
+    -18,
+    0
+   ],
+   [
+    "mfxu-tick",
+    2.5,
+    -24,
+    0
+   ]
+  ],
+  "params": {
+   "value": "92",
+   "unit": "%",
+   "pct": 0.92,
+   "label": "client retention",
+   "accent": "8FB4FF",
+   "theme": "dark",
+   "y": null,
+   "r": 190
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 2.8,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "schedule-card": {
+  "name": "Schedule Card",
+  "cat": "ui",
+  "desc": "A compact frosted week-planner card settles above the speaker: day rows set one by one, rounded time blocks slide into them already marked done, a hairline 'now' marker sweeps down the week and the header counts up the hours saved.",
+  "use": "Time and systems ('Your week, automated, 12h saved'): calm proof that the work runs itself.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfxu-glass",
+    0,
+    -18,
+    0
+   ],
+   [
+    "mfxu-haptic",
+    0.06,
+    -17,
+    0
+   ],
+   [
+    "mfxu-tick",
+    0.35,
+    -22,
+    -0.2
+   ],
+   [
+    "mfxu-tap",
+    0.42,
+    -20,
+    -0.2
+   ],
+   [
+    "mfxu-tick",
+    0.55,
+    -22,
+    0
+   ],
+   [
+    "mfxu-tap",
+    0.62,
+    -20,
+    0
+   ],
+   [
+    "mfxu-tick",
+    0.75,
+    -22,
+    0.2
+   ],
+   [
+    "mfxu-tap",
+    0.82,
+    -20,
+    0.2
+   ],
+   [
+    "mfxu-count",
+    1.1,
+    -21,
+    0.3
+   ],
+   [
+    "mfxu-confirm",
+    1.8,
+    -17,
+    0.3
+   ],
+   [
+    "mfxu-tick",
+    2.9,
+    -24,
+    0
+   ]
+  ],
+  "params": {
+   "title": "Your week",
+   "tag": "AUTOMATED",
+   "rows": [
+    [
+     "Mon",
+     "Client onboarding",
+     0.04,
+     0.56
+    ],
+    [
+     "Tue",
+     "Follow-ups",
+     0.3,
+     0.42
+    ],
+    [
+     "Thu",
+     "Inbox zero",
+     0.5,
+     0.42
+    ]
+   ],
+   "unit": "saved",
+   "hours": 12,
+   "theme": "dark",
+   "behind": false,
+   "rowH": 76,
+   "y": null
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 3.2,
+  "pack": "motion",
+  "status": "ready"
+ },
  "scramble-decode": {
   "name": "Scramble Decode",
   "cat": "text",
@@ -1242,6 +1734,176 @@
   "pre": 0.02,
   "post": 0.12,
   "dur": 3.5,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "search-bar": {
+  "name": "Search Bar",
+  "cat": "ui",
+  "desc": "A frosted search field settles above the speaker, a query types itself behind a soft blinking caret, then a results panel unfolds beneath it row by row with hairline dividers and one result is selected with a gentle highlight and a pluck.",
+  "use": "The question your audience is asking ('how to scale without hiring'), and the answers you are about to give.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfxu-tap",
+    0.02,
+    -18,
+    0
+   ],
+   [
+    "mfxu-haptic",
+    0.05,
+    -18,
+    0
+   ],
+   [
+    "mfxu-key",
+    0.3,
+    -22,
+    0
+   ],
+   [
+    "mfxu-key-2",
+    0.42,
+    -23,
+    0
+   ],
+   [
+    "mfxu-key",
+    0.54,
+    -22,
+    0
+   ],
+   [
+    "mfxu-key-2",
+    0.66,
+    -23,
+    0
+   ],
+   [
+    "mfxu-key",
+    0.78,
+    -22,
+    0
+   ],
+   [
+    "mfxu-key-2",
+    0.9,
+    -23,
+    0
+   ],
+   [
+    "mfxu-key",
+    1.02,
+    -22,
+    0
+   ],
+   [
+    "mfxu-click",
+    1.32,
+    -18,
+    0
+   ],
+   [
+    "mfxu-tick",
+    1.45,
+    -22,
+    0
+   ],
+   [
+    "mfxu-tick",
+    1.55,
+    -22,
+    0
+   ],
+   [
+    "mfxu-tick",
+    1.65,
+    -22,
+    0
+   ],
+   [
+    "mfxu-select",
+    2,
+    -17,
+    0
+   ],
+   [
+    "mfxu-tick",
+    2.9,
+    -24,
+    0
+   ]
+  ],
+  "params": {
+   "query": "how to scale without hiring",
+   "results": [
+    "Automate client onboarding",
+    "AI follow-ups that close",
+    "Systems over staff"
+   ],
+   "pick": 2,
+   "accent": "2F6BFF",
+   "theme": "dark",
+   "rowH": 104
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 3.2,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "serif-statement": {
+  "name": "Serif Statement",
+  "cat": "text",
+  "desc": "A small mono label draws in on a hairline rule, then one large serif-italic word resolves letter by letter out of soft blur and rises into place behind the speaker's head, its letter-spacing easing tighter as it settles; it dissolves back into blur to leave.",
+  "use": "The single word that defines the idea ('Consistency.', 'Effortless.'): a magazine-cover moment, calm and expensive.",
+  "needs": [
+   "cut"
+  ],
+  "sfx": [
+   [
+    "mfxu-click",
+    0,
+    -20,
+    0
+   ],
+   [
+    "mfxu-key",
+    0.08,
+    -24,
+    0
+   ],
+   [
+    "mfxu-glow",
+    0.25,
+    -21,
+    0
+   ],
+   [
+    "mfxu-chime-2",
+    0.42,
+    -19,
+    0
+   ],
+   [
+    "mfxu-tap",
+    2.45,
+    -24,
+    0
+   ]
+  ],
+  "params": {
+   "label": "THE ONLY RULE",
+   "word": "Consistency.",
+   "theme": "light",
+   "behind": true,
+   "size": 230,
+   "lift": 80
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 2.8,
   "pack": "motion",
   "status": "ready"
  },

@@ -314,7 +314,7 @@ window.MK = MK;
   const r = window.ready;
   window.ready = r.then(() => Promise.all(["800 60px 'Inter Display'", "900 60px 'Inter Display'", "500 60px 'Inter Display'",
     "60px Script", "700 60px Tall", "500 60px Tall", "800 60px Shoulders", "700 60px Grotesk", "500 60px Grotesk",
-    "500 60px Mono", "700 60px Mono", "560 60px Pixel", "400 60px Pixel", "700 60px Pixel"].map(f => document.fonts.load(f).catch(() => {})))).then(() => document.fonts.ready);
+    "500 60px Mono", "700 60px Mono", "560 60px Pixel", "400 60px Pixel", "700 60px Pixel", "60px Editorial", "italic 60px Editorial"].map(f => document.fonts.load(f).catch(() => {})))).then(() => document.fonts.ready);
 })();
 // behind-the-person placement (Motion FX in-scene edits): effects with params.behind draw on IB and show the cut-out
 MK.host = (L, d) => (d.params && d.params.behind) ? L.IB : L.IF;

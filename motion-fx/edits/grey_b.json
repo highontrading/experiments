@@ -1,0 +1,60 @@
+{
+ "hud": false,
+ "grain": 0.04,
+ "push": 0.025,
+ "crf": 20,
+ "T": 10.0,
+ "footage": "grey",
+ "items": [
+  {
+   "effect": "chat-thread",
+   "t0": 0.25,
+   "t1": 3.6,
+   "params": {
+    "incoming": "Can it run my inbox?",
+    "outgoing": "Already did. 214 replies sent.",
+    "theme": "light"
+   }
+  },
+  {
+   "effect": "ring-metric",
+   "t0": 3.8,
+   "t1": 6.6,
+   "params": {
+    "value": "4.2",
+    "unit": "h",
+    "pct": 0.7,
+    "label": "saved every day",
+    "theme": "light",
+    "accent": "2F6BFF",
+    "y": 230,
+    "r": 165
+   }
+  },
+  {
+   "effect": "callouts",
+   "t0": 6.8,
+   "t1": 9.9,
+   "params": {
+    "theme": "light",
+    "items": [
+     {
+      "at": "head",
+      "kick": "MOOD",
+      "text": "Calm"
+     },
+     {
+      "at": "hand",
+      "kick": "STATUS",
+      "text": "In control"
+     },
+     {
+      "at": "knee",
+      "kick": "LAPTOP",
+      "text": "Closed"
+     }
+    ]
+   }
+  }
+ ]
+}
