@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOUND FX library</title>
+<meta name="claude:search" content="A playable library of 212 sound effects for video editors, grouped into 10 packs such as whooshes, impacts, risers, glitch, UI, typing, rewards, magic, meme and foley. Search or filter by pack, click any sound to hear it with its waveform, and copy its name. Looks like a piece of studio audio gear: aluminium grey panels, black type and a signal-orange accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dcdbd6,#141414);--panel:light-dark(#eeede9,#1f1f1e);--ink:light-dark(#121212,#f1f0ec);--soft:light-dark(#5b5a56,#a7a6a1);--line:light-dark(#c6c5bf,#33332f);--acc:#ff5a1f;--acc2:light-dark(#2448e8,#7f9bff);--screen:#121212;--glow:#ff5a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,30px)}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,40px);align-items:stretch}
+.intro p{color:var(--soft);margin:12px 0 0;max-width:34ch}
+.facts{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:22px}
+.facts b{display:block;font:800 30px/1 Archivo,sans-serif}
+.facts span{font-size:13px;color:var(--soft)}
+.deck{background:var(--screen);color:#f3f2ee;border-radius:18px;padding:clamp(16px,2.5vw,26px);display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 1px 0 #3a3a38,0 18px 40px -22px #0008;min-height:300px}
+.deck .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#a9a8a2}
+.deck h2{color:#fff}
+.deck .desc{color:#cfcdc6;margin:0;font-size:15px}
+#wave{width:100%;height:clamp(110px,18vw,170px);display:block;cursor:pointer}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+button{font:600 15px Inter,sans-serif;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;background:var(--panel);color:var(--ink)}
+button:focus-visible,input:focus-visible,.row:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.play{background:var(--acc);color:#111;min-width:110px}
+.deck .ghost{background:#2a2a28;color:#f3f2ee}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags i{font-style:normal;font-size:13px;padding:2px 10px;border-radius:999px;background:#2a2a28;color:#d8d6cf}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 240px;font:16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;flex:1 1 100%}
+.chips button{flex:none;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips small{opacity:.6;margin-left:6px}
+.pack{margin-top:28px}
+.pack header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:12px}
+.pack header p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--panel);border-radius:14px;padding:12px;cursor:pointer;border:2px solid transparent}
+.row:hover{border-color:var(--line)}
+.row.on{border-color:var(--acc)}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.row.on .dot{background:var(--acc)}
+.dot svg{width:16px;height:16px;fill:var(--ink)}
+.row.on .dot svg{fill:#111}
+.nm{font-weight:600;line-height:1.25}
+.sub{font-size:13px;color:var(--soft)}
+.mini{grid-column:1/-1;height:26px;display:flex;align-items:center;gap:1px}
+.mini span{flex:1;background:var(--soft);opacity:.55;border-radius:1px}
+.row.on .mini span{background:var(--acc);opacity:1}
+.loop{color:var(--acc2);font-weight:600}
+.none{color:var(--soft);padding:40px 0}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="band">
+ <div class="wrap top">
+  <div class="intro">
+   <h1>SOUND FX</h1>
+   <p>Premium sound effects for reels, shorts and every video you cut. Click any sound to hear it.</p>
+   <div class="facts" id="facts"></div>
+  </div>
+  <div class="deck" aria-live="polite">
+   <div class="meta"><span id="dpack"></span><span id="dlen"></span></div>
+   <h2 id="dname">Air Whoosh 01</h2>
+   <p class="desc" id="ddesc"></p>
+   <canvas id="wave" aria-label="Waveform: click to play from that point"></canvas>
+   <div class="ctrl">
+    <button class="play" id="play">Play</button>
+    <button class="ghost" id="prev" aria-label="Previous sound">Prev</button>
+    <button class="ghost" id="next" aria-label="Next sound">Next</button>
+    <button class="ghost" id="copy">Copy name</button>
+   </div>
+   <div class="tags" id="dtags"></div>
+  </div>
+ </div>
+</section>
+<div class="bar band">
+ <div class="wrap">
+  <input id="q" type="search" placeholder="Search 212 sounds: whoosh, coin, glitch, rain…" aria-label="Search sounds">
+  <div class="chips" id="chips"></div>
+ </div>
+</div>
+<main class="band" style="padding-top:8px">
+ <div class="wrap" id="list"></div>
+ <div class="wrap"><footer id="foot"></footer></div>
+</main>
+<audio id="au" preload="none"></audio>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const S = D.sounds, P = D.packs;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => s < 10 ? s.toFixed(1) + ' s' : Math.round(s) + ' s';
+const playIco = '<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>';
+const stopIco = '<svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1"/></svg>';
+let pack = '', q = '', cur = 0, shown = [], loaded = -1;
+const au = $('au');
+
+let stored = {};
+try { stored = JSON.parse(localStorage.getItem('sfx-lib') || '{}'); } catch (e) {}
+if (stored.pack && P.some(p => p.key === stored.pack)) pack = stored.pack;
+const fromHash = location.hash.slice(1);
+if (P.some(p => p.key === fromHash)) pack = fromHash;
+const save = () => { try { localStorage.setItem('sfx-lib', JSON.stringify({pack})); } catch (e) {} };
+
+const total = S.reduce((a, s) => a + s.seconds, 0);
+$('facts').innerHTML = [[S.length, 'sounds'], [P.length, 'packs'], ['48k/24', 'WAV + MP3'], [Math.round(total / 60) + ' min', 'of audio']]
+  .map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('q').placeholder = `Search ${S.length} sounds: whoosh, coin, glitch, rain…`;
+$('foot').textContent = `${D.bundle} v${D.version} · every sound designed and rendered in code · royalty-free for your videos (see LICENSE.txt)`;
+
+function chips() {
+  $('chips').innerHTML = [{key: '', title: 'All', count: S.length}, ...P].map(p =>
+    `<button data-k="${esc(p.key)}" aria-pressed="${p.key === pack}">${esc(p.title)}<small>${p.count}</small></button>`).join('');
+}
+
+function mini(peaks) {
+  const step = Math.ceil(peaks.length / 36);
+  const out = [];
+  for (let i = 0; i < peaks.length; i += step) out.push(Math.max(...peaks.slice(i, i + step)));
+  return out.map(v => `<span style="height:${Math.max(8, v * 100).toFixed(0)}%"></span>`).join('');
+}
+
+function match(s) {
+  if (pack && s.pack !== pack) return false;
+  if (!q) return true;
+  const hay = (s.name + ' ' + s.desc + ' ' + s.tags.join(' ') + ' ' + s.pack_title).toLowerCase();
+  return q.split(/\s+/).every(w => hay.includes(w));
+}
+
+function list() {
+  shown = S.map((s, i) => i).filter(i => match(S[i]));
+  if (!shown.length) { $('list').innerHTML = `<p class="none">No sound matches “${esc(q)}”. Try a simpler word, like hit, pop or swoosh.</p>`; return; }
+  $('list').innerHTML = P.filter(p => shown.some(i => S[i].pack === p.key)).map(p => {
+    const rows = shown.filter(i => S[i].pack === p.key).map(i => {
+      const s = S[i];
+      return `<div class="row${i === cur ? ' on' : ''}" tabindex="0" role="button" data-i="${i}" aria-label="Play ${esc(s.name)}">
+        <div class="dot">${i === cur && !au.paused ? stopIco : playIco}</div>
+        <div><div class="nm">${esc(s.name)}</div><div class="sub">${fmt(s.seconds)}${s.loop ? ' · <span class="loop">loop</span>' : ''} · ${esc(s.tags.slice(0, 2).join(', '))}</div></div>
+        <div class="mini">${mini(s.peaks)}</div></div>`;
+    }).join('');
+    return `<section class="pack"><header><h2>${esc(p.title)}</h2><p>${esc(p.desc)}</p></header><div class="grid">${rows}</div></section>`;
+  }).join('');
+}
+
+const cv = $('wave');
+function draw() {
+  const s = S[cur], r = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * r; cv.height = h * r;
+  const g = cv.getContext('2d'); g.scale(r, r);
+  const n = s.peaks.length, bw = w / n, prog = loaded === cur && au.duration ? au.currentTime / au.duration : 0;
+  s.peaks.forEach((v, i) => {
+    const bh = Math.max(2, v * (h - 8));
+    g.fillStyle = (i + .5) / n <= prog ? '#ff5a1f' : '#5f5e5a';
+    g.fillRect(i * bw + bw * .18, (h - bh) / 2, bw * .64, bh);
+  });
+}
+const ro = new ResizeObserver(draw); ro.observe(cv);
+
+function show(i) {
+  cur = i;
+  const s = S[i];
+  $('dname').textContent = s.name;
+  $('dpack').textContent = `${s.pack_number} ${s.pack_title}`;
+  $('dlen').textContent = fmt(s.seconds) + (s.loop ? ' · seamless loop' : '');
+  $('ddesc').textContent = s.desc;
+  $('dtags').innerHTML = s.tags.map(t => `<i>${esc(t)}</i>`).join('');
+  document.querySelectorAll('.row').forEach(r => r.classList.toggle('on', +r.dataset.i === i));
+  draw();
+}
+
+function setIcons() {
+  $('play').textContent = au.paused ? 'Play' : 'Stop';
+  document.querySelectorAll('.row').forEach(r => { r.querySelector('.dot').innerHTML = (+r.dataset.i === cur && !au.paused) ? stopIco : playIco; });
+}
+
+function play(i, at) {
+  const same = i === cur && loaded === i && !au.paused;
+  if (same && at === undefined) { au.pause(); au.currentTime = 0; setIcons(); draw(); return; }
+  show(i);
+  if (loaded !== i) { au.src = S[i].mp3.split('/').map(encodeURIComponent).join('/'); loaded = i; }
+  au.loop = !!S[i].loop;
+  const go = () => { if (at !== undefined && au.duration) au.currentTime = at * au.duration; };
+  if (au.readyState >= 1) go(); else au.addEventListener('loadedmetadata', go, {once: true});
+  au.play().catch(() => { $('play').textContent = 'Tap to play'; });
+}
+
+au.addEventListener('play', setIcons);
+au.addEventListener('pause', setIcons);
+au.addEventListener('ended', () => { au.currentTime = 0; setIcons(); draw(); });
+au.addEventListener('timeupdate', draw);
+let raf = 0;
+const tick = () => { draw(); if (!au.paused) raf = requestAnimationFrame(tick); };
+au.addEventListener('play', () => { cancelAnimationFrame(raf); tick(); });
+
+$('list').addEventListener('click', e => { const r = e.target.closest('.row'); if (r) play(+r.dataset.i); });
+$('list').addEventListener('keydown', e => {
+  const r = e.target.closest('.row'); if (!r) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(+r.dataset.i); }
+});
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  pack = b.dataset.k; save();
+  history.replaceState(null, '', pack ? '#' + pack : location.pathname + location.search);
+  chips(); list();
+});
+let qt = 0;
+$('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim().toLowerCase(); list(); }, 120); });
+$('play').addEventListener('click', () => play(cur));
+const step = d => { const pos = shown.indexOf(cur); const nx = shown[(pos + d + shown.length) % shown.length]; if (nx !== undefined) play(nx); };
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+cv.addEventListener('click', e => { const b = cv.getBoundingClientRect(); play(cur, (e.clientX - b.left) / b.width); });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(S[cur].name); $('copy').textContent = 'Copied'; }
+  catch (e) { $('copy').textContent = 'Copy blocked'; }
+  setTimeout(() => { $('copy').textContent = 'Copy name'; }, 1400);
+});
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input')) return;
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+});
+addEventListener('claude:export', e => e.detail.setRows('#list', S.map(s => ({Pack: s.pack_title, Sound: s.name, Seconds: s.seconds, Loop: s.loop ? 'yes' : '', Description: s.desc, Tags: s.tags.join(', ')}))));
+
+chips(); list();
+show(shown.length ? shown[0] : 0);
+}
+</script>
+</body>
+</html>
