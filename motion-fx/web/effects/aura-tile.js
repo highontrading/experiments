@@ -8,9 +8,9 @@ FX.def("aura-tile", {
   params: { states: [{ title: "Advantage", sub: "peak performance", color: "21D19F", icon: "chip", stars: 3 },
                      { title: "Faster", sub: "high speed", color: "B8F23A", icon: "bolt", stars: 4 },
                      { title: "Unstoppable", sub: "maximum power", color: "9B5CFF", icon: "gem", stars: 5 }] },
-  pre: 0.04, post: 0.12, dur: 2.8,
+  pre: 0.04, post: 0.12, dur: 3.8,
   sfx: [["mfx-swipe", 0.0, -18, 0], ["mfx-glass", 0.16, -13, 0], ["mfx-bloom", 0.1, -18, 0], ["mfx-ping-2", 0.9, -14, -0.1],
-        ["mfx-shimmer", 0.92, -22, 0], ["mfx-ping-4", 1.6, -13, 0.1], ["mfx-shimmer", 1.62, -21, 0], ["mfx-ping-6", 1.62, -20, 0.1], ["mfx-whoosh", 2.4, -22, 0]],
+        ["mfx-shimmer", 0.92, -22, 0], ["mfx-ping-4", 1.6, -13, 0.1], ["mfx-shimmer", 1.62, -21, 0], ["mfx-ping-6", 1.62, -20, 0.1], ["mfx-whoosh", 3.4, -22, 0]],
   setup(L) {
     const NS = "http://www.w3.org/2000/svg";
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

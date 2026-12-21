@@ -6,11 +6,11 @@ FX.def("pixel-count", {
   use: "Money, revenue, follower or price claims ('$1,000,000 business'): a playful, modern way to land a big figure.",
   needs: [],
   params: { value: "$1,000,000", label: "business", accent: "F0164B", theme: "light" },
-  pre: 0.02, post: 0.12, dur: 2.6,
+  pre: 0.02, post: 0.12, dur: 3.6,
   sfx: [["mfx-blip", 0.04, -16, -0.3], ["mfx-blip-hi", 0.12, -18, -0.25], ["mfx-blip", 0.2, -18, -0.15], ["mfx-blip-hi", 0.28, -18, -0.1],
         ["mfx-blip", 0.36, -18, 0], ["mfx-blip-hi", 0.44, -18, 0.05], ["mfx-blip", 0.52, -18, 0.1], ["mfx-blip-hi", 0.6, -18, 0.15],
         ["mfx-blip", 0.68, -18, 0.2], ["mfx-blip-hi", 0.76, -17, 0.25], ["mfx-sub-kick", 0.86, -16, 0], ["mfx-key", 0.9, -20, 0.1],
-        ["mfx-scatter", 2.12, -14, 0]],
+        ["mfx-scatter", 3.12, -14, 0]],
   setup(L) {
     const A = "#" + this.params.accent, ink = this.params.theme === "light" ? "#0E0F12" : "#F4F5F7";
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

@@ -6,9 +6,9 @@ FX.def("orbit-arcs", {
   use: "One word that is the plan or the point ('Next', 'Now', 'Focus'): adds momentum and depth around a single word.",
   needs: [],
   params: { lead: "what I'll test", word: "Next", accent: "FFB300", theme: "light" },
-  pre: 0.04, post: 0.12, dur: 2.4,
+  pre: 0.04, post: 0.12, dur: 3.4,
   sfx: [["mfx-whoosh", 0.0, -16, -0.3], ["mfx-sub-kick", 0.14, -13, 0], ["mfx-pop", 0.16, -16, 0], ["mfx-swish", 0.35, -18, 0.3],
-        ["mfx-swish", 0.75, -19, -0.3], ["mfx-shimmer", 0.5, -23, 0], ["mfx-whoosh", 1.95, -17, 0.3]],
+        ["mfx-swish", 0.75, -19, -0.3], ["mfx-shimmer", 0.5, -23, 0], ["mfx-whoosh", 2.95, -17, 0.3]],
   setup(L) {
     const A = "#" + this.params.accent, NS = "http://www.w3.org/2000/svg";
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

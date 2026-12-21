@@ -6,10 +6,10 @@ FX.def("wave-stat", {
   use: "One hero stat with a claim ('48 performance', '92% retention'): premium dashboard energy on top of any shot.",
   needs: [],
   params: { label: "Performance", value: "48", unit: "°", caption: "isn't a luxury", hi: "luxury", accent: "A6F23A" },
-  pre: 0.04, post: 0.12, dur: 2.8,
+  pre: 0.04, post: 0.12, dur: 3.8,
   sfx: [["mfx-pixel", 0.0, -13, 0], ["mfx-glass", 0.24, -13, 0], ["mfx-roll", 0.3, -17, 0], ["mfx-lock", 0.78, -12, 0],
         ["mfx-sine-rise", 0.6, -21, 0.2], ["mfx-key", 1.0, -20, 0], ["mfx-key-2", 1.1, -20, 0.05], ["mfx-key", 1.2, -20, 0.1],
-        ["mfx-ping-4", 1.32, -18, 0.15], ["mfx-swish", 2.4, -20, 0]],
+        ["mfx-ping-4", 1.32, -18, 0.15], ["mfx-swish", 3.4, -20, 0]],
   setup(L) {
     const A = "#" + this.params.accent, NS = "http://www.w3.org/2000/svg", p = this.params;
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

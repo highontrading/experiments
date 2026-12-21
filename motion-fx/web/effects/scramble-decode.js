@@ -6,10 +6,10 @@ FX.def("scramble-decode", {
   use: "Reveals and payoffs ('You built a... product'), tech / AI topics, anything that should feel computed or unlocked.",
   needs: [],
   params: { word: "product", lead: "You built a", sticker: "Congrats!", accent: "E4FF3A", theme: "light" },
-  pre: 0.02, post: 0.12, dur: 2.5,
+  pre: 0.02, post: 0.12, dur: 3.5,
   sfx: [["mfx-roll", 0.0, -16, -0.2], ["mfx-blip", 0.2, -21, -0.2], ["mfx-blip-hi", 0.32, -21, -0.1], ["mfx-blip", 0.44, -21, 0],
         ["mfx-blip-hi", 0.56, -21, 0.1], ["mfx-blip", 0.68, -21, 0.15], ["mfx-lock", 0.82, -12, 0.2], ["mfx-swipe", 0.9, -17, -0.3],
-        ["mfx-pop", 0.98, -14, -0.3], ["mfx-roll", 2.1, -20, 0]],
+        ["mfx-pop", 0.98, -14, -0.3], ["mfx-roll", 3.1, -20, 0]],
   setup(L) {
     const A = "#" + this.params.accent, ink = this.params.theme === "light" ? "#0E0F12" : "#F4F5F7";
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

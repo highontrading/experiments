@@ -6,9 +6,9 @@ FX.def("pixel-bloom", {
   use: "Naming a look, a vibe, a product or a feeling ('Golden Hour', 'Fresh Green'): a title that should glow like a sign.",
   needs: [],
   params: { script: "Golden", word: "Hour", accent: "FFB21F", accent2: "FF5A2B" },
-  pre: 0.02, post: 0.12, dur: 2.4,
+  pre: 0.02, post: 0.12, dur: 3.4,
   sfx: [["mfx-pop", 0.0, -15, 0], ["mfx-pixel", 0.12, -12, 0], ["mfx-bloom", 0.18, -16, 0], ["mfx-blip", 0.22, -20, -0.3],
-        ["mfx-blip-hi", 0.34, -20, 0.1], ["mfx-blip", 0.46, -21, 0.3], ["mfx-shimmer", 0.7, -22, 0], ["mfx-scatter", 2.12, -17, 0.2]],
+        ["mfx-blip-hi", 0.34, -20, 0.1], ["mfx-blip", 0.46, -21, 0.3], ["mfx-shimmer", 0.7, -22, 0], ["mfx-scatter", 3.12, -17, 0.2]],
   setup(L) {
     const A = "#" + this.params.accent, B = "#" + this.params.accent2;
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";
@@ -31,7 +31,7 @@ FX.def("pixel-bloom", {
     return { root, halo, pill, ptx, word, chars, blocks, A, B, w: null };
   },
   frame(k, L, s) {
-    const cy = k.head[3] + 230, out = seg(k.t, k.t1 - 0.32, k.t1);
+    const cy = (k.head[1] + k.head[3]) / 2 + 40, out = seg(k.t, k.t1 - 0.32, k.t1);
     if (!s.w) { s.w = s.chars.map(c => c.offsetWidth); s.ww = s.word.offsetWidth; s.pw = s.pill.offsetWidth; }
     // shot dims and takes the colour
     L.video({ filter: `brightness(${(1 - 0.28 * k.env(0.3, 0.3)).toFixed(3)}) saturate(${(1 + 0.25 * k.env(0.3, 0.3)).toFixed(3)})` });

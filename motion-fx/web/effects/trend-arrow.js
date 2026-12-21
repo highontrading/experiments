@@ -6,9 +6,9 @@ FX.def("trend-arrow", {
   use: "Going up or going down: profits, reach, prices, motivation ('Your profits aren't growing'). Set dir to 'up' for the win.",
   needs: [],
   params: { dir: "down", caption: "Your profits aren't", word: "growing", accent: "FF2A3D" },
-  pre: 0.04, post: 0.12, dur: 2.6,
+  pre: 0.04, post: 0.12, dur: 3.6,
   sfx: [["mfx-swipe", 0.0, -17, 0], ["mfx-glass", 0.12, -13, 0], ["mfx-whoosh", 0.55, -15, -0.4], ["mfx-tape-stop", 0.62, -16, 0],
-        ["mfx-sub-kick", 0.66, -14, 0], ["mfx-key", 0.95, -21, 0], ["mfx-key-2", 1.05, -21, 0.05], ["mfx-ping-1", 1.3, -20, 0.1], ["mfx-swish", 2.25, -20, 0]],
+        ["mfx-sub-kick", 0.66, -14, 0], ["mfx-key", 0.95, -21, 0], ["mfx-key-2", 1.05, -21, 0.05], ["mfx-ping-1", 1.3, -20, 0.1], ["mfx-swish", 3.25, -20, 0]],
   setup(L) {
     const A = "#" + this.params.accent, NS = "http://www.w3.org/2000/svg";
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

@@ -5,10 +5,10 @@ FX.def("card-dive", {
   desc: "The shot frosts over and a glowing accent dot springs open into a tall frosted card whose screen plays the live shot, a title typing underneath; the card drifts into a slow 3D tilt, then the camera dives straight into its screen with a zoom-blur rush and lands back on the full shot.",
   use: "A chapter break or a 'here is the idea' moment: frames the shot as a product card, then throws the viewer back in.",
   needs: [],
-  params: { title: "Creativity", sub: "is seeing what others don't", accent: "E8193C", theme: "light" },
-  pre: 0.02, post: 0.06, dur: 3.0,
+  params: { title: "Creativity", sub: "is seeing what others don't", accent: "E8193C", theme: "light", screen: "nav", place: "500m", street: "New York St" },
+  pre: 0.02, post: 0.06, dur: 4.0,
   sfx: [["mfx-dot", 0.0, -14, 0], ["mfx-pop", 0.2, -13, 0], ["mfx-glass", 0.3, -15, 0], ["mfx-key", 0.62, -20, 0], ["mfx-key-2", 0.74, -20, 0.05],
-        ["mfx-key", 0.86, -20, 0.1], ["mfx-riser", 1.18, -15, 0], ["mfx-whoosh", 2.2, -14, 0], ["mfx-impact", 2.52, -9, 0]],
+        ["mfx-key", 0.86, -20, 0.1], ["mfx-riser", 1.6, -15, 0], ["mfx-whoosh", 2.85, -14, 0], ["mfx-impact", 3.33, -9, 0], ["mfx-whoosh", 3.65, -22, 0]],
   setup(L) {
     const A = "#" + this.params.accent, light = this.params.theme === "light";
     const root = el("div", "abs", L.OV); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";
@@ -22,10 +22,26 @@ FX.def("card-dive", {
         background:linear-gradient(170deg, rgba(255,255,255,.86), ${rgba(lighten(A, .82), .82)} 55%, ${rgba(lighten(A, .7), .78)});
         box-shadow:0 50px 110px rgba(60,20,35,.28), inset 0 2px 0 #fff, inset 0 0 0 2px rgba(255,255,255,.9);${ghost ? "opacity:.0" : ""}`;
       const scr = el("div", "abs", c); scr.style.cssText = "left:40px;top:40px;width:380px;height:676px;border-radius:44px;overflow:hidden;background-size:100% 100%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)";
+      let nav = null;
+      if (this.params.screen !== "footage") {   // its own screen: a dark navigation view (road, lanes, glowing heading arrow)
+        scr.style.background = "linear-gradient(180deg, #17181D, #060607)";
+        const sv = MK.svg(scr, 380, 676);
+        sv.innerHTML = `<defs><radialGradient id="cdg${MK_N++}" cx="50%" cy="72%" r="50%"><stop offset="0" stop-color="${A}" stop-opacity=".55"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient></defs>
+          <rect class="gw" x="0" y="300" width="380" height="376" opacity="0"/>
+          <path d="M 150 250 L -40 676 M 230 250 L 420 676" stroke="rgba(255,255,255,.9)" stroke-width="7" fill="none"/>
+          <path d="M 170 250 L 60 676 M 210 250 L 320 676" stroke="rgba(255,255,255,.28)" stroke-width="4" fill="none"/>
+          <path class="ln" d="M 190 250 L 190 676" stroke="rgba(255,255,255,.75)" stroke-width="9" fill="none" stroke-dasharray="34 46"/>
+          <g class="ch" transform="translate(190 500)"><path d="M 0 -64 L 56 34 L 0 10 L -56 34 Z" fill="${A}"/></g>
+          <text x="40" y="96" font-family="Inter Display" font-weight="800" font-size="56" fill="#fff" letter-spacing="-2">${this.params.place}</text>
+          <text x="42" y="134" font-family="Inter Display" font-weight="500" font-size="26" fill="rgba(255,255,255,.6)">${this.params.street}</text>
+          <circle cx="324" cy="78" r="30" fill="${A}"/><text x="324" y="88" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="28" fill="#fff">64</text>`;
+        const gid = sv.querySelector("radialGradient").id; sv.querySelector(".gw").setAttribute("fill", `url(#${gid})`);
+        nav = { ln: sv.querySelector(".ln"), ch: sv.querySelector(".ch"), gw: sv.querySelector(".gw") };
+      }
       const gl = el("div", "abs", scr); gl.style.cssText = "left:0;top:0;width:380px;height:676px;background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%)";
       const ttl = el("div", "abs", c); ttl.style.cssText = `left:0;top:742px;width:460px;text-align:center;white-space:pre;font-family:var(--sans);font-weight:800;font-size:66px;letter-spacing:-.04em;color:${A}`;
       const sub = el("div", "abs", c); sub.style.cssText = "left:40px;top:822px;width:380px;text-align:center;white-space:pre;font-family:var(--sans);font-weight:500;font-size:31px;letter-spacing:-.01em;color:#1A1B20";
-      return { c, scr, gl, tc: splitChars(ttl, this.params.title), sc: splitChars(sub, this.params.sub) };
+      return { c, scr, gl, nav, tc: splitChars(ttl, this.params.title), sc: splitChars(sub, this.params.sub) };
     };
     const ghosts = [mkCard(true), mkCard(true)], card = mkCard(false);
     const dot = el("div", "abs", root);
@@ -34,9 +50,15 @@ FX.def("card-dive", {
   frame(k, L, s) {
     if (this.params.theme === "light") MK.light();
     const t = k.lt, D = k.t1 - k.t0;
-    const tDive = D - 0.5;                                       // the dive takes the last 0.5 s of the window
+    const NAV = this.params.screen !== "footage";
+    const tDive = NAV ? D - 1.05 : D - 0.5;                      // footage: dive is the hand-back; nav: dive, hold inside, fade
     L.frameEl(s.bg); s.bg.style.filter = "blur(38px) saturate(1.2)";
-    [s.card, ...s.ghosts].forEach(g => L.frameEl(g.scr));
+    if (!NAV) [s.card, ...s.ghosts].forEach(g => L.frameEl(g.scr));
+    else { const inside = seg(t, tDive + 0.3, tDive + 0.5), spd = 260 + 1400 * inside;     // lanes stream faster once we are in
+      [s.card, ...s.ghosts].forEach(g => { g.nav.ln.setAttribute("stroke-dashoffset", (-t * spd).toFixed(1));
+        g.nav.ch.setAttribute("transform", `translate(190 ${(500 - 14 * Math.sin(t * 3)).toFixed(1)}) scale(${(1 + 0.05 * Math.sin(t * 6)).toFixed(3)})`);
+        g.nav.ch.style.filter = `drop-shadow(0 0 ${(14 + 10 * inside).toFixed(0)}px ${rgba(s.A, .95)})`;
+        g.nav.gw.setAttribute("opacity", (0.6 + 0.4 * inside).toFixed(3)); }); }
     // frost comes up, then is swallowed by the dive
     const frost = oCubic(seg(t, 0, 0.35)) * (1 - seg(t, tDive + 0.32, tDive + 0.5));
     s.bg.style.opacity = s.veil.style.opacity = frost.toFixed(3);
@@ -67,6 +89,7 @@ FX.def("card-dive", {
     s.card.tc.forEach((c, i) => { const a = seg(t, 0.56 + i * 0.035, 0.62 + i * 0.035); c.style.opacity = a.toFixed(3); c.style.filter = a < 1 ? `blur(${((1 - a) * 5).toFixed(1)}px)` : "none"; });
     s.card.sc.forEach((c, i) => { const a = seg(t, 0.9 + i * 0.012, 0.98 + i * 0.012); c.style.opacity = a.toFixed(3); });
     // hand back to the live shot once the screen fills the frame
-    s.root.style.display = dv >= 1 ? "none" : "block";
+    if (!NAV) s.root.style.display = dv >= 1 ? "none" : "block";
+    else s.root.style.opacity = (1 - ioCubic(seg(t, D - 0.32, D))).toFixed(3);
   },
 });

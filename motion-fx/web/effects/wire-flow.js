@@ -6,10 +6,10 @@ FX.def("wire-flow", {
   use: "Systems and workflows: 'one video turns into a landing page, an email sequence and some automation'. Any one-to-many idea.",
   needs: [],
   params: { labels: ["Landing page", "An email sequence", "Some automation"], accent: "1E8BFF" },
-  pre: 0.04, post: 0.12, dur: 2.8,
+  pre: 0.04, post: 0.12, dur: 3.8,
   sfx: [["mfx-dot", 0.0, -14, -0.4], ["mfx-swish", 0.1, -20, -0.1], ["mfx-pop", 0.36, -15, 0.25], ["mfx-ping-2", 0.38, -14, 0.25],
         ["mfx-swish", 0.3, -20, 0], ["mfx-pop", 0.56, -15, 0.3], ["mfx-ping-3", 0.58, -14, 0.3], ["mfx-swish", 0.5, -20, 0.1],
-        ["mfx-pop", 0.76, -15, 0.35], ["mfx-ping-5", 0.78, -13, 0.35], ["mfx-shimmer", 0.9, -22, 0.2], ["mfx-whoosh", 2.4, -21, -0.2]],
+        ["mfx-pop", 0.76, -15, 0.35], ["mfx-ping-5", 0.78, -13, 0.35], ["mfx-shimmer", 0.9, -22, 0.2], ["mfx-whoosh", 3.4, -21, -0.2]],
   setup(L) {
     const A = "#" + this.params.accent, NS = "http://www.w3.org/2000/svg";
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

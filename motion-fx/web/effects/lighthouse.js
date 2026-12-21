@@ -6,9 +6,9 @@ FX.def("lighthouse", {
   use: "Hidden truths and reveals ('Every day your business remains invisible'), spotlighting one idea on a dark set.",
   needs: [],
   params: { small: "Every day your business", big: "remains invisible", accent: "3AB6FF" },
-  pre: 0.04, post: 0.1, dur: 2.8,
+  pre: 0.04, post: 0.1, dur: 3.8,
   sfx: [["mfx-tape-stop", 0.0, -26, 0], ["mfx-glass", 0.05, -18, 0], ["mfx-whoosh", 0.12, -14, -0.5], ["mfx-bloom", 0.3, -17, 0],
-        ["mfx-whoosh", 0.75, -18, 0.4], ["mfx-shimmer", 1.1, -21, 0], ["mfx-ping-3", 1.15, -19, 0], ["mfx-sub-kick", 2.3, -18, 0]],
+        ["mfx-whoosh", 0.75, -18, 0.4], ["mfx-shimmer", 1.1, -21, 0], ["mfx-ping-3", 1.15, -19, 0], ["mfx-sub-kick", 3.3, -18, 0]],
   setup(L) {
     const A = "#" + this.params.accent;
     const root = el("div", "abs", L.OV); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

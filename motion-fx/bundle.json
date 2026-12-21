@@ -1,0 +1,133 @@
+{
+ "hud": false,
+ "grain": 0.07,
+ "push": 0.035,
+ "lead": 0.35,
+ "tail": 0.35,
+ "head": [
+  540,
+  900,
+  125,
+  1160
+ ],
+ "body": [
+  300,
+  900,
+  780,
+  1920
+ ],
+ "items": [
+  {
+   "effect": "stretch-drop",
+   "file": "stretch-drop",
+   "bg": "#070D0A",
+   "dur": 4.1
+  },
+  {
+   "effect": "scramble-decode",
+   "file": "scramble-decode",
+   "bg": "#F3F2EF",
+   "dur": 4.2
+  },
+  {
+   "effect": "burst-counter",
+   "file": "burst-counter",
+   "bg": "#060E1F",
+   "dur": 4.3
+  },
+  {
+   "effect": "swatch-orbit",
+   "file": "swatch-orbit",
+   "bg": "#110B07",
+   "dur": 4.1
+  },
+  {
+   "effect": "cursor-scroll",
+   "file": "cursor-scroll",
+   "bg": "#F4F3F0",
+   "dur": 4.9
+  },
+  {
+   "effect": "odometer-capsule",
+   "file": "odometer-capsule",
+   "bg": "#08101F",
+   "dur": 4.3
+  },
+  {
+   "effect": "pixel-bloom",
+   "file": "pixel-bloom",
+   "bg": "#0E0905",
+   "dur": 4.1
+  },
+  {
+   "effect": "pixel-count",
+   "file": "pixel-count",
+   "bg": "#F4F3F0",
+   "dur": 4.3
+  },
+  {
+   "effect": "wire-flow",
+   "file": "wire-flow",
+   "bg": "#070E1C",
+   "dur": 4.5
+  },
+  {
+   "effect": "trend-arrow",
+   "file": "trend-arrow",
+   "bg": "#0D0708",
+   "dur": 4.3
+  },
+  {
+   "effect": "ink-pop",
+   "file": "ink-pop",
+   "bg": "#F4F3F0",
+   "dur": 4.1
+  },
+  {
+   "effect": "aura-tile",
+   "file": "aura-tile",
+   "bg": "#090C12",
+   "dur": 4.5
+  },
+  {
+   "effect": "invoice-rise",
+   "file": "invoice-rise",
+   "bg": "#0C0A05",
+   "dur": 4.5
+  },
+  {
+   "effect": "beam-lock",
+   "file": "beam-lock",
+   "bg": "#F4F3F0",
+   "dur": 4.1
+  },
+  {
+   "effect": "wave-stat",
+   "file": "wave-stat",
+   "bg": "#080B10",
+   "dur": 4.5
+  },
+  {
+   "effect": "card-dive",
+   "file": "card-dive",
+   "bg": "#F2EDEF",
+   "dur": 4.7,
+   "params": {
+    "theme": "light"
+   }
+  },
+  {
+   "effect": "orbit-arcs",
+   "file": "orbit-arcs",
+   "bg": "#F4F3F0",
+   "dur": 4.1
+  },
+  {
+   "effect": "lighthouse",
+   "file": "lighthouse",
+   "bg": "#050911",
+   "dur": 4.5
+  }
+ ],
+ "crf": 21
+}

@@ -6,11 +6,11 @@ FX.def("stretch-drop", {
   use: "Punchy two-word titles and hooks ('HIT RECORD', 'GO LIVE', 'NEW DROP'): a heavy headline that lands on the beat.",
   needs: [],
   params: { word: "HIT RECORD", caption: "He runs into the room", accent: "3CF27A" },
-  pre: 0.02, post: 0.12, dur: 2.4,
+  pre: 0.02, post: 0.12, dur: 3.4,
   // thuds land with the letters of the default word: impact = (index + 1.5 per space) * 0.06 + 0.16
   sfx: [["mfx-swish", 0.0, -19, -0.4], ["mfx-thock", 0.16, -12, -0.35], ["mfx-thock", 0.22, -13, -0.25], ["mfx-thock", 0.28, -13, -0.15],
         ["mfx-thock", 0.49, -13, 0], ["mfx-thock", 0.55, -13, 0.1], ["mfx-thock", 0.61, -13, 0.15], ["mfx-thock", 0.67, -13, 0.2],
-        ["mfx-thock", 0.73, -13, 0.25], ["mfx-thock", 0.79, -12, 0.3], ["mfx-sub-kick", 0.79, -13, 0.3], ["mfx-key", 0.85, -22, 0], ["mfx-whoosh", 2.05, -20, 0]],
+        ["mfx-thock", 0.73, -13, 0.25], ["mfx-thock", 0.79, -12, 0.3], ["mfx-sub-kick", 0.79, -13, 0.3], ["mfx-key", 0.85, -22, 0], ["mfx-whoosh", 3.05, -20, 0]],
   setup(L) {
     const A = "#" + this.params.accent;
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

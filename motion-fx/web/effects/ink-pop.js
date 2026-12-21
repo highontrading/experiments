@@ -6,9 +6,9 @@ FX.def("ink-pop", {
   use: "Introducing a character, a team, a 'who' ('employees', 'clients', 'my agents'): a friendly, hand-made accent for clean footage.",
   needs: [],
   params: { label: "employees", punct: ",", accent: "F2122F", eyes: true, theme: "light" },
-  pre: 0.02, post: 0.12, dur: 2.4,
+  pre: 0.02, post: 0.12, dur: 3.4,
   sfx: [["mfx-whip", 0.0, -12, -0.6], ["mfx-blob", 0.2, -11, -0.3], ["mfx-ring", 0.24, -16, -0.3], ["mfx-ring", 0.42, -21, -0.2],
-        ["mfx-pop", 0.5, -15, 0.2], ["mfx-key", 0.56, -20, 0.25], ["mfx-pop", 1.4, -24, -0.3], ["mfx-whip", 2.1, -15, 0.4]],
+        ["mfx-pop", 0.5, -15, 0.2], ["mfx-key", 0.56, -20, 0.25], ["mfx-pop", 1.4, -24, -0.3], ["mfx-whip", 3.1, -15, 0.4]],
   setup(L) {
     const A = "#" + this.params.accent, NS = "http://www.w3.org/2000/svg";
     const ink = this.params.theme === "light" ? "#0E0F12" : "#F4F5F7";
@@ -28,7 +28,7 @@ FX.def("ink-pop", {
   },
   frame(k, L, s) {
     if (this.params.theme === "light") MK.light();
-    const cx = 300, cy = k.head[1] - 120, boil = Math.floor(k.F / 3);   // hand-drawn lines "boil" every 3 frames
+    const cx = 330, cy = (k.head[1] + k.head[3]) / 2 - 60, boil = Math.floor(k.F / 3);   // hand-drawn lines "boil" every 3 frames
     const wob = (R, n, amp, seed, sx = 1, sy = 1) => { const r = rng(seed * 7919 + 17); const ph = [...Array(4)].map(() => r() * 6.28);
       let d = ""; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2;
         const rr = R * (1 + amp * (0.5 * Math.sin(3 * a + ph[0]) + 0.3 * Math.sin(5 * a + ph[1]) + 0.2 * Math.sin(2 * a + ph[2])));
@@ -51,7 +51,7 @@ FX.def("ink-pop", {
     s.rings.forEach((r, i) => {
       const u = seg(t, 0.22 + i * 0.16, 0.95 + i * 0.16);
       if (u <= 0 || u >= 1) { r.setAttribute("d", ""); return; }
-      const R = 120 + oCubic(u) * (170 + i * 60);
+      const R = 120 + oCubic(u) * (150 + i * 40);   // stays inside the frame
       const d = wob(R, 60, 0.035, boil + i * 31).replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, a, b) => `${(+a - 200 + cx).toFixed(1)} ${(+b - 200 + cy).toFixed(1)}`);
       r.setAttribute("d", d); r.setAttribute("stroke-width", (9 * (1 - u) + 2).toFixed(1)); r.setAttribute("stroke-opacity", ((1 - u) * 0.9).toFixed(3));
     });

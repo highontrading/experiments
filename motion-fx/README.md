@@ -10,7 +10,9 @@ Nothing from those reels is reused: every effect, font choice and sound here is 
 
 | Output | What it is |
 | --- | --- |
-| `out/motion-fx-vol01.mp4` | The showcase reel: all 18 effects back to back, 1080×1920, 30 fps, 49.5 s, with every sound cue mixed to −14 LUFS |
+| `out/clips/<effect>.mp4` | Each motion graphic as its own finished piece: 1080×1920, 30 fps, on a solid background, with its sound designed in (−14 LUFS) |
+| `out/clips/_all.mp4` | All 18 pieces back to back (no titles, no numbering), 78 s |
+| `out/overview.jpg` | One frame of every piece in its finished state |
 | `web/effects/*.js` | The 18 effects |
 | `web/assets/sfx/*.wav` | 37 original motion sounds (48 kHz stereo, peak −1 dBFS) + `sfx.json` |
 | `web/catalog.json`, `web/packs.json` | The effect catalog and pack definition, in the VIBE FX format |
@@ -19,24 +21,24 @@ Nothing from those reels is reused: every effect, font choice and sound here is 
 
 | # | Effect | Kind | Use it for | Params | Design length | From |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | **Stretch Drop** `stretch-drop` | text | Punchy two-word titles and hooks ('HIT RECORD', 'GO LIVE', 'NEW DROP'): a heavy headline that lands on the beat. | `word`, `caption`, `accent` | 2.4 s | DdGzv |
-| 02 | **Scramble Decode** `scramble-decode` | text | Reveals and payoffs ('You built a... product'), tech / AI topics, anything that should feel computed or unlocked. | `word`, `lead`, `sticker`, `accent`, `theme` | 2.5 s | Dfjp |
-| 03 | **Burst Counter** `burst-counter` | data | Sign-ups, sales, views, people registered: a big growing number with energy ('408 registered'). | `label`, `to`, `accent` | 2.6 s | Dgsi |
-| 04 | **Swatch Orbit** `swatch-orbit` | ui | Colour talk, grading, brand palettes, 'the three colours I always use': any list of three that should feel designed. | `colors`, `accent` | 2.4 s | Dcf4I |
-| 05 | **Cursor Scroll** `cursor-scroll` | text | A one-sentence thesis or hook said slowly ('Creativity isn't about adding more.'): minimal, typographic, very clean. | `text`, `accent`, `theme` | 3.2 s | DblIne |
-| 06 | **Odometer Capsule** `odometer-capsule` | data | Small counts with weight ('3 times a year', 'step 2 of 5', 'day 4'): a number the viewer should feel tick over. | `from`, `to`, `caption`, `accent` | 2.6 s | Dgsi |
-| 07 | **Pixel Bloom** `pixel-bloom` | text | Naming a look, a vibe, a product or a feeling ('Golden Hour', 'Fresh Green'): a title that should glow like a sign. | `script`, `word`, `accent`, `accent2` | 2.4 s | Dcf4I |
-| 08 | **Pixel Count** `pixel-count` | data | Money, revenue, follower or price claims ('$1,000,000 business'): a playful, modern way to land a big figure. | `value`, `label`, `accent`, `theme` | 2.6 s | Dgubk |
-| 09 | **Wire Flow** `wire-flow` | ui | Systems and workflows: 'one video turns into a landing page, an email sequence and some automation'. Any one-to-many idea. | `labels`, `accent` | 2.8 s | Dgsi |
-| 10 | **Trend Arrow** `trend-arrow` | data | Going up or going down: profits, reach, prices, motivation ('Your profits aren't growing'). Set dir to 'up' for the win. | `dir`, `caption`, `word`, `accent` | 2.6 s | Dfjp |
-| 11 | **Ink Pop** `ink-pop` | decor | Introducing a character, a team, a 'who' ('employees', 'clients', 'my agents'): a friendly, hand-made accent for clean footage. | `label`, `punct`, `accent`, `eyes`, `theme` | 2.4 s | Dgubk |
-| 12 | **Aura Tile** `aura-tile` | ui | Feature or product benefits in sequence ('advantage, faster, unstoppable'), app or gear reviews, tier upgrades. | `states` | 2.8 s | DdGzv |
-| 13 | **Invoice Rise** `invoice-rise` | ui | Money in: invoices, payouts, revenue, a client paying ('Developer invoice $6,959'). Also works for any big number arriving on a phone. | `title`, `from`, `to`, `prefix`, `caption`, `word`, `accent` | 2.8 s | Dgrt8 |
-| 14 | **Beam Lock** `beam-lock` | decor | The answer or the reveal ('just AI agents', 'the secret is...'): pointing at one word with energy. | `small`, `word`, `accent`, `theme` | 2.4 s | Dgubk |
-| 15 | **Wave Stat** `wave-stat` | data | One hero stat with a claim ('48 performance', '92% retention'): premium dashboard energy on top of any shot. | `label`, `value`, `unit`, `caption`, `hi`, `accent` | 2.8 s | DdGzv |
-| 16 | **Card Dive** `card-dive` | transition | A chapter break or a 'here is the idea' moment: frames the shot as a product card, then throws the viewer back in. | `title`, `sub`, `accent`, `theme` | 3 s | DblIne |
-| 17 | **Orbit Arcs** `orbit-arcs` | decor | One word that is the plan or the point ('Next', 'Now', 'Focus'): adds momentum and depth around a single word. | `lead`, `word`, `accent`, `theme` | 2.4 s | Dgrt8 |
-| 18 | **Lighthouse** `lighthouse` | decor | Hidden truths and reveals ('Every day your business remains invisible'), spotlighting one idea on a dark set. | `small`, `big`, `accent` | 2.8 s | DdGzv |
+| 01 | **Stretch Drop** `stretch-drop` | text | Punchy two-word titles and hooks ('HIT RECORD', 'GO LIVE', 'NEW DROP'): a heavy headline that lands on the beat. | `word`, `caption`, `accent` | 3.4 s | DdGzv |
+| 02 | **Scramble Decode** `scramble-decode` | text | Reveals and payoffs ('You built a... product'), tech / AI topics, anything that should feel computed or unlocked. | `word`, `lead`, `sticker`, `accent`, `theme` | 3.5 s | Dfjp |
+| 03 | **Burst Counter** `burst-counter` | data | Sign-ups, sales, views, people registered: a big growing number with energy ('408 registered'). | `label`, `to`, `accent` | 3.6 s | Dgsi |
+| 04 | **Swatch Orbit** `swatch-orbit` | ui | Colour talk, grading, brand palettes, 'the three colours I always use': any list of three that should feel designed. | `colors`, `accent` | 3.4 s | Dcf4I |
+| 05 | **Cursor Scroll** `cursor-scroll` | text | A one-sentence thesis or hook said slowly ('Creativity isn't about adding more.'): minimal, typographic, very clean. | `text`, `accent`, `theme` | 4.2 s | DblIne |
+| 06 | **Odometer Capsule** `odometer-capsule` | data | Small counts with weight ('3 times a year', 'step 2 of 5', 'day 4'): a number the viewer should feel tick over. | `from`, `to`, `caption`, `accent` | 3.6 s | Dgsi |
+| 07 | **Pixel Bloom** `pixel-bloom` | text | Naming a look, a vibe, a product or a feeling ('Golden Hour', 'Fresh Green'): a title that should glow like a sign. | `script`, `word`, `accent`, `accent2` | 3.4 s | Dcf4I |
+| 08 | **Pixel Count** `pixel-count` | data | Money, revenue, follower or price claims ('$1,000,000 business'): a playful, modern way to land a big figure. | `value`, `label`, `accent`, `theme` | 3.6 s | Dgubk |
+| 09 | **Wire Flow** `wire-flow` | ui | Systems and workflows: 'one video turns into a landing page, an email sequence and some automation'. Any one-to-many idea. | `labels`, `accent` | 3.8 s | Dgsi |
+| 10 | **Trend Arrow** `trend-arrow` | data | Going up or going down: profits, reach, prices, motivation ('Your profits aren't growing'). Set dir to 'up' for the win. | `dir`, `caption`, `word`, `accent` | 3.6 s | Dfjp |
+| 11 | **Ink Pop** `ink-pop` | decor | Introducing a character, a team, a 'who' ('employees', 'clients', 'my agents'): a friendly, hand-made accent for clean footage. | `label`, `punct`, `accent`, `eyes`, `theme` | 3.4 s | Dgubk |
+| 12 | **Aura Tile** `aura-tile` | ui | Feature or product benefits in sequence ('advantage, faster, unstoppable'), app or gear reviews, tier upgrades. | `states` | 3.8 s | DdGzv |
+| 13 | **Invoice Rise** `invoice-rise` | ui | Money in: invoices, payouts, revenue, a client paying ('Developer invoice $6,959'). Also works for any big number arriving on a phone. | `title`, `from`, `to`, `prefix`, `caption`, `word`, `accent` | 3.8 s | Dgrt8 |
+| 14 | **Beam Lock** `beam-lock` | decor | The answer or the reveal ('just AI agents', 'the secret is...'): pointing at one word with energy. | `small`, `word`, `accent`, `theme` | 3.4 s | Dgubk |
+| 15 | **Wave Stat** `wave-stat` | data | One hero stat with a claim ('48 performance', '92% retention'): premium dashboard energy on top of any shot. | `label`, `value`, `unit`, `caption`, `hi`, `accent` | 3.8 s | DdGzv |
+| 16 | **Card Dive** `card-dive` | transition | A chapter break or a 'here is the idea' moment: frames the shot as a product card, then throws the viewer back in. | `title`, `sub`, `accent`, `theme` | 4 s | DblIne |
+| 17 | **Orbit Arcs** `orbit-arcs` | decor | One word that is the plan or the point ('Next', 'Now', 'Focus'): adds momentum and depth around a single word. | `lead`, `word`, `accent`, `theme` | 3.4 s | Dgrt8 |
+| 18 | **Lighthouse** `lighthouse` | decor | Hidden truths and reveals ('Every day your business remains invisible'), spotlighting one idea on a dark set. | `small`, `big`, `accent` | 3.8 s | DdGzv |
 
 Every effect takes `accent` (hex, no `#`). The light-footage ones also take `theme: "light" | "dark"`.
 All of them work on any footage (`needs: []`), anchored to the head track when there is one.
@@ -81,19 +83,23 @@ a pass on real creator footage. That has not been done yet; see "Status" below.
 cd motion-fx
 python3 tools/sfx.py                                   # regenerate the sound library (needs numpy + scipy)
 node tools/catalog.js                                  # rebuild web/catalog.json + web/packs.json
-node tools/render.js showcase.json out/motion-fx-vol01.mp4         # the full showcase reel (~6 min on 4 cores)
-node tools/render.js showcase.json out/check.jpg --only ink-pop --sheet 12   # contact sheet of one effect
+node tools/render.js bundle.json out/clips --each                   # every piece as its own MP4 + _all.mp4 (~12 min on 4 cores)
+python3 tools/finish.py bundle.json out/clips                       # master: each clip to -14 LUFS, rebuild _all.mp4 + out/overview.jpg
+node tools/render.js bundle.json out/check.jpg --only ink-pop --sheet 12   # contact sheet of one piece
 ```
 
 `render.js` needs Node with Playwright (Chromium), ffmpeg and Python 3 with numpy and Pillow.
-The preview has no creator footage, so `tools/backdrop.py` paints three procedural studio backdrops
-(`night`, `day`, `deep`) with slow light drift, and a fixed demo head position stands in for the
-head track. Each item in `showcase.json` picks its backdrop and can override params.
+`bundle.json` defines the pieces: each has a solid background colour (`bg`) and can override params.
+It renders clean (`"hud": false`: no titles, no numbering), with a fine film grain (`grain`), a slow
+ease-in-out push across each piece (`push`), and 0.35 s of clean background before and after every
+piece (`lead` / `tail`). A fixed head position stands in for the head track, so every composition sits
+on the frame's optical centre. `tools/backdrop.py` also has three procedural studio backdrops
+(`night`, `day`, `deep`) for previewing over something that looks like footage.
 
 ## Status
 
-- All 18 effects render cleanly on the demo backdrops. Each was checked frame by frame (contact sheets
-  at 6–12 frames per effect).
+- Every piece is a complete composition on its own: a full build-in, a held finished state with a slow
+  push, and a designed build-out. Each was checked frame by frame on contact sheets.
 - The sound library was checked by spectrogram and level only. **Nobody has listened to it yet.**
   Pitch, balance and taste need an ear before release.
 - **Not yet tested on real creator footage or inside the editor.** Placement follows the head track;

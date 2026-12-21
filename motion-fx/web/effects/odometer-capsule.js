@@ -6,10 +6,10 @@ FX.def("odometer-capsule", {
   use: "Small counts with weight ('3 times a year', 'step 2 of 5', 'day 4'): a number the viewer should feel tick over.",
   needs: [],
   params: { from: 1, to: 3, caption: "times a year", accent: "2F9BFF" },
-  pre: 0.04, post: 0.12, dur: 2.6,
+  pre: 0.04, post: 0.12, dur: 3.6,
   sfx: [["mfx-glass", 0.0, -14, 0], ["mfx-swipe", 0.02, -20, 0], ["mfx-tick", 0.42, -12, -0.2], ["mfx-ping-1", 0.46, -22, -0.2],
         ["mfx-tick", 0.78, -12, 0], ["mfx-ping-2", 0.82, -22, 0], ["mfx-lock", 1.14, -12, 0.15], ["mfx-ping-4", 1.17, -18, 0.15],
-        ["mfx-key", 1.32, -19, 0.1], ["mfx-key-2", 1.44, -19, 0.1], ["mfx-key", 1.56, -19, 0.1], ["mfx-swish", 2.25, -20, 0]],
+        ["mfx-key", 1.32, -19, 0.1], ["mfx-key-2", 1.44, -19, 0.1], ["mfx-key", 1.56, -19, 0.1], ["mfx-swish", 3.25, -20, 0]],
   setup(L) {
     const A = "#" + this.params.accent, p = this.params;
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";

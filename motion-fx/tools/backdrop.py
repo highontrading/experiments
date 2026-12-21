@@ -80,9 +80,16 @@ def deep(t):
 STYLES = {"night": night, "day": day, "deep": deep}
 
 
+def solid(hexcol):
+    c = np.array([int(hexcol.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)], np.float32)
+    return lambda t: np.zeros((H, W, 3), np.float32) + c
+
+
 def frame(style, t):
-    img = STYLES[style](t)
-    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
+    img = (solid(style) if style.startswith("#") else STYLES[style])(t)
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    if not style.startswith("#"):
+        im = im.filter(ImageFilter.GaussianBlur(1.2))
     return im.resize((1080, 1920), Image.BICUBIC)
 
 
@@ -94,7 +101,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     t, sched = 0.0, []
     for it in items:
-        sched.append((t, t + it["dur"], it.get("backdrop", "night")))
+        sched.append((t, t + it["dur"], it.get("bg") or it.get("backdrop", "night")))
         t += it["dur"]
     n = int(np.ceil(t * fps)) + 2
     for i in range(n):

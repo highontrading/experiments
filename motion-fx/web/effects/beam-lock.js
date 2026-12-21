@@ -6,9 +6,9 @@ FX.def("beam-lock", {
   use: "The answer or the reveal ('just AI agents', 'the secret is...'): pointing at one word with energy.",
   needs: [],
   params: { small: "just", word: "AI agents.", accent: "F2122F", theme: "light" },
-  pre: 0.02, post: 0.12, dur: 2.4,
+  pre: 0.02, post: 0.12, dur: 3.4,
   sfx: [["mfx-zap", 0.0, -12, -0.5], ["mfx-beam", 0.02, -17, -0.3], ["mfx-crackle", 0.05, -15, -0.2], ["mfx-sub-kick", 0.24, -12, 0.15],
-        ["mfx-pop", 0.26, -16, 0.15], ["mfx-swish", 0.34, -19, 0.2], ["mfx-key", 0.46, -21, 0.25], ["mfx-swish", 2.12, -21, 0]],
+        ["mfx-pop", 0.26, -16, 0.15], ["mfx-swish", 0.34, -19, 0.2], ["mfx-key", 0.46, -21, 0.25], ["mfx-swish", 3.12, -21, 0]],
   setup(L) {
     const A = "#" + this.params.accent, NS = "http://www.w3.org/2000/svg";
     const ink = this.params.theme === "light" ? "#0E0F12" : "#F4F5F7";

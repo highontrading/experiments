@@ -56,7 +56,7 @@
    ],
    [
     "mfx-whoosh",
-    2.4,
+    3.4,
     -22,
     0
    ]
@@ -88,7 +88,7 @@
   },
   "pre": 0.04,
   "post": 0.12,
-  "dur": 2.8,
+  "dur": 3.8,
   "pack": "motion",
   "status": "ready"
  },
@@ -143,7 +143,7 @@
    ],
    [
     "mfx-swish",
-    2.12,
+    3.12,
     -21,
     0
    ]
@@ -156,7 +156,7 @@
   },
   "pre": 0.02,
   "post": 0.12,
-  "dur": 2.4,
+  "dur": 3.4,
   "pack": "motion",
   "status": "ready"
  },
@@ -223,7 +223,7 @@
    ],
    [
     "mfx-swish",
-    2.3,
+    3.3,
     -20,
     0
    ]
@@ -235,7 +235,7 @@
   },
   "pre": 0.04,
   "post": 0.12,
-  "dur": 2.6,
+  "dur": 3.6,
   "pack": "motion",
   "status": "ready"
  },
@@ -284,20 +284,26 @@
    ],
    [
     "mfx-riser",
-    1.18,
+    1.6,
     -15,
     0
    ],
    [
     "mfx-whoosh",
-    2.2,
+    2.85,
     -14,
     0
    ],
    [
     "mfx-impact",
-    2.52,
+    3.33,
     -9,
+    0
+   ],
+   [
+    "mfx-whoosh",
+    3.65,
+    -22,
     0
    ]
   ],
@@ -305,18 +311,21 @@
    "title": "Creativity",
    "sub": "is seeing what others don't",
    "accent": "E8193C",
-   "theme": "light"
+   "theme": "light",
+   "screen": "nav",
+   "place": "500m",
+   "street": "New York St"
   },
   "pre": 0.02,
   "post": 0.06,
-  "dur": 3,
+  "dur": 4,
   "pack": "motion",
   "status": "ready"
  },
  "cursor-scroll": {
   "name": "Cursor Scroll",
   "cat": "text",
-  "desc": "A single line types itself letter by letter, each letter sliding in with a touch of motion blur in the accent colour before cooling to ink, while the frame tracks the cursor so the sentence scrolls away to the left; the full stop swells into a glowing accent dot.",
+  "desc": "A single line types itself letter by letter, each letter sliding in with a touch of motion blur in the accent colour before cooling to ink, while the frame tracks the cursor; the full stop swells into a glowing accent dot, then the camera eases back so the whole sentence settles centred on screen.",
   "use": "A one-sentence thesis or hook said slowly ('Creativity isn't about adding more.'): minimal, typographic, very clean.",
   "needs": [],
   "sfx": [
@@ -394,8 +403,20 @@
    ],
    [
     "mfx-whoosh",
-    2.85,
+    2,
     -24,
+    0
+   ],
+   [
+    "mfx-glass",
+    2.5,
+    -22,
+    0
+   ],
+   [
+    "mfx-whoosh",
+    3.85,
+    -22,
     -0.4
    ]
   ],
@@ -406,7 +427,7 @@
   },
   "pre": 0.02,
   "post": 0.12,
-  "dur": 3.2,
+  "dur": 4.2,
   "pack": "motion",
   "status": "ready"
  },
@@ -461,7 +482,7 @@
    ],
    [
     "mfx-whip",
-    2.1,
+    3.1,
     -15,
     0.4
    ]
@@ -475,7 +496,7 @@
   },
   "pre": 0.02,
   "post": 0.12,
-  "dur": 2.4,
+  "dur": 3.4,
   "pack": "motion",
   "status": "ready"
  },
@@ -536,7 +557,7 @@
    ],
    [
     "mfx-whoosh",
-    2.4,
+    3.4,
     -20,
     0
    ]
@@ -552,7 +573,7 @@
   },
   "pre": 0.04,
   "post": 0.12,
-  "dur": 2.8,
+  "dur": 3.8,
   "pack": "motion",
   "status": "ready"
  },
@@ -607,7 +628,7 @@
    ],
    [
     "mfx-sub-kick",
-    2.3,
+    3.3,
     -18,
     0
    ]
@@ -619,7 +640,7 @@
   },
   "pre": 0.04,
   "post": 0.1,
-  "dur": 2.8,
+  "dur": 3.8,
   "pack": "motion",
   "status": "ready"
  },
@@ -698,7 +719,7 @@
    ],
    [
     "mfx-swish",
-    2.25,
+    3.25,
     -20,
     0
    ]
@@ -711,7 +732,7 @@
   },
   "pre": 0.04,
   "post": 0.12,
-  "dur": 2.6,
+  "dur": 3.6,
   "pack": "motion",
   "status": "ready"
  },
@@ -760,7 +781,7 @@
    ],
    [
     "mfx-whoosh",
-    1.95,
+    2.95,
     -17,
     0.3
    ]
@@ -773,7 +794,7 @@
   },
   "pre": 0.04,
   "post": 0.12,
-  "dur": 2.4,
+  "dur": 3.4,
   "pack": "motion",
   "status": "ready"
  },
@@ -828,7 +849,7 @@
    ],
    [
     "mfx-scatter",
-    2.12,
+    3.12,
     -17,
     0.2
    ]
@@ -841,7 +862,7 @@
   },
   "pre": 0.02,
   "post": 0.12,
-  "dur": 2.4,
+  "dur": 3.4,
   "pack": "motion",
   "status": "ready"
  },
@@ -926,7 +947,7 @@
    ],
    [
     "mfx-scatter",
-    2.12,
+    3.12,
     -14,
     0
    ]
@@ -939,7 +960,7 @@
   },
   "pre": 0.02,
   "post": 0.12,
-  "dur": 2.6,
+  "dur": 3.6,
   "pack": "motion",
   "status": "ready"
  },
@@ -1006,7 +1027,7 @@
    ],
    [
     "mfx-roll",
-    2.1,
+    3.1,
     -20,
     0
    ]
@@ -1020,7 +1041,7 @@
   },
   "pre": 0.02,
   "post": 0.12,
-  "dur": 2.5,
+  "dur": 3.5,
   "pack": "motion",
   "status": "ready"
  },
@@ -1105,7 +1126,7 @@
    ],
    [
     "mfx-whoosh",
-    2.05,
+    3.05,
     -20,
     0
    ]
@@ -1117,62 +1138,74 @@
   },
   "pre": 0.02,
   "post": 0.12,
-  "dur": 2.4,
+  "dur": 3.4,
   "pack": "motion",
   "status": "ready"
  },
  "swatch-orbit": {
   "name": "Swatch Orbit",
   "cat": "ui",
-  "desc": "A hairline orbit draws around their head and three dark-glass pills swing in along it one after another, each with a colour dot and its hex code, motion-blurred on the swing; the shot washes into the palette and the last pill glows.",
+  "desc": "A glossy colour disc blooms inside a hairline orbit and three dark-glass pills swing in along the orbit one after another, motion-blurred on the swing; as each lands with a rising ping its colour pours into the disc, the palette's name sets underneath and the frame warms to the palette.",
   "use": "Colour talk, grading, brand palettes, 'the three colours I always use': any list of three that should feel designed.",
   "needs": [],
   "sfx": [
    [
-    "mfx-swish",
+    "mfx-bloom",
     0,
+    -18,
+    0
+   ],
+   [
+    "mfx-swish",
+    0.12,
     -16,
     -0.5
    ],
    [
     "mfx-ping-1",
-    0.3,
+    0.42,
     -13,
     -0.35
    ],
    [
     "mfx-swish",
-    0.12,
+    0.24,
     -18,
     -0.2
    ],
    [
     "mfx-ping-2",
-    0.42,
+    0.54,
     -13,
     0
    ],
    [
     "mfx-swish",
-    0.24,
+    0.36,
     -18,
     0.2
    ],
    [
     "mfx-ping-3",
-    0.54,
+    0.66,
     -12,
     0.35
    ],
    [
-    "mfx-bloom",
-    0.4,
-    -19,
+    "mfx-glass",
+    0.86,
+    -16,
+    0
+   ],
+   [
+    "mfx-shimmer",
+    1,
+    -22,
     0
    ],
    [
     "mfx-whoosh",
-    2,
+    3,
     -21,
     0.3
    ]
@@ -1183,11 +1216,12 @@
     "EDBF1E",
     "FFC000"
    ],
-   "accent": "FFC000"
+   "script": "Golden",
+   "name": "Hour"
   },
   "pre": 0.04,
   "post": 0.1,
-  "dur": 2.4,
+  "dur": 3.4,
   "pack": "motion",
   "status": "ready"
  },
@@ -1248,7 +1282,7 @@
    ],
    [
     "mfx-swish",
-    2.25,
+    3.25,
     -20,
     0
    ]
@@ -1261,7 +1295,7 @@
   },
   "pre": 0.04,
   "post": 0.12,
-  "dur": 2.6,
+  "dur": 3.6,
   "pack": "motion",
   "status": "ready"
  },
@@ -1328,7 +1362,7 @@
    ],
    [
     "mfx-swish",
-    2.4,
+    3.4,
     -20,
     0
    ]
@@ -1343,7 +1377,7 @@
   },
   "pre": 0.04,
   "post": 0.12,
-  "dur": 2.8,
+  "dur": 3.8,
   "pack": "motion",
   "status": "ready"
  },
@@ -1422,7 +1456,7 @@
    ],
    [
     "mfx-whoosh",
-    2.4,
+    3.4,
     -21,
     -0.2
    ]
@@ -1437,7 +1471,7 @@
   },
   "pre": 0.04,
   "post": 0.12,
-  "dur": 2.8,
+  "dur": 3.8,
   "pack": "motion",
   "status": "ready"
  }
