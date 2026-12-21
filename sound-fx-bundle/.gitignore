@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 reel/build/
 reel-minimal/build/
+reel-timeline/build/
