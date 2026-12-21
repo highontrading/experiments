@@ -1,0 +1,135 @@
+{
+ "brand": "MOTION FX",
+ "vol": "01",
+ "items": [
+  {
+   "effect": "stretch-drop",
+   "name": "Stretch Drop",
+   "cat": "text",
+   "dur": 2.5,
+   "backdrop": "night"
+  },
+  {
+   "effect": "scramble-decode",
+   "name": "Scramble Decode",
+   "cat": "text",
+   "dur": 2.6,
+   "backdrop": "day"
+  },
+  {
+   "effect": "burst-counter",
+   "name": "Burst Counter",
+   "cat": "data",
+   "dur": 2.7,
+   "backdrop": "deep"
+  },
+  {
+   "effect": "swatch-orbit",
+   "name": "Swatch Orbit",
+   "cat": "ui",
+   "dur": 2.6,
+   "backdrop": "night"
+  },
+  {
+   "effect": "cursor-scroll",
+   "name": "Cursor Scroll",
+   "cat": "text",
+   "dur": 3.3,
+   "backdrop": "day"
+  },
+  {
+   "effect": "odometer-capsule",
+   "name": "Odometer Capsule",
+   "cat": "data",
+   "dur": 2.7,
+   "backdrop": "deep"
+  },
+  {
+   "effect": "pixel-bloom",
+   "name": "Pixel Bloom",
+   "cat": "text",
+   "dur": 2.6,
+   "backdrop": "night"
+  },
+  {
+   "effect": "pixel-count",
+   "name": "Pixel Count",
+   "cat": "data",
+   "dur": 2.7,
+   "backdrop": "day"
+  },
+  {
+   "effect": "wire-flow",
+   "name": "Wire Flow",
+   "cat": "ui",
+   "dur": 2.9,
+   "backdrop": "deep"
+  },
+  {
+   "effect": "trend-arrow",
+   "name": "Trend Arrow",
+   "cat": "data",
+   "dur": 2.7,
+   "backdrop": "night"
+  },
+  {
+   "effect": "ink-pop",
+   "name": "Ink Pop",
+   "cat": "decor",
+   "dur": 2.5,
+   "backdrop": "day"
+  },
+  {
+   "effect": "aura-tile",
+   "name": "Aura Tile",
+   "cat": "ui",
+   "dur": 2.9,
+   "backdrop": "deep"
+  },
+  {
+   "effect": "invoice-rise",
+   "name": "Invoice Rise",
+   "cat": "ui",
+   "dur": 2.9,
+   "backdrop": "night"
+  },
+  {
+   "effect": "beam-lock",
+   "name": "Beam Lock",
+   "cat": "decor",
+   "dur": 2.5,
+   "backdrop": "day"
+  },
+  {
+   "effect": "wave-stat",
+   "name": "Wave Stat",
+   "cat": "data",
+   "dur": 2.9,
+   "backdrop": "deep"
+  },
+  {
+   "effect": "card-dive",
+   "name": "Card Dive",
+   "cat": "transition",
+   "dur": 3.1,
+   "backdrop": "night",
+   "params": {
+    "theme": "dark"
+   }
+  },
+  {
+   "effect": "orbit-arcs",
+   "name": "Orbit Arcs",
+   "cat": "decor",
+   "dur": 2.5,
+   "backdrop": "day"
+  },
+  {
+   "effect": "lighthouse",
+   "name": "Lighthouse",
+   "cat": "decor",
+   "dur": 2.9,
+   "backdrop": "deep"
+  }
+ ]
+}

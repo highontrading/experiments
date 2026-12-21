@@ -1,0 +1,187 @@
+{
+ "mfx-ping-1": {
+  "file": "mfx-ping-1.wav",
+  "seconds": 1.8,
+  "desc": "Glassy UI ping, step 1 of a rising pentatonic scale (use 1, 2, 3... for elements landing in sequence)"
+ },
+ "mfx-ping-2": {
+  "file": "mfx-ping-2.wav",
+  "seconds": 1.8,
+  "desc": "Glassy UI ping, step 2 of a rising pentatonic scale (use 1, 2, 3... for elements landing in sequence)"
+ },
+ "mfx-ping-3": {
+  "file": "mfx-ping-3.wav",
+  "seconds": 1.8,
+  "desc": "Glassy UI ping, step 3 of a rising pentatonic scale (use 1, 2, 3... for elements landing in sequence)"
+ },
+ "mfx-ping-4": {
+  "file": "mfx-ping-4.wav",
+  "seconds": 1.8,
+  "desc": "Glassy UI ping, step 4 of a rising pentatonic scale (use 1, 2, 3... for elements landing in sequence)"
+ },
+ "mfx-ping-5": {
+  "file": "mfx-ping-5.wav",
+  "seconds": 1.8,
+  "desc": "Glassy UI ping, step 5 of a rising pentatonic scale (use 1, 2, 3... for elements landing in sequence)"
+ },
+ "mfx-ping-6": {
+  "file": "mfx-ping-6.wav",
+  "seconds": 1.8,
+  "desc": "Glassy UI ping, step 6 of a rising pentatonic scale (use 1, 2, 3... for elements landing in sequence)"
+ },
+ "mfx-glass": {
+  "file": "mfx-glass.wav",
+  "seconds": 1.5,
+  "desc": "Crisp glass tap: a glass pill, card or tile touching down"
+ },
+ "mfx-swish": {
+  "file": "mfx-swish.wav",
+  "seconds": 0.72,
+  "desc": "Short air swish (0.25 s): a letter, chip or pill flying into place"
+ },
+ "mfx-whoosh": {
+  "file": "mfx-whoosh.wav",
+  "seconds": 0.8,
+  "desc": "Doppler whoosh (0.7 s): camera moves, panels sliding across"
+ },
+ "mfx-whip": {
+  "file": "mfx-whip.wav",
+  "seconds": 0.22,
+  "desc": "Very fast whip (0.18 s): smears, snaps, whip pans"
+ },
+ "mfx-riser": {
+  "file": "mfx-riser.wav",
+  "seconds": 2.35,
+  "desc": "Tension riser (1.3 s): noise swell + rising tone into a hit"
+ },
+ "mfx-sine-rise": {
+  "file": "mfx-sine-rise.wav",
+  "seconds": 2.05,
+  "desc": "Pure sine glissando (0.8 s): a clean rising line under typing or a dot growing"
+ },
+ "mfx-impact": {
+  "file": "mfx-impact.wav",
+  "seconds": 3.3,
+  "desc": "Full-spectrum hit (1.6 s): sub thump + transient + room. The one big moment (dive, reveal)"
+ },
+ "mfx-sub-drop": {
+  "file": "mfx-sub-drop.wav",
+  "seconds": 1.9,
+  "desc": "808 sub drop (1.8 s): a downward sweep into a long sub boom, for scene changes"
+ },
+ "mfx-sub-kick": {
+  "file": "mfx-sub-kick.wav",
+  "seconds": 0.5,
+  "desc": "Short sub kick (0.5 s): accents, a heavy word landing"
+ },
+ "mfx-key": {
+  "file": "mfx-key.wav",
+  "seconds": 0.37,
+  "desc": "Soft keystroke tick: typing, one per letter or word"
+ },
+ "mfx-key-2": {
+  "file": "mfx-key-2.wav",
+  "seconds": 0.37,
+  "desc": "Second keystroke variant (alternate with mfx-key)"
+ },
+ "mfx-tick": {
+  "file": "mfx-tick.wav",
+  "seconds": 0.08,
+  "desc": "Mechanical odometer tick: one digit step"
+ },
+ "mfx-roll": {
+  "file": "mfx-roll.wav",
+  "seconds": 1.05,
+  "desc": "Odometer roll (0.7 s): rapid accelerating then slowing ticks of a counter spinning up"
+ },
+ "mfx-lock": {
+  "file": "mfx-lock.wav",
+  "seconds": 0.9,
+  "desc": "Lock-in thunk + click: a counter or capsule settling on its final value"
+ },
+ "mfx-blip": {
+  "file": "mfx-blip.wav",
+  "seconds": 0.39,
+  "desc": "Digital blip: a digit or pixel block appearing"
+ },
+ "mfx-blip-hi": {
+  "file": "mfx-blip-hi.wav",
+  "seconds": 0.39,
+  "desc": "Higher digital blip (alternate / climb with mfx-blip)"
+ },
+ "mfx-pixel": {
+  "file": "mfx-pixel.wav",
+  "seconds": 1.25,
+  "desc": "Pixel crackle (0.6 s): a granular sparkle of tiny blips as blocks assemble into a word"
+ },
+ "mfx-bloom": {
+  "file": "mfx-bloom.wav",
+  "seconds": 2.7,
+  "desc": "Glow bloom swell (1.0 s): a soft airy pad that blooms as neon or light comes up"
+ },
+ "mfx-shimmer": {
+  "file": "mfx-shimmer.wav",
+  "seconds": 2.2,
+  "desc": "High shimmer (1.0 s): glints and a specular sweep across glass"
+ },
+ "mfx-zap": {
+  "file": "mfx-zap.wav",
+  "seconds": 0.95,
+  "desc": "Energy zap (0.45 s): an FM laser chirp for beams and lock-ons"
+ },
+ "mfx-crackle": {
+  "file": "mfx-crackle.wav",
+  "seconds": 1.2,
+  "desc": "Electric crackle (0.7 s): sparks and arcs riding a beam"
+ },
+ "mfx-pop": {
+  "file": "mfx-pop.wav",
+  "seconds": 0.6,
+  "desc": "Rounded pop: a pill or bubble springing open"
+ },
+ "mfx-blob": {
+  "file": "mfx-blob.wav",
+  "seconds": 0.75,
+  "desc": "Wet blob pop: ink or a soft shape landing with a squash"
+ },
+ "mfx-ring": {
+  "file": "mfx-ring.wav",
+  "seconds": 1.85,
+  "desc": "Shock ring 'wom' (0.8 s): a ring or ripple expanding out"
+ },
+ "mfx-burst": {
+  "file": "mfx-burst.wav",
+  "seconds": 1.3,
+  "desc": "Radial burst (0.6 s): a transient crack that blows outward, for speed-line bursts"
+ },
+ "mfx-scatter": {
+  "file": "mfx-scatter.wav",
+  "seconds": 1.45,
+  "desc": "Particle scatter (0.7 s): letters or pixels blowing apart, airy with tiny ticks"
+ },
+ "mfx-swipe": {
+  "file": "mfx-swipe.wav",
+  "seconds": 0.62,
+  "desc": "Soft card swipe (0.3 s): a panel, card or tile sliding in"
+ },
+ "mfx-thock": {
+  "file": "mfx-thock.wav",
+  "seconds": 0.65,
+  "desc": "Soft 'thock': a tile or heavy letter landing (felt, not loud)"
+ },
+ "mfx-beam": {
+  "file": "mfx-beam.wav",
+  "seconds": 1.55,
+  "desc": "Beam hum (0.9 s): a sustained energy line drawing across, with a sweep"
+ },
+ "mfx-dot": {
+  "file": "mfx-dot.wav",
+  "seconds": 0.9,
+  "desc": "Glow dot 'bloop': a small glowing dot or cursor appearing"
+ },
+ "mfx-tape-stop": {
+  "file": "mfx-tape-stop.wav",
+  "seconds": 1.0,
+  "desc": "Tape-stop slowdown (0.6 s): a scene freezing or winding down before a cut"
+ }
+}

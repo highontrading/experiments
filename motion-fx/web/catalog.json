@@ -1,0 +1,1444 @@
+{
+ "aura-tile": {
+  "name": "Aura Tile",
+  "cat": "ui",
+  "desc": "A glossy app-style tile rises inside a flowing neon aura: a soft loop of light that circulates and breathes around it; the tile flips through states (icon, title, star rating) with a kick, and on every switch the aura, the glow and the shot's wash shift to the next colour.",
+  "use": "Feature or product benefits in sequence ('advantage, faster, unstoppable'), app or gear reviews, tier upgrades.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-swipe",
+    0,
+    -18,
+    0
+   ],
+   [
+    "mfx-glass",
+    0.16,
+    -13,
+    0
+   ],
+   [
+    "mfx-bloom",
+    0.1,
+    -18,
+    0
+   ],
+   [
+    "mfx-ping-2",
+    0.9,
+    -14,
+    -0.1
+   ],
+   [
+    "mfx-shimmer",
+    0.92,
+    -22,
+    0
+   ],
+   [
+    "mfx-ping-4",
+    1.6,
+    -13,
+    0.1
+   ],
+   [
+    "mfx-shimmer",
+    1.62,
+    -21,
+    0
+   ],
+   [
+    "mfx-ping-6",
+    1.62,
+    -20,
+    0.1
+   ],
+   [
+    "mfx-whoosh",
+    2.4,
+    -22,
+    0
+   ]
+  ],
+  "params": {
+   "states": [
+    {
+     "title": "Advantage",
+     "sub": "peak performance",
+     "color": "21D19F",
+     "icon": "chip",
+     "stars": 3
+    },
+    {
+     "title": "Faster",
+     "sub": "high speed",
+     "color": "B8F23A",
+     "icon": "bolt",
+     "stars": 4
+    },
+    {
+     "title": "Unstoppable",
+     "sub": "maximum power",
+     "color": "9B5CFF",
+     "icon": "gem",
+     "stars": 5
+    }
+   ]
+  },
+  "pre": 0.04,
+  "post": 0.12,
+  "dur": 2.8,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "beam-lock": {
+  "name": "Beam Lock",
+  "cat": "decor",
+  "desc": "A crackling accent energy beam, white-hot at its core with jittering arcs around it, shoots in from the corner and strikes a word, which punches in on contact while a sketchy hand-drawn ring scribbles itself around it; the beam flickers out and leaves the circled word.",
+  "use": "The answer or the reveal ('just AI agents', 'the secret is...'): pointing at one word with energy.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-zap",
+    0,
+    -12,
+    -0.5
+   ],
+   [
+    "mfx-beam",
+    0.02,
+    -17,
+    -0.3
+   ],
+   [
+    "mfx-crackle",
+    0.05,
+    -15,
+    -0.2
+   ],
+   [
+    "mfx-sub-kick",
+    0.24,
+    -12,
+    0.15
+   ],
+   [
+    "mfx-pop",
+    0.26,
+    -16,
+    0.15
+   ],
+   [
+    "mfx-swish",
+    0.34,
+    -19,
+    0.2
+   ],
+   [
+    "mfx-key",
+    0.46,
+    -21,
+    0.25
+   ],
+   [
+    "mfx-swish",
+    2.12,
+    -21,
+    0
+   ]
+  ],
+  "params": {
+   "small": "just",
+   "word": "AI agents.",
+   "accent": "F2122F",
+   "theme": "light"
+  },
+  "pre": 0.02,
+  "post": 0.12,
+  "dur": 2.4,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "burst-counter": {
+  "name": "Burst Counter",
+  "cat": "data",
+  "desc": "A glowing accent pill tilts into frame in front of a giant outlined number that spins up odometer-style with vertical motion blur, while bursts of white speed lines blow out radially on the beat and the pill kicks on each one; the number locks on its final value with a last big burst.",
+  "use": "Sign-ups, sales, views, people registered: a big growing number with energy ('408 registered').",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-pop",
+    0,
+    -14,
+    0
+   ],
+   [
+    "mfx-burst",
+    0.05,
+    -14,
+    0
+   ],
+   [
+    "mfx-roll",
+    0.12,
+    -15,
+    -0.15
+   ],
+   [
+    "mfx-burst",
+    0.62,
+    -17,
+    0.2
+   ],
+   [
+    "mfx-roll",
+    0.8,
+    -16,
+    0.15
+   ],
+   [
+    "mfx-burst",
+    1.18,
+    -16,
+    -0.2
+   ],
+   [
+    "mfx-lock",
+    1.52,
+    -11,
+    0
+   ],
+   [
+    "mfx-burst",
+    1.52,
+    -12,
+    0
+   ],
+   [
+    "mfx-sub-kick",
+    1.52,
+    -15,
+    0
+   ],
+   [
+    "mfx-swish",
+    2.3,
+    -20,
+    0
+   ]
+  ],
+  "params": {
+   "label": "register",
+   "to": 408,
+   "accent": "1E9BFF"
+  },
+  "pre": 0.04,
+  "post": 0.12,
+  "dur": 2.6,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "card-dive": {
+  "name": "Card Dive",
+  "cat": "transition",
+  "desc": "The shot frosts over and a glowing accent dot springs open into a tall frosted card whose screen plays the live shot, a title typing underneath; the card drifts into a slow 3D tilt, then the camera dives straight into its screen with a zoom-blur rush and lands back on the full shot.",
+  "use": "A chapter break or a 'here is the idea' moment: frames the shot as a product card, then throws the viewer back in.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-dot",
+    0,
+    -14,
+    0
+   ],
+   [
+    "mfx-pop",
+    0.2,
+    -13,
+    0
+   ],
+   [
+    "mfx-glass",
+    0.3,
+    -15,
+    0
+   ],
+   [
+    "mfx-key",
+    0.62,
+    -20,
+    0
+   ],
+   [
+    "mfx-key-2",
+    0.74,
+    -20,
+    0.05
+   ],
+   [
+    "mfx-key",
+    0.86,
+    -20,
+    0.1
+   ],
+   [
+    "mfx-riser",
+    1.18,
+    -15,
+    0
+   ],
+   [
+    "mfx-whoosh",
+    2.2,
+    -14,
+    0
+   ],
+   [
+    "mfx-impact",
+    2.52,
+    -9,
+    0
+   ]
+  ],
+  "params": {
+   "title": "Creativity",
+   "sub": "is seeing what others don't",
+   "accent": "E8193C",
+   "theme": "light"
+  },
+  "pre": 0.02,
+  "post": 0.06,
+  "dur": 3,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "cursor-scroll": {
+  "name": "Cursor Scroll",
+  "cat": "text",
+  "desc": "A single line types itself letter by letter, each letter sliding in with a touch of motion blur in the accent colour before cooling to ink, while the frame tracks the cursor so the sentence scrolls away to the left; the full stop swells into a glowing accent dot.",
+  "use": "A one-sentence thesis or hook said slowly ('Creativity isn't about adding more.'): minimal, typographic, very clean.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-sine-rise",
+    0,
+    -24,
+    0
+   ],
+   [
+    "mfx-key",
+    0.05,
+    -16,
+    -0.2
+   ],
+   [
+    "mfx-key-2",
+    0.2,
+    -17,
+    -0.1
+   ],
+   [
+    "mfx-key",
+    0.38,
+    -16,
+    0
+   ],
+   [
+    "mfx-key-2",
+    0.55,
+    -17,
+    0.05
+   ],
+   [
+    "mfx-key",
+    0.76,
+    -16,
+    0.1
+   ],
+   [
+    "mfx-key-2",
+    0.95,
+    -17,
+    0.15
+   ],
+   [
+    "mfx-key",
+    1.12,
+    -16,
+    0.2
+   ],
+   [
+    "mfx-key-2",
+    1.3,
+    -17,
+    0.2
+   ],
+   [
+    "mfx-key",
+    1.5,
+    -16,
+    0.25
+   ],
+   [
+    "mfx-dot",
+    1.72,
+    -13,
+    0.3
+   ],
+   [
+    "mfx-bloom",
+    1.8,
+    -22,
+    0.3
+   ],
+   [
+    "mfx-whoosh",
+    2.85,
+    -24,
+    -0.4
+   ]
+  ],
+  "params": {
+   "text": "Creativity isn't about adding more.",
+   "accent": "E8193C",
+   "theme": "light"
+  },
+  "pre": 0.02,
+  "post": 0.12,
+  "dur": 3.2,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "ink-pop": {
+  "name": "Ink Pop",
+  "cat": "decor",
+  "desc": "A wobbly accent ink blob with two little eyes whips in from the edge as a long smear, squashes as it lands and blinks, while two boiling hand-drawn rings ripple out of it and a heavy word pops up beside it with an accent comma.",
+  "use": "Introducing a character, a team, a 'who' ('employees', 'clients', 'my agents'): a friendly, hand-made accent for clean footage.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-whip",
+    0,
+    -12,
+    -0.6
+   ],
+   [
+    "mfx-blob",
+    0.2,
+    -11,
+    -0.3
+   ],
+   [
+    "mfx-ring",
+    0.24,
+    -16,
+    -0.3
+   ],
+   [
+    "mfx-ring",
+    0.42,
+    -21,
+    -0.2
+   ],
+   [
+    "mfx-pop",
+    0.5,
+    -15,
+    0.2
+   ],
+   [
+    "mfx-key",
+    0.56,
+    -20,
+    0.25
+   ],
+   [
+    "mfx-pop",
+    1.4,
+    -24,
+    -0.3
+   ],
+   [
+    "mfx-whip",
+    2.1,
+    -15,
+    0.4
+   ]
+  ],
+  "params": {
+   "label": "employees",
+   "punct": ",",
+   "accent": "F2122F",
+   "eyes": true,
+   "theme": "light"
+  },
+  "pre": 0.02,
+  "post": 0.12,
+  "dur": 2.4,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "invoice-rise": {
+  "name": "Invoice Rise",
+  "cat": "ui",
+  "desc": "A glowing phone-shaped card, notch and all, rises out of the bottom of the frame on a spring with a warm bloom behind it; its big amount counts up at speed and settles with a lock, a little badge tile pops out at its corner and a tilted two-line caption swings in above.",
+  "use": "Money in: invoices, payouts, revenue, a client paying ('Developer invoice $6,959'). Also works for any big number arriving on a phone.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-whoosh",
+    0,
+    -16,
+    0
+   ],
+   [
+    "mfx-glass",
+    0.32,
+    -14,
+    0
+   ],
+   [
+    "mfx-roll",
+    0.4,
+    -14,
+    -0.1
+   ],
+   [
+    "mfx-roll",
+    0.95,
+    -17,
+    0.1
+   ],
+   [
+    "mfx-lock",
+    1.55,
+    -11,
+    0
+   ],
+   [
+    "mfx-ping-5",
+    1.58,
+    -17,
+    0
+   ],
+   [
+    "mfx-pop",
+    0.7,
+    -15,
+    -0.3
+   ],
+   [
+    "mfx-swish",
+    0.9,
+    -18,
+    0.35
+   ],
+   [
+    "mfx-whoosh",
+    2.4,
+    -20,
+    0
+   ]
+  ],
+  "params": {
+   "title": "Developer Invoice",
+   "from": 4200,
+   "to": 6959,
+   "prefix": "$",
+   "caption": "The kind of",
+   "word": "internal system",
+   "accent": "FFD21F"
+  },
+  "pre": 0.04,
+  "post": 0.12,
+  "dur": 2.8,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "lighthouse": {
+  "name": "Lighthouse",
+  "cat": "decor",
+  "desc": "The shot dims and a soft cone of light swings down from a glowing pivot above, sweeping across the frame like a lighthouse beam through haze; a line of text exists only where the light falls, so it is revealed as the beam passes and settles on it, then the light snaps off.",
+  "use": "Hidden truths and reveals ('Every day your business remains invisible'), spotlighting one idea on a dark set.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-tape-stop",
+    0,
+    -26,
+    0
+   ],
+   [
+    "mfx-glass",
+    0.05,
+    -18,
+    0
+   ],
+   [
+    "mfx-whoosh",
+    0.12,
+    -14,
+    -0.5
+   ],
+   [
+    "mfx-bloom",
+    0.3,
+    -17,
+    0
+   ],
+   [
+    "mfx-whoosh",
+    0.75,
+    -18,
+    0.4
+   ],
+   [
+    "mfx-shimmer",
+    1.1,
+    -21,
+    0
+   ],
+   [
+    "mfx-ping-3",
+    1.15,
+    -19,
+    0
+   ],
+   [
+    "mfx-sub-kick",
+    2.3,
+    -18,
+    0
+   ]
+  ],
+  "params": {
+   "small": "Every day your business",
+   "big": "remains invisible",
+   "accent": "3AB6FF"
+  },
+  "pre": 0.04,
+  "post": 0.1,
+  "dur": 2.8,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "odometer-capsule": {
+  "name": "Odometer Capsule",
+  "cat": "data",
+  "desc": "A clear glass capsule springs open and a row of huge digits steps through it like a dial, motion-blurred on each step: the number inside glows in the accent while its neighbours fade into soft grey blur, then it locks with a bounce and a caption types underneath.",
+  "use": "Small counts with weight ('3 times a year', 'step 2 of 5', 'day 4'): a number the viewer should feel tick over.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-glass",
+    0,
+    -14,
+    0
+   ],
+   [
+    "mfx-swipe",
+    0.02,
+    -20,
+    0
+   ],
+   [
+    "mfx-tick",
+    0.42,
+    -12,
+    -0.2
+   ],
+   [
+    "mfx-ping-1",
+    0.46,
+    -22,
+    -0.2
+   ],
+   [
+    "mfx-tick",
+    0.78,
+    -12,
+    0
+   ],
+   [
+    "mfx-ping-2",
+    0.82,
+    -22,
+    0
+   ],
+   [
+    "mfx-lock",
+    1.14,
+    -12,
+    0.15
+   ],
+   [
+    "mfx-ping-4",
+    1.17,
+    -18,
+    0.15
+   ],
+   [
+    "mfx-key",
+    1.32,
+    -19,
+    0.1
+   ],
+   [
+    "mfx-key-2",
+    1.44,
+    -19,
+    0.1
+   ],
+   [
+    "mfx-key",
+    1.56,
+    -19,
+    0.1
+   ],
+   [
+    "mfx-swish",
+    2.25,
+    -20,
+    0
+   ]
+  ],
+  "params": {
+   "from": 1,
+   "to": 3,
+   "caption": "times a year",
+   "accent": "2F9BFF"
+  },
+  "pre": 0.04,
+  "post": 0.12,
+  "dur": 2.6,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "orbit-arcs": {
+  "name": "Orbit Arcs",
+  "cat": "decor",
+  "desc": "A heavy accent word lands under a small lead-in while three C-shaped arcs, one ink, one white, one in the accent, swirl around it on tilted orbits at different speeds, sweeping in front of the letters and tucking behind them, before they spin off and the word drops away.",
+  "use": "One word that is the plan or the point ('Next', 'Now', 'Focus'): adds momentum and depth around a single word.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-whoosh",
+    0,
+    -16,
+    -0.3
+   ],
+   [
+    "mfx-sub-kick",
+    0.14,
+    -13,
+    0
+   ],
+   [
+    "mfx-pop",
+    0.16,
+    -16,
+    0
+   ],
+   [
+    "mfx-swish",
+    0.35,
+    -18,
+    0.3
+   ],
+   [
+    "mfx-swish",
+    0.75,
+    -19,
+    -0.3
+   ],
+   [
+    "mfx-shimmer",
+    0.5,
+    -23,
+    0
+   ],
+   [
+    "mfx-whoosh",
+    1.95,
+    -17,
+    0.3
+   ]
+  ],
+  "params": {
+   "lead": "what I'll test",
+   "word": "Next",
+   "accent": "FFB300",
+   "theme": "light"
+  },
+  "pre": 0.04,
+  "post": 0.12,
+  "dur": 2.4,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "pixel-bloom": {
+  "name": "Pixel Bloom",
+  "cat": "text",
+  "desc": "A script word stretches open inside a glowing pill on their chest, then a heavy word builds itself letter by letter out of flickering gradient pixel blocks with a neon bloom, the shot dimming to its colour; it breaks back into pixels to leave.",
+  "use": "Naming a look, a vibe, a product or a feeling ('Golden Hour', 'Fresh Green'): a title that should glow like a sign.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-pop",
+    0,
+    -15,
+    0
+   ],
+   [
+    "mfx-pixel",
+    0.12,
+    -12,
+    0
+   ],
+   [
+    "mfx-bloom",
+    0.18,
+    -16,
+    0
+   ],
+   [
+    "mfx-blip",
+    0.22,
+    -20,
+    -0.3
+   ],
+   [
+    "mfx-blip-hi",
+    0.34,
+    -20,
+    0.1
+   ],
+   [
+    "mfx-blip",
+    0.46,
+    -21,
+    0.3
+   ],
+   [
+    "mfx-shimmer",
+    0.7,
+    -22,
+    0
+   ],
+   [
+    "mfx-scatter",
+    2.12,
+    -17,
+    0.2
+   ]
+  ],
+  "params": {
+   "script": "Golden",
+   "word": "Hour",
+   "accent": "FFB21F",
+   "accent2": "FF5A2B"
+  },
+  "pre": 0.02,
+  "post": 0.12,
+  "dur": 2.4,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "pixel-count": {
+  "name": "Pixel Count",
+  "cat": "data",
+  "desc": "A big figure types itself out digit by digit with the currency sign in the accent, every new digit shedding a little cloud of outlined pixel squares that bubble up and drift away; a small label sets underneath, then every character scatters into the air with a spin.",
+  "use": "Money, revenue, follower or price claims ('$1,000,000 business'): a playful, modern way to land a big figure.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-blip",
+    0.04,
+    -16,
+    -0.3
+   ],
+   [
+    "mfx-blip-hi",
+    0.12,
+    -18,
+    -0.25
+   ],
+   [
+    "mfx-blip",
+    0.2,
+    -18,
+    -0.15
+   ],
+   [
+    "mfx-blip-hi",
+    0.28,
+    -18,
+    -0.1
+   ],
+   [
+    "mfx-blip",
+    0.36,
+    -18,
+    0
+   ],
+   [
+    "mfx-blip-hi",
+    0.44,
+    -18,
+    0.05
+   ],
+   [
+    "mfx-blip",
+    0.52,
+    -18,
+    0.1
+   ],
+   [
+    "mfx-blip-hi",
+    0.6,
+    -18,
+    0.15
+   ],
+   [
+    "mfx-blip",
+    0.68,
+    -18,
+    0.2
+   ],
+   [
+    "mfx-blip-hi",
+    0.76,
+    -17,
+    0.25
+   ],
+   [
+    "mfx-sub-kick",
+    0.86,
+    -16,
+    0
+   ],
+   [
+    "mfx-key",
+    0.9,
+    -20,
+    0.1
+   ],
+   [
+    "mfx-scatter",
+    2.12,
+    -14,
+    0
+   ]
+  ],
+  "params": {
+   "value": "$1,000,000",
+   "label": "business",
+   "accent": "F0164B",
+   "theme": "light"
+  },
+  "pre": 0.02,
+  "post": 0.12,
+  "dur": 2.6,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "scramble-decode": {
+  "name": "Scramble Decode",
+  "cat": "text",
+  "desc": "A word arrives as cycling random monospace glyphs and decodes letter by letter, left to right, each letter snapping into a clean heavy grotesk with a flash of the accent; a small lead-in types above and a tilted highlighter sticker slaps on with a bounce.",
+  "use": "Reveals and payoffs ('You built a... product'), tech / AI topics, anything that should feel computed or unlocked.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-roll",
+    0,
+    -16,
+    -0.2
+   ],
+   [
+    "mfx-blip",
+    0.2,
+    -21,
+    -0.2
+   ],
+   [
+    "mfx-blip-hi",
+    0.32,
+    -21,
+    -0.1
+   ],
+   [
+    "mfx-blip",
+    0.44,
+    -21,
+    0
+   ],
+   [
+    "mfx-blip-hi",
+    0.56,
+    -21,
+    0.1
+   ],
+   [
+    "mfx-blip",
+    0.68,
+    -21,
+    0.15
+   ],
+   [
+    "mfx-lock",
+    0.82,
+    -12,
+    0.2
+   ],
+   [
+    "mfx-swipe",
+    0.9,
+    -17,
+    -0.3
+   ],
+   [
+    "mfx-pop",
+    0.98,
+    -14,
+    -0.3
+   ],
+   [
+    "mfx-roll",
+    2.1,
+    -20,
+    0
+   ]
+  ],
+  "params": {
+   "word": "product",
+   "lead": "You built a",
+   "sticker": "Congrats!",
+   "accent": "E4FF3A",
+   "theme": "light"
+  },
+  "pre": 0.02,
+  "post": 0.12,
+  "dur": 2.5,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "stretch-drop": {
+  "name": "Stretch Drop",
+  "cat": "text",
+  "desc": "Tall condensed capitals fall in one after another, stretched long and motion-blurred by their speed, squash flat on impact with a felt thud and spring back up, each filled with a gradient that glows from the accent into white; a small caption sits above, and the word drops away at the end.",
+  "use": "Punchy two-word titles and hooks ('HIT RECORD', 'GO LIVE', 'NEW DROP'): a heavy headline that lands on the beat.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-swish",
+    0,
+    -19,
+    -0.4
+   ],
+   [
+    "mfx-thock",
+    0.16,
+    -12,
+    -0.35
+   ],
+   [
+    "mfx-thock",
+    0.22,
+    -13,
+    -0.25
+   ],
+   [
+    "mfx-thock",
+    0.28,
+    -13,
+    -0.15
+   ],
+   [
+    "mfx-thock",
+    0.49,
+    -13,
+    0
+   ],
+   [
+    "mfx-thock",
+    0.55,
+    -13,
+    0.1
+   ],
+   [
+    "mfx-thock",
+    0.61,
+    -13,
+    0.15
+   ],
+   [
+    "mfx-thock",
+    0.67,
+    -13,
+    0.2
+   ],
+   [
+    "mfx-thock",
+    0.73,
+    -13,
+    0.25
+   ],
+   [
+    "mfx-thock",
+    0.79,
+    -12,
+    0.3
+   ],
+   [
+    "mfx-sub-kick",
+    0.79,
+    -13,
+    0.3
+   ],
+   [
+    "mfx-key",
+    0.85,
+    -22,
+    0
+   ],
+   [
+    "mfx-whoosh",
+    2.05,
+    -20,
+    0
+   ]
+  ],
+  "params": {
+   "word": "HIT RECORD",
+   "caption": "He runs into the room",
+   "accent": "3CF27A"
+  },
+  "pre": 0.02,
+  "post": 0.12,
+  "dur": 2.4,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "swatch-orbit": {
+  "name": "Swatch Orbit",
+  "cat": "ui",
+  "desc": "A hairline orbit draws around their head and three dark-glass pills swing in along it one after another, each with a colour dot and its hex code, motion-blurred on the swing; the shot washes into the palette and the last pill glows.",
+  "use": "Colour talk, grading, brand palettes, 'the three colours I always use': any list of three that should feel designed.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-swish",
+    0,
+    -16,
+    -0.5
+   ],
+   [
+    "mfx-ping-1",
+    0.3,
+    -13,
+    -0.35
+   ],
+   [
+    "mfx-swish",
+    0.12,
+    -18,
+    -0.2
+   ],
+   [
+    "mfx-ping-2",
+    0.42,
+    -13,
+    0
+   ],
+   [
+    "mfx-swish",
+    0.24,
+    -18,
+    0.2
+   ],
+   [
+    "mfx-ping-3",
+    0.54,
+    -12,
+    0.35
+   ],
+   [
+    "mfx-bloom",
+    0.4,
+    -19,
+    0
+   ],
+   [
+    "mfx-whoosh",
+    2,
+    -21,
+    0.3
+   ]
+  ],
+  "params": {
+   "colors": [
+    "EB8858",
+    "EDBF1E",
+    "FFC000"
+   ],
+   "accent": "FFC000"
+  },
+  "pre": 0.04,
+  "post": 0.1,
+  "dur": 2.4,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "trend-arrow": {
+  "name": "Trend Arrow",
+  "cat": "data",
+  "desc": "A dark glass tile lands with a crisp white arrow pointing straight ahead; the arrow swings down (or up) with a spring as it burns into the accent, a glowing ribbon of light swoops through the frame behind the tile and a two-part caption lands the verdict with the key word in the accent.",
+  "use": "Going up or going down: profits, reach, prices, motivation ('Your profits aren't growing'). Set dir to 'up' for the win.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-swipe",
+    0,
+    -17,
+    0
+   ],
+   [
+    "mfx-glass",
+    0.12,
+    -13,
+    0
+   ],
+   [
+    "mfx-whoosh",
+    0.55,
+    -15,
+    -0.4
+   ],
+   [
+    "mfx-tape-stop",
+    0.62,
+    -16,
+    0
+   ],
+   [
+    "mfx-sub-kick",
+    0.66,
+    -14,
+    0
+   ],
+   [
+    "mfx-key",
+    0.95,
+    -21,
+    0
+   ],
+   [
+    "mfx-key-2",
+    1.05,
+    -21,
+    0.05
+   ],
+   [
+    "mfx-ping-1",
+    1.3,
+    -20,
+    0.1
+   ],
+   [
+    "mfx-swish",
+    2.25,
+    -20,
+    0
+   ]
+  ],
+  "params": {
+   "dir": "down",
+   "caption": "Your profits aren't",
+   "word": "growing",
+   "accent": "FF2A3D"
+  },
+  "pre": 0.04,
+  "post": 0.12,
+  "dur": 2.6,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "wave-stat": {
+  "name": "Wave Stat",
+  "cat": "data",
+  "desc": "Accent pixel blocks flicker around an empty glass tile that clicks into shape; inside it the number scrambles through digits and resolves with a dial needle sweep, a neon sine wave rolls along the bottom of the frame and a caption types underneath with one word in the accent.",
+  "use": "One hero stat with a claim ('48 performance', '92% retention'): premium dashboard energy on top of any shot.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-pixel",
+    0,
+    -13,
+    0
+   ],
+   [
+    "mfx-glass",
+    0.24,
+    -13,
+    0
+   ],
+   [
+    "mfx-roll",
+    0.3,
+    -17,
+    0
+   ],
+   [
+    "mfx-lock",
+    0.78,
+    -12,
+    0
+   ],
+   [
+    "mfx-sine-rise",
+    0.6,
+    -21,
+    0.2
+   ],
+   [
+    "mfx-key",
+    1,
+    -20,
+    0
+   ],
+   [
+    "mfx-key-2",
+    1.1,
+    -20,
+    0.05
+   ],
+   [
+    "mfx-key",
+    1.2,
+    -20,
+    0.1
+   ],
+   [
+    "mfx-ping-4",
+    1.32,
+    -18,
+    0.15
+   ],
+   [
+    "mfx-swish",
+    2.4,
+    -20,
+    0
+   ]
+  ],
+  "params": {
+   "label": "Performance",
+   "value": "48",
+   "unit": "Â°",
+   "caption": "isn't a luxury",
+   "hi": "luxury",
+   "accent": "A6F23A"
+  },
+  "pre": 0.04,
+  "post": 0.12,
+  "dur": 2.8,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "wire-flow": {
+  "name": "Wire Flow",
+  "cat": "ui",
+  "desc": "A glowing node lights up and three hairline bezier wires draw out from it one after another, each landing in a glowing accent pill that pops open with a rising ping; bright pulses keep flowing down the wires, then everything retracts into the node.",
+  "use": "Systems and workflows: 'one video turns into a landing page, an email sequence and some automation'. Any one-to-many idea.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfx-dot",
+    0,
+    -14,
+    -0.4
+   ],
+   [
+    "mfx-swish",
+    0.1,
+    -20,
+    -0.1
+   ],
+   [
+    "mfx-pop",
+    0.36,
+    -15,
+    0.25
+   ],
+   [
+    "mfx-ping-2",
+    0.38,
+    -14,
+    0.25
+   ],
+   [
+    "mfx-swish",
+    0.3,
+    -20,
+    0
+   ],
+   [
+    "mfx-pop",
+    0.56,
+    -15,
+    0.3
+   ],
+   [
+    "mfx-ping-3",
+    0.58,
+    -14,
+    0.3
+   ],
+   [
+    "mfx-swish",
+    0.5,
+    -20,
+    0.1
+   ],
+   [
+    "mfx-pop",
+    0.76,
+    -15,
+    0.35
+   ],
+   [
+    "mfx-ping-5",
+    0.78,
+    -13,
+    0.35
+   ],
+   [
+    "mfx-shimmer",
+    0.9,
+    -22,
+    0.2
+   ],
+   [
+    "mfx-whoosh",
+    2.4,
+    -21,
+    -0.2
+   ]
+  ],
+  "params": {
+   "labels": [
+    "Landing page",
+    "An email sequence",
+    "Some automation"
+   ],
+   "accent": "1E8BFF"
+  },
+  "pre": 0.04,
+  "post": 0.12,
+  "dur": 2.8,
+  "pack": "motion",
+  "status": "ready"
+ }
+}

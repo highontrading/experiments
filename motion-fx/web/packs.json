@@ -1,0 +1,32 @@
+{
+ "motion": {
+  "id": "motion",
+  "name": "Motion FX Vol.01",
+  "mood": "product-grade motion design: glass UI, neon bloom, heavy grotesk + one script accent",
+  "accent": "2F7BFF",
+  "prefix": "",
+  "count": 18,
+  "light": false,
+  "best_for": "Creator explainers, product, tech, business and design reels",
+  "effects": [
+   "aura-tile",
+   "beam-lock",
+   "burst-counter",
+   "card-dive",
+   "cursor-scroll",
+   "ink-pop",
+   "invoice-rise",
+   "lighthouse",
+   "odometer-capsule",
+   "orbit-arcs",
+   "pixel-bloom",
+   "pixel-count",
+   "scramble-decode",
+   "stretch-drop",
+   "swatch-orbit",
+   "trend-arrow",
+   "wave-stat",
+   "wire-flow"
+  ]
+ }
+}

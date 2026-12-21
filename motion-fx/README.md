@@ -1,0 +1,102 @@
+# Motion FX: Vol.01
+
+A bundle of premium motion-graphics effects for creator reels, each paired with designed motion sound
+effects. This is the sibling of VIBE FX, TYPO FX and EFFECTS FX. Where VIBE FX is editorial and
+film-luxury (serifs, ivory, ember, paper), Motion FX is **product-grade motion design**: glass UI, neon
+bloom, odometers, wires and auras, heavy grotesk with one script accent.
+
+It is built from a frame-by-frame study of eight reference reels at 30 fps (see [`REFERENCES.md`](REFERENCES.md)).
+Nothing from those reels is reused: every effect, font choice and sound here is new.
+
+| Output | What it is |
+| --- | --- |
+| `out/motion-fx-vol01.mp4` | The showcase reel: all 18 effects back to back, 1080×1920, 30 fps, 49.5 s, with every sound cue mixed to −14 LUFS |
+| `web/effects/*.js` | The 18 effects |
+| `web/assets/sfx/*.wav` | 37 original motion sounds (48 kHz stereo, peak −1 dBFS) + `sfx.json` |
+| `web/catalog.json`, `web/packs.json` | The effect catalog and pack definition, in the VIBE FX format |
+
+## The effects
+
+| # | Effect | Kind | Use it for | Params | Design length | From |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 | **Stretch Drop** `stretch-drop` | text | Punchy two-word titles and hooks ('HIT RECORD', 'GO LIVE', 'NEW DROP'): a heavy headline that lands on the beat. | `word`, `caption`, `accent` | 2.4 s | DdGzv |
+| 02 | **Scramble Decode** `scramble-decode` | text | Reveals and payoffs ('You built a... product'), tech / AI topics, anything that should feel computed or unlocked. | `word`, `lead`, `sticker`, `accent`, `theme` | 2.5 s | Dfjp |
+| 03 | **Burst Counter** `burst-counter` | data | Sign-ups, sales, views, people registered: a big growing number with energy ('408 registered'). | `label`, `to`, `accent` | 2.6 s | Dgsi |
+| 04 | **Swatch Orbit** `swatch-orbit` | ui | Colour talk, grading, brand palettes, 'the three colours I always use': any list of three that should feel designed. | `colors`, `accent` | 2.4 s | Dcf4I |
+| 05 | **Cursor Scroll** `cursor-scroll` | text | A one-sentence thesis or hook said slowly ('Creativity isn't about adding more.'): minimal, typographic, very clean. | `text`, `accent`, `theme` | 3.2 s | DblIne |
+| 06 | **Odometer Capsule** `odometer-capsule` | data | Small counts with weight ('3 times a year', 'step 2 of 5', 'day 4'): a number the viewer should feel tick over. | `from`, `to`, `caption`, `accent` | 2.6 s | Dgsi |
+| 07 | **Pixel Bloom** `pixel-bloom` | text | Naming a look, a vibe, a product or a feeling ('Golden Hour', 'Fresh Green'): a title that should glow like a sign. | `script`, `word`, `accent`, `accent2` | 2.4 s | Dcf4I |
+| 08 | **Pixel Count** `pixel-count` | data | Money, revenue, follower or price claims ('$1,000,000 business'): a playful, modern way to land a big figure. | `value`, `label`, `accent`, `theme` | 2.6 s | Dgubk |
+| 09 | **Wire Flow** `wire-flow` | ui | Systems and workflows: 'one video turns into a landing page, an email sequence and some automation'. Any one-to-many idea. | `labels`, `accent` | 2.8 s | Dgsi |
+| 10 | **Trend Arrow** `trend-arrow` | data | Going up or going down: profits, reach, prices, motivation ('Your profits aren't growing'). Set dir to 'up' for the win. | `dir`, `caption`, `word`, `accent` | 2.6 s | Dfjp |
+| 11 | **Ink Pop** `ink-pop` | decor | Introducing a character, a team, a 'who' ('employees', 'clients', 'my agents'): a friendly, hand-made accent for clean footage. | `label`, `punct`, `accent`, `eyes`, `theme` | 2.4 s | Dgubk |
+| 12 | **Aura Tile** `aura-tile` | ui | Feature or product benefits in sequence ('advantage, faster, unstoppable'), app or gear reviews, tier upgrades. | `states` | 2.8 s | DdGzv |
+| 13 | **Invoice Rise** `invoice-rise` | ui | Money in: invoices, payouts, revenue, a client paying ('Developer invoice $6,959'). Also works for any big number arriving on a phone. | `title`, `from`, `to`, `prefix`, `caption`, `word`, `accent` | 2.8 s | Dgrt8 |
+| 14 | **Beam Lock** `beam-lock` | decor | The answer or the reveal ('just AI agents', 'the secret is...'): pointing at one word with energy. | `small`, `word`, `accent`, `theme` | 2.4 s | Dgubk |
+| 15 | **Wave Stat** `wave-stat` | data | One hero stat with a claim ('48 performance', '92% retention'): premium dashboard energy on top of any shot. | `label`, `value`, `unit`, `caption`, `hi`, `accent` | 2.8 s | DdGzv |
+| 16 | **Card Dive** `card-dive` | transition | A chapter break or a 'here is the idea' moment: frames the shot as a product card, then throws the viewer back in. | `title`, `sub`, `accent`, `theme` | 3 s | DblIne |
+| 17 | **Orbit Arcs** `orbit-arcs` | decor | One word that is the plan or the point ('Next', 'Now', 'Focus'): adds momentum and depth around a single word. | `lead`, `word`, `accent`, `theme` | 2.4 s | Dgrt8 |
+| 18 | **Lighthouse** `lighthouse` | decor | Hidden truths and reveals ('Every day your business remains invisible'), spotlighting one idea on a dark set. | `small`, `big`, `accent` | 2.8 s | DdGzv |
+
+Every effect takes `accent` (hex, no `#`). The light-footage ones also take `theme: "light" | "dark"`.
+All of them work on any footage (`needs: []`), anchored to the head track when there is one.
+
+## The sound library
+
+| Group | Sounds |
+| --- | --- |
+| **Pitched UI** | `mfx-ping-1` · `mfx-ping-2` · `mfx-ping-3` · `mfx-ping-4` · `mfx-ping-5` · `mfx-ping-6` · `mfx-glass` · `mfx-dot` · `mfx-pop` |
+| **Air and motion** | `mfx-swish` · `mfx-whoosh` · `mfx-whip` · `mfx-swipe` · `mfx-scatter` · `mfx-riser` · `mfx-sine-rise` |
+| **Weight** | `mfx-impact` · `mfx-sub-drop` · `mfx-sub-kick` · `mfx-thock` · `mfx-tape-stop` · `mfx-blob` · `mfx-ring` · `mfx-burst` |
+| **Data and digital** | `mfx-key` · `mfx-key-2` · `mfx-tick` · `mfx-roll` · `mfx-lock` · `mfx-blip` · `mfx-blip-hi` · `mfx-pixel` |
+| **Light and energy** | `mfx-bloom` · `mfx-shimmer` · `mfx-zap` · `mfx-crackle` · `mfx-beam` |
+
+The pings climb a pentatonic scale (C6 E6 G6 A6 C7 E7), so elements landing in sequence play an
+ascending phrase. The sounds are synthesised from scratch (`tools/sfx.py`, seeded, so a rebuild gives
+identical files). Each effect places its own cues as `[sound, seconds after start, dB, pan]`, the same
+format VIBE FX uses.
+
+## How it plugs into the VIBE FX engine
+
+Motion FX effects are `FX.def(...)` modules written to the shared VIBE FX runtime contract: a pure
+function of time, no state between frames, layers `BG / IB / IF / OV / TOP`, the same sound cue format.
+`web/engine/runtime.js` is the VIBE FX runtime with two additions:
+
+- the HUD brand is read from `CFG.brand`, and `FX_META` also reports each effect's design `dur`
+- a **motion kit** is appended: directional motion blur (`mblur`), colour helpers (`rgba`, `mixHex`,
+  `lighten`, `darken`), `glow()` for neon bloom, `seg` and `bell` timing helpers, `MK.svg`, and `MK.light()`
+  for a dark HUD on bright footage. The Motion FX fonts also load before the first frame.
+
+`web/themes/motion.css` is the design system: tokens, glass surfaces and the HUD. The fonts in
+`web/assets/fonts` are all SIL OFL: Inter / Inter Display, Kaushan Script, Antonio, Big Shoulders
+Display, Space Grotesk and JetBrains Mono.
+
+To ship it as a plugin the way VIBE FX ships, the editor needs to load `motion.css` and this runtime
+for Motion FX effects (VIBE FX's page template hard-codes its own theme per pack), and the effects need
+a pass on real creator footage. That has not been done yet; see "Status" below.
+
+## Build and preview
+
+```bash
+cd motion-fx
+python3 tools/sfx.py                                   # regenerate the sound library (needs numpy + scipy)
+node tools/catalog.js                                  # rebuild web/catalog.json + web/packs.json
+node tools/render.js showcase.json out/motion-fx-vol01.mp4         # the full showcase reel (~6 min on 4 cores)
+node tools/render.js showcase.json out/check.jpg --only ink-pop --sheet 12   # contact sheet of one effect
+```
+
+`render.js` needs Node with Playwright (Chromium), ffmpeg and Python 3 with numpy and Pillow.
+The preview has no creator footage, so `tools/backdrop.py` paints three procedural studio backdrops
+(`night`, `day`, `deep`) with slow light drift, and a fixed demo head position stands in for the
+head track. Each item in `showcase.json` picks its backdrop and can override params.
+
+## Status
+
+- All 18 effects render cleanly on the demo backdrops. Each was checked frame by frame (contact sheets
+  at 6–12 frames per effect).
+- The sound library was checked by spectrogram and level only. **Nobody has listened to it yet.**
+  Pitch, balance and taste need an ear before release.
+- **Not yet tested on real creator footage or inside the editor.** Placement follows the head track;
+  expect to tune positions and sizes on real talking-head shots.
+- Vol.2 candidates (person cut-out effects, word roller, highlighter sweep and more) are listed at the end
+  of `REFERENCES.md`.
