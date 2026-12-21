@@ -28,7 +28,7 @@ FX.def("ink-pop", {
   },
   frame(k, L, s) {
     if (this.params.theme === "light") MK.light();
-    const cx = 330, cy = (k.head[1] + k.head[3]) / 2 - 60, boil = Math.floor(k.F / 3);   // hand-drawn lines "boil" every 3 frames
+    const cx = 330, cy = this.params.y ?? ((k.head[1] + k.head[3]) / 2 - 60), boil = Math.floor(k.F / 3);   // hand-drawn lines "boil" every 3 frames
     const wob = (R, n, amp, seed, sx = 1, sy = 1) => { const r = rng(seed * 7919 + 17); const ph = [...Array(4)].map(() => r() * 6.28);
       let d = ""; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2;
         const rr = R * (1 + amp * (0.5 * Math.sin(3 * a + ph[0]) + 0.3 * Math.sin(5 * a + ph[1]) + 0.2 * Math.sin(2 * a + ph[2])));

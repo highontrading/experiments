@@ -5,7 +5,7 @@
   "mood": "product-grade motion design: glass UI, neon bloom, heavy grotesk + one script accent",
   "accent": "2F7BFF",
   "prefix": "",
-  "count": 18,
+  "count": 23,
   "light": false,
   "best_for": "Creator explainers, product, tech, business and design reels",
   "effects": [
@@ -19,14 +19,19 @@
    "lighthouse",
    "odometer-capsule",
    "orbit-arcs",
+   "panel-captions",
+   "phone-behind",
    "pixel-bloom",
    "pixel-count",
    "scramble-decode",
    "stretch-drop",
    "swatch-orbit",
+   "title-behind",
    "trend-arrow",
+   "versus-bars",
    "wave-stat",
-   "wire-flow"
+   "wire-flow",
+   "word-roller"
   ]
  }
 }

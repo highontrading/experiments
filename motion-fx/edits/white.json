@@ -1,0 +1,13 @@
+{
+ "footage": "white", "T": 10.0, "hud": false, "grain": 0.05, "push": 0.03, "crf": 20,
+ "items": [
+  {"effect": "title-behind", "t0": 0.25, "t1": 3.05,
+   "params": {"lead": "You built a", "word": "product", "decode": true, "sticker": "Congrats!", "brackets": true, "dot": true, "size": 300, "theme": "light", "behind": true},
+   "sfx": [["mfx-swipe", 0.0, -20, 0], ["mfx-key", 0.04, -22, -0.1], ["mfx-key-2", 0.14, -22, 0], ["mfx-roll", 0.4, -15, 0],
+           ["mfx-lock", 0.97, -12, 0], ["mfx-swipe", 0.93, -17, -0.3], ["mfx-pop", 0.99, -14, -0.3], ["mfx-glass", 0.92, -20, 0.2], ["mfx-whoosh", 2.45, -22, 0]]},
+  {"effect": "versus-bars", "t0": 3.15, "t1": 5.25, "params": {"big": "But", "them": "Competitor's", "you": "Yours"}},
+  {"effect": "word-roller", "t0": 5.35, "t1": 7.45, "params": {"lead": "does anyone understand its", "words": ["value", "difference", "advantage", "uniqueness"]}},
+  {"effect": "title-behind", "t0": 7.55, "t1": 9.95,
+   "params": {"lead": "let's show the world why it", "hi": "why it", "word": "matters", "dot": true, "size": 300, "theme": "light", "behind": true}}
+ ]
+}

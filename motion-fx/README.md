@@ -43,6 +43,37 @@ Nothing from those reels is reused: every effect, font choice and sound here is 
 Every effect takes `accent` (hex, no `#`). The light-footage ones also take `theme: "light" | "dark"`.
 All of them work on any footage (`needs: []`), anchored to the head track when there is one.
 
+## In-scene edits (the reference reel's look)
+
+The pieces above are designs on solid colour. The reference reels get their premium feel from **real footage**:
+a creator in a graded seamless studio, with the motion design built *into* the shot (type and UI behind the
+person, highlighters and brackets around them, cuts on the beat). `edits/` builds exactly that.
+
+| Output | What it is |
+| --- | --- |
+| `out/edits/white.mp4` | White cyclorama, floor-sit: "You built a **product**" decoding behind the head, "But / Competitor's vs Yours", word roller, "why it **matters**." |
+| `out/edits/navy.mp4` | Navy studio, stool: a giant glowing phone behind him ("You are **Growing**"), "more operational **costs**", "you're **scaling**" |
+| `out/edits/crimson.mp4` | Crimson set, white cube: black panel behind him with pixel words on the beat, "let AI **handle**" |
+| `out/edits/grey.mp4` | Light-grey studio, armchair: "$1,000,000 business", ink blob "employees,", beam onto "just AI agents." |
+| `out/edits/montage_2x2.mp4` | All four at once in a 2x2 grid, like the reference |
+
+Pipeline:
+
+```bash
+python3 tools/gen_clips.py                  # raw 10 s 9:16 studio clips with omni-1.2-flash (AIVideoz API) -> footage/<look>.mp4
+python3 tools/matte.py footage/white.mp4    # person cut-out + head track -> footage/white/{src,mask,cut,track.json}
+node tools/render.js edits/white.json out/edits/white.mp4      # the edit (beats placed on the clip's own timeline)
+python3 tools/score.py footage/music/bed.mp3 white navy crimson grey   # music bed under the SFX + the 2x2 montage
+```
+
+- The clips are AI-generated people, not real persons (`tools/gen_clips.py` has the prompts). Never name camera
+  gear in a prompt: the model puts a literal camera and tripod in the shot.
+- The AIVideoz key is not stored in the repo. In this cloud environment the network proxy adds it to requests to
+  aivideoz.tech; elsewhere set `AIVIDEOZ_API_KEY`.
+- `footage/music/bed.mp3` is a 20 s, 120 BPM instrumental generated with ElevenLabs music for this bundle.
+- Effects take `behind: true` to sit under the person cut-out; the in-scene effects are `title-behind`
+  (with `decode`, `sticker`, `brackets`, `hi`), `phone-behind`, `panel-captions`, `versus-bars` and `word-roller`.
+
 ## The sound library
 
 | Group | Sounds |

@@ -35,19 +35,25 @@ if (args.includes("--each")) {   // one clean clip per item, rendered by this sa
   fs.rmSync(path.join(dir, "_list.txt"));
   console.log("->", path.join(dir, "_all.mp4")); process.exit(0);
 }
-items = items.map(it => { const lead = it.lead ?? show.lead ?? 0.15, tail = it.tail ?? show.tail ?? 0.1;
+// footage mode ("footage": "<name>"): an edit over one matted clip in footage/<name>/ (tools/matte.py);
+// items carry absolute t0 / t1 on that clip's timeline and may sit behind the person (params.behind).
+const FOOT = show.footage ? path.join(ROOT, "footage", show.footage) : null;
+if (FOOT) items = items.map(it => ({ ...it, a: it.t0, b: it.t1 }));
+else items = items.map(it => { const lead = it.lead ?? show.lead ?? 0.15, tail = it.tail ?? show.tail ?? 0.1;
   const dur = it.dur ?? 0; const o = { ...it, t0: t + lead, t1: t + dur - tail, a: t, b: t + dur }; t += dur; return o; });
-const T = t;
+const T = FOOT ? show.T : t;
 
 const job = fs.mkdtempSync(path.join(os.tmpdir(), "motionfx-"));
 fs.writeFileSync(path.join(job, "show.json"), JSON.stringify({ items }));
-execFileSync("python3", ["-I", path.join(__dirname, "backdrop.py"), path.join(job, "show.json"), path.join(job, "src"), String(SRC_FPS)], { stdio: "inherit" });
-const srcN = fs.readdirSync(path.join(job, "src")).length;
+if (!FOOT) execFileSync("python3", ["-I", path.join(__dirname, "backdrop.py"), path.join(job, "show.json"), path.join(job, "src"), String(SRC_FPS)], { stdio: "inherit" });
+const srcN = fs.readdirSync(FOOT ? path.join(FOOT, "src") : path.join(job, "src")).length;
+const FTRACK = FOOT ? JSON.parse(fs.readFileSync(path.join(FOOT, "track.json"), "utf8")).frames : null;
 
 const CATS = { text: "Kinetic type", ui: "UI motion", data: "Data motion", camera: "Camera", decor: "Graphic", transition: "Transition" };
 const CLEAN = show.hud === false;
-const cfg = { mode: CLEAN ? "edit" : "reel", fps: FPS, T, src: "/job/src", mask: "/job/src", cut: "/job/src", plate: "/job/src/00001.jpg",
-  srcFps: SRC_FPS, srcN, track: { frames: [...Array(srcN)].map(() => ({ head: show.head || [540, 820, 125, 1090], body: show.body || [300, 820, 780, 1920] })) }, categories: CATS, brand: show.brand || "MOTION FX",
+const cfg = { mode: CLEAN ? "edit" : "reel", fps: FPS, T,
+  src: FOOT ? "/foot/src" : "/job/src", mask: FOOT ? "/foot/mask" : "/job/src", cut: FOOT ? "/foot/cut" : "/job/src", plate: FOOT ? "/foot/src/00001.jpg" : "/job/src/00001.jpg",
+  srcFps: FOOT ? 30 : SRC_FPS, srcN, track: { frames: FTRACK || [...Array(srcN)].map(() => ({ head: show.head || [540, 820, 125, 1090], body: show.body || [300, 820, 780, 1920] })) }, categories: CATS, brand: show.brand || "MOTION FX",
   reel: { id: "show", vol: show.vol || "01", items: items.map(it => ({ id: it.effect, name: it.name || it.effect, cat: it.cat || "ui", t0: it.t0, t1: it.t1, params: it.params })) } };
 const ids = [...new Set(items.map(it => it.effect))];
 const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/themes/motion.css"></head><body>
@@ -67,7 +73,7 @@ const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css
   ".webp": "image/webp", ".ttf": "font/ttf", ".otf": "font/otf", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split("?")[0]);
-  const p = u.startsWith("/job/") ? path.join(job, u.slice(5)) : path.join(WEB, u);
+  const p = u.startsWith("/job/") ? path.join(job, u.slice(5)) : (FOOT && u.startsWith("/foot/")) ? path.join(FOOT, u.slice(6)) : path.join(WEB, u);
   fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { "Content-Type": MIME[path.extname(p)] || "application/octet-stream" }); r.end(d); });
 });
 
@@ -91,7 +97,7 @@ const srv = http.createServer((q, r) => {
   let next = 0, done = 0; const t0 = Date.now();
   await Promise.all(pages.map(async pg => {
     while (next < frames.length) { const k = next++, f = frames[k];
-      const tt = f / FPS, it = items.find(q => tt >= q.a && tt < q.b) || items[items.length - 1];
+      const tt = f / FPS, it = FOOT ? { a: 0, b: T } : (items.find(q => tt >= q.a && tt < q.b) || items[items.length - 1]);
       const pp = Math.min(1, Math.max(0, (tt - it.a) / (it.b - it.a))), push = show.push || 0;
       const sc = 1 + push * (pp < .5 ? 2 * pp * pp : 1 - Math.pow(-2 * pp + 2, 2) / 2);
       await pg.evaluate(`window.renderAt(${tt}).then(() => window.MFX_POST(${f}, ${sc}))`);
@@ -108,7 +114,7 @@ const srv = http.createServer((q, r) => {
       "-frames:v", "1", OUT], { stdio: "inherit" });
   } else {
     const cues = [];
-    items.forEach(it => { const m = meta[it.effect] || {}; (m.sfx || []).forEach(([name, at, db, pan]) => cues.push({ file: path.join(WEB, "assets/sfx", name + ".wav"), at: it.t0 + at, db, pan: pan || 0 })); });
+    items.forEach(it => { const m = meta[it.effect] || {}; (it.sfx || m.sfx || []).forEach(([name, at, db, pan]) => cues.push({ file: path.join(WEB, "assets/sfx", name + ".wav"), at: it.t0 + at, db, pan: pan || 0 })); });
     fs.writeFileSync(path.join(job, "cues.json"), JSON.stringify({ T, cues }));
     execFileSync("python3", ["-I", path.join(__dirname, "mix.py"), path.join(job, "cues.json"), path.join(job, "mix.wav")], { stdio: "inherit" });
     execFileSync("ffmpeg", ["-v", "error", "-y", "-framerate", String(FPS), "-i", path.join(fdir, "%05d.jpg"), "-i", path.join(job, "mix.wav"),

@@ -1,0 +1,8 @@
+{
+ "footage": "grey", "T": 10.0, "hud": false, "grain": 0.05, "push": 0.03, "crf": 20,
+ "items": [
+  {"effect": "pixel-count", "t0": 0.2, "t1": 3.2, "params": {"value": "$1,000,000", "label": "business", "font": "pixel", "y": 300, "theme": "light"}},
+  {"effect": "ink-pop", "t0": 3.4, "t1": 6.2, "params": {"label": "employees", "punct": ",", "y": 300, "theme": "light"}},
+  {"effect": "beam-lock", "t0": 6.4, "t1": 9.9, "params": {"small": "just", "word": "AI agents.", "y": 320, "theme": "light"}}
+ ]
+}

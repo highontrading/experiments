@@ -1,0 +1,12 @@
+{
+ "footage": "navy", "T": 10.0, "hud": false, "grain": 0.05, "push": 0.03, "crf": 20,
+ "items": [
+  {"effect": "phone-behind", "t0": 0.2, "t1": 4.0, "params": {"small": "You are", "big": "Growing", "accent": "2F6BFF", "behind": true}},
+  {"effect": "title-behind", "t0": 4.2, "t1": 6.9,
+   "params": {"lead": "more operational", "word": "costs", "font": "sans", "size": 250, "lift": 70, "dot": false, "theme": "dark", "behind": true, "accent": "7FB0FF"}},
+  {"effect": "title-behind", "t0": 7.1, "t1": 9.9,
+   "params": {"lead": "this quarter you're", "word": "scaling", "decode": true, "brackets": true, "dot": true, "size": 280, "theme": "dark", "behind": true, "accent": "8FB8FF"},
+   "sfx": [["mfx-swipe", 0.0, -20, 0], ["mfx-key", 0.04, -22, -0.1], ["mfx-key-2", 0.14, -22, 0], ["mfx-roll", 0.4, -15, 0],
+           ["mfx-lock", 0.97, -12, 0], ["mfx-glass", 0.92, -20, 0.2], ["mfx-ping-5", 1.0, -19, 0.2], ["mfx-whoosh", 2.45, -22, 0]]}
+ ]
+}

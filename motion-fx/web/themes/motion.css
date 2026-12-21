@@ -81,3 +81,5 @@ canvas { position: absolute; left: 0; top: 0; }
 #HUD.light #hudCount { color: rgba(11, 12, 15, .55); }
 #HUD.light #hudBar i { background: rgba(11, 12, 15, .14); }
 #HUD.light #hudBar i b { background: #0B0C0F; }
+@font-face { font-family: "Pixel"; src: url(/assets/fonts/Handjet.ttf); font-weight: 100 900; }
+:root { --pixel: "Pixel", "Grotesk", monospace; }

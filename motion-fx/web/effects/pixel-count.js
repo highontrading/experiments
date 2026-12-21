@@ -5,7 +5,7 @@ FX.def("pixel-count", {
   desc: "A big figure types itself out digit by digit with the currency sign in the accent, every new digit shedding a little cloud of outlined pixel squares that bubble up and drift away; a small label sets underneath, then every character scatters into the air with a spin.",
   use: "Money, revenue, follower or price claims ('$1,000,000 business'): a playful, modern way to land a big figure.",
   needs: [],
-  params: { value: "$1,000,000", label: "business", accent: "F0164B", theme: "light" },
+  params: { value: "$1,000,000", label: "business", accent: "F0164B", theme: "light", font: "grotesk" },
   pre: 0.02, post: 0.12, dur: 3.6,
   sfx: [["mfx-blip", 0.04, -16, -0.3], ["mfx-blip-hi", 0.12, -18, -0.25], ["mfx-blip", 0.2, -18, -0.15], ["mfx-blip-hi", 0.28, -18, -0.1],
         ["mfx-blip", 0.36, -18, 0], ["mfx-blip-hi", 0.44, -18, 0.05], ["mfx-blip", 0.52, -18, 0.1], ["mfx-blip-hi", 0.6, -18, 0.15],
@@ -15,7 +15,8 @@ FX.def("pixel-count", {
     const A = "#" + this.params.accent, ink = this.params.theme === "light" ? "#0E0F12" : "#F4F5F7";
     const root = el("div", "abs", L.IF); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";
     const row = el("div", "abs", root);
-    row.style.cssText = `white-space:pre;font-family:var(--grot);font-weight:600;font-size:150px;letter-spacing:-.05em;line-height:1;color:${ink}`;
+    const px = this.params.font === "pixel";
+    row.style.cssText = `white-space:pre;font-family:${px ? "var(--pixel)" : "var(--grot)"};font-weight:${px ? 600 : 600};font-size:${px ? 190 : 150}px;letter-spacing:${px ? "-.03em" : "-.05em"};line-height:1;color:${ink}`;
     const chars = splitChars(row, String(this.params.value));
     chars.forEach(c => { if (/[$€£¥₹]/.test(c.textContent)) { c.style.color = A; c.style.fontWeight = 700; } });
     const lab = el("div", "abs", root);
@@ -30,7 +31,7 @@ FX.def("pixel-count", {
   },
   frame(k, L, s) {
     if (this.params.theme === "light") MK.light();
-    const cy = k.head[1] - 60, rate = 0.08;
+    const cy = this.params.y ?? (k.head[1] - 60), rate = 0.08;
     if (!s.w) { s.w = s.chars.map(c => c.offsetWidth); s.rw = s.row.offsetWidth; s.lw = s.lab.offsetWidth; }
     const x0 = 540 - s.rw / 2;
     s.row.style.left = `${x0}px`; s.row.style.top = `${cy - 75}px`;

@@ -1,3 +1,10 @@
 node_modules/
 __pycache__/
 out/check*
+# matted frames (tools/matte.py regenerates them from the clips) and the rejected generation
+footage/*/src/
+footage/*/mask/
+footage/*/cut/
+footage/rejected/
+# SFX-only renders kept locally so tools/score.py can re-mix
+out/edits/.*_sfx.mp4

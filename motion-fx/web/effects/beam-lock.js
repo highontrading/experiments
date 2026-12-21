@@ -29,7 +29,7 @@ FX.def("beam-lock", {
     if (this.params.theme === "light") MK.light();
     const t = k.lt, F = k.F;
     if (!s.bw) { s.bw = s.box.offsetWidth; s.bh = s.box.offsetHeight; }
-    const tx = 600, ty = k.head[1] - 40;                         // target: centre of the word block
+    const tx = 600, ty = this.params.y ?? (k.head[1] - 40);                         // target: centre of the word block
     const sx = 70, sy = ty - 420;                               // source: upper-left
     // beam: shoots out (0..0.24), holds crackling, flickers out (0.7..1.0)
     const reach = oExpo(seg(t, 0, 0.24)), fade = seg(t, 0.62, 0.95);
