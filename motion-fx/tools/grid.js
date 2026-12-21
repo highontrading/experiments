@@ -36,6 +36,8 @@ function page(i) {
   const cfg = { mode: "edit", fps: FPS, T, src: `/look/${i}/src`, mask: `/look/${i}/cut`, cut: `/look/${i}/cut`, plate: `/look/${i}/src/00001.jpg`, srcFps: FPS, srcN: N, map: mp, steady: true,
     track: { frames: mp.map(v => tr[v]) }, categories: {}, brand: "", reel: { id: "g", vol: "", items } };
   const ids = [...new Set(items.map(q => q.id))];
+  if (ids.includes("focus-lock") && !fs.existsSync(path.join(d, "plate.jpg"))) execFileSync("python3", [path.join(__dirname, "plate.py"), d], { stdio: "inherit" });      // the empty set, for blurring only the wall
+  if (fs.existsSync(path.join(d, "plate.jpg"))) { cfg.plate = `/look/${i}/plate.jpg`; cfg.cleanPlate = true; }
   return `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/themes/motion.css"></head><body>
 <div id="frame"><div id="world"><div id="bgL"></div><div id="vid"></div><canvas id="cb"></canvas><div id="IB"></div><div id="cut"></div><canvas id="cf"></canvas><div id="IF"></div></div><div id="OV" class="L"></div>
 <div id="HUD" class="L" style="display:none"><div id="hudBar"></div><div id="hudTop"><div id="hudBrand"></div><div id="hudCount"></div></div><div id="hudName"></div><div id="hudCat"></div></div>
