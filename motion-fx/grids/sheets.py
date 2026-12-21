@@ -43,7 +43,7 @@ V["02"] = {"bpm": 120, "music": MU("bed"), "frame": FR("#0A0B10", 10, 10, 18, "c
     (look("navy", "16181F", flip=1), K, "E4FF3A", "Q2", [
         B("flip-clock", value="09:00", label="doors open", accent="E4FF3A"), B("dot-matrix", word="READY"), B("keycaps", keys=["⌘", "S"], word="Shipped.", accent="E4FF3A"),
         B("weight-wave", word="MOMENTUM"), B("pay-card", amount=12400, label="day one", name="NORTHFIELD", c2="2440E6")],
-        B("type-tunnel", colors=["E4FF3A", "2440E6", "FFFFFF", "0D0E11"], end="2440E6", l1="Doors", l2="are open", enter="iris", exit="barn")),
+        B("type-tunnel", colors=["FFFFFF", "2440E6", "E4FF3A", "0D0E11"], end="2440E6", l1="Doors", l2="are open", enter="iris", exit="barn")),
 ]}
 
 # 03 creator studio: violet, rose, ink
