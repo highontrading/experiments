@@ -37,6 +37,7 @@ const COVER = { iris: (u) => `circle(${(u * 1160).toFixed(1)}px at 540px 960px)`
   card: (u) => `inset(${((1 - u) * 42).toFixed(3)}% ${((1 - u) * 42).toFixed(3)}% round ${((1 - u) * 180).toFixed(1)}px)`,
   diag: (u) => { const x = u * 2100 - 300; return `polygon(0 0, ${(x + 300).toFixed(1)}px 0, ${(x - 300).toFixed(1)}px 1920px, 0 1920px)`; } };
 const cover = (root, k, p, din = 0.55, dout = 0.5) => { const a = ioQuint(seg(k.lt, 0, din)), b = ioQuint(seg(k.t, k.t1 - dout, k.t1)); const vis_ = a > .0005 && b < .9995;
+  root.style.scale = (1 + .0075 * Math.max(0, k.lt)).toFixed(5);      // one slow push, so a held frame never stands still
   root.style.visibility = vis_ ? "visible" : "hidden"; root.style.clipPath = b > 0 ? COVER[p.exit || "up"](1 - b) : a < 1 ? COVER[p.enter || "iris"](a) : "none"; return { a, b }; };
 // duotone filter: maps a picture's brightness between two colours, alpha kept
 const duotone = (dark, light) => { const d = hex2rgb(dark).map(v => v / 255), l = hex2rgb(light).map(v => v / 255), id = "duo" + (MK_N++);

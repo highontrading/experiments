@@ -54,6 +54,12 @@ FX.def("orb-burst", {
       ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${al.toFixed(3)})`;
       ctx.fillRect(X - sz / 2, Y - sz / 2, sz, sz);
     }
+    // the burst settles into one huge, slowly turning field of points around the statement, so the hold never stops
+    const halo = oCubic(seg(t, 1.75, 2.5));
+    if (halo > 0) { const r2 = rot * .32 + .4, RH = lerp(560, 860, oQuint(seg(t, 1.6, 2.7))) + (t - 1.6) * 14;
+      for (const q of s.P) { const x = q.x * Math.cos(r2) - q.z * Math.sin(r2), z = q.x * Math.sin(r2) + q.z * Math.cos(r2), y2 = q.y * Math.cos(tilt) - z * Math.sin(tilt), z2 = q.y * Math.sin(tilt) + z * Math.cos(tilt);
+        const f = 2400 / (2400 + z2 * RH), X = cx + x * RH * f, Y = cy + y2 * RH * f, d = Math.abs(Y - cy - 6), al = halo * (.12 + .5 * (1 - z2) / 2) * clamp((d - 210) / 210), sz = (3 + 5 * (1 - z2) / 2) * f;
+        if (al < .01) continue; ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${al.toFixed(3)})`; ctx.beginPath(); ctx.arc(X, Y, sz / 2, 0, 6.283); ctx.fill(); } }
     // core glow
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.4);
     g.addColorStop(0, rgba(A, 0.35 * asm * (1 - flood))); g.addColorStop(1, rgba(A, 0));
@@ -65,6 +71,7 @@ FX.def("orb-burst", {
     s.ring.setAttribute("stroke-opacity", (sw > 0 && sw < 1 ? 1 - sw : 0).toFixed(3));
     // the statement sets on the flood
     s.txtEl.style.top = "760px";
+    s.txtEl.style.transformOrigin = "540px 160px"; s.txtEl.style.transform = `scale(${(1 + .02 * Math.max(0, t - 1.6)).toFixed(4)})`;
     const la = oCubic(seg(t, 1.6, 1.95)), a1 = oQuint(seg(t, 1.7, 2.15)), a2 = oQuint(seg(t, 1.9, 2.4));
     s.lb.style.opacity = la.toFixed(3); s.lb.style.letterSpacing = `${(0.16 + (1 - la) * 0.2).toFixed(3)}em`;
     s.l1.style.opacity = a1.toFixed(3); s.l1.style.transform = `translateY(${((1 - a1) * 40).toFixed(1)}px)`; s.l1.style.filter = `blur(${((1 - a1) * 10).toFixed(1)}px)`;
