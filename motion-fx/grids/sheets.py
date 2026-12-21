@@ -111,7 +111,7 @@ V["05"] = {"bpm": 115.2, "music": MU("bed", 0, .96, -3), "frame": FR("#05070C", 
 V["06"] = {"bpm": 110, "music": MU("bed_30", 8.727, 1.0, 3), "frame": FR("#F4EEE3", 0, 0, 0, "slide", "wipe", (0, 1, 2, 3)), "tiles": [
     (look("sand", "F3C63B"), L, "E2452B", "P1", [
         B("design-select", word="Bolder", accent="E2452B"), B("palette-fan", chips=[["E2452B", "Tomato"], ["F3C63B", "Butter"], ["F4EEE3", "Oat"], ["9DB79A", "Sage"], ["2F4A36", "Pine"], ["1C1C22", "Ink"], ["F2A9B8", "Rose"]]),
-        B("sun-disc", text="FORM FOLLOWS FEELING · ", color="E2452B", c2="F4EEE3"), B("callouts", items=[{"at": "head", "kick": "ROLE", "text": "Art director"}, {"at": "shoulderL", "kick": "RULE", "text": "Less"}, {"at": "knee", "kick": "TOOL", "text": "Good taste"}]), B("serif-statement", label="THE ONLY RULE", word="Restraint.", size=210)],
+        B("sun-disc", text="FORM FOLLOWS FEELING · ", color="E2452B", c2="F4EEE3"), B("callouts", items=[{"at": "head", "kick": "ROLE", "text": "Art director"}, {"at": "shoulderL", "kick": "RULE", "text": "Less"}, {"at": "knee", "kick": "TOOL", "text": "Taste"}]), B("serif-statement", label="THE ONLY RULE", word="Restraint.", size=210)],
         B("brand-panels", name="Olive", letter="O", colors=["2F4A36", "F4EEE3", "E2452B", "9DB79A", "1C1C22"], tag="Slow made well", enter="up", exit="barn")),
     (look("sage"), L, "E2452B", "Q1", [
         B("type-orbit", text="LESS BUT BETTER · ", accent="E2452B"), B("weight-wave", word="CONTRAST", accent="E2452B"), B("before-after", a="Template", b="Taste"),

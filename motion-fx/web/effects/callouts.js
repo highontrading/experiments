@@ -18,10 +18,10 @@ FX.def("callouts", {
     const items = p.items.map(it => {
       const line = document.createElementNS(NS, "polyline"); line.setAttribute("fill", "none"); line.setAttribute("stroke", ink);
       line.setAttribute("stroke-width", "5"); line.setAttribute("stroke-opacity", ".8"); svg.appendChild(line);
-      const ring = document.createElementNS(NS, "circle"); ring.setAttribute("fill", "none"); ring.setAttribute("stroke", ink); ring.setAttribute("stroke-width", "5"); svg.appendChild(ring);
+      const ring = document.createElementNS(NS, "circle"); ring.setAttribute("fill", p.theme === "light" ? "#FFFFFF" : "#0D0E11"); ring.setAttribute("stroke", ink); ring.setAttribute("stroke-width", "5"); svg.appendChild(ring);
       const dot = document.createElementNS(NS, "circle"); dot.setAttribute("fill", ink); svg.appendChild(dot);
       const card = el("div", "abs", root);
-      card.innerHTML = `<div class="k" style="white-space:pre;font-family:var(--mono);font-weight:500;font-size:42px;letter-spacing:.08em;color:${ink};opacity:.6">${it.kick}</div><div class="x" style="white-space:pre;margin-top:4px;font-family:var(--sans);font-weight:650;font-size:76px;letter-spacing:-.02em;color:${ink}">${it.text}</div>`;
+      card.innerHTML = `<div class="k" style="white-space:pre;font-family:var(--mono);font-weight:500;font-size:38px;letter-spacing:.08em;color:${ink};opacity:.6">${it.kick}</div><div class="x" style="white-space:pre;margin-top:4px;font-family:var(--sans);font-weight:650;font-size:66px;letter-spacing:-.02em;color:${ink}">${it.text}</div>`;
       return { it, line, ring, dot, card };
     });
     return { root, items };
@@ -50,7 +50,7 @@ FX.def("callouts", {
       // label card sets at the end of the line
       const ca = oQuint(seg(t, t0 + 0.32, t0 + 0.75)) * (1 - ex);
       const w = q.card.offsetWidth;
-      q.card.style.left = `${(side > 0 ? ex2 - w : ex2).toFixed(1)}px`; q.card.style.top = `${(upper ? ey1 - 172 : ey1 + 10).toFixed(1)}px`;
+      q.card.style.left = `${(side > 0 ? ex2 - w : ex2).toFixed(1)}px`; q.card.style.top = `${(upper ? ey1 - 154 : ey1 + 10).toFixed(1)}px`;
       q.card.style.textAlign = side > 0 ? "right" : "left";
       q.card.style.opacity = ca.toFixed(3); q.card.style.filter = `blur(${((1 - ca) * 8).toFixed(2)}px)`;
       q.card.style.transform = `translateY(${((1 - ca) * 14).toFixed(1)}px)`;
