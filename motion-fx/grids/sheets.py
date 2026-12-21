@@ -91,7 +91,7 @@ V["04"] = {"bpm": 104, "music": MU("bed_classy", 0, 1.04, 3), "frame": FR("#F3EE
 V["05"] = {"bpm": 115.2, "music": MU("bed", 0, .96, -3), "frame": FR("#05070C", 8, 8, 22, "wipe", "center"), "tiles": [
     (look("noir", flip=1), K, "7FE7FF", "Q1", [
         B("code-window", lines=["agent.watch(inbox)", "agent.reply(leads)", "agent.book(calls)"], out="3 calls booked", accent="7FE7FF"), B("dot-matrix", word="AGENT", accent="7FE7FF"), B("echo-clones", word="Five of you.", accent="3E7BFF", deep="050B1E"),
-        B("iso-bars", tag="+240%", accent="7FE7FF"), B("spotlight", word="Awake.", accent="CFEFFF")],
+        B("iso-bars", tag="+240%", accent="7FE7FF", skip=[1]), B("spotlight", word="Awake.", accent="CFEFFF")],
         B("node-graph", bg="070B14", accent="7FE7FF", title="Runs itself", enter="down", exit="down")),
     (look("white", "DCE7F6"), L, "3E5BFF", "P1", [
         B("prompt-box", prompt="Handle my inbox today", steps=["Read 214 emails", "Replied to leads", "Booked 3 calls"], accent="3E5BFF"), B("day-switch", off="Manual", on="Auto", colOn="3E5BFF"),

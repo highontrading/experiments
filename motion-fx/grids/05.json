@@ -75,7 +75,10 @@
      "params": {
       "theme": "dark",
       "accent": "7FE7FF",
-      "tag": "+240%"
+      "tag": "+240%",
+      "skip": [
+       1
+      ]
      }
     },
     {
