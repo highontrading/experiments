@@ -39,7 +39,16 @@ def main():
         a0 = cv2.imread(os.path.join(d, "mask", "00001.png"), 0)
         lum = f0 @ np.array([.114, .587, .299], np.float32); ref = float(np.median(lum[:H // 2][a0[:H // 2] < 8]))
     mixv, gain = s.get("mix", 0.92), s.get("gain", 1.0)
-    rd = lambda i: (cv2.imread(os.path.join(d, "src", f"{i + 1:05d}.jpg")), np.maximum(cv2.imread(os.path.join(d, "mask", f"{i + 1:05d}.png"), 0), seat))
+    key = sj.get("key")          # dark wood between the legs, picked out by brightness: {"box":[x0,y0,x1,y1],"dark":L,"wall":[[y,L],...]}
+
+    def rd(i):
+        f, a = cv2.imread(os.path.join(d, "src", f"{i + 1:05d}.jpg")), np.maximum(cv2.imread(os.path.join(d, "mask", f"{i + 1:05d}.png"), 0), seat)
+        if key:
+            x0, y0, x1, y1 = key["box"]; L = f[y0:y1, x0:x1].astype(np.float32) @ np.array([.114, .587, .299], np.float32) / 255
+            hi = np.interp(np.arange(y0, y1), *zip(*key["wall"])).astype(np.float32)[:, None]
+            k = np.clip((hi - L) / (hi - key["dark"]), 0, 1); a[y0:y1, x0:x1] = np.maximum(a[y0:y1, x0:x1], np.where(k < .06, 0, k * 255).astype(np.uint8))
+        return f, a
+
     moved = z != 1.0 or M[1, 2]
 
     def place(v, how):
