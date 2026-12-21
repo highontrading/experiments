@@ -1,0 +1,302 @@
+{
+ "hud": false,
+ "grain": 0.04,
+ "push": 0.02,
+ "crf": 20,
+ "T": 25.0,
+ "footage": "navy_x",
+ "items": [
+  {
+   "effect": "cam-punch",
+   "t0": 0,
+   "t1": 25.0,
+   "params": {
+    "beats": [
+     [
+      4.2,
+      1.09,
+      1.0
+     ],
+     [
+      10.9,
+      1.09,
+      1.0
+     ],
+     [
+      17.3,
+      1.09,
+      1.0
+     ],
+     [
+      22.8,
+      1.09,
+      1.0
+     ]
+    ],
+    "drift": 0.0
+   }
+  },
+  {
+   "effect": "phone-behind",
+   "t0": 0.2,
+   "t1": 4.0,
+   "params": {
+    "small": "You are",
+    "big": "Growing",
+    "accent": "2F6BFF",
+    "behind": true
+   },
+   "sfx": [
+    [
+     "mfxu-glow",
+     0.0,
+     -18,
+     0
+    ],
+    [
+     "mfxu-haptic",
+     0.34,
+     -13,
+     0
+    ],
+    [
+     "mfxu-glass",
+     0.36,
+     -16,
+     0
+    ],
+    [
+     "mfxu-key",
+     0.55,
+     -22,
+     0
+    ],
+    [
+     "mfxu-key-2",
+     0.66,
+     -22,
+     0
+    ],
+    [
+     "mfxu-chime-3",
+     0.8,
+     -19,
+     0
+    ],
+    [
+     "mfxu-pop",
+     0.95,
+     -18,
+     -0.4
+    ],
+    [
+     "mfxu-toggle",
+     1.12,
+     -18,
+     0.4
+    ],
+    [
+     "mfxu-tick",
+     3.4,
+     -24,
+     0
+    ]
+   ]
+  },
+  {
+   "effect": "search-bar",
+   "t0": 4.1,
+   "t1": 7.0,
+   "params": {
+    "theme": "dark",
+    "query": "how to scale without hiring",
+    "results": [
+     "Automate client onboarding",
+     "AI follow-ups that close",
+     "Systems over staff"
+    ],
+    "pick": 3,
+    "rowH": 86,
+    "behind": true
+   }
+  },
+  {
+   "effect": "card-orbit",
+   "t0": 7.1,
+   "t1": 10.7,
+   "params": {
+    "theme": "dark",
+    "kicker": "YOUR STACK",
+    "title": "automated."
+   }
+  },
+  {
+   "effect": "line-chart-behind",
+   "t0": 10.8,
+   "t1": 13.8,
+   "params": {
+    "theme": "dark",
+    "behind": true
+   }
+  },
+  {
+   "effect": "orb-burst",
+   "t0": 13.9,
+   "t1": 17.1,
+   "params": {
+    "bg": "07101F",
+    "accent": "8FB4FF",
+    "ink": "071022",
+    "label": "THE SHIFT",
+    "line1": "Systems",
+    "line2": "over staff"
+   }
+  },
+  {
+   "effect": "title-behind",
+   "t0": 17.2,
+   "t1": 20.0,
+   "params": {
+    "lead": "more operational",
+    "word": "costs",
+    "font": "sans",
+    "size": 250,
+    "lift": 70,
+    "dot": false,
+    "theme": "dark",
+    "behind": true,
+    "accent": "7FB0FF"
+   },
+   "sfx": [
+    [
+     "mfxu-click",
+     0.0,
+     -20,
+     0
+    ],
+    [
+     "mfxu-key",
+     0.04,
+     -23,
+     0
+    ],
+    [
+     "mfxu-key-2",
+     0.14,
+     -23,
+     0
+    ],
+    [
+     "mfxu-haptic",
+     0.42,
+     -15,
+     0
+    ],
+    [
+     "mfxu-tap",
+     0.5,
+     -19,
+     0
+    ],
+    [
+     "mfxu-chime-2",
+     0.62,
+     -20,
+     0
+    ],
+    [
+     "mfxu-pop",
+     0.8,
+     -19,
+     0.2
+    ],
+    [
+     "mfxu-tick",
+     2.3,
+     -24,
+     0
+    ]
+   ]
+  },
+  {
+   "effect": "ring-metric",
+   "t0": 20.1,
+   "t1": 22.6,
+   "params": {
+    "value": "92",
+    "unit": "%",
+    "pct": 0.92,
+    "label": "client retention",
+    "theme": "dark",
+    "y": 215,
+    "r": 160
+   }
+  },
+  {
+   "effect": "title-behind",
+   "t0": 22.7,
+   "t1": 24.9,
+   "params": {
+    "lead": "this quarter you're",
+    "word": "scaling",
+    "decode": true,
+    "brackets": true,
+    "dot": true,
+    "size": 280,
+    "theme": "dark",
+    "behind": true,
+    "accent": "8FB8FF"
+   },
+   "sfx": [
+    [
+     "mfxu-click",
+     0.0,
+     -20,
+     0
+    ],
+    [
+     "mfxu-key",
+     0.04,
+     -23,
+     -0.1
+    ],
+    [
+     "mfxu-key-2",
+     0.14,
+     -23,
+     0
+    ],
+    [
+     "mfxu-count",
+     0.4,
+     -19,
+     0
+    ],
+    [
+     "mfxu-settle",
+     0.97,
+     -14,
+     0
+    ],
+    [
+     "mfxu-pop",
+     0.99,
+     -17,
+     -0.3
+    ],
+    [
+     "mfxu-chime-3",
+     1.0,
+     -20,
+     0.2
+    ],
+    [
+     "mfxu-tick",
+     2.5,
+     -24,
+     0
+    ]
+   ]
+  }
+ ]
+}

@@ -160,6 +160,122 @@
   "pack": "motion",
   "status": "ready"
  },
+ "bento-dashboard": {
+  "name": "Bento Dashboard",
+  "cat": "transition",
+  "desc": "A full-frame interlude: six frosted widgets pop into a bento grid one after another, each running its own live motion (a revenue counter drawing a sparkline, a progress ring, bars growing, toggles switching on, a live activity feed, a pulsing status), then the grid closes through a circular iris back onto the shot.",
+  "use": "Showing a whole system at once ('everything running while you sleep'): the dense, impressive product beat.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfxu-glass",
+    0.05,
+    -18,
+    0
+   ],
+   [
+    "mfxu-tap",
+    0.18,
+    -19,
+    -0.3
+   ],
+   [
+    "mfxu-tap",
+    0.3,
+    -19,
+    0.3
+   ],
+   [
+    "mfxu-tap",
+    0.42,
+    -19,
+    -0.3
+   ],
+   [
+    "mfxu-tap",
+    0.54,
+    -19,
+    0.3
+   ],
+   [
+    "mfxu-tap",
+    0.66,
+    -19,
+    -0.2
+   ],
+   [
+    "mfxu-count",
+    0.5,
+    -21,
+    0
+   ],
+   [
+    "mfxu-toggle",
+    1.1,
+    -18,
+    0.3
+   ],
+   [
+    "mfxu-toggle",
+    1.35,
+    -18,
+    0.3
+   ],
+   [
+    "mfxu-toggle",
+    1.6,
+    -18,
+    0.3
+   ],
+   [
+    "mfxu-notify",
+    1.25,
+    -20,
+    -0.3
+   ],
+   [
+    "mfxu-settle",
+    1.5,
+    -17,
+    0
+   ],
+   [
+    "mfxu-chime-4",
+    1.55,
+    -21,
+    0
+   ],
+   [
+    "mfxu-tap",
+    3.3,
+    -20,
+    0
+   ]
+  ],
+  "params": {
+   "bg": "07090F",
+   "accent": "7FA8FF",
+   "title": "Running while you sleep",
+   "revenue": 48210,
+   "ring": 0.76,
+   "ringLabel": "Automated",
+   "toggles": [
+    "Follow-ups",
+    "Invoices",
+    "Reports"
+   ],
+   "feed": [
+    "New lead Â· Maya L.",
+    "Invoice #318 paid",
+    "Call booked Â· Fri"
+   ]
+  },
+  "pre": 0.02,
+  "post": 0.06,
+  "dur": 3.6,
+  "pack": "motion",
+  "status": "ready"
+ },
  "burst-counter": {
   "name": "Burst Counter",
   "cat": "data",
@@ -321,6 +437,29 @@
   "pack": "motion",
   "status": "ready"
  },
+ "cam-punch": {
+  "name": "Camera Punch",
+  "cat": "camera",
+  "desc": "Beat-synced punch-ins: on each beat the frame pushes in towards the speaker with a soft ease and a tiny settle, holds while the line lands, and eases back out, with a slow drift in between so the shot never sits dead.",
+  "use": "Under any edit, on the strong words: gives a locked-off shot the rhythm of a cut, without a cut.",
+  "needs": [],
+  "sfx": [],
+  "params": {
+   "beats": [
+    [
+     0.5,
+     1.12,
+     1.2
+    ]
+   ],
+   "drift": 0.02
+  },
+  "pre": 0,
+  "post": 0,
+  "dur": 10,
+  "pack": "motion",
+  "status": "ready"
+ },
  "card-dive": {
   "name": "Card Dive",
   "cat": "transition",
@@ -401,6 +540,102 @@
   "pre": 0.02,
   "post": 0.06,
   "dur": 4,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "card-orbit": {
+  "name": "Card Orbit",
+  "cat": "ui",
+  "desc": "Frosted app cards orbit the speaker on a tilted 3D ellipse, passing behind their body on the far side and sweeping in front on the near side, scaling and pulling focus with depth, while a serif title sets above their head; the orbit widens and the cards spin away to leave.",
+  "use": "A whole stack or toolkit ('your stack, automated'): tools, apps, channels, services around one person.",
+  "needs": [
+   "cut"
+  ],
+  "sfx": [
+   [
+    "mfxu-glow",
+    0,
+    -21,
+    0
+   ],
+   [
+    "mfxu-tap",
+    0.15,
+    -20,
+    -0.4
+   ],
+   [
+    "mfxu-tap",
+    0.27,
+    -20,
+    0.4
+   ],
+   [
+    "mfxu-tap",
+    0.39,
+    -20,
+    -0.2
+   ],
+   [
+    "mfxu-tap",
+    0.51,
+    -20,
+    0.2
+   ],
+   [
+    "mfxu-tap",
+    0.63,
+    -20,
+    -0.4
+   ],
+   [
+    "mfxu-tap",
+    0.75,
+    -20,
+    0.4
+   ],
+   [
+    "mfxu-chime-2",
+    0.6,
+    -21,
+    0
+   ],
+   [
+    "mfxu-key",
+    0.9,
+    -23,
+    0
+   ],
+   [
+    "mfxu-chime-4",
+    1.1,
+    -21,
+    0
+   ],
+   [
+    "mfxu-tick",
+    3.3,
+    -22,
+    0
+   ]
+  ],
+  "params": {
+   "kicker": "YOUR STACK",
+   "title": "automated.",
+   "cards": [
+    "CRM",
+    "Invoices",
+    "Email",
+    "Calendar",
+    "Analytics",
+    "Support"
+   ],
+   "theme": "dark",
+   "accent": "8FB4FF"
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 3.6,
   "pack": "motion",
   "status": "ready"
  },
@@ -746,6 +981,97 @@
   "pack": "motion",
   "status": "ready"
  },
+ "kinetic-stack": {
+  "name": "Kinetic Stack",
+  "cat": "text",
+  "desc": "A tight multi-line typographic composition sets above the speaker: each line rises out of its own mask in turn, mixing heavy grotesk, serif italic, mono and pixel type, highlighter sweeps run behind the key words, the block breathes, then the lines leave upward one after another.",
+  "use": "A full sentence with rhythm ('Stop / trading time / for money.'): poster typography that plays out as it's said.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfxu-haptic",
+    0,
+    -16,
+    0
+   ],
+   [
+    "mfxu-click",
+    0.02,
+    -19,
+    0
+   ],
+   [
+    "mfxu-tap",
+    0.18,
+    -19,
+    0
+   ],
+   [
+    "mfxu-tick",
+    0.34,
+    -20,
+    0
+   ],
+   [
+    "mfxu-settle",
+    0.5,
+    -16,
+    0
+   ],
+   [
+    "mfxu-select",
+    0.62,
+    -19,
+    0
+   ],
+   [
+    "mfxu-tick",
+    2.45,
+    -22,
+    0
+   ],
+   [
+    "mfxu-tick",
+    2.55,
+    -22,
+    0
+   ]
+  ],
+  "params": {
+   "lines": [
+    {
+     "t": "Stop",
+     "f": "grot",
+     "s": 170
+    },
+    {
+     "t": "trading time",
+     "f": "serif",
+     "s": 130
+    },
+    {
+     "t": "FOR",
+     "f": "mono",
+     "s": 40
+    },
+    {
+     "t": "money.",
+     "f": "pixel",
+     "s": 200,
+     "hi": true
+    }
+   ],
+   "accent": "E4FF3A",
+   "theme": "light",
+   "behind": false,
+   "gap": 0.16
+  },
+  "pre": 0.02,
+  "post": 0.1,
+  "dur": 2.8,
+  "pack": "motion",
+  "status": "ready"
+ },
  "lighthouse": {
   "name": "Lighthouse",
   "cat": "decor",
@@ -1061,6 +1387,88 @@
   "pre": 0.04,
   "post": 0.12,
   "dur": 3.6,
+  "pack": "motion",
+  "status": "ready"
+ },
+ "orb-burst": {
+  "name": "Orb Burst",
+  "cat": "transition",
+  "desc": "A full-frame interlude: a thousand particles fly in and assemble into a slowly turning 3D sphere with true perspective depth, it breathes and glows, then releases a shockwave that floods the frame with the accent colour as a statement sets, and the scene closes through a circular iris back onto the shot.",
+  "use": "A chapter break or the big idea ('More customers mean more tasks'): the most cinematic beat of an edit.",
+  "needs": [],
+  "sfx": [
+   [
+    "mfxu-glow",
+    0,
+    -18,
+    0
+   ],
+   [
+    "mfxu-count",
+    0.15,
+    -24,
+    0
+   ],
+   [
+    "mfxu-chime-1",
+    0.35,
+    -22,
+    -0.2
+   ],
+   [
+    "mfxu-chime-3",
+    0.65,
+    -22,
+    0.2
+   ],
+   [
+    "mfxu-haptic",
+    1.4,
+    -12,
+    0
+   ],
+   [
+    "mfxu-confirm",
+    1.45,
+    -15,
+    0
+   ],
+   [
+    "mfxu-key",
+    1.75,
+    -22,
+    0
+   ],
+   [
+    "mfxu-key-2",
+    1.87,
+    -22,
+    0
+   ],
+   [
+    "mfxu-chime-5",
+    2.1,
+    -20,
+    0
+   ],
+   [
+    "mfxu-tap",
+    2.9,
+    -20,
+    0
+   ]
+  ],
+  "params": {
+   "bg": "0B1209",
+   "accent": "B8F23A",
+   "label": "THE SHIFT",
+   "line1": "More customers",
+   "line2": "mean more tasks",
+   "ink": "0B0D08"
+  },
+  "pre": 0.02,
+  "post": 0.06,
+  "dur": 3.2,
   "pack": "motion",
   "status": "ready"
  },

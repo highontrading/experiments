@@ -80,6 +80,28 @@ swishes, risers or booms. `mfxu-tap`, `-click`, `-toggle`, `-key`/`-key-2`, `-ti
 a Cmaj9 set, so any sequence is musical), `-confirm`, `-notify`, `-haptic`, `-settle`, `-pop`, `-select` (plucked),
 `-count`, `-glow` (a soft chord bloom), `-glass`. Set B uses nothing else.
 
+
+### 25 s montages (C and D)
+
+Two 25-second 2x2 videos, eight beats per tile, on the same four clips (extended with `tools/extend.py`: frames
+play forward, back and forward again, so no new generation was needed), with full-tile graphic interludes and
+beat-synced camera punch-ins. Premium UI sounds only, over a 30 s Rhodes bed (`footage/music/bed_30.mp3`).
+
+| Output | What it is |
+| --- | --- |
+| `out/montage_25s_C.mp4` | The energetic line: decoding pixel type, the phone behind him, word panels, kinetic stacks, bento dashboard and orb-burst interludes, card orbit |
+| `out/montage_25s_D.mp4` | The classy line: serif statements, callouts, search, fine-line charts, rings, chat, planner, card orbit, orb and bento interludes |
+
+New advanced effects: `orb-burst` (3D particle sphere, shockwave, colour flood, iris), `bento-dashboard` (six live
+widgets, iris), `card-orbit` (cards orbiting through real depth, behind and in front of the person),
+`kinetic-stack` (multi-line masked typography in four faces), `cam-punch` (beat-synced punch-ins).
+
+```bash
+python3 tools/extend.py footage/white 25.5                       # also navy, crimson, grey
+node tools/render.js edits/c_white.json out/tiles/c_white.mp4    # each of the eight tiles
+python3 tools/montage.py out/montage_25s_C.mp4 footage/music/bed_30.mp3 out/tiles/c_{white,navy,crimson,grey}.mp4
+```
+
 Pipeline:
 
 ```bash

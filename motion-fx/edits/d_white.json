@@ -1,0 +1,145 @@
+{
+ "hud": false,
+ "grain": 0.04,
+ "push": 0.02,
+ "crf": 20,
+ "T": 25.0,
+ "footage": "white_x",
+ "items": [
+  {
+   "effect": "callouts",
+   "t0": 0.2,
+   "t1": 3.2,
+   "params": {
+    "theme": "light",
+    "items": [
+     {
+      "at": "head",
+      "kick": "FOUNDER",
+      "text": "24, solo"
+     },
+     {
+      "at": "shoulderL",
+      "kick": "DAY 214",
+      "text": "building in public"
+     },
+     {
+      "at": "knee",
+      "kick": "TEAM",
+      "text": "Zero employees"
+     }
+    ]
+   }
+  },
+  {
+   "effect": "serif-statement",
+   "t0": 3.3,
+   "t1": 6.3,
+   "params": {
+    "label": "THE ONLY RULE",
+    "word": "Consistency.",
+    "theme": "light",
+    "size": 210,
+    "lift": 80,
+    "behind": true
+   }
+  },
+  {
+   "effect": "card-orbit",
+   "t0": 6.4,
+   "t1": 10.0,
+   "params": {
+    "theme": "light",
+    "kicker": "ONE PERSON",
+    "title": "whole company.",
+    "accent": "2F6BFF",
+    "cards": [
+     "Sales",
+     "Support",
+     "Billing",
+     "Content",
+     "Ops",
+     "Hiring"
+    ]
+   }
+  },
+  {
+   "effect": "kinetic-stack",
+   "t0": 10.1,
+   "t1": 13.0,
+   "params": {
+    "theme": "light",
+    "accent": "E4FF3A",
+    "lines": [
+     {
+      "t": "Build",
+      "f": "grot",
+      "s": 160
+     },
+     {
+      "t": "quietly.",
+      "f": "serif",
+      "s": 140
+     },
+     {
+      "t": "LET IT",
+      "f": "mono",
+      "s": 40
+     },
+     {
+      "t": "compound.",
+      "f": "pixel",
+      "s": 170,
+      "hi": true
+     }
+    ]
+   }
+  },
+  {
+   "effect": "bento-dashboard",
+   "t0": 13.1,
+   "t1": 16.7,
+   "params": {
+    "bg": "0B0C10",
+    "accent": "E4FF3A",
+    "title": "Your business, live"
+   }
+  },
+  {
+   "effect": "notify-stack",
+   "t0": 16.8,
+   "t1": 19.9,
+   "params": {
+    "theme": "light"
+   }
+  },
+  {
+   "effect": "ring-metric",
+   "t0": 20.0,
+   "t1": 22.6,
+   "params": {
+    "value": "214",
+    "unit": "",
+    "pct": 0.59,
+    "label": "days building",
+    "theme": "light",
+    "accent": "0D0E11",
+    "y": 250,
+    "r": 170
+   }
+  },
+  {
+   "effect": "serif-statement",
+   "t0": 22.7,
+   "t1": 24.9,
+   "params": {
+    "label": "THE OUTCOME",
+    "word": "Inevitable.",
+    "theme": "light",
+    "size": 220,
+    "lift": 80,
+    "behind": true
+   }
+  }
+ ]
+}

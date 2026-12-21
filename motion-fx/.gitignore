@@ -8,3 +8,5 @@ footage/*/cut/
 footage/rejected/
 # SFX-only renders kept locally so tools/score.py can re-mix
 out/edits/.*_sfx.mp4
+footage/*_x/
+out/tiles/
