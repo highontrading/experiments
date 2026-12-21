@@ -1,0 +1,10 @@
+// Palette Fan: paint chips fan out behind the speaker like a swatch deck.
+FX.def("palette-fan", {
+  name: "Palette Fan", cat: "decor", desc: "A deck of tall paint chips fans open behind the speaker's shoulders, each chip swinging out with a light overshoot and its name on the tip, breathing slowly, then folds shut.",
+  use: "Brand, design, taste, choices.", needs: ["cut"],
+  params: { chips: [["FF5B2E", "Ember"], ["FFB23F", "Honey"], ["F6E7CE", "Oat"], ["9DB79A", "Sage"], ["2F6B5B", "Pine"], ["1F3A8A", "Ink"], ["E8A4C8", "Rose"]], theme: "dark", len: 760, w: 214, spread: 112 }, pre: 0.02, post: 0.06, dur: 3.8,
+  sfx: [["mfxu-pop", 0, -18, 0], ["mfxu-key", 0.12, -20, -0.5], ["mfxu-key-2", 0.2, -20, -0.3], ["mfxu-key", 0.28, -20, -0.1], ["mfxu-key-2", 0.36, -20, 0.1], ["mfxu-key", 0.44, -20, 0.3], ["mfxu-key-2", 0.52, -20, 0.5], ["mfxu-settle", 0.85, -18, 0], ["mfxu-tap", 3.3, -22, 0]],
+  setup(L) { const p = this.params, root = full(L.IB); return p.chips.map(([c, n]) => { const col = HX(c), ink = onCol(col); const e = box(root, `width:${p.w}px;height:${p.len}px;border-radius:30px;background:linear-gradient(180deg, ${lighten(col, .08)}, ${col});box-shadow:0 20px 50px rgba(0,0,0,.26);transform-origin:50% ${p.len + 40}px`);
+      box(e, `left:26px;top:28px;white-space:pre;font-size:50px;color:${ink};${FNT.med}`, n); box(e, `left:26px;top:96px;white-space:pre;font-size:30px;opacity:.7;color:${ink};${FNT.mono};letter-spacing:0`, "#" + c); return e; }); },
+  frame(k, L, S0) { const p = this.params, t = k.lt, n = S0.length, b = ioCubic(seg(k.t, k.t1 - .55, k.t1)); L.cut(true); const px = k.head[0], py = k.head[3] + 330;
+    S0.forEach((e, i) => { const a = pop(t - .06 - Math.abs(i - (n - 1) / 2) * .05, .62, 10.5) * (1 - b), ang = ((i / (n - 1)) - .5) * p.spread * a + Math.sin(t * 1.1 + i * .5) * .9; e.style.left = `${px - p.w / 2}px`; e.style.top = `${py - p.len - 40}px`; e.style.transform = `translateY(${((1 - clamp(a)) * 420).toFixed(1)}px) rotate(${ang.toFixed(3)}deg)`; e.style.opacity = clamp(a * 5).toFixed(3); }); } });

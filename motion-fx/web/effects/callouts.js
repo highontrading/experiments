@@ -17,11 +17,11 @@ FX.def("callouts", {
     const svg = MK.svg(root);
     const items = p.items.map(it => {
       const line = document.createElementNS(NS, "polyline"); line.setAttribute("fill", "none"); line.setAttribute("stroke", ink);
-      line.setAttribute("stroke-width", "3"); line.setAttribute("stroke-opacity", ".8"); svg.appendChild(line);
-      const ring = document.createElementNS(NS, "circle"); ring.setAttribute("fill", "none"); ring.setAttribute("stroke", ink); ring.setAttribute("stroke-width", "3"); svg.appendChild(ring);
+      line.setAttribute("stroke-width", "5"); line.setAttribute("stroke-opacity", ".8"); svg.appendChild(line);
+      const ring = document.createElementNS(NS, "circle"); ring.setAttribute("fill", "none"); ring.setAttribute("stroke", ink); ring.setAttribute("stroke-width", "5"); svg.appendChild(ring);
       const dot = document.createElementNS(NS, "circle"); dot.setAttribute("fill", ink); svg.appendChild(dot);
       const card = el("div", "abs", root);
-      card.innerHTML = `<div class="k" style="white-space:pre;font-family:var(--mono);font-weight:500;font-size:26px;letter-spacing:.26em;color:${ink};opacity:.6">${it.kick}</div><div class="x" style="white-space:pre;margin-top:8px;font-family:var(--sans);font-weight:600;font-size:54px;letter-spacing:-.02em;color:${ink}">${it.text}</div>`;
+      card.innerHTML = `<div class="k" style="white-space:pre;font-family:var(--mono);font-weight:500;font-size:42px;letter-spacing:.08em;color:${ink};opacity:.6">${it.kick}</div><div class="x" style="white-space:pre;margin-top:4px;font-family:var(--sans);font-weight:650;font-size:76px;letter-spacing:-.02em;color:${ink}">${it.text}</div>`;
       return { it, line, ring, dot, card };
     });
     return { root, items };
@@ -36,8 +36,8 @@ FX.def("callouts", {
       const ex = iCubic(seg(k.t, k.t1 - 0.4 + i * 0.05, k.t1 - 0.08 + i * 0.03));
       const d = spring(t - t0, 0.5, 18), ln = oExpo(seg(t, t0 + 0.08, t0 + 0.42)) * (1 - ex);
       // route to a clear lane outside the body: above the head for upper anchors, below the body for lower ones
-      const upper = ay < (by0 + by1) / 2, laneY = upper ? Math.max(150, top - 150) : Math.min(1830, by1 + 150);
-      const ex1 = ax + side * Math.min(90, Math.abs(laneY - ay) * 0.35), ey1 = laneY, ex2 = side > 0 ? 990 : 90;
+      const upper = ay < (by0 + by1) / 2, laneY = upper ? Math.max(200, top - 110) : Math.min(1690, by1 + 130);
+      const ex1 = ax + side * Math.min(90, Math.abs(laneY - ay) * 0.35), ey1 = laneY, ex2 = side > 0 ? 1010 : 70;
       const segs = [[ax, ay], [ex1, ey1], [ex2, ey1]], L1 = Math.hypot(ex1 - ax, ey1 - ay), L2 = Math.abs(ex2 - ex1), tot = L1 + L2;
       let rem = tot * ln; const pts = [segs[0]];
       if (rem > 0) { const u = Math.min(1, rem / L1); pts.push([lerp(ax, ex1, u), lerp(ay, ey1, u)]); rem -= L1; }
@@ -45,12 +45,12 @@ FX.def("callouts", {
       q.line.setAttribute("points", pts.map(p_ => p_.map(v => v.toFixed(1)).join(",")).join(" "));
       q.line.style.opacity = (ln > 0.01 ? 1 : 0);
       const r = Math.max(0, d) * (1 - ex);
-      q.ring.setAttribute("cx", ax); q.ring.setAttribute("cy", ay); q.ring.setAttribute("r", (16 * r).toFixed(2));
-      q.dot.setAttribute("cx", ax); q.dot.setAttribute("cy", ay); q.dot.setAttribute("r", (6 * r).toFixed(2));
+      q.ring.setAttribute("cx", ax); q.ring.setAttribute("cy", ay); q.ring.setAttribute("r", (22 * r).toFixed(2));
+      q.dot.setAttribute("cx", ax); q.dot.setAttribute("cy", ay); q.dot.setAttribute("r", (9 * r).toFixed(2));
       // label card sets at the end of the line
       const ca = oQuint(seg(t, t0 + 0.32, t0 + 0.75)) * (1 - ex);
       const w = q.card.offsetWidth;
-      q.card.style.left = `${(side > 0 ? ex2 - w : ex2).toFixed(1)}px`; q.card.style.top = `${(ey1 - 116).toFixed(1)}px`;
+      q.card.style.left = `${(side > 0 ? ex2 - w : ex2).toFixed(1)}px`; q.card.style.top = `${(upper ? ey1 - 172 : ey1 + 10).toFixed(1)}px`;
       q.card.style.textAlign = side > 0 ? "right" : "left";
       q.card.style.opacity = ca.toFixed(3); q.card.style.filter = `blur(${((1 - ca) * 8).toFixed(2)}px)`;
       q.card.style.transform = `translateY(${((1 - ca) * 14).toFixed(1)}px)`;

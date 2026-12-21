@@ -24,7 +24,7 @@ FX.def("kinetic-stack", {
   frame(k, L, s) {
     const p = this.params, t = k.lt; MK.behind(L, this); if (p.theme === "light") MK.light();
     const top = k.head[1], total = s.lines.reduce((a, q) => a + q.l.s * 1.08, 0);
-    let y = Math.max(60, top - 50 - total);
+    const fit = Math.min(1, (top - 50 - 92) / total); s.root.style.transformOrigin = '50% 0'; let y = 0; s.root.style.transform = `translateY(${(top - 50 - total * fit).toFixed(1)}px) scale(${fit.toFixed(4)})`;
     s.lines.forEach((q, i) => {
       const h = q.l.s * 1.08, a = oQuint(seg(t, i * p.gap, i * p.gap + 0.45)), b = iCubic(seg(k.t, k.t1 - 0.45 + i * 0.06, k.t1 - 0.15 + i * 0.06));
       q.m.style.top = `${(y + Math.sin(t * 1.6 + i) * 3).toFixed(1)}px`;

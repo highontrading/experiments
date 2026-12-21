@@ -18,9 +18,9 @@ FX.def("orb-burst", {
     const cv = el("canvas", "abs", root); cv.width = 1080; cv.height = 1920; cv.style.cssText = "left:0;top:0;width:1080px;height:1920px";
     const sv = MK.svg(root); const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle"); ring.setAttribute("fill", "none"); sv.appendChild(ring);
     const txtEl = el("div", "abs", root); txtEl.style.cssText = `left:0;width:1080px;text-align:center;color:#${p.ink}`;
-    txtEl.innerHTML = `<div class="lb" style="font-family:var(--mono);font-weight:500;font-size:26px;letter-spacing:.3em">${p.label}</div>
-      <div class="l1" style="margin-top:18px;white-space:pre;font-family:var(--sans);font-weight:700;font-size:96px;letter-spacing:-.045em;line-height:1">${p.line1}</div>
-      <div class="l2" style="white-space:pre;font-family:var(--serif);font-style:italic;font-size:110px;line-height:1.05">${p.line2}</div>`;
+    txtEl.innerHTML = `<div class="lb" style="font-family:var(--mono);font-weight:500;font-size:40px;letter-spacing:.16em">${p.label}</div>
+      <div class="l1" style="margin-top:18px;white-space:pre;font-family:var(--sans);font-weight:700;font-size:128px;letter-spacing:-.045em;line-height:1">${p.line1}</div>
+      <div class="l2" style="white-space:pre;font-family:var(--serif);font-style:italic;font-size:150px;line-height:1.05">${p.line2}</div>`;
     // fibonacci sphere + scattered start positions (deterministic)
     const r = rng(17), N = 1100, P = [];
     for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = i * 2.399963;
@@ -64,9 +64,9 @@ FX.def("orb-burst", {
     s.ring.setAttribute("stroke", flood > 0.5 ? "#" + p.ink : "#fff"); s.ring.setAttribute("stroke-width", (10 * (1 - sw)).toFixed(2));
     s.ring.setAttribute("stroke-opacity", (sw > 0 && sw < 1 ? 1 - sw : 0).toFixed(3));
     // the statement sets on the flood
-    s.txtEl.style.top = "1260px";
+    s.txtEl.style.top = "760px";
     const la = oCubic(seg(t, 1.6, 1.95)), a1 = oQuint(seg(t, 1.7, 2.15)), a2 = oQuint(seg(t, 1.9, 2.4));
-    s.lb.style.opacity = la.toFixed(3); s.lb.style.letterSpacing = `${(0.3 + (1 - la) * 0.2).toFixed(3)}em`;
+    s.lb.style.opacity = la.toFixed(3); s.lb.style.letterSpacing = `${(0.16 + (1 - la) * 0.2).toFixed(3)}em`;
     s.l1.style.opacity = a1.toFixed(3); s.l1.style.transform = `translateY(${((1 - a1) * 40).toFixed(1)}px)`; s.l1.style.filter = `blur(${((1 - a1) * 10).toFixed(1)}px)`;
     s.l2.style.opacity = a2.toFixed(3); s.l2.style.transform = `translateY(${((1 - a2) * 40).toFixed(1)}px)`; s.l2.style.filter = `blur(${((1 - a2) * 10).toFixed(1)}px)`;
   },

@@ -10,3 +10,9 @@ footage/rejected/
 out/edits/.*_sfx.mp4
 footage/*_x/
 out/tiles/
+footage/smooth/
+footage/m/
+footage/looks/
+out/grids/*.mp4
+out/grids/*.json
+out/grids/.*

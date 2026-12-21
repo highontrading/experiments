@@ -1,0 +1,432 @@
+{
+ "T": 25,
+ "music": {
+  "bed": "bed_classy",
+  "start": 0,
+  "tempo": 0.94,
+  "semis": -2,
+  "tone": "warm"
+ },
+ "frame": {
+  "bg": "#E9E2D0",
+  "gap": 18,
+  "margin": 22,
+  "radius": 48,
+  "intro": "fade",
+  "outro": "drop",
+  "order": [
+   0,
+   1,
+   3,
+   2
+  ]
+ },
+ "tiles": [
+  {
+   "look": {
+    "clip": "sage",
+    "wall": "#C9D3B0",
+    "mix": 0.94
+   },
+   "s": 0,
+   "cut": 12.4,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "sun-disc",
+     "t0": 0.3,
+     "t1": 3.88,
+     "params": {
+      "theme": "light",
+      "accent": "3F5B34",
+      "text": "START SMALL \u00b7 STAY LONG \u00b7 ",
+      "color": "E0A53A",
+      "c2": "3F5B34"
+     }
+    },
+    {
+     "effect": "checklist",
+     "t0": 3.83,
+     "t1": 7.71,
+     "params": {
+      "theme": "light",
+      "accent": "3F5B34",
+      "title": "Morning",
+      "items": [
+       "Water first",
+       "Walk outside",
+       "No phone"
+      ]
+     }
+    },
+    {
+     "effect": "focus-lock",
+     "t0": 7.66,
+     "t1": 12.489,
+     "params": {
+      "theme": "light",
+      "accent": "3F5B34",
+      "word": "Calm."
+     },
+     "covered": true
+    },
+    {
+     "effect": "giant-digits",
+     "t0": 14.999,
+     "t1": 20.476,
+     "params": {
+      "theme": "light",
+      "accent": "3F5B34",
+      "value": "21",
+      "unit": "days in"
+     }
+    },
+    {
+     "effect": "karaoke",
+     "t0": 20.426,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "F2C45A",
+      "lines": [
+       "One percent",
+       "better",
+       "today."
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "year-grid",
+     "t0": 11.489,
+     "t1": 15.319,
+     "params": {
+      "l1": "365 days",
+      "l2": "of small steps",
+      "bg": "F1EBDA",
+      "accent": "3F5B34",
+      "enter": "up",
+      "exit": "left"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "amber"
+   },
+   "s": 0,
+   "cut": 12.2,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "streak-grid",
+     "t0": 0.3,
+     "t1": 4.518,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE3A6",
+      "days": 30,
+      "title": "day streak"
+     }
+    },
+    {
+     "effect": "pop-frame",
+     "t0": 4.468,
+     "t1": 9.936,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE3A6",
+      "word": "Again",
+      "sub": "same time tomorrow",
+      "color": "3F5B34"
+     },
+     "covered": true
+    },
+    {
+     "effect": "dial-rings",
+     "t0": 12.446,
+     "t1": 16.646,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE3A6",
+      "to": 30,
+      "unit": "min",
+      "label": "every morning",
+      "pct": 0.5
+     }
+    },
+    {
+     "effect": "before-after",
+     "t0": 16.596,
+     "t1": 21.114,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE3A6",
+      "a": "Day 1",
+      "b": "Day 100"
+     }
+    },
+    {
+     "effect": "iso-bars",
+     "t0": 21.064,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE3A6",
+      "tag": "Day 100",
+      "values": [
+       0.16,
+       0.22,
+       0.34,
+       0.48,
+       0.7,
+       1
+      ],
+      "base": 1140,
+      "h": 760
+     },
+     "covered": true
+    },
+    {
+     "effect": "type-wall",
+     "t0": 8.936,
+     "t1": 12.766,
+     "params": {
+      "a": "WALK",
+      "b": "READ",
+      "hot": "REST",
+      "line": "then do it again",
+      "bg": "22301C",
+      "accent": "E0A53A",
+      "enter": "barn",
+      "exit": "left"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "lilac",
+    "wall": "#33472B",
+    "mix": 0.94,
+    "zoom": 1.08
+   },
+   "s": 0,
+   "cut": 12.7,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "flip-clock",
+     "t0": 0.3,
+     "t1": 5.156,
+     "params": {
+      "theme": "dark",
+      "accent": "E0A53A",
+      "value": "06:30",
+      "label": "same time, every day"
+     }
+    },
+    {
+     "effect": "weight-wave",
+     "t0": 5.106,
+     "t1": 10.574,
+     "params": {
+      "theme": "dark",
+      "accent": "E0A53A",
+      "word": "PATIENCE"
+     },
+     "covered": true
+    },
+    {
+     "effect": "notify-stack",
+     "t0": 13.723,
+     "t1": 17.922,
+     "params": {
+      "theme": "dark",
+      "accent": "E0A53A",
+      "items": [
+       {
+        "app": "Habit",
+        "time": "now",
+        "title": "Time to walk",
+        "body": "Ten minutes is enough",
+        "icon": "spark",
+        "color": "E0A53A"
+       },
+       {
+        "app": "Habit",
+        "time": "now",
+        "title": "Write one page",
+        "body": "Day 40 in a row",
+        "icon": "mail",
+        "color": "5F7F4C"
+       },
+       {
+        "app": "Habit",
+        "time": "now",
+        "title": "Lights out",
+        "body": "Same time tomorrow",
+        "icon": "spark",
+        "color": "C9703A"
+       }
+      ]
+     }
+    },
+    {
+     "effect": "spotlight",
+     "t0": 17.872,
+     "t1": 21.752,
+     "params": {
+      "theme": "dark",
+      "accent": "FFEBC2",
+      "word": "Still."
+     }
+    },
+    {
+     "effect": "stat-trio",
+     "t0": 21.702,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "E0A53A",
+      "items": [
+       [
+        "8",
+        "hours"
+       ],
+       [
+        "10k",
+        "steps"
+       ],
+       [
+        "1",
+        "page"
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "wave-field",
+     "t0": 9.574,
+     "t1": 14.043,
+     "params": {
+      "bg": "141C10",
+      "accent": "E0A53A",
+      "c2": "5F7F4C",
+      "l1": "Go slow,",
+      "l2": "go far",
+      "enter": "up",
+      "exit": "down"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "grey",
+    "wall": "#E3A77E",
+    "mix": 0.94,
+    "flip": true
+   },
+   "s": 0,
+   "cut": 12.9,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "title-behind",
+     "t0": 0.3,
+     "t1": 4.518,
+     "params": {
+      "theme": "light",
+      "accent": "3F5B34",
+      "lead": "show up",
+      "word": "Daily"
+     }
+    },
+    {
+     "effect": "comment-rise",
+     "t0": 4.468,
+     "t1": 8.348,
+     "params": {
+      "theme": "light",
+      "accent": "3F5B34",
+      "items": [
+       [
+        3,
+        "Day 12 for me"
+       ],
+       [
+        9,
+        "Day 40!"
+       ],
+       [
+        0,
+        "Starting today"
+       ],
+       [
+        5,
+        "Never missed one"
+       ],
+       [
+        7,
+        "Same time tomorrow"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "type-orbit",
+     "t0": 8.298,
+     "t1": 13.128,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE3A6",
+      "text": "TINY STEPS \u00b7 EVERY DAY \u00b7 ",
+      "band": true
+     },
+     "covered": true
+    },
+    {
+     "effect": "player-card",
+     "t0": 15.637,
+     "t1": 20.476,
+     "params": {
+      "theme": "light",
+      "accent": "3F5B34",
+      "title": "Evening walk",
+      "sub": "Twenty quiet minutes"
+     }
+    },
+    {
+     "effect": "keycaps",
+     "t0": 20.426,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "3F5B34",
+      "keys": [
+       "1",
+       "%"
+      ],
+      "word": "Better."
+     },
+     "covered": true
+    },
+    {
+     "effect": "big-roll",
+     "t0": 12.128,
+     "t1": 15.957,
+     "params": {
+      "value": "10,000",
+      "label": "small steps",
+      "bg": "E0A53A",
+      "enter": "right",
+      "exit": "right"
+     }
+    }
+   ]
+  }
+ ]
+}

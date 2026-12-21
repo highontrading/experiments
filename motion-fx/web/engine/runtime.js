@@ -92,7 +92,8 @@ let TKEYS = null;
 function nearest(f) { if (Array.isArray(TRACK)) return clamp(Math.round(f), 0, TRACK.length - 1);
   TKEYS = TKEYS || Object.keys(TRACK).map(Number).sort((a, b) => a - b); let best = TKEYS[0];
   for (const x of TKEYS) if (Math.abs(x - f) < Math.abs(best - f)) best = x; return best; }
-const cf5 = (f) => pad5(clamp(Math.round(f), 0, SN1) + 1);
+// CFG.map (optional): timeline frame -> file number, so a clip can be entered at any point and restarted under a full-frame beat
+const cf5 = (f) => { f = clamp(Math.round(f), 0, SN1); return pad5((CFG.map ? CFG.map[f] : f) + 1); };
 const USED = new Set();   // probe mode: footage frames asked for (s:<f> full frame, c:<f> cut-out)
 const srcUrl = (f) => (USED.add("s:" + cf5(f)), `${CFG.src}/${cf5(f)}.jpg`),
   maskUrl = (f) => (USED.add("c:" + cf5(f)), `${CFG.mask}/${cf5(f)}.png`),
@@ -219,8 +220,12 @@ window.renderAt = async (t) => {
     if (!on) continue;
     const dd = it.t1 - it.t0, lt = t - it.t0;
     const ft = R.ft, tr = trackAt(ft) || tr0;
+    // CFG.steady: graphics hang off one fixed head / body position per item (the median over its window), never off
+    // the live track, so they do not follow every nod. k.live has the moving track for things that must stick.
+    if (CFG.steady && !ins.fixed) { const a = [], b = []; for (let q = footAt(it.t0); q <= footAt(it.t1); q += 3) { a.push(trackAt(q).head); b.push(trackAt(q).body); }
+      const md = (r) => [0, 1, 2, 3].map(j => { const v = r.map(z => z[j]).sort((x, y) => x - y); return v[v.length >> 1]; }); ins.fixed = { head: md(a), body: md(b) }; }
     const k = { t, lt, d: dd, t0: it.t0, t1: it.t1, idx: ins.i, p: clamp(lt / dd), F, ft,
-      head: tr.head, body: tr.body,
+      head: ins.fixed ? ins.fixed.head : tr.head, body: ins.fixed ? ins.fixed.body : tr.body, live: tr.head,
       inn: (s, e = oCubic) => e(clamp(lt / s)),
       out: (s, e = iCubic) => e(clamp((t - (it.t1 - s)) / s)),
       env: (a = 0.22, b = 0.18, ea = oCubic, eb = iCubic) => Math.min(ea(clamp(lt / a)), 1 - eb(clamp((t - (it.t1 - b)) / b))) };

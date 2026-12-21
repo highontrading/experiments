@@ -16,7 +16,7 @@ FX.def("title-behind", {
     const p = this.params, A = "#" + p.accent, ink = p.theme === "light" ? "#0D0E11" : "#F4F5F7";
     const root = el("div", "abs", MK.host(L, this)); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";
     const lead = el("div", "abs", root);
-    lead.style.cssText = `left:0;width:1080px;text-align:center;white-space:pre;font-family:var(--sans);font-weight:500;font-size:48px;letter-spacing:-.025em;color:${ink}`;
+    lead.style.cssText = `left:0;width:1080px;text-align:center;white-space:pre;font-family:var(--sans);font-weight:600;font-size:74px;letter-spacing:-.025em;color:${ink}`;
     const hiAt = p.hi ? p.lead.indexOf(p.hi) : -1;
     lead.innerHTML = hiAt >= 0 ? `${p.lead.slice(0, hiAt)}<span class="hw" style="position:relative;display:inline-block"><span class="hb" style="position:absolute;left:-10px;right:-10px;top:8%;bottom:-2%;background:${A};transform-origin:0 50%;transform:rotate(-3deg)"></span><span style="position:relative">${p.hi}</span></span>${p.lead.slice(hiAt + p.hi.length)}` : p.lead;
     const box = el("div", "abs", root); box.style.cssText = "left:0;width:1080px;text-align:center;overflow:hidden";
@@ -38,7 +38,7 @@ FX.def("title-behind", {
     if (!s.w) { s.w = s.chars.reduce((a, c) => a + c.getBoundingClientRect().width, 0); s.h = p.size; }   // the glyphs, not the full-width row
     const out = seg(k.t, k.t1 - 0.36, k.t1), eo = iCubic(out);
     s.box.style.top = `${(base - s.h * 0.86).toFixed(1)}px`; s.box.style.height = `${(s.h * 1.02).toFixed(1)}px`;
-    s.lead.style.top = `${(base - s.h * 0.86 - 70).toFixed(1)}px`;
+    s.lead.style.top = `${(base - s.h * 0.86 - 100).toFixed(1)}px`;
     const la = oCubic(seg(t, 0, 0.25));
     s.lead.style.opacity = (la * (1 - eo)).toFixed(3);
     s.lead.style.transform = `translateY(${((1 - la) * 16 - eo * 20).toFixed(1)}px)`;

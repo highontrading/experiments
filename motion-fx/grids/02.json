@@ -1,0 +1,488 @@
+{
+ "T": 25,
+ "music": {
+  "bed": "bed",
+  "start": 0,
+  "tempo": 1.0,
+  "semis": 0,
+  "tone": ""
+ },
+ "frame": {
+  "bg": "#0A0B10",
+  "gap": 10,
+  "margin": 10,
+  "radius": 18,
+  "intro": "cross",
+  "outro": "zoom",
+  "order": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "tiles": [
+  {
+   "look": {
+    "clip": "cobalt"
+   },
+   "s": 0,
+   "cut": 12.4,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "marquee-behind",
+     "t0": 0.3,
+     "t1": 4.05,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "a": "NEW DROP",
+      "b": "OUT NOW"
+     }
+    },
+    {
+     "effect": "giant-digits",
+     "t0": 4.0,
+     "t1": 8.05,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "value": "10",
+      "unit": "days"
+     }
+    },
+    {
+     "effect": "ribbon-path",
+     "t0": 8.0,
+     "t1": 12.5,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "text": "IT IS LIVE"
+     },
+     "covered": true
+    },
+    {
+     "effect": "drop-badges",
+     "t0": 15.18,
+     "t1": 20.55,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "colors": [
+       "E4FF3A",
+       "FFFFFF",
+       "0D0E11",
+       "9DB4FF",
+       "2440E6"
+      ],
+      "seed": 4
+     }
+    },
+    {
+     "effect": "stat-trio",
+     "t0": 20.5,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "items": [
+       [
+        "2.4k",
+        "signups"
+       ],
+       [
+        "31%",
+        "opens"
+       ],
+       [
+        "9",
+        "sold out"
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "tile-mosaic",
+     "t0": 11.5,
+     "t1": 15.5,
+     "params": {
+      "colors": [
+       "2440E6",
+       "E4FF3A",
+       "FFFFFF",
+       "0D0E11",
+       "9DB4FF"
+      ],
+      "word": "Live.",
+      "band": "0D0E11",
+      "enter": "diag",
+      "exit": "doors"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "white"
+   },
+   "s": 0,
+   "cut": 12.2,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "title-behind",
+     "t0": 0.3,
+     "t1": 4.55,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "lead": "something new",
+      "word": "Launch"
+     }
+    },
+    {
+     "effect": "phone-behind",
+     "t0": 4.5,
+     "t1": 10.0,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "small": "Day one",
+      "big": "Sold out"
+     },
+     "covered": true
+    },
+    {
+     "effect": "sticker-slap",
+     "t0": 12.68,
+     "t1": 17.05,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "items": [
+       [
+        "New",
+        "2440E6",
+        190,
+        470,
+        -12,
+        1
+       ],
+       [
+        "1st",
+        "E4FF3A",
+        880,
+        430,
+        10,
+        2
+       ],
+       [
+        "Hot",
+        "FF5B2E",
+        190,
+        800,
+        8,
+        0
+       ],
+       [
+        "Go!",
+        "0D0E11",
+        900,
+        830,
+        -9,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "comment-rise",
+     "t0": 17.0,
+     "t1": 21.05,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "items": [
+       [
+        1,
+        "Finally!"
+       ],
+       [
+        8,
+        "Take my money"
+       ],
+       [
+        4,
+        "Ordered two"
+       ],
+       [
+        6,
+        "So clean"
+       ],
+       [
+        10,
+        "Restock when?"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "card-ring",
+     "t0": 21.0,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "cards": [
+       [
+        "Launch",
+        "bolt",
+        "2440E6"
+       ],
+       [
+        "Email",
+        "mail",
+        "E4FF3A"
+       ],
+       [
+        "Reels",
+        "play",
+        "FF5B2E"
+       ],
+       [
+        "Offer",
+        "star",
+        "0D0E11"
+       ],
+       [
+        "Site",
+        "globe",
+        "9DB4FF"
+       ],
+       [
+        "Live",
+        "mic",
+        "2FC6A0"
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "card-deck",
+     "t0": 9.0,
+     "t1": 13.0,
+     "params": {
+      "cards": [
+       [
+        "Tease",
+        "play",
+        "2440E6"
+       ],
+       [
+        "Email",
+        "mail",
+        "FF5B2E"
+       ],
+       [
+        "Drop",
+        "bolt",
+        "E4FF3A"
+       ],
+       [
+        "Live",
+        "mic",
+        "7C5CFF"
+       ],
+       [
+        "Proof",
+        "star",
+        "2FC6A0"
+       ]
+      ],
+      "line": "Five plays.",
+      "sub": "One launch.",
+      "bg": "0C1030",
+      "enter": "doors",
+      "exit": "iris"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "lilac",
+    "wall": "#DDF23C",
+    "mix": 0.94
+   },
+   "s": 0,
+   "cut": 12.7,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "sticker-cut",
+     "t0": 0.3,
+     "t1": 5.05,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "c1": "2440E6",
+      "c2": "3D5BFF",
+      "word": "Hello."
+     }
+    },
+    {
+     "effect": "design-select",
+     "t0": 5.0,
+     "t1": 11.0,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "word": "Bigger"
+     },
+     "covered": true
+    },
+    {
+     "effect": "curve-behind",
+     "t0": 13.68,
+     "t1": 17.55,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "to": 318
+     }
+    },
+    {
+     "effect": "chat-bubbles",
+     "t0": 17.5,
+     "t1": 21.55,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "a": "Is it live yet?",
+      "b": "Go look.",
+      "from": 9
+     }
+    },
+    {
+     "effect": "ink-halo",
+     "t0": 21.5,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "2440E6",
+      "note": "that's her"
+     },
+     "covered": true
+    },
+    {
+     "effect": "orb-burst",
+     "t0": 10.0,
+     "t1": 14.0,
+     "params": {
+      "bg": "0A0F2E",
+      "accent": "E4FF3A",
+      "label": "THE MOMENT",
+      "line1": "Built quietly",
+      "line2": "Launched loudly",
+      "ink": "0B0D08"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "navy",
+    "wall": "#16181F",
+    "mix": 0.94,
+    "flip": true
+   },
+   "s": 0,
+   "cut": 12.9,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "flip-clock",
+     "t0": 0.3,
+     "t1": 4.05,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "value": "09:00",
+      "label": "doors open"
+     }
+    },
+    {
+     "effect": "dot-matrix",
+     "t0": 4.0,
+     "t1": 8.05,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "word": "READY"
+     }
+    },
+    {
+     "effect": "keycaps",
+     "t0": 8.0,
+     "t1": 13.0,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "keys": [
+       "\u2318",
+       "S"
+      ],
+      "word": "Shipped."
+     },
+     "covered": true
+    },
+    {
+     "effect": "weight-wave",
+     "t0": 15.68,
+     "t1": 20.55,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "word": "MOMENTUM"
+     }
+    },
+    {
+     "effect": "pay-card",
+     "t0": 20.5,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "E4FF3A",
+      "amount": 12400,
+      "label": "day one",
+      "name": "NORTHFIELD",
+      "c2": "2440E6"
+     },
+     "covered": true
+    },
+    {
+     "effect": "type-tunnel",
+     "t0": 12.0,
+     "t1": 16.0,
+     "params": {
+      "colors": [
+       "2440E6",
+       "E4FF3A",
+       "FFFFFF",
+       "0D0E11"
+      ],
+      "end": "E4FF3A",
+      "l1": "Doors",
+      "l2": "are open",
+      "enter": "iris",
+      "exit": "barn"
+     }
+    }
+   ]
+  }
+ ]
+}

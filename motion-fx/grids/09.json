@@ -1,0 +1,537 @@
+{
+ "T": 25,
+ "music": {
+  "bed": "bed_30",
+  "start": 0,
+  "tempo": 1.04,
+  "semis": -3,
+  "tone": ""
+ },
+ "frame": {
+  "bg": "#FFFFFF",
+  "gap": 12,
+  "margin": 14,
+  "radius": 26,
+  "intro": "drop",
+  "outro": "cross",
+  "order": [
+   0,
+   1,
+   3,
+   2
+  ]
+ },
+ "tiles": [
+  {
+   "look": {
+    "clip": "white",
+    "wall": "#FFCB2E",
+    "mix": 0.94,
+    "zoom": 1.05
+   },
+   "s": 0,
+   "cut": 12.2,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "search-bar",
+     "t0": 0.3,
+     "t1": 4.77,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "query": "how do I learn faster",
+      "results": [
+       "Teach it to someone",
+       "Test, then re-read",
+       "Sleep on it"
+      ],
+      "pick": 1
+     }
+    },
+    {
+     "effect": "sticker-slap",
+     "t0": 4.72,
+     "t1": 9.916,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "items": [
+       [
+        "Quiz",
+        "3A22C8",
+        200,
+        380,
+        -12,
+        1
+       ],
+       [
+        "A+",
+        "FF5B4A",
+        885,
+        380,
+        10,
+        2
+       ],
+       [
+        "Try",
+        "FFFFFF",
+        175,
+        760,
+        8,
+        0
+       ],
+       [
+        "Aha",
+        "0E8F6E",
+        910,
+        780,
+        -9,
+        1
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "design-select",
+     "t0": 12.792,
+     "t1": 17.358,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "word": "Learn"
+     }
+    },
+    {
+     "effect": "phone-behind",
+     "t0": 17.308,
+     "t1": 21.029,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "small": "Lesson 12",
+      "big": "Passed"
+     }
+    },
+    {
+     "effect": "curve-behind",
+     "t0": 20.979,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "to": 94,
+      "prefix": "",
+      "suffix": "%"
+     },
+     "covered": true
+    },
+    {
+     "effect": "node-graph",
+     "t0": 8.916,
+     "t1": 13.112,
+     "params": {
+      "nodes": [
+       [
+        "Read it",
+        "spark"
+       ],
+       [
+        "Try it",
+        "bolt"
+       ],
+       [
+        "Break it",
+        "heart"
+       ],
+       [
+        "Fix it",
+        "check"
+       ],
+       [
+        "Teach it",
+        "user"
+       ]
+      ],
+      "bg": "0E0A2A",
+      "accent": "FFCB2E",
+      "title": "How it sticks",
+      "enter": "down",
+      "exit": "down"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "lilac",
+    "flip": true
+   },
+   "s": 0,
+   "cut": 12.4,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "word-wheel",
+     "t0": 0.3,
+     "t1": 4.246,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "words": [
+       "What",
+       "When",
+       "Who",
+       "How",
+       "Why"
+      ],
+      "note": "start with"
+     }
+    },
+    {
+     "effect": "callouts",
+     "t0": 4.196,
+     "t1": 7.917,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "items": [
+       {
+        "at": "head",
+        "kick": "STEP 1",
+        "text": "Get curious"
+       },
+       {
+        "at": "shoulderL",
+        "kick": "STEP 2",
+        "text": "Ask badly"
+       },
+       {
+        "at": "knee",
+        "kick": "STEP 3",
+        "text": "Ask again"
+       }
+      ]
+     }
+    },
+    {
+     "effect": "giant-digits",
+     "t0": 7.867,
+     "t1": 12.538,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "value": "10",
+      "unit": "minutes"
+     },
+     "covered": true
+    },
+    {
+     "effect": "chat-bubbles",
+     "t0": 14.89,
+     "t1": 20.505,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "a": "I don't get it",
+      "b": "Yet.",
+      "from": 2
+     }
+    },
+    {
+     "effect": "palette-fan",
+     "t0": 20.455,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "3A22C8",
+      "chips": [
+       [
+        "3A22C8",
+        "Read"
+       ],
+       [
+        "FFCB2E",
+        "Try"
+       ],
+       [
+        "FF5B4A",
+        "Fail"
+       ],
+       [
+        "0E8F6E",
+        "Fix"
+       ],
+       [
+        "B79CFF",
+        "Ask"
+       ],
+       [
+        "FFFFFF",
+        "Teach"
+       ],
+       [
+        "17122E",
+        "Rest"
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "card-deck",
+     "t0": 11.538,
+     "t1": 15.21,
+     "params": {
+      "cards": [
+       [
+        "Read",
+        "star",
+        "FFCB2E"
+       ],
+       [
+        "Quiz",
+        "check",
+        "3A22C8"
+       ],
+       [
+        "Notes",
+        "mail",
+        "FF5B4A"
+       ],
+       [
+        "Talk",
+        "mic",
+        "B79CFF"
+       ],
+       [
+        "Rest",
+        "moon",
+        "0E8F6E"
+       ]
+      ],
+      "line": "Ten minutes.",
+      "sub": "Every day.",
+      "bg": "17122E",
+      "enter": "doors",
+      "exit": "iris"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "crimson",
+    "wall": "#2A1870",
+    "mix": 0.94,
+    "flip": true
+   },
+   "s": 0,
+   "cut": 12.7,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "dot-matrix",
+     "t0": 0.3,
+     "t1": 5.295,
+     "params": {
+      "theme": "dark",
+      "accent": "FFCB2E",
+      "word": "LEARN"
+     }
+    },
+    {
+     "effect": "prompt-box",
+     "t0": 5.245,
+     "t1": 10.965,
+     "params": {
+      "theme": "dark",
+      "accent": "B79CFF",
+      "prompt": "Explain it like I'm ten",
+      "steps": [
+       "Simple words",
+       "One example",
+       "A quick quiz"
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "streak-grid",
+     "t0": 13.316,
+     "t1": 17.358,
+     "params": {
+      "theme": "dark",
+      "accent": "FFCB2E",
+      "days": 30,
+      "title": "lessons done",
+      "icon": "star"
+     }
+    },
+    {
+     "effect": "marquee-behind",
+     "t0": 17.308,
+     "t1": 21.553,
+     "params": {
+      "theme": "dark",
+      "accent": "FFCB2E",
+      "a": "ASK WHY",
+      "b": "AGAIN",
+      "second": "FF5B4A"
+     }
+    },
+    {
+     "effect": "echo-clones",
+     "t0": 21.503,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "B79CFF",
+      "word": "Teach it.",
+      "deep": "140B38"
+     },
+     "covered": true
+    },
+    {
+     "effect": "area-chart",
+     "t0": 9.965,
+     "t1": 13.636,
+     "params": {
+      "to": 94,
+      "prefix": "",
+      "l1": "It clicks.",
+      "l2": "Then it compounds.",
+      "marks": [
+       "Day 1",
+       "10",
+       "30",
+       "60",
+       "90"
+      ],
+      "bg": "0E0A2A",
+      "accent": "FFCB2E",
+      "enter": "left",
+      "exit": "iris"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "cobalt",
+    "wall": "#0E7A62",
+    "mix": 0.94
+   },
+   "s": 0,
+   "cut": 12.9,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "film-strip",
+     "t0": 0.3,
+     "t1": 4.246,
+     "params": {
+      "theme": "dark",
+      "accent": "FFCB2E",
+      "label": "Watch it once."
+     }
+    },
+    {
+     "effect": "weight-wave",
+     "t0": 4.196,
+     "t1": 8.442,
+     "params": {
+      "theme": "dark",
+      "accent": "FFCB2E",
+      "word": "PRACTICE"
+     }
+    },
+    {
+     "effect": "ribbon-path",
+     "t0": 8.392,
+     "t1": 13.063,
+     "params": {
+      "theme": "dark",
+      "accent": "FFCB2E",
+      "text": "KEEP GOING"
+     },
+     "covered": true
+    },
+    {
+     "effect": "card-ring",
+     "t0": 15.939,
+     "t1": 21.029,
+     "params": {
+      "theme": "dark",
+      "accent": "FFCB2E",
+      "cards": [
+       [
+        "Read",
+        "star",
+        "FFCB2E"
+       ],
+       [
+        "Try",
+        "bolt",
+        "FF5B4A"
+       ],
+       [
+        "Ask",
+        "user",
+        "FFFFFF"
+       ],
+       [
+        "Quiz",
+        "check",
+        "3A22C8"
+       ],
+       [
+        "Talk",
+        "mic",
+        "B79CFF"
+       ],
+       [
+        "Rest",
+        "moon",
+        "17122E"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "dial-rings",
+     "t0": 20.979,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "FFCB2E",
+      "to": 94,
+      "unit": "%",
+      "label": "remembered",
+      "pct": 0.94
+     },
+     "covered": true
+    },
+    {
+     "effect": "tile-mosaic",
+     "t0": 12.063,
+     "t1": 16.259,
+     "params": {
+      "colors": [
+       "3A22C8",
+       "FFCB2E",
+       "FFFFFF",
+       "0E8F6E",
+       "B79CFF"
+      ],
+      "word": "Play.",
+      "band": "17122E",
+      "enter": "left",
+      "exit": "doors"
+     }
+    }
+   ]
+  }
+ ]
+}

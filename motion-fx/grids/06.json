@@ -1,0 +1,475 @@
+{
+ "T": 25,
+ "music": {
+  "bed": "bed_30",
+  "start": 8.727,
+  "tempo": 1.0,
+  "semis": 3,
+  "tone": ""
+ },
+ "frame": {
+  "bg": "#F4EEE3",
+  "gap": 0,
+  "margin": 0,
+  "radius": 0,
+  "intro": "slide",
+  "outro": "wipe",
+  "order": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "tiles": [
+  {
+   "look": {
+    "clip": "sand",
+    "wall": "#F3C63B",
+    "mix": 0.94
+   },
+   "s": 0,
+   "cut": 12.2,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "design-select",
+     "t0": 0.3,
+     "t1": 4.414,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "word": "Bolder"
+     }
+    },
+    {
+     "effect": "palette-fan",
+     "t0": 4.364,
+     "t1": 9.727,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "chips": [
+       [
+        "E2452B",
+        "Tomato"
+       ],
+       [
+        "F3C63B",
+        "Butter"
+       ],
+       [
+        "F4EEE3",
+        "Oat"
+       ],
+       [
+        "9DB79A",
+        "Sage"
+       ],
+       [
+        "2F4A36",
+        "Pine"
+       ],
+       [
+        "1C1C22",
+        "Ink"
+       ],
+       [
+        "F2A9B8",
+        "Rose"
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "sun-disc",
+     "t0": 12.771,
+     "t1": 16.959,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "text": "FORM FOLLOWS FEELING \u00b7 ",
+      "color": "E2452B",
+      "c2": "F4EEE3"
+     }
+    },
+    {
+     "effect": "callouts",
+     "t0": 16.909,
+     "t1": 21.323,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "items": [
+       {
+        "at": "head",
+        "kick": "ROLE",
+        "text": "Art director"
+       },
+       {
+        "at": "shoulderL",
+        "kick": "RULE",
+        "text": "Less"
+       },
+       {
+        "at": "knee",
+        "kick": "TOOL",
+        "text": "Good taste"
+       }
+      ]
+     }
+    },
+    {
+     "effect": "serif-statement",
+     "t0": 21.273,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "label": "THE ONLY RULE",
+      "word": "Restraint.",
+      "size": 210
+     },
+     "covered": true
+    },
+    {
+     "effect": "brand-panels",
+     "t0": 8.727,
+     "t1": 13.091,
+     "params": {
+      "name": "Olive",
+      "letter": "O",
+      "colors": [
+       "2F4A36",
+       "F4EEE3",
+       "E2452B",
+       "9DB79A",
+       "1C1C22"
+      ],
+      "tag": "Slow made well",
+      "enter": "up",
+      "exit": "barn"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "sage"
+   },
+   "s": 0,
+   "cut": 12.4,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "type-orbit",
+     "t0": 0.3,
+     "t1": 3.868,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "text": "LESS BUT BETTER \u00b7 "
+     }
+    },
+    {
+     "effect": "weight-wave",
+     "t0": 3.818,
+     "t1": 7.686,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "word": "CONTRAST"
+     }
+    },
+    {
+     "effect": "before-after",
+     "t0": 7.636,
+     "t1": 12.455,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "a": "Template",
+      "b": "Taste"
+     },
+     "covered": true
+    },
+    {
+     "effect": "sticker-slap",
+     "t0": 14.953,
+     "t1": 20.232,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "items": [
+       [
+        "Good",
+        "E2452B",
+        210,
+        330,
+        -12,
+        1
+       ],
+       [
+        "Aa",
+        "F3C63B",
+        870,
+        400,
+        10,
+        2
+       ],
+       [
+        "Grid",
+        "2F4A36",
+        185,
+        700,
+        8,
+        0
+       ],
+       [
+        "Yes",
+        "F2A9B8",
+        905,
+        760,
+        -9,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "ink-halo",
+     "t0": 20.182,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "E2452B",
+      "note": "on brand"
+     },
+     "covered": true
+    },
+    {
+     "effect": "tile-mosaic",
+     "t0": 11.455,
+     "t1": 15.273,
+     "params": {
+      "colors": [
+       "E2452B",
+       "F4EEE3",
+       "2F4A36",
+       "F3C63B",
+       "F2A9B8"
+      ],
+      "word": "Shape.",
+      "band": "1C1C22",
+      "enter": "diag",
+      "exit": "doors"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "crimson"
+   },
+   "s": 0,
+   "cut": 12.9,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "ribbon-path",
+     "t0": 0.3,
+     "t1": 4.414,
+     "params": {
+      "theme": "dark",
+      "accent": "F3C63B",
+      "text": "MAKE IT MOVE"
+     }
+    },
+    {
+     "effect": "pop-frame",
+     "t0": 4.364,
+     "t1": 8.232,
+     "params": {
+      "theme": "dark",
+      "accent": "F3C63B",
+      "word": "Taste",
+      "sub": "cannot be templated",
+      "color": "F3C63B"
+     }
+    },
+    {
+     "effect": "dot-matrix",
+     "t0": 8.182,
+     "t1": 13.0,
+     "params": {
+      "theme": "dark",
+      "accent": "F3C63B",
+      "word": "LOGO"
+     },
+     "covered": true
+    },
+    {
+     "effect": "spotlight",
+     "t0": 15.498,
+     "t1": 20.777,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE9C2",
+      "word": "Look."
+     }
+    },
+    {
+     "effect": "marquee-behind",
+     "t0": 20.727,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "F3C63B",
+      "a": "TYPE",
+      "b": "COLOUR",
+      "second": "F4EEE3"
+     },
+     "covered": true
+    },
+    {
+     "effect": "type-tunnel",
+     "t0": 12.0,
+     "t1": 15.818,
+     "params": {
+      "colors": [
+       "E2452B",
+       "F3C63B",
+       "9DB79A",
+       "2F4A36"
+      ],
+      "end": "F4EEE3",
+      "l1": "Hello",
+      "l2": "new identity",
+      "enter": "iris",
+      "exit": "left"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "coral",
+    "wall": "#2F4A36",
+    "mix": 0.94,
+    "flip": true,
+    "zoom": 1.1
+   },
+   "s": 0,
+   "cut": 12.7,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "focus-lock",
+     "t0": 0.3,
+     "t1": 4.959,
+     "params": {
+      "theme": "dark",
+      "accent": "F2A9B8",
+      "word": "Detail.",
+      "readout": "f/2.0"
+     }
+    },
+    {
+     "effect": "card-ring",
+     "t0": 4.909,
+     "t1": 10.818,
+     "params": {
+      "theme": "dark",
+      "accent": "F2A9B8",
+      "cards": [
+       [
+        "Logo",
+        "star",
+        "E2452B"
+       ],
+       [
+        "Type",
+        "grid",
+        "F3C63B"
+       ],
+       [
+        "Colour",
+        "sun",
+        "F2A9B8"
+       ],
+       [
+        "Motion",
+        "play",
+        "F4EEE3"
+       ],
+       [
+        "Voice",
+        "mic",
+        "9DB79A"
+       ],
+       [
+        "Print",
+        "check",
+        "1C1C22"
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "title-behind",
+     "t0": 13.316,
+     "t1": 17.505,
+     "params": {
+      "theme": "dark",
+      "accent": "F2A9B8",
+      "lead": "design is a",
+      "word": "Feeling"
+     }
+    },
+    {
+     "effect": "giant-digits",
+     "t0": 17.455,
+     "t1": 21.323,
+     "params": {
+      "theme": "dark",
+      "accent": "F2A9B8",
+      "value": "01",
+      "unit": "typeface"
+     }
+    },
+    {
+     "effect": "karaoke",
+     "t0": 21.273,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "F2A9B8",
+      "lines": [
+       "Take one",
+       "thing",
+       "away."
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "type-wall",
+     "t0": 9.818,
+     "t1": 13.636,
+     "params": {
+      "a": "KERN",
+      "b": "SPACE",
+      "hot": "REPEAT",
+      "line": "until it feels right",
+      "bg": "F4EEE3",
+      "accent": "E2452B",
+      "enter": "right",
+      "exit": "up"
+     }
+    }
+   ]
+  }
+ ]
+}

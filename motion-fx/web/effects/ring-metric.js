@@ -16,12 +16,12 @@ FX.def("ring-metric", {
       e.setAttribute("stroke-opacity", o); e.setAttribute("stroke-linecap", "round"); svg.appendChild(e); return e; };
     const track = mk(6, ink, .14), arc = mk(8, A, 1);
     const num = el("div", "abs", root); num.style.cssText = `width:1080px;left:0;text-align:center;white-space:pre;font-family:var(--sans);font-weight:600;font-size:150px;letter-spacing:-.05em;line-height:1;color:${ink}`;
-    const lab = el("div", "abs", root, p.label); lab.style.cssText = `width:1080px;left:0;text-align:center;white-space:pre;font-family:var(--mono);font-weight:500;font-size:24px;letter-spacing:.22em;text-transform:uppercase;color:${ink};opacity:.85`;
+    const lab = el("div", "abs", root, p.label); lab.style.cssText = `width:1080px;left:0;text-align:center;white-space:pre;font-family:var(--sans);font-weight:500;font-size:46px;letter-spacing:-.01em;color:${ink};opacity:.85`;
     return { root, track, arc, num, lab, ink };
   },
   frame(k, L, s) {
     const p = this.params, t = k.lt; if (p.theme === "light") MK.light();
-    const cy = p.y ?? Math.max(270, k.head[1] - 250), R = p.r || 190, out = seg(k.t, k.t1 - 0.4, k.t1), eo = iCubic(out);
+    const R = Math.min(p.r || 190, (k.head[1] - 235) / 2), cy = p.y ?? 96 + R + 8, out = seg(k.t, k.t1 - 0.4, k.t1), eo = iCubic(out);
     const C = 2 * Math.PI * R, tr = oExpo(seg(t, 0, 0.5)) * (1 - eo), pr = ioCubic(seg(t, 0.2, 1.05)) * p.pct * (1 - eo);
     [s.track, s.arc].forEach(e => { e.setAttribute("cx", 540); e.setAttribute("cy", cy); e.setAttribute("r", R); e.setAttribute("transform", `rotate(-90 540 ${cy})`); });
     s.track.setAttribute("stroke-dasharray", `${(C * tr).toFixed(1)} ${C}`);
@@ -32,6 +32,6 @@ FX.def("ring-metric", {
     const na = oQuint(seg(t, 0.1, 0.55)), settle = Math.exp(-Math.max(0, t - 1.05) * 9) * (t > 1.05 ? 1 : 0);
     s.num.style.top = `${(cy - 78 * R / 190).toFixed(1)}px`; s.num.style.fontSize = `${(150 * R / 190).toFixed(0)}px`; s.num.style.opacity = (na * (1 - eo)).toFixed(3);
     s.num.style.filter = `blur(${((1 - na) * 10 + eo * 10).toFixed(2)}px)`; s.num.style.transform = `scale(${(1 + 0.03 * settle).toFixed(4)})`;
-    const la = oCubic(seg(t, 0.9, 1.3)); s.lab.style.top = `${(cy + R + 40).toFixed(1)}px`; s.lab.style.opacity = (0.85 * la * (1 - eo)).toFixed(3);
+    const la = oCubic(seg(t, 0.9, 1.3)); s.lab.style.top = `${(cy + R + 24).toFixed(1)}px`; s.lab.style.opacity = (0.85 * la * (1 - eo)).toFixed(3);
   },
 });

@@ -7,7 +7,7 @@ const WEB = path.resolve(__dirname, "..", "web");
 const ids = fs.readdirSync(path.join(WEB, "effects")).filter(f => f.endsWith(".js")).map(f => f.slice(0, -3)).sort();
 const cfg = { mode: "edit", fps: 30, T: 2, src: "/x", mask: "/x", cut: "/x", plate: "/x.jpg", srcFps: 30, srcN: 60, track: { frames: {} }, categories: {}, reel: { id: "cat", vol: "", items: [] } };
 const html = `<!doctype html><html><head><link rel="stylesheet" href="/themes/motion.css"></head><body><div id="frame"><div id="world"><div id="bgL"></div><div id="vid"></div><canvas id="cb"></canvas><div id="IB"></div><div id="cut"></div><canvas id="cf"></canvas><div id="IF"></div></div><div id="OV"></div><div id="HUD"><div id="hudBar"></div><div id="hudTop"><div id="hudBrand"></div><div id="hudCount"></div></div><div id="hudName"></div><div id="hudCat"></div></div><div id="TOP"></div><div id="grade"></div><canvas id="grain"></canvas></div>
-<script>window.CFG=${JSON.stringify(cfg)}</script><script src="/engine/runtime.js"></script>${ids.map(i => `<script src="/effects/${i}.js"></script>`).join("")}</body></html>`;
+<script>window.CFG=${JSON.stringify(cfg)}</script><script src="/engine/runtime.js"></script><script src="/engine/kit.js"></script>${ids.map(i => `<script src="/effects/${i}.js"></script>`).join("")}</body></html>`;
 const srv = http.createServer((q, r) => { const u = q.url.split("?")[0];
   if (u === "/cat.html") { r.writeHead(200, { "Content-Type": "text/html" }); r.end(html); return; }
   fs.readFile(path.join(WEB, u), (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { "Content-Type": u.endsWith(".js") ? "text/javascript" : u.endsWith(".css") ? "text/css" : "application/octet-stream" }); r.end(d); }); });

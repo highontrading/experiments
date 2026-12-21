@@ -1,0 +1,454 @@
+{
+ "T": 25,
+ "music": {
+  "bed": "bed_30",
+  "start": 0,
+  "tempo": 1.0,
+  "semis": 0,
+  "tone": ""
+ },
+ "frame": {
+  "bg": [
+   "#1B1030",
+   "#0C0716"
+  ],
+  "gap": 16,
+  "margin": 20,
+  "radius": 40,
+  "intro": "spread",
+  "outro": "center",
+  "order": [
+   0,
+   1,
+   3,
+   2
+  ]
+ },
+ "tiles": [
+  {
+   "look": {
+    "clip": "sage",
+    "wall": "#EFA9C4",
+    "mix": 0.94
+   },
+   "s": 0,
+   "cut": 12.2,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "palette-fan",
+     "t0": 0.3,
+     "t1": 4.414,
+     "params": {
+      "theme": "light",
+      "accent": "5B3BE8",
+      "chips": [
+       [
+        "5B3BE8",
+        "Violet"
+       ],
+       [
+        "EFA9C4",
+        "Rose"
+       ],
+       [
+        "FFD9E6",
+        "Blush"
+       ],
+       [
+        "FFB23F",
+        "Honey"
+       ],
+       [
+        "1B1030",
+        "Ink"
+       ],
+       [
+        "F4EFFB",
+        "Milk"
+       ],
+       [
+        "FF5B7A",
+        "Lip"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "before-after",
+     "t0": 4.364,
+     "t1": 9.727,
+     "params": {
+      "theme": "light",
+      "accent": "5B3BE8",
+      "a": "Raw",
+      "b": "Graded"
+     },
+     "covered": true
+    },
+    {
+     "effect": "comment-rise",
+     "t0": 12.771,
+     "t1": 16.959,
+     "params": {
+      "theme": "light",
+      "accent": "5B3BE8",
+      "items": [
+       [
+        5,
+        "The colours!"
+       ],
+       [
+        2,
+        "Tutorial please"
+       ],
+       [
+        11,
+        "How is this one take"
+       ],
+       [
+        3,
+        "Saved"
+       ],
+       [
+        7,
+        "Obsessed"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "player-card",
+     "t0": 16.909,
+     "t1": 21.323,
+     "params": {
+      "theme": "light",
+      "accent": "5B3BE8",
+      "title": "Episode 24",
+      "sub": "Making it look easy"
+     }
+    },
+    {
+     "effect": "sticker-cut",
+     "t0": 21.273,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "5B3BE8",
+      "c1": "5B3BE8",
+      "c2": "7557F2",
+      "word": "Cut."
+     },
+     "covered": true
+    },
+    {
+     "effect": "brand-panels",
+     "t0": 8.727,
+     "t1": 13.091,
+     "params": {
+      "name": "Muse",
+      "letter": "M",
+      "colors": [
+       "5B3BE8",
+       "FFE3EC",
+       "EFA9C4",
+       "BBA9FF",
+       "1B1030"
+      ],
+      "tag": "Made to be watched",
+      "enter": "up",
+      "exit": "barn"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "navy",
+    "wall": "#4A2FA0",
+    "mix": 0.94,
+    "zoom": 1.1
+   },
+   "s": 0,
+   "cut": 12.4,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "film-strip",
+     "t0": 0.3,
+     "t1": 3.868,
+     "params": {
+      "theme": "dark",
+      "accent": "FF9EC2",
+      "label": "1 shoot. 30 clips."
+     }
+    },
+    {
+     "effect": "karaoke",
+     "t0": 3.818,
+     "t1": 7.686,
+     "params": {
+      "theme": "dark",
+      "accent": "FF9EC2",
+      "lines": [
+       "Hook them",
+       "in one",
+       "second."
+      ]
+     }
+    },
+    {
+     "effect": "focus-lock",
+     "t0": 7.636,
+     "t1": 12.455,
+     "params": {
+      "theme": "dark",
+      "accent": "FF9EC2",
+      "word": "Action."
+     },
+     "covered": true
+    },
+    {
+     "effect": "giant-digits",
+     "t0": 14.953,
+     "t1": 20.232,
+     "params": {
+      "theme": "dark",
+      "accent": "FF9EC2",
+      "value": "30",
+      "unit": "clips"
+     }
+    },
+    {
+     "effect": "type-orbit",
+     "t0": 20.182,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "FF9EC2",
+      "text": "FILM ONCE \u00b7 POST ALL MONTH \u00b7 "
+     },
+     "covered": true
+    },
+    {
+     "effect": "editor-timeline",
+     "t0": 11.455,
+     "t1": 15.273,
+     "params": {
+      "title": "final_v1",
+      "bg": "120B24",
+      "accent": "FF9EC2",
+      "c2": "7C5CFF",
+      "c3": "FFB23F",
+      "enter": "card",
+      "exit": "left"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "lilac"
+   },
+   "s": 0,
+   "cut": 12.9,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "voice-wave",
+     "t0": 0.3,
+     "t1": 4.414,
+     "params": {
+      "theme": "light",
+      "accent": "5B3BE8",
+      "title": "Voiceover",
+      "time": 38
+     }
+    },
+    {
+     "effect": "design-select",
+     "t0": 4.364,
+     "t1": 8.232,
+     "params": {
+      "theme": "light",
+      "accent": "5B3BE8",
+      "word": "Taller"
+     }
+    },
+    {
+     "effect": "spotlight",
+     "t0": 8.182,
+     "t1": 13.0,
+     "params": {
+      "theme": "light",
+      "accent": "FFE0EE",
+      "word": "You."
+     },
+     "covered": true
+    },
+    {
+     "effect": "callouts",
+     "t0": 15.498,
+     "t1": 20.777,
+     "params": {
+      "theme": "light",
+      "accent": "5B3BE8",
+      "items": [
+       {
+        "at": "head",
+        "kick": "HOST",
+        "text": "One take"
+       },
+       {
+        "at": "shoulderL",
+        "kick": "LIGHT",
+        "text": "Soft key, left"
+       },
+       {
+        "at": "knee",
+        "kick": "SET",
+        "text": "One chair"
+       }
+      ]
+     }
+    },
+    {
+     "effect": "drop-badges",
+     "t0": 20.727,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "5B3BE8",
+      "colors": [
+       "5B3BE8",
+       "EFA9C4",
+       "FFB23F",
+       "FFFFFF",
+       "1B1030"
+      ],
+      "seed": 9
+     },
+     "covered": true
+    },
+    {
+     "effect": "tile-mosaic",
+     "t0": 12.0,
+     "t1": 15.818,
+     "params": {
+      "colors": [
+       "5B3BE8",
+       "FFE3EC",
+       "1B1030",
+       "FFB23F",
+       "EFA9C4"
+      ],
+      "word": "Roll.",
+      "band": "1B1030",
+      "enter": "down",
+      "exit": "up"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "coral",
+    "wall": "#1C1430",
+    "mix": 0.94,
+    "flip": true
+   },
+   "s": 0,
+   "cut": 12.7,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "marquee-behind",
+     "t0": 0.3,
+     "t1": 4.959,
+     "params": {
+      "theme": "dark",
+      "accent": "EFA9C4",
+      "a": "CAMERA",
+      "b": "ROLLING",
+      "second": "5B3BE8",
+      "icon": "play"
+     }
+    },
+    {
+     "effect": "streak-grid",
+     "t0": 4.909,
+     "t1": 10.818,
+     "params": {
+      "theme": "dark",
+      "accent": "B79CFF",
+      "days": 30,
+      "title": "posts in a row",
+      "icon": "flame"
+     },
+     "covered": true
+    },
+    {
+     "effect": "stat-trio",
+     "t0": 13.316,
+     "t1": 17.505,
+     "params": {
+      "theme": "dark",
+      "accent": "EFA9C4",
+      "items": [
+       [
+        "30",
+        "clips"
+       ],
+       [
+        "1",
+        "hour"
+       ],
+       [
+        "4x",
+        "reach"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "prompt-box",
+     "t0": 17.455,
+     "t1": 21.323,
+     "params": {
+      "theme": "dark",
+      "accent": "B79CFF",
+      "prompt": "Turn this into 12 reels",
+      "steps": [
+       "Cuts and captions",
+       "Motion graphics",
+       "Ready to post"
+      ]
+     }
+    },
+    {
+     "effect": "echo-clones",
+     "t0": 21.273,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "7C5CFF",
+      "word": "On repeat."
+     },
+     "covered": true
+    },
+    {
+     "effect": "big-roll",
+     "t0": 9.818,
+     "t1": 13.636,
+     "params": {
+      "value": "1,000,000",
+      "label": "views, one chair",
+      "bg": "EFA9C4",
+      "enter": "left",
+      "exit": "right"
+     }
+    }
+   ]
+  }
+ ]
+}

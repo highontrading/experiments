@@ -1,0 +1,490 @@
+{
+ "T": 25,
+ "music": {
+  "bed": "bed_classy",
+  "start": 0,
+  "tempo": 1.04,
+  "semis": 3,
+  "tone": ""
+ },
+ "frame": {
+  "bg": "#F3EEE2",
+  "gap": 14,
+  "margin": 18,
+  "radius": 34,
+  "intro": "curtain",
+  "outro": "scale",
+  "order": [
+   0,
+   1,
+   3,
+   2
+  ]
+ },
+ "tiles": [
+  {
+   "look": {
+    "clip": "emerald"
+   },
+   "s": 0,
+   "cut": 12.4,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "pay-card",
+     "t0": 0.3,
+     "t1": 4.088,
+     "params": {
+      "theme": "dark",
+      "accent": "F2C45A",
+      "amount": 4800,
+      "label": "received",
+      "name": "OLIVE STUDIO",
+      "c1": "0F2A22",
+      "c2": "2FA57A"
+     }
+    },
+    {
+     "effect": "iso-bars",
+     "t0": 4.038,
+     "t1": 8.127,
+     "params": {
+      "theme": "dark",
+      "accent": "F2C45A",
+      "tag": "+318%"
+     }
+    },
+    {
+     "effect": "chat-bubbles",
+     "t0": 8.077,
+     "t1": 12.538,
+     "params": {
+      "theme": "dark",
+      "accent": "2FA57A",
+      "a": "Invoice sent?",
+      "b": "Already paid.",
+      "from": 1
+     },
+     "covered": true
+    },
+    {
+     "effect": "dial-rings",
+     "t0": 15.257,
+     "t1": 20.242,
+     "params": {
+      "theme": "dark",
+      "accent": "F2C45A",
+      "to": 92,
+      "unit": "%",
+      "label": "paid on time",
+      "pct": 0.92
+     }
+    },
+    {
+     "effect": "weight-wave",
+     "t0": 20.192,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "F2C45A",
+      "word": "PROFIT"
+     },
+     "covered": true
+    },
+    {
+     "effect": "area-chart",
+     "t0": 11.538,
+     "t1": 15.577,
+     "params": {
+      "to": 48200,
+      "l1": "One system.",
+      "l2": "Compounding.",
+      "bg": "07130E",
+      "accent": "3BE38A",
+      "enter": "left",
+      "exit": "iris"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "grey",
+    "wall": "#BFE3C8",
+    "mix": 0.94,
+    "flip": true
+   },
+   "s": 0,
+   "cut": 12.2,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "title-behind",
+     "t0": 0.3,
+     "t1": 4.665,
+     "params": {
+      "theme": "light",
+      "accent": "12694A",
+      "lead": "know your",
+      "word": "Margin"
+     }
+    },
+    {
+     "effect": "stat-trio",
+     "t0": 4.615,
+     "t1": 10.231,
+     "params": {
+      "theme": "light",
+      "accent": "12694A",
+      "items": [
+       [
+        "68%",
+        "margin"
+       ],
+       [
+        "$4.8k",
+        "a day"
+       ],
+       [
+        "3",
+        "offers"
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "checklist",
+     "t0": 12.949,
+     "t1": 17.358,
+     "params": {
+      "theme": "light",
+      "accent": "12694A",
+      "title": "Friday",
+      "items": [
+       "Send invoices",
+       "Chase one",
+       "Pay yourself"
+      ]
+     }
+    },
+    {
+     "effect": "curve-behind",
+     "t0": 17.308,
+     "t1": 21.396,
+     "params": {
+      "theme": "light",
+      "accent": "12694A",
+      "to": 48,
+      "prefix": "$",
+      "suffix": "k"
+     }
+    },
+    {
+     "effect": "sticker-slap",
+     "t0": 21.346,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "12694A",
+      "items": [
+       [
+        "Paid",
+        "12694A",
+        200,
+        360,
+        -12,
+        1
+       ],
+       [
+        "$$$",
+        "F2C45A",
+        880,
+        380,
+        10,
+        2
+       ],
+       [
+        "Yes",
+        "FF7A59",
+        170,
+        720,
+        9,
+        0
+       ],
+       [
+        "Net",
+        "0F2A22",
+        915,
+        740,
+        -8,
+        2
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "bento-dashboard",
+     "t0": 9.231,
+     "t1": 13.269,
+     "params": {
+      "bg": "0A1A14",
+      "accent": "7FE3B0",
+      "title": "Money, sorted",
+      "revenue": 48210,
+      "ring": 0.82,
+      "ringLabel": "Collected",
+      "toggles": [
+       "Invoices",
+       "Reminders",
+       "Taxes"
+      ],
+      "feed": [
+       "Invoice #318 paid",
+       "New client \u00b7 Maya L.",
+       "Taxes set aside"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "amber",
+    "wall": "#0E3A2C",
+    "mix": 0.94,
+    "zoom": 1.12
+   },
+   "s": 0,
+   "cut": 12.7,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "giant-digits",
+     "t0": 0.3,
+     "t1": 5.242,
+     "params": {
+      "theme": "dark",
+      "accent": "F2C45A",
+      "value": "40",
+      "unit": "% more"
+     }
+    },
+    {
+     "effect": "search-bar",
+     "t0": 5.192,
+     "t1": 10.808,
+     "params": {
+      "theme": "dark",
+      "accent": "2FA57A",
+      "query": "how to raise my prices",
+      "results": [
+       "Raise them for new clients",
+       "Sell the outcome",
+       "Say it, then stop talking"
+      ],
+      "pick": 2
+     },
+     "covered": true
+    },
+    {
+     "effect": "type-orbit",
+     "t0": 13.526,
+     "t1": 17.935,
+     "params": {
+      "theme": "dark",
+      "accent": "F2C45A",
+      "text": "CHARGE MORE \u00b7 DO LESS \u00b7 ",
+      "band": true
+     }
+    },
+    {
+     "effect": "dot-matrix",
+     "t0": 17.885,
+     "t1": 21.396,
+     "params": {
+      "theme": "dark",
+      "accent": "F2C45A",
+      "word": "PRICE"
+     }
+    },
+    {
+     "effect": "ink-halo",
+     "t0": 21.346,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "F2C45A",
+      "note": "worth it"
+     },
+     "covered": true
+    },
+    {
+     "effect": "card-deck",
+     "t0": 9.808,
+     "t1": 13.846,
+     "params": {
+      "cards": [
+       [
+        "Audit",
+        "check",
+        "F2C45A"
+       ],
+       [
+        "Setup",
+        "bolt",
+        "2FA57A"
+       ],
+       [
+        "Retain",
+        "heart",
+        "FF7A59"
+       ],
+       [
+        "Course",
+        "play",
+        "BFE3C8"
+       ],
+       [
+        "Call",
+        "bell",
+        "12694A"
+       ]
+      ],
+      "line": "One offer.",
+      "sub": "Priced right.",
+      "bg": "0B2119",
+      "enter": "doors",
+      "exit": "iris"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "white",
+    "wall": "#F1E7CF",
+    "mix": 0.94
+   },
+   "s": 0,
+   "cut": 12.9,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "notify-stack",
+     "t0": 0.3,
+     "t1": 4.088,
+     "params": {
+      "theme": "light",
+      "accent": "12694A",
+      "items": [
+       {
+        "app": "Payments",
+        "time": "now",
+        "title": "Payment received",
+        "body": "$240.00 from Maya L.",
+        "icon": "card",
+        "color": "12694A"
+       },
+       {
+        "app": "Payments",
+        "time": "now",
+        "title": "Payment received",
+        "body": "$1,180.00 from Northfield",
+        "icon": "card",
+        "color": "12694A"
+       },
+       {
+        "app": "Store",
+        "time": "now",
+        "title": "New order",
+        "body": "3 items, $86.00",
+        "icon": "bag",
+        "color": "E0902F"
+       }
+      ]
+     }
+    },
+    {
+     "effect": "kinetic-stack",
+     "t0": 4.038,
+     "t1": 8.127,
+     "params": {
+      "theme": "light",
+      "accent": "F2C45A",
+      "lines": [
+       {
+        "t": "Stop",
+        "f": "grot",
+        "s": 190
+       },
+       {
+        "t": "trading time",
+        "f": "serif",
+        "s": 150
+       },
+       {
+        "t": "for money.",
+        "f": "grot",
+        "s": 150,
+        "hi": true
+       }
+      ]
+     }
+    },
+    {
+     "effect": "keycaps",
+     "t0": 8.077,
+     "t1": 13.115,
+     "params": {
+      "theme": "light",
+      "accent": "12694A",
+      "keys": [
+       "+",
+       "$"
+      ],
+      "word": "Raise it."
+     },
+     "covered": true
+    },
+    {
+     "effect": "phone-behind",
+     "t0": 15.834,
+     "t1": 20.819,
+     "params": {
+      "theme": "light",
+      "accent": "12694A",
+      "small": "Paid while",
+      "big": "Sleeping"
+     }
+    },
+    {
+     "effect": "day-switch",
+     "t0": 20.769,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "12694A",
+      "off": "Hourly",
+      "on": "Value",
+      "colOn": "12694A"
+     },
+     "covered": true
+    },
+    {
+     "effect": "big-roll",
+     "t0": 12.115,
+     "t1": 16.154,
+     "params": {
+      "value": "48,210",
+      "label": "dollars, zero late nights",
+      "bg": "12694A",
+      "enter": "right",
+      "exit": "right"
+     }
+    }
+   ]
+  }
+ ]
+}

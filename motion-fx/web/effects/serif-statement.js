@@ -12,7 +12,7 @@ FX.def("serif-statement", {
     const p = this.params, ink = p.theme === "light" ? "#0D0E11" : "#F4F5F7";
     const root = el("div", "abs", MK.host(L, this)); root.style.cssText = "left:0;top:0;width:1080px;height:1920px";
     const lab = el("div", "abs", root); lab.style.cssText = `left:0;width:1080px;display:flex;justify-content:center;align-items:center;gap:20px`;
-    lab.innerHTML = `<i class="r" style="display:block;width:80px;height:2px;background:${ink};opacity:.55;transform-origin:100% 50%"></i><span class="t" style="white-space:pre;font-family:var(--mono);font-weight:500;font-size:26px;letter-spacing:.32em;color:${ink};opacity:.75">${p.label}</span><i class="r2" style="display:block;width:80px;height:2px;background:${ink};opacity:.55;transform-origin:0 50%"></i>`;
+    lab.innerHTML = `<i class="r" style="display:block;width:80px;height:2px;background:${ink};opacity:.55;transform-origin:100% 50%"></i><span class="t" style="white-space:pre;font-family:var(--mono);font-weight:500;font-size:38px;letter-spacing:.14em;color:${ink};opacity:.75">${p.label}</span><i class="r2" style="display:block;width:80px;height:2px;background:${ink};opacity:.55;transform-origin:0 50%"></i>`;
     const row = el("div", "abs", root);
     row.style.cssText = `left:0;width:1080px;text-align:center;white-space:pre;font-family:var(--serif);font-style:italic;font-size:${p.size}px;line-height:1;color:${ink}`;
     const chars = splitChars(row, p.word);
@@ -20,13 +20,13 @@ FX.def("serif-statement", {
   },
   frame(k, L, s) {
     const p = this.params, t = k.lt; MK.behind(L, this); if (p.theme === "light") MK.light();
-    const top = k.head[1], base = top + p.lift, out = seg(k.t, k.t1 - 0.45, k.t1);
+    if (!s.fs) { let w = 0; s.chars.forEach(c => { w += c.offsetWidth; }); s.fs = Math.min(p.size, p.size * 990 / w); s.row.style.fontSize = `${s.fs.toFixed(1)}px`; } const top = k.head[1], base = Math.max(top + p.lift, 175 + p.size * .82), out = seg(k.t, k.t1 - 0.45, k.t1);
     s.row.style.top = `${(base - p.size * 0.82).toFixed(1)}px`;
-    s.lab.style.top = `${(base - p.size * 0.82 - 70).toFixed(1)}px`;
+    s.lab.style.top = `${(base - p.size * 0.82 - 84).toFixed(1)}px`;
     const rl = oExpo(seg(t, 0, 0.5)) * (1 - iCubic(out));
     s.r1.style.transform = `scaleX(${rl.toFixed(4)})`; s.r2.style.transform = `scaleX(${rl.toFixed(4)})`;
     const la = oCubic(seg(t, 0.12, 0.5)) * (1 - iCubic(out));
-    s.tl.style.opacity = (0.75 * la).toFixed(3); s.tl.style.letterSpacing = `${(0.32 + (1 - la) * 0.2).toFixed(3)}em`;
+    s.tl.style.opacity = (0.75 * la).toFixed(3); s.tl.style.letterSpacing = `${(0.14 + (1 - la) * 0.2).toFixed(3)}em`;
     // the word: tracking eases from wide to set, letters resolve from blur in a soft cascade
     const tr = oQuint(seg(t, 0.25, 1.4));
     s.row.style.letterSpacing = `${(0.06 - 0.085 * tr).toFixed(4)}em`;

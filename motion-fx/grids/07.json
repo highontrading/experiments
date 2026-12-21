@@ -1,0 +1,490 @@
+{
+ "T": 25,
+ "music": {
+  "bed": "bed",
+  "start": 10,
+  "tempo": 1.0,
+  "semis": 4,
+  "tone": ""
+ },
+ "frame": {
+  "bg": [
+   "#2A1022",
+   "#0B1026"
+  ],
+  "gap": 12,
+  "margin": 14,
+  "radius": 35,
+  "intro": "zoom",
+  "outro": "slide",
+  "order": [
+   0,
+   1,
+   3,
+   2
+  ]
+ },
+ "tiles": [
+  {
+   "look": {
+    "clip": "coral"
+   },
+   "s": 0,
+   "cut": 12.4,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "community-orbit",
+     "t0": 0.3,
+     "t1": 4.05,
+     "params": {
+      "theme": "light",
+      "accent": "E8364F",
+      "count": 2418,
+      "label": "members"
+     }
+    },
+    {
+     "effect": "comment-rise",
+     "t0": 4.0,
+     "t1": 8.05,
+     "params": {
+      "theme": "light",
+      "accent": "E8364F",
+      "items": [
+       [
+        1,
+        "Hi from Lisbon"
+       ],
+       [
+        8,
+        "Hi from Lagos"
+       ],
+       [
+        4,
+        "Hi from Seoul"
+       ],
+       [
+        6,
+        "Hi from Bogot\u00e1"
+       ],
+       [
+        10,
+        "Hi from Mumbai"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "sticker-cut",
+     "t0": 8.0,
+     "t1": 12.5,
+     "params": {
+      "theme": "light",
+      "accent": "E8364F",
+      "c1": "E8364F",
+      "c2": "F2566B",
+      "word": "Hey."
+     },
+     "covered": true
+    },
+    {
+     "effect": "curve-behind",
+     "t0": 15.18,
+     "t1": 20.55,
+     "params": {
+      "theme": "light",
+      "accent": "E8364F",
+      "to": 2418,
+      "prefix": "",
+      "suffix": ""
+     }
+    },
+    {
+     "effect": "sun-disc",
+     "t0": 20.5,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "E8364F",
+      "text": "COME AS YOU ARE \u00b7 ",
+      "color": "E8364F",
+      "c2": "FFD9A0"
+     },
+     "covered": true
+    },
+    {
+     "effect": "orb-burst",
+     "t0": 11.5,
+     "t1": 15.5,
+     "params": {
+      "bg": "1C0A14",
+      "accent": "FF9A5B",
+      "label": "THE POINT",
+      "line1": "Not followers",
+      "line2": "A community",
+      "ink": "1C0A14"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "navy"
+   },
+   "s": 0,
+   "cut": 12.2,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "type-orbit",
+     "t0": 0.3,
+     "t1": 4.55,
+     "params": {
+      "theme": "dark",
+      "accent": "FF9A5B",
+      "text": "EVERYONE IS INVITED \u00b7 ",
+      "band": true
+     }
+    },
+    {
+     "effect": "giant-digits",
+     "t0": 4.5,
+     "t1": 10.0,
+     "params": {
+      "theme": "dark",
+      "accent": "FF9A5B",
+      "value": "42",
+      "unit": "cities"
+     },
+     "covered": true
+    },
+    {
+     "effect": "chat-bubbles",
+     "t0": 12.68,
+     "t1": 17.05,
+     "params": {
+      "theme": "dark",
+      "accent": "E8364F",
+      "a": "Can anyone join?",
+      "b": "You just did.",
+      "from": 11
+     }
+    },
+    {
+     "effect": "drop-badges",
+     "t0": 17.0,
+     "t1": 21.05,
+     "params": {
+      "theme": "dark",
+      "accent": "FF9A5B",
+      "colors": [
+       "FF9A5B",
+       "E8364F",
+       "FFD9A0",
+       "FFFFFF",
+       "24356E"
+      ],
+      "seed": 21,
+      "faces": 9
+     }
+    },
+    {
+     "effect": "dial-rings",
+     "t0": 21.0,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "FF9A5B",
+      "to": 98,
+      "unit": "%",
+      "label": "come back",
+      "pct": 0.98
+     },
+     "covered": true
+    },
+    {
+     "effect": "globe-arcs",
+     "t0": 9.0,
+     "t1": 13.0,
+     "params": {
+      "bg": "0A1030",
+      "accent": "FF9A5B",
+      "value": 142,
+      "unit": "countries",
+      "line": "one group chat",
+      "enter": "iris",
+      "exit": "up"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "sand",
+    "wall": "#F08A5D",
+    "mix": 0.94,
+    "flip": true
+   },
+   "s": 0,
+   "cut": 12.7,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "marquee-behind",
+     "t0": 0.3,
+     "t1": 5.05,
+     "params": {
+      "theme": "light",
+      "accent": "1D2A5E",
+      "a": "HELLO",
+      "b": "WORLD",
+      "second": "FFE9D2",
+      "icon": "globe"
+     }
+    },
+    {
+     "effect": "player-card",
+     "t0": 5.0,
+     "t1": 11.0,
+     "params": {
+      "theme": "light",
+      "accent": "E8364F",
+      "title": "Live call",
+      "sub": "312 people listening"
+     },
+     "covered": true
+    },
+    {
+     "effect": "stat-trio",
+     "t0": 13.68,
+     "t1": 17.55,
+     "params": {
+      "theme": "light",
+      "accent": "1D2A5E",
+      "items": [
+       [
+        "42",
+        "cities"
+       ],
+       [
+        "2.4k",
+        "people"
+       ],
+       [
+        "1",
+        "room"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "ink-halo",
+     "t0": 17.5,
+     "t1": 21.55,
+     "params": {
+      "theme": "light",
+      "accent": "1D2A5E",
+      "note": "say hi"
+     }
+    },
+    {
+     "effect": "word-wheel",
+     "t0": 21.5,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "1D2A5E",
+      "words": [
+       "Mentors",
+       "Friends",
+       "Clients",
+       "Partners",
+       "People"
+      ],
+      "note": "find your"
+     },
+     "covered": true
+    },
+    {
+     "effect": "year-grid",
+     "t0": 10.0,
+     "t1": 14.0,
+     "params": {
+      "l1": "One year",
+      "l2": "of meeting up",
+      "bg": "FFE9D2",
+      "accent": "E8364F",
+      "enter": "up",
+      "exit": "left"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "emerald",
+    "wall": "#14305A",
+    "mix": 0.94,
+    "zoom": 1.08
+   },
+   "s": 0,
+   "cut": 12.9,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "echo-clones",
+     "t0": 0.3,
+     "t1": 4.05,
+     "params": {
+      "theme": "dark",
+      "accent": "E8364F",
+      "word": "Together.",
+      "deep": "1A0B1E"
+     }
+    },
+    {
+     "effect": "voice-wave",
+     "t0": 4.0,
+     "t1": 8.05,
+     "params": {
+      "theme": "dark",
+      "accent": "FFB46B",
+      "title": "Group call",
+      "time": 128
+     }
+    },
+    {
+     "effect": "day-switch",
+     "t0": 8.0,
+     "t1": 13.0,
+     "params": {
+      "theme": "dark",
+      "accent": "FFB46B",
+      "off": "Alone",
+      "on": "Together",
+      "colOn": "E8364F",
+      "size": 200
+     },
+     "covered": true
+    },
+    {
+     "effect": "card-ring",
+     "t0": 15.68,
+     "t1": 20.55,
+     "params": {
+      "theme": "dark",
+      "accent": "FFB46B",
+      "cards": [
+       [
+        "Chat",
+        "mail",
+        "E8364F"
+       ],
+       [
+        "Calls",
+        "mic",
+        "FFB46B"
+       ],
+       [
+        "Meet",
+        "globe",
+        "FFFFFF"
+       ],
+       [
+        "Learn",
+        "star",
+        "7FA8FF"
+       ],
+       [
+        "Share",
+        "heart",
+        "FF7AB6"
+       ],
+       [
+        "Help",
+        "user",
+        "2FC6A0"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "notify-stack",
+     "t0": 20.5,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "FFB46B",
+      "items": [
+       {
+        "app": "Community",
+        "time": "now",
+        "title": "Maya joined",
+        "body": "Lisbon, 2 minutes ago",
+        "icon": "bag",
+        "color": "E8364F"
+       },
+       {
+        "app": "Community",
+        "time": "now",
+        "title": "Ade joined",
+        "body": "Lagos, just now",
+        "icon": "bag",
+        "color": "FFB46B"
+       },
+       {
+        "app": "Community",
+        "time": "now",
+        "title": "Meet-up on Friday",
+        "body": "24 people are going",
+        "icon": "card",
+        "color": "3E7BFF"
+       }
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "card-deck",
+     "t0": 12.0,
+     "t1": 16.0,
+     "params": {
+      "cards": [
+       [
+        "Lisbon",
+        "sun",
+        "E8364F"
+       ],
+       [
+        "Lagos",
+        "heart",
+        "FFB46B"
+       ],
+       [
+        "Seoul",
+        "star",
+        "FFE9D2"
+       ],
+       [
+        "Bogot\u00e1",
+        "bolt",
+        "3E7BFF"
+       ],
+       [
+        "Mumbai",
+        "globe",
+        "FF7AB6"
+       ]
+      ],
+      "line": "Five cities.",
+      "sub": "One table.",
+      "bg": "120C24",
+      "enter": "doors",
+      "exit": "iris"
+     }
+    }
+   ]
+  }
+ ]
+}

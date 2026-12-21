@@ -1,0 +1,403 @@
+{
+ "T": 25,
+ "music": {
+  "bed": "bed_classy",
+  "start": 0,
+  "tempo": 1.0,
+  "semis": 0,
+  "tone": ""
+ },
+ "frame": {
+  "bg": "#0E0C0B",
+  "gap": 14,
+  "margin": 16,
+  "radius": 30,
+  "intro": "rise",
+  "outro": "scale",
+  "order": [
+   0,
+   1,
+   3,
+   2
+  ]
+ },
+ "tiles": [
+  {
+   "look": {
+    "clip": "noir"
+   },
+   "s": 0,
+   "cut": 12.2,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "flip-clock",
+     "t0": 0.3,
+     "t1": 4.85,
+     "params": {
+      "theme": "dark",
+      "accent": "FF6B2C",
+      "value": "05:00",
+      "label": "before the world wakes"
+     }
+    },
+    {
+     "effect": "focus-lock",
+     "t0": 4.8,
+     "t1": 10.0,
+     "params": {
+      "theme": "dark",
+      "accent": "FF8A4F",
+      "word": "Focus."
+     },
+     "covered": true
+    },
+    {
+     "effect": "dial-rings",
+     "t0": 12.88,
+     "t1": 17.45,
+     "params": {
+      "theme": "dark",
+      "accent": "FF6B2C",
+      "to": 90,
+      "unit": "min",
+      "label": "deep work"
+     }
+    },
+    {
+     "effect": "ink-halo",
+     "t0": 17.4,
+     "t1": 21.05,
+     "params": {
+      "theme": "dark",
+      "accent": "FF6B2C",
+      "note": "in the zone"
+     }
+    },
+    {
+     "effect": "spotlight",
+     "t0": 21.0,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "FFD9B8",
+      "word": "Flow."
+     },
+     "covered": true
+    },
+    {
+     "effect": "type-wall",
+     "t0": 9.0,
+     "t1": 13.2,
+     "params": {
+      "a": "LESS",
+      "b": "NOISE",
+      "hot": "FOCUS",
+      "line": "one thing at a time",
+      "bg": "14100E",
+      "accent": "FF6B2C",
+      "enter": "barn",
+      "exit": "left"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "grey",
+    "wall": "#EFE5D6",
+    "mix": 0.94
+   },
+   "s": 0,
+   "cut": 12.4,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "notify-stack",
+     "t0": 0.3,
+     "t1": 4.25,
+     "params": {
+      "theme": "light",
+      "accent": "E8562A",
+      "items": [
+       {
+        "app": "Messages",
+        "time": "now",
+        "title": "Muted",
+        "body": "42 chats can wait",
+        "icon": "bag",
+        "color": "E8562A"
+       },
+       {
+        "app": "Calendar",
+        "time": "now",
+        "title": "Blocked",
+        "body": "9:00 to 10:30, deep work",
+        "icon": "card",
+        "color": "1B1B1E"
+       },
+       {
+        "app": "Phone",
+        "time": "now",
+        "title": "Do not disturb",
+        "body": "On until noon",
+        "icon": "bag",
+        "color": "2F6B5B"
+       }
+      ]
+     }
+    },
+    {
+     "effect": "day-switch",
+     "t0": 4.2,
+     "t1": 7.85,
+     "params": {
+      "theme": "light",
+      "accent": "E8562A",
+      "off": "Loud",
+      "on": "Quiet",
+      "colOn": "E8562A"
+     }
+    },
+    {
+     "effect": "weight-wave",
+     "t0": 7.8,
+     "t1": 12.4,
+     "params": {
+      "theme": "light",
+      "accent": "E8562A",
+      "word": "BREATHE"
+     },
+     "covered": true
+    },
+    {
+     "effect": "checklist",
+     "t0": 15.28,
+     "t1": 20.45,
+     "params": {
+      "theme": "light",
+      "accent": "E8562A",
+      "title": "Today",
+      "items": [
+       "One big task",
+       "One small win",
+       "Phone away"
+      ]
+     }
+    },
+    {
+     "effect": "sun-disc",
+     "t0": 20.4,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "E8562A",
+      "text": "SLOW IS SMOOTH \u00b7 SMOOTH IS FAST \u00b7 ",
+      "color": "E8562A",
+      "c2": "F6C79B"
+     },
+     "covered": true
+    },
+    {
+     "effect": "wave-field",
+     "t0": 11.4,
+     "t1": 15.6,
+     "params": {
+      "bg": "1A0D08",
+      "accent": "FF7A3D",
+      "c2": "B5442A",
+      "l1": "Protect the",
+      "l2": "first hour",
+      "enter": "up",
+      "exit": "down"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "coral",
+    "wall": "#D9502B",
+    "mix": 0.94,
+    "zoom": 1.08
+   },
+   "s": 0,
+   "cut": 12.7,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "pop-frame",
+     "t0": 0.3,
+     "t1": 4.85,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE3C2",
+      "word": "Deep",
+      "sub": "work, no phone",
+      "color": "1B1613"
+     }
+    },
+    {
+     "effect": "streak-grid",
+     "t0": 4.8,
+     "t1": 10.6,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE3C2",
+      "days": 30,
+      "title": "day streak"
+     },
+     "covered": true
+    },
+    {
+     "effect": "type-orbit",
+     "t0": 13.48,
+     "t1": 17.45,
+     "params": {
+      "theme": "dark",
+      "accent": "FFFFFF",
+      "text": "ONE THING AT A TIME \u00b7 "
+     }
+    },
+    {
+     "effect": "keycaps",
+     "t0": 17.4,
+     "t1": 21.65,
+     "params": {
+      "theme": "dark",
+      "accent": "1B1613",
+      "keys": [
+       "\u2318",
+       "D"
+      ],
+      "word": "Quiet."
+     }
+    },
+    {
+     "effect": "stat-trio",
+     "t0": 21.6,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "FFE3C2",
+      "items": [
+       [
+        "1",
+        "goal"
+       ],
+       [
+        "90",
+        "minutes"
+       ],
+       [
+        "0",
+        "tabs"
+       ]
+      ]
+     },
+     "covered": true
+    },
+    {
+     "effect": "year-grid",
+     "t0": 9.6,
+     "t1": 13.8,
+     "params": {
+      "l1": "One year",
+      "l2": "of deep work",
+      "bg": "F3EADC",
+      "accent": "E8562A",
+      "enter": "up",
+      "exit": "left"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "sand"
+   },
+   "s": 0,
+   "cut": 12.9,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "search-bar",
+     "t0": 0.3,
+     "t1": 4.25,
+     "params": {
+      "theme": "light",
+      "accent": "E8562A",
+      "query": "how to get focus back",
+      "results": [
+       "Close every tab",
+       "One task, one timer",
+       "Walk, then start"
+      ],
+      "pick": 2
+     }
+    },
+    {
+     "effect": "voice-wave",
+     "t0": 4.2,
+     "t1": 8.45,
+     "params": {
+      "theme": "light",
+      "accent": "E8562A",
+      "title": "Brown noise",
+      "time": 90
+     }
+    },
+    {
+     "effect": "giant-digits",
+     "t0": 8.4,
+     "t1": 13.0,
+     "params": {
+      "theme": "light",
+      "accent": "E8562A",
+      "value": "01",
+      "unit": "priority"
+     },
+     "covered": true
+    },
+    {
+     "effect": "karaoke",
+     "t0": 15.88,
+     "t1": 20.45,
+     "params": {
+      "theme": "light",
+      "accent": "FFB07A",
+      "lines": [
+       "Do less.",
+       "Finish",
+       "more."
+      ]
+     }
+    },
+    {
+     "effect": "player-card",
+     "t0": 20.4,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "E8562A",
+      "title": "Deep focus",
+      "sub": "Ninety minutes"
+     },
+     "covered": true
+    },
+    {
+     "effect": "big-roll",
+     "t0": 12.0,
+     "t1": 16.2,
+     "params": {
+      "value": "1,440",
+      "label": "minutes, spent well",
+      "bg": "E8562A",
+      "enter": "right",
+      "exit": "right"
+     }
+    }
+   ]
+  }
+ ]
+}

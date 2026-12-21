@@ -183,3 +183,35 @@ on the frame's optical centre. `tools/backdrop.py` also has three procedural stu
   expect to tune positions and sizes on real talking-head shots.
 - Vol.2 candidates (person cut-out effects, word roller, highlighter sweep and more) are listed at the end
   of `REFERENCES.md`.
+
+## Ten 2x2 grid videos
+
+`out/grids/final/01.mp4` ... `10.mp4`: 25 s each, 1080x1920, 30 fps. Four people per video, six designed beats per person
+(five inside the shot, one full-frame), 46 new pieces, twelve studio clips. Every video has its own cast, wall colours,
+palette, copy, frame and arrival.
+
+| # | Theme | Palette |
+| --- | --- | --- |
+| 01 | Focus | charcoal, cream, burnt orange |
+| 02 | Launch day | electric blue, lime, white |
+| 03 | Creator studio | violet, rose, ink |
+| 04 | Money | forest, mint, gold |
+| 05 | AI agents | ice, navy, signal violet |
+| 06 | Brand and design | butter, sage, red, pine |
+| 07 | Community | coral, navy, sunset |
+| 08 | Habits | olive, clay, cream |
+| 09 | Learning | sunflower, indigo, teal |
+| 10 | Night | wine, black, ember |
+
+```bash
+tools/smooth.sh amber                                   # raw 24 fps clip -> true 30 fps, 3/4 speed
+python3 tools/matte30.py modnet.onnx amber              # person cut-out + steady head track
+python3 grids/build.py                                  # grids/sheets.py (the cue sheets) -> grids/01.json ... 10.json
+node tools/grid.js grids/01.json out/grids/01.mp4       # builds the looks (tools/variant.py), renders four tiles, composes the frame
+python3 tools/score_grid.py grids/01.json out/grids/01.mp4 out/grids/final/01.mp4
+python3 tools/check_grid.py out/grids/final/01.mp4      # one-frame flashes, frozen frames, length, loudness
+```
+
+- `tools/variant.py` makes a look of a clip: crop, mirror, and a repainted studio wall that keeps the wall's own light. The person is left as shot.
+- The footage restarts once per tile, always underneath the full-frame beat.
+- `web/engine/kit.js` holds the shared helpers (type, glass, icons, full-frame covers) that the newer effects use.

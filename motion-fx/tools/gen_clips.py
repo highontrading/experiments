@@ -39,6 +39,25 @@ LOOKS = {
 }
 
 
+# second set: eight new people and sets. "They" wording, empty upper third for graphics, same static framing.
+COMMON2 = ("Full body in frame from head to shoes, centred, the person fairly small in the frame, the top third of the image is completely "
+           "empty clean backdrop above the head. The studio floor in front is completely empty and clean, an unobstructed view of the whole "
+           "body. Perfectly static framing, the shot never moves, shot on a 35mm lens. Talking directly to the viewer the whole time with calm, "
+           "natural hand gestures and small nods, staying in the same seat and pose. Clean premium commercial look, crisp focus, natural skin "
+           "texture, photorealistic. No text, no logos, no graphics.")
+V = "Photorealistic 9:16 vertical studio video. "
+LOOKS.update({k: V + v + " " + COMMON2 for k, v in {
+    "sage": "An elegant woman in her thirties with shoulder-length dark brown hair, cream tailored suit and white sneakers, sits upright on a simple light oak stool in a soft sage-green seamless photo-studio cyclorama, soft diffused daylight.",
+    "amber": "A creative man in his forties with a short grey-flecked beard and round glasses, brown suede overshirt, white t-shirt, dark jeans and tan boots, sits on a terracotta plaster plinth in a warm mustard-amber seamless photo-studio cyclorama, warm soft light.",
+    "lilac": "A confident young woman with a short black bob, black turtleneck, wide grey trousers and black loafers, sits on a minimal chrome chair in a pale lilac seamless photo-studio cyclorama, soft bright even light.",
+    "noir": "A calm young man with a shaved head, charcoal grey hoodie, black trousers and white sneakers, sits on a low black cube in a pure black seamless photo studio, soft key light from the left and a clean cool rim light outlining the head and shoulders.",
+    "cobalt": "An energetic young woman with long braided hair, plain white t-shirt, white trousers and white sneakers, sits on a glossy cobalt-blue cube in a vivid cobalt-blue seamless photo-studio cyclorama, monochrome blue set, soft bright light.",
+    "sand": "A distinguished man in his fifties with neat silver hair, navy overshirt, white t-shirt, stone chinos and suede shoes, sits on a tall wooden stool in a warm sand-beige seamless photo-studio cyclorama, soft golden light.",
+    "emerald": "A poised woman in her late twenties with curly auburn hair, ivory knit sweater, camel trousers and white sneakers, sits in a small deep-green velvet armchair in a dark emerald-green seamless photo-studio cyclorama, moody premium lighting.",
+    "coral": "A cheerful young man with wavy light-brown hair, light-blue denim jacket over a white t-shirt, off-white trousers and white sneakers, sits cross-legged on the floor of a soft coral-peach seamless photo-studio cyclorama, soft bright light.",
+}.items()})
+
+
 def call(method, url, body=None):
     req = urllib.request.Request(url, method=method, data=json.dumps(body).encode() if body else None,
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {KEY}"})

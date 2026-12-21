@@ -1,0 +1,431 @@
+{
+ "T": 25,
+ "music": {
+  "bed": "bed",
+  "start": 0,
+  "tempo": 0.96,
+  "semis": -3,
+  "tone": ""
+ },
+ "frame": {
+  "bg": "#05070C",
+  "gap": 8,
+  "margin": 8,
+  "radius": 22,
+  "intro": "wipe",
+  "outro": "center",
+  "order": [
+   0,
+   1,
+   3,
+   2
+  ]
+ },
+ "tiles": [
+  {
+   "look": {
+    "clip": "noir",
+    "flip": true
+   },
+   "s": 0,
+   "cut": 12.4,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "code-window",
+     "t0": 0.3,
+     "t1": 4.217,
+     "params": {
+      "theme": "dark",
+      "accent": "7FE7FF",
+      "lines": [
+       "agent.watch(inbox)",
+       "agent.reply(leads)",
+       "agent.book(calls)"
+      ],
+      "out": "3 calls booked"
+     }
+    },
+    {
+     "effect": "dot-matrix",
+     "t0": 4.167,
+     "t1": 7.863,
+     "params": {
+      "theme": "dark",
+      "accent": "7FE7FF",
+      "word": "AGENT"
+     }
+    },
+    {
+     "effect": "echo-clones",
+     "t0": 7.813,
+     "t1": 12.458,
+     "params": {
+      "theme": "dark",
+      "accent": "3E7BFF",
+      "word": "Five of you.",
+      "deep": "050B1E"
+     },
+     "covered": true
+    },
+    {
+     "effect": "iso-bars",
+     "t0": 15.305,
+     "t1": 20.362,
+     "params": {
+      "theme": "dark",
+      "accent": "7FE7FF",
+      "tag": "+240%"
+     }
+    },
+    {
+     "effect": "spotlight",
+     "t0": 20.312,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "CFEFFF",
+      "word": "Awake."
+     },
+     "covered": true
+    },
+    {
+     "effect": "node-graph",
+     "t0": 11.458,
+     "t1": 15.625,
+     "params": {
+      "bg": "070B14",
+      "accent": "7FE7FF",
+      "title": "Runs itself",
+      "enter": "down",
+      "exit": "down"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "white",
+    "wall": "#DCE7F6",
+    "mix": 0.94
+   },
+   "s": 0,
+   "cut": 12.2,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "prompt-box",
+     "t0": 0.3,
+     "t1": 4.738,
+     "params": {
+      "theme": "light",
+      "accent": "3E5BFF",
+      "prompt": "Handle my inbox today",
+      "steps": [
+       "Read 214 emails",
+       "Replied to leads",
+       "Booked 3 calls"
+      ]
+     }
+    },
+    {
+     "effect": "day-switch",
+     "t0": 4.688,
+     "t1": 9.854,
+     "params": {
+      "theme": "light",
+      "accent": "3E5BFF",
+      "off": "Manual",
+      "on": "Auto",
+      "colOn": "3E5BFF"
+     },
+     "covered": true
+    },
+    {
+     "effect": "title-behind",
+     "t0": 12.701,
+     "t1": 17.238,
+     "params": {
+      "theme": "light",
+      "accent": "3E5BFF",
+      "lead": "it never",
+      "word": "Sleeps"
+     }
+    },
+    {
+     "effect": "card-ring",
+     "t0": 17.188,
+     "t1": 21.404,
+     "params": {
+      "theme": "light",
+      "accent": "3E5BFF",
+      "cards": [
+       [
+        "Leads",
+        "user",
+        "3E5BFF"
+       ],
+       [
+        "Email",
+        "mail",
+        "0D1330"
+       ],
+       [
+        "Calls",
+        "bell",
+        "00A6C8"
+       ],
+       [
+        "Notes",
+        "check",
+        "8B7CFF"
+       ],
+       [
+        "Tasks",
+        "bolt",
+        "FF6B4A"
+       ],
+       [
+        "Time",
+        "clock",
+        "7FE7FF"
+       ]
+      ]
+     }
+    },
+    {
+     "effect": "word-wheel",
+     "t0": 21.354,
+     "t1": 25.55,
+     "params": {
+      "theme": "light",
+      "accent": "3E5BFF",
+      "words": [
+       "Emails",
+       "Calls",
+       "Quotes",
+       "Invoices",
+       "Follow-ups"
+      ],
+      "note": "handled"
+     },
+     "covered": true
+    },
+    {
+     "effect": "wave-field",
+     "t0": 8.854,
+     "t1": 13.021,
+     "params": {
+      "bg": "050A1C",
+      "accent": "7FE7FF",
+      "c2": "3E5BFF",
+      "l1": "Work happens",
+      "l2": "without you",
+      "enter": "up",
+      "exit": "down"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "cobalt",
+    "wall": "#101B4A",
+    "mix": 0.94,
+    "zoom": 1.12
+   },
+   "s": 0,
+   "cut": 12.7,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "chat-bubbles",
+     "t0": 0.3,
+     "t1": 5.258,
+     "params": {
+      "theme": "dark",
+      "accent": "3E7BFF",
+      "a": "Did you reply yet?",
+      "b": "All 214 of them.",
+      "from": 6
+     }
+    },
+    {
+     "effect": "ink-halo",
+     "t0": 5.208,
+     "t1": 10.896,
+     "params": {
+      "theme": "dark",
+      "accent": "7FE7FF",
+      "note": "already did"
+     },
+     "covered": true
+    },
+    {
+     "effect": "checklist",
+     "t0": 13.222,
+     "t1": 17.238,
+     "params": {
+      "theme": "dark",
+      "accent": "3E7BFF",
+      "title": "Overnight",
+      "items": [
+       "Sort the inbox",
+       "Chase invoices",
+       "Prep tomorrow"
+      ]
+     }
+    },
+    {
+     "effect": "film-strip",
+     "t0": 17.188,
+     "t1": 21.404,
+     "params": {
+      "theme": "dark",
+      "accent": "7FE7FF",
+      "label": "It edits, too."
+     }
+    },
+    {
+     "effect": "type-orbit",
+     "t0": 21.354,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "7FE7FF",
+      "text": "ALWAYS ON \u00b7 NEVER TIRED \u00b7 ",
+      "band": true
+     },
+     "covered": true
+    },
+    {
+     "effect": "globe-arcs",
+     "t0": 9.896,
+     "t1": 13.542,
+     "params": {
+      "bg": "050B1E",
+      "accent": "7FE7FF",
+      "value": 24,
+      "unit": "hours a day",
+      "line": "every time zone",
+      "enter": "iris",
+      "exit": "up"
+     }
+    }
+   ]
+  },
+  {
+   "look": {
+    "clip": "lilac",
+    "wall": "#151A2C",
+    "mix": 0.94,
+    "flip": true
+   },
+   "s": 0,
+   "cut": 12.9,
+   "s2": 0,
+   "items": [
+    {
+     "effect": "search-bar",
+     "t0": 0.3,
+     "t1": 4.217,
+     "params": {
+      "theme": "dark",
+      "accent": "8B7CFF",
+      "query": "what can an agent do",
+      "results": [
+       "Answer every lead",
+       "Fill your calendar",
+       "Write the first draft"
+      ],
+      "pick": 2
+     }
+    },
+    {
+     "effect": "dial-rings",
+     "t0": 4.167,
+     "t1": 8.383,
+     "params": {
+      "theme": "dark",
+      "accent": "A99BFF",
+      "to": 87,
+      "unit": "%",
+      "label": "handled for you",
+      "pct": 0.87
+     }
+    },
+    {
+     "effect": "voice-wave",
+     "t0": 8.333,
+     "t1": 12.979,
+     "params": {
+      "theme": "dark",
+      "accent": "A99BFF",
+      "title": "Calling a lead",
+      "time": 64
+     },
+     "covered": true
+    },
+    {
+     "effect": "notify-stack",
+     "t0": 15.826,
+     "t1": 20.883,
+     "params": {
+      "theme": "dark",
+      "accent": "A99BFF",
+      "items": [
+       {
+        "app": "Agent",
+        "time": "now",
+        "title": "Lead answered",
+        "body": "Replied in 9 seconds",
+        "icon": "bag",
+        "color": "8B7CFF"
+       },
+       {
+        "app": "Agent",
+        "time": "now",
+        "title": "Call booked",
+        "body": "Friday, 11:00",
+        "icon": "card",
+        "color": "3E7BFF"
+       },
+       {
+        "app": "Agent",
+        "time": "now",
+        "title": "Invoice sent",
+        "body": "Paid 4 minutes later",
+        "icon": "card",
+        "color": "00A6C8"
+       }
+      ]
+     }
+    },
+    {
+     "effect": "weight-wave",
+     "t0": 20.833,
+     "t1": 25.55,
+     "params": {
+      "theme": "dark",
+      "accent": "A99BFF",
+      "word": "AUTOPILOT"
+     },
+     "covered": true
+    },
+    {
+     "effect": "bento-dashboard",
+     "t0": 11.979,
+     "t1": 16.146,
+     "params": {
+      "bg": "090B16",
+      "accent": "A99BFF",
+      "title": "While you slept",
+      "revenue": 9640,
+      "ring": 0.87,
+      "ringLabel": "Automated"
+     }
+    }
+   ]
+  }
+ ]
+}

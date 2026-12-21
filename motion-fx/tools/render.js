@@ -65,7 +65,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="styles
   background-image:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/></filter><rect width='360' height='360' filter='url(%23n)'/></svg>&quot;)"></div>
 <script>window.MFX_POST = (f, sc) => { const g = document.getElementById("mfgrain"); g.style.backgroundPosition = ((f * 137) % 360) + "px " + ((f * 211) % 360) + "px";
   const fr = document.getElementById("frame"); fr.style.transformOrigin = "50% 50%"; fr.style.transform = sc !== 1 ? "scale(" + sc.toFixed(5) + ")" : "none"; };</script>
-<script>window.CFG = ${JSON.stringify(cfg)};</script><script src="/engine/runtime.js"></script>
+<script>window.CFG = ${JSON.stringify(cfg)};</script><script src="/engine/runtime.js"></script><script src="/engine/kit.js"></script>
 ${ids.map(i => `<script src="/effects/${i}.js"></script>`).join("")}</body></html>`;
 fs.writeFileSync(path.join(job, "page.html"), html);
 
