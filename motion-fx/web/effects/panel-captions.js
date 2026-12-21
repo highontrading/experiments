@@ -37,8 +37,12 @@ FX.def("panel-captions", {
     const DP = [[70, 300], [676, 300], [70, 760], [676, 760]];
     s.dots.forEach((d, i) => { d.style.left = DP[i][0] + "px"; d.style.top = DP[i][1] + "px";
       d.style.opacity = (t > 0.25 + i * 0.05 ? ((Math.floor(k.F / 6 + i * 2) % 5) ? 1 : 0.25) : 0).toFixed(2); });
-    if (!s.fit) s.fit = s.words.map(w => { w.style.display = "inline-block"; w.style.width = "auto"; const ww = w.getBoundingClientRect().width;
-      w.style.width = "760px"; w.style.display = "none"; return Math.min(1, 560 / Math.max(1, ww)); });   // every word fits inside the corner dots
+    // every word fits inside the corner dots. Measured with the panel forced visible: frames render in parallel pages,
+    // and a page whose first frame had the panel shut would measure 0 and keep the word at full size (flicker).
+    if (!s.fit) { const pd = s.panel.style.display; s.panel.style.display = "block";
+      s.fit = s.words.map(w => { const wd = w.style.display; w.style.display = "inline-block"; w.style.width = "auto";
+        const ww = w.getBoundingClientRect().width; w.style.width = "760px"; w.style.display = wd; return Math.min(1, 560 / Math.max(1, ww)); });
+      s.panel.style.display = pd; }
     // words, one per beat: stepped scanline boot-in, white block wipe out
     const t0 = 0.28, B = p.beat, wy = top - py - 240;   // words sit just above the head, the head overlapping their foot
     s.words.forEach((w, i) => {
