@@ -187,7 +187,7 @@ on the frame's optical centre. `tools/backdrop.py` also has three procedural stu
 ## Ten 2x2 grid videos
 
 `out/grids/final/01.mp4` ... `10.mp4`: 25 s each, 1080x1920, 30 fps. Four people per video, six designed beats per person
-(five inside the shot, one full-frame), 46 new pieces, twelve studio clips. Every video has its own cast, wall colours,
+(five inside the shot, one full-frame), 51 new pieces, twelve studio clips. Every video has its own cast, wall colours,
 palette, copy, frame and arrival.
 
 | # | Theme | Palette |
