@@ -1,6 +1,6 @@
 ---
 name: add
-description: Add SOUND FX sound effects to a video and render it with the sounds mixed in. Places named sounds at timestamps or moments ("whoosh on every cut", "coin at 0:12", "riser into the reveal at 0:08", "rain under the intro"), or reads the video's cuts and pauses and picks sounds in a chosen style (clean, punchy, playful, cinematic). Mixes to Instagram loudness (-14 LUFS) and keeps the picture untouched. Use whenever the user wants sound effects, SFX, whooshes or sound design on a video, or wants to change an existing SOUND FX mix.
+description: Add SOUND FX sound effects to a video and render it with the sounds mixed in. Places named sounds at timestamps or moments ("whoosh on every cut", "coin at 0:12", "riser into the reveal at 0:08", "rain under the intro"), or reads the video's cuts and pauses and picks sounds in a chosen style (clean, punchy, playful, cinematic, premium). Mixes to Instagram loudness (-14 LUFS) and keeps the picture untouched. Use whenever the user wants sound effects, SFX, whooshes or sound design on a video, or wants to change an existing SOUND FX mix.
 ---
 
 # SOUND FX: put sounds on a video
@@ -32,7 +32,7 @@ Before your first plan in a session, read `${CLAUDE_SKILL_DIR}/reference/sound-g
 
 - No file named → ask which video, or use the one they attached or the newest video in the folder they shared.
 - From their message: named sounds and times, the moments that matter (reveal, price, punchline, CTA), the energy (calm, hype, funny, cinematic).
-- Nothing said about style → pick from the content: tutorial/business → `clean`; hype/fitness/ads → `punchy`; lifestyle/comedy → `playful`; travel/story/luxury → `cinematic`. At most one short question.
+- Nothing said about style → pick from the content: tutorial/business → `clean`; hype/fitness/ads → `punchy`; lifestyle/comedy → `playful`; travel/story/luxury → `cinematic`; SaaS/app/product/UI motion → `premium`. At most one short question.
 
 ## Step 2: read the video
 
@@ -42,7 +42,7 @@ Before your first plan in a session, read `${CLAUDE_SKILL_DIR}/reference/sound-g
 
 ## Step 3: plan
 
-Quick start: `python3 "<ENGINE>" auto "<video>" --style <style> --density low|medium|high` writes `<video name>.sfx/plan.json` with a sound on the cuts, an opener and an ending. Then **edit the plan** for the user's specific moments; never ship the auto plan blindly.
+Quick start: `python3 "<ENGINE>" auto "<video>" --style clean|punchy|playful|cinematic|premium --density low|medium|high` writes `<video name>.sfx/plan.json` with a sound on the cuts, an opener and an ending. Then **edit the plan** for the user's specific moments; never ship the auto plan blindly.
 
 Plan format:
 

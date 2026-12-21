@@ -12,6 +12,7 @@ PACKS = [
     ("08", "magic", "Magic & Shimmer", "Sparkles, chimes, wand swishes, reveals and teleports"),
     ("09", "meme", "Meme & Reaction", "Boings, scratches, buzzers, stings and comedy hits"),
     ("10", "foley", "Foley & Ambience", "Camera, paper, footsteps, rain, wind, fire, room tones and more"),
+    ("11", "saas", "SaaS & UI Motion", "Glass taps, haptics, toggles, sliders, modals and blooms for premium product edits"),
 ]
 PACK = {p[1]: p for p in PACKS}
 

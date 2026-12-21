@@ -27,9 +27,10 @@ import packs_motion  # noqa: E402,F401
 import packs_digital  # noqa: E402,F401
 import packs_fun  # noqa: E402,F401
 import packs_foley  # noqa: E402,F401
+import packs_saas  # noqa: E402,F401
 
 BUNDLE = "SOUND FX"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def seed_for(name, v):

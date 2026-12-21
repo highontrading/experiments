@@ -219,6 +219,9 @@ STYLES = {
                 "open": "magic-sparkle-01", "end": "meme-ta-da", "vol": -14},
     "cinematic": {"cut": ["whoosh-air-whoosh-01", "whoosh-deep-sub-whoosh-02", "whoosh-air-whoosh-03", "riser-suction-01"],
                   "open": "impact-trailer-braam-02", "end": "impact-cinematic-boom-01", "vol": -14},
+    "premium": {"cut": ["saas-micro-swish-01", "saas-glass-tap-02", "saas-micro-swish-02", "saas-soft-thock-01",
+                        "saas-glass-swipe", "saas-glass-tap-01"],
+                "open": "saas-modal-open", "end": "saas-logo-bloom", "vol": -15},
 }
 DENSITY_GAP = {"low": 3.0, "medium": 1.6, "high": 0.8}
 

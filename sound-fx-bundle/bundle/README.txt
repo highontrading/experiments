@@ -1,5 +1,5 @@
 SOUND FX
-212 premium sound effects for your videos · 10 packs · WAV (48 kHz / 24-bit) + MP3 (320 kbps)
+250 premium sound effects for your videos · 11 packs · WAV (48 kHz / 24-bit) + MP3 (320 kbps)
 
 Thank you for buying SOUND FX. Every sound was designed from scratch, so you can use them in all of your
 videos, including paid client work, with no royalties and no copyright claims. Read LICENSE.txt for the
@@ -19,6 +19,9 @@ WHAT'S INSIDE
   09 Meme & Reaction          20   boing, record scratch, sad trombone, crickets, buzzer, rimshot, ta-da
   10 Foley & Ambience         25   camera, paper, footsteps, knock, applause + seamless loops: rain, wind,
                                    fireplace, ocean, city, room tone, vinyl, projector, clock
+  11 SaaS & UI Motion         38   premium product-edit sounds tuned to one key: glass taps, haptic
+                                   ticks, trackpad clicks, toggles, picker, slider, modals, morphs,
+                                   marimba notifications, loading shimmer, logo bloom
 
   Every pack folder has a WAV folder (best quality, use these in your editor) and an MP3 folder (small
   files for phones and quick previews).
@@ -51,6 +54,7 @@ EDITING CHEAT SHEET
   The reveal itself    Cinematic Boom, Magic Reveal, Trailer Braam, Ta-Da
   Captions / stickers  Pop, Text Pop, Like
   Screen recordings    Mouse/Soft Click, Tap, Typing Short, Notification, Success
+  SaaS / app promos    Glass Tap, Trackpad Click, Glass Toggle, Slider Drag, Modal Open, Logo Bloom
   Numbers & money      Counter Ticks, Coin, Cash Register, Payment Received
   Comedy beats         Boing, Record Scratch, Bonk, Crickets, Sad Trombone, Rimshot
   Mood under a scene   Rain, Fireplace, City Ambience, Room Tone, Vinyl Crackle

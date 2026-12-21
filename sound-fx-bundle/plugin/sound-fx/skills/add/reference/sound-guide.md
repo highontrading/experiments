@@ -1,7 +1,13 @@
 # Choosing sounds: the editor's guide
 
 Look ids up with `list --find "<words>"` or `list --pack <key>`. Packs: `whoosh`, `impact`, `riser`, `glitch`, `ui`,
-`typing`, `reward`, `magic`, `meme`, `foley`.
+`typing`, `reward`, `magic`, `meme`, `foley`, `saas`.
+
+**SaaS / app / product edits:** prefer the `saas` pack. It is tuned to C major pentatonic, so its tones layer cleanly:
+`saas-glass-tap-01..03` (taps), `saas-trackpad-click` (cursor clicks), `saas-button-press`, `saas-glass-toggle-01/02`,
+`saas-picker-scroll`, `saas-slider-drag`, `saas-micro-swish-01/02` (cards), `saas-panel-slide`, `saas-magnet-snap`,
+`saas-modal-open` / `-close`, `saas-morph-01/02`, `saas-notification-01/02`, `saas-success`, `saas-error`,
+`saas-number-roll` (metrics), `saas-loading-shimmer`, `saas-logo-bloom` (end card).
 
 ## By moment
 
@@ -61,3 +67,4 @@ Mixing happens before loudness normalisation, so think relative to the voice:
 | `punchy` | swishes plus punches and slams | motivation, fitness, hype edits, ads |
 | `playful` | pops, bloops, twinkles | lifestyle, food, kids, comedy, cute |
 | `cinematic` | airy and deep whooshes, braam, boom | travel, trailers, storytelling, luxury |
+| `premium` | glass taps, micro swishes, soft thocks, logo bloom | SaaS, apps, product launches, UI motion, tech |
