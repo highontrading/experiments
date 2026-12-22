@@ -18,6 +18,7 @@ import json, os, sys, time, urllib.error, urllib.parse, urllib.request, uuid
 API = "v27.0"
 GRAPH = f"https://graph.facebook.com/{API}"
 RUPLOAD = f"https://rupload.facebook.com/ig-api-upload/{API}"
+BLOCKED = {"moneytheory.co"}  # the owner doesn't want Post Desk to use these, even if the token can
 
 
 class Fail(Exception):
@@ -60,7 +61,7 @@ def pages():
         if after:
             q["after"] = after
         r = call("GET", f"{GRAPH}/me/accounts", q)
-        out += [p for p in r.get("data", []) if p.get("instagram_business_account")]
+        out += [p for p in r.get("data", []) if (p.get("instagram_business_account") or {}).get("username") not in BLOCKED | {None}]
         after = r.get("paging", {}).get("cursors", {}).get("after") if r.get("paging", {}).get("next") else None
         if not after:
             return out
