@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post Desk</title>
+<meta name="claude:search" content="A posting desk for Instagram. Drop in videos and photos, write captions, choose an account, mark each one as a normal post, a trial reel or a story, and press Post. Shows what is waiting, posting, live or failed. Similar to a social media scheduler or publisher such as Buffer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#eef5fb);--soft:light-dark(#55657a,#a5b6c8);--band:light-dark(#4fb3e8,#14496a);--bandink:light-dark(#10223a,#eef5fb);--line:light-dark(#d5dfe8,#26394f);--field:light-dark(#ffffff,#101f32);--go:#ff7a1a;--goink:#10223a;--bad:light-dark(#b3201a,#ff9a90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:36px}h2{font-size:24px}
+p{margin:0}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+header{background:var(--band);color:var(--bandink);padding:28px 0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.accts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-weight:500}
+#drop{margin-top:20px;padding:24px;border:2px dashed currentColor;border-radius:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#drop.over{background:#ffffff40}
+#drop p{flex:1 1 260px}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
+button.go{background:var(--go);color:var(--goink);border-color:var(--go)}
+button.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+main.wrap{padding-top:32px;padding-bottom:64px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bar+p{color:var(--soft)}
+article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.media{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;align-self:start;border-radius:10px}
+.media>*{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--line);scroll-snap-align:start;border-radius:10px}
+.form{display:grid;gap:12px}
+textarea{width:100%;min-height:96px;resize:vertical}
+textarea,select{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+select{min-height:44px;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.modes{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.modes label{position:relative;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:500}
+.modes label+label{border-left:1px solid var(--line)}
+.modes input{position:absolute;opacity:0;inset:0}
+.modes label:has(:checked){background:var(--ink);color:var(--bg)}
+.modes label:has(:disabled){opacity:.4;cursor:not-allowed}
+.modes label:has(:focus-visible){outline:3px solid var(--go);outline-offset:-3px}
+.note{color:var(--soft);font-size:14px}
+.err{color:var(--bad);font-weight:500;overflow-wrap:anywhere}
+#msg{margin-bottom:20px}
+.done{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.done p:first-child{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a{color:inherit;font-weight:600}
+section+section{margin-top:44px}
+@media(max-width:560px){article{grid-template-columns:minmax(0,1fr)}.media{width:150px}.modes{width:100%}.modes label{flex:1;padding:10px 8px;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div><h1>Post Desk</h1><div class="accts" id="accts">Loading your accounts…</div></div>
+    <button id="check" hidden>Check my accounts</button>
+  </div>
+  <div id="drop">
+    <p><strong>Drop videos and photos here.</strong><br>Each file becomes its own post. MP4, JPG, PNG or WebP, up to 32 MB each.</p>
+    <button class="dark" id="add">Add posts</button>
+    <button id="addc">Add a carousel</button>
+    <input type="file" id="files" multiple hidden accept="video/mp4,image/jpeg,image/png,image/webp">
+  </div>
+</div></header>
+<main class="wrap">
+  <p id="msg" class="err" role="status" hidden></p>
+  <section>
+    <div class="bar"><h2>Ready to post</h2><button class="go" id="all" hidden>Post all</button></div>
+    <p id="empty">Loading…</p>
+    <div id="list"></div>
+  </section>
+  <section id="postedbox" hidden>
+    <div class="bar"><h2>Posted</h2><button id="clear">Clear list and files</button></div>
+    <p class="note">Clearing removes them from this page only. They stay on Instagram.</p>
+    <div id="posted"></div>
+  </section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const CCR = "Claude Code Remote", MAX = 32 * 1024 * 1024;
+let db, assets, mcp, accounts = [], posts = new Map(), carousel = false, loaded = false;
+const cards = new Map(), timers = new Map(), unsaved = {};
+
+const h = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k in e ? e[k] = v : e.setAttribute(k, v);
+  e.append(...kids);
+  return e;
+};
+const say = t => { $("msg").textContent = t || ""; $("msg").hidden = !t; };
+const why = e => (e && e.message) || "Something went wrong.";
+const remember = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+
+// A second press confirms, because posting and deleting can't be undone from here.
+const twice = (btn, ask, run) => {
+  let t;
+  btn.onclick = async () => {
+    if (!btn.dataset.sure) {
+      const label = btn.textContent;
+      btn.dataset.sure = "1"; btn.textContent = ask();
+      t = setTimeout(() => { delete btn.dataset.sure; btn.textContent = label; }, 5000);
+      btn._label = label; return;
+    }
+    clearTimeout(t); delete btn.dataset.sure; btn.textContent = btn._label;
+    btn.disabled = true;
+    try { await run(); } catch (e) { say(why(e)); } finally { btn.disabled = false; }
+  };
+};
+
+const problem = p => {
+  if (!p.account) return "Choose an account.";
+  if (!accounts.some(a => a.username === p.account)) return "This account isn't connected.";
+  const one = p.media.length === 1, vid = one && p.media[0].type === "video";
+  if (p.mode === "trial" && !vid) return "Trial reels need one video.";
+  if (p.mode === "story" && !one) return "Stories take one file.";
+  const long = p.media.find(m => m.type === "video" && (m.dur < 3 || m.dur > (p.mode === "story" ? 60 : 900)));
+  if (long) return p.mode === "story" ? "Story videos must be 3 to 60 seconds." : "Videos must be 3 seconds to 15 minutes.";
+  return "";
+};
+
+async function flush(id) {
+  clearTimeout(timers.get(id)); timers.delete(id);
+  if (!(id in unsaved)) return;
+  const caption = unsaved[id];
+  await db.doc("posts/" + id).update({ caption });
+  if (unsaved[id] === caption) delete unsaved[id];
+}
+const save = (id, data) => db.doc("posts/" + id).update(data).catch(e => say("Not saved: " + why(e)));
+
+async function send(ids) {
+  say("");
+  if (!mcp) throw new Error("This page can't start the posting job here. Open it on claude.ai, signed in as the owner.");
+  const byJob = new Map();
+  for (const id of ids) {
+    await flush(id);
+    const a = accounts.find(x => x.username === posts.get(id).account);
+    byJob.set(a.trigger_id, [...(byJob.get(a.trigger_id) || []), id]);
+  }
+  for (const [trigger_id, list] of byJob) {
+    for (const id of list) await db.doc("posts/" + id).update({ status: "queued", queuedAt: Date.now(), error: "" });
+    try {
+      await mcp.callTool(CCR, "fire_trigger", { trigger_id, text: JSON.stringify({ action: "post", ids: list }) });
+    } catch (e) {
+      for (const id of list) await db.doc("posts/" + id).update({ status: "draft", error: "" });
+      throw new Error("Nothing was posted. The posting job didn't start: " + why(e));
+    }
+  }
+}
+
+function makeCard(id) {
+  const c = { sig: "" }, get = () => posts.get(id);
+  c.media = h("div", { className: "media", tabIndex: 0, "aria-label": "Files in this post" });
+  c.cap = h("textarea", { id: "cap-" + id, placeholder: "Write a caption", maxLength: 2200, "aria-label": "Caption" });
+  c.cap.oninput = () => { unsaved[id] = c.cap.value; clearTimeout(timers.get(id)); timers.set(id, setTimeout(() => flush(id).catch(e => say("Caption not saved: " + why(e))), 700)); };
+  c.acc = h("select", { id: "acc-" + id, "aria-label": "Account" });
+  c.acc.onchange = () => { remember("account", c.acc.value); save(id, { account: c.acc.value }); };
+  c.modes = {};
+  const modes = h("div", { className: "modes", role: "radiogroup", "aria-label": "Post type" },
+    ...[["normal", "Normal"], ["trial", "Trial reel"], ["story", "Story"]].map(([v, t]) => {
+      c.modes[v] = h("input", { type: "radio", name: "mode-" + id, id: v + "-" + id, value: v, onchange: () => save(id, { mode: v }) });
+      return h("label", {}, c.modes[v], t);
+    }));
+  c.grad = h("select", { id: "grad-" + id, "aria-label": "When followers see the trial reel" },
+    h("option", { value: "SS_PERFORMANCE" }, "Show followers if it does well"),
+    h("option", { value: "MANUAL" }, "I'll decide in Instagram"));
+  c.grad.onchange = () => save(id, { graduation: c.grad.value });
+  c.post = h("button", { className: "go" }, "Post now");
+  twice(c.post, () => `Post to @${get().account}?`, () => send([id]));
+  c.del = h("button", {}, "Delete");
+  twice(c.del, () => "Delete for good?", () => remove(id));
+  c.undo = h("button", {}, "Cancel");
+  c.undo.onclick = async () => {
+    const s = await db.doc("posts/" + id).get();
+    if (s.exists && s.data().status === "queued") save(id, { status: "draft" });
+  };
+  c.note = h("p", { className: "note" }); c.err = h("p", { className: "err" });
+  c.el = h("article", {}, c.media, h("div", { className: "form" }, c.cap, h("div", { className: "row" }, c.acc, modes, c.grad), c.err, h("div", { className: "row" }, c.post, c.undo, c.del, c.note)));
+  return c;
+}
+
+function drawCard(id, p) {
+  let c = cards.get(id);
+  if (!c) { cards.set(id, c = makeCard(id)); $("list").append(c.el); }
+  const sig = p.media.map(m => m.id).join();
+  if (sig !== c.sig) {
+    c.sig = sig;
+    c.media.replaceChildren(...p.media.map(m => m.type === "video"
+      ? h("video", { src: "/_blob/" + m.id, controls: true, muted: true, playsInline: true, preload: "metadata" })
+      : h("img", { src: "/_blob/" + m.id, alt: m.name || "Photo" })));
+  }
+  if (!(id in unsaved) && document.activeElement !== c.cap) c.cap.value = p.caption || "";
+  const names = accounts.map(a => a.username);
+  const opts = ["", ...names, ...(p.account && !names.includes(p.account) ? [p.account] : [])];
+  if (c.opts !== opts.join()) { c.opts = opts.join(); c.acc.replaceChildren(...opts.map(n => h("option", { value: n }, n ? "@" + n : "Choose account"))); }
+  c.acc.value = p.account || "";
+  const one = p.media.length === 1;
+  c.modes.normal.disabled = false;
+  c.modes.trial.disabled = !(one && p.media[0].type === "video");
+  c.modes.story.disabled = !one;
+  c.modes[p.mode].checked = true;
+  c.grad.value = p.graduation; c.grad.hidden = p.mode !== "trial";
+  c.cap.hidden = p.mode === "story";
+  const busy = p.status === "queued" || p.status === "posting", bad = problem(p);
+  for (const e of [c.cap, c.acc, c.grad]) e.disabled = busy;
+  if (busy) for (const r of Object.values(c.modes)) r.disabled = true;
+  const unclear = p.status === "failed" && p.maybeLive;
+  c.post.hidden = busy || unclear; c.post.disabled = !!bad;
+  c.del.hidden = busy; c.undo.hidden = p.status !== "queued";
+  c.err.textContent = p.status === "failed" ? p.error || "It didn't post." : ""; c.err.hidden = p.status !== "failed";
+  c.note.textContent = p.status === "queued" ? "Starting the posting job…" : p.status === "posting" ? "Posting to Instagram. You can close this page." : unclear ? "Check Instagram before you post it again." : bad;
+}
+
+async function remove(id) {
+  const p = posts.get(id);
+  clearTimeout(timers.get(id)); delete unsaved[id];
+  await db.doc("posts/" + id).delete();
+  if (assets) for (const m of p.media) await assets.delete(m.id).catch(() => {});
+}
+
+function draw() {
+  if (!loaded) return;
+  const rows = [...posts].sort((a, b) => a[1].createdAt - b[1].createdAt);
+  const open = rows.filter(([, p]) => p.status !== "posted"), done = rows.filter(([, p]) => p.status === "posted").reverse();
+  for (const [id, c] of cards) if (!open.some(([i]) => i === id)) { c.el.remove(); cards.delete(id); }
+  for (const [id, p] of open) drawCard(id, p);
+  $("empty").hidden = open.length > 0;
+  $("empty").textContent = "Nothing here yet. Add a video or photo above to start.";
+  $("all").hidden = open.filter(([, p]) => p.status === "draft").length < 2;
+  $("postedbox").hidden = !done.length;
+  $("posted").replaceChildren(...done.map(([, p]) => {
+    const kind = p.mode === "trial" ? "Trial reel" : p.mode === "story" ? "Story" : p.media.length > 1 ? "Carousel" : p.media[0].type === "video" ? "Reel" : "Photo";
+    const link = /^https:\/\/www\.instagram\.com\//.test(p.permalink || "") ? h("a", { href: p.permalink, target: "_blank", rel: "noopener" }, "Open") : "";
+    return h("div", { className: "done" }, h("p", {}, p.caption || p.media[0].name || kind), link,
+      h("p", { className: "note" }, `${kind} · @${p.account} · ${new Date(p.postedAt || p.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`));
+  }));
+}
+
+function drawAccounts(checking) {
+  $("accts").replaceChildren(...(accounts.length ? accounts.map(a => h("span", {}, "@" + a.username)) : [checking || "No accounts connected yet"]));
+}
+
+const videoInfo = f => new Promise((ok, no) => {
+  const v = document.createElement("video"), u = URL.createObjectURL(f);
+  v.preload = "metadata";
+  v.onloadedmetadata = () => { ok(v.duration); URL.revokeObjectURL(u); };
+  v.onerror = () => { no(new Error("This video can't be read.")); URL.revokeObjectURL(u); };
+  v.src = u;
+});
+// Instagram only accepts JPEG photos, at most 1440 px wide.
+async function toJpeg(f) {
+  const b = await createImageBitmap(f), s = Math.min(1, 1440 / b.width);
+  const c = h("canvas", { width: Math.round(b.width * s), height: Math.round(b.height * s) }), x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
+  return new Promise((ok, no) => c.toBlob(o => o ? ok(o) : no(new Error("This photo can't be read.")), "image/jpeg", .93));
+}
+
+async function upload(f) {
+  if (f.type === "video/quicktime") throw new Error("MOV isn't supported here. Export it as MP4.");
+  if (f.type === "video/mp4") {
+    if (f.size > MAX) throw new Error("It's over 32 MB. Export a smaller file.");
+    const dur = await videoInfo(f), r = await assets.upload(f);
+    return { id: r.id, type: "video", name: f.name, dur: Math.round(dur * 10) / 10 };
+  }
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type)) throw new Error("Use MP4, JPG, PNG or WebP.");
+  const r = await assets.upload(await toJpeg(f));
+  return { id: r.id, type: "image", name: f.name };
+}
+
+async function addFiles(files, group) {
+  if (!files.length) return;
+  if (!db || !assets) return say("Uploads aren't available in this view. Open the page on claude.ai, signed in as the owner.");
+  if (group && (files.length < 2 || files.length > 10)) return say("Choose 2 to 10 files for a carousel.");
+  say(""); $("add").disabled = $("addc").disabled = true;
+  const problems = [], got = [];
+  const last = remember("account"), account = accounts.some(a => a.username === last) ? last : accounts[0]?.username || "";
+  const create = media => db.collection("posts").add({ media, account, mode: "normal", graduation: "SS_PERFORMANCE", caption: "", status: "draft", error: "", createdAt: Date.now() });
+  try {
+    for (const [i, f] of files.entries()) {
+      $("add").textContent = `Uploading ${i + 1} of ${files.length}`;
+      try { const m = await upload(f); group ? got.push(m) : await create([m]); }
+      catch (e) { problems.push(`${f.name}: ${why(e)}`); if (group) break; }
+    }
+    if (group && !problems.length) await create(got);
+    if (group && problems.length) for (const m of got) await assets.delete(m.id).catch(() => {});
+  } catch (e) { problems.push(why(e)); }
+  $("add").disabled = $("addc").disabled = false; $("add").textContent = "Add posts";
+  say(problems.join(" "));
+}
+
+$("add").onclick = () => { carousel = false; $("files").click(); };
+$("addc").onclick = () => { carousel = true; $("files").click(); };
+$("files").onchange = e => { const f = [...e.target.files]; e.target.value = ""; addFiles(f, carousel); };
+for (const t of ["dragover", "dragleave", "drop"]) $("drop").addEventListener(t, e => {
+  e.preventDefault(); $("drop").classList.toggle("over", t === "dragover");
+  if (t === "drop") addFiles([...e.dataTransfer.files], false);
+});
+const ready = () => [...posts].filter(([, p]) => p.status === "draft" && !problem(p)).map(([id]) => id);
+twice($("all"), () => `Post ${ready().length} now?`, async () => {
+  const ids = ready();
+  if (!ids.length) throw new Error("None of these are ready. Choose an account for each one.");
+  await send(ids);
+});
+twice($("clear"), () => "Clear posted?", async () => { for (const [id, p] of [...posts]) if (p.status === "posted") await remove(id); });
+
+async function start(saved) {
+  if (saved && saved.unsaved) Object.assign(unsaved, saved.unsaved);
+  window.claude?.hot?.snapshot?.(() => ({ unsaved }));
+  const use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+  use("assets").then(a => assets = a);
+  use("mcp").then(m => mcp = m);
+  db = await use("db");
+  if (!db) { $("accts").textContent = ""; $("empty").textContent = "Sign in to claude.ai as the owner to use this page."; return; }
+  const slow = setTimeout(() => $("empty").textContent = "Your posts can't be reached yet. Still trying…", 10000);
+  const lost = e => { clearTimeout(slow); $("empty").hidden = false; $("empty").textContent = "Your posts can't be loaded: " + why(e); };
+  db.collection("accounts").onSnapshot(s => {
+    accounts = s.docs.map(d => d.data()).sort((a, b) => a.username.localeCompare(b.username));
+    drawAccounts(); draw();
+  }, lost);
+  db.collection("workers").onSnapshot(s => {
+    const jobs = s.docs.map(d => d.data().trigger_id).filter(Boolean);
+    $("check").hidden = !jobs.length;
+    $("check").onclick = async () => {
+      $("check").disabled = true; say("");
+      try {
+        if (!mcp) throw new Error("Open this page on claude.ai, signed in as the owner.");
+        for (const trigger_id of jobs) await mcp.callTool(CCR, "fire_trigger", { trigger_id, text: JSON.stringify({ action: "check" }) });
+        $("check").textContent = "Checking…";
+        setTimeout(() => { $("check").textContent = "Check my accounts"; $("check").disabled = false; }, 60000);
+      } catch (e) { say("The check didn't start: " + why(e)); $("check").disabled = false; }
+    };
+  }, () => {});
+  db.collection("posts").onSnapshot(s => {
+    clearTimeout(slow);
+    posts = new Map(s.docs.map(d => [d.id, d.data()]));
+    loaded = true; draw();
+    for (const id of Object.keys(unsaved)) { const c = cards.get(id); if (c && document.activeElement !== c.cap && c.cap.value !== unsaved[id]) { c.cap.value = unsaved[id]; c.cap.oninput(); } }
+  }, lost);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
