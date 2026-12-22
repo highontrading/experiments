@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Post Desk</title>
-<meta name="claude:search" content="A posting desk for Instagram. Drop in videos and photos, write captions, choose an account, mark each one as a normal post, a trial reel or a story, and press Post. Shows what is waiting, posting, live or failed. Similar to a social media scheduler or publisher such as Buffer.">
+<meta name="claude:search" content="A posting desk for Instagram and Facebook. Drop in videos and photos, write captions, choose an account, mark each one as a normal post, a trial reel or a story, and press Post. Shows what is waiting, posting, live or failed. Similar to a social media scheduler or publisher such as Buffer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600&display=swap">
 <style>
@@ -46,6 +46,8 @@ select{min-height:44px;max-width:100%}
 .modes label:has(:checked){background:var(--ink);color:var(--bg)}
 .modes label:has(:disabled){opacity:.4;cursor:not-allowed}
 .modes label:has(:focus-visible){outline:3px solid var(--go);outline-offset:-3px}
+.check{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:500}
+.check input{width:20px;height:20px;accent-color:var(--go)}
 .note{color:var(--soft);font-size:14px}
 .err{color:var(--bad);font-weight:500;overflow-wrap:anywhere}
 #msg{margin-bottom:20px}
@@ -78,7 +80,7 @@ section+section{margin-top:44px}
   </section>
   <section id="postedbox" hidden>
     <div class="bar"><h2>Posted</h2><button id="clear">Clear list and files</button></div>
-    <p class="note">Clearing removes them from this page only. They stay on Instagram.</p>
+    <p class="note">Clearing removes them from this page only. They stay on Instagram and Facebook.</p>
     <div id="posted"></div>
   </section>
 </main>
@@ -115,6 +117,9 @@ const twice = (btn, ask, run) => {
   };
 };
 
+// Facebook takes one video, one photo or several photos. Trial reels and stories stay on Instagram.
+const fbFits = p => p.mode === "normal" && (p.media.length === 1 || p.media.every(m => m.type === "image"));
+const toFb = p => fbFits(p) && p.facebook !== false;
 const problem = p => {
   if (!p.account) return "Choose an account.";
   if (!accounts.some(a => a.username === p.account)) return "This account isn't connected.";
@@ -145,7 +150,7 @@ async function send(ids) {
     byJob.set(a.trigger_id, [...(byJob.get(a.trigger_id) || []), id]);
   }
   for (const [trigger_id, list] of byJob) {
-    for (const id of list) await db.doc("posts/" + id).update({ status: "queued", queuedAt: Date.now(), error: "" });
+    for (const id of list) await db.doc("posts/" + id).update({ status: "queued", queuedAt: Date.now(), error: "", facebook: toFb(posts.get(id)) });
     try {
       await mcp.callTool(CCR, "fire_trigger", { trigger_id, text: JSON.stringify({ action: "post", ids: list }) });
     } catch (e) {
@@ -172,8 +177,11 @@ function makeCard(id) {
     h("option", { value: "SS_PERFORMANCE" }, "Show followers if it does well"),
     h("option", { value: "MANUAL" }, "I'll decide in Instagram"));
   c.grad.onchange = () => save(id, { graduation: c.grad.value });
+  c.fb = h("input", { type: "checkbox", id: "fb-" + id });
+  c.fb.onchange = () => save(id, { facebook: c.fb.checked });
+  c.fbl = h("label", { className: "check" }, c.fb, "Also post to Facebook");
   c.post = h("button", { className: "go" }, "Post now");
-  twice(c.post, () => `Post to @${get().account}?`, () => send([id]));
+  twice(c.post, () => `Post to @${get().account}${toFb(get()) ? " and Facebook" : ""}?`, () => send([id]));
   c.del = h("button", {}, "Delete");
   twice(c.del, () => "Delete for good?", () => remove(id));
   c.undo = h("button", {}, "Cancel");
@@ -182,7 +190,7 @@ function makeCard(id) {
     if (s.exists && s.data().status === "queued") save(id, { status: "draft" });
   };
   c.note = h("p", { className: "note" }); c.err = h("p", { className: "err" });
-  c.el = h("article", {}, c.media, h("div", { className: "form" }, c.cap, h("div", { className: "row" }, c.acc, modes, c.grad), c.err, h("div", { className: "row" }, c.post, c.undo, c.del, c.note)));
+  c.el = h("article", {}, c.media, h("div", { className: "form" }, c.cap, h("div", { className: "row" }, c.acc, modes, c.grad, c.fbl), c.err, h("div", { className: "row" }, c.post, c.undo, c.del, c.note)));
   return c;
 }
 
@@ -208,14 +216,15 @@ function drawCard(id, p) {
   c.modes[p.mode].checked = true;
   c.grad.value = p.graduation; c.grad.hidden = p.mode !== "trial";
   c.cap.hidden = p.mode === "story";
+  c.fbl.hidden = !fbFits(p); c.fb.checked = toFb(p);
   const busy = p.status === "queued" || p.status === "posting", bad = problem(p);
-  for (const e of [c.cap, c.acc, c.grad]) e.disabled = busy;
+  for (const e of [c.cap, c.acc, c.grad, c.fb]) e.disabled = busy;
   if (busy) for (const r of Object.values(c.modes)) r.disabled = true;
   const unclear = p.status === "failed" && p.maybeLive;
   c.post.hidden = busy || unclear; c.post.disabled = !!bad;
   c.del.hidden = busy; c.undo.hidden = p.status !== "queued";
   c.err.textContent = p.status === "failed" ? p.error || "It didn't post." : ""; c.err.hidden = p.status !== "failed";
-  c.note.textContent = p.status === "queued" ? "Starting the posting job…" : p.status === "posting" ? "Posting to Instagram. You can close this page." : unclear ? "Check Instagram before you post it again." : bad;
+  c.note.textContent = p.status === "queued" ? "Starting the posting job…" : p.status === "posting" ? "Posting now. You can close this page." : unclear ? "Check Instagram before you post it again." : bad || (fbFits(p) ? "" : p.mode === "normal" ? "Instagram only. Facebook doesn't take carousels with video." : "Instagram only.");
 }
 
 async function remove(id) {
@@ -237,9 +246,12 @@ function draw() {
   $("postedbox").hidden = !done.length;
   $("posted").replaceChildren(...done.map(([, p]) => {
     const kind = p.mode === "trial" ? "Trial reel" : p.mode === "story" ? "Story" : p.media.length > 1 ? "Carousel" : p.media[0].type === "video" ? "Reel" : "Photo";
-    const link = /^https:\/\/www\.instagram\.com\//.test(p.permalink || "") ? h("a", { href: p.permalink, target: "_blank", rel: "noopener" }, "Open") : "";
+    const link = h("span", { className: "row" });
+    for (const [u, host, t] of [[p.permalink, "www.instagram.com", "Instagram"], [p.fbPermalink, "www.facebook.com", "Facebook"]])
+      if ((u || "").startsWith(`https://${host}/`)) link.append(h("a", { href: u, target: "_blank", rel: "noopener" }, t));
     return h("div", { className: "done" }, h("p", {}, p.caption || p.media[0].name || kind), link,
-      h("p", { className: "note" }, `${kind} · @${p.account} · ${new Date(p.postedAt || p.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`));
+      h("p", { className: "note" }, `${kind} · @${p.account} · ${new Date(p.postedAt || p.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`),
+      ...(p.fbError ? [h("p", { className: "err" }, "Not on Facebook: " + p.fbError)] : []));
   }));
 }
 
@@ -281,7 +293,7 @@ async function addFiles(files, group) {
   say(""); $("add").disabled = $("addc").disabled = true;
   const problems = [], got = [];
   const last = remember("account"), account = accounts.some(a => a.username === last) ? last : accounts[0]?.username || "";
-  const create = media => db.collection("posts").add({ media, account, mode: "normal", graduation: "SS_PERFORMANCE", caption: "", status: "draft", error: "", createdAt: Date.now() });
+  const create = media => db.collection("posts").add({ media, account, mode: "normal", facebook: true, graduation: "SS_PERFORMANCE", caption: "", status: "draft", error: "", createdAt: Date.now() });
   try {
     for (const [i, f] of files.entries()) {
       $("add").textContent = `Uploading ${i + 1} of ${files.length}`;

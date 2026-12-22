@@ -1,6 +1,6 @@
 # Post Desk
 
-A private page for posting to Instagram through Meta's official API: add files, write a caption,
+A private page for posting to Instagram, and the Facebook Page linked to it, through Meta's official API: add files, write a caption,
 pick an account, mark each one Normal, Trial reel or Story, and press Post.
 
 - `index.html` is the page (a claude.ai artifact). Files are kept as artifact assets and the queue in

@@ -1,4 +1,4 @@
-"""Publish Post Desk items to Instagram with Meta's official API.
+"""Publish Post Desk items to Instagram, and optionally its linked Facebook Page, with Meta's official API.
 
 The access token is never here. A Meta System User token is saved as a network secret on the
 cloud environment and the proxy adds it to requests for graph.facebook.com and rupload.facebook.com.
@@ -8,7 +8,7 @@ usage:
   publish.py post JOB.json [--dry-run]
 
 JOB.json: {"account": "username", "mode": "normal|trial|story", "graduation": "SS_PERFORMANCE|MANUAL",
-           "caption": "...", "files": ["/abs/one.mp4", "/abs/two.jpg"]}
+           "facebook": true, "caption": "...", "files": ["/abs/one.mp4", "/abs/two.jpg"]}
 
 Prints one JSON object on the last line. --dry-run uploads and lets Instagram process the media
 but never calls media_publish, so nothing appears on the account.
@@ -57,7 +57,7 @@ def multipart(fields, name, path, ctype):
 def pages():
     out, after = [], None
     while True:
-        q = {"fields": "id,access_token,instagram_business_account{id,username,followers_count}", "limit": 100}
+        q = {"fields": "id,name,access_token,instagram_business_account{id,username,followers_count}", "limit": 100}
         if after:
             q["after"] = after
         r = call("GET", f"{GRAPH}/me/accounts", q)
@@ -131,6 +131,34 @@ class Poster:
             return self.video(path, video_fields)
         return self.image(path, image_fields)
 
+    def upload(self, kind, path, fields):
+        body, hdr = multipart({"access_token": self.token, **fields}, "source", path, "video/mp4" if kind == "videos" else "image/jpeg")
+        return call("POST", f"{GRAPH}/{self.page}/{kind}", body=body, headers=hdr, timeout=900)
+
+    def facebook(self, files, cap, publish=True):
+        """Post to the linked Page. With publish=False the upload stays hidden and is deleted afterwards."""
+        flag = {"published": "true" if publish else "false"}
+        if len(files) > 1:
+            ids = [self.upload("photos", f, {"published": "false"})["id"] for f in files]
+            if not publish:
+                self.temp += ids
+                return ""
+            media = {f"attached_media[{i}]": json.dumps({"media_fbid": x}) for i, x in enumerate(ids)}
+            pid = call("POST", f"{GRAPH}/{self.page}/feed", {"message": cap, "access_token": self.token, **media})["id"]
+        elif files[0].lower().endswith(".mp4"):
+            pid = self.upload("videos", files[0], {"description": cap, **flag})["id"]
+        else:
+            r = self.upload("photos", files[0], {"caption": cap, **flag})
+            pid = r.get("post_id") or r["id"]
+        if not publish:
+            self.temp.append(pid)
+            return ""
+        try:
+            url = call("GET", f"{GRAPH}/{pid}", {"fields": "permalink_url", "access_token": self.token}).get("permalink_url", "")
+        except Fail:  # it is live: only the link is missing
+            return ""
+        return "https://www.facebook.com" + url if url.startswith("/") else url
+
     def cleanup(self):
         for i in self.temp:
             try:
@@ -149,6 +177,9 @@ def post(job, dry):
         raise Fail("A trial reel must be exactly one video")
     if mode == "story" and len(files) != 1:
         raise Fail("A story must be exactly one file")
+    fb = bool(job.get("facebook"))
+    if fb and (mode != "normal" or (len(files) > 1 and any(f.lower().endswith(".mp4") for f in files))):
+        raise Fail("Facebook here takes one video, one photo or several photos, as a normal post")
     if len(files) > 10:
         raise Fail("A carousel can hold at most 10 files here")
     page = next((p for p in pages() if p["instagram_business_account"].get("username") == job["account"]), None)
@@ -174,7 +205,9 @@ def post(job, dry):
                 reel["share_to_feed"] = "true"
             cid = p.add(files[0], reel, {"caption": cap})
         if dry:
-            return {"ok": True, "dry_run": True, "container": cid}
+            if fb:
+                p.facebook(files, cap, publish=False)
+            return {"ok": True, "dry_run": True, "container": cid, "facebook_checked": fb}
         try:
             mid = call("POST", f"{GRAPH}/{p.ig}/media_publish", {"creation_id": cid})["id"]
         except Exception as e:  # Meta may have published it before the error: never retry blindly
@@ -184,6 +217,11 @@ def post(job, dry):
             out["permalink"] = call("GET", f"{GRAPH}/{mid}", {"fields": "permalink"}).get("permalink", "")
         except Fail:
             out["permalink"] = ""
+        if fb:  # Instagram is already live, so a Facebook problem is reported, never raised
+            try:
+                out["fb_permalink"] = p.facebook(files, cap)
+            except Exception as e:
+                out["fb_error"] = str(e)
         return out
     finally:
         p.cleanup()
@@ -192,8 +230,8 @@ def post(job, dry):
 def main(a):
     try:
         if a[:1] == ["accounts"]:
-            ig = [p["instagram_business_account"] for p in pages()]
-            out = {"ok": True, "accounts": [{"username": i.get("username"), "followers": i.get("followers_count")} for i in ig]}
+            out = {"ok": True, "accounts": [{"username": p["instagram_business_account"].get("username"), "page": p.get("name", ""),
+                                             "followers": p["instagram_business_account"].get("followers_count")} for p in pages()]}
         elif a[:1] == ["post"] and len(a) > 1:
             out = post(json.load(open(a[1])), "--dry-run" in a)
         else:
