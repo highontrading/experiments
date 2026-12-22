@@ -82,6 +82,7 @@ function page(i) {
         if (a > m.dur - .8) { if (it.covered) return; a += len - m.dur; }                                            // leave-taking sounds follow the real end
         cues.push([nm, +(it.t0 + a).toFixed(3), db, pan || 0, i]); }); }));
     fs.writeFileSync(OUT.replace(/\.mp4$/, ".cues.json"), JSON.stringify(cues)); }
+  if (args.includes("--raw")) { fs.rmSync(opt("raw"), { recursive: true, force: true }); fs.cpSync(job, opt("raw"), { recursive: true }); fs.rmSync(job, { recursive: true, force: true }); process.exit(errs ? 2 : 0); }      // tiles as frames, not composed (tools/library.py)
   const r = spawnSync("python3", [path.join(__dirname, "compose.py"), SHOW, job, OUT, only.length === 1 ? "tile" + only[0] : "grid", at ? JSON.stringify(frames) : "all"], { stdio: "inherit" });
   if (!args.includes("--keep")) fs.rmSync(job, { recursive: true, force: true }); else console.log("frames kept in", job);
   process.exit(r.status || (errs ? 2 : 0));

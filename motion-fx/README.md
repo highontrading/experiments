@@ -215,3 +215,12 @@ python3 tools/check_grid.py out/grids/final/01.mp4      # one-frame flashes, fro
 - `tools/variant.py` makes a look of a clip: crop, mirror, and a repainted studio wall that keeps the wall's own light. The person is left as shot.
 - The footage restarts once per tile, always underneath the full-frame beat.
 - `web/engine/kit.js` holds the shared helpers (type, glass, icons, full-frame covers) that the newer effects use.
+
+## Library page
+
+Every effect as its own clip plus every finished video, published as a private claude.ai artifact.
+
+```bash
+python3 tools/library.py         # one 720x1280 clip + poster per effect -> out/library/ (about 20 min; skips what exists)
+python3 tools/library_page.py    # page, catalog, clips and videos -> out/library/site/
+```

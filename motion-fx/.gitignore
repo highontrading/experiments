@@ -16,3 +16,4 @@ footage/looks/
 out/grids/*.mp4
 out/grids/*.json
 out/grids/.*
+out/library/
