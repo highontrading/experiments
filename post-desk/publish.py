@@ -177,9 +177,8 @@ def post(job, dry):
         raise Fail("A trial reel must be exactly one video")
     if mode == "story" and len(files) != 1:
         raise Fail("A story must be exactly one file")
-    fb = bool(job.get("facebook"))
-    if fb and (mode != "normal" or (len(files) > 1 and any(f.lower().endswith(".mp4") for f in files))):
-        raise Fail("Facebook here takes one video, one photo or several photos, as a normal post")
+    # Same rule as the page: trial reels, stories and carousels with video stay on Instagram.
+    fb = bool(job.get("facebook")) and mode == "normal" and (len(files) == 1 or not any(f.lower().endswith(".mp4") for f in files))
     if len(files) > 10:
         raise Fail("A carousel can hold at most 10 files here")
     page = next((p for p in pages() if p["instagram_business_account"].get("username") == job["account"]), None)
