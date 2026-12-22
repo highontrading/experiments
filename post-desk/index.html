@@ -34,6 +34,7 @@ main.wrap{padding-top:32px;padding-bottom:64px}
 article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
 .media{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;align-self:start;border-radius:10px}
 .media>*{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--line);scroll-snap-align:start;border-radius:10px}
+.big{position:relative;display:grid;place-items:center;overflow:hidden}.big img,.big video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.big button{position:relative;background:var(--ink);color:var(--bg)}
 .form{display:grid;gap:12px}
 textarea{width:100%;min-height:96px;resize:vertical}
 textarea,select{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
@@ -65,7 +66,7 @@ section+section{margin-top:44px}
     <button id="check" hidden>Check my accounts</button>
   </div>
   <div id="drop">
-    <p><strong>Drop videos and photos here.</strong><br>Each file becomes its own post. MP4, JPG, PNG or WebP, up to 32 MB each.</p>
+    <p><strong>Drop videos and photos here.</strong><br>Each file becomes its own post. MP4 videos up to 300 MB, or JPG, PNG and WebP photos.</p>
     <button class="dark" id="add">Add posts</button>
     <button id="addc">Add a carousel</button>
     <input type="file" id="files" multiple hidden accept="video/mp4,image/jpeg,image/png,image/webp">
@@ -87,7 +88,7 @@ section+section{margin-top:44px}
 <script>
 {
 const $ = id => document.getElementById(id);
-const CCR = "Claude Code Remote", MAX = 32 * 1024 * 1024;
+const CCR = "Claude Code Remote", MB = 1024 * 1024, ONE = 32 * MB, PART = 28 * MB, MAX = 300 * MB;
 let db, assets, mcp, accounts = [], posts = new Map(), carousel = false, loaded = false;
 const cards = new Map(), timers = new Map(), unsaved = {};
 
@@ -98,7 +99,10 @@ const h = (tag, props = {}, ...kids) => {
   return e;
 };
 const say = t => { $("msg").textContent = t || ""; $("msg").hidden = !t; };
-const why = e => (e && e.message) || "Something went wrong.";
+const why = e => e?.code === "quota_or_state" ? "Post Desk is out of space. Clear the posted list or delete drafts, then try again." : (e && e.message) || "Something went wrong.";
+// A video over 32 MB is stored in parts, because one stored file can't be larger.
+const stored = m => [...(m.parts || [m.id]), m.poster].filter(Boolean);
+const drop = async ids => { if (assets) for (const id of ids) await assets.delete(id).catch(() => {}); };
 const remember = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 
 // A second press confirms, because posting and deleting can't be undone from here.
@@ -127,6 +131,7 @@ const problem = p => {
   if (p.mode === "trial" && !vid) return "Trial reels need one video.";
   if (p.mode === "story" && !one) return "Stories take one file.";
   const long = p.media.find(m => m.type === "video" && (m.dur < 3 || m.dur > (p.mode === "story" ? 60 : 900)));
+  if (p.mode === "story" && p.media[0].size > 100 * MB) return "Story videos can be up to 100 MB.";
   if (long) return p.mode === "story" ? "Story videos must be 3 to 60 seconds." : "Videos must be 3 seconds to 15 minutes.";
   return "";
 };
@@ -194,13 +199,31 @@ function makeCard(id) {
   return c;
 }
 
+function bigVideo(m) {
+  const b = h("button", {}, "Play"), box = h("div", { className: "big" }, ...(m.poster ? [h("img", { src: "/_blob/" + m.poster, alt: m.name || "Video" })] : []), b);
+  b.onclick = async () => {
+    b.disabled = true;
+    try {
+      const got = [];
+      for (const id of m.parts) {
+        b.textContent = `Loading ${Math.round(got.length / m.parts.length * 100)}%`;
+        const r = await fetch("/_blob/" + id);
+        if (!r.ok) throw new Error("This video couldn't be loaded.");
+        got.push(await r.blob());
+      }
+      box.replaceChildren(h("video", { src: URL.createObjectURL(new Blob(got, { type: "video/mp4" })), controls: true, playsInline: true }));
+    } catch (e) { say(why(e)); b.textContent = "Play"; b.disabled = false; }
+  };
+  return box;
+}
+
 function drawCard(id, p) {
   let c = cards.get(id);
   if (!c) { cards.set(id, c = makeCard(id)); $("list").append(c.el); }
   const sig = p.media.map(m => m.id).join();
   if (sig !== c.sig) {
     c.sig = sig;
-    c.media.replaceChildren(...p.media.map(m => m.type === "video"
+    c.media.replaceChildren(...p.media.map(m => m.parts ? bigVideo(m) : m.type === "video"
       ? h("video", { src: "/_blob/" + m.id, controls: true, muted: true, playsInline: true, preload: "metadata" })
       : h("img", { src: "/_blob/" + m.id, alt: m.name || "Photo" })));
   }
@@ -231,7 +254,7 @@ async function remove(id) {
   const p = posts.get(id);
   clearTimeout(timers.get(id)); delete unsaved[id];
   await db.doc("posts/" + id).delete();
-  if (assets) for (const m of p.media) await assets.delete(m.id).catch(() => {});
+  await drop(p.media.flatMap(stored));
 }
 
 function draw() {
@@ -259,13 +282,47 @@ function drawAccounts(checking) {
   $("accts").replaceChildren(...(accounts.length ? accounts.map(a => h("span", {}, "@" + a.username)) : [checking || "No accounts connected yet"]));
 }
 
-const videoInfo = f => new Promise((ok, no) => {
+const videoInfo = (f, frame) => new Promise((ok, no) => {
   const v = document.createElement("video"), u = URL.createObjectURL(f);
-  v.preload = "metadata";
-  v.onloadedmetadata = () => { ok(v.duration); URL.revokeObjectURL(u); };
-  v.onerror = () => { no(new Error("This video can't be read.")); URL.revokeObjectURL(u); };
+  const end = r => { clearTimeout(t); URL.revokeObjectURL(u); ok(r); };
+  let t;
+  v.preload = "auto"; v.muted = true; v.playsInline = true;
+  v.onloadedmetadata = () => {
+    if (!frame) return end({ dur: v.duration });
+    t = setTimeout(() => end({ dur: v.duration }), 8000); // a missing still must not block the upload
+    v.currentTime = Math.min(.5, v.duration / 2);
+  };
+  v.onseeked = () => {
+    const c = h("canvas", { width: 480, height: Math.round(480 * v.videoHeight / v.videoWidth) || 1 });
+    c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+    c.toBlob(still => end({ dur: v.duration, still }), "image/jpeg", .8);
+  };
+  v.onerror = () => { clearTimeout(t); URL.revokeObjectURL(u); no(new Error("This video can't be read.")); };
   v.src = u;
 });
+const put = async b => {
+  try { return (await assets.upload(b)).id; }
+  catch (e) {
+    if (e?.code !== "store_unavailable" && e?.code !== "rate_limited") throw e;
+    await new Promise(r => setTimeout(r, 3000));
+    return (await assets.upload(b)).id;
+  }
+};
+async function putBig(f, info, progress) {
+  const { usage } = await assets.list();
+  if (usage.maxBytes - usage.bytes < f.size + MB) throw { code: "quota_or_state" };
+  const parts = [], ids = [];
+  try {
+    for (let at = 0; at < f.size; at += PART) {
+      progress(Math.round(at / f.size * 100));
+      const id = await put(f.slice(at, at + PART, "video/mp4"));
+      parts.push(id); ids.push(id);
+    }
+    const m = { id: parts[0], parts };
+    if (info.still) { m.poster = await put(info.still).catch(() => null); if (!m.poster) delete m.poster; }
+    return m;
+  } catch (e) { await drop(ids); throw e; }
+}
 // Instagram only accepts JPEG photos, at most 1440 px wide.
 async function toJpeg(f) {
   const b = await createImageBitmap(f), s = Math.min(1, 1440 / b.width);
@@ -274,16 +331,16 @@ async function toJpeg(f) {
   return new Promise((ok, no) => c.toBlob(o => o ? ok(o) : no(new Error("This photo can't be read.")), "image/jpeg", .93));
 }
 
-async function upload(f) {
+async function upload(f, progress) {
   if (f.type === "video/quicktime") throw new Error("MOV isn't supported here. Export it as MP4.");
   if (f.type === "video/mp4") {
-    if (f.size > MAX) throw new Error("It's over 32 MB. Export a smaller file.");
-    const dur = await videoInfo(f), r = await assets.upload(f);
-    return { id: r.id, type: "video", name: f.name, dur: Math.round(dur * 10) / 10 };
+    if (f.size > MAX) throw new Error("It's over 300 MB, which is Instagram's limit.");
+    const big = f.size > ONE, info = await videoInfo(f, big);
+    const m = big ? await putBig(f, info, progress) : { id: await put(f) };
+    return { ...m, type: "video", name: f.name, size: f.size, dur: Math.round(info.dur * 10) / 10 };
   }
   if (!/^image\/(jpeg|png|webp)$/.test(f.type)) throw new Error("Use MP4, JPG, PNG or WebP.");
-  const r = await assets.upload(await toJpeg(f));
-  return { id: r.id, type: "image", name: f.name };
+  return { id: await put(await toJpeg(f)), type: "image", name: f.name };
 }
 
 async function addFiles(files, group) {
@@ -296,12 +353,13 @@ async function addFiles(files, group) {
   const create = media => db.collection("posts").add({ media, account, mode: "normal", facebook: true, graduation: "SS_PERFORMANCE", caption: "", status: "draft", error: "", createdAt: Date.now() });
   try {
     for (const [i, f] of files.entries()) {
-      $("add").textContent = `Uploading ${i + 1} of ${files.length}`;
-      try { const m = await upload(f); group ? got.push(m) : await create([m]); }
+      const show = pct => $("add").textContent = `Uploading ${i + 1} of ${files.length}${pct === undefined ? "" : ` (${pct}%)`}`;
+      show();
+      try { const m = await upload(f, show); group ? got.push(m) : await create([m]); }
       catch (e) { problems.push(`${f.name}: ${why(e)}`); if (group) break; }
     }
     if (group && !problems.length) await create(got);
-    if (group && problems.length) for (const m of got) await assets.delete(m.id).catch(() => {});
+    if (group && problems.length) await drop(got.flatMap(stored));
   } catch (e) { problems.push(why(e)); }
   $("add").disabled = $("addc").disabled = false; $("add").textContent = "Add posts";
   say(problems.join(" "));

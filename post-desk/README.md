@@ -10,5 +10,8 @@ pick an account, mark each one Normal, Trial reel or Story, and press Post.
 - `publish.py` talks to Meta. The Meta token is a network secret on the cloud environment and is
   added by the proxy; it is never in the code, the page or the database.
 
+A video over 32 MB is stored as several assets, listed in order in its `parts`; the publisher joins them
+before posting. `size` is the full length in bytes.
+
 Row status: `draft` -> `queued` -> `posting` -> `posted` or `failed`. A row is only published from
 `queued`, and one that failed with `maybeLive` is never retried automatically.
