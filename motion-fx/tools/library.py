@@ -15,13 +15,13 @@ LK = lambda clip, wall=None, flip=False, **k: {"clip": clip, **({"wall": wall} i
 EXTRA = {
     "cam-punch": (LK("cobalt"), 4.6, {"beats": [[.5, 1.14, 1.0], [2.5, 1.14, 1.0]], "drift": .02}),
     "card-orbit": (LK("crimson"), 3.8, {"theme": "dark", "kicker": "YOUR STACK", "title": "automated."}),
-    "chat-thread": (LK("navy"), 3.5, {"incoming": "Did we hit target?", "outgoing": "128% of target. Again.", "theme": "dark", "accent": "2F6BFF"}),
+    "chat-thread": (LK("white", "#DCE7F6", mix=.94), 3.5, {"incoming": "Can it run my inbox?", "outgoing": "Already did. 214 replies sent.", "theme": "light"}),
     "line-chart-behind": (LK("emerald"), 3.6, {"theme": "dark", "behind": True}),
     "panel-captions": (LK("crimson"), 3.4, {"words": ["Why", "waste", "hours", "on", "work"], "beat": .52, "behind": True}),
     "ring-metric": (LK("lilac"), 3.2, {"value": "4.2", "unit": "h", "pct": .7, "label": "saved every day", "theme": "light", "accent": "2F6BFF", "y": 230, "r": 165}),
-    "schedule-card": (LK("crimson"), 3.5, {"theme": "dark"}),
-    "versus-bars": (LK("sage"), 2.8, {"big": "But", "them": "Competitor's", "you": "Yours"}),
-    "word-roller": (LK("coral"), 2.8, {"lead": "does anyone understand its", "words": ["value", "difference", "advantage", "uniqueness"]}),
+    "schedule-card": (LK("coral", "#1C1430", True, mix=.94), 3.5, {"theme": "dark"}),
+    "versus-bars": (LK("white"), 2.8, {"big": "But", "them": "Competitor's", "you": "Yours"}),
+    "word-roller": (LK("white", "#F1E7CF", mix=.94), 2.8, {"lead": "does anyone understand its", "words": ["value", "difference", "advantage", "uniqueness"]}),
 }
 
 
