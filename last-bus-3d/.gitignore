@@ -3,4 +3,5 @@ assets/
 baked/
 frames/
 build/
+out/
 __pycache__/

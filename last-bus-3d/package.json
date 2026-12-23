@@ -1,15 +1,13 @@
 {
   "name": "last-bus-3d",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
+  "description": "The Last Bus in realistic 3D: a Three.js film scene rendered offline",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "setup": "python3 fetch_assets.py && python3 bake_figure.py",
+    "film": "bash make.sh"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "three": "^0.188.0"
+    "three": "0.188.0"
   }
 }

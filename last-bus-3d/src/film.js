@@ -181,7 +181,8 @@ export class FilmCamera {
 			u.colour.value = this.main.texture;
 			u.fog.value = this.fogSoft.texture;
 			this.pass(this.join, this.lit);
-			this.rain.set(camera, camera.position, this.main.depthTexture, t0, t0 + slice, this.width, this.height);
+			// Drops are drawn along their whole path every time; only the lens position varies.
+			this.rain.set(camera, camera.position, this.main.depthTexture, time, time + SHUTTER / fps, this.width, this.height);
 			renderer.setRenderTarget(this.lit);
 			renderer.render(this.rainScene, camera);
 			this.add.material.uniforms.colour.value = this.lit.texture;
@@ -237,7 +238,7 @@ const DEVELOP = /* glsl */`
 	void main() {
 		vec2 c = vUv - .5;
 		float r2 = dot( c * vec2( .75, 1. ), c * vec2( .75, 1. ) );
-		vec2 fringe = c * r2 * .003;
+		vec2 fringe = c * r2 * .0016;
 		vec3 x = vec3( texture2D( colour, vUv + fringe ).r, texture2D( colour, vUv ).g, texture2D( colour, vUv - fringe ).b );
 		vec3 halo = texture2D( bloom0, vUv ).rgb * .10 + texture2D( bloom1, vUv ).rgb * .16 + texture2D( bloom2, vUv ).rgb * .20
 			+ texture2D( bloom3, vUv ).rgb * .22 + texture2D( bloom4, vUv ).rgb * .18 + texture2D( bloom5, vUv ).rgb * .14;

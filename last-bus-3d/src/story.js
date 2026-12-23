@@ -44,7 +44,7 @@ function handheld(t, amount, seed) {
 
 export const SHOTS = [
 	{
-		name: 'stone', start: 0, end: 3.7, fov: 27, aperture: 0.030, busLead: 1.45, night: 1, clearing: 4,
+		name: 'stone', start: 0, end: 3.7, fov: 27, aperture: 0.030, busLead: 1.45, night: 1, clearing: 4, moon: 0.10,
 		exposure: () => 2.0,
 		camera(t) {
 			const k = smooth(-0.6, 4.4, t);
@@ -53,7 +53,7 @@ export const SHOTS = [
 		},
 	},
 	{
-		name: 'bus', start: 3.7, end: 7.7, fov: 36, aperture: 0.013, night: 4, clearing: 9,
+		name: 'bus', start: 3.7, end: 7.7, fov: 36, aperture: 0.013, night: 4, clearing: 9, moon: 0,
 		exposure: t => mix(0.62, 0.24, smooth(3.6, 7.6, t)),
 		camera(t) {
 			const k = smooth(3.2, 8.4, t);
@@ -62,8 +62,8 @@ export const SHOTS = [
 		},
 	},
 	{
-		name: 'woman', start: 7.7, end: DURATION, fov: 25, aperture: 0.020, night: 2, clearing: 7,
-		exposure: () => 0.8,
+		name: 'woman', start: 7.7, end: DURATION, fov: 25, aperture: 0.020, night: 2, clearing: 7, moon: 0.34,
+		exposure: () => 0.68,
 		camera(t) {
 			const k = smooth(7.2, 10.6, t);
 			return { eye: v3(2.62, 1.36, mix(-5.7, -4.9, k)).add(handheld(t, 0.016, 5)),

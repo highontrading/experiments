@@ -191,7 +191,7 @@ export async function buildGround(reflection) {
 	tar.receiveShadow = true;
 	group.add(tar);
 
-	const soil = wet(new THREE.MeshStandardMaterial({ map: mud.diff, normalMap: mud.nor, roughnessMap: mud.rough, color: 0xffffff, roughness: 1 }), { dark: 0.42, gloss: 0.85 });
+	const soil = wet(new THREE.MeshStandardMaterial({ map: mud.diff, normalMap: mud.nor, roughnessMap: mud.rough, color: 0xffffff, roughness: 1 }), { dark: 0.42, gloss: 1 });
 	const stone = wet(new THREE.MeshStandardMaterial({ map: rock.diff, normalMap: rock.nor, roughnessMap: rock.rough, color: 0xffffff, roughness: 1 }), { dark: 0.6, gloss: 0.6 });
 	const valley = new THREE.Mesh(vergeStrip(2.75, 15, 90, graded(-78, 40, 0.5, 0.05), pixels(mud.disp, 1024), 1.9, 0.045), soil);
 	const ditch = new THREE.Mesh(vergeStrip(-2.75, -5.4, 26, graded(-78, 40, 0, 0.12), pixels(mud.disp, 1024), 1.9, 0.045), soil);

@@ -317,7 +317,7 @@ export async function buildBus() {
 		// One bulb is failing.
 		const f = noise2(t * 17, 77) > .72 ? .35 : 1;
 		bulbMat.color.setRGB(9 * f, 5.4 * f, 2.3 * f);
-		insideMaterial.color.setScalar(3.2 * (.75 + .25 * f));
+		insideMaterial.color.setScalar(2.0 * (.75 + .25 * f));
 		root.updateMatrixWorld(true);
 	}
 	return { root, lamps, lenses, bounce, update };

@@ -519,6 +519,7 @@ def main():
     middle = rest_hair[hq].mean(1)
     crown = middle[:, 1] > body.head[head][1] + 0.06
     front = middle[:, 2] > body.head[head][2] + np.where(crown, 0.0, 0.045)
+    front &= middle[:, 1] > body.head[head][1] - 0.05      # longer locks would lie over the blanket
     hvmap, huv, hq = split_uv(hq[front], hu[front], hair["uvs"].reshape(-1, 2))
     meshes = {
         "skin": (vmap, uv, tris(q)),

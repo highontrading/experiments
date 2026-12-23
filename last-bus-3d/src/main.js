@@ -48,11 +48,17 @@ async function start() {
 	// Left out of the wet road's reflection: the ground itself, fine plants, and the bare lamps,
 	// whose highlights the road shader already computes.
 	const unmirrored = [ground, ...set.fine, ...bus.lenses];
+	// Cloud-filtered moonlight from the valley, only ever seen as a cold edge on things.
+	const moon = new THREE.DirectionalLight(new THREE.Color(.50, .72, 1), 0);
+	moon.position.set(7, 6, 11);
+	scene.add(moon);
+
 	const world = {
 		lamps: bus.lamps,
 		setTime(t, shot, jitter) {
 			bus.update(t + (shot.busLead ?? 0), jitter);
 			woman.update(t);
+			moon.intensity = shot.moon;
 		},
 		beforeMirror() {
 			for (const o of unmirrored) o.visible = false;

@@ -35,7 +35,7 @@ function sareeTexture(fabric, border, muddy = false) {
 		g.filter = 'none';
 		g.globalAlpha = 1;
 		g.globalCompositeOperation = 'source-over';
-		g.fillStyle = 'rgba(150,126,78,.45)';          // small woven buttis
+		g.fillStyle = 'rgba(150,126,78,.26)';          // small woven buttis
 		for (let y = 0; y < 30; y++) for (let x = 0; x < 30; x++) {
 			g.beginPath();
 			g.ellipse((x + (y % 2) / 2 + .5) * w / 30, (y + .5) * h / 30, 5, 8, 0, 0, 7);
@@ -56,11 +56,11 @@ function sareeTexture(fabric, border, muddy = false) {
 		// Soaked cloth is blotchy, and the hem has been dragged through mud.
 		const d = g.getImageData(0, 0, w, h);
 		for (let y = 0, o = 0; y < h; y++) for (let x = 0; x < w; x++, o += 4) {
-			const wetness = 0.55 + 0.75 * fbm2(x * 0.004, y * 0.003, 5);
-			const m = muddy ? smooth(0.62, 1.02, y / h + 0.30 * (fbm2(x * 0.009, y * 0.005 + 40, 4) - 0.5)) * 0.85 : 0;
-			d.data[o] = mix(d.data[o] * wetness, 74, m);
-			d.data[o + 1] = mix(d.data[o + 1] * wetness, 58, m);
-			d.data[o + 2] = mix(d.data[o + 2] * wetness, 42, m);
+			const wetness = 0.25 + 1.25 * fbm2(x * 0.004, y * 0.003, 5);
+			const m = muddy ? smooth(0.74, 1.04, 1 - y / h + 0.30 * (fbm2(x * 0.009, y * 0.005 + 40, 4) - 0.5)) * 0.85 : 0;
+			d.data[o] = mix(d.data[o] * wetness, 40, m);
+			d.data[o + 1] = mix(d.data[o + 1] * wetness, 32, m);
+			d.data[o + 2] = mix(d.data[o + 2] * wetness, 24, m);
 		}
 		g.putImageData(d, 0, 0);
 	})), { srgb: true, repeat: false, anisotropy: 8 });
@@ -82,7 +82,7 @@ export async function buildFigure() {
 	weave.repeat.set(9, 9);
 
 	const S = p => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...p });
-	const hem = sareeTexture(fabric.diff.image, (band, w, h) => band(0, h * .945, w, h * .055, true), true);
+	const hem = sareeTexture(fabric.diff.image, (band, w, h) => band(0, 0, w, h * .055, true), true);
 	const veil = sareeTexture(fabric.diff.image, (band, w, h) => {
 		band(0, h * .955, w, h * .045, true); band(0, 0, w * .05, h, false); band(w * .95, 0, w * .05, h, false);
 	});
@@ -90,11 +90,11 @@ export async function buildFigure() {
 		skin: wet(S({ map: skin, roughness: 0.62, side: THREE.FrontSide }), { dark: 0.5, gloss: 0.9 }),
 		hair: wet(S({ map: hair, color: 0x5a4a40, roughness: 0.75, alphaTest: 0.35 }), { dark: 0.6, gloss: 0.7 }),
 		bundle: makeTranslucent(wet(S({ color: 0x5d5346, roughness: 0.95, normalMap: weave }), { dark: 0.62, gloss: 0.75 }), 0.10),
-		blanket: makeTranslucent(wet(S({ color: 0x5d5346, roughness: 0.95, normalMap: weave }), { dark: 0.6, gloss: 0.8 }), 0.12),
-		skirt: makeTranslucent(wet(S({ map: hem, roughness: 0.95, normalMap: weave }), { dark: 0.62, gloss: 0.82 }), 0.14),
-		veil: makeTranslucent(wet(S({ map: veil, roughness: 0.95, normalMap: weave }), { dark: 0.62, gloss: 0.78 }), 0.32),
+		blanket: makeTranslucent(wet(S({ color: 0x5d5346, roughness: 0.95, normalMap: weave }), { dark: 0.42, gloss: 0.7 }), 0.12),
+		skirt: makeTranslucent(wet(S({ map: hem, roughness: 0.95, normalMap: weave }), { dark: 0.52, gloss: 0.66 }), 0.14),
+		veil: makeTranslucent(wet(S({ map: veil, roughness: 0.95, normalMap: weave }), { dark: 0.55, gloss: 0.66 }), 0.32),
 	};
-	for (const m of Object.values(materials)) m.normalScale?.set(0.35, 0.35);
+	for (const m of Object.values(materials)) m.normalScale?.set(0.8, 0.8);
 	// The blouse is painted onto the body along a signed outline baked per vertex.
 	materials.skin.onBeforeCompile = shader => {
 		shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float cover; varying float vCover;')
