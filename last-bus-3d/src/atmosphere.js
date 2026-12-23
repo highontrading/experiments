@@ -204,7 +204,7 @@ export class Rain {
 				uniform float t0, t1, pixel, gain, aperture, focus;
 				uniform vec3 eye, boxMin, boxSize;
 				varying vec3 vLight;
-				varying float vAcross;
+				varying vec2 vStreak;
 				${LAMP_GLSL}
 				vec3 dropAt( float t ) {
 					vec3 v = vec3( .9 + .5 * vary.x, -7.4 - 1.8 * vary.y, -.6 * vary.z );
@@ -252,19 +252,21 @@ export class Rain {
 						light += lampAt( i, mid ) * lampColor / ( r * r ) * exp( - ${FOG} * r ) * ( .9 * hg( mu, .86 ) + .05 );
 					}
 					vLight = light * gain * ( radius / wide ) * min( 1., 2. * radius / len ) * exp( - ${FOG} * dist )
-						* smoothstep( .8, 2.4, dist ) * ( b.y < -.02 ? 0. : 1. );
-					vAcross = position.x;
-					vec3 p = mix( a, b, position.y ) + side * position.x * wide;
+						* smoothstep( 1.4, 4., dist ) * ( b.y < -.02 ? 0. : 1. );
+					vStreak = vec2( position.x, position.y * 2. - 1. );
+					// Longer than the drop's path, because both ends fade out.
+					vec3 p = mix( a, b, position.y * 1.5 - .25 ) + side * position.x * wide;
 					gl_Position = projectionMatrix * viewMatrix * vec4( p, 1. );
 				}`,
 			fragmentShader: /* glsl */`
 				varying vec3 vLight;
-				varying float vAcross;
+				varying vec2 vStreak;
 				uniform highp sampler2D depth;
 				uniform vec2 resolution;
 				void main() {
 					if ( textureLod( depth, gl_FragCoord.xy / resolution, 0. ).r < gl_FragCoord.z ) discard;
-					gl_FragColor = vec4( vLight * ( 1. - vAcross * vAcross ), 0. );
+					vec2 soft = 1. - vStreak * vStreak;
+					gl_FragColor = vec4( vLight * soft.x * soft.x * soft.y * 1.25, 0. );
 				}`,
 		});
 		this.mesh = new THREE.Mesh(g, this.material);
