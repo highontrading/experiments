@@ -14,7 +14,10 @@ export function ground(x, z) {
   const sand = smooth(.35, .92, Math.cos(a - BEACH));
   let h = mix(-3, 0, smooth(mix(-.5, -.85, sand), 0, e)) + smooth(-.02, mix(.17, .62, sand), e) * 2.3;
   const rough = noise(x * .9 + 5, z * .9) * .5 + noise(x * 2.3, z * 2.3 + 9) * .22 - .3;
-  h += rough * mix(1.9, .35, smooth(.1, .4, e)) * (1 - sand * .75);
+  const face = smooth(-.12, .03, e) * smooth(.34, .12, e) * (1 - sand * .9); // the cliff band gets ribs and ledges
+  h += rough * mix(1.9, .3, smooth(.1, .4, e)) * (1 - sand * .8);
+  h += face * ((Math.abs(noise(a * 9 + 3, r * .6) - .5) - .22) * 1.5 + (noise(x * 3.1, z * 3.1) - .5) * .75 + (noise(x * 6.7, z * 6.7) - .5) * .34);
+  h += (noise(x * 5, z * 5) - .5) * .05 * smooth(.3, 1, h);
   const k = Math.hypot(x - TOWER[0], z - TOWER[1]);
   h += 2 * smooth(6, 1.3, k);
   h = mix(h, 4.25, smooth(2.5, 1.7, k));
