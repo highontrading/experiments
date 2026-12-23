@@ -84,6 +84,7 @@ export class FilmCamera {
 		this.mirrorCamera.matrixAutoUpdate = true;
 		this.reflection = { map: { value: this.mirrorLit.texture }, depth: { value: this.mirror.depthTexture },
 			matrix: { value: new THREE.Matrix4() }, unproject: { value: new THREE.Matrix4() }, seed: { value: 0 }, time: { value: 0 } };
+		this.pinhole = this.camera.clone();
 		this.blind = new THREE.PerspectiveCamera(1, 1, 0.001, 0.002);
 		this.blindTarget = target(1, 1);
 		this.clip = [new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.01)];
@@ -110,6 +111,7 @@ export class FilmCamera {
 		this.reflection.matrix.value.copy(m.projectionMatrix).multiply(m.matrixWorldInverse);
 		this.reflection.unproject.value.copy(this.reflection.matrix.value).invert();
 
+		this.pinhole.copy(c);            // rain is drawn from the lens centre and blurred by its own focus
 		const e = c.matrixWorld.elements, P = c.projectionMatrix.elements;
 		c.position.x += e[0] * ox + e[4] * oy;
 		c.position.y += e[1] * ox + e[5] * oy;
@@ -181,10 +183,10 @@ export class FilmCamera {
 			u.colour.value = this.main.texture;
 			u.fog.value = this.fogSoft.texture;
 			this.pass(this.join, this.lit);
-			// Drops are drawn along their whole path every time; only the lens position varies.
-			this.rain.set(camera, camera.position, this.main.depthTexture, time, time + SHUTTER / fps, this.width, this.height);
+			// Each drop is drawn along its whole path for the exposure.
+			this.rain.set(this.pinhole, this.main.depthTexture, time, time + SHUTTER / fps, this.width, this.height, shot.aperture, shot.camera(t).focus);
 			renderer.setRenderTarget(this.lit);
-			renderer.render(this.rainScene, camera);
+			renderer.render(this.rainScene, this.pinhole);
 			this.add.material.uniforms.colour.value = this.lit.texture;
 			this.add.material.uniforms.weight.value = 1 / samples;
 			this.pass(this.add, this.sum);

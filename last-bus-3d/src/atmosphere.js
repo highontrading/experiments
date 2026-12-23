@@ -193,7 +193,7 @@ export class Rain {
 		this.uniforms = {
 			...lampU, depth: { value: null }, t0: { value: 0 }, t1: { value: 0 }, eye: { value: new THREE.Vector3() },
 			boxMin: { value: new THREE.Vector3() }, boxSize: { value: new THREE.Vector3(12, 8, 26) },
-			pixel: { value: 0.001 }, resolution: { value: new THREE.Vector2() }, gain: { value: 6 },
+			pixel: { value: 0.001 }, aperture: { value: 0 }, focus: { value: 1 }, resolution: { value: new THREE.Vector2() }, gain: { value: 6 },
 			landing: { value: [] },
 		};
 		this.material = new THREE.ShaderMaterial({
@@ -201,7 +201,7 @@ export class Rain {
 			blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
 			vertexShader: /* glsl */`
 				attribute vec4 cell, vary;
-				uniform float t0, t1, pixel, gain;
+				uniform float t0, t1, pixel, gain, aperture, focus;
 				uniform vec3 eye, boxMin, boxSize;
 				varying vec3 vLight;
 				varying float vAcross;
@@ -242,7 +242,7 @@ export class Rain {
 					float len = max( length( along ), 1e-5 );
 					vec3 side = normalize( cross( along / len, view ) );
 					float radius = drop ? .0008 + .0006 * vary.w : .0005 + .0006 * vary.w;
-					float wide = max( radius, pixel * dist * .75 );
+					float wide = max( radius, pixel * dist * .75 ) + aperture * abs( dist / focus - 1. ) * .8;
 					vec3 light = vec3( .012, .019, .026 ) * .35;
 					for ( int i = 0; i < 2; i ++ ) {
 						vec3 to = mid - lampPos[ i ];
@@ -271,8 +271,10 @@ export class Rain {
 		this.mesh.frustumCulled = false;
 	}
 
-	set(camera, eye, depth, t0, t1, width, height) {
-		const u = this.uniforms;
+	set(camera, depth, t0, t1, width, height, aperture, focus) {
+		const u = this.uniforms, eye = camera.position;
+		u.aperture.value = aperture;
+		u.focus.value = focus;
 		u.depth.value = depth;
 		u.t0.value = t0; u.t1.value = t1;
 		u.eye.value.copy(eye);

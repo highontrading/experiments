@@ -2,7 +2,7 @@
 # Render every frame and encode the finished clip: make.sh [samples] [parallel browsers]
 set -euo pipefail
 cd "$(dirname "$0")"
-samples=${1:-12}; jobs=${2:-3}; total=240
+samples=${1:-12}; jobs=${2:-4}; total=240
 run=(node render.mjs)
 command -v xvfb-run >/dev/null && [ -z "${DISPLAY:-}" ] && run=(xvfb-run -a node render.mjs)
 pids=()

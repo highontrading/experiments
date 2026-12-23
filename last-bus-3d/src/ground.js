@@ -152,7 +152,8 @@ function roadMaterial(asphalt, reflection) {
 						vec3 facet = normalize( wn + sqrt( tan2 ) * vec3( cos( a ), 0., sin( a ) ) );
 						vec3 R = reflect( V, facet );
 						R.y = max( R.y, .012 );
-						vec4 c0 = rMatrix * vec4( vWorld + reflect( V, vec3( 0., 1., 0. ) ) * 8., 1. );
+						// How far away is what this ray hits? Read the mirrored depth along the ray itself.
+						vec4 c0 = rMatrix * vec4( vWorld + R * ( 1. + 13. * h.z * h.z ), 1. );
 						float d0 = textureLod( rDepth, clamp( c0.xy / c0.w * .5 + .5, .002, .998 ), 0. ).r;
 						vec4 hit = rUnproject * vec4( c0.xy / c0.w, d0 * 2. - 1., 1. );
 						float reach = clamp( length( hit.xyz / hit.w - vWorld ), .15, 60. );
