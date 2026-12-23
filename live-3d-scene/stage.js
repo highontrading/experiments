@@ -49,17 +49,19 @@ function start(saved = {}) {
   // shared state every part can read
   const env = { hour: saved.hour ?? 18.4, night: 0, time: 0, top: new THREE.Color(), hor: new THREE.Color(), light: new THREE.Color(), sun: new THREE.Vector3(), calm };
 
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 32), new THREE.ShaderMaterial({
+  // the sky as a function of direction, shared with the water so reflections always match
+  env.skyUniforms = { skyTop: { value: env.top }, skyHor: { value: env.hor }, skySun: { value: env.sun }, skyLight: { value: env.light }, skyUp: { value: 1 } };
+  env.skyGLSL = `uniform vec3 skyTop,skyHor,skySun,skyLight; uniform float skyUp;
+      vec3 skyAt(vec3 n){ vec3 c=mix(skyHor,skyTop,pow(smoothstep(0.,.62,max(n.y,0.)),.62)); float s=max(dot(n,skySun),0.);
+        return c+skyLight*(pow(s,10.)*.16+pow(s,220.)*.3)*skyUp; }`;
+  const sky = env.sky = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 32), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { top: { value: env.top }, hor: { value: env.hor }, sun: { value: env.sun }, sunCol: { value: env.light }, night: { value: 0 }, up: { value: 1 }, time: { value: 0 } },
+    uniforms: { ...env.skyUniforms, night: { value: 0 }, time: { value: 0 } },
     vertexShader: 'varying vec3 d; void main(){ d=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `varying vec3 d; uniform vec3 top,hor,sun,sunCol; uniform float night,up,time;
+    fragmentShader: `varying vec3 d; uniform float night,time; ${env.skyGLSL}
       float hash(vec3 p){ p=fract(p*.3183+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
       void main(){ vec3 n=normalize(d); float h=max(n.y,0.);
-        vec3 c=mix(hor,top,pow(smoothstep(0.,.62,h),.62));
-        float s=max(dot(n,sun),0.);
-        c+=sunCol*(pow(s,10.)*.16+pow(s,220.)*.3)*up;
-        c+=sunCol*smoothstep(.9988,.9993,s)*mix(1.2,1.9,up);
+        vec3 c=skyAt(n)+skyLight*smoothstep(.9988,.9993,dot(n,skySun))*mix(1.2,1.9,skyUp);
         vec3 g=n*130.; vec3 id=floor(g); float k=hash(id);
         float star=step(.9965,k)*smoothstep(.45,.0,length(fract(g)-.5))*(.6+.4*sin(time*2.+k*900.));
         c+=vec3(star)*night*smoothstep(.02,.3,h)*1.6;
@@ -88,7 +90,7 @@ function start(saved = {}) {
     const lift = up ? Math.sin(ang) : 0;
     env.night = 1 - THREE.MathUtils.smoothstep(lift, .05, .42);
     sky.material.uniforms.night.value = 1 - THREE.MathUtils.smoothstep(lift, 0, .2);
-    sky.material.uniforms.up.value = up ? 1 : .15;
+    env.skyUniforms.skyUp.value = up ? 1 : .15;
     const d = env.sun.clone(); d.y = Math.max(d.y, .16);
     key.position.copy(d.normalize().multiplyScalar(55));
     key.color.copy(env.light); key.intensity = THREE.MathUtils.lerp(a.p, b.p, k);

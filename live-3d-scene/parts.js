@@ -10,8 +10,8 @@ import boat from './parts/boat.js';
 import { gulls, clouds } from './parts/sky-life.js';
 
 export default [
-  { id: 'sea', rev: 1, make: sea },
-  { id: 'island', rev: 1, make: island },
+  { id: 'sea', rev: 2, make: sea },
+  { id: 'island', rev: 2, make: island },
   { id: 'lighthouse', rev: 1, make: lighthouse },
   { id: 'garden', rev: 1, make: garden },
   { id: 'cottage', rev: 1, make: cottage },

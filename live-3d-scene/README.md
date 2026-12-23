@@ -5,6 +5,7 @@ A three.js diorama that is built one part at a time while its page is open.
 - `index.html`: the page, clock slider and part buttons.
 - `stage.js`: renderer, sky, light, camera, clicking, and the animation that builds new parts in.
 - `parts.js`: the list of parts, in build order.
+- `parts/sea.js`: the water. It mirrors the scene once per frame, so it is the most costly part to draw.
 - `parts/*.js`: one file per part. `parts/land.js` has the shape of the island and `ground(x, z)`.
 
 ## Add a part

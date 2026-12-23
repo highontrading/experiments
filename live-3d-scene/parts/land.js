@@ -12,7 +12,7 @@ export const shore = a => 9.2 + Math.sin(a * 2 + 1) * .7 + Math.sin(a * 3) * .6 
 export function ground(x, z) {
   const r = Math.hypot(x, z), a = Math.atan2(z, x), e = 1 - r / shore(a);
   const sand = smooth(.35, .92, Math.cos(a - BEACH));
-  let h = mix(-3, 0, smooth(-.5, 0, e)) + smooth(-.02, mix(.17, .62, sand), e) * 2.3;
+  let h = mix(-3, 0, smooth(mix(-.5, -.85, sand), 0, e)) + smooth(-.02, mix(.17, .62, sand), e) * 2.3;
   const rough = noise(x * .9 + 5, z * .9) * .5 + noise(x * 2.3, z * 2.3 + 9) * .22 - .3;
   h += rough * mix(1.9, .35, smooth(.1, .4, e)) * (1 - sand * .75);
   const k = Math.hypot(x - TOWER[0], z - TOWER[1]);

@@ -1,5 +1,6 @@
 import { kit } from './land.js';
 import { wave } from './sea.js';
+import { waterTextures } from './water-textures.js';
 
 export default function ({ THREE, env }) {
   const root = new THREE.Group(), boat = new THREE.Group(), { mat, add, box, cyl } = kit(THREE, root); root.add(boat);
@@ -26,7 +27,12 @@ export default function ({ THREE, env }) {
   add(box(1.2, 1.5, 2.8), new THREE.MeshBasicMaterial({ visible: false }), 0, .6, 0, boat).castShadow = false; // an easy target to click
   // a lap of the island that begins and ends at the jetty
   const lap = new THREE.CatmullRomCurve3([[10.8, 8.7], [14.6, 10.2], [18, 7], [19, -2], [13, -14], [0, -19], [-14, -13], [-18, 0], [-13, 12], [-3, 16], [4.6, 13], [6.6, 9.8], [8.5, 8.4]].map(([x, z]) => new THREE.Vector3(x, 0, z)), true);
-  const foam = Array.from({ length: 36 }, () => { const o = new THREE.Mesh(new THREE.CircleGeometry(.3, 9).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: 0, depthWrite: false })); o.userData = { ghost: true, age: 9 }; root.add(o); return o; });
+  const lace = waterTextures(THREE).lace, froth = () => { const m = new THREE.MeshStandardMaterial({ color: '#eef4f4', roughness: 1, transparent: true, depthWrite: false, fog: true });
+    m.onBeforeCompile = s => { s.uniforms.lace = { value: lace };
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vF; varying vec2 vL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=position.xz; vF=(modelMatrix*vec4(position,1.)).xyz;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vF; varying vec2 vL; uniform sampler2D lace;').replace('#include <color_fragment>', 'float web=texture2D(lace,vF.xz*.3).g*.55+texture2D(lace,vF.zx*.21).r*.45, k=opacity*smoothstep(1.,.1,length(vL)/.3); diffuseColor.a=smoothstep(1.-k,1.35-k,web+.15);'); };
+    return m; };
+  const foam = Array.from({ length: 36 }, () => { const o = new THREE.Mesh(new THREE.CircleGeometry(.3, 9).rotateX(-Math.PI / 2), froth()); o.userData = { ghost: true, age: 9 }; root.add(o); return o; });
   let k = -1, n = 0, since = 0; const at = new THREE.Vector3(), way = new THREE.Vector3();
   return {
     root, name: 'Sailboat', hint: 'click to send it round the island', focus: { look: [10.8, 1.6, 8.7], dist: 13 },
@@ -41,7 +47,7 @@ export default function ({ THREE, env }) {
       rig.rotation.y = Math.sin(t * .6) * .04 + go * .5; flag.rotation.y = Math.sin(t * 6) * .3;
       since += dt * go;
       if (since > .16) { since = 0; const o = foam[n++ % foam.length]; o.userData.age = 0; o.position.set(at.x - way.x * 1.2, 0, at.z - way.z * 1.2); }
-      for (const o of foam) { const a = o.userData.age += dt; o.material.opacity = Math.max(0, .5 - a * .1) * (1 - env.night * .5); o.visible = a < 5; o.scale.setScalar(1 + a * .8); o.position.y = wave(o.position.x, o.position.z, t) + .09; }
+      for (const o of foam) { const a = o.userData.age += dt; o.material.opacity = Math.max(0, 1 - a / 5) * .95; o.visible = a < 5; o.scale.setScalar(1.3 + a * .9); o.position.y = wave(o.position.x, o.position.z, t) + .05; }
     },
   };
 }

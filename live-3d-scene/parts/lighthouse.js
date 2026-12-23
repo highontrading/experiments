@@ -41,7 +41,7 @@ export default function ({ THREE, env }, state) {
   const head = new THREE.Group(); head.position.y = top + 1.02; root.add(head);
   const L = 34, cone = new THREE.CylinderGeometry(.16, 3.1, L, 40, 1, true).translate(0, -L / 2, 0).rotateX(-Math.PI / 2);
   const beam = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { p: { value: 0 } },
+    transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, side: THREE.DoubleSide, uniforms: { p: { value: 0 } },
     vertexShader: 'varying vec3 n,v; varying float d; void main(){ d=abs(position.z)/34.; vec4 m=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-m.xyz); gl_Position=projectionMatrix*m; }',
     fragmentShader: 'varying vec3 n,v; varying float d; uniform float p; void main(){ float e=pow(clamp(abs(dot(n,v))/max(length(n)*length(v),1e-4),0.,1.),2.2); gl_FragColor=vec4(vec3(1.,.82,.52)*e*pow(clamp(1.-d,0.,1.),1.7)*p,1.); }' });
   const spots = [0, Math.PI].map(a => {
