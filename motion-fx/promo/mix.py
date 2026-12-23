@@ -32,9 +32,9 @@ def main():
     fx = fx[:N]; h = 480; e = np.abs(vo).max(1); ev = np.array([e[i:i + h].max() for i in range(0, N, h)]); lv, du = 0, []
     for q in ev: lv = max(min(1, q / .08), lv - .022); du.append(lv)      # opens again over about half a second
     k = np.ones(9) / 9; du = np.convolve(np.pad(du, 4, "edge"), k, "valid"); d = np.interp(np.arange(N), np.arange(len(du)) * h, du)[:, None]; t = np.arange(N)[:, None] / SR
-    b = bed(n, T); b = np.pad(b, ((0, N - len(b)), (0, 0))); b *= (.62 - .34 * d) * np.clip(t / .05, 0, 1) * np.clip((T - t) / 1.3, 0, 1) ** 1.2
+    b = bed(n, T); b = np.pad(b, ((0, N - len(b)), (0, 0))); b *= (.56 - .385 * d) * np.clip(t / .05, 0, 1) * np.clip((T - t) / 1.3, 0, 1) ** 1.2
     m = vo + b + fx * (1 - .25 * d) * .85; wr(tm + "/m.wav", m); i, _ = lufs(tm + "/m.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", tm + "/m.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"volume={-14 - i:.2f}dB,alimiter=limit=0.82:level=false:attack=3:release=90", "-c:a", "aac", "-b:a", "256k", "-t", str(T), "-movflags", "+faststart", out], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", tm + "/m.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-af", f"volume={-14 - i:.2f}dB,alimiter=limit=0.82:level=false:attack=3:release=90", "-c:a", "aac", "-b:a", "256k", "-t", str(T), "-movflags", "+faststart", out], check=True)
     q = d[:, 0] > .5; rms = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); a, p = lufs(out); print(f"reel {n}: {T} s, {a:.1f} LUFS, peak {p:.1f}, voice over music {rms(vo[q]) - rms(b[q]):.1f} dB, {len(json.load(open(f'promo/build/sfx{n}.json')))} sounds")
 
 

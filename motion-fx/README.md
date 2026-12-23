@@ -240,6 +240,7 @@ python3 promo/vo.py 1 2 3        # voiceovers with word timings (ElevenLabs; abo
 python3 promo/tiles.py           # effect passes timed to the words
 python3 promo/bg.py              # halftone star background
 python3 promo/clips.py           # card frames from out/library
+python3 promo/wall.py            # the empty studio for the layer shot
 node promo/render.js 1 promo/build/r1.mp4 && python3 promo/mix.py 1 promo/build/r1.mp4 out/promo/vibefx-reel-1.mp4
 node promo/render.js 1 sheet.jpg --at 0.5,3,12        # stills
 ```
