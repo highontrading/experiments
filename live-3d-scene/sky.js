@@ -139,7 +139,7 @@ export function createSky(renderer, scene, env) {
       U.skyUp.value = day ? 1 : 0; airMat.uniforms.moon.value = dusk;
       dome.material.uniforms.night.value = 1 - THREE.MathUtils.smoothstep(y, -.22, -.06);
       dome.material.uniforms.disc.value.setRGB(c[0], c[1], c[2]).multiplyScalar(26 * dim);
-      env.exposure = THREE.MathUtils.lerp(y < -.06 ? 2.2 : 1.55, .92, THREE.MathUtils.smoothstep(y, -.02, .4));
+      env.exposure = THREE.MathUtils.lerp(THREE.MathUtils.lerp(2.2, 1.55, THREE.MathUtils.smoothstep(y, -.45, -.055)), .92, THREE.MathUtils.smoothstep(y, -.02, .4));
       dirty = true;
     },
     changed() { dirty = true; },
