@@ -6,7 +6,7 @@ O = "FF5A1F"; B = "promo/build"; os.makedirs(f"{B}/tiles", exist_ok=True); dk = 
 def it(e, t0, t1, /, **p): return {"effect": e, "t0": round(t0, 3), "t1": round(t1, 3), "params": {**dk, **p}}
 T = {}      # name: look, first footage second, reel time of frame 1, length, items (tile time = reel time - start)
 num, wall, draw, cut2 = w(2, "Put"), w(2, "Light", 0), w(2, "Draw"), w(2, "Or"); wall = [x for x in (w(2, "Light", 0), w(2, "Light", 1)) if x > num][0]
-T["a"] = ({"clip": "cobalt"}, 0, 0, draw + .5, [it("marquee-behind", 2.4, num + .1, a="VIBE FX", b="SAME CLIP"), it("giant-digits", num, wall + .05, value="87", unit="effects"), it("dot-matrix", wall, draw + .6, word="VIBE")])
+T["a"] = ({"clip": "cobalt"}, 0, 0, draw + .5, [it("marquee-behind", 2.4, num + .1, a="VIBE FX", b="SAME CLIP"), it("giant-digits", num, wall + .05, value="01", unit="take"), it("dot-matrix", wall, draw + .6, word="VIBE")])
 T["b"] = ({"clip": "cobalt"}, 2.0, draw - .5, cut2 - draw + 1.2, [it("curve-behind", .45, cut2 - draw + 1.3, to=318, accent="FFFFFF")])
 T["c"] = ({"clip": "cobalt"}, 6.0, cut2 - .5, 4.2, [it("sticker-cut", w(2, "cut") - cut2 + .45, 4.4, c1=O, c2="FF7440", word="Cover.")])
 put, d1, add, d2, c3, d3, tu, d4, vb = w(3, "Put"), w(3, "Done"), w(3, "Add"), w(3, "Done", 1), w(3, "Cut"), w(3, "Done", 2), w(3, "Turn"), w(3, "Done", 3), w(3, "Vibe")

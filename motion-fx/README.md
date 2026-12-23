@@ -238,11 +238,13 @@ python3 tools/library_page.py    # page, catalog, clips and videos -> out/librar
 ```bash
 python3 promo/vo.py 1 2 3        # voiceovers with word timings (ElevenLabs; about half a credit per character) -> promo/vo/
 python3 promo/tiles.py           # effect passes timed to the words
-python3 promo/bg.py              # halftone star background
+python3 promo/bg.py              # halftone star background (reel 2)
+python3 promo/bg2.py sky; python3 promo/bg2.py pool      # promo/bg/sky.jpg and pool.webp, moving (reels 1 and 3)
 python3 promo/clips.py           # card frames from out/library
 python3 promo/wall.py            # the empty studio for the layer shot
 node promo/render.js 1 promo/build/r1.mp4 && python3 promo/mix.py 1 promo/build/r1.mp4 out/promo/vibefx-reel-1.mp4
 node promo/render.js 1 sheet.jpg --at 0.5,3,12        # stills
 ```
 
+The reels say **750+ effects** (722 in the VIBE FX plugin + the 87 motion effects). `promo/patch_vo.py` re-records single sentences.
 Pictures follow the voice: `promo/reels.json` spreads the sentences, `W("word")` in `promo/reel.js` returns when a word is spoken.
