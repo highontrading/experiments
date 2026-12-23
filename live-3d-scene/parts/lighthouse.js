@@ -43,7 +43,7 @@ export default function ({ THREE, env }, state) {
   const beam = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { p: { value: 0 } },
     vertexShader: 'varying vec3 n,v; varying float d; void main(){ d=abs(position.z)/34.; vec4 m=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-m.xyz); gl_Position=projectionMatrix*m; }',
-    fragmentShader: 'varying vec3 n,v; varying float d; uniform float p; void main(){ float e=pow(abs(dot(normalize(n),normalize(v))),2.2); gl_FragColor=vec4(vec3(1.,.82,.52)*e*pow(1.-d,1.7)*p,1.); }' });
+    fragmentShader: 'varying vec3 n,v; varying float d; uniform float p; void main(){ float e=pow(clamp(abs(dot(n,v))/max(length(n)*length(v),1e-4),0.,1.),2.2); gl_FragColor=vec4(vec3(1.,.82,.52)*e*pow(clamp(1.-d,0.,1.),1.7)*p,1.); }' });
   const spots = [0, Math.PI].map(a => {
     const o = new THREE.Mesh(cone, beam); o.rotation.set(.06, a, 0, 'YXZ'); o.userData.ghost = true; head.add(o);
     const s = new THREE.SpotLight('#ffdc9a', 0, 60, .16, .7, 1); s.target.position.set(Math.sin(a) * 10, -2.6, Math.cos(a) * 10); head.add(s, s.target); return s;

@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import parts from './parts.js';
 
@@ -62,7 +63,10 @@ function start(saved = {}) {
         vec3 g=n*130.; vec3 id=floor(g); float k=hash(id);
         float star=step(.9965,k)*smoothstep(.45,.0,length(fract(g)-.5))*(.6+.4*sin(time*2.+k*900.));
         c+=vec3(star)*night*smoothstep(.02,.3,h)*1.6;
-        gl_FragColor=vec4(c,1.); }` }));
+        gl_FragColor=vec4(c,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` }));
   sky.frustumCulled = false;
   scene.add(sky);
 
@@ -162,6 +166,14 @@ function start(saved = {}) {
   // ---------- drawing ----------
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
   composer.addPass(new RenderPass(scene, camera));
+  // One invalid (NaN) pixel would be smeared over the whole frame by the bloom blur and blank it.
+  // Test the bits: GPUs are allowed to optimise isnan() away.
+  composer.addPass(new ShaderPass({
+    uniforms: { tDiffuse: { value: null } },
+    vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: `varying vec2 u; uniform sampler2D tDiffuse;
+      float ok(float x){ return (floatBitsToUint(x)&0x7f800000u)==0x7f800000u ? 0. : clamp(x,0.,60.); }
+      void main(){ vec4 c=texture2D(tDiffuse,u); gl_FragColor=vec4(ok(c.r),ok(c.g),ok(c.b),1.); }` }));
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), .34, .45, 1.2));
   composer.addPass(new OutputPass());
   let ratio = Math.min(devicePixelRatio, 2);
@@ -176,7 +188,12 @@ function start(saved = {}) {
 
   window.claude?.hot?.snapshot(() => ({ moved, pos: camera.position.toArray(), look: controls.target.toArray(), hour: env.hour, seen: live.map(p => p.key), state: ctx.state }));
 
-  const clock = new THREE.Timer(); let slow = 0, begun = 0;
+  canvas.addEventListener('webglcontextlost', () => say('The graphics card dropped the scene. Reload the page to bring it back.', 1e9));
+  canvas.addEventListener('webglcontextrestored', () => say('Back again'));
+
+  const clock = new THREE.Timer(); let slow = 0, begun = 0, frames = 0, plain = false;
+  const px = new Uint8Array(4), blank = () => { const gl = renderer.getContext(); // is the finished frame see-through?
+    renderer.setRenderTarget(null); gl.readPixels(gl.drawingBufferWidth >> 1, gl.drawingBufferHeight >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return px[3] === 0 && !gl.isContextLost(); };
   renderer.setAnimationLoop(() => {
     clock.update();
     const raw = clock.getDelta(), dt = Math.min(raw, .05);
@@ -195,7 +212,8 @@ function start(saved = {}) {
       if (trip.k === 1) trip = null;
     }
     controls.update();
-    composer.render();
+    if (plain) renderer.render(scene, camera); else composer.render();
+    if (!plain && ++frames % 120 === 3 && blank()) { plain = true; console.warn('Effects gave an empty frame, drawing without them'); }
     slow = raw > .03 && raw < .5 ? slow + 1 : Math.max(0, slow - 1);  // step resolution down on slow machines
     if (slow > 45 && ratio > .8) { ratio = Math.max(.8, ratio * .8); slow = 0; size(); }
   });

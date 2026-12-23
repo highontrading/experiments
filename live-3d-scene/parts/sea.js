@@ -32,7 +32,7 @@ export default function ({ THREE, env }) {
       float foam=smoothstep(1.,.15,e+q*.7-.15)+smoothstep(.8,.95,ring)*smoothstep(3.6,.6,e)*.75;
       foam=max(foam,smoothstep(.30,.42,vW.y)*step(e,60.)*.35*nn(vW.xz*2.));
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.97,.96),clamp(foam,0.,1.)*mix(1.,.55,uNight));`)
-      .replace('#include <opaque_fragment>', `float fr=pow(1.-max(dot(normalize(vViewPosition),normal),0.),3.);
+      .replace('#include <opaque_fragment>', `float fr=pow(clamp(1.-dot(normalize(vViewPosition),normal),0.,1.),3.);
       outgoingLight=mix(outgoingLight,uHor,clamp(fr*.5,0.,.55)); #include <opaque_fragment>`.replace('; #include', ';\n#include'));
   };
   const root = new THREE.Mesh(geo, mat);
