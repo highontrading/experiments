@@ -1,0 +1,6 @@
+node_modules/
+assets/
+baked/
+frames/
+build/
+__pycache__/
