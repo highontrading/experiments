@@ -224,3 +224,24 @@ Every effect as its own clip plus every finished video, published as a private c
 python3 tools/library.py         # one 720x1280 clip + poster per effect -> out/library/ (about 20 min; skips what exists)
 python3 tools/library_page.py    # page, catalog, clips and videos -> out/library/site/
 ```
+
+## Showcase reels (Instagram)
+
+`out/promo/vibefx-reel-1.mp4` ... `3.mp4`: 1080x1920, 30 fps, about 40 s each, voiced, sold as **VIBE FX**.
+
+| Reel | Idea |
+| --- | --- |
+| 1 | What's inside: the folder opens, every kind of effect rides past in a 3D card flow |
+| 2 | Same clip, before and after: a slider on identical frames, then the shot pulled apart into its layers |
+| 3 | One sentence: a typed request, and the effect appears on the footage |
+
+```bash
+python3 promo/vo.py 1 2 3        # voiceovers with word timings (ElevenLabs; about half a credit per character) -> promo/vo/
+python3 promo/tiles.py           # effect passes timed to the words
+python3 promo/bg.py              # halftone star background
+python3 promo/clips.py           # card frames from out/library
+node promo/render.js 1 promo/build/r1.mp4 && python3 promo/mix.py 1 promo/build/r1.mp4 out/promo/vibefx-reel-1.mp4
+node promo/render.js 1 sheet.jpg --at 0.5,3,12        # stills
+```
+
+Pictures follow the voice: `promo/reels.json` spreads the sentences, `W("word")` in `promo/reel.js` returns when a word is spoken.
