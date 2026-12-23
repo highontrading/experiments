@@ -44,7 +44,7 @@ async function start(saved = {}) {
 
   const key = new THREE.DirectionalLight('#fff', 3);
   key.castShadow = true;
-  key.shadow.mapSize.setScalar(window.LOW ? 1024 : 4096);
+  key.shadow.mapSize.setScalar(window.LOW ? window.LOW.shadow ?? 1024 : 4096);
   Object.assign(key.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 10, far: 120 });
   key.shadow.normalBias = 0.03;
   scene.add(key, key.target);
@@ -183,7 +183,7 @@ async function start(saved = {}) {
     if (slow > 45 && ratio > .8) { ratio = Math.max(.8, ratio * .8); slow = 0; size(); }
   };
   renderer.setAnimationLoop(() => { clock.update(); frame(clock.getDelta()); });
-  window.stage = { frame, renderer, ctx, setHour, camera, controls, fly };
+  window.stage = { frame, renderer, sky, live, composer, bloom, key, ctx, setHour, camera, controls, fly };
 }
 
 const hot = window.claude?.hot;

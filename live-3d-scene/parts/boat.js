@@ -47,6 +47,7 @@ export default function (ctx) {
     root, name: 'Sailboat', hint: 'click to send it round the island', focus: { look: [10.8, 1.6, 8.7], dist: 13 },
     arrive: s => boat.scale.setScalar(Math.max(.001, s)),
     click: () => { if (k < 0) k = 0; },
+    sail: at => { k = at; since = n = 0; for (const o of foam) o.userData.age = 9; },
     tick: (dt, t) => {
       if (k >= 0) { k += dt / 34; if (k >= 1) k = -1; }
       const u = k < 0 ? 0 : k * k * (3 - 2 * k), go = k < 0 ? 0 : Math.sin(Math.PI * k);

@@ -143,6 +143,8 @@ export function createSky(renderer, scene, env) {
       dirty = true;
     },
     changed() { dirty = true; },
+    // for filming: draw the whole sky for one exact moment, so frames can be made in any order
+    film(t, rain) { now = t; wet = rain; strip = 0; dome.material.uniforms.time.value = t; U.skyWet.value = rain; draw(airMat, air); const was = maps[2]; maps[2] = maps[0]; paint(STRIPS); maps[2] = was; strip = 0; U.skyA.value = U.skyB.value = maps[0].texture; U.skyMix.value = 0; U.skyClouds.value = 1; catchLight(); },
     tick(dt, t, rain) {
       tick++; dome.material.uniforms.time.value = t;
       now = t + 400; wet = rain; const late = cloudMat.uniforms.sun.value.distanceTo(env.sun) > .02 || Math.abs(cloudMat.uniforms.wet.value - rain) > .12; // the light has changed: catch up faster

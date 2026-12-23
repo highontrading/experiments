@@ -23,6 +23,7 @@ export function gulls() {
   return {
     root, name: 'Gulls', hint: 'click to scatter them', arrive: k => { root.visible = k > 0; root.position.y = (1 - Math.min(1, k)) * 14; },
     click: () => { scare = 1; },
+    reset: () => { scare = 0; birds.forEach((g, i) => { g.a = i * .9; }); },
     tick: (dt, t) => { scare *= Math.exp(-dt * .35);
       for (const g of birds) { g.a += dt * g.v * (1 + scare * 2.4); const r = g.r + scare * 6 + Math.sin(t * .3 + g.y) * .8;
         g.b.position.set(TOWER[0] + Math.cos(g.a) * r, g.y + Math.sin(t * .5 + g.r) * .6 + scare * 2.5, TOWER[1] + Math.sin(g.a) * r);

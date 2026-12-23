@@ -65,6 +65,7 @@ export default function (ctx, state) {
   return {
     root, name: 'Lighthouse', hint: 'click to switch the lamp', focus: { look: [TOWER[0], 7.6, TOWER[1]], dist: 17 },
     click: () => { state.on = !state.on; },
+    turn: a => { head.rotation.y = a; power = 1; },
     tick: (dt, t) => {
       power += ((state.on ? 1 : 0) - power) * Math.min(1, dt * 5);
       const p = power * (.08 + .92 * Math.max(env.night, env.rain * .5));

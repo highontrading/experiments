@@ -28,3 +28,8 @@ then open http://localhost:8000. three.js 0.187.0 loads from jsDelivr; there is 
 Textures and scanned models in `assets/` come from [Poly Haven](https://polyhaven.com) (CC0, public domain), resized and
 recoloured: rock_face_03, aerial_grass_rock, aerial_beach_01, painted_plaster_wall, rustic_stone_wall, roof_slates_03,
 wood_planks_grey, pine_bark, namaqualand_boulder_04 and 05, fern_02, fir_sapling_medium, wooden_crate_01, wine_barrel_01.
+
+## Film it
+
+`video/` renders the scene to video frame by frame (needs Playwright, ffmpeg, Python with NumPy and Pillow):
+`film.js` draws the shots listed in `tour.json`, `sound.py` makes the soundtrack, `titles.py` the titles, and `edit.sh` joins them.

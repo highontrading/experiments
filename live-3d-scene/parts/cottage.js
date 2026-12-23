@@ -61,10 +61,11 @@ export default function (ctx, state) {
   return {
     root, name: 'Cottage', hint: 'click for the lights', focus: { look: [HOUSE[0], 3.6, HOUSE[1]], dist: 11 },
     click: () => { state.on = !state.on; },
+    seed: () => { p = 1; puffs.forEach((o, i) => { o.userData.k = i / puffs.length; o.material.rotation = o.userData.r * 6; }); },
     tick: (dt, t) => {
       p += ((state.on ? 1 : 0) - p) * Math.min(1, dt * 7);
       pane.emissiveIntensity = p * (.05 + env.night * 1.25); bulb.emissiveIntensity = p * (.2 + env.night * 6); lamp.intensity = p * env.night * 2.6; spill.intensity = p * env.night * 1.6;
-      tone.setRGB(env.amb.r + env.light.r * .16, env.amb.g + env.light.g * .16, env.amb.b + env.light.b * .16);
+      tone.setRGB(env.amb.r + env.light.r * .16, env.amb.g + env.light.g * .16, env.amb.b + env.light.b * .16).multiplyScalar(1 - env.rain * .72);
       for (const o of puffs) {
         const k = o.userData.k = (o.userData.k + dt * .075) % 1, r = o.userData.r;
         o.position.set(.95 + k ** 1.6 * 3.2 + Math.sin(t * .7 + r * 20 + k * 5) * .16 * k, 3.86 + k ** .8 * 2.5, -.3 + (r - .5) * .1 + k * .5 + Math.cos(t * .5 + r * 30) * .2 * k);
