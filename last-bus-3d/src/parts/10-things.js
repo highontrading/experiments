@@ -139,12 +139,12 @@ export function silt(world, at, out, seed = 3) {
 	mesh.set = (t, hits) => { S.forEach(([x, y, z, s, ph, e], i) => { const b = hits[i % hits.length] + .12 * e, k = t - b; if (k < 0) M.makeScale(0, 0, 0); else { M.makeScale(s, s, s); const p = at.clone().addScaledVector(side, x + .02 * Math.sin(k * 3 + ph)).addScaledVector(out, z + .11 * (1 - Math.exp(-k * 5)) * (.3 + e)); p.y += y - .10 * k - .02 * Math.sin(k * 2 + ph); M.setPosition(p); } mesh.setMatrixAt(i, M); }); mesh.instanceMatrix.needsUpdate = true; }; return mesh;
 }
 
-/** The bulbs over the doors of the street: a lamp you can see, a pool of light on the ground, and its glow in the air or the water. set() follows houses[i].level; call it after street.refresh(). */
-export function doorLamps(world, { power = 9, haze = 3, ball = .05, keep = [], bright = 1 } = {}) {
+/** The bulbs over the doors of the street: a lamp you can see, a pool of light on the ground, and its glow in the air or the water. set() follows houses[i].level; call it after street.refresh(). `light` = the houses whose lamp really lights things: a close shot far from the others is drawn faster without them. */
+export function doorLamps(world, { power = 9, haze = 3, ball = .05, bright = 1, light = null } = {}) {
 	const s = world.street, stage = world.stage, list = s.houses.map(h => {
 		const at = h.bulb.clone().add(s.holder.position), l = new THREE.PointLight(new THREE.Color(1, .54, .18), power, 11, 2), b = new THREE.Mesh(new THREE.SphereGeometry(ball, 16, 12), new THREE.MeshBasicMaterial());
 		l.position.copy(at).addScaledVector(h.out, .25); b.position.copy(at); stage.add(l, b); world.props.push(l, b); return { h, l, b, g: { at, color: V() } };
 	});
-	const set = () => { s.glows.length = 0; for (const { h, l, b, g } of list) { const k = h.level; l.visible = b.visible = k > .01; l.intensity = power * k; b.material.color.setRGB(150 * k * bright, 68 * k * bright, 17 * k * bright); g.color.set(1, .54, .17).multiplyScalar(haze * k); if (k > .01 && s.glows.length < 11) s.glows.push(g); } };
+	const set = () => { s.glows.length = 0; for (const { h, l, b, g } of list) { const k = h.level; b.visible = k > .01; l.visible = b.visible && (!light || light.includes(h.n)); l.intensity = power * k; b.material.color.setRGB(150 * k * bright, 68 * k * bright, 17 * k * bright); g.color.set(1, .54, .17).multiplyScalar(haze * k); if (k > .01 && s.glows.length < 11) s.glows.push(g); } };
 	set(); return { set, list };
 }
