@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { torch, torchLight } from '../props.js';
-import { between, holdTorch, own, row, squat, stroll } from '../moves.js';
+import { between, holdTorch, own, row, squat, stroll, combed } from '../moves.js';
 import { mix, smooth } from '../util.js';
 import { FACING, SEAT, V, atHome, beamDown, drape, flow, hazy, inOne, night, one, rope, street, submerge, wetRing } from './03-things.js';
 
@@ -70,7 +70,7 @@ export default [
 	// 12 And three windows, glowing yellow.
 	deep({ eye: (p, t) => GLIDE(t / 6.24, [[-1.7, -10.3, 20.6], [.7, -10.4, 15.6], [1.0, -10.5, 8.6]]), target: (p, t) => GLIDE(t / 6.24, [[2.0, -10.75, 12.4], [-2.5, -10.7, 8.8], [-2.9, -10.65, 1.9]]), fov: 52, exposure: 1.7, enter: w => street(w, { lit: 3, glow: 1.6, spill: 5, thick: .55, lamp: 2.2, others: 2.2 }) }),
 	// 13 I leaned over the first one.
-	lake({ eye: (p, t, w) => w.boat.spot(1.15 - .1 * p, .62, 2.05 - .12 * p).toArray(), target: (p, t, w) => w.boat.spot(.12, .72, .72).toArray(), fov: 34, exposure: 1.8, shadow: 5, enter: (w, a) => { night(w, 3, { calm: .4 }); K = holdTorch(a.meera, torch()); L = torchLight(w, { power: 8, cone: .3, beam: 5 }); G = new THREE.PointLight(new THREE.Color(1, .76, .30), 3.2, 6, 2); w.stage.add(G); w.props.push(G); },
+	lake({ eye: (p, t, w) => w.boat.spot(1.15 - .1 * p, .62, 2.05 - .12 * p).toArray(), target: (p, t, w) => w.boat.spot(.12, .72, .72).toArray(), fov: 34, exposure: 1.8, shadow: 5, enter: (w, a) => { combed(a.meera); night(w, 3, { calm: .4 }); K = holdTorch(a.meera, torch()); L = torchLight(w, { power: 8, cone: .3, beam: 5 }); G = new THREE.PointLight(new THREE.Color(1, .76, .30), 3.2, 6, 2); w.stage.add(G); w.props.push(G); },
 		tick: (t, w) => { G.position.copy(w.boat.spot(.3, .02, 1.25)); L.follow(K, w.boat.spot(.55, -3, 1.6)); },
 		cast: { meera: (t, w) => { w.boat.place(3.6, -31.0, Math.PI / 2, t); return LEAN(w, t, mix(.30, .55, smooth(0, 1.3, t))); } } }),
 	// 14 There was a table inside. A chair. And in the chair sat an old man in a postman's coat,
