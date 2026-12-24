@@ -9,3 +9,4 @@ reel-saas/build/
 reel-text/build/
 reel-transitions/build/
 reel-grain/*/build/
+reel-grain/*/out/*.mp4
