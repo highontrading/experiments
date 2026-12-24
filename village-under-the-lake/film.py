@@ -117,6 +117,53 @@ def render(part, redo, only):
     return not failed
 
 
+def mend(part):
+    """After a full render with the tools of before 24 December, 20:30: throw away only the frames that they drew wrong, so that `render` draws those again.
+    Rooms whose light jumped from frame to frame; the first frame each browser drew; hills that got a denser wood because another set was loaded before."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    import numpy as np
+    from PIL import Image
+    shots, out = plan(part)["shots"], os.path.join(STAGE, "build", "frames", part)
+    path = lambda n: os.path.join(out, f"{n:04d}.jpg")
+    outside, bad = {"lake", "shore", "crest", "boat"}, set()
+
+    def small(n):
+        if not os.path.exists(path(n)):
+            return None
+        i = Image.open(path(n))
+        i.draft("RGB", (216, 384))
+        return np.asarray(i.convert("RGB").resize((54, 96), Image.BOX), np.float32)
+
+    for i, s in enumerate(shots, 1):
+        span = list(frames_of(s))
+        with ThreadPoolExecutor(4) as e:
+            f = list(e.map(small, span))
+        gone = {span[k] for k in range(0, len(span), CHUNK)}
+        three = [k for k in range(1, len(f) - 1) if all(x is not None for x in f[k - 1:k + 2])]
+        jump = [float((np.abs(2 * f[k] - f[k - 1] - f[k + 1]) / 4 / (f[k] + 4)).mean()) for k in three]
+        why = ""
+        if s["set"] == "watch" or (jump and np.median(jump) > .012):
+            gone, why = set(span), "light jumps in every frame"
+        else:
+            for k in three:
+                near = min(np.abs(f[k] - f[k - 1]).mean(), np.abs(f[k] - f[k + 1]).mean())
+                if near > .35 and near > 2.2 * np.abs(f[k + 1] - f[k - 1]).mean():
+                    gone.add(span[k])
+            if i > 1 and s["set"] in outside and shots[i - 2]["set"] not in outside and s["start"] * FPS > span[0] + .001:
+                gone |= set(span[:CHUNK])
+                why = "denser wood at the start"
+        gone = {n for n in gone if os.path.exists(path(n))}
+        for n in gone:
+            os.remove(path(n))
+        if gone and os.path.exists(share(part, "shots", f"{i:02d}.mp4")):
+            os.remove(share(part, "shots", f"{i:02d}.mp4"))
+        if gone:
+            print(f"shot {i} ({s['set']}): {len(gone)} of {len(span)} frames to draw again {why}", flush=True)
+        bad |= gone
+    print(f"part {part}: {len(bad)} frames to draw again. Now: python3 film.py render {part}")
+
+
 def preview(part, only):
     out = os.path.join(STAGE, "build", "preview", part)
     os.makedirs(out, exist_ok=True)
@@ -273,7 +320,7 @@ def finish(part, draft):
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
-    a.add_argument("do", choices=["preview", "render", "finish"])
+    a.add_argument("do", choices=["preview", "render", "mend", "finish"])
     a.add_argument("part")
     a.add_argument("--redo", default="")
     a.add_argument("--only", default="")

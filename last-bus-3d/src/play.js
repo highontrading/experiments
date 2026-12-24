@@ -116,8 +116,8 @@ async function start() {
 		frames: total, renderer, get world() { return world; }, get actors() { return actors; }, times,
 		async render(n, samples, o) {
 			o ??= {};
-			const T = (n + .001) / FPS; let i = times.findIndex(([a, b]) => T >= a && T < b); if (i < 0) i = times.length - 1;
-			const s = shots[i], [a, b] = times[i], len = b - a;
+			let i = times.findIndex(([a, b]) => n >= Math.round(a * FPS) && n < Math.round(b * FPS)); if (i < 0) i = times.length - 1;      // whole frames, as film.py cuts them
+			const s = shots[i], [a, b] = times[i], len = b - a, T = Math.max(a + .00001, (n + .001) / FPS);
 			if (s.black) { renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 1); renderer.clear(); return canvas.toDataURL('image/jpeg', .95); }
 			await enter(i);
 			const prog = t => clamp((t - a) / len), ease = EASE[s.ease ?? 'inout'];

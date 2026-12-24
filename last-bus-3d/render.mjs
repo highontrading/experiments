@@ -51,6 +51,9 @@ if (args.range) { const [a, b] = args.range.split(':').map(Number); list = list.
 mkdirSync(out, { recursive: true });
 const view = args.view ? JSON.parse(args.view) : null;
 if (args.prof) { const code = readFileSync(args.prof, "utf8"); console.log(await page.evaluate(code)); list = []; }
+// The first picture a browser draws is slightly off in brightness, so it is drawn once for nothing.
+const first = list.find(n => args.force || !existsSync(join(out, `${String(n).padStart(4, '0')}.jpg`)));
+if (first !== undefined && list.length > 1) await page.evaluate(([n, s, v]) => window.FILM.render(n, s, v).then(() => 0), [first, +(args.samples ?? 16), view]);
 for (const n of list) {
 	const file = join(out, `${String(n).padStart(4, '0')}.jpg`);
 	if (existsSync(file) && !args.force) continue;
