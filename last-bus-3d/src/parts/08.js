@@ -40,7 +40,7 @@ export default [
 		cast: { meera: (t, w) => ({ at: w.stand(.4, w.road(.4) + 1.45).toArray(), turn: PI / 2 + .1, look: [w.jeep.position.x, 1.3, w.jeep.position.z] }),
 			constable: (t, w) => { const x = 3.6 + 2.6 * t + 1.1 * t * t, j = w.jeep; j.place(x); j.position.y += .012 * noise2(t * 9, 2); j.rotation.z = .02 * (noise2(t * 5, 7) - .5); j.spin(x / .36); j.updateMatrixWorld(true); const q = (a, b, c) => j.localToWorld(V(a, b, c)).toArray(); return { at: q(-.28, .7, .34), turn: j.rotation.y + PI / 2, hips: q(-.30, .98, .34), feet: [q(.16, .70, .24), q(.16, .70, .44)], look: q(9, 1.4, .34), handL: { at: q(.16, 1.26, .20), palm: [0, -1, 0], curl: 1 }, handR: { at: q(.16, 1.26, .48), palm: [0, -1, 0], curl: 1 } }; } } },
 	// 4 By the ninth night, nine lights were burning.
-	lake({ eye: [[3.4, 25, 0], [3.5, 23.6, -2.6]], target: [[4.6, -2, -52], [4.7, -2.6, -51.4]], fov: 50, ease: 'line', exposure: 1.5, enter: w => { w.sky('night'); w.night(9); } }),
+	lake({ eye: [[3.4, 25, 0], [3.5, 23.6, -2.6]], target: [[4.6, -8.4, -52], [4.7, -8.6, -51.4]], fov: 50, ease: 'line', exposure: 1.5, enter: w => { w.sky('night'); w.night(9); } }),
 	// 5 The phone rang. But she did not ask her question.
 	watch({ eye: [[-.50, 1.24, .74], [-.40, 1.26, .56]], target: (p, t) => between([.32, .98, -.16], [.25, 1.08, -.36], smooth(1.6, 3.2, t)), focus: (p, t, w, a) => a.meera.at('head'), fov: 47, aperture: .005,
 		enter: async (w, a) => { combed(a.meera); await w.night(9); w.view.set(.28, .20, .40); w.log.visible = false; w.tea.visible = false; R = w.phone.hand.clone(true); a.meera.hold('R', R, { at: [.012, 0, .056] }); R.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, -1), V(-1, 0, 0))); },
