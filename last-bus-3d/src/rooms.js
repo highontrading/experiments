@@ -16,31 +16,31 @@ function sit(room, p, x, y, z, turn = 0) {
 }
 
 const VIEWS = {
-	aisle: { fov: 50, aperture: .006, exposure: 2.2, eye: v(-.10, 2.02, -1.55), target: v(.02, 1.66, -5), focus: 2.0,
+	aisle: { fov: 50, aperture: .006, exposure: 3.0, eye: v(-.10, 2.02, -1.55), target: v(.02, 1.66, -5), focus: 2.0,
 		async build() {
 			const room = await busInside();
 			room.person(await loadPerson('kishan', 'kishan-rail'), .02, room.floor, -3.9, .12);
 			return room;
 		} },
-	cabin: { fov: 52, aperture: .005, exposure: 1.9, eye: v(.42, 2.10, -2.75), target: v(-.46, 1.92, -.3), focus: 1.9,
+	cabin: { fov: 57, aperture: .005, exposure: 1.9, eye: v(.14, 2.08, -3.25), target: v(-.44, 1.90, -.3), focus: 2.2,
 		async build() {
 			const room = await busInside();
 			sit(room, await loadPerson('tukaram', 'tukaram-drive'), room.driver.x, room.driver.y, room.driver.z);
 			return room;
 		} },
-	driver: { fov: 34, aperture: .007, exposure: 2.0, eye: v(-.22, 1.86, -.16), target: v(-.60, 1.80, -1.2), focus: .95,
+	driver: { fov: 36, aperture: .007, exposure: 2.6, eye: v(-.26, 1.88, -.16), target: v(-.70, 1.82, -1.2), focus: .95,
 		async build() {
 			const room = await busInside();
 			sit(room, await loadPerson('tukaram', 'tukaram-drive'), room.driver.x, room.driver.y, room.driver.z);
 			return room;
 		} },
-	home: { fov: 46, aperture: .006, exposure: 1.6, eye: v(-.62, 1.28, 1.80), target: v(-.24, .98, -.6), focus: 1.75,
+	home: { fov: 46, aperture: .006, exposure: 1.6, eye: v(-.12, 1.22, 1.82), target: v(-.42, 1.00, -.6), focus: 1.75,
 		async build() {
 			const room = await home();
 			sit(room, await loadPerson('pinu', 'pinu-draw'), -.30, .52, -.26, 0);
 			return room;
 		} },
-	depot: { fov: 52, aperture: .004, exposure: .9, eye: v(.95, 1.62, 2.15), target: v(-.15, 1.15, -1.0), focus: 2.9, build: depot },
+	depot: { fov: 58, aperture: .004, exposure: 1.5, eye: v(1.45, 1.66, 1.95), target: v(-.72, 1.12, -1.0), focus: 2.9, build: depot },
 };
 
 async function start() {

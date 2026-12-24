@@ -257,6 +257,12 @@ def build(name, pose_name=None):
     hidden = np.zeros(N_BODY, bool)
     for g in garments:
         hidden[g["hides"][g["hides"] < N_BODY]] = True
+    if "cap" in parts:                                        # nobody sees the crown of a covered head
+        crown = person.rest[:N_BODY].copy()
+        up = np.clip((crown[:, 1] - person.head[person.index["eye.L"]][1] - .062) / .02, 0, 1)[:, None]
+        middle = parts["cap"]["rest"].mean(0)
+        crown += (middle - [0, .04, 0] - crown) * up * .35
+        posed = np.where(up > 0, person.skin(crown, person.weights[:N_BODY]), posed)
     tuck(person, posed, garments)
     seen = ~hidden[person.quads].all(1)
     eyes = (person.head[person.index["eye.L"]] + person.head[person.index["eye.R"]]) / 2

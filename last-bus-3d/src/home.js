@@ -5,7 +5,7 @@ import { Room, glow, nightGlass, noise2, painting, plain, surface } from './room
 export async function home() {
 	const room = new Room();
 	const [wall, floor, plank, wood, quilt, iron] = await Promise.all([
-		surface('blue_plaster_weathered', { metres: 2.4, color: 0xd8e4dc, rough: 1 }), surface('clay_floor_001', { metres: 1.8, color: 0xc9a98a }),
+		surface('blue_plaster_weathered', { metres: 2.4, color: 0xf2ece2, rough: 1 }), surface('clay_floor_001', { metres: 1.8, color: 0xc9a98a }),
 		surface('weathered_planks', { metres: 1.5, color: 0x8a7460 }), surface('wood_table_worn', { metres: 1.1, color: 0x9c7b5c }),
 		surface('fabric_pattern_07', { metres: .7, color: 0xc08a78 }), surface('green_metal_rust', { metres: 1, color: 0xb9b2a4, rough: .6, metal: .7 })]);
 	const H = 2.55, X = 1.7, Z = 1.9;

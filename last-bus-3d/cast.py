@@ -58,6 +58,11 @@ def scalp(recede=0.0, low=-0.075):
     return where
 
 
+def under_cap(p, n):
+    """Only the hair that shows below a cap."""
+    return scalp(.012)(p, n) * (p[:, 1] < 0.030)
+
+
 def side_parting(p, n):
     """Oiled and combed over from a parting on the person's left."""
     over = np.where(p[:, 0] > 0.030, 1.0, -1.0)[:, None]
@@ -298,7 +303,7 @@ CAST = {
         cloth=("uniform", "shoes"),
         strands={"moustache": {**MOUSTACHE, "count": 4200, "length": .0155}, "stubble": {**STUBBLE, "count": 11000, "length": .0021},
                  "brows": {**BROWS, "count": 1900, "length": .012, "mess": .3},
-                 "hair": dict(where=scalp(.012), flow=lambda p, n: np.tile([0, -.8, -.6], (len(p), 1)), count=17000, length=lambda p: np.full(len(p), .017),
+                 "hair": dict(where=under_cap, flow=lambda p, n: np.tile([0, -.8, -.6], (len(p), 1)), count=17000, length=lambda p: np.full(len(p), .017),
                               lift=.007, mess=.2, width=.00009)},
         extra={"cap": gandhi_cap},
         pose="stand", scale=.95),
@@ -344,8 +349,8 @@ POSES = {
     "draw": {
         "upperleg01.L": [.10, -.08, 1], "upperleg02.L": [.10, -.08, 1], "lowerleg01.L": [.02, -1, .02], "lowerleg02.L": [.02, -1, .02], "foot.L": [.05, -.25, .97],
         "upperleg01.R": [-.10, -.08, 1], "upperleg02.R": [-.10, -.08, 1], "lowerleg01.R": [-.02, -1, .02], "lowerleg02.R": [-.02, -1, .02], "foot.R": [-.05, -.25, .97],
-        "upperarm01.L": [.34, -.80, .48], "upperarm02.L": [.34, -.80, .48], "lowerarm01.L": [-.62, -.10, .78], "lowerarm02.L": [-.62, -.10, .78], "wrist.L": [-.72, -.10, .68, .2], ("curl", "L"): .25,
-        "upperarm01.R": [-.30, -.78, .55], "upperarm02.R": [-.30, -.78, .55], "lowerarm01.R": [.34, -.10, .93], "lowerarm02.R": [.34, -.10, .93], "wrist.R": [.30, -.18, .93, .5], ("curl", "R"): .85,
+        "upperarm01.L": [.34, -.80, .48], "upperarm02.L": [.34, -.80, .48], "lowerarm01.L": [-.62, -.10, .78], "lowerarm02.L": [-.62, -.10, .78], "wrist.L": [-.72, -.10, .68, -1.1], ("curl", "L"): .25,
+        "upperarm01.R": [-.30, -.78, .55], "upperarm02.R": [-.30, -.78, .55], "lowerarm01.R": [.34, -.10, .93], "lowerarm02.R": [.34, -.10, .93], "wrist.R": [.30, -.18, .93, 1.0], ("curl", "R"): .85,
         "spine04": (.10, 0, 0), "spine03": (.10, 0, 0), "spine02": (.08, 0, 0), "neck01": (.20, 0, 0), "head": (.22, .04, .04),
     },
 }

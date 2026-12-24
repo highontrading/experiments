@@ -94,7 +94,7 @@ export async function busInside({ clock = '11:52' } = {}) {
 		for (const y of [1.475, 2.385]) room.box(1.14, .03, .035, rubber, s * .585, y, -.10);
 	}
 	const road = await loadTexture('baked/plates/road.jpg', { srgb: true, repeat: false });
-	room.add(new THREE.PlaneGeometry(4.32, 7.67).rotateY(Math.PI), new THREE.MeshBasicMaterial({ map: road, color: new THREE.Color(.55, .55, .55) }), -.55, 1.62, 3.2);
+	room.add(new THREE.PlaneGeometry(3.9, 6.93).rotateY(Math.PI), new THREE.MeshBasicMaterial({ map: road, color: new THREE.Color(.95, .95, .95) }), -.62, 2.45, 2.2);
 	room.box(.07, .96, .07, green, 0, 1.92, -.11);
 	room.box(HALF * 2, ROOF - 2.38, .08, cream, 0, (ROOF + 2.38) / 2, -.13);
 	const rule = painting(2048, 360, (g, w, h) => {
@@ -107,7 +107,7 @@ export async function busInside({ clock = '11:52' } = {}) {
 		g.globalCompositeOperation = 'source-atop';
 		for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(217,199,149,${.35 * noise2(i, 33)})`; g.fillRect(w * (noise2(i * 2.1, 31) * 1.3 - .15), h * noise2(i * 3.3, 32), 3 + 34 * noise2(i, 34), 1.5 + 2 * noise2(i, 35)); }
 	});
-	room.add(new THREE.PlaneGeometry(1.50, .264).rotateY(Math.PI), plain(0xffffff, .55, 0, { map: rule }), -.30, 2.575, -.178);
+	room.add(new THREE.PlaneGeometry(1.36, .24).rotateY(Math.PI), plain(0xffffff, .55, 0, { map: rule }), -.48, 2.575, -.178);
 	// clock
 	const [hh, mm] = clock.split(':').map(Number);
 	const face = painting(512, 512, (g, w) => {
@@ -119,8 +119,8 @@ export async function busInside({ clock = '11:52' } = {}) {
 		hand((hh % 12 + mm / 60) * Math.PI / 6, 118, 11); hand(mm * Math.PI / 30, 192, 7);
 		g.beginPath(); g.arc(0, 0, 15, 0, 7); g.fill();
 	});
-	room.add(new THREE.CylinderGeometry(.125, .125, .05, 48).rotateX(Math.PI / 2), brass, .72, 2.575, -.185);
-	room.add(new THREE.CircleGeometry(.110, 48).rotateY(Math.PI), plain(0xffffff, .35, 0, { map: face }), .72, 2.575, -.2115);
+	room.add(new THREE.CylinderGeometry(.125, .125, .05, 48).rotateX(Math.PI / 2), brass, .42, 2.575, -.185);
+	room.add(new THREE.CircleGeometry(.110, 48).rotateY(Math.PI), plain(0xffffff, .35, 0, { map: face }), .42, 2.575, -.2115);
 	// inside mirror
 	room.box(.40, .13, .025, black, .10, 2.27, -.22, { r: .012, rot: [.18, 0, 0] });
 	room.add(new THREE.PlaneGeometry(.37, .105).rotateY(Math.PI).rotateX(.18), plain(0x3a4144, .08, 1), .10, 2.268, -.236);
