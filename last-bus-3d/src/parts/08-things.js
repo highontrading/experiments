@@ -19,7 +19,7 @@ export function soft(world, { color = [1, .62, .28], power = 2, shadow = true, h
 export async function stormLantern() {
 	const g = new THREE.Group(), model = (await loadModel('Lantern_01')).clone(true), box = new THREE.Box3().setFromObject(model), size = box.getSize(V()), k = .36 / size.y, mid = box.getCenter(V());
 	model.position.set(-mid.x * k, -box.max.y * k, -mid.z * k); model.scale.setScalar(k); g.add(shadowed(model));
-	model.traverse(o => { if (o.isMesh) { o.castShadow = false; if (o.material.transparent || /glass/i.test(o.material.name)) o.material = new THREE.MeshPhysicalMaterial({ color: 0xffd9a8, transparent: true, opacity: .16, roughness: .1, depthWrite: false }); } });
+	model.traverse(o => { if (o.isMesh) { o.castShadow = false; if (o.material.transparent || /glass/i.test(o.material.name)) o.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, .75, .26), transparent: true, opacity: .22, depthWrite: false }); else { o.material = o.material.clone(); o.material.color.multiplyScalar(.10); o.material.metalness = 0; o.material.metalnessMap = null; o.material.roughness = .8; o.material.roughnessMap = null; } } });
 	g.flameAt = V(0, -.205, 0); g.flame = new THREE.Mesh(new THREE.SphereGeometry(.014, 16, 12).scale(1, 1.9, .8), glow(150, 78, 24)); g.flame.position.copy(g.flameAt); g.add(g.flame); return g;
 }
 

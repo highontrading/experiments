@@ -75,9 +75,9 @@ export default [
 	old({ eye: (p, t, w) => dry(w, mix(-1.5, -1.0, p), mix(7.4, 6.2, p), mix(17.5, 15.5, p)), target: (p, t, w) => dry(w, .2, .6, -4), fov: 46, exposure: (p, t) => mix(1.2, 1.7, p), enter: w => { w.dome.set('night', w); w.rain.amount = .35; w.rain.light = .8; w.mist = 2.2; },
 		tick: (t, w) => { w.street.houses.forEach((h, i) => { const s = t - (.55 + i * .40 + .10 * Math.sin(i * 5)); h.level = i === 9 || s < 0 ? 1 : s < .08 ? .35 : s < .18 ? .8 : 0; }); w.level(rise(t)); lampsOf1998(w); } }),
 	// 14 I could only reach the last house.
-	old({ eye: (p, t, w) => { const g = RUN(t); return dry(w, g[0], 1.50 + .05 * Math.sin(t * 13), g[1]); }, target: (p, t, w) => { const g = RUN(t); return dry(w, mix(1.2, 2.9, p) + .10 * Math.sin(t * 6.5), 1.12, g[1] - 5); }, focus: 5, fov: 54, exposure: 1.5, shake: 1.5,
-		enter: async (w, a) => { storm(w, .55, 1); w.street.setLit([10]); lampsOf1998(w); K = await stormLantern(); K.flame.material.color.multiplyScalar(.3); w.stage.add(K); w.props.push(K); L = lampLight(w, { power: 5, haze: 1.1 }); },
-		tick: (t, w) => { const [x, y, z] = HELD(t, w); K.position.set(x, y, z); K.rotation.set(.35 * Math.sin(t * 6.5 + .5), 0, .22 * Math.sin(t * 13)); L.follow(K, t); },
+	old({ eye: (p, t, w) => { const g = RUN(t); return dry(w, g[0], 1.50 + .05 * Math.sin(t * 13), g[1]); }, target: (p, t, w) => { const g = RUN(t); return dry(w, mix(1.2, 2.9, p) + .06 * Math.sin(t * 6.5), 1.12, g[1] - 5); }, focus: 5, fov: 54, exposure: 1.5, shake: .7,
+		enter: async (w, a) => { storm(w, .55, 1); w.street.setLit([10]); lampsOf1998(w); K = await stormLantern(); K.flame.material.color.multiplyScalar(.2); w.stage.add(K); w.props.push(K); L = lampLight(w, { power: 5, haze: 1.1 }); },
+		tick: (t, w) => { const [x, y, z] = HELD(t, w); K.position.set(x, y, z); K.rotation.set(.12 * Math.sin(t * 6.5 + .5), 0, .07 * Math.sin(t * 6.5)); L.follow(K, t); },
 		cast: { baba: { rig: 'baba', as: 'youngbaba', do: (t, w) => { const g = RUN(t), h = HELD(t, w); return { at: dry(w, g[0] - .02, 0, g[1] + .24), turn: PI - .18, walk: t * 3, stride: 1, run: true, look: dry(w, 2.5, 1.2, g[1] - 6), handR: { at: h, dir: [.1, .25, -1], palm: [-1, 0, 0], curl: 1.1 } }; } } } }),
 	// 15 A woman stood in water up to her neck, holding a child above her head.
 	old({ eye: (p, t, w) => last(w, .35, 5.85, 1.82).toArray(), target: (p, t, w) => last(w, .10, 3.2, 1.56).toArray(), focus: (p, t, w, a) => a.aai.at('head'), fov: 40, exposure: 1.7, shake: .25, enter: (w, a) => { storm(w, 1.27, .7); w.street.setLit([10]); w.street.houses[9].level = .5; w.level(1.27); lampsOf1998(w); jewels(a.meeru); L = soft(w, { power: 5.5, haze: 0 }); },
@@ -146,7 +146,7 @@ function turnOf(t) { const c = 1.9, n = Math.floor(t / c), q = t / c - n, pull =
 /** Rain and dark over the street of 1998, with the water at a height. */
 function storm(w, h, rain) { w.dome.set('storm', w); w.rain.amount = rain; w.rain.light = 2.0; w.level(h); }
 function RUN(t) { const s = 3.0 * t; return [mix(.2, 1.4, smooth(0, 2.6, t)) + .06 * Math.sin(t * 6.5), -3.5 - s]; }
-function HELD(t, w) { const g = RUN(t); return dry(w, g[0] + .26 + .05 * Math.sin(t * 6.5), 1.41 + .05 * Math.sin(t * 13 + 1), g[1] - .52); }
+function HELD(t, w) { const g = RUN(t); return dry(w, g[0] + .26 + .05 * Math.sin(t * 6.5), 1.41 + .05 * Math.sin(t * 13 + .25), g[1] - .52); }
 /** A child's two anklets, and her hair without the knot behind it: that knot hangs in the air when she is seen from the side. slipped: the left one is the loose one that slip() moves. */
 function jewels(a, slipped) { a.group.traverse(o => { if (o.name === 'plaits' || o.name === 'braid') o.visible = false; }); for (const s of slipped ? ['R'] : ['L', 'R']) a.attach('foot.' + s, anklet(.030, false), { at: [0, .03, -.01] }); }
 /** The mother: water to her neck, both hands above her head. give: she hands the child over in shot 16. */
