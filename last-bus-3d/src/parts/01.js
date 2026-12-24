@@ -30,7 +30,7 @@ export default [
 	// 7 Yesterday, he vanished. His tea was still warm.
 	watch({ eye: [[-.42, 1.22, 1.20], [-.36, 1.17, 1.02]], target: [.20, .86, -.30], focus: (p, t) => mix(1.30, 1.95, smooth(1.2, 2.4, t)), fov: 38, enter: async w => { await w.night(1); w.serve(.02, -.02); } }),
 	// 8 The dam engineer, Rane Saheb
-	lake({ eye: [[7.15, 13.02, 45.0], [7.0, 13.06, 44.85]], target: [6.0, 13.42, 43.5], fov: 34, enter: (w, a) => { w.night(0, 1); a.rane.hold('R', torch(), { at: [0, 0, .02] }); L = torchLight(w, { power: 5, cone: .62, beam: 3 }); },
+	lake({ eye: [[7.15, 13.02, 45.0], [7.0, 13.06, 44.85]], target: [6.0, 13.42, 43.5], fov: 34, enter: (w, a) => { w.night(0, 1); a.rane.hold('R', torch(), { at: [0, 0, .02] }); L = torchLight(w, { power: 3.2, cone: .62, beam: 2.4 }); },
 		tick: (t, w, p, a) => { const h = a.rane.at('wrist.R'); L.set(h.clone().add({ x: .05, y: .10, z: .10 }), h.clone().add({ x: .02, y: 1.0, z: -.02 }).lerp(a.rane.at('head'), .8)); },
 		cast: { rane: t => ({ at: [6.0, 12, 43.5], turn: .72, look: [7.4, 13.35, 45.6], handR: { at: [6.16, 12.98, 43.92], dir: [.25, .8, .25], palm: [.6, 0, -.6], curl: 1 }, face: { smile: .25 * smooth(2.4, 4.2, t), open: talk(t, .2, 5.4) }, head: [0, 0, .04] }) } }),
 	// 9 Read the water. Nothing else.
