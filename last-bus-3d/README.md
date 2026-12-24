@@ -12,6 +12,10 @@ npm run film       # renders 240 frames, mixes the sound, writes out/milestone-1
 
 `node render.mjs --out look --frames 60,184,215 --width 540 --samples 4` gives quick stills.
 
+## Speed test
+`python3 build_speedtest.py` packs three real frames into a page that times a computer's graphics card, in `build/speedtest/`, and
+zips it to `out/last-bus-speed-test.zip`. `server-test.mjs` inside it runs the same test on a server without a screen.
+
 ## How it works
 | File | Job |
 |---|---|

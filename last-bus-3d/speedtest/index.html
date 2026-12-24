@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Render speed test</title>
+<meta name="claude:search" content="A render speed test for a 3D horror series. Press one button and the page renders real frames of a bus at milestone 13 in rain and fog on your own graphics card, then shows seconds per frame and how long a 90-second episode and all 13 episodes would take. A GPU benchmark with a dark, night-road look.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600&family=Saira:wght@400;600&display=swap">
+<style>
+:root { color-scheme: dark; --night: #0d1a1f; --road: #16282f; --bone: #ece3cd; --amber: #e8a93c; --red: #b3362c }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--night); color: var(--bone); font: 17px/1.5 Saira, system-ui, sans-serif; overflow-x: clip }
+main { display: grid; grid-template-columns: minmax(0, min(46vw, 52vh)) minmax(0, 1fr); min-height: 100vh }
+figure { margin: 0; position: relative; background: #000; min-height: 100% }
+figure img, figure canvas { display: block; width: 100%; height: 100vh; object-fit: cover; position: sticky; top: 0 }
+figure canvas { display: none }
+section { padding: clamp(20px, 5vw, 64px); max-width: 720px; align-self: center }
+h1 { font: 600 clamp(34px, 5vw, 52px)/1.05 "Saira Condensed", sans-serif; margin: 0 0 12px }
+p { margin: 0 0 16px; max-width: 60ch }
+button { font: 600 18px Saira, system-ui, sans-serif; min-height: 52px; padding: 0 26px; border: 0; border-radius: 4px; background: var(--amber); color: #1b1206; cursor: pointer }
+button:disabled { background: #41545b; color: #c9d2d2; cursor: default }
+button:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px }
+#status { min-height: 3em; margin-top: 16px }
+progress { width: 100%; height: 10px; accent-color: var(--amber) }
+#result { background: var(--road); padding: 22px; margin-top: 8px }
+#result b { font: 600 clamp(44px, 7vw, 72px)/1 "Saira Condensed", sans-serif; display: block }
+dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 18px 0 }
+dd { margin: 0; font-weight: 600; text-align: right }
+#line { user-select: all; background: var(--night); padding: 12px; overflow-wrap: anywhere; font-size: 15px }
+[hidden] { display: none !important }
+.warn { color: #ffb3a6 }
+@media (max-width: 720px) { main { grid-template-columns: minmax(0, 1fr) } figure img, figure canvas { height: 46vh; position: static } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./three/build/three.module.js", "three/addons/": "./three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<main>
+	<figure><img src="still.jpg" alt="A veiled figure waves at a bus with bright headlights on a wet road at night"><canvas id="film"></canvas></figure>
+	<section>
+		<h1>How fast can this computer render the series?</h1>
+		<p>This renders three real frames of the milestone 13 shot at full quality, using this computer's own graphics card. Close games and heavy programs first, and keep this tab in front.</p>
+		<button id="go">Start the test</button>
+		<div id="status" role="status">It downloads about SIZE MB, then takes from a few seconds to a few minutes.</div>
+		<progress id="bar" max="8" value="0" hidden></progress>
+		<div id="result" hidden>
+			<b id="per"></b>for each finished frame
+			<dl>
+				<dt>One 90-second episode</dt><dd id="ep"></dd>
+				<dt>One 120-second episode</dt><dd id="ep2"></dd>
+				<dt>All 13 episodes, one after another</dt><dd id="all"></dd>
+			</dl>
+			<p id="note"></p>
+			<p>Send this line back in the project chat:</p>
+			<div id="line"></div>
+			<p style="margin:16px 0 0"><button id="copy">Copy the result</button></p>
+		</div>
+	</section>
+</main>
+<script type="module">
+{
+	const $ = id => document.getElementById(id), FPS = 24, SAMPLES = 12, FRAMES = [75, 160, 225];
+	const say = (text, warn) => { $('status').textContent = text; $('status').className = warn ? 'warn' : ''; };
+	const breathe = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
+	const span = s => s < 90 ? `${Math.max(1, Math.round(s))} seconds` : s < 5400 ? `${Math.round(s / 60)} minutes` : `${(s / 3600).toFixed(1)} hours`;
+
+	/** Fetch the packed scene with real progress, then serve each asset from memory. */
+	async function unpack() {
+		const { sizes, files } = await (await fetch('scene.json')).json();
+		const total = sizes[0] + sizes[1];
+		let got = 0;
+		$('bar').max = total;
+		const parts = await Promise.all(sizes.map(async (size, k) => {
+			const all = new Uint8Array(size), reader = (await fetch(`scene${k}.bin`)).body.getReader();
+			for (let at = 0; ;) {
+				const { done, value } = await reader.read();
+				if (done) return all;
+				all.set(value, at);
+				at += value.length; got += value.length;
+				$('bar').value = got;
+				say(`Downloading ${(got / 1e6).toFixed(0)} of ${(total / 1e6).toFixed(0)} MB…`);
+			}
+		}));
+		const bytes = path => { const f = files[path]; return f && parts[f[0]].subarray(f[1], f[1] + f[2]); };
+		const type = path => path.endsWith('.png') ? 'image/png' : path.endsWith('.jpg') ? 'image/jpeg' : 'application/octet-stream';
+		const key = url => { const m = /(assets|baked)\/.*$/.exec(url); return m && m[0]; };
+		const real = window.fetch.bind(window);
+		window.fetch = (input, init) => {
+			const path = key(input.url ?? String(input)), data = path && bytes(path);
+			return data ? Promise.resolve(new Response(new Blob([data], { type: type(path) }))) : real(input, init);
+		};
+		window.PACKED = url => { const data = bytes(key(url)); return data && URL.createObjectURL(new Blob([data], { type: type(url) })); };
+	}
+
+	async function test() {
+		$('go').disabled = true;
+		$('bar').hidden = false;
+		await unpack();
+		say('Building the scene…');
+		await breathe();
+		await import('./src/main.js');
+		while (!window.READY && !window.FAILED) await new Promise(r => setTimeout(r, 100));
+		if (window.FAILED) throw new Error(window.FAILED);
+		document.querySelector('figure img').hidden = true;
+		$('film').style.display = 'block';
+		const gl = FILM.renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
+		const card = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+		$('film').addEventListener('webglcontextlost', () => { window.LOST = true; });
+		$('bar').max = 8;
+		const times = [];
+		let step = 1;
+		// One light warm-up frame, so that preparing the shaders is not counted, then two rounds.
+		for (const [n, samples] of [[160, 1], ...FRAMES.map(n => [n, SAMPLES]), ...FRAMES.map(n => [n, SAMPLES])]) {
+			$('bar').value = step++;
+			say(samples === 1 ? 'Warming up…' : `Rendering frame ${step - 2} of 6…`);
+			await breathe();
+			const t = performance.now();
+			FILM.render(n, samples);
+			if (window.LOST || gl.isContextLost()) throw new Error('The graphics card stopped responding.');
+			if (samples > 1) times.push((performance.now() - t) / 1000);
+			if (times.length === 3 && times.reduce((a, b) => a + b) > 90) break;      // slow machine: one round is enough
+		}
+		return { card, each: times.reduce((a, b) => a + b) / times.length, times };
+	}
+
+	function show({ card, each, times }) {
+		const slow = /swiftshader|llvmpipe|basic render|software/i.test(card);
+		const ep = s => s * FPS * each;
+		$('per').textContent = each < 1 ? `${each.toFixed(2)} seconds` : `${each.toFixed(1)} seconds`;
+		$('ep').textContent = span(ep(90)); $('ep2').textContent = span(ep(120)); $('all').textContent = span(ep(90) * 13);
+		$('note').textContent = slow ? 'This browser is not using a graphics card. Turn on “Use graphics acceleration when available” in the browser settings and run it again.'
+			: each < 9 ? `That is ${(9 / each).toFixed(1)} times as fast as our cloud machine, which needs 9 seconds.` : 'Our cloud machine needs 9 seconds, so it is the better choice.';
+		$('note').className = slow ? 'warn' : '';
+		$('line').textContent = `Speed test: ${each.toFixed(2)} s per frame (${times.map(t => t.toFixed(2)).join(', ')}) on ${card}`;
+		$('result').hidden = false;
+		$('bar').hidden = true;
+		say('Done.');
+		window.RESULT = $('line').textContent;
+	}
+
+	$('go').addEventListener('click', () => test().then(show, e => {
+		$('bar').hidden = true;
+		window.RESULT = `FAILED ${e.message}`;
+		say(`The test could not finish: ${e.message} Try it in Chrome or Edge on a computer with a graphics card.`, true);
+	}));
+	$('copy').addEventListener('click', () => navigator.clipboard.writeText($('line').textContent)
+		.then(() => { $('copy').textContent = 'Copied'; }, () => { $('copy').textContent = 'Select the line and copy it'; }));
+}
+</script>
+</body>
+</html>

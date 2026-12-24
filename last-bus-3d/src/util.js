@@ -46,7 +46,7 @@ export function loadImage(url) {
 		const img = new Image();
 		img.onload = () => resolve(img);
 		img.onerror = () => reject(new Error(`cannot load ${url}`));
-		img.src = url;
+		img.src = window.PACKED?.(url) ?? url;       // the speed test keeps its files in one download
 	});
 }
 

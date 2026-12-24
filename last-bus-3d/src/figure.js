@@ -125,8 +125,9 @@ export async function buildFigure() {
 	});
 
 	function update(t) {
-		const f = Math.min(Math.max(t * info.fps, 0), info.frames - 1.0001);
-		const i = Math.floor(f), k = f - i;
+		const f = Math.min(Math.max(t * info.fps, 0), (info.length ?? info.frames) - 1.0001);
+		const whole = Math.floor(f), k = f - whole;
+		const i = info.pick ? info.pick.indexOf(whole) : whole;       // the speed test ships only a few frames
 		for (const tr of Object.values(tracks)) {
 			const n = tr.verts * 3, a = i * n, b = a + n;
 			for (let j = 0; j < n; j++) {
