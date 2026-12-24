@@ -22,7 +22,7 @@ def sound(S, E, W):
         # the lock
         bed("tunnel", S(8), E(10), .30), hit("drip", S(8) + .35, .28, pan=-.4), hit("padlock", door, .60), hit("break_door", door + .75, .62, cut=1.2), hit("chain", door + .85, .30, cut=1.0), hit("iron_door", door + .95, .55, cut=1.6), hit("steps_stone", S(8) + 2.6, .28, cut=.7),
         # Baba
-        hit("steps_stone", S(9), .34, cut=1.7), hit("breath", S(9) + 1.5, .34), hush(S(9) + 1.7, S(9) + 2.7, .35), hit("low_note", W("was", 2) - .15, .34), hit("cloth", S(9) + 1.7, .22), music("wonder", S(9) + 1.9, S(11) - .1, .26, at=8),
+        hit("steps_stone", S(9), .34, cut=1.0), hit("breath", S(9) + 1.35, .34), hush(S(9) + 1.0, S(9) + 1.8, .35), hit("low_note", W("was", 2) - .15, .34), hit("cloth", S(9) + .95, .22), music("wonder", S(9) + 1.2, S(11) - .1, .26, at=8),
         *[hit("drip", S(9) + .4 + k, g, pan=-.15) for k, g in ((0, .22), (1, .20), (2, .16), (3, .16), (4, .16), (5, .30), (6, .62), (7, .60), (8, .34))],
         hit("cloth", S(10), .26), hit("breath", S(10) + 1.2, .22), hit("drip", S(10) + 2.7, .20, pan=.4),
         # 1998: the wheel

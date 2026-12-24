@@ -59,9 +59,9 @@ export default [
 		tick: (t, w) => { const at = s => t > s ? Math.exp(-(t - s) * 9) : 0; w.door(.014 * (at(1.0) + at(1.75)) * Math.sin(t * 60) ** 2 + smooth(1.95, 2.75, t)); w.outside(.7); const k = smooth(1.8, 2.6, t); L.follow(T, [mix(.02, .10, k) + .12 * Math.sin(t * 2.1) * (1 - k), mix(1.52, 1.36, k) + .03 * Math.sin(t * 3.3), -5]); },
 		cast: { meera: t => { const z = mix(.62, -.35, smooth(2.1, 3.4, t)), at = [.10, 0, z]; return { at, turn: PI, walk: .62 - z, stride: smooth(2.0, 2.3, t), ...torchHand(at, PI, [.1, 1.3, -5], 1.54, mix(.62, .20, smooth(1.75, 2.4, t))), look: [.1, 1.35, -6], face: { fear: .4 } }; } } }),
 	// 9 And there he was. Thin, and cold, and alive.
-	tunnel({ eye: (p, t) => EYE9(t), target: (p, t) => LOOK9(t), fov: (p, t) => mix(46, 34, smooth(1.4, 8, t)), aperture: .005, shake: .45, exposure: (p, t) => mix(3.0, 2.0, smooth(1.2, 2.6, t)) / 2.4,
-		enter: (w, a) => { shirt(a.baba); biscuits(w); L = torchLight(w, { power: 40, cone: .36, beam: 2.4 }); D = leak(w, -.50, -9.52, { every: 1 }); }, tick: (t, w) => { D.set(t + .60); const to = V(...LOOK9(t - .10)), e = EYE9(t); to.x += .05 * Math.sin(t * 2.1); to.y += .03 * Math.sin(t * 2.9); L.set(V(e[0] - .20, e[1] - .10, e[2] + .12), to, mix(1, .30, smooth(1.0, 2.6, t)) * mix(1, .55, smooth(6, 7, t))); },
-		cast: { baba: t => { const k = smooth(1.5, 2.7, t); return { ...BABA, lean: [mix(.34, .12, k), 0, 0], head: [mix(.45, .0, k), 0, 0], look: between([.6, .1, Z], [.32, 1.0, -9.0], k), face: { sad: .35, blink: .45 * (1 - smooth(2.6, 3.6, t)), open: .10 * k }, ...lap() }; } } }),
+	tunnel({ eye: (p, t) => EYE9(t), target: (p, t) => LOOK9(t), fov: (p, t) => mix(44, 34, smooth(1.4, 8, t)), aperture: .005, shake: .45, exposure: (p, t) => mix(3.0, 2.0, smooth(.3, 1.3, t)) / 2.4,
+		enter: (w, a) => { shirt(a.baba); biscuits(w); L = torchLight(w, { power: 40, cone: .36, beam: 2.4 }); D = leak(w, -.50, -9.52, { every: 1 }); }, tick: (t, w) => { D.set(t + .60); const to = V(...LOOK9(t - .10)), e = EYE9(t); to.x += .05 * Math.sin(t * 2.1); to.y += .03 * Math.sin(t * 2.9); L.set(V(e[0] - .20, e[1] - .10, e[2] + .12), to, mix(1, .30, smooth(.25, 1.3, t)) * mix(1, .55, smooth(6, 7, t))); },
+		cast: { baba: t => { const k = smooth(.85, 1.9, t); return { ...BABA, lean: [mix(.34, .12, k), 0, 0], head: [mix(.45, .0, k), 0, 0], look: between([.6, .1, Z], [.32, 1.0, -9.0], k), face: { sad: .35, blink: .45 * (1 - smooth(1.9, 2.9, t)), open: .10 * k }, ...lap() }; } } }),
 	// 10 Baba held my face, and he told me everything.
 	tunnel({ eye: [[-.24, .98, -8.86], [-.22, .95, -9.02]], target: [[-.17, .74, Z], [-.16, .76, Z]], focus: (p, t, w, a) => a.meera.at('eye.L'), fov: 36, aperture: .005, enter: (w, a) => { pair(w, [-.12, .62, Z + .62], .62); shirt(a.baba, true); },
 		cast: { baba: (t, w, a) => ({ ...BABA, hips: [-.42, .13, Z], lean: [.20, 0, 0], look: [.05, .92, Z], face: { sad: .5, open: .7 * talk(t, 2.2, 4.3) }, ...cheeks(t, a) }), meera: t => ({ ...MEERA, lean: [.24, 0, 0], look: [-.36, .76, Z], face: { sad: .55 } }) } }),
@@ -117,8 +117,8 @@ function lift(t) {
 /** Where the torch looks on the dam wall while she walks to the door. */
 function aimFoot(t) { const k = smooth(1.6, 4.2, t); return V(mix(-1.6, .05, k) + .25 * Math.sin(t * 1.3) * (1 - k), mix(4.6, 1.25, k), mix(-1.5, 0, k)); }
 /** The way of the torch and of the eyes in shot 9: floor, feet, face, bowl, biscuits. */
-function EYE9(t) { return path([[0, [.40, 1.36, -7.0]], [1.7, [.38, 1.16, -8.70]], [5.0, [.34, 1.0, -9.15]], [6.6, [.22, .80, -8.92]], [9.6, [.12, .62, -9.02]]])(t); }
-function LOOK9(t) { return path([[0, [-.10, .0, -8.7]], [.9, [-.25, .03, -9.7]], [2.1, [-.42, .70, Z]], [5.1, [-.44, .72, Z]], [6.2, [-.46, .10, -9.54]], [7.75, [-.45, .06, -9.54]], [8.5, [-.30, .03, -9.70]], [9.6, [-.29, .03, -9.70]]])(t); }
+function EYE9(t) { return path([[0, [.40, 1.30, -7.7]], [1.3, [.38, 1.16, -8.70]], [5.0, [.34, 1.0, -9.15]], [6.6, [.22, .80, -8.92]], [9.6, [.12, .62, -9.02]]])(t); }
+function LOOK9(t) { return path([[0, [-.24, .02, -9.55]], [1.05, [-.42, .70, Z]], [5.15, [-.44, .72, Z]], [5.85, [-.46, .10, -9.54]], [7.75, [-.45, .06, -9.54]], [8.5, [-.30, .03, -9.70]], [9.6, [-.29, .03, -9.70]]])(t); }
 /** The biscuit packet of the set is a plain block; this one can be looked at closely, and lies where the torch finds it first. */
 function biscuits(w) { w.packet ??= w.inner.root.children.find(c => Math.abs(c.position.z + 11.3) < .001 && Math.abs(c.position.x + .42) < .001); w.packet.visible = false; const p = packet(); p.position.set(-.27, .004, -9.72); p.rotation.y = .75; w.stage.add(p); w.props.push(p); }
 /** Two old hands, resting. */
