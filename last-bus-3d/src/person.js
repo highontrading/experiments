@@ -167,10 +167,10 @@ const UNIFORMS = {
 	raincoat: async () => {
 		const [map, normalMap] = await scan('outfit_toigo_male_double-breasted_suit');
 		const m = clothMaterial(map, { key: 'raincoat', normalMap, pieces: true, weave: 0., colour: `vec3 c = diffuseColor.rgb; float l = .82 + .36 * n3( vRest * vec3( 9., 5., 9. ) ), p = floor( vScalp + .5 );
-			float coat = step( .5, p ) * step( p, 11.5 );
+			float coat = max( step( .5, p ) * step( p, 11.5 ), step( p, .5 ) * step( .50, vRest.y ) );      // trousers that push through the skirt of the coat take its colour
 			vec3 shirt = p > 13.5 && p < 14.5 ? vec3( .42, .43, .42 ) : ( p > 14.5 ? vec3( .40 ) : vec3( .10, .022, .020 ) );
 			diffuseColor.rgb = mix( p < .5 ? vec3( .030, .031, .034 ) * l : shirt, vec3( .082, .080, .050 ) * l, coat );`,
-			rough: 'if ( vScalp > .5 && vScalp < 11.5 ) roughnessFactor = .34 + .16 * n3( vRest * 26. );' });
+			rough: 'if ( ( vScalp > .5 || vRest.y > .50 ) && vScalp < 11.5 ) roughnessFactor = .34 + .16 * n3( vRest * 26. );' });
 		m.normalScale.set(.22, .22); return m;
 	},
 	suit: async () => {

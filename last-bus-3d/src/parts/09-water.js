@@ -58,8 +58,8 @@ export function wave(world, { from = -31, speed = 12.5, height = 1.25 } = {}) {
 }
 
 /** Water that spurts from a joint of the pipe. */
-export function spurt(world, at, dir, { count = 900, speed = 2.4, from = 0, seed = 5 } = {}) {
-	const d = dice(count, 5, seed); return drops(world, world.stage, count, (i, t) => { const [a, b, c, e, f] = d[i], age = ((t * 1.7 + b) % 1) / 1.7; if (t - age < from) return null; const v = speed * (.55 + .6 * a); return [at[0] + dir[0] * v * age + (c - .5) * .7 * age, at[1] + dir[1] * v * age - 4.9 * age * age + (e - .5) * .4 * age, at[2] + dir[2] * v * age + (f - .5) * .9 * age, .0012 + .0035 * c ** 3]; });
+export function spurt(world, at, dir, { count = 900, speed = 2.4, from = 0, seed = 5, size = 1 } = {}) {
+	const d = dice(count, 5, seed); return drops(world, world.stage, count, (i, t) => { const [a, b, c, e, f] = d[i], age = ((t * 1.7 + b) % 1) / 1.7; if (t - age < from) return null; const v = speed * (.55 + .6 * a); return [at[0] + dir[0] * v * age + (c - .5) * .7 * age, at[1] + dir[1] * v * age - 4.9 * age * age + (e - .5) * .4 * age, at[2] + dir[2] * v * age + (f - .5) * .9 * age, size * (.0012 + .0035 * c ** 3), size * (.0012 + .0035 * c ** 3) * (1 + 14 * age)]; });
 }
 
 /** Rain that jumps up from the road (y = 12) in a circle. */
