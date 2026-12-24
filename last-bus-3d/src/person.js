@@ -123,7 +123,31 @@ const LOOKS = {
 	},
 };
 
+LOOKS.meera = {
+	skin: { mix: ['young_asian_female', 'young_african_female', .45], tone: '#e2c3a4' }, oil: .7, age: 0, hair: [[.005, .004, .0035], [.013, .009, .007]], brows: [[.008, .006, .005], [.016, .011, .009]],
+	part: 0, uniform: 'watchcoat', lashes: true,
+};
+
 const UNIFORMS = {
+	// Baba's old field jacket over a maroon kurta. The scan's own colours say which part is which.
+	watchcoat: async () => {
+		const [map, normalMap] = await Promise.all([loadTexture(TEX + 'outfit_male_casualsuit05.jpg', { srgb: true, repeat: false }), loadTexture(TEX + 'outfit_male_casualsuit05_normal.jpg', { repeat: false })]);
+		return clothMaterial(map, { key: 'watchcoat', normalMap, colour: `
+			vec3 c = diffuseColor.rgb;
+			float l = dot( c, vec3( .3, .6, .1 ) );
+			float legs = smoothstep( .002, .02, c.b - c.r ) * step( vRest.y, .95 );
+			// The shirt is every place with a red stripe close by on both sides.
+			float a = 0., b = 0.;
+			for ( int i = 0; i < 7; i ++ ) {
+				vec2 o = vec2( .0022 * float( i ), 0. );
+				vec3 l_ = texture2D( map, vMapUv - o ).rgb, r_ = texture2D( map, vMapUv + o ).rgb;
+				a = max( a, l_.r - l_.g ); b = max( b, r_.r - r_.g );
+			}
+			float shirt = smoothstep( .004, .016, min( a, b ) ), stripe = smoothstep( .004, .02, c.r - c.g );
+			vec3 jacket = vec3( .205, .165, .098 ) * ( .30 + 17. * l );
+			vec3 kurta = mix( vec3( .34, .32, .28 ), vec3( .10, .13, .19 ), stripe ) * ( .8 + 1.2 * l );
+			diffuseColor.rgb = mix( mix( jacket, kurta, shirt ), vec3( .040, .036, .036 ) * ( .5 + 2. * l ), legs );` });
+	},
 	khaki: async () => {
 		const [map, normalMap] = await Promise.all([loadTexture(TEX + 'outfit_male_casualsuit01_dye.jpg', { srgb: true, repeat: false }), loadTexture(TEX + 'outfit_male_casualsuit01_normal.jpg', { repeat: false })]);
 		return clothMaterial(map, { key: 'khaki', normalMap, colour: `
@@ -162,8 +186,11 @@ export async function loadPerson(name, file = name) {
 		plaits: new THREE.MeshStandardMaterial({ color: 0x15100d, roughness: .38 }),
 		ribbons: new THREE.MeshStandardMaterial({ color: 0x7a0f12, roughness: .5, side: THREE.DoubleSide }),
 		uniform, shoes: new THREE.MeshStandardMaterial({ map: shoe, color: 0x4a3a30, roughness: .5 }),
+		shawl: clothMaterial(null, { key: 'shawl', roughness: 1, colour: `float yarn = n3( vRest * vec3( 900., 260., 900. ) );
+			diffuseColor.rgb = vec3( .150, .022, .026 ) * ( .55 + .9 * yarn );` }),
 		cap: clothMaterial(null, { key: 'cap', colour: 'diffuseColor.rgb = vec3( .66, .62, .54 );' }),
 	};
+	if (look.hair) materials.braid = materials.loose = strandMaterial(...look.hair);
 	for (const k of ['moustache', 'stubble', 'hair', 'brows']) if (look[k]) materials[k] = strandMaterial(...look[k]);
 	const group = new THREE.Group();
 	for (const [key, m] of Object.entries(info.meshes)) {

@@ -77,6 +77,21 @@ def to_plaits(p, n):
     return d / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
 
 
+NAPE = np.array([0, -.062, -.150])
+
+
+def to_nape(p, n):
+    """From a centre parting back over the ears to one plait at the nape."""
+    side = np.where(p[:, 0] >= 0, 1.0, -1.0)
+    x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]
+    front = np.clip((z + .085) / .05, 0, 1)[:, None]                         # above the forehead hair leaves the parting sideways
+    away = np.stack([side * (.75 - 6 * x), np.where(y > .04, .30, -.12), np.full(len(p), -1.0)], 1)
+    home = NAPE - p
+    home[:, 1] -= .25 * np.linalg.norm(home, axis=1) * (x > .03)
+    unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9)
+    return unit(front * unit(away) + (1 - front) * unit(home))
+
+
 def brow(mid, normal, c):
     x, y = np.abs(mid[:, 0]), mid[:, 1] - c["eye.L"][1]
     line = 0.0195 + 0.16 * np.minimum(x - 0.012, 0.024) - 0.30 * np.maximum(x - 0.040, 0)
@@ -183,12 +198,12 @@ def tube(path, radius, around, uv0=0.0):
     return pts.reshape(-1, 3), q, uv
 
 
-def plait_line(person, side, t, cloth=None):
+def plait_line(person, side, t, cloth=None, knots=None):
     """Centre of one plait: from behind the ear, forward over the shoulder and down the chest."""
     eyes = (person.head[person.index["eye.L"]] + person.head[person.index["eye.R"]]) / 2
     k = person.spec.get("scale", 1)
-    knots = np.array([[.060, -.055, -.128], [.078, -.105, -.110], [.088, -.160, -.070], [.083, -.215, -.018], [.074, -.275, .012], [.070, -.335, .020]])
-    fine = np.stack([np.interp(t * 5, range(6), knots[:, i]) for i in range(3)], 1)
+    knots = np.array(knots) if knots is not None else np.array([[.060, -.055, -.128], [.078, -.105, -.110], [.088, -.160, -.070], [.083, -.215, -.018], [.074, -.275, .012], [.070, -.335, .020]])
+    fine = np.stack([np.interp(t * (len(knots) - 1), range(len(knots)), knots[:, i]) for i in range(3)], 1)
     for _ in range(int(len(t) / 9)):
         fine[1:-1] = .5 * fine[1:-1] + .25 * (fine[2:] + fine[:-2])
     line = eyes + fine * [side * k, k, k]
@@ -221,14 +236,79 @@ def hangs_from_head(person):
     return lambda p: np.clip((p[:, 1] - (y - .10)) / .10, 0, 1)
 
 
-def plaits(person, parts):
+MEERA_PLAIT = [[.000, -.066, -.152], [.030, -.115, -.158], [.074, -.155, -.120], [.100, -.190, -.062], [.098, -.230, -.012], [.088, -.290, .020], [.080, -.355, .034], [.077, -.425, .040]]
+
+
+def one_plait(person, parts):
+    """The dark core of a long plait from the nape over the left shoulder. `braid` lays the hair over it."""
+    return plaits(person, parts, sides=(1,), thick=1.12, turns=8.0, knots=MEERA_PLAIT)
+
+
+def braid(person, parts, strands=520, points=150):
+    """Real hairs over the core of the plait, following each lock, with some that stick out."""
+    from people import ribbons
+    rng, t = np.random.default_rng(3), np.linspace(0, 1, points)
+    line = plait_line(person, 1, np.linspace(0, 1, 170), parts["uniform"], MEERA_PLAIT)
+    line = np.stack([np.interp(t, np.linspace(0, 1, 170), line[:, i]) for i in range(3)], 1)
+    size = 1.12 * np.interp(t, [0, .1, .8, 1], [.0085, .0100, .0072, .0030])
+    steps, normal = [], []
+    for i in range(strands * 3):
+        phase = t * 2 * np.pi * 8.0 + (i % 3) * 2 * np.pi / 3
+        a = rng.random() * 2 * np.pi + phase * .3
+        r = size * (.62 + .12 * rng.random()) * (1 + (rng.random() < .10) * rng.random() * .45 * np.sin(phase * .5 + i) ** 2)
+        out = np.stack([np.cos(a), np.zeros(points), np.sin(a)], 1)
+        steps.append(line + np.stack([np.sin(phase) * size * .95, np.zeros(points), np.sin(2 * phase) * size * .52 + size * .2], 1) + out * r[:, None])
+        normal.append([np.cos(a[0]), 0, np.sin(a[0])])
+    steps = np.stack(steps)
+    g = ribbons(steps, np.zeros((len(steps), len(person.bones))), np.array(normal), .00016, rng)
+    fall = hangs_from_head(person)(g["rest"])
+    g["weights"][:, person.index["head"]], g["weights"][:, person.index["spine01"]] = fall, 1 - fall
+    return g
+
+
+def shawl(person, parts):
+    """A woollen shawl wound twice around the neck, one end hanging down the right side of the chest."""
+    neck = person.head[person.index["neck01"]]
+    cloth = parts["uniform"]["rest"]
+    out = []
+    wave = lambda a, b, k: np.sin(a * 3 + k) * .5 + np.sin(a * 7 + b * 2 + k * 2.1) * .3 + np.sin(a * 13 - b * 3 + k) * .2
+    for turn, (r0, y0, thick, tall, dip) in enumerate([(.086, .040, .022, .030, .020), (.112, .006, .024, .034, .038)]):
+        A, B = np.meshgrid(np.linspace(0, 2 * np.pi, 160, endpoint=False), np.linspace(0, 2 * np.pi, 64, endpoint=False), indexing="ij")
+        fold = .0042 * np.sin(B * 6 + 2.2 * np.sin(A * 2 + turn) + A) + .0035 * wave(A, B, turn)
+        r = r0 + (thick + fold) * np.cos(B) + .006 * wave(A, 0, turn + 4)
+        y = y0 + (tall + fold) * np.sin(B) - dip * np.cos(A) * (1 + .3 * np.sin(A)) + .005 * wave(A, 0, turn + 9)
+        pts = neck + np.stack([np.sin(A) * r * 1.08, y, np.cos(A) * r + .012], -1)
+        q = np.array([(i * 64 + j, ((i + 1) % 160) * 64 + j, ((i + 1) % 160) * 64 + (j + 1) % 64, i * 64 + (j + 1) % 64) for i in range(160) for j in range(64)])
+        out.append((pts.reshape(-1, 3), q, np.stack([A.ravel() / 6.28, B.ravel() / 6.28], 1)))
+    # The hanging end lies on the jacket
+    n, tree = quad_normals(cloth, parts["uniform"]["quads"]), cKDTree(cloth)
+    U, V = np.meshgrid(np.linspace(-1, 1, 60), np.linspace(0, 1, 90), indexing="ij")
+    x = -.074 + U * (.040 + .012 * V) - .012 * V
+    pts = neck + np.stack([x, -.030 - .300 * V + .006 * np.sin(U * 9), .135 + .02 * V], -1)
+    flat = pts.reshape(-1, 3)
+    for _ in range(3):
+        d, i = tree.query(flat, k=8)
+        base, up = cloth[i].mean(1), n[i].mean(1)
+        up /= np.linalg.norm(up, axis=1, keepdims=True)
+        flat[:, 2] += (.010 - ((flat - base) * up).sum(1)) * .9
+    pts = flat.reshape(pts.shape)
+    for _ in range(12):
+        pts[1:-1, :, 2] = (pts[2:, :, 2] + pts[:-2, :, 2] + 2 * pts[1:-1, :, 2]) / 4
+        pts[:, 1:-1, 2] = (pts[:, 2:, 2] + pts[:, :-2, 2] + 2 * pts[:, 1:-1, 2]) / 4
+    pts[..., 2] += .0075 * np.sin(U * 10 + 1.5 * np.sin(V * 4)) * (1 - .35 * V) + .006
+    q = np.array([(i * 90 + j, i * 90 + j + 1, (i + 1) * 90 + j + 1, (i + 1) * 90 + j) for i in range(59) for j in range(89)])
+    out.append((pts.reshape(-1, 3), q, np.stack([U.ravel(), V.ravel()], 1)))
+    return merge(out, lambda p: np.zeros(len(p)), person)
+
+
+def plaits(person, parts, sides=(1, -1), thick=1.0, turns=6.0, knots=None):
     """Three locks per plait, each a bundle of finer locks, crossing over one another."""
     out, t = [], np.linspace(0, 1, 170)
-    for side in (1, -1):
-        line = plait_line(person, side, t, parts['uniform'])
-        size = np.interp(t, [0, .1, .8, 1], [.0085, .0100, .0072, .0030])
+    for side in sides:
+        line = plait_line(person, side, t, parts['uniform'], knots)
+        size = thick * np.interp(t, [0, .1, .8, 1], [.0085, .0100, .0072, .0030])
         for lock in range(3):
-            phase = t * 2 * np.pi * 6.0 + lock * 2 * np.pi / 3
+            phase = t * 2 * np.pi * turns + lock * 2 * np.pi / 3
             weave = line + np.stack([np.sin(phase) * size * .95, np.zeros(170), np.sin(2 * phase) * size * .52 + size * .2], 1)
             for f in range(9):
                 a = f / 9 * 2 * np.pi
@@ -307,6 +387,23 @@ CAST = {
                               lift=.007, mess=.2, width=.00009)},
         extra={"cap": gandhi_cap},
         pose="stand", scale=.95),
+    # The Village Under the Lake
+    "meera": dict(
+        shape={"macrodetails/caucasian-female-young": .52, "macrodetails/african-female-young": .18, "macrodetails/asian-female-young": .30,
+               "macrodetails/universal-female-young-averagemuscle-averageweight": .6, "macrodetails/universal-female-young-averagemuscle-minweight": .4},
+        face={"head/head-oval": .4, "eyes/*-eye-bag-incr": .25, "nose/nose-hump-incr": .12, "nose/nose-scale-vert-incr": .10, "cheek/*-cheek-bones-incr": .25,
+              "eyebrows/eyebrows-trans-down": .15},
+        expression={"eyebrows-*-inner-up": .30, "eye-*-slit": .08, "mouth-open": .06},
+        wear={**FACE, "uniform": "outfit_male_casualsuit05", "shoes": "shoes_shoes06"},
+        cloth=("uniform", "shoes"),
+        strands={"brows": {**BROWS, "count": 2100, "length": .0068, "width": .00007},
+                 "hair": dict(where=scalp(.002), flow=to_nape, count=52000, length=lambda p: np.linalg.norm(p - NAPE, axis=1) * 1.25,
+                              lift=.013, mess=.085, clump=.13, width=.00010, segments=14, press=.02),
+                 # Short hair that has worked loose around the face
+                 "loose": dict(where=lambda p, n: scalp(.002)(p, n) * (p[:, 2] > -.085), flow=lambda p, n: to_nape(p, n) + [0, -.5, .35], count=420, cling=.55,
+                               length=lambda p: np.full(len(p), .075), lift=.016, mess=.42, clump=.3, width=.00008, segments=12)},
+        extra={"plaits": one_plait, "braid": braid, "shawl": shawl},
+        pose="stand", scale=.97),
     "pinu": dict(
         shape={"macrodetails/caucasian-female-child": .5, "macrodetails/african-female-child": .2, "macrodetails/asian-female-child": .3,
                "macrodetails/universal-female-child-averagemuscle-averageweight": .6, "macrodetails/universal-female-child-averagemuscle-minweight": .4},
@@ -336,6 +433,12 @@ POSES = {
         "upperarm01.R": [-.26, -.95, .10], "upperarm02.R": [-.26, -.95, .14], "lowerarm01.R": [.28, -.52, .80], "lowerarm02.R": [.28, -.52, .80], "wrist.R": [.30, -.45, .82], ("curl", "R"): .7,
         "spine03": (.03, .05, .02), "neck01": (.05, -.10, 0), "head": (.06, -.12, .03),
         "upperleg01.R": [-.13, -.98, .10], "upperleg02.R": [-.13, -.98, .10], "lowerleg01.R": [-.03, -1, -.07], "lowerleg02.R": [-.03, -1, -.07],
+    },
+    # A telephone receiver held to the right ear, the other hand on the desk.
+    "phone": {
+        "upperarm01.R": [-.30, -.88, .38], "upperarm02.R": [-.30, -.88, .38], "lowerarm01.R": [.22, .93, .28], "lowerarm02.R": [.22, .93, .28], "wrist.R": [.30, .93, .10, 1.2], ("curl", "R"): 1.0,
+        "upperarm01.L": [.20, -.86, .46], "upperarm02.L": [.20, -.86, .46], "lowerarm01.L": [-.10, -.46, .88], "lowerarm02.L": [-.10, -.46, .88], "wrist.L": [-.10, -.30, .95, -1.1], ("curl", "L"): .2,
+        "neck01": (.04, .10, 0), "head": (.05, .22, .03),
     },
     # Hands at ten and two on a big, nearly flat steering wheel.
     "drive": {
