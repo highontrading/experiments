@@ -48,7 +48,7 @@ const house = (w, a, k = 1, tiredness = 0) => {
 	// the light that comes back from the walls is worked out again for every shot, always from the same bulb, so that every part of a shot looks the same whoever renders it
 	w.baked = null; w.room.bake = n => { w.bulb(k); if (!k) w.room.dim = .04; Room.prototype.bake.call(w.room, n); }; w.clock.visible = false; a.chotu?.shadow(false);
 	if (!w.oldClock) { let wood; w.bag.parent.traverse(o => { if (!wood && o.isMesh && o.material.userData?.metres === 1.1) wood = o.material; }); w.oldClock = clock(wood); w.oldClock.position.set(-2.195, 1.55, -.55); w.oldClock.rotation.y = Math.PI / 2; w.root.add(w.oldClock); }
-	w.daylight(.001, 1); sharp(bulb, 1024); w.oldClock.set(11); w.marbles.forEach((b, i) => { b.visible = true; b.position.x = -.144 + i * .048; }); return bulb;
+	w.mist = 3; w.daylight(.001, 1); sharp(bulb, 1024); w.oldClock.set(11); w.marbles.forEach((b, i) => { b.visible = true; b.position.x = -.144 + i * .048; }); return bulb;
 };
 
 export default [
@@ -64,7 +64,7 @@ export default [
 		cast: { meera: t => { const s = go(t), f = own(s.at, s.turn); return { ...s, ...torchHand(s.at, s.turn, f(.3 * Math.sin(t * 5), .1, 4.5)), look: f(-.1, 1.30, 6).toArray(), face: { fear: .35, sad: .2 } }; } } }),
 	// 4 I went to his house before dark.
 	// the bag is still for a second, long enough to read the year, and then the room opens around it
-	dusk({ eye: (p, t) => mid([-.79, 1.24, -.70 + .03 * t], [-2.05, 1.55, 1.66], smooth(.95, 2.05, t)), target: (p, t) => mid([-.71, 1.18, -1.67], [.34, .98, -1.15], smooth(.95, 2.05, t)), fov: (p, t) => mix(42, 69, smooth(.95, 2.05, t)), exposure: 1.35, enter: (w, a) => { house(w, a); pocket(w); shutters(w, 1); w.door(.35); },
+	dusk({ eye: (p, t) => mid([-.79, 1.24, -.70 + .03 * t], [-2.05, 1.55, 1.66], smooth(.95, 2.05, t)), target: (p, t) => mid([-.71, 1.18, -1.67], [.34, .98, -1.15], smooth(.95, 2.05, t)), fov: (p, t) => mix(42, 69, smooth(.95, 2.05, t)), exposure: 1.15, enter: (w, a) => { house(w, a); pocket(w); shutters(w, 1); w.door(.35); w.mist = 1; }, tick: (t, w, p, a) => { a.chotu.far = 1; },
 		cast: { chotu: t => chotu(t, { look: [-1.0, 1.4, 1.5], face: { smile: .5 }, handL: { at: c(.17, .56, .10).toArray(), palm: [0, -1, 0], dir: way(.1, -.1, 1), curl: .25 }, handR: { at: c(-.17, .56, .10).toArray(), palm: [0, -1, 0], dir: way(-.1, -.1, 1), curl: .25 } }) } }),
 	// 5 I bolted the door. I closed the window.
 	dusk({ eye: (p, t) => t < CUT ? [-.70, 1.42, 1.12 + .03 * t] : mid([-.05, 1.52, .42], [.02, 1.52, .50], (t - CUT) / 1.5), target: (p, t) => t < CUT ? [-1.15, 1.18, 1.75] : [.98, 1.40, 1.50], fov: (p, t) => t < CUT ? 38 : 48, exposure: (p, t) => t < CUT ? 3.4 : 1.2, enter: (w, a) => { sharp(house(w, a), 2048); w.out?.scale.set(2.6, 1.3, 1); },
