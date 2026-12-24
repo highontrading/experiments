@@ -10,6 +10,8 @@ const V = (...a) => new THREE.Vector3(...a);
 /** Meera's lips meet only when the mouth is drawn a little closed. */
 const SHUT = -.12;
 let page5, F, M, S, B, H, K, Y, line;
+/** Eyebrows stay dark in the light of a near window: the shared hair material ignores its low shine unless PHYSICAL is defined. */
+const darkBrows = a => a.group.traverse(m => { for (const x of [m.material ?? []].flat()) if (x.defines && 'USE_UV' in x.defines && x.specularIntensity === .12) { x.defines.PHYSICAL = ''; x.specularIntensity = 0; x.needsUpdate = true; } });
 
 // ---- Baba's room: Meera squats in front of the trunk, which stands in the light of the window
 const pulled = (w, lid = 0) => { roomThings(w).stool.visible = false; w.trunk.slide(1); w.trunk.lid(lid); w.dust = .25; };
@@ -47,8 +49,8 @@ export default [
 		tick: (t, w) => w.trunk.slide(pull(t)),
 		cast: { meera: (t, w) => { w.trunk.slide(pull(t)); const k = pull(t), g = [-.84 - .30 * k, 0, -.12 + .34 * k], take = smooth(.4, 1.3, t), hand = z => ({ at: between([-.42, .34, z], T(w, -.318, .262, z), take), dir: [1, -.25, .05], palm: [.1, -1, 0], curl: .8 }); return { ...squat(g, 1.45, 1, 1.54), lean: [1.5, 0, 0], look: T(w, .1, .16, -.1), face: { open: SHUT }, handR: hand(.12), handL: hand(-.12) }; } } }),
 	// 5 He always said, old papers.
-	room({ eye: moveT([.50, .66, -.30], [.44, .70, -.24]), target: moveT([.02, .80, .34], [.065, .82, .375]), fov: 29, aperture: .006, enter: w => pulled(w),
-		cast: { meera: (t, w) => ({ ...kneel(w, .62, .45), look: between(T(w, 0, .32, -.25), [1.3, 1.25, 1.5], smooth(1.0, 1.6, t)), face: { fear: .15, sad: .2, open: SHUT }, handR: { at: T(w, .12, .32, .16), dir: D(w, -.3, 0, -1), palm: [0, -1, 0], curl: .15 }, handL: { at: T(w, -.16, .32, .16), dir: D(w, .2, 0, -1), palm: [0, -1, 0], curl: .15 } }) } }),
+	room({ eye: moveT([.50, .66, -.30], [.44, .70, -.24]), target: moveT([.02, .80, .34], [.065, .82, .375]), fov: 29, aperture: .006, enter: (w, a) => { pulled(w); darkBrows(a.meera); },
+		cast: { meera: (t, w) => ({ ...kneel(w, .62, .45), look: between(T(w, 0, .32, -.25), [1.3, 1.25, 1.5], smooth(1.0, 1.6, t)), face: { fear: .15, sad: .2, open: SHUT - .08 * smooth(1.0, 1.6, t) }, handR: { at: T(w, .12, .32, .16), dir: D(w, -.3, 0, -1), palm: [0, -1, 0], curl: .15 }, handL: { at: T(w, -.16, .32, .16), dir: D(w, .2, 0, -1), palm: [0, -1, 0], curl: .15 } }) } }),
 	// 6 I broke the lock.
 	room({ eye: inT(-.33, .31, .44), target: inT(.01, .205, .23), fov: 36, exposure: 1.45, aperture: .005, shake: .5, enter: (w, a) => { pulled(w); a.meera.hold('R', stone(), { at: [.030, 0, .038] }); B = brokenLock(w); },
 		tick: (t, w) => { w.trunk.lock.visible = t < .74; B.drop(t - .74); w.trunk.lid(.03 * smooth(.74, .80, t) - .03 * smooth(.80, .95, t)); },
