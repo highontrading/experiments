@@ -99,7 +99,7 @@ export default [
 	watch({ eye: (p, t) => between(over(-.012, .135, -.13), over(.012, .125, -.12), p), target: (p, t) => between(over(-.012, .019, .032), over(.012, .019, .034), p), fov: 38, aperture: .0015, near: .03, ease: 'line', enter: w => { open(w, 0, .55); w.lantern(.10); X = new THREE.SpotLight(new THREE.Color(1, .66, .32), .9, 3, .5, .8, 2); add(w, X, X.target); },
 		tick: (t, w) => { const k = smooth(.1, 2.0, t); X.position.set(...over(mix(.16, .38, k), mix(.42, .062, k) + .004 * Math.sin(t * 2.1), .09)); X.target.position.set(...over(0, .019, .03)); X.target.updateMatrixWorld(); X.intensity = mix(.45, 1.25, k); } }),
 	// 16 I took a pencil, and I rubbed. Slowly, words came up, white on black.
-	watch({ eye: (p, t) => between(over(.085, .31, -.11), over(.075, .28, -.09), p), target: (p, t) => between(over(.013, .019, .033), over(.013, .019, .024), smooth(1, 6.5, t)), fov: 40, aperture: .0015, near: .04, enter: (w, a) => { B = open(w, 0, .25); pen(a); }, tick: t => B.under.rub(rubbing(t)),
+	watch({ eye: (p, t) => between(over(.085, .31, -.11), over(.075, .28, -.09), p), target: (p, t) => between(over(.013, .019, .033), over(.013, .019, .024), smooth(1, 6.5, t)), fov: 40, aperture: .0015, near: .04, enter: (w, a) => { B = open(w, 0, .25); pen(a); }, tick: t => B.under.rub(rubbing(still(t))),
 		cast: { meera: t => { const [x, y] = tip(rubbing(t)), k = smooth(.2, 1.05, t), at = B.spot(x, y, .0005 + .05 * (1 - k)); return { ...NEAR, lean: [.36, 0, 0], look: over(0, .03, .03), handR: writing([at[0] - .06 * (1 - k), at[1], at[2] - .04 * (1 - k)]), handL: { at: over(.235, .040, -.07), palm: [0, -1, 0], dir: [-.45, -.1, .9], curl: .2 } }; } } }),
 	// 17 Ten houses. Ten names. One, Joshi. Two. Three. Four.
 	watch({ eye: (p, t) => between(over(0, .43, -.125), over(.014, .225, -.095), smooth(1.6, 7.4, t)), target: (p, t) => between(over(0, .019, -.018), over(.014, .019, .022), smooth(1.6, 7.4, t)), fov: 36, aperture: .002, enter: w => { open(w, STROKES.length, .25); } }),
@@ -119,8 +119,10 @@ export default [
 
 /** A mouth that talks between a and b seconds. */
 function talk(t, a, b) { return t < a || t > b ? 0 : .10 + .28 * Math.abs(Math.sin(t * 9.1) * Math.sin(t * 5.3 + 1)); }
-/** Strokes of the pencil after t seconds of shot 16, one picture at a time so that the page is painted once a frame. */
-function rubbing(t) { return Math.max(0, Math.floor(t * 24 + .01) / 24 - 1.1) * 2.9; }
+/** Strokes of the pencil after t seconds of shot 16. */
+function rubbing(t) { return Math.max(0, t - 1.1) * 2.9; }
+/** The start of the picture that t is in (the shot begins .12 of a picture late): the page is painted only once a picture. */
+function still(t) { return Math.floor(t * 24 + .25) / 24; }
 /** Shot 19: the finger rests a moment at every name. */
 function finger(t) { const x = Math.min(4.35, Math.max(0, t - .15) / .56), i = Math.floor(x); const k = smooth(.35, 1, x - i), end = [540, 640, 620, 560, 640, 580]; return [mix(end[i], end[i + 1], k) - 130, rowY(1 + i + k) + 66]; }
 function follow(t) { return B.spot(0, rowY(1 + Math.min(4, Math.max(0, t - .1) / .56)))[2] - BOOK[1]; }

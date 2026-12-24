@@ -130,8 +130,9 @@ export async function treeCards(renderer, name = 'tree_small_02') {
 	const w = Math.hypot(size.x, size.z), rt = new THREE.WebGLRenderTarget(2048, 2048, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.NoColorSpace });
 	const cam = new THREE.OrthographicCamera(-w / 2 * 1.03, w / 2 * 1.03, size.y / 2 * 1.03, -size.y / 2, .1, 100); cam.position.set(0, mid.y, w + 5); cam.updateMatrixWorld();
 	renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear();
+	const clears = renderer.autoClear; renderer.autoClear = true;      // the same wood whichever set was loaded before (only the last view stays, which gives the open hill of every part)
 	for (let k = 0; k < 4; k++) { turned.rotation.y = k * 1.9; turned.updateMatrixWorld(true); rt.viewport.set(k % 2 * 1024, (k >> 1) * 1024, 1024, 1024); renderer.setRenderTarget(rt); renderer.render(stage, cam); }
-	rt.viewport.set(0, 0, 2048, 2048); renderer.setRenderTarget(null);
+	renderer.autoClear = clears; rt.viewport.set(0, 0, 2048, 2048); renderer.setRenderTarget(null);
 	const g = new THREE.PlaneGeometry(w / size.y, 1).translate(0, .5, 0), n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0);
 	const material = new THREE.MeshStandardMaterial({ map: rt.texture, color: 0x4d564b, alphaTest: .35, side: THREE.DoubleSide, roughness: 1 });
 	material.onBeforeCompile = s => {

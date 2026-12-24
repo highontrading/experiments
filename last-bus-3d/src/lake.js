@@ -137,7 +137,7 @@ export class LakeCamera extends FilmCamera {
 			PASS.n = s;
 			world.setTime(t, shot, s, samples);
 			world.lamps.forEach(({ light, home, size }, i) => {
-				const k = n + i * 17, y = 1 - 2 * halton(k, 5), turn = 2 * Math.PI * halton(k, 11), q = Math.sqrt(1 - y * y) * size;
+				const k = s + 1 + i * 17, y = 1 - 2 * halton(k, 5), turn = 2 * Math.PI * halton(k, 11), q = Math.sqrt(1 - y * y) * size;
 				if (size.length) light.position.set(home.x + size[0] * (2 * halton(k, 2) - 1), home.y + size[1] * y, home.z + size[2] * (2 * halton(k, 11) - 1));
 				else light.position.set(home.x + q * Math.cos(turn), home.y + y * size, home.z + q * Math.sin(turn));
 			});
