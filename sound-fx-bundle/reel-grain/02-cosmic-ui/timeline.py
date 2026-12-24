@@ -12,13 +12,13 @@ from kit import build  # noqa: E402
 S = "start"
 SCENES = [("hook", 0.0, 4.4), ("orbit", 4.4, 12.6), ("constellation", 12.6, 20.6), ("gravity", 20.6, 28.6),
           ("tags", 28.6, 36.4), ("end", 36.4, 45.0)]
-BGS = [
-    {"t0": 0.0, "id": "bg3", "dim": 0.2},
-    {"t0": 4.4, "id": "bg5", "tr": "iris", "dur": 1.1, "dim": 0.34},
-    {"t0": 12.6, "id": "bg2", "tr": "blur", "dur": 1.0, "dim": 0.5},
-    {"t0": 20.6, "id": "bg3", "tr": "push", "dur": 0.9, "dim": 0.22},
-    {"t0": 28.6, "id": "bg5", "tr": "leak", "dur": 1.2, "dim": 0.4},
-    {"t0": 36.4, "id": "bg2", "tr": "blur", "dur": 1.0, "dim": 0.55},
+BGS = [   # one image, framed differently per chapter; the camera glides between framings
+    {"t0": 0.0, "id": "bg5", "dim": 0.5, "cam": {"s": 2.1, "x": 0, "y": 0}},
+    {"t0": 4.4, "id": "bg5", "tr": "glide", "dur": 1.6, "dim": 0.34, "cam": {"s": 1.2, "r": 0.06}},
+    {"t0": 12.6, "id": "bg5", "tr": "glide", "dur": 1.3, "dim": 0.4, "cam": {"s": 1.6, "x": -170, "y": -300, "r": -0.05}},
+    {"t0": 20.6, "id": "bg5", "tr": "iris", "dur": 1.0, "dim": 0.45, "cam": {"s": 1.45, "x": 140, "y": 330}},
+    {"t0": 28.6, "id": "bg5", "tr": "leak", "dur": 1.2, "dim": 0.4, "cam": {"s": 1.25, "x": 0, "y": -120, "r": 0.03}},
+    {"t0": 36.4, "id": "bg5", "tr": "glide", "dur": 1.4, "dim": 0.48, "cam": {"s": 1.15, "r": -0.02}},
 ]
 EVENTS = [
     (0.05, "saas-glass-tap-01", -8, "h1", S),
@@ -63,5 +63,5 @@ EVENTS = [
 if __name__ == "__main__":
     music = glob.glob("/tmp/claude-0/s/571555436849/scratchpad/music/ES_Snowbrain*.wav")
     build(HERE, SCENES, EVENTS, 45.0, "SPACE", extra={
-        "bgs": BGS, "handle": "@ideabro.space", "music": music[0] if music else None, "music_lufs": -22,
+        "bgs": BGS, "music": music[0] if music else None, "music_lufs": -22,
         "duck_db": 6, "sfx_lufs": -16, "grain": 0.36})

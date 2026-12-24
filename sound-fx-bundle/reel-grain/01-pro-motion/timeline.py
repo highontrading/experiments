@@ -11,13 +11,13 @@ from kit import build  # noqa: E402
 S = "start"
 SCENES = [("hook", 0.0, 4.4), ("glide", 4.4, 11.6), ("motion", 11.6, 19.6), ("tech", 19.6, 27.0),
           ("tags", 27.0, 36.0), ("end", 36.0, 45.0)]
-BGS = [  # background changes; each transition is centred on t0
-    {"t0": 0.0, "id": "bg4", "dim": 0.42},
-    {"t0": 4.4, "id": "bg1", "tr": "blur", "dur": 1.0, "dim": 0.32},
-    {"t0": 11.6, "id": "bg6", "tr": "push", "dur": 0.9, "dim": 0.3},
-    {"t0": 19.6, "id": "bg7", "tr": "iris", "dur": 1.1, "dim": 0.28},
-    {"t0": 27.0, "id": "bg4", "tr": "leak", "dur": 1.2, "dim": 0.5},
-    {"t0": 36.0, "id": "bg1", "tr": "blur", "dur": 1.0, "dim": 0.42},
+BGS = [   # one image, framed differently per chapter; the camera glides between framings
+    {"t0": 0.0, "id": "bg4", "dim": 0.42, "cam": {"s": 1.18}},
+    {"t0": 4.4, "id": "bg4", "tr": "glide", "dur": 1.5, "dim": 0.46, "cam": {"s": 1.55, "x": -150, "y": 260, "r": -0.04}},
+    {"t0": 11.6, "id": "bg4", "tr": "glide", "dur": 1.3, "dim": 0.44, "cam": {"s": 1.3, "x": 120, "y": -220, "r": 0.03}},
+    {"t0": 19.6, "id": "bg4", "tr": "iris", "dur": 1.1, "dim": 0.5, "cam": {"s": 2.0, "x": 0, "y": 40}},
+    {"t0": 27.0, "id": "bg4", "tr": "glide", "dur": 1.4, "dim": 0.5, "cam": {"s": 1.4, "x": 160, "y": 180, "r": 0.05}},
+    {"t0": 36.0, "id": "bg4", "tr": "leak", "dur": 1.2, "dim": 0.48, "cam": {"s": 1.12}},
 ]
 EVENTS = [
     (0.25, "pro-air-puff-01", -6, "h1", S),
@@ -60,5 +60,5 @@ EVENTS = [
 if __name__ == "__main__":
     music = glob.glob("/tmp/claude-0/s/571555436849/scratchpad/music/ES_Theories*.wav")
     build(HERE, SCENES, EVENTS, 45.0, "PRO MOTION", extra={
-        "bgs": BGS, "handle": "@ideabro.studio", "music": music[0] if music else None, "music_lufs": -23,
+        "bgs": BGS, "music": music[0] if music else None, "music_lufs": -23,
         "duck_db": 6, "sfx_lufs": -16, "grain": 0.34})

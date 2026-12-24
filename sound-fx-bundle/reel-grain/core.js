@@ -67,6 +67,9 @@ function bgTransform(id, k, o = {}) {
 }
 function drawBg(id, k, o = {}) {
   const b = BG[id], tf = bgTransform(id, k, o), a = o.a ?? 1, blur = clamp(o.blur ?? 0);
+  // never show the image's edge: scale up as far as the camera's pan and tilt need
+  const need = Math.max((560 + Math.abs(tf.x - CX)) / (BW / 2), (980 + Math.abs(tf.y - H / 2)) / (BH / 2)) * (1 + 1.9 * Math.abs(tf.r));
+  if (!o.free) tf.s = Math.max(tf.s, need);
   const put = (c, al) => { if (al <= 0.003) return; g.save(); g.globalAlpha = al; g.translate(tf.x, tf.y); g.rotate(tf.r); g.scale(tf.s, tf.s); g.drawImage(c, -BW / 2, -BH / 2); g.restore(); };
   put(b.sharp, a * (1 - clamp(blur * 2 - 1)));
   put(b.mid, a * clamp(blur * 2) * (1 - clamp(blur * 2 - 1)));
@@ -78,6 +81,9 @@ function bgAt(t) {
   for (let j = 0; j < list.length; j++) if (list[j].t0 <= t) i = j;
   return i;
 }
+// each TL.bgs entry may carry a camera {x, y, s, r}: where it frames its image. A reel that keeps one image
+// moves between framings with the "glide" transition (a slow camera move with a breath of focus).
+function cam(e, o = {}) { const c = e.cam || {}; return { ...o, x: (c.x || 0) + (o.x || 0), y: (c.y || 0) + (o.y || 0), s: (c.s ?? 1) * (o.s ?? 1), r: (c.r || 0) + (o.r || 0) }; }
 function backgrounds(t) {
   LAYERS = [];
   const list = TL.bgs, i = bgAt(t);
@@ -85,20 +91,25 @@ function backgrounds(t) {
   // a transition is centred on the next background's t0
   const inTr = nx && t > nx.t0 - (nx.dur ?? 0.9) / 2;
   const cur = list[i], k = t - cur.t0;
-  if (!inTr) { drawBg(cur.id, k + 3); dim(cur.dim); return; }
+  if (!inTr) { drawBg(cur.id, k + 3, cam(cur)); dim(cur.dim); return; }
   const d = nx.dur ?? 0.9, p = clamp((t - (nx.t0 - d / 2)) / d), kn = t - nx.t0 + 3;
   const tr = nx.tr || "blur";
-  if (tr === "blur") {
-    drawBg(cur.id, k + 3, { blur: sine(p * 1.6), s: 1 + 0.1 * eIn(p) });
-    drawBg(nx.id, kn, { a: sine((p - 0.3) / 0.7), blur: 1 - sine((p - 0.3) / 0.7), s: 1.12 - 0.12 * eOut(p) });
+  if (tr === "glide") {
+    const c0 = cur.cam || {}, c1 = nx.cam || {}, q = eIO(p), L = (key, d) => lerp(c0[key] ?? d, c1[key] ?? d, q);
+    const o = { x: L("x", 0), y: L("y", 0), s: L("s", 1), r: L("r", 0), blur: (nx.focus ?? 0.55) * Math.sin(Math.PI * p) };
+    if (nx.id === cur.id) drawBg(cur.id, k + 3, o);
+    else { drawBg(cur.id, k + 3, o); drawBg(nx.id, kn, { ...o, a: sine(p) }); }
+  } else if (tr === "blur") {
+    drawBg(cur.id, k + 3, cam(cur, { blur: sine(p * 1.6), s: 1 + 0.1 * eIn(p) }));
+    drawBg(nx.id, kn, cam(nx, { a: sine((p - 0.3) / 0.7), blur: 1 - sine((p - 0.3) / 0.7), s: 1.12 - 0.12 * eOut(p) }));
   } else if (tr === "push") {
-    drawBg(cur.id, k + 3, { y: -H * 0.42 * eIO(p), blur: p, a: 1 - 0.5 * p });
-    drawBg(nx.id, kn, { y: H * 0.42 * (1 - eIO(p)), blur: 1 - p, a: sine(p * 1.3) });
+    drawBg(cur.id, k + 3, cam(cur, { y: -H * 0.42 * eIO(p), blur: p, a: 1 - 0.5 * p, free: true }));
+    drawBg(nx.id, kn, cam(nx, { y: H * 0.42 * (1 - eIO(p)), blur: 1 - p, a: sine(p * 1.3), free: true }));
   } else if (tr === "iris") {
-    drawBg(cur.id, k + 3, { blur: p * 0.6, s: 1 + 0.06 * p });
+    drawBg(cur.id, k + 3, cam(cur, { blur: p * 0.6, s: 1 + 0.06 * p }));
     // draw the next background into a temp canvas, then mask it with a soft-edged growing circle
     const tmp = TMP.getContext("2d"); tmp.save(); tmp.clearRect(0, 0, W, H);
-    drawInto(tmp, () => drawBg(nx.id, kn, { blur: (1 - p) * 0.7, s: 1.06 - 0.06 * p, a: 1 }));
+    drawInto(tmp, () => drawBg(nx.id, kn, cam(nx, { blur: (1 - p) * 0.7, s: 1.06 - 0.06 * p, a: 1 })));
     LAYERS[LAYERS.length - 1].a = eIO(p);
     const r = eIO(p) * 1300 + 1, gr = tmp.createRadialGradient(CX, CY, r * 0.55, CX, CY, r);
     gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(1, "rgba(0,0,0,0)");
@@ -106,14 +117,14 @@ function backgrounds(t) {
     g.drawImage(TMP, 0, 0);
   } else if (tr === "leak") {
     const second = p > 0.5;
-    drawBg(second ? nx.id : cur.id, second ? kn : k + 3, { blur: 1 - Math.abs(p - 0.5) * 2, s: 1.04 });
+    drawBg(second ? nx.id : cur.id, second ? kn : k + 3, cam(second ? nx : cur, { blur: 1 - Math.abs(p - 0.5) * 2, s: 1.04 }));
     const a = Math.sin(Math.PI * p);
     g.save(); g.globalCompositeOperation = "screen";
     const gr = g.createRadialGradient(lerp(-200, W + 200, p), lerp(400, 1400, p), 50, lerp(-200, W + 200, p), lerp(400, 1400, p), 1300);
     gr.addColorStop(0, `rgba(255,236,200,${0.95 * a})`); gr.addColorStop(0.45, `rgba(255,170,90,${0.45 * a})`); gr.addColorStop(1, "rgba(255,120,40,0)");
     g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
   } else {
-    drawBg(cur.id, k + 3); drawBg(nx.id, kn, { a: sine(p) });
+    drawBg(cur.id, k + 3, cam(cur)); drawBg(nx.id, kn, cam(nx, { a: sine(p) }));
   }
   dim(lerp(cur.dim ?? 0.3, nx.dim ?? 0.3, sine(p)));
 }
@@ -125,7 +136,8 @@ function dim(a = 0.3) {
   DIM_NOW = a;
   g.save();
   const gr = g.createLinearGradient(0, 0, 0, H);
-  gr.addColorStop(0, `rgba(0,0,0,${a + 0.22})`); gr.addColorStop(0.35, `rgba(0,0,0,${a})`); gr.addColorStop(0.7, `rgba(0,0,0,${a})`); gr.addColorStop(1, `rgba(0,0,0,${a + 0.3})`);
+  const c = TL.dim_rgb || "0,0,0";   // a warm dim colour keeps bright images rich instead of muddy
+  gr.addColorStop(0, `rgba(${c},${a + 0.22})`); gr.addColorStop(0.35, `rgba(${c},${a})`); gr.addColorStop(0.7, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},${a + 0.3})`);
   g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
 }
 
@@ -141,7 +153,7 @@ function glass(x, y, w, h, r, o = {}) {
   // the frosted copy lives in screen space, whatever transform the panel itself is drawn with
   const m = g.getTransform(); g.setTransform(1, 0, 0, 1, 0, 0);
   for (const L of LAYERS) { const b = BG[L.id]; g.save(); g.globalAlpha *= L.a; g.translate(L.tf.x, L.tf.y); g.rotate(L.tf.r); g.scale(L.tf.s, L.tf.s); g.drawImage(b.soft, -BW / 2, -BH / 2); g.restore(); }
-  g.fillStyle = `rgba(0,0,0,${DIM_NOW * 0.7})`; g.fillRect(0, 0, W, H);
+  g.fillStyle = `rgba(${TL.dim_rgb || "0,0,0"},${DIM_NOW * 0.7})`; g.fillRect(0, 0, W, H);
   g.setTransform(m);
   g.fillStyle = `rgba(255,255,255,${o.tint ?? 0.12})`; g.fillRect(x - w / 2, y - h / 2, w, h);
   const sh = g.createLinearGradient(x - w / 2, y - h / 2, x + w / 2, y + h / 2);
@@ -170,9 +182,15 @@ function wave(x, y, w, h, n, t, prog = 1, seed = 1, a = 1) {   // waveform bars,
 // ---------------------------------------------------------------- chrome: handle, now playing, grain
 function chrome(t) {
   const a = 0.9 * clamp(t / 0.3 + 1) * sine((TL.dur - 0.3 - t) / 0.4);
-  text(TL.handle, 72, 262, 30, { align: "left", weight: 500, alpha: a, spacing: 0.5 });
+  brandMark(72, 262, a);
   text("SOUND FX", W - 72, 262, 26, { align: "right", weight: 600, alpha: a * 0.85, spacing: 6 });
   nowPlaying(t);
+}
+// the parent-brand watermark, the same on every page: "by" in serif italic, "ideabro" in Inter
+function brandMark(x, y, a = 1, size = 30) {
+  const wb = width("by", size * 1.2, SERIF, 400, true);
+  text("by", x, y - 1, size * 1.2, { font: SERIF, italic: true, align: "left", alpha: a * 0.8 });
+  text(TL.brand || "ideabro", x + wb + size * 0.3, y, size, { align: "left", weight: 600, alpha: a, spacing: 0.3 });
 }
 function nowPlaying(t) {
   let live = null;
@@ -228,9 +246,10 @@ function endCard(t, keys) {
   if (uf >= -0.3) {
     const a = sine((uf + 0.3) / 0.3), on = uf >= 0, press = on ? 1 - 0.05 * Math.exp(-uf / 0.08) : 1;
     g.save(); g.globalAlpha *= a; g.translate(CX, CY + 452); g.scale(press, press);
-    const label = on && uf > 0.12 ? "Following" : "Follow", wl = width(TL.handle, 30, SANS, 500) + width(label, 30, SANS, 600) + 120;
+    const name = TL.brand || "ideabro", label = on && uf > 0.12 ? "Following" : "Follow", wl = width(name, 30, SANS, 600) + width(label, 30, SANS, 600) + 160;
     glass(0, 0, wl, 80, 40, { tint: 0.14, fill: on && uf > 0.12 ? 0.0 : 0.0 });
-    text(TL.handle, -wl / 2 + 40, 1, 30, { align: "left", weight: 500, shadow: false });
+    glass(-wl / 2 + 44, 0, 48, 48, 24, { tint: 0.35 }); text("i", -wl / 2 + 44, 1, 28, { font: SERIF, italic: true, shadow: false });
+    text(name, -wl / 2 + 80, 1, 30, { align: "left", weight: 600, shadow: false });
     const bx = wl / 2 - 40 - width(label, 30, SANS, 600) / 2;
     text(label, bx, 1, 30, { weight: 600, shadow: false, alpha: on && uf > 0.12 ? 0.7 : 1 });
     g.restore();
@@ -255,7 +274,7 @@ function renderAt(t) {
 }
 
 window.init = async (tl, m, handle) => {
-  TL = tl; M = m; TL.handle = handle; for (const e of TL.events) EV[e.key] = e;
+  TL = tl; M = m; TL.handle = handle || "by ideabro"; for (const e of TL.events) EV[e.key] = e;
   const ids = [...new Set(TL.bgs.map((b) => b.id))];
   await Promise.all(ids.map((id) => new Promise((res, rej) => { const im = new Image(); im.onload = () => { IMG[id] = im; prepBg(id, im); res(); }; im.onerror = rej; im.src = `bg/${id}.jpg`; })));
   makeGrain();
