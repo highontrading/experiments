@@ -12,7 +12,7 @@ rm -rf build/frames && node "$KIT/render.js" "$REEL"
 mkdir -p out
 ffmpeg -loglevel error -y -framerate 60 -i build/frames/f%04d.png -i build/sound.wav \
   -map 0:v -map 1:a -c:v libx264 -profile:v high -preset slow -crf 14 -tune animation -pix_fmt yuv420p -r 60 \
-  -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest "out/$NAME.mp4"
+  -af "alimiter=limit=0.66:attack=1:release=60:level=0" -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest "out/$NAME.mp4"
 CF=$(python3 -c "print(f'{max(1, round($COVER*60)):04d}')")
 ffmpeg -loglevel error -y -i "build/frames/f$CF.png" -q:v 2 out/cover.jpg
 rm -rf build/frames
