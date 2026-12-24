@@ -42,7 +42,7 @@ export default [
 	// 3 Night three. Three houses dark. Three lights in the water.
 	lake({ eye: [[44, 24.5, -31], [39.5, 22, -31]], target: [[-3, -1.5, -32.5], [-3, -1.5, -32.5]], fov: 56, exposure: 1.8, enter: w => night(w, 3), tick: (t, w) => { w.houses[2].level = off(t, .35); w.street.houses[2].level = on(t, 1.0); w.refresh(); w.street.refresh(); } }),
 	// 4 I had to see what was down there.
-	watch({ eye: [[.17, 1.36, -1.98], [.20, 1.37, -1.90]], target: [[.385, 1.415, -.95], [.385, 1.42, -.95]], fov: 24, exposure: 1.7, aperture: .006, ease: 'line', enter: async w => { await w.night(3); w.lamps[1].light.intensity = .35; w.chair.visible = w.shawl.visible = false;
+	watch({ eye: [[.17, 1.36, -1.98], [.20, 1.37, -1.90]], target: [[.385, 1.415, -.95], [.385, 1.42, -.95]], fov: 24, exposure: 1.7, aperture: .006, ease: 'line', enter: async (w, a) => { combed(a.meera); await w.night(3); w.lamps[1].light.intensity = .35; w.chair.visible = w.shawl.visible = false;
 			for (const [x, y, z, k] of [[.02, 1.16, -2.3, .085], [.28, 1.08, -2.35, .12], [.56, 1.18, -2.3, .085]]) { const l = new THREE.PointLight(new THREE.Color(1, .72, .30), k, 0, 2); l.position.set(x, y, z); w.root.add(l); w.props.push(l); } },
 		cast: { meera: t => ({ at: [.40, 0, -.90], turn: Math.PI, still: true, look: [mix(.02, .42, smooth(.2, 1.7, t)) + .012 * Math.sin(t * 7), 1.20 + .01 * Math.sin(t * 5), -2.6], lean: [.02 + .05 * smooth(0, 2.4, t), 0, 0], face: { fear: .22 + .14 * smooth(.8, 2, t) } }) } }),
 	// 5 I must tell you one thing. I cannot swim.
