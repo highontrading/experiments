@@ -42,7 +42,8 @@ const past = t => { const s = Math.max(0, t - 3.4); return -20.9 - 2.62 * Math.m
 export default [
 	// 1 Twenty-six years ago, Rane Saheb drowned a sleeping village,
 	{ set: 'street', opt: { lit: 10, haze: .85 }, eye: [[.35, -8.3, 15.2], [.05, -8.9, 10.4]], target: [[-.1, -10.3, 1], [-.1, -9.9, -4]], fov: 50, ease: 'out', exposure: 1.7, enter: w => { w.thick = .55; w.street.setLit(10, 10); },
-		tick: (t, w) => { for (const [n, at] of DIES) w.street.houses[n - 1].level = guttering(t, at); w.street.refresh(); } },
+		tick: (t, w) => { for (const [n, at] of DIES) w.street.houses[n - 1].level = guttering(t, at); w.street.refresh();
+			const g = w.street.glows; for (let i = g.length; i--;) if (g[i].cone === .35) g.splice(i, 1); } },      // no light from the doors: it comes on at once when five houses are left, and the whole picture jumps
 	// 2 and wrote that it was empty.
 	{ set: 'watch', eye: [[.241, 1.160, -.305], [.238, 1.135, -.285]], target: [[.241, .772, -.094], [.238, .772, -.100]], fov: 33, aperture: .004, exposure: 1.1, near: .05,
 		enter: async (w, a) => { await w.night(0); w.shawl.visible = false; w.log.position.set(1.15, w.desk, .16); w.phone.group.visible = false; R ??= page(WRITING.report); R.position.set(.25, .771, -.05); R.rotation.y = PI; w.root.add(R); w.props.push(R); const pen = pencil(0x101318); pen.children[0].rotation.set(0, 0, 0); a.rane.hold('R', pen, { at: [.055, .036, .052], along: [-.62, .20, -.62] }); },
