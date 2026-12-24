@@ -58,7 +58,7 @@ export default [
 	// 7 Sorry. I will try again tomorrow.
 	watch({ eye: [.36, 1.40, .37], target: [.46, .80, -.05], fov: 42, aperture: .005, focus: V(.49, .78, -.07), enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); ring = wetRing(); ring.position.set(.489, w.desk + .0012, -.073); w.root.add(ring); w.props.push(ring); },
 		tick: t => { ring.visible = t > .85; },
-		cast: { meera: t => { const down = smooth(.0, .85, t), away = smooth(2.1, 2.9, t), rest = between([.40, .812, -.07], [.10, 1.0, -.02], away); rest[1] += .22 * (1 - down) + .10 * Math.sin(away * Math.PI); return { at: [.50, 0, -.41], turn: -.05, lean: [.34, 0, 0], look: [.4, .8, .1], face: { fear: .4, open: -.23 }, handR: lift([.50, 0, -.41], -.05, rest, .22 * (1 - down)) }; } } }),
+		cast: { meera: t => { const down = smooth(.0, .85, t), away = smooth(2.1, 2.9, t), rest = between([.40, .812, -.07], [.10, 1.0, -.02], away); rest[1] += .22 * (1 - down) + .10 * Math.sin(away * Math.PI); return { at: [.50, 0, -.46], crouch: .24, turn: -.05, lean: [.34, 0, 0], look: [.4, .8, .1], face: { fear: .4, open: -.23 }, handR: { ...lift([.50, 0, -.46], -.05, rest, .22 * (1 - down)), elbow: [-1, .4, -.2] } }; } } }),
 	// 8 At sunrise, I walked down to the ten new houses.
 	shore({ eye: move(1, [-5.4, 10.6, 3.4], [-4.6, 10.6, 3.8]), target: move(1, [5, 2.6, .8], [6, 2.6, .7]), fov: 50, exposure: 1.15, shadow: 34, enter: (w, a) => { go = stroll([w.front(1, -1.2, 5.6), w.front(1, 3, 5.2), w.front(2, -2, 5.2)].map(p => [p.x, p.z]), { ground: w.stand, from: -2, speed: 1.0 }); },
 		cast: { meera: t => go(t) } }),
