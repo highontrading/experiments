@@ -4,7 +4,7 @@ import { between, holdLamp, holdReceiver, holdTorch, lampHand, listen, sit, stro
 import { BED, rowingBoat } from '../village.js';
 import { plain, surface } from '../room.js';
 import { lightning } from '../shore.js';
-import { clamp, mix, noise2, smooth } from '../util.js';
+import { PASS, clamp, mix, noise2, smooth } from '../util.js';
 import { adrift, bubbles, deepTorch, doorLamps, garland, key, marigolds, namesInStone, silt, tear } from './10-things.js';
 
 // Part 10, The Tenth Lamp. One shot for every line of plan/10.json.
@@ -13,14 +13,18 @@ const deep = o => ({ set: 'street', fov: 46, ...o }), home = o => ({ set: 'villa
 const SEAT = { at: [.30, 0, -.62], hips: [.30, .50, -.60], feet: [[.40, 0, -.22], [.20, 0, -.22]] };
 let L, T, K, B, D, tears = [], flame, more;
 
+/** The lamps inside the houses stand still, so their shadows are drawn once a frame, on the first pass, instead of on every pass. A third less time. */
+function steady(w) {
+	for (const l of w.street.lamps) if (l.light.castShadow && l.light.shadow.autoUpdate) { l.size = 0; l.light.shadow.autoUpdate = false; Object.defineProperty(l.light.shadow, 'needsUpdate', { get: () => PASS.n === 0, set() {} }); }
+}
 /** Under the lake: which windows burn, and how light the water is. */
 function water(w, lit, doors = [], { fill = .75, moon = .30, sky = [.10, .20, .21], tint = [.0022, .0185, .0200], haze = 1 } = {}) {
-	w.street.setLit(lit, doors); w.street.fill.intensity = fill; w.street.moon.intensity = moon; w.ceiling.material.uniforms.sky.value.set(...sky); w.waterLight.set(...tint); w.thick = 1;
+	steady(w); w.street.setLit(lit, doors); w.street.fill.intensity = fill; w.street.moon.intensity = moon; w.ceiling.material.uniforms.sky.value.set(...sky); w.waterLight.set(...tint); w.thick = 1;
 	for (const g of w.street.glows) g.color.multiplyScalar(haze);
 }
 /** The street as she sees it: whole and clean, in soft green dark. */
 function whole(w, { doors = 9, lit = 9 } = {}) {
-	w.street.setLit(lit, doors); const u = w.dome.mesh.material.uniforms; u.horizon.value.set(.012, .040, .034); u.zenith.value.set(.004, .015, .014); u.k.value.set(0, 0, 0); u.silver.value.set(.02, .06, .05); w.airLight.set(.010, .034, .029); w.mist = 5; w.dome.sun.color.setRGB(.42, .90, .80); w.dome.fill.color.setHex(0x2f6a62); w.exposure = 2.2;
+	steady(w); w.street.setLit(lit, doors); const u = w.dome.mesh.material.uniforms; u.horizon.value.set(.012, .040, .034); u.zenith.value.set(.004, .015, .014); u.k.value.set(0, 0, 0); u.silver.value.set(.02, .06, .05); w.airLight.set(.010, .034, .029); w.mist = 5; w.dome.sun.color.setRGB(.42, .90, .80); w.dome.fill.color.setHex(0x2f6a62); w.exposure = 2.2;
 }
 /** Boards under the roof of house n, for a look through the open door from below. */
 function boards(w, n) { const m = new THREE.Mesh(new THREE.BoxGeometry(4.4, .04, 3.6), plain(0x2a1c12, .9)); m.position.set(0, 2.80, 0); m.castShadow = false; m.receiveShadow = true; w.street.houses[n - 1].group.add(m); w.props.push(m); }
