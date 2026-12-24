@@ -329,6 +329,13 @@ if __name__ == "__main__":
     ints = lambda s: [int(x) for x in s.split(",") if x]
     if o.do == "render":
         sys.exit(0 if render(o.part, ints(o.redo), set(ints(o.only) or ints(o.redo))) else 1)
+    if o.do == "mend":
+        done = os.path.join(STAGE, "build", "frames", o.part, "mended")
+        if os.path.exists(done):
+            sys.exit("already mended: go on with render")
+        mend(o.part)
+        open(done, "w").close()
+        sys.exit(0)
     if o.do == "preview":
         preview(o.part, set(ints(o.only)))
     finish(o.part, o.draft or o.do == "preview")
