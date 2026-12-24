@@ -27,7 +27,8 @@ let drops, ring, balls, glass, ground, go, wet;
 
 export default [
 	// 1 My father vanished. On my first night, a light came on in the drowned village.
-	night({ eye: [[9, 21, 10], [6.5, 17.5, 1]], target: [[-1.5, 0, -30], [-1.2, 0, -32]], fov: 52, exposure: 1.15, enter: w => w.night(1) }),
+	night({ eye: [[9, 21, 10], [6.5, 17.5, 1]], target: [[-1.5, 0, -30], [-1.2, 0, -32]], fov: 52, exposure: 1.15, enter: w => w.night(1),
+		tick: (t, w) => { const h = w.street.houses[0]; h.level = .30 + .04 * Math.sin(t * 2.3) + (t < 6.10 ? 0 : t < 6.17 ? .5 : t < 6.27 ? 0 : .95 * smooth(6.27, 7.2, t)); w.street.refresh(); } }),
 	// 2 And a telephone with a cut wire began to ring.
 	watch({ eye: (p, t) => between([.655, .835, .385], [.70, 1.10, .98], smooth(.5, 2.5, t)), target: (p, t) => between([.585, .774, .286], [.34, 1.10, -.05], smooth(.5, 2.4, t)), focus: (p, t) => between([.594, .785, .262], [.36, .94, .18], smooth(.5, 2.4, t)), fov: (p, t) => mix(27, 41, smooth(.5, 2.5, t)), aperture: (p, t) => mix(.0025, .006, smooth(.5, 2.5, t)), near: .03, shake: .15,
 		enter: async w => { await w.night(1); clear(w); }, tick: (t, w) => w.phone.ring(t - .1),
@@ -36,22 +37,23 @@ export default [
 	watch({ eye: [[.16, 1.36, .74], [.12, 1.40, .62]], target: (p, t) => between([.24, 1.12, -.20], [.17, 1.32, -.36], smooth(.1, 1.0, t)), fov: 38, enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); },
 		cast: { meera: t => ({ at: DESK, turn: TURN, lean: [.16 * (1 - smooth(.1, 1, t)), 0, 0], look: between([.4, 1.0, .1], [1.5, 1.30, .6], smooth(.2, .9, t)), face: { fear: .65 }, handR: lift(DESK, TURN, REST, smooth(.05, 1.05, t)) }) } }),
 	// 4 First, only water. Then a woman's voice.
-	watch({ eye: [[-.06, 1.45, .26], [-.03, 1.445, .20]], target: [[.12, 1.36, -.32], [.11, 1.345, -.31]], fov: 34, aperture: .004, enter: async (w, a) => {
+	watch({ fov: (p, t) => (face4(t) ? 29 : 34), aperture: .004,
+		eye: (p, t) => (face4(t) ? between([.44, 1.43, .30], [.40, 1.42, .23], (t - 5.4) / 4.8) : between([-.06, 1.45, .26], [-.03, 1.445, .20], smooth(0, 6.4, t))), target: (p, t) => (face4(t) ? [.165, 1.355, -.33] : between([.12, 1.36, -.32], [.11, 1.345, -.31], smooth(0, 6.4, t))), enter: async (w, a) => {
 			await w.night(1); clear(w); const h = holdReceiver(a.meera, w); soft(w, [-.25, 1.75, .55], .40, [.66, .80, 1]); a.meera.update(4, 0); a.meera.group.updateMatrixWorld(true); h.updateWorldMatrix(true, true);
 			const view = { eye: between([-.06, 1.45, .26], [-.03, 1.445, .20], .15), target: between([.12, 1.36, -.32], [.11, 1.345, -.31], .15), fov: 34 };
 			drops = [[0, 1], [.022, .8], [-.018, .9]].map(([dx, s]) => runningWater(a.meera, h.parent, view, [[.40 + dx, .20], [.355 + dx, .29], [.31 + dx, .385], [.33 + dx, .45], [.385 + dx, .505], [.47 + dx, .525]], [h], .0040 * s));
 		},
 		tick: t => { const run = (t, a, b) => (t < a ? 0 : .04 * smooth(a, a + .5, t) + .96 * smooth(a + .4, b, t) ** 1.3); drops[0].set(run(t, 1.0, 4.6)); drops[1].set(run(t, 4.4, 7.0)); drops[2].set(run(t, 7.4, 10.0)); },
-		cast: { meera: t => ({ at: DESK, turn: TURN, ...listen(DESK, TURN), look: between([1.5, 1.30, .7], [1.4, 1.18, .9], smooth(5.0, 6.2, t)), face: { fear: .35 + .3 * smooth(5.1, 6, t), sad: .25 * smooth(7, 9, t), open: .08 * smooth(5.2, 6, t) } }) } }),
+		cast: { meera: t => ({ at: DESK, turn: TURN, ...listen(DESK, TURN), look: between([1.5, 1.30, .7], [1.4, 1.18, .9], smooth(5.0, 6.2, t)), face: { fear: .30 + .12 * smooth(5.6, 6.4, t), sad: .10 * smooth(7, 9, t) } }) } }),
 	// 5 Hello? Is that the dam? Has my little girl come home?
 	{ set: 'street', eye: (p, t, w) => between([1.5, w.BED + 2.7, -8], [2.3, w.BED + 2.15, .1], p), target: (p, t, w) => between([-1.2, w.BED + 1.7, 11], [-2.7, w.BED + 1.5, 10.5], p), fov: 46, exposure: 2.0, enter: w => w.street.setLit([1], [1]) },
 	// 6 Wrong number, I whispered.
 	watch({ eye: [[.36, 1.31, .14], [.35, 1.31, .10]], target: [.17, 1.31, -.32], fov: 34, aperture: .004, enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); },
 		cast: { meera: t => ({ at: DESK, turn: TURN, ...atEar(DESK, TURN), look: [1.5, 1.24, .8], face: { fear: .5, open: .34 * (talk(t, .12, .42) + talk(t, .5, 1.25)) } }) } }),
 	// 7 Sorry. I will try again tomorrow.
-	watch({ eye: [.36, 1.40, .37], target: [.46, .80, -.05], fov: 42, aperture: .005, focus: V(.50, .78, -.07), enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); ring = wetRing(); ring.position.set(.503, w.desk + .0012, -.07); w.root.add(ring); w.props.push(ring); },
+	watch({ eye: [.36, 1.40, .37], target: [.46, .80, -.05], fov: 42, aperture: .005, focus: V(.49, .78, -.07), enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); ring = wetRing(); ring.position.set(.489, w.desk + .0012, -.073); w.root.add(ring); w.props.push(ring); },
 		tick: t => { ring.visible = t > .85; },
-		cast: { meera: t => { const down = smooth(.0, .85, t), away = smooth(2.1, 2.9, t), rest = between([.40, .812, -.07], [.10, 1.0, -.02], away); rest[1] += .22 * (1 - down) + .10 * Math.sin(away * Math.PI); return { at: [.46, 0, -.56], turn: -.05, lean: [.22, 0, 0], look: [.4, .8, .1], face: { fear: .4 }, handR: lift([.46, 0, -.56], -.05, rest, .22 * (1 - down)) }; } } }),
+		cast: { meera: t => { const down = smooth(.0, .85, t), away = smooth(2.1, 2.9, t), rest = between([.40, .812, -.07], [.10, 1.0, -.02], away); rest[1] += .22 * (1 - down) + .10 * Math.sin(away * Math.PI); return { at: [.50, 0, -.41], turn: -.05, lean: [.34, 0, 0], look: [.4, .8, .1], face: { fear: .4 }, handR: lift([.50, 0, -.41], -.05, rest, .22 * (1 - down)) }; } } }),
 	// 8 At sunrise, I walked down to the ten new houses.
 	shore({ eye: move(1, [-5.4, 10.6, 3.4], [-4.6, 10.6, 3.8]), target: move(1, [5, 2.6, .8], [6, 2.6, .7]), fov: 50, exposure: 1.15, shadow: 34, enter: (w, a) => { go = stroll([w.front(1, -1.2, 5.6), w.front(1, 3, 5.2), w.front(2, -2, 5.2)].map(p => [p.x, p.z]), { ground: w.stand, from: -2, speed: 1.0 }); },
 		cast: { meera: t => go(t) } }),
@@ -83,7 +85,7 @@ export default [
 	// 15 Dinner was on the plate, still warm.
 	house({ eye: [.36, 1.03, .16], target: [.585, .73, -.30], fov: 36, aperture: .004, exposure: .9 }),
 	// 16 That is Joshi, the postmaster, said Chotu. He went home last night.
-	house({ sky: 2.4, eye: [[-.36, .40, -1.35], [-.42, .42, -1.10]], target: [[-.86, .80, 1.6], [-.90, .82, 1.6]], fov: 42, exposure: .9, enter: (w, a) => { a.chotu.shadow(false); const b = schoolBag(); b.scale.setScalar(.92); w.daylight(.8, .001); w.fill.intensity = .05; w.room.dim = .22; bare(a.chotu.attach('spine02', b, { at: [-.13, .20, -.02], rot: [0, -Math.PI / 2, 0] })); },
+	house({ sky: 2.4, eye: [[-.36, .40, -1.35], [-.42, .42, -1.10]], target: [[-.86, .80, 1.6], [-.90, .82, 1.6]], fov: 42, exposure: .9, enter: (w, a) => { a.chotu.shadow(false); const b = schoolBag(); b.scale.setScalar(.92); w.daylight(.5, .001); w.fill.intensity = .05; w.room.dim = .22; bare(a.chotu.attach('spine02', b, { at: [-.13, .20, -.02], rot: [0, -Math.PI / 2, 0] })); },
 		cast: { chotu: t => ({ at: [-.95, 0, 1.52], turn: Math.PI - .20 + .10 * smooth(3.4, 4.6, t), look: between([-.4, .7, -1], [-2.4, .8, 3.6], smooth(3.6, 4.6, t) - smooth(5.4, 6.4, t)), head: [0, 0, .05 * Math.sin(t * .9)], face: { open: talk(t, .15, 5.4) } }) } }),
 	// 17 The boy pointed at the lake.
 	shore({ sky: 'grey', eye: move(1, [-1.10, 4.72, 1.24], [-1.04, 4.78, 1.22]), target: at(1, .22, 5.62, .84), focus: (p, t, w) => mix(1.28, 9, smooth(1.5, 2.4, t)), fov: 38, aperture: .008, shadow: 6, exposure: 1.3,
@@ -116,6 +118,8 @@ function way(w, n, x, z) { const a = w.houses[n - 1].local(V(x, 0, z)), b = w.ho
 function sunward(w, n, x, z, s) { const p = w.front(n, x, z), d = V(...w.dome.now.to).setY(0).normalize(); return w.stand(p.x + d.x * s, p.z + d.z * s).toArray(); }
 /** What the people of the shore carry has no shadow either. */
 function bare(o) { o.traverse(m => { m.castShadow = false; }); return o; }
+/** Shot 4 goes round to her eyes when the voice begins. */
+function face4(t) { return Math.floor(t * 24 + .01) >= 129; }
 /** Shot 18 is three things: Meera from the side, six doors one after another, and the last house ahead of her. Whole frames, so that no cut falls inside one. */
 function cut18(t) { const f = Math.floor(t * 24 + .01); if (f < 33) return { k: 'side' }; if (f < 81) { const i = Math.floor((f - 33) / 8); return { k: 'door', n: [3, 5, 6, 7, 8, 9][i], p: (t * 24 - 33 - i * 8) / 8 }; } return { k: 'end' }; }
 /** They all look at Meera, and at the end at the door. */
