@@ -17,7 +17,7 @@ const watch = ({ enter, ...o }) => ({ set: 'watch', fov: 40, ...o, enter: async 
 const V = (...a) => new THREE.Vector3(...a), add = (w, ...things) => { for (const o of things) { (w.stage ?? w.root).add(o); w.props.push(o); } return things[0]; };
 const part = (a, name) => a.group.getObjectByName(name);
 /** Rane as he usually is: glasses on, colour in his face. pale 0..1 */
-const rane = (a, { glasses = true, pale: k = 0 } = {}) => { part(a.rane, 'glasses').visible = part(a.rane, 'lens').visible = glasses; a.rane.materials.skin.color.setRGB(mix(1, .70, k), mix(1, .86, k), mix(1, 1, k)); };
+const rane = (a, { glasses = true, pale: k = 0 } = {}) => { part(a.rane, 'glasses').visible = part(a.rane, 'lens').visible = glasses; a.rane.materials.skin.color.setRGB(mix(1, .98, k), mix(1, 1.22, k), mix(1, 1.45, k)); };
 
 /** Where the two stand on the dam road, and which way they face. */
 const M = { at: [7.78, 12, 43.45], turn: 1.75 }, R = { at: [8.62, 12, 42.95], turn: -.75 };
@@ -57,7 +57,7 @@ export default [
 			rane: t => ({ ...R, look: between(arr(mAt(0, 1.42, 0)), [5.5, 12.6, 38], smooth(4.3, 5.2, t) * .4), face: { smile: .15 * (1 - smooth(1, 4, t)) } }) } }),
 	// 4 He did not laugh. His face turned grey. Which people, he asked.
 	pale({ eye: [[8.52, 13.56, 44.12], [8.50, 13.57, 43.98]], target: [8.58, 13.47, 43.0], fov: 34, aperture: .006,
-		enter: (w, a) => { w.night(3); rane(a); bounce(w, [7.7, 13.7, 44.3], 2.0); B = new THREE.Group(); for (const n of ['glasses', 'lens']) { const s = part(a.rane, n), o = new THREE.Mesh(s.geometry, s.material.clone()); B.add(o); } a.rane.hold('R', B); a.rane.update(2.75);
+		enter: (w, a) => { w.night(3); rane(a); bounce(w, [7.7, 13.7, 44.3], 5.0); B = new THREE.Group(); for (const n of ['glasses', 'lens']) { const s = part(a.rane, n), o = new THREE.Mesh(s.geometry, s.material.clone()); B.add(o); } a.rane.hold('R', B); a.rane.update(2.75);
 			const at = a.rane.held.at(-1)[0].matrix.clone().invert(), i = a.rane.index.head; B.matrixAutoUpdate = false; B.matrix.copy(at.multiply(new THREE.Matrix4().compose(a.rane.T[i], a.rane.R[i], V(1, 1, 1)))); },
 		tick: (t, w, p, a) => { rane(a, { glasses: t < 2.75, pale: smooth(1.4, 3.6, t) }); B.visible = t >= 2.75; },
 		cast: { rane: t => { const up = smooth(1.55, 2.65, t), down = smooth(2.85, 3.9, t); const face = arr(rAt(-.105, 1.50, .125)), low = arr(rAt(.03, 1.36, .25)), rest = arr(rAt(-.24, .92, .10)); return { ...R, look: between(arr(mAt(0, 1.42, 0)), arr(mAt(-.1, 1.0, .1)), smooth(2.8, 3.4, t) * (1 - smooth(3.8, 4.2, t))), face: { fear: .55 * smooth(1.4, 3.2, t), sad: .4 * smooth(1.4, 3.2, t), smile: .15 * (1 - smooth(.6, 1.4, t)), open: talk(t, 4.0, 5.6) },
@@ -66,7 +66,7 @@ export default [
 	pale({ eye: [[-.20, 14.02, 45.6], [-.12, 14.04, 45.2]], target: [-3.2, 8.6, 0], focus: (p, t) => mix(3, 60, smooth(.1, .9, t)), fov: 38, aperture: .006, enter: (w, a) => { w.night(3); rane(a, { glasses: false, pale: 1 }); },
 		cast: { rane: t => ({ at: [.22, 12, 42.3], turn: 3.35, look: [-6, 4, -50], face: { open: talk(t, .1, 1.9) } }) } }),
 	// 6 Then he asked, very softly, did your father leave a notebook?
-	pale({ eye: [[8.28, 13.43, 43.88], [8.26, 13.42, 43.84]], target: (p, t) => between([8.55, 13.40, 43.07], [8.49, 13.37, 43.12], smooth(.6, 3.0, t)), fov: 24, aperture: .005, enter: (w, a) => { w.night(3); bounce(w, [7.8, 13.5, 44.2], 1.2); rane(a, { glasses: false, pale: 1 }); },
+	pale({ eye: [[8.28, 13.43, 43.88], [8.26, 13.42, 43.84]], target: (p, t) => between([8.55, 13.40, 43.07], [8.49, 13.37, 43.12], smooth(.6, 3.0, t)), fov: 24, aperture: .005, enter: (w, a) => { w.night(3); bounce(w, [7.7, 13.6, 44.3], 4.6); rane(a, { glasses: false, pale: 1 }); },
 		cast: { rane: t => ({ ...R, lean: [.16 * smooth(.6, 3.0, t), 0, 0], look: arr(mAt(0, 1.42, 0)), face: { fear: .15, open: .75 * talk(t, 3.0, 5.0) } }) } }),
 	// 7 No, I said. It was inside my shirt.
 	pale({ eye: [[8.72, 13.22, 44.02], [8.62, 13.20, 43.94]], target: arr(mAt(.01, 1.14, .10)), fov: 29, aperture: .006, enter: (w, a) => { w.night(3); bounce(w, [8.9, 13.5, 44.2], 1.0); const cover = add(w, new THREE.Group()), b = new THREE.Mesh(new THREE.BoxGeometry(.13, .19, .018), plain(0x5a2014, .7)); b.castShadow = b.receiveShadow = true; cover.add(b); a.meera.attach('spine02', cover, { at: [.045, .10, .108], rot: [-.12, .25, .18] }); },
@@ -107,10 +107,10 @@ export default [
 	watch({ eye: (p, t) => over(.004, .20, follow(t) - .115), target: (p, t) => over(.004, .019, follow(t) + .002), fov: 40, aperture: .0015, near: .04, enter: w => { B = open(w, STROKES.length, .25); },
 		cast: { meera: (t, w, a) => { return { ...NEAR, pose: { ...a.meera.poses.stand, ...pointing(.55) }, lean: [.36, 0, 0], look: over(0, .03, .03), handR: reachTo(B.spot(finger(t)[0], finger(t)[1], .004), TIP, [.55, -.30, .78], [.1, -1, -.2], { curl: .95, elbow: [-1, -.2, -.4] }) }; } } }),
 	// 20 Number six was little Chotu.
-	watch({ eye: (p, t) => { const q = B.spot(520, rowY(6)); return [q[0], q[1] + mix(.150, .125, p), q[2] - .075]; }, target: () => B.spot(520, rowY(6)), fov: 40, aperture: .0015, near: .04, enter: w => { B = open(w, STROKES.length, .25); X = add(w, marble(1)); },
-		tick: (t, w) => { const k = 1 - (1 - Math.min(1, Math.max(0, (t - .1) / 1.75))) ** 2.2, a = B.spot(1500, rowY(6) - 70), b = B.spot(630, rowY(6) + 2), p = between(a, b, k); X.position.set(p[0], p[1] + .0085, p[2]); X.rotation.set(.4, 0, (a[0] - p[0]) / .0085); w.lantern(1 - .5 * smooth(.9, 1.3, t) * Math.abs(Math.sin(t * 11) * Math.sin(t * 4.3))); } }),
+	watch({ eye: (p, t) => { const q = B.spot(425, rowY(6)); return [q[0], q[1] + mix(.225, .205, p), q[2] - .075]; }, target: () => B.spot(425, rowY(6)), fov: 40, aperture: .0015, near: .04, enter: w => { B = open(w, STROKES.length, .25); X = add(w, marble(1)); },
+		tick: (t, w) => { const k = 1 - (1 - Math.min(1, Math.max(0, (t - .1) / 1.75))) ** 2.2, a = B.spot(1500, rowY(6) - 70), b = B.spot(640, rowY(6) + 2), p = between(a, b, k); X.position.set(p[0], p[1] + .0085, p[2]); X.rotation.set(.4, 0, (a[0] - p[0]) / .0085); w.lantern(1 - .5 * smooth(.9, 1.3, t) * Math.abs(Math.sin(t * 11) * Math.sin(t * 4.3))); } }),
 	// 21 Number ten was me.
-	watch({ eye: (p, t) => { if (t >= CUT) return between([.06, 1.03, .74], [.09, 1.035, .62], (t - CUT) / 1.93); const q = B.spot(450, rowY(10)); return [q[0], q[1] + mix(.140, .120, t / CUT), q[2] - .07]; }, target: (p, t) => (t < CUT ? B.spot(450, rowY(10)) : [.265, 1.055, -.34]), focus: (p, t) => (t < CUT ? undefined : 1.02), fov: (p, t) => (t < CUT ? 40 : 38), aperture: (p, t) => (t < CUT ? .0015 : .005), near: .04, enter: w => { B = open(w, STROKES.length, .25); },
+	watch({ eye: (p, t) => { if (t >= CUT) return between([.06, 1.03, .74], [.09, 1.035, .62], (t - CUT) / 1.93); const q = B.spot(400, rowY(10)); return [q[0], q[1] + mix(.195, .172, t / CUT), q[2] - .07]; }, target: (p, t) => (t < CUT ? B.spot(400, rowY(10)) : [.265, 1.055, -.34]), focus: (p, t) => (t < CUT ? undefined : 1.02), fov: (p, t) => (t < CUT ? 40 : 38), aperture: (p, t) => (t < CUT ? .0015 : .005), near: .04, enter: w => { B = open(w, STROKES.length, .25); },
 		tick: (t, w) => { w.lantern(t < CUT ? 1 - .35 * smooth(.6, 1.4, t) : .66 + .16 * Math.sin(t * 13) * Math.sin(t * 5.1)); w.phone.ring(t - 2.28); },
 		cast: { meera: t => { const k = smooth(2.32, 2.62, t); return { ...SEAT, hidden: t < CUT, lean: [mix(.30, .22, k), 0, 0], look: between(over(0, .02, .0), [.36, .95, .20], k), face: { fear: .45 + .4 * k, sad: .3, open: 0 }, handL: { at: over(.235, .035, -.08), palm: [0, -1, 0], dir: [-.45, -.1, .9], curl: .2 }, handR: { at: over(-.10, .045, -.09), palm: [0, -1, 0], dir: [.5, -.15, .85], curl: .25 } }; } } }),
 ];
