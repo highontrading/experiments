@@ -64,7 +64,7 @@ export default [
 	room({ eye: (p, t, w) => { const a = 1.30 - .80 * p, r = mix(.165, .150, p); return T(w, LIES[0] + r * Math.cos(a), mix(.345, .275, p), LIES[1] + r * Math.sin(a)); }, target: inT(LIES[0], .108, LIES[1]), fov: 34, aperture: .0022, enter: w => { pulled(w, 1); w.trunk.lock.visible = false; blanket(w); glint(w); F = fold(w); F.set(1); },
 		tick: (t, w) => w.trunk.anklet.shake(t, Math.exp(-Math.max(0, t - .3) * 1.1) * smooth(.1, .3, t)) }),
 	// 10 It would fit a child of four.
-	room({ eye: moveT([.03, .84, -.06], [.02, .81, -.04]), target: moveT([-.021, .450, .212], [-.023, .450, .212]), fov: 31, aperture: .007, enter: (w, a) => { glint(w, 1.6); pulled(w, 1); w.trunk.lock.visible = false; blanket(w, false); H = anklet(.030); a.meera.hold('R', H, { at: [.050, .008, .0265], rot: [Math.PI / 2, 0, 0] }); }, tick: t => H.shake(t, .25),
+	room({ eye: moveT([.03, .84, -.06], [.02, .81, -.04]), target: moveT([-.021, .450, .212], [-.023, .450, .212]), fov: 31, aperture: .007, enter: (w, a) => { glint(w, 1.6); pulled(w, 1); w.trunk.lock.visible = false; blanket(w, false); H = anklet(.030); a.meera.hold('R', H, { at: [.050, .008, .0300], rot: [Math.PI / 2, 0, 0] }); }, tick: t => H.shake(t, .25),
 		cast: { meera: (t, w) => ({ ...kneel(w, .72, .40), look: T(w, .02, .44, .2), handR: { at: T(w, .035, .43 + .004 * Math.sin(t * 1.7), .18), dir: D(w, -.80, .02, -.70), palm: [0, 1, 0], curl: .02, elbow: D(w, 1, -.6, .4) } }) } }),
 	// 11 Only one.
 	room({ eye: inT(.200, .370, .235), target: inT(.006, .100, .046), fov: 40, aperture: .002, enter: w => { pulled(w, 1); w.trunk.lock.visible = false; blanket(w); glint(w); F = fold(w); F.set(1); } }),
