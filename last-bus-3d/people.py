@@ -308,6 +308,12 @@ def build(name, pose_name=None):
 
     for key, g in parts.items():
         normals = quad_normals(g["posed"], g["quads"])
+        if key == "eyes":                                     # one clean ball, so a lamp makes one clean glint
+            for side in "LR":
+                i = person.index["eye." + side]
+                ball = person.R[i] @ person.head[i] + person.T[i]
+                own = np.linalg.norm(g["posed"] - ball, axis=1) < .03 * spec.get("scale", 1)
+                normals[own] = unit(g["posed"][own] - g["posed"][own].mean(0))
         vmap, uv, q = split_uv(g["quads"], g["quad_uv"], g["uv"])
         index = tris(q)
         info["meshes"][key] = dict(count=len(vmap), indices=index.size, position=put(g["posed"][vmap].astype("<f4")),

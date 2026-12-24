@@ -125,7 +125,7 @@ const LOOKS = {
 
 LOOKS.meera = {
 	skin: { mix: ['young_asian_female', 'young_african_female', .45], tone: '#d6bda4' }, oil: .35, age: .12, hair: [[.005, .004, .0035], [.013, .009, .007]], brows: [[.008, .006, .005], [.016, .011, .009]],
-	part: 0, parting: .55, iris: .22, uniform: 'watchcoat',
+	part: 0, parting: .55, iris: .6, uniform: 'watchcoat',
 };
 
 const UNIFORMS = {
@@ -180,7 +180,7 @@ export async function loadPerson(name, file = name) {
 		skinTexture(look.skin), png('eyes_blackbrown.png'), png('eyelashes_eyelashes02.png'), UNIFORMS[look.uniform](), png('outfit_shoes06.jpg')]);
 	const materials = {
 		skin: skinMaterial(skin, look, info),
-		eyes: new THREE.MeshPhysicalMaterial({ map: eye, roughness: .22, clearcoat: 1, clearcoatRoughness: .03, color: 0xb8aca4, alphaTest: .2 }),
+		eyes: new THREE.MeshPhysicalMaterial({ map: eye, roughness: .22, clearcoat: 1, clearcoatRoughness: .03, color: look.iris ? 0xd8cec4 : 0xb8aca4, alphaTest: .2 }),
 		lashes: Object.assign(cards(lash, 0x0c0908), look.moustache ? { alphaTest: .75 } : {}),
 		strap: new THREE.MeshStandardMaterial({ color: 0x2a1509, roughness: .45, side: THREE.DoubleSide }),
 		plaits: new THREE.MeshStandardMaterial({ color: 0x15100d, roughness: .38 }),
@@ -194,7 +194,7 @@ export async function loadPerson(name, file = name) {
 	if (look.hair) materials.braid = materials.loose = strandMaterial(...look.hair);
 	if (look.iris) materials.eyes.onBeforeCompile = s => {      // darker irises than the scan has
 		s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-			diffuseColor.rgb *= mix( ${look.iris.toFixed(2)}, 1., smoothstep( .18, .5, dot( diffuseColor.rgb, vec3( .3, .6, .1 ) ) ) );`);
+			diffuseColor.rgb *= mix( ${look.iris.toFixed(2)}, 1., smoothstep( .05, .15, dot( diffuseColor.rgb, vec3( .3, .6, .1 ) ) ) );`);
 	};
 	for (const k of ['moustache', 'stubble', 'hair', 'brows']) if (look[k]) materials[k] = strandMaterial(...look[k]);
 	if (materials.brows) materials.brows.specularIntensity = .12;

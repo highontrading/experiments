@@ -40,10 +40,11 @@ export async function watchroom() {
 	room.box(4.2, .06, 4.2, floor, 0, -.03, .6); room.box(4.2, .06, 4.2, wall, 0, H + .03, .6);
 	room.box(4.2, y0, .2, wall, 0, y0 / 2, back - .1); room.box(4.2, H - y1, .2, wall, 0, (H + y1) / 2, back - .1); room.box(w0 + 2.1, y1 - y0, .2, wall, (w0 - 2.1) / 2, (y0 + y1) / 2, back - .1); room.box(2.1 - w1, y1 - y0, .2, wall, (w1 + 2.1) / 2, (y0 + y1) / 2, back - .1);
 	for (const x of [-2.05, 2.05]) room.box(.1, H, 4.2, wall, x, H / 2, .6); room.box(4.2, H, .1, wall, 0, H / 2, 2.65);
+	const FRAME = { solid: false };
 	const mid = (w0 + w1) / 2;
-	for (const [y, h] of [[y0 + .02, .07], [y1, .07]]) room.box(w1 - w0 + .14, h, .13, planks, mid, y, back - .02); for (const x of [w0, mid, w1]) room.box(.065, y1 - y0, .11, planks, x, (y0 + y1) / 2, back - .03);
-	for (const x of [w0 + (mid - w0) / 2, mid + (mid - w0) / 2]) room.box(.022, y1 - y0, .04, planks, x, (y0 + y1) / 2, back - .05); room.box(w1 - w0, .022, .04, planks, mid, (y0 + y1) / 2 + .12, back - .05);
-	room.box(w1 - w0 + .26, .04, .22, planks, mid, y0 - .03, back + .06);
+	for (const [y, h] of [[y0 + .02, .07], [y1, .07]]) room.box(w1 - w0 + .14, h, .13, planks, mid, y, back - .02, FRAME); for (const x of [w0, mid, w1]) room.box(.065, y1 - y0, .11, planks, x, (y0 + y1) / 2, back - .03, FRAME);
+	for (const x of [w0 + (mid - w0) / 2, mid + (mid - w0) / 2]) room.box(.022, y1 - y0, .04, planks, x, (y0 + y1) / 2, back - .05, FRAME); room.box(w1 - w0, .022, .04, planks, mid, (y0 + y1) / 2 + .12, back - .05, FRAME);
+	room.box(w1 - w0 + .26, .04, .22, planks, mid, y0 - .03, back + .06, FRAME);
 	const view = await loadTexture('baked/lake.jpg', { srgb: true, repeat: false }).catch(() => null);
 	if (view) { const b = room.add(new THREE.PlaneGeometry(2.9, 2.9 * 16 / 9), new THREE.MeshBasicMaterial({ map: view, color: new THREE.Color(.55, .60, .68) }), .10, 1.86, back - 2.4, { solid: false }); b.castShadow = b.receiveShadow = false; }
 	// desk under the window, with the register, the lantern and the telephone
