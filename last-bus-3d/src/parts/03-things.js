@@ -84,6 +84,7 @@ export const one = (w, x, y, z) => inOne(w, x, y, z).toArray();
 
 /** The street for one shot. lit: houses with a lamp; door: how far the door of house one stands open; torch: strength of the beam from the boat; lamp: strength of the lamp in house one for the camera inside (1 is what it is from outside). */
 export function street(w, { lit = 3, door = 0, torch = 0, lamp = 1, near = false, others = 1, glow = near ? .12 : 1, spill = 0, thick = 1 } = {}) {
+	w.hidden?.forEach(o => { o.visible = true; }); w.hidden = null;
 	w.thick = thick; const s = w.street, h = s.houses[0]; s.setLit(lit, 0); h.door_ = door; s.refresh();
 	if (!h.kept) {
 		h.kept = true; s.boat = s.room.root.children.find(o => o.oars); s.beam = s.torch.glow.color.clone();

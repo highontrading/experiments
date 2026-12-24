@@ -85,7 +85,10 @@ export default [
 	deep({ eye: inHouse((p, t) => between([.86, 1.36, 2.72], [.92, 1.38, 2.42], smooth(.8, 6.2, t))), target: inHouse(() => [1.26, 1.24, .92]), fov: 31, aperture: .006, exposure: .9, enter: home(), tick: t => flow(t + 14.4),
 		cast: { joshi: (t, w) => { const a = smooth(1.7, 3.6, t), b = smooth(3.4, 5.6, t), s = seated(w, t + 14.4, { wave: 1 - .5 * smooth(0, 1, t), low: .7 * a, twist: .55 * b }); return { ...s, look: between(between(s.look, one(w, -.6, 1.5, .9), a), one(w, .7, 3.6, 4.2), b), head: [-.05 * b, 0, .05 * b] }; } } }),
 	// 19 Straight at me.
-	deep({ eye: inHouse(p => between([.5, 5.1, 8.6], [.6, 4.4, 7.1], p)), target: inHouse(() => [1.2, 1.35, 1.3]), fov: 14, exposure: 1.45, enter: home({ torch: .3 }), tick: (t, w) => { flow(t + 21); AIM(w.street, inOne(w, .0, 9.5, 9.6), inOne(w, 1.2, 1.3, 1.3)); }, cast: { joshi: (t, w) => { const s = seated(w, t + 21, { low: .7, twist: .55, wave: .5 }); return { ...s, look: one(w, .6, 4.4, 7.1), head: [-.05, 0, .05] }; } } }),
+	deep({ eye: inHouse(p => between([.5, 5.1, 8.6], [.6, 4.4, 7.1], p)), target: inHouse(() => [1.2, 1.35, 1.3]), fov: 14, exposure: 1.45,
+		enter: async (w, a) => { await home({ torch: .3 })(w, a);      // seen from above, the tails of the rafters came through the tiles
+			w.hidden = w.street.houses[0].group.children.filter(o => o.isMesh && Math.abs(o.rotation.x) > .3); w.hidden.forEach(o => { o.visible = false; }); },
+		tick: (t, w) => { flow(t + 21); AIM(w.street, inOne(w, .0, 9.5, 9.6), inOne(w, 1.2, 1.3, 1.3)); }, cast: { joshi: (t, w) => { const s = seated(w, t + 21, { low: .7, twist: .55, wave: .5 }); return { ...s, look: one(w, .6, 4.4, 7.1), head: [-.05, 0, .05] }; } } }),
 	// 20 He folded his newspaper. He stood up.
 	deep({ eye: inHouse(p => between([2.05, 1.42, -.75], [2.0, 1.55, -.85], p)), target: inHouse((p, t) => between([.9, 1.05, .95], [.65, 1.22, 1.1], smooth(1.6, 3, t))), fov: 50, exposure: .95, enter: home({ power: .16 }), tick: t => flow(t + 22.7),
 		cast: { joshi: (t, w) => { const s = seated(w, t + 22.7, { low: .5, fold: smooth(.2, 1.4, t), wave: .6 }), k = smooth(1.75, 3.1, t), a = inOne(w, SEAT.x - .10 * k, 0, SEAT.z), hips = inOne(w, SEAT.x - .16 * k, mix(.50, .84, k), SEAT.z - .03 * k); return { ...s, hips: hips.toArray(), lean: [.16 + .45 * Math.sin(Math.PI * k), 0, 0], look: one(w, -1.0, 1.3, 1.9) }; } } }),
