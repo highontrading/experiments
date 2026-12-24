@@ -169,7 +169,11 @@ function splash(w, spots, count = 700, strength = 1) {
 	return drops(w, w.root, count, (i, t) => { const life = .30 + .25 * ((i * .377) % 1), b = i * .618 % 1, n = Math.floor(t / life + b), age = (t / life + b - n) * life, q = k => { const s = Math.sin(n * 12.99 + i * 78.23 + k * 37.7) * 43758.5; return s - Math.floor(s); }, s = spots(t - age), p = s[i % s.length], a = q(1) * 6.283, r = .20 + .08 * q(2), v = strength * (.35 + 1.25 * q(3) ** 2), o = strength * .55 * q(4), y = v * age - 4.9 * age * age; return y < 0 ? null : [p[0] + (r + o * age) * Math.cos(a), y, p[1] + (r + o * age) * Math.sin(a) * .8, .0014 + .0035 * q(5) ** 3]; });
 }
 /** Bubbles that rise past the sinking torch. */
-function bubbles(w) { return drops(w, w.stage, 420, (i, t) => { const b = i * .618 % 1, c = i * .377 % 1, e = i * .731 % 1, y = .1 + ((t * (.35 + .5 * c) + b * 1.7) % 1.6); return [-.05 + (c - .5) * .75 + .02 * Math.sin(t * 8 + i), y, -8 + (e - .5) * .9, .0015 + .006 * e ** 4]; }, new THREE.MeshStandardMaterial({ color: 0xcfe6df, roughness: .1 })); }
+function bubbles(w) {
+	const m = new THREE.MeshStandardMaterial({ color: 0xcfe6df, roughness: .12, transparent: true, depthWrite: false });      // a bright edge and a clear middle
+	m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float edge = 1. - abs( dot( normalize( vNormal ), normalize( vViewPosition ) ) ); diffuseColor.a = .10 + .75 * edge * edge + .8 * smoothstep( .25, .8, max( outgoingLight.r, outgoingLight.g ) );\n#include <opaque_fragment>'); };
+	return drops(w, w.stage, 420, (i, t) => { const b = i * .618 % 1, c = i * .377 % 1, e = i * .731 % 1, y = .1 + ((t * (.10 + .20 * c) + b * 1.7) % 1.6); return [-.05 + (c - .5) * .75 + .012 * Math.sin(t * 3 + i), y, -8 + (e - .5) * .9, .0012 + .0055 * e ** 4]; }, m, 3);
+}
 
 /** Marbles in the pocket of his shirt: three of them look out. */
 function pocket(a) {
