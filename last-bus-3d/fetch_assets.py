@@ -28,6 +28,9 @@ TEXTURES = {
     "blue_plaster_weathered": "2k", "yellow_plaster_02": "2k", "painted_plaster_wall": "2k", "clay_floor_001": "2k",
     "concrete_floor_worn_001": "2k", "wood_table_worn": "2k", "weathered_planks": "2k", "fabric_leather_02": "2k",
     "leather_red_03": "2k", "metal_plate": "2k", "blue_metal_plate": "2k", "rusty_painted_metal": "2k", "fabric_pattern_07": "2k",
+    # The Village Under the Lake
+    "clay_roof_tiles_02": "2k", "river_small_rocks": "2k", "mud_cracked_dry_riverbed_002": "2k", "blue_painted_planks": "2k",
+    "green_rough_planks": "2k", "old_stone_wall": "2k", "concrete_moss": "2k", "rusty_corrugated_iron": "2k",
 }
 MODELS = {
     "grass_medium_01": "1k",
@@ -46,7 +49,9 @@ MODELS = {
     **{n: "1k" for n in """small_wooden_table_01 WoodenTable_01 WoodenChair_01 wooden_stool_01 vintage_oil_lamp brass_pot_01 brass_pot_02
        metal_office_desk steel_frame_shelves_01 wall_clock vintage_suitcase wooden_military_crate drawer_cabinet wooden_crate_01 ceiling_fan
        vintage_flashlight wicker_basket_01 jug_01 binder_notebook pot_enamel_01 lightbulb_01 book_encyclopedia_set_01 painted_wooden_cabinet
-       tea_set_01 cardboard_box_01 folding_wooden_stool""".split()},
+       tea_set_01 cardboard_box_01 folding_wooden_stool
+       Lantern_01 vintage_telephone_wall_clock wooden_bucket_01 wooden_bucket_02 tree_small_02 dead_tree_trunk_02 planter_pot_clay
+       vintage_radio_transceiver wooden_lantern_01 brass_diya_lantern old_bed_frame painted_wooden_chair_01""".split()},
 }
 BODY_FILES = ("LICENSE.txt", "base.pack", "targets.pack", "catalog.json")
 BODY_PREFIXES = ("proxies/hair_long01", "proxies/hair_braid01", "textures/hair_long01",

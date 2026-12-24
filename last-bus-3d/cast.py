@@ -85,7 +85,7 @@ def to_nape(p, n):
     side = np.where(p[:, 0] >= 0, 1.0, -1.0)
     x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]
     front = np.clip((z + .085) / .05, 0, 1)[:, None]                         # above the forehead hair leaves the parting sideways
-    away = np.stack([side * (.75 - 6 * x), np.where(y > .04, .30, -.12), np.full(len(p), -1.0)], 1)
+    away = np.stack([side * (.55 - 4 * x), np.where(y > .04, .22, -.12), np.full(len(p), -1.0)], 1)
     home = NAPE - p
     home[:, 1] -= .25 * np.linalg.norm(home, axis=1) * (x > .03)
     unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9)
@@ -97,6 +97,23 @@ def brow(mid, normal, c):
     line = 0.0195 + 0.16 * np.minimum(x - 0.012, 0.024) - 0.30 * np.maximum(x - 0.040, 0)
     thick = np.interp(x, [0.010, 0.018, 0.045, 0.060], [0.0030, 0.0044, 0.0036, 0.0012])
     return bump(y, line, thick) * (x > 0.011) * (x < 0.060) * (mid[:, 2] > 0)
+
+
+def shaped_brow(mid, normal, c):
+    """A woman's eyebrow: a clean arch, full at the nose and drawn out thin."""
+    x, y = np.abs(mid[:, 0]), mid[:, 1] - c["eye.L"][1]
+    line = np.interp(x, [.010, .020, .032, .042, .052, .060], [.0175, .0200, .0232, .0240, .0215, .0175])
+    thick = np.interp(x, [.010, .018, .040, .060], [.0032, .0042, .0033, .0010])
+    return bump(y, line, thick) * (x > .012) * (x < .056) * (mid[:, 2] > 0)
+
+
+def soft_scalp(p, n):
+    """A woman's hairline: rounded, with hair that thins out over the last centimetre."""
+    x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]
+    line = np.interp(z, [-.135, -.112, -.100, -.084, -.062, -.035, 0.0], [-.075, -.055, .030, -.012, .004, .044, .060])
+    line = line - .10 * np.clip(x - .045, 0, .02) + .0035 * np.sin(p[:, 0] * 260 + 1) * np.sin(p[:, 0] * 97)
+    ear = (x > .066) & (z > -.128) & (z < -.083) & (y < .024)
+    return np.clip((y - line) / .013, 0, 1) ** 1.6 * ~ear * (n[:, 1] > -.8) * (y > -.075)
 
 
 def scarred_brow(mid, normal, c):
@@ -236,7 +253,7 @@ def hangs_from_head(person):
     return lambda p: np.clip((p[:, 1] - (y - .10)) / .10, 0, 1)
 
 
-MEERA_PLAIT = [[.000, -.066, -.152], [.030, -.115, -.158], [.074, -.155, -.120], [.100, -.190, -.062], [.098, -.230, -.012], [.088, -.290, .020], [.080, -.355, .034], [.077, -.425, .040]]
+MEERA_PLAIT = [[.000, -.066, -.156], [.034, -.105, -.200], [.100, -.130, -.175], [.150, -.150, -.090], [.148, -.190, -.005], [.120, -.255, .052], [.098, -.330, .062], [.088, -.410, .058]]
 
 
 def one_plait(person, parts):
@@ -248,7 +265,7 @@ def braid(person, parts, strands=520, points=150):
     """Real hairs over the core of the plait, following each lock, with some that stick out."""
     from people import ribbons
     rng, t = np.random.default_rng(3), np.linspace(0, 1, points)
-    line = plait_line(person, 1, np.linspace(0, 1, 170), parts["uniform"], MEERA_PLAIT)
+    line = plait_line(person, 1, np.linspace(0, 1, 170), under_plait(parts), MEERA_PLAIT)
     line = np.stack([np.interp(t, np.linspace(0, 1, 170), line[:, i]) for i in range(3)], 1)
     size = 1.12 * np.interp(t, [0, .1, .8, 1], [.0085, .0100, .0072, .0030])
     steps, normal = [], []
@@ -264,6 +281,19 @@ def braid(person, parts, strands=520, points=150):
     fall = hangs_from_head(person)(g["rest"])
     g["weights"][:, person.index["head"]], g["weights"][:, person.index["spine01"]] = fall, 1 - fall
     return g
+
+
+def studs(person, parts):
+    """A tiny gold nose stud and two ear studs."""
+    skin, eyes, k = person.rest[:13380], parts["eyes"]["rest"].mean(0), person.spec.get("scale", 1)
+    normals = quad_normals(skin, person.quads)
+    out = []
+    for at, r in (([.0165, -.0385, .016], .0011), ([.0735, -.046, -.098], .0021), ([-.0735, -.046, -.098], .0021)):
+        i = np.linalg.norm(skin - (eyes + np.array(at) * k), axis=1).argmin()
+        c = skin[i] + normals[i] * r * .5
+        a = np.linspace(-1, 1, 9)
+        out.append(tube(c + np.stack([np.zeros(9), a * r, np.zeros(9)], 1), r * np.sqrt(np.maximum(1 - a * a, .0004)), 14))
+    return merge(out, lambda p: np.ones(len(p)), person)
 
 
 def shawl(person, parts):
@@ -301,11 +331,17 @@ def shawl(person, parts):
     return merge(out, lambda p: np.zeros(len(p)), person)
 
 
+def under_plait(parts):
+    """What a plait lies on: the garment, and a shawl if there is one."""
+    a, b = parts["uniform"], parts.get("shawl")
+    return a if b is None else dict(rest=np.concatenate([a["rest"], b["rest"]]), quads=np.concatenate([a["quads"], b["quads"] + len(a["rest"])]))
+
+
 def plaits(person, parts, sides=(1, -1), thick=1.0, turns=6.0, knots=None):
     """Three locks per plait, each a bundle of finer locks, crossing over one another."""
     out, t = [], np.linspace(0, 1, 170)
     for side in sides:
-        line = plait_line(person, side, t, parts['uniform'], knots)
+        line = plait_line(person, side, t, under_plait(parts), knots)
         size = thick * np.interp(t, [0, .1, .8, 1], [.0085, .0100, .0072, .0030])
         for lock in range(3):
             phase = t * 2 * np.pi * turns + lock * 2 * np.pi / 3
@@ -391,18 +427,19 @@ CAST = {
     "meera": dict(
         shape={"macrodetails/caucasian-female-young": .52, "macrodetails/african-female-young": .18, "macrodetails/asian-female-young": .30,
                "macrodetails/universal-female-young-averagemuscle-averageweight": .6, "macrodetails/universal-female-young-averagemuscle-minweight": .4},
-        face={"head/head-oval": .4, "eyes/*-eye-bag-incr": .25, "nose/nose-hump-incr": .12, "nose/nose-scale-vert-incr": .10, "cheek/*-cheek-bones-incr": .25,
-              "eyebrows/eyebrows-trans-down": .15},
+        face={"head/head-oval": .4, "eyes/*-eye-bag-incr": .25, "nose/nose-hump-incr": .12, "nose/nose-scale-vert-incr": .10, "mouth/mouth-lowerlip-volume-incr": .25, "mouth/mouth-upperlip-volume-incr": .25, "cheek/*-cheek-bones-incr": .25,
+              "eyebrows/eyebrows-trans-down": .15,
+              "head/head-fat-decr": .25, "chin/chin-width-decr": .35, "head/head-scale-horiz-decr": .22, "chin/chin-bones-decr": .3, "eyes/*-eye-scale-incr": .16, "cheek/*-cheek-inner-incr": .2},
         expression={"eyebrows-*-inner-up": .30, "eye-*-slit": .08, "mouth-open": .06},
         wear={**FACE, "uniform": "outfit_male_casualsuit05", "shoes": "shoes_shoes06"},
         cloth=("uniform", "shoes"),
-        strands={"brows": {**BROWS, "count": 2100, "length": .0068, "width": .00007},
-                 "hair": dict(where=scalp(.002), flow=to_nape, count=52000, length=lambda p: np.linalg.norm(p - NAPE, axis=1) * 1.25,
-                              lift=.013, mess=.085, clump=.13, width=.00010, segments=14, press=.02),
+        strands={"brows": {**BROWS, "where": shaped_brow, "exact": True, "count": 2300, "length": .0062, "mess": .07, "lift": .18, "width": .00006},
+                 "hair": dict(where=lambda p, n: soft_scalp(p, n) * (1 + 7 * (np.abs(p[:, 0]) < .004) * (p[:, 1] > .05)), exact=True, flat=lambda p: .12 + .88 * np.clip(np.abs(p[:, 0]) / .03, 0, 1) ** .7, flow=to_nape, count=62000, length=lambda p: np.linalg.norm(p - NAPE, axis=1) * 1.25,
+                              lift=.019, mess=.11, clump=.16, width=.00010, segments=14, press=.02),
                  # Short hair that has worked loose around the face
-                 "loose": dict(where=lambda p, n: scalp(.002)(p, n) * (p[:, 2] > -.085), flow=lambda p, n: to_nape(p, n) + [0, -.5, .35], count=420, cling=.55,
-                               length=lambda p: np.full(len(p), .075), lift=.016, mess=.42, clump=.3, width=.00008, segments=12)},
-        extra={"plaits": one_plait, "braid": braid, "shawl": shawl},
+                 "loose": dict(where=lambda p, n: soft_scalp(p, n) * (p[:, 2] > -.09) * (np.abs(p[:, 0]) > .02), flow=lambda p, n: to_nape(p, n) + np.array([0, -.75, .35]) * (np.abs(p[:, :1]) > .035), count=900, cling=.75,
+                               length=lambda p: np.interp(np.abs(p[:, 0]), [.03, .06], [.03, .085]), lift=.010, mess=.36, clump=.35, width=.00006, segments=14)},
+        extra={"shawl": shawl, "plaits": one_plait, "braid": braid, "gold": studs},
         pose="stand", scale=.97),
     "pinu": dict(
         shape={"macrodetails/caucasian-female-child": .5, "macrodetails/african-female-child": .2, "macrodetails/asian-female-child": .3,
@@ -433,6 +470,10 @@ POSES = {
         "upperarm01.R": [-.26, -.95, .10], "upperarm02.R": [-.26, -.95, .14], "lowerarm01.R": [.28, -.52, .80], "lowerarm02.R": [.28, -.52, .80], "wrist.R": [.30, -.45, .82], ("curl", "R"): .7,
         "spine03": (.03, .05, .02), "neck01": (.05, -.10, 0), "head": (.06, -.12, .03),
         "upperleg01.R": [-.13, -.98, .10], "upperleg02.R": [-.13, -.98, .10], "lowerleg01.R": [-.03, -1, -.07], "lowerleg02.R": [-.03, -1, -.07],
+    },
+    # Meera, turned to the telephone that cannot ring.
+    "hear": {
+        "spine03": (.03, .06, 0), "neck01": (.05, .12, 0), "head": (.10, .20, -.03), "eye.L": (.05, .20, 0), "eye.R": (.05, .20, 0),
     },
     # A telephone receiver held to the right ear, the other hand on the desk.
     "phone": {

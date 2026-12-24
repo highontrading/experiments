@@ -55,7 +55,7 @@ function patch(material, { colour = '', rough = '', normal = '', direct = '', sc
 }
 
 /** Skin: pores, oil on the forehead and nose, and red light bleeding past the edge of the shadow. */
-function skinMaterial(map, { oil = 1, age = 0, scalp = [.05, .035, .028], part = 9, scar = false, blouse = -9 }, { eyes, scale }) {
+function skinMaterial(map, { oil = 1, age = 0, scalp = [.05, .035, .028], part = 9, parting = 1, scar = false, blouse = -9 }, { eyes, scale }) {
 	const f = v => v.toFixed(4);
 	const m = new THREE.MeshPhysicalMaterial({ map, roughness: .52, specularIntensity: .75, sheen: .12, sheenRoughness: .5, sheenColor: new THREE.Color(.5, .28, .18) });
 	return patch(m, {
@@ -64,7 +64,7 @@ function skinMaterial(map, { oil = 1, age = 0, scalp = [.05, .035, .028], part =
 			diffuseColor.rgb *= mix( vec3( .90, .84, .80 ), vec3( 1.08, 1.05, 1.03 ), blotch );
 			vec3 face = ( vRest - vec3( ${eyes.map(f)} ) ) / ${f(scale)};
 			// Roots show through as a dark scalp, except along the parting.
-			float roots = vScalp * mix( .25, 1., smoothstep( .0008, .0026, abs( face.x - ${f(part)} + .0010 * sin( face.z * 90. ) ) ) );
+			float roots = vScalp * mix( .25, 1., smoothstep( ${f(.0008 * parting)}, ${f(.0026 * parting)}, abs( face.x - ${f(part)} + .0010 * sin( face.z * 90. ) ) ) );
 			diffuseColor.rgb = mix( diffuseColor.rgb, vec3( ${scalp.join()} ), roots * .88 );
 			${scar ? `float cut = abs( face.x - .0415 + .35 * ( face.y - .023 ) ) + .0006 * n3( vRest * 500. );
 			float scar = smoothstep( .0016, .0007, cut ) * smoothstep( .008, .012, face.y ) * smoothstep( .038, .032, face.y ) * step( 0., face.z + .06 );
@@ -124,8 +124,8 @@ const LOOKS = {
 };
 
 LOOKS.meera = {
-	skin: { mix: ['young_asian_female', 'young_african_female', .45], tone: '#e2c3a4' }, oil: .7, age: 0, hair: [[.005, .004, .0035], [.013, .009, .007]], brows: [[.008, .006, .005], [.016, .011, .009]],
-	part: 0, uniform: 'watchcoat', lashes: true,
+	skin: { mix: ['young_asian_female', 'young_african_female', .45], tone: '#d6bda4' }, oil: .35, age: .12, hair: [[.005, .004, .0035], [.013, .009, .007]], brows: [[.008, .006, .005], [.016, .011, .009]],
+	part: 0, parting: .55, iris: .22, uniform: 'watchcoat',
 };
 
 const UNIFORMS = {
@@ -144,7 +144,7 @@ const UNIFORMS = {
 				a = max( a, l_.r - l_.g ); b = max( b, r_.r - r_.g );
 			}
 			float shirt = smoothstep( .004, .016, min( a, b ) ), stripe = smoothstep( .004, .02, c.r - c.g );
-			vec3 jacket = vec3( .205, .165, .098 ) * ( .30 + 17. * l );
+			vec3 jacket = vec3( .135, .115, .074 ) * ( .30 + 17. * l );
 			vec3 kurta = mix( vec3( .34, .32, .28 ), vec3( .10, .13, .19 ), stripe ) * ( .8 + 1.2 * l );
 			diffuseColor.rgb = mix( mix( jacket, kurta, shirt ), vec3( .040, .036, .036 ) * ( .5 + 2. * l ), legs );` });
 	},
@@ -186,12 +186,18 @@ export async function loadPerson(name, file = name) {
 		plaits: new THREE.MeshStandardMaterial({ color: 0x15100d, roughness: .38 }),
 		ribbons: new THREE.MeshStandardMaterial({ color: 0x7a0f12, roughness: .5, side: THREE.DoubleSide }),
 		uniform, shoes: new THREE.MeshStandardMaterial({ map: shoe, color: 0x4a3a30, roughness: .5 }),
+		gold: new THREE.MeshStandardMaterial({ color: 0xe0a848, roughness: .25, metalness: .6 }),
 		shawl: clothMaterial(null, { key: 'shawl', roughness: 1, colour: `float yarn = n3( vRest * vec3( 900., 260., 900. ) );
 			diffuseColor.rgb = vec3( .150, .022, .026 ) * ( .55 + .9 * yarn );` }),
 		cap: clothMaterial(null, { key: 'cap', colour: 'diffuseColor.rgb = vec3( .66, .62, .54 );' }),
 	};
 	if (look.hair) materials.braid = materials.loose = strandMaterial(...look.hair);
+	if (look.iris) materials.eyes.onBeforeCompile = s => {      // darker irises than the scan has
+		s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+			diffuseColor.rgb *= mix( ${look.iris.toFixed(2)}, 1., smoothstep( .18, .5, dot( diffuseColor.rgb, vec3( .3, .6, .1 ) ) ) );`);
+	};
 	for (const k of ['moustache', 'stubble', 'hair', 'brows']) if (look[k]) materials[k] = strandMaterial(...look[k]);
+	if (materials.brows) materials.brows.specularIntensity = .12;
 	const group = new THREE.Group();
 	for (const [key, m] of Object.entries(info.meshes)) {
 		const g = new THREE.BufferGeometry();

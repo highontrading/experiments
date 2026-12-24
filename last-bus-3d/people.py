@@ -129,6 +129,24 @@ class Person:
                     hides=a["deleteVerts"].astype(int))
 
 
+def exact_roots(p, n, q, where, count, rng):
+    """Roots that follow `where` itself rather than its value at the middle of each face."""
+    corner = np.max([where(p[q[:, k]], n[q[:, k]]) for k in range(4)] + [where(p[q].mean(1), n[q].mean(1))], 0).astype(float)
+    grid = [((i + .5) / 4, (j + .5) / 4) for i in range(4) for j in range(4)]
+    blend = lambda v, c, a, b: (v[c[:, 0]] * (1 - a) + v[c[:, 1]] * a) * (1 - b) + (v[c[:, 3]] * (1 - a) + v[c[:, 2]] * a) * b
+    top = np.maximum(corner, np.max([where(blend(p, q, a, b), blend(n, q, a, b)) for a, b in grid], 0))
+    area = np.linalg.norm(np.cross(p[q[:, 2]] - p[q[:, 0]], p[q[:, 3]] - p[q[:, 1]]), axis=1) / 2
+    chance = area * (top > 0)
+    picks, have = [], 0
+    while have < count:
+        pick = rng.choice(len(q), count * 2, p=chance / chance.sum())
+        a, b = rng.random((2, len(pick), 1))
+        keep = rng.random(len(pick)) * top.max() < where(blend(p, q[pick], a, b), blend(n, q[pick], a, b))
+        picks.append((pick[keep], a[keep], b[keep]))
+        have += keep.sum()
+    return [np.concatenate(v)[:count] for v in zip(*picks)]
+
+
 def strands(person, spec, rng):
     """Real hairs as thin ribbons: moustache, stubble, eyebrows or cropped hair."""
     p, q = person.rest[:N_BODY], person.quads
@@ -140,6 +158,9 @@ def strands(person, spec, rng):
     chance = density * area
     pick = rng.choice(len(q), spec["count"], p=chance / chance.sum())
     a, b = rng.random((2, spec["count"], 1))
+    if spec.get("exact"):
+        pick, a, b = exact_roots(p, n, q, lambda x, m: spec["where"](x, m, centre), spec["count"], rng)
+        density = np.ones(len(q))
     c = q[pick]
     mix = lambda v: (v[c[:, 0]] * (1 - a) + v[c[:, 1]] * a) * (1 - b) + (v[c[:, 3]] * (1 - a) + v[c[:, 2]] * a) * b
     root, normal, w = mix(p), mix(n), mix(person.weights)
@@ -170,6 +191,11 @@ def groom(person, spec, rng):
     area = np.linalg.norm(np.cross(p[q[:, 2]] - p[q[:, 0]], p[q[:, 3]] - p[q[:, 1]]), axis=1) / 2
     pick = rng.choice(len(q), spec["count"], p=density * area / (density * area).sum())
     a, b = rng.random((2, spec["count"], 1))
+    if spec.get("exact"):
+        head = (np.abs(p[q].mean(1) - eyes) < .25).all(1)
+        ids = np.nonzero(head)[0]
+        pick, a, b = exact_roots(local(p), n, q[ids], spec["where"], spec["count"], rng)
+        pick = ids[pick]
     c = q[pick]
     at = lambda v: (v[c[:, 0]] * (1 - a) + v[c[:, 1]] * a) * (1 - b) + (v[c[:, 3]] * (1 - a) + v[c[:, 2]] * a) * b
     here, up = at(p), at(n)
@@ -178,6 +204,7 @@ def groom(person, spec, rng):
     tree = cKDTree(p[near])
     length = spec["length"](local(here)) * k * rng.uniform(.75, 1.1, len(here))
     layer = rng.random(len(here)) ** .8
+    rise = spec["lift"] * k * (spec["flat"](local(here)) if "flat" in spec else np.ones(len(here)))
     clump = np.sin(local(here) @ rng.normal(0, 90, (3, 3)))       # neighbours lean the same way
     seg = spec.get("segments", 7)
     steps, stray = [here - up * .001], rng.normal(0, spec.get("mess", .12), here.shape)
@@ -189,7 +216,7 @@ def groom(person, spec, rng):
         j = near[tree.query(here)[1]]
         up = n[j]
         height = ((here - p[j]) * up).sum(1)
-        want = spec["lift"] * k * (.15 + .85 * layer) * np.sin(min(1, i / seg * 1.6) * np.pi / 2)
+        want = rise * (.15 + .85 * layer) * np.sin(min(1, i / seg * 1.6) * np.pi / 2)
         gain = np.clip(want - height, -spec.get("press", .004), .02)
         here = here + up * gain[:, None]
         steps.append(here)
@@ -268,6 +295,7 @@ def build(name, pose_name=None):
     eyes = (person.head[person.index["eye.L"]] + person.head[person.index["eye.R"]]) / 2
     skin_n = quad_normals(person.rest[:N_BODY], person.quads)
     scalp = spec["strands"]["hair"]["where"]((person.rest[:N_BODY] - eyes) / spec.get("scale", 1), skin_n) if "hair" in spec.get("strands", {}) else np.zeros(N_BODY)
+    scalp = np.clip(scalp, 0, 1)
     parts["skin"] = dict(rest=person.rest[:N_BODY], posed=posed, quads=person.quads[seen], quad_uv=person.quad_uv[seen], uv=person.uv)
 
     blob, info = bytearray(), {"meshes": {}, "joints": {}, "eyes": eyes.tolist(), "scale": spec.get("scale", 1)}

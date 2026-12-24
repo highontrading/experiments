@@ -4,6 +4,7 @@ import { loadPerson } from './person.js';
 import { busInside } from './businside.js';
 import { depot } from './depot.js';
 import { home } from './home.js';
+import { watchroom } from './watchroom.js';
 
 /** Stills of the rooms with people in them: ?view=aisle&w=720 */
 const q = new URLSearchParams(location.search), width = +(q.get('w') ?? 720), height = Math.round(width * 16 / 9 / 2) * 2;
@@ -38,6 +39,13 @@ const VIEWS = {
 		async build() {
 			const room = await home();
 			sit(room, await loadPerson('pinu', 'pinu-draw'), -.30, .52, -.26, 0);
+			return room;
+		} },
+	// The Village Under the Lake: Meera on her first night, when the dead telephone rings
+	watch: { fov: 45, aperture: .009, exposure: 2.0, eye: v(.34, 1.36, 1.50), target: v(.21, 1.17, -.4), focus: 1.72,
+		async build() {
+			const room = await watchroom();
+			room.person(await loadPerson('meera', 'meera-hear'), -.02, 0, -.40, .30);
 			return room;
 		} },
 	depot: { fov: 58, aperture: .004, exposure: 1.5, eye: v(1.45, 1.66, 1.95), target: v(-.72, 1.12, -1.0), focus: 2.9, build: depot },
