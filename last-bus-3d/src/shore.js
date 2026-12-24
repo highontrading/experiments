@@ -113,7 +113,7 @@ export async function dressShore(world, M, { ruined }) {
 	// the board stands a few steps before house one
 	const b = world.stand(world.bank(-9.5) - 4.6, -9.5), post = plain(0x3a2f28, .8, .4);
 	world.board = put(b, (g, q) => {
-		for (const s of [-1, 1]) room.rod([s * .62, -.4, 0], [s * .62, 1.95, 0], .032, post, q);
+		for (const s of [-1, 1]) room.rod([s * .62, -.4, -.044], [s * .62, 1.95, -.044], .032, post, q);
 		const face = plain(0xffffff, .75, .1, { map: boardPicture() }); room.box(1.62, 1.16, .02, post, 0, 1.52, 0, { ...q, r: .004 });
 		room.add(new THREE.PlaneGeometry(1.6, 1.13), face, 0, 1.52, .0125, q);
 	}); world.board.rotation.y = 1.05;
