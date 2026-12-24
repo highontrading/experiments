@@ -145,19 +145,32 @@ export function drape(paper, t, { wave = 1, turn = 0, fold = 0, open = .42 } = {
 
 // ------------------------------------------------------------------ cloth and hair in still water
 const drift = { time: { value: 0 }, k: { value: 0 } };
+/** Hair that starts under the cap (loose_ < 0) is left out, because it is longer than the cap is high; only what grows below the edge shows and floats, a little at the edge and freely two centimetres lower. */
+function underCap(actor) {
+	const g = actor.group.getObjectByName('hair').geometry, cap = actor.group.getObjectByName('cap'); if (g.attributes.loose_) return;
+	const p = g.attributes.position, uv = g.attributes.uv; let points = 1; while (points < p.count && uv.getY(points) >= uv.getY(points - 1)) points++;      // one hair runs from uv.y 0 to 1
+	const loose = new Float32Array(p.count).fill(1), c = cap?.geometry.attributes.position, edge = new Array(24).fill(9);
+	if (c) {
+		cap.geometry.computeBoundingBox(); const m = cap.geometry.boundingBox.getCenter(V(0, 0, 0)), turn = (x, z) => (Math.atan2(x - m.x, z - m.z) / Math.PI * 12 + 24) % 24;
+		for (let i = 0; i < c.count; i++) { const k = turn(c.getX(i), c.getZ(i)); for (const j of [Math.floor(k), Math.ceil(k) % 24]) edge[j] = Math.min(edge[j], c.getY(i)); }
+		for (let i = 0; i < p.count; i += points) { const k = turn(p.getX(i), p.getZ(i)), j = Math.floor(k), y = mix(edge[j], edge[(j + 1) % 24], k - j); const low = y - p.getY(i); loose.fill(low < -.003 ? -1 : smooth(0, .02, low), i, i + points); }
+	}
+	g.setAttribute('loose_', new THREE.BufferAttribute(loose, 1));
+}
 /** The coat, trousers, moustache and hair of somebody who sits at the bottom of a lake. Call it in enter, and `flow(t, k)` in tick. */
 export function submerge(actor) {
 	const wrap = (m, key, code) => { if (!m || m.wet) return; m.wet = true; const old = m.onBeforeCompile, name = m.customProgramCacheKey?.bind(m);
-		m.onBeforeCompile = (s, r) => { old?.call(m, s, r); s.uniforms.drift = drift.time; s.uniforms.driftK = drift.k; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float drift, driftK;').replace('#include <begin_vertex>', '#include <begin_vertex>\n' + code); }; m.customProgramCacheKey = () => 'wet' + key + (name?.() ?? ''); m.needsUpdate = true; };
+		m.onBeforeCompile = (s, r) => { old?.call(m, s, r); s.uniforms.drift = drift.time; s.uniforms.driftK = drift.k; s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nuniform float drift, driftK;${key === 'hair' ? ' attribute float loose_;' : ''}`).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + code); }; m.customProgramCacheKey = () => 'wet' + key + (name?.() ?? ''); m.needsUpdate = true; };
 	const M = actor.materials;
 	wrap(M.uniform, 'cloth', `{ float isCoat = step( .5, scalp ) * step( scalp, 1.5 ), low = smoothstep( 1.02, .70, rest.y ) * isCoat, arm = smoothstep( .30, .50, abs( rest.x ) ) * isCoat;
 		transformed += normal * driftK * ( low * ( .030 + .030 * sin( drift * .8 + rest.x * 9. + rest.y * 5. ) ) + arm * .008 * ( 1. + sin( drift * 1.1 + rest.x * 22. ) ) );
 		transformed += driftK * low * vec3( .022 * sin( drift * .62 + rest.y * 6. ), .012 * sin( drift * .5 + rest.x * 7. ), .024 * sin( drift * .71 + 1. + rest.y * 5. ) ); }`);
 	// Neighbouring hairs move together, up and away from the head, and swing back again.
-	const strand = (long, sway) => `{ float s_ = uv.y * uv.y * driftK; vec3 q_ = position * 38.;
+	const strand = (long, sway, free = '1.') => `{ float s_ = uv.y * uv.y * driftK * ${free}; vec3 q_ = position * 38.;
 		vec3 lean_ = vec3( sin( q_.y + q_.z * .7 + drift * .83 ), .5 * sin( q_.x * .8 + drift * .6 ), sin( q_.x + q_.y * .6 + drift * .71 + 2. ) );
 		transformed += s_ * ( ${long.toFixed(4)} * normalize( normal * .5 + vec3( 0., 1., -.35 ) ) * ( .7 + .3 * sin( q_.x * .6 + q_.z * .9 ) ) + ${sway.toFixed(4)} * lean_ ); }`;
-	wrap(M.hair, 'hair', strand(.034, .013)); wrap(M.moustache, 'lip', strand(.004, .003)); wrap(M.brows, 'brow', strand(.003, .001));
+	underCap(actor);
+	wrap(M.hair, 'hair', strand(.034, .013, 'max( loose_, 0. )') + ' if ( loose_ < 0. ) transformed = vec3( 0., 1.55, .04 );'); wrap(M.moustache, 'lip', strand(.004, .003)); wrap(M.brows, 'brow', strand(.003, .001));
 }
 export const flow = (t, k = 1) => { drift.time.value = t; drift.k.value = k; };
 export { V, glow, mix, smooth };
