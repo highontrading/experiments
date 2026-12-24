@@ -53,8 +53,8 @@ export default [
 	// 5 Hello? Is that the dam? Has my little girl come home?
 	{ set: 'street', eye: (p, t, w) => between([1.5, w.BED + 2.7, -8], [2.3, w.BED + 2.15, .1], p), target: (p, t, w) => between([-1.2, w.BED + 1.7, 11], [-2.7, w.BED + 1.5, 10.5], p), fov: 46, exposure: 2.0, enter: w => w.street.setLit([1], [1]) },
 	// 6 Wrong number, I whispered.
-	watch({ eye: [[.36, 1.31, .14], [.35, 1.31, .10]], target: [.17, 1.31, -.32], fov: 34, aperture: .004, enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); },
-		cast: { meera: t => ({ at: DESK, turn: TURN, ...atEar(DESK, TURN), look: [1.5, 1.24, .8], face: { fear: .42, open: -.24 + .46 * (talk(t, .12, .42) + talk(t, .5, 1.25)) } }) } }),
+	watch({ eye: [[.36, 1.34, .16], [.35, 1.34, .12]], target: [.150, 1.365, -.32], fov: 34, aperture: .004, enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); },
+		cast: { meera: t => ({ at: DESK, turn: TURN, ...atEar(DESK, TURN), look: [1.5, 1.24, .8], face: { fear: .42, open: -.24 + .36 * (talk(t, .12, .42) + talk(t, .5, 1.25)) } }) } }),
 	// 7 Sorry. I will try again tomorrow.
 	watch({ eye: [.36, 1.40, .37], target: [.46, .80, -.05], fov: 42, aperture: .005, focus: V(.49, .78, -.07), enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); ring = wetRing(); ring.position.set(.489, w.desk + .0012, -.073); w.root.add(ring); w.props.push(ring); },
 		tick: t => { ring.visible = t > .85; },
