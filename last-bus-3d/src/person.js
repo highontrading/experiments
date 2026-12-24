@@ -69,7 +69,7 @@ function skinMaterial(map, { oil = 1, age = 0, scalp = [.05, .035, .028], part =
 			${scar ? `float cut = abs( face.x - .0415 + .35 * ( face.y - .023 ) ) + .0006 * n3( vRest * 500. );
 			float scar = smoothstep( .0016, .0007, cut ) * smoothstep( .008, .012, face.y ) * smoothstep( .038, .032, face.y ) * step( 0., face.z + .06 );
 			diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .42, .24, .17 ), scar * .75 );` : ''}
-			float shirtHere = step( vRest.y, ${f(blouse)} );
+			float shirtHere = step( vRest.y, ${f(blouse)} ) * step( .75, vRest.y ) * step( abs( vRest.x ), .11 );
 			diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .60, .58, .53 ), shirtHere );`,
 		rough: `roughnessFactor += .16 * ( n3( vRest * 420. ) - .5 ) + .10 * ( n3( vRest * 60. ) - .5 ) - ${(.10 * oil).toFixed(3)} * n3( vRest * 22. + 7. );`,
 		normal: `float pores = n3( vRest * 1500. ) * .55 + n3( vRest * 800. ) * .45;
@@ -140,6 +140,7 @@ const UNIFORMS = {
 			float x = abs( vRest.x );
 			float vee = .012 + .55 * max( 0., vRest.y - .92 );
 			float bib = step( vRest.y, 1.045 + 9. * step( .058, x ) ) * step( x, .088 ) * step( min( vee, .05 ), x ) + step( vRest.y, .92 );
+			bib *= 1. - step( .125 + .4 * max( 0., 1. - vRest.y ), x );
 			vec3 cotton = vec3( .60, .58, .53 ), navy = vec3( .020, .028, .062 );
 			diffuseColor.rgb = mix( cotton, navy, clamp( bib, 0., 1. ) );` });
 	},

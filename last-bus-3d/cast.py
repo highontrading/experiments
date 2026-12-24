@@ -313,6 +313,7 @@ CAST = {
                  "hair": dict(where=scalp(.0), flow=to_plaits, count=30000, length=lambda p: np.linalg.norm(p - np.stack([np.where(p[:, 0] >= 0, .058, -.058), np.full(len(p), -.052), np.full(len(p), -.135)], 1), axis=1) * 1.25,
                               lift=.008, mess=.03, clump=.05, width=.00010, segments=12, press=.02)},
         extra={"plaits": plaits, "ribbons": hair_ribbons},
+        hem=(.62, .55),
         pose="stand", scale=1.05),
 }
 
@@ -324,4 +325,27 @@ POSES = {
         "upperleg01.R": [-.05, -1, .01], "upperleg02.R": [-.05, -1, .01], "lowerleg01.R": [-.01, -1, -.03], "lowerleg02.R": [-.01, -1, -.03],
     },
     "stand": {},
+    # Conductor in a moving bus: one hand up on the rail, weight on one leg, looking down the aisle.
+    "rail": {
+        "upperarm01.L": [.55, .62, .30], "upperarm02.L": [.45, .75, .30], "lowerarm01.L": [-.18, .95, .22], "lowerarm02.L": [-.18, .95, .22], "wrist.L": [-.10, .97, .12], ("curl", "L"): 1.15,
+        "upperarm01.R": [-.26, -.95, .10], "upperarm02.R": [-.26, -.95, .14], "lowerarm01.R": [.28, -.52, .80], "lowerarm02.R": [.28, -.52, .80], "wrist.R": [.30, -.45, .82], ("curl", "R"): .7,
+        "spine03": (.03, .05, .02), "neck01": (.05, -.10, 0), "head": (.06, -.12, .03),
+        "upperleg01.R": [-.13, -.98, .10], "upperleg02.R": [-.13, -.98, .10], "lowerleg01.R": [-.03, -1, -.07], "lowerleg02.R": [-.03, -1, -.07],
+    },
+    # Hands at ten and two on a big, nearly flat steering wheel.
+    "drive": {
+        "upperleg01.L": [.16, -.05, 1], "upperleg02.L": [.16, -.05, 1], "lowerleg01.L": [.02, -.88, .46], "lowerleg02.L": [.02, -.88, .46], "foot.L": [.05, -.45, .9],
+        "upperleg01.R": [-.16, -.05, 1], "upperleg02.R": [-.16, -.05, 1], "lowerleg01.R": [-.02, -.88, .46], "lowerleg02.R": [-.02, -.88, .46], "foot.R": [-.05, -.45, .9],
+        "upperarm01.L": [.25, -.78, .55], "upperarm02.L": [.25, -.78, .55], "lowerarm01.L": [-.16, .16, .97], "lowerarm02.L": [-.16, .16, .97], "wrist.L": [-.18, -.05, .97, -.5], ("curl", "L"): 1.05,
+        "upperarm01.R": [-.25, -.78, .55], "upperarm02.R": [-.25, -.78, .55], "lowerarm01.R": [.16, .16, .97], "lowerarm02.R": [.16, .16, .97], "wrist.R": [.18, -.05, .97, .5], ("curl", "R"): 1.05,
+        "spine03": (.10, 0, 0), "neck01": (-.02, 0, 0), "head": (.0, .04, 0),
+    },
+    # Sitting on a stool and drawing on a table in front.
+    "draw": {
+        "upperleg01.L": [.10, -.08, 1], "upperleg02.L": [.10, -.08, 1], "lowerleg01.L": [.02, -1, .02], "lowerleg02.L": [.02, -1, .02], "foot.L": [.05, -.25, .97],
+        "upperleg01.R": [-.10, -.08, 1], "upperleg02.R": [-.10, -.08, 1], "lowerleg01.R": [-.02, -1, .02], "lowerleg02.R": [-.02, -1, .02], "foot.R": [-.05, -.25, .97],
+        "upperarm01.L": [.34, -.80, .48], "upperarm02.L": [.34, -.80, .48], "lowerarm01.L": [-.62, -.10, .78], "lowerarm02.L": [-.62, -.10, .78], "wrist.L": [-.72, -.10, .68, .2], ("curl", "L"): .25,
+        "upperarm01.R": [-.30, -.78, .55], "upperarm02.R": [-.30, -.78, .55], "lowerarm01.R": [.34, -.10, .93], "lowerarm02.R": [.34, -.10, .93], "wrist.R": [.30, -.18, .93, .5], ("curl", "R"): .85,
+        "spine04": (.10, 0, 0), "spine03": (.10, 0, 0), "spine02": (.08, 0, 0), "neck01": (.20, 0, 0), "head": (.22, .04, .04),
+    },
 }

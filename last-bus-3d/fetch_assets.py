@@ -24,6 +24,10 @@ TEXTURES = {
     "worn_mossy_plasterwall": "2k",
     "green_metal_rust": "2k",
     "quatrefoil_jacquard_fabric": "2k",
+    # rooms
+    "blue_plaster_weathered": "2k", "yellow_plaster_02": "2k", "painted_plaster_wall": "2k", "clay_floor_001": "2k",
+    "concrete_floor_worn_001": "2k", "wood_table_worn": "2k", "weathered_planks": "2k", "fabric_leather_02": "2k",
+    "leather_red_03": "2k", "metal_plate": "2k", "blue_metal_plate": "2k", "rusty_painted_metal": "2k", "fabric_pattern_07": "2k",
 }
 MODELS = {
     "grass_medium_01": "1k",
@@ -38,6 +42,11 @@ MODELS = {
     "rock_face_02": "2k",
     "dry_branches_medium_01": "1k",
     "island_tree_02": "1k",
+    # rooms
+    **{n: "1k" for n in """small_wooden_table_01 WoodenTable_01 WoodenChair_01 wooden_stool_01 vintage_oil_lamp brass_pot_01 brass_pot_02
+       metal_office_desk steel_frame_shelves_01 wall_clock vintage_suitcase wooden_military_crate drawer_cabinet wooden_crate_01 ceiling_fan
+       vintage_flashlight wicker_basket_01 jug_01 binder_notebook pot_enamel_01 lightbulb_01 book_encyclopedia_set_01 painted_wooden_cabinet
+       tea_set_01 cardboard_box_01 folding_wooden_stool""".split()},
 }
 BODY_FILES = ("LICENSE.txt", "base.pack", "targets.pack", "catalog.json")
 BODY_PREFIXES = ("proxies/hair_long01", "proxies/hair_braid01", "textures/hair_long01",
@@ -63,7 +72,7 @@ def save(url, path):
 
 def jobs_for_texture(name, res):
     files = json.loads(get(API + name))
-    for key, out in (("Diffuse", "diff"), ("nor_gl", "nor"), ("Rough", "rough"), ("Displacement", "disp")):
+    for key, out in (("Diffuse", "diff"), ("coll1", "diff"), ("col_1", "diff"), ("nor_gl", "nor"), ("Rough", "rough"), ("Displacement", "disp")):
         if key in files:
             yield files[key][res]["jpg"]["url"], os.path.join(ROOT, "tex", name, out + ".jpg")
 

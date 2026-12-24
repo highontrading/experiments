@@ -239,6 +239,9 @@ def build(name, pose_name=None):
     posed = person.skin(person.rest[:N_BODY], person.weights[:N_BODY])
     for key, proxy in spec["wear"].items():
         g = person.proxy(proxy)
+        if key == "uniform" and "hem" in spec:                # lengthen a skirt: everything below `from` hangs lower
+            top, k = spec["hem"]
+            g["rest"][:, 1] -= np.clip(top - g["rest"][:, 1], 0, 1) * k * (np.abs(g["rest"][:, 0]) < .20)
         g["posed"] = person.skin(g["rest"], g["weights"])
         if key in spec.get("cloth", ()):
             garments.append(g)
@@ -279,7 +282,7 @@ def build(name, pose_name=None):
         if key == "skin":
             info["meshes"][key]["scalp"] = put(scalp[vmap].astype("<f4"))
     for i, b in enumerate(person.bones):
-        if b["name"] in ("head", "eye.L", "eye.R", "wrist.L", "wrist.R", "spine02", "jaw", "oris05", "finger2-1.R", "finger2-1.L"):
+        if b["name"] in ("head", "eye.L", "eye.R", "wrist.L", "wrist.R", "spine02", "jaw", "oris05", "finger2-1.R", "finger2-1.L", "upperleg01.L", "foot.L"):
             info["joints"][b["name"]] = dict(head=(person.R[i] @ person.head[i] + person.T[i]).tolist(),
                                              tail=(person.R[i] @ person.tail[i] + person.T[i]).tolist(),
                                              rest=person.head[i].tolist(), turn=person.R[i].ravel().tolist())

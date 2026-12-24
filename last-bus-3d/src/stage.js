@@ -9,7 +9,7 @@ const SHUTTER = 0.5;
  * Every pass moves each lamp to another point on its own surface, so shadows soften with distance.
  */
 export class StageCamera extends FilmCamera {
-	/** world.lamps: [{ light, home, size }], world.setTime(t, shot, n) moves everything. */
+	/** world.lamps: [{ light, home, size }] with size a radius or [x, y, z] half extents; world.setTime(t, shot, pass, passes) moves everything. */
 	expose(world, shot, time, frame, samples, fps) {
 		const { renderer, scene, camera } = this;
 		renderer.autoClear = false;
@@ -22,7 +22,8 @@ export class StageCamera extends FilmCamera {
 			world.setTime(t, shot, s, samples);
 			world.lamps.forEach(({ light, home, size }, i) => {
 				const k = n + i * 17, y = 1 - 2 * halton(k, 5), turn = 2 * Math.PI * halton(k, 11), q = Math.sqrt(1 - y * y) * size;
-				light.position.set(home.x + q * Math.cos(turn), home.y + y * size, home.z + q * Math.sin(turn));
+				if (size.length) light.position.set(home.x + size[0] * (2 * halton(k, 2) - 1), home.y + size[1] * y, home.z + size[2] * (2 * halton(k, 11) - 1));
+				else light.position.set(home.x + q * Math.cos(turn), home.y + y * size, home.z + q * Math.sin(turn));
 			});
 			this.aim(shot.camera(t), shot.fov, r * Math.cos(a), r * Math.sin(a), halton(n, 5) - .5, halton(n, 7) - .5);
 			renderer.shadowMap.needsUpdate = true;

@@ -67,7 +67,7 @@ export async function loadSurface(name) {
 	const base = `assets/tex/${name}/`;
 	const [diff, nor, rough, disp] = await Promise.all([
 		loadTexture(base + 'diff.jpg', { srgb: true }), loadTexture(base + 'nor.jpg'),
-		loadTexture(base + 'rough.jpg'), loadTexture(base + 'disp.jpg')]);
+		loadTexture(base + 'rough.jpg'), loadTexture(base + 'disp.jpg').catch(() => null)]);      // a few scans have no height
 	return { diff, nor, rough, disp };
 }
 
