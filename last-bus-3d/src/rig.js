@@ -43,7 +43,7 @@ export class Actor {
 		this.order = []; const done = new Set([-1]);
 		while (this.order.length < n) info.parent.forEach((p, i) => { if (!done.has(i) && done.has(p)) { done.add(i); this.order.push(i); } });
 		this.R = Array.from({ length: n }, Q); this.T = Array.from({ length: n }, () => V());
-		this.group = new THREE.Group(); this.rigid = []; this.held = []; this.face = new Float32Array(5); this.seed = [...name].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) % 997;
+		this.group = new THREE.Group(); this.rigid = []; this.held = []; this.far = 1; this.bounds = new THREE.Sphere(V(0, info.height / 2, 0), info.height * .8); this.face = new Float32Array(5); this.seed = [...name].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) % 997;
 		const bones = Array.from({ length: n }, () => new THREE.Bone());
 		this.skeleton = new THREE.Skeleton(bones, bones.map(() => new THREE.Matrix4()));
 		this.skeleton.update = () => {}; this.skeleton.computeBoneTexture();
@@ -61,9 +61,10 @@ export class Actor {
 				g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(data, m.bones, m.count * 4), 4)); g.setAttribute('skinWeight', at(m.weights, 4));
 				mesh = new THREE.SkinnedMesh(g, material); mesh.bindMode = 'detached'; mesh.bind(this.skeleton, new THREE.Matrix4());
 			}
-			mesh.name = key; mesh.frustumCulled = false; mesh.castShadow = !HAIRS.has(key); mesh.receiveShadow = true;
-			const share = look.shares?.[key], run = Math.floor(m.indices / 6 / (share ?? 1)) * 6;
-			if (share) mesh.onBeforeRender = () => g.setDrawRange(PASS.n % share * run, run);
+			mesh.name = key; mesh.frustumCulled = false; if (mesh.isSkinnedMesh) { mesh.boundingSphere = this.bounds; mesh.frustumCulled = true; } mesh.castShadow = !HAIRS.has(key); mesh.receiveShadow = true;
+			// Strands are stored in random order, so any run of them is a fair sample: near the camera every hair is drawn twice in a frame, further away fewer of them (see far below).
+			const share = look.shares?.[key] ?? (HAIRS.has(key) && key !== 'lashes' && key !== 'brows' ? 1 : 0);
+			if (share) mesh.onBeforeRender = () => { const n = share * this.far, run = Math.floor(m.indices / 6 / n) * 6; g.setDrawRange(PASS.n % n * run, run); };
 			this.group.add(mesh);
 		}
 		const side = s => {                                        // the hand's own axes, from the unposed skeleton
@@ -80,9 +81,9 @@ export class Actor {
 		this.act = () => ({}); this.group.name = name;
 	}
 
-	/** Fix an object to a hand. In the hand's own frame x runs along the fingers, y towards the thumb side, z out of the palm. */
-	hold(side, object, { at = [0, 0, 0], rot = [0, 0, 0] } = {}) {
-		const g = new THREE.Group(); object.position.set(...at); object.rotation.set(...rot); g.add(object); g.matrixAutoUpdate = false; this.group.add(g);
+	/** Fix an object to a hand. In the hand's own frame x runs along the fingers, y towards the thumb side, z out of the palm. `along` points the object's own up. A pen: at [.055, .036, .052], along [-.35, .25, -.9], with the palm turned sideways and curl .6. */
+	hold(side, object, { at = [0, 0, 0], rot = [0, 0, 0], along } = {}) {
+		const g = new THREE.Group(); object.position.set(...at); object.rotation.set(...rot); if (along) object.quaternion.setFromUnitVectors(V(0, 1, 0), V(...along).normalize()); g.add(object); g.matrixAutoUpdate = false; this.group.add(g);
 		this.held.push([g, side]); return object;
 	}
 
@@ -174,7 +175,7 @@ export class Actor {
 			if (feet[sd] && name.startsWith('foot')) q = turn(V(1, 0, 0), feet[sd].pitch);
 			if (!q && name.startsWith('finger')) {
 				const c = hs?.curl ?? A['curl.' + sd] ?? .42, c2 = two && hs?.curl === undefined ? c + ((B['curl.' + sd] ?? .42) - c) * k : c;
-				if (name[6] !== '1' && '123'.includes(name[8])) { const palm = head[index['finger2-1.' + sd]].clone().sub(head[index['finger5-1.' + sd]]).multiplyScalar(sd === 'L' ? 1 : -1); q = Rp.clone().multiply(turn(palm, c2 * (name[8] === '2' ? 1.1 : .8)));
+				if (name[6] !== '1' && '123'.includes(name[8])) { const palm = head[index['finger2-1.' + sd]].clone().sub(head[index['finger5-1.' + sd]]).multiplyScalar(sd === 'L' ? -1 : 1); q = Rp.clone().multiply(turn(palm, c2 * (name[8] === '2' ? 1.1 : .8)));
 					if (name[8] === '1' && name[6] !== '3') {              // fingers lie closer together than in the scan
 						const mid = index['finger3-1.' + sd], a = tail[i].clone().sub(head[i]).normalize(), b = tail[mid].clone().sub(head[mid]).normalize(), z = this.hand[sd].z;
 						a.addScaledVector(z, -a.dot(z)).normalize(); b.addScaledVector(z, -b.dot(z)).normalize();
@@ -201,8 +202,11 @@ export class Actor {
 	/** In cast.py tuples turn a bone and lists aim it. JSON keeps only the numbers, so the bone's name decides. */
 	isTurn(pose, name) { return /^(spine|neck|head|eye|root)/.test(name); }
 
-	/** Let go of everything. */
-	drop() { for (const [g] of this.held) g.removeFromParent(); this.held = []; }
+	/** shadow(false): this person casts none, as the ten families of the shore. Lasts for the shot. */
+	shadow(on) { this.group.traverse(m => { if (m.isMesh) { m.casts ??= m.castShadow; m.castShadow = on && m.casts; } }); }
+
+	/** Let go of everything. Called between shots. */
+	drop() { for (const [g] of this.held) g.removeFromParent(); this.held = []; this.shadow(true); }
 
 	/** t is the time in the film; `from` is when the shot began, and act() counts from there. */
 	update(t, from = 0) {
@@ -210,7 +214,7 @@ export class Actor {
 		this.group.visible = s.hidden !== true;
 		if (s.hidden) return;
 		this.group.position.set(...(s.at ? vec(s.at).toArray() : [0, 0, 0])); this.group.rotation.y = s.turn ?? 0; this.group.updateMatrixWorld(true);
-		this.solve(s, t);
+		this.solve(s, t); this.bounds.center.copy(this.local('spine03'));
 		const m = new THREE.Matrix4(), one = V(1, 1, 1), out = this.skeleton.boneMatrices;
 		for (let i = 0; i < this.R.length; i++) m.compose(this.T[i], this.R[i], one).toArray(out, i * 16);
 		this.skeleton.boneTexture.needsUpdate = true;

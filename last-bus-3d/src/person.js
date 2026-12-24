@@ -200,18 +200,21 @@ const UNIFORMS = {
 	// Baba's old field jacket over a maroon kurta. The scan's own colours say which part is which.
 	watchcoat: async () => {
 		const [map, normalMap] = await Promise.all([loadTexture(TEX + 'outfit_male_casualsuit05.jpg', { srgb: true, repeat: false }), loadTexture(TEX + 'outfit_male_casualsuit05_normal.jpg', { repeat: false })]);
-		return clothMaterial(map, { key: 'watchcoat', normalMap, colour: `
+		// The shirt is every place with a red stripe close by on both sides; that is worked out once here and kept in the alpha of the picture.
+		const w = 2048, x = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); x.canvas.width = x.canvas.height = w; x.drawImage(map.image, 0, 0, w, w);
+		const d = x.getImageData(0, 0, w, w), lin = Float32Array.from({ length: 256 }, (_, i) => (i / 255) <= .04045 ? i / 255 / 12.92 : ((i / 255 + .055) / 1.055) ** 2.4), red = new Float32Array(w * w), out = new Uint8Array(w * w * 4), step = .0022 * w;
+		for (let i = 0; i < w * w; i++) red[i] = lin[d.data[i * 4]] - lin[d.data[i * 4 + 1]];
+		for (let y = 0, i = 0; y < w; y++) for (let k = 0; k < w; k++, i++) {
+			let a = 0, b = 0; for (let j = 0; j < 7; j++) { const o = Math.round(step * j); a = Math.max(a, red[y * w + Math.max(0, k - o)]); b = Math.max(b, red[y * w + Math.min(w - 1, k + o)]); }
+			const t = (map.flipY ? w - 1 - y : y) * w + k; out.set(d.data.subarray(i * 4, i * 4 + 3), t * 4); out[t * 4 + 3] = Math.min(255, Math.min(a, b) / .04 * 255);
+		}
+		const own = new THREE.DataTexture(out, w, w); own.colorSpace = THREE.SRGBColorSpace; own.generateMipmaps = true; own.minFilter = THREE.LinearMipmapLinearFilter; own.magFilter = THREE.LinearFilter; own.anisotropy = 4; own.needsUpdate = true;
+		return clothMaterial(own, { key: 'watchcoat', normalMap, colour: `
 			vec3 c = diffuseColor.rgb;
 			float l = dot( c, vec3( .3, .6, .1 ) );
 			float legs = smoothstep( .002, .02, c.b - c.r ) * step( vRest.y, .95 );
-			// The shirt is every place with a red stripe close by on both sides.
-			float a = 0., b = 0.;
-			for ( int i = 0; i < 7; i ++ ) {
-				vec2 o = vec2( .0022 * float( i ), 0. );
-				vec3 l_ = texture2D( map, vMapUv - o ).rgb, r_ = texture2D( map, vMapUv + o ).rgb;
-				a = max( a, l_.r - l_.g ); b = max( b, r_.r - r_.g );
-			}
-			float shirt = smoothstep( .004, .016, min( a, b ) ), stripe = smoothstep( .004, .02, c.r - c.g );
+			float near_ = texture2D( map, vMapUv ).a * .04;
+			float shirt = smoothstep( .004, .016, near_ ), stripe = smoothstep( .004, .02, c.r - c.g );
 			vec3 jacket = vec3( .135, .115, .074 ) * ( .30 + 17. * l );
 			vec3 kurta = mix( vec3( .34, .32, .28 ), vec3( .10, .13, .19 ), stripe ) * ( .8 + 1.2 * l );
 			diffuseColor.rgb = mix( mix( jacket, kurta, shirt ), vec3( .040, .036, .036 ) * ( .5 + 2. * l ), legs );` });

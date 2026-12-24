@@ -28,14 +28,22 @@ export function torchLight(world, { power = 26, cone = .30, color = [1, .95, .82
 	const at = world.stage ?? world.root; at.add(light, light.target, fill); world.props.push(light, light.target, fill);
 	const glow_ = { at: new THREE.Vector3(), color: new THREE.Vector3(...color).multiplyScalar(beam), dir: new THREE.Vector3(0, 0, 1), cone: Math.cos(cone * .8) };
 	if (world.glows) { world.glows.air = [glow_, ...world.glows.air.filter(x => !x.torch)]; glow_.torch = true; if (world.single) world.glows.water = [glow_]; }
-	return { light, on: 1, glow: glow_, set(from, to, k = 1) {
+	return { light, on: 1, glow: glow_,
+		/** Shine from a torch() that somebody holds towards a point of the set. */
+		follow(torch, to, k = 1) { torch.updateWorldMatrix(true, true); torch.lens.visible = k > .02; this.set(at.worldToLocal(torch.lens.localToWorld(new THREE.Vector3(.02, 0, 0))), to.isVector3 ? to : new THREE.Vector3(...to), k); },
+		set(from, to, k = 1) {
 		light.position.copy(from); light.target.position.copy(to); light.target.updateMatrixWorld(); fill.position.copy(from); light.intensity = power * k; fill.intensity = power * .012 * k;
 		const p = (world.stage ?? world.root).matrixWorld; glow_.at.copy(from).applyMatrix4(p); glow_.dir.copy(to).applyMatrix4(p).sub(glow_.at).normalize(); glow_.color.set(...color).multiplyScalar(beam * k); light.visible = k > .001;
 	} };
 }
 
-/** A steel tumbler of tea. Held round its middle. */
-export function teaGlass() { const [r, o, g] = G(); r.add(lathe([[0, -.045], [.027, -.045], [.036, .045], [.0375, .045], [.029, -.048], [0, -.048]]), steel, 0, 0, 0, o); r.add(new THREE.CircleGeometry(.034, 32).rotateX(-Math.PI / 2), plain(0x7a4420, .15), 0, .030, 0, o); return g; }
+/** A glass of milk tea, as at a roadside stall. Held round its middle. */
+export function teaGlass() {
+	const [r, o, g] = G(), tea = plain(0x9a5a2a, .35), glass = new THREE.MeshPhysicalMaterial({ color: 0xe8f0ee, transparent: true, opacity: .20, roughness: .05, specularIntensity: 1, depthWrite: false, side: THREE.DoubleSide });
+	r.add(lathe([[0, -.040], [.0245, -.040], [.0318, .022], [0, .022]]), tea, 0, 0, 0, o); r.add(new THREE.TorusGeometry(.0305, .0016, 8, 40).rotateX(Math.PI / 2), plain(0xc9955e, .5), 0, .022, 0, o);
+	const shape = [[0, -.047], [.0265, -.047], [.0355, .044], [.0365, .044]], out = lathe(shape), p = out.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), a = Math.atan2(p.getZ(i), p.getX(i)), k = y < .016 ? 1 + .028 * Math.cos(a * 12) : 1; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } out.computeVertexNormals();
+	r.add(out, glass, 0, 0, 0, o).castShadow = false; r.add(new THREE.TorusGeometry(.036, .0013, 8, 40).rotateX(Math.PI / 2), plain(0xdfe8e6, .08), 0, .044, 0, o); return g;
+}
 
 /** Steam or smoke above a point: call .setTime(t). */
 export function steam({ width = .10, height = .24, strength = .5, color = [.9, .9, .88] } = {}) {

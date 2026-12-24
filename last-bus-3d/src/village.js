@@ -30,8 +30,6 @@ export function drown(m) {
 	return s;
 }
 
-const DEVANAGARI = '०१२३४५६७८९';
-const numeral = n => [...String(n)].map(d => DEVANAGARI[d]).join('');
 
 /** Everything the ten houses are made of, dry or drowned. */
 async function materials(drowned, ruined = false) {
@@ -104,7 +102,7 @@ function house(room, M, n, { open = false, x = 0, y = 0, z = 0, turn = 0, seed =
 		room.rod([dx + .18, base + 1.05, front + .01], [dx + .42, base + 1.05, front + .01], .010, M.iron, o);
 	}
 	// the number, painted by hand
-	const sign = painting(256, 256, (c, w) => { c.clearRect(0, 0, w, w); c.fillStyle = '#e9e2cc'; c.beginPath(); c.arc(128, 128, 112, 0, 7); c.fill(); c.fillStyle = '#8e2419'; c.font = `700 ${n > 9 ? 128 : 160}px FreeSans`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(numeral(n), 128, 138); });
+	const sign = painting(256, 256, (c, w) => { c.clearRect(0, 0, w, w); c.fillStyle = '#e9e2cc'; c.beginPath(); c.arc(128, 128, 112, 0, 7); c.fill(); c.fillStyle = '#8e2419'; c.font = `700 ${n > 9 ? 128 : 160}px Kalam`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(n), 128, 142); });
 	room.add(new THREE.CircleGeometry(.17, 32), plain(0xffffff, .8, 0, { map: sign }), -.18, base + 1.75, front + .004, o);
 	// table and chair, a pot, a shelf: what you see through the window
 	box(1.0, .05, .6, M.wood, .95, base + .74, -.35); for (const [a, b] of [[.52, -.1], [1.38, -.1], [.52, -.6], [1.38, -.6]]) box(.05, .74, .05, M.wood, a, base + .37, b);
@@ -172,8 +170,8 @@ export async function lakeside(film, renderer, { off = 1, lit = 1, ruined = fals
 	const shore = await surface('river_small_rocks', { color: 0x8f8a7c }), soil = await surface('mud_cracked_dry_riverbed_002', { color: 0x7c705c });
 	// ground
 	const xs = [], zs = [];
-	for (let i = 0; i <= 420; i++) { const t = i / 420 * 2 - 1; xs.push(-14 + 190 * Math.sign(t) * Math.abs(t) ** 2.1); }
-	for (let i = 0; i <= 640; i++) zs.push(mix(60, -330, (i / 640) ** 1.25));
+	for (let i = 0; i <= 300; i++) { const t = i / 300 * 2 - 1; xs.push(-14 + 190 * Math.sign(t) * Math.abs(t) ** 2.1); }
+	for (let i = 0; i <= 430; i++) zs.push(mix(60, -330, (i / 430) ** 1.25));
 	const pos = [], uv = [], index = [], nx = xs.length;
 	for (const z of zs) for (const x of xs) { pos.push(x, land(x, z), z); uv.push(x / 2.6, z / 2.6); }
 	for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i; index.push(a, a + 1, a + nx, a + 1, a + nx + 1, a + nx); }
@@ -191,7 +189,7 @@ export async function lakeside(film, renderer, { off = 1, lit = 1, ruined = fals
 				float damp = 1. - smoothstep( .02, .30, vAt.y ); diffuseColor.rgb *= 1. - .6 * damp;`)
 			.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix( roughnessFactor, .62, 1. - smoothstep( .02, .22, vAt.y ) );');
 	};
-	const land_ = new THREE.Mesh(ground, earth); land_.receiveShadow = land_.castShadow = true; air.root.add(land_);
+	const land_ = new THREE.Mesh(ground, earth); land_.receiveShadow = true; air.root.add(land_);
 	// ten houses
 	const houses = [];
 	for (let i = 0; i < 10; i++) {
@@ -238,6 +236,11 @@ export async function lakeside(film, renderer, { off = 1, lit = 1, ruined = fals
 		sky(name) { dome.set(name, world); world.refresh(); },
 		setTime(t) { dome.setTime(t); street.setTime(t); for (const f of world.moving) f(t); }, moving: [] };
 	await dressShore(world, M, { ruined }); await dam(world, { level });
+	// Baba's boat, hidden until it is placed: world.boat.place(x, z, turn, t) floats it (the bow is its +x end); the rower sits at world.boat.seat, facing the stern
+	const boat = world.boat = rowingBoat(await surface('weathered_planks', { metres: 1.4, color: 0x8a7a66 }), 0, 0, 0); boat.visible = false; air.root.add(boat);
+	boat.place = (x, z, turn = 0, t = 0) => { boat.visible = true; boat.position.set(x, .10 + .018 * Math.sin(t * 1.1), z); boat.rotation.set(.020 * Math.sin(t * .9 + 1), turn, .012 * Math.sin(t * .7)); boat.updateMatrixWorld(true); };
+	boat.spot = (x, y, z) => boat.localToWorld(new THREE.Vector3(x, y, z));
+	world.reset = () => { boat.visible = false; world.rain.amount = 0; dome.flash = 0; if (world.dam) world.dam.wheel.rotation.z = 0; };
 	world.rain = rainfall(); air.root.add(world.rain.mesh);
 	world.sky(first); world.night(off, lit);
 	return world;
@@ -358,7 +361,15 @@ export function rowingBoat(wood, x, z, turn) {
 	const boat = new THREE.Group(), body = new THREE.Mesh(g, m); body.castShadow = body.receiveShadow = true; boat.add(body);
 	const part = (w, h, d, a, b, c, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(a, b, c); o.rotation.y = ry; o.castShadow = true; boat.add(o); return o; };
 	part(L * .9, .10, .05, 0, -.27, 0); part(.24, .03, 1.2, .1, .20, 0); part(.24, .03, .9, -.95, .22, 0); part(.24, .03, .9, 1.05, .22, 0);
-	for (const s of [-1, 1]) { const oar = part(2.1, .035, .035, .2, .22, s * 1.35, s * 1.2); oar.rotation.z = -.18; const blade = part(.55, .015, .13, .2 + Math.cos(1.2) * 1.2, .0, s * 1.35 + -s * Math.sin(1.2) * -1.2, s * 1.2); blade.rotation.z = -.18; }
+	{	// the floorboards, above the water outside
+		const y = -.055, at = [], ix = [], uvs = [], n = 28; for (let i = 0; i <= n; i++) { const u = (i / n * 2 - 1) * .93, a = Math.acos((1 - Math.max(0, (y + .24 - .16 * u * u) / H)) ** (1 / .7)), w = B * Math.sqrt(Math.max(0, 1 - Math.abs(u) ** 2.6)) * Math.sin(a) ** .75 + .01; for (const s of [-1, 1]) { at.push(u * L / 2, y, s * w); uvs.push(u * 1.3, s * w * .7); } if (i < n) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
+		const f = new THREE.BufferGeometry(); f.setAttribute('position', new THREE.Float32BufferAttribute(at, 3)); f.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); f.setIndex(ix); f.computeVertexNormals(); const o = new THREE.Mesh(f, m); o.receiveShadow = true; boat.add(o);
+	}
+	// Two oars that turn in their locks. row(phase, k): one stroke is 2 pi; k is how wide it is, 0 rests them. grip(1 | -1) is where a hand holds one, in the world.
+	boat.oars = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(-.22, .30, s * .62); p.rotation.order = 'YXZ'; boat.add(p); const add = (g, z) => { const o = new THREE.Mesh(g, m); o.position.z = s * z; o.castShadow = true; p.add(o); };
+		add(new THREE.CylinderGeometry(.021, .021, 2.06, 10).rotateX(Math.PI / 2), .51); add(new THREE.BoxGeometry(.15, .018, .60), 1.75); return p; });
+	boat.row = (phase, k = 1) => boat.oars.forEach((p, i) => { const s = i ? 1 : -1; p.rotation.y = s * (.10 + .42 * k * Math.cos(phase)); p.rotation.x = s * (.20 + .09 * k * Math.sin(phase)); });
+	boat.grip = s => boat.oars[s > 0 ? 1 : 0].localToWorld(new THREE.Vector3(0, 0, -s * .43)); boat.row(1.2, .3);
 	boat.position.set(x, 0, z); boat.rotation.y = turn;
 	return boat;
 }

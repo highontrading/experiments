@@ -36,7 +36,7 @@ export function telephone(room, x, y, z, turn = 0) {
 /**
  * Baba's watch room on top of the dam. The back wall with the window on the lake is z = -1.3; the desk stands at z .10, the chair behind it, so whoever sits there has the lake behind them.
  * What can be moved: world.night(n) picture of the lake outside (n lights under the water, or 'dusk', 'dawn', 'storm'), world.lantern(k) 0..1, world.phone.ring(t) / .rest(), world.phone.hand (the receiver),
- * world.chair, world.book (open notebook on the desk, hidden until you show it), world.tea, world.steam, world.shawl (on the chair), world.calendar, world.clock, world.log (the register), world.view (which part of the lake picture stands in the window).
+ * world.chair, world.book (open notebook on the desk, hidden until you show it), world.tea, world.steam, world.shawl (on the chair), world.calendar, world.time(23.5) (the clock over the calendar), world.log (the register), world.view (which part of the lake picture stands in the window).
  */
 export async function watchroom({ night = 1 } = {}) {
 	const room = new Room(), H = 2.6;
@@ -61,8 +61,10 @@ export async function watchroom({ night = 1 } = {}) {
 	room.box(1.75, .045, .72, wood, .55, top - .022, .10, { r: .006 }); for (const [a, b] of [[-.27, -.2], [1.37, -.2], [-.27, .4], [1.37, .4]]) room.box(.06, top - .04, .06, wood, a, (top - .04) / 2, b); room.box(1.6, .11, .03, wood, .55, top - .10, .43);
 	const lantern = await room.prop('Lantern_01', .67, top, -.16, { size: .33, turn: .6 });
 	const register = painting(512, 700, (g, w, h) => { g.fillStyle = '#d8cda9'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(60,80,120,.45)'; for (let y = 70; y < h; y += 30) { g.beginPath(); g.moveTo(20, y); g.lineTo(w - 20, y); g.stroke(); } g.fillStyle = '#1d2747'; const r = rng(4); g.font = 'italic 21px "DejaVu Serif"'; for (let y = 66, d = 1; y < h - 20; y += 30, d++) { g.fillText(`${d}   412.${Math.floor(r() * 9)} m`, 40, y); g.fillText('0', 400 + r() * 6, y); } });
-	for (const s of [-1, 1]) { const p = room.add(new THREE.PlaneGeometry(.17, .235).rotateX(-Math.PI / 2), plain(0xffffff, .9, 0, { map: register }), .98 + s * .087, top + .022, .20, { solid: false }); p.rotation.set(0, .12, 0); }
-	room.box(.36, .020, .25, plain(0x3c1a14, .7), .98, top + .010, .20, { r: .004, rot: [0, .12, 0] });
+	// the register: world.log can be moved; turn it by Math.PI for somebody who sits behind the desk
+	const log = new THREE.Group(); log.position.set(.98, top, .20); log.rotation.y = .12; room.root.add(log);
+	for (const s of [-1, 1]) room.add(new THREE.PlaneGeometry(.17, .235).rotateX(-Math.PI / 2), plain(0xffffff, .9, 0, { map: register }), s * .087, .022, 0, { parent: log, solid: false });
+	room.box(.36, .020, .25, plain(0x3c1a14, .7), 0, .010, 0, { r: .004, parent: log, solid: false });
 	const phone = telephone(room, .36, top, .16, -.12);
 	// flame, moonlight through the window, and a little cold fill
 	const at = new THREE.Vector3(.67, top + .155, -.16);
@@ -74,27 +76,40 @@ export async function watchroom({ night = 1 } = {}) {
 	room.root.add(new THREE.HemisphereLight(0x31454f, 0x18120c, .20));
 	// Baba's chair, his shawl, the tea he did not finish
 	const chair = await room.prop('painted_wooden_chair_01', .30, 0, -.62, { size: .94, turn: 0 }), woolly = await surface('quatrefoil_jacquard_fabric', { metres: .5, color: 0x6a5a48 });
-	const sheet = new THREE.PlaneGeometry(.42, .70, 40, 50), sp = sheet.attributes.position; for (let i = 0; i < sp.count; i++) { const x = sp.getX(i), v = .5 - sp.getY(i) / .62, d = (v - .42) * .62; sp.setXYZ(i, x * (1 + .10 * v), -Math.abs(d) + .010 * Math.sin(x * 26), Math.sign(d) * .030 + .014 * Math.sin(x * 30 + v * 3) * Math.min(1, Math.abs(d) * 9)); } sheet.computeVertexNormals();
+	// the shawl hangs over the back of the chair in folds, longer in front than behind, one end slipping down
+	const sheet = new THREE.PlaneGeometry(.40, .84, 90, 90), sp = sheet.attributes.position;
+	for (let i = 0; i < sp.count; i++) {
+		const x = sp.getX(i), v = .5 - sp.getY(i) / .84, d = (v - .40) * .84, far = Math.min(1, Math.abs(d) * 6), fold = Math.sin(x * 62 + 1.7 * Math.sin(d * 5) + (d > 0 ? 0 : 1.4)) * .6 + .4 * Math.sin(x * 121 + d * 9 + 2);
+		sp.setXYZ(i, x * (1 - .24 * far - .10 * Math.abs(d)) + .05 * d, -Math.abs(d) * (1 + .22 * x) - .018 * Math.abs(x * 5) ** 2 * (1 - far) - .003 * fold, Math.sign(d) * (.024 * Math.min(1, Math.abs(d) * 25)) + .016 * fold * far + .05 * d * d);
+	}
+	sheet.computeVertexNormals();
 	chair.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.setHex(0x9a7352); } });
-	const wool = woolly.clone(); wool.map = null; wool.color.set(0x57493a); wool.side = THREE.DoubleSide; const shawl = room.add(sheet, wool, .30, .955, -.83, { solid: false });
+	const wool = woolly.clone(); wool.map = null; wool.color.set(0x5d4f40); wool.side = THREE.DoubleSide; const shawl = room.add(sheet, wool, .30, .955, -.83, { solid: false });
 	const tea = teaGlass(); tea.position.set(.80, top + .048, .12); room.root.add(tea); const mist = steam({ width: .09, height: .22, strength: .55 }); mist.position.set(.80, top + .085, .12); room.root.add(mist); room.moving.push(t => mist.setTime(t));
 	// June 1998 on the wall, and a clock above it
 	const month = painting(700, 980, (g, w, h) => { g.fillStyle = '#cfc5a2'; g.fillRect(0, 0, w, h); const sky = g.createLinearGradient(0, 0, 0, 400); sky.addColorStop(0, '#8aa0a0'); sky.addColorStop(1, '#c8b890'); g.fillStyle = sky; g.fillRect(30, 30, w - 60, 390); g.fillStyle = '#4c5f4c'; g.beginPath(); g.moveTo(30, 420); g.lineTo(30, 270); g.lineTo(200, 170); g.lineTo(340, 290); g.lineTo(500, 200); g.lineTo(w - 30, 300); g.lineTo(w - 30, 420); g.fill(); g.fillStyle = '#6f8f92'; g.fillRect(30, 350, w - 60, 70); g.fillStyle = '#8c1d14'; g.textAlign = 'center'; g.font = '700 74px FreeSerif'; g.fillText('JUNE 1998', w / 2, 510); g.font = '700 34px FreeSans'; ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d, i) => g.fillText(d, 85 + i * 88, 570)); g.fillStyle = '#26221c'; g.font = '700 50px FreeSans'; for (let d = 1; d <= 30; d++) { const k = d, x = 85 + (k % 7) * 88, y = 640 + Math.floor(k / 7) * 76; g.fillText(d, x, y); if (d === 14) { g.strokeStyle = '#a3130f'; g.lineWidth = 7; g.beginPath(); g.ellipse(x, y - 17, 42, 36, .1, 0, 7); g.stroke(); } } const e = rng(8); for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(90,60,20,${.02 + .06 * e()})`; const s = 10 + 90 * e() ** 3; g.beginPath(); g.ellipse(e() * w, e() * h, s, s * e(), 0, 0, 7); g.fill(); } });
 	const calendar = room.add(new THREE.PlaneGeometry(.40, .56), plain(0xffffff, .85, 0, { map: month }), -.62, 1.62, back + .012, { solid: false }); room.box(.42, .014, .012, wood, -.62, 1.905, back + .014, { solid: false });
-	const clock = await room.prop('vintage_telephone_wall_clock', 1.66, 1.45, back + .06, { size: .46 }).catch(() => null);
+	// a round clock in a wooden ring; world.time(hours) sets the hands
+	const clock = new THREE.Group(), oc = { parent: clock, solid: false }; clock.position.set(-.62, 2.16, back + .01); room.root.add(clock);
+	const dialFace = painting(512, 512, (g, w) => { g.fillStyle = '#cbbf9b'; g.fillRect(0, 0, w, w); const e = rng(12); for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(80,55,20,${.03 * e()})`; g.beginPath(); g.arc(e() * w, e() * w, 20 + 90 * e(), 0, 7); g.fill(); } g.fillStyle = '#1c1712'; for (let i = 0; i < 60; i++) { g.save(); g.translate(256, 256); g.rotate(i * Math.PI / 30); g.fillRect(-2, -236, i % 5 ? 3 : 7, i % 5 ? 12 : 22); g.restore(); } g.font = '700 58px FreeSerif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let i = 1; i <= 12; i++) g.fillText(i, 256 + 182 * Math.sin(i * Math.PI / 6), 260 - 182 * Math.cos(i * Math.PI / 6)); });
+	room.add(new THREE.CircleGeometry(.125, 48), plain(0xffffff, .6, 0, { map: dialFace }), 0, 0, .03, oc); room.add(new THREE.TorusGeometry(.135, .018, 14, 60), wood, 0, 0, .025, oc); room.add(new THREE.CylinderGeometry(.13, .13, .03, 40).rotateX(Math.PI / 2), wood, 0, 0, .012, oc);
+	const hands = [[.066, .009], [.100, .006]].map(([l, w], i) => { const h = new THREE.Group(); h.position.z = .034 + i * .003; clock.add(h); room.box(w, l + .02, .002, plain(0x14100c, .5), 0, l / 2 - .01, 0, { parent: h, solid: false, r: .001 }); return h; });
+	const time = h => { hands[0].rotation.z = -h % 12 / 12 * 2 * Math.PI; hands[1].rotation.z = -(h % 1) * 2 * Math.PI; };
 	// the notebook from the drawer, open on the desk in front of the chair (it lies for a reader who sits behind the desk, so its top points to the room)
 	const book = notebook(WRITING.zeros, WRITING.zeros); book.position.set(.02, top, .02); book.rotation.y = Math.PI; book.visible = false; room.root.add(book);
 	const pen = pencil(); pen.visible = false; room.root.add(pen);
 	const rest = phone.hand.position.clone();
-	const world = Object.assign(room, { phone, flame, chair, shawl, tea, steam: mist, calendar, clock, book, pencil: pen, desk: top, exposure: 2.0, view: outside.view.value, windowAt: new THREE.Vector3(mid, 1.5, back),
+	const world = Object.assign(room, { log, time, phone, flame, chair, shawl, tea, steam: mist, calendar, clock, book, pencil: pen, desk: top, exposure: 2.0, view: outside.view.value, windowAt: new THREE.Vector3(mid, 1.5, back),
 		async night(n) { const f = typeof n === 'number' ? String(n).padStart(2, '0') : n; if (!views.has(f)) views.set(f, await loadTexture(`baked/lake-${f}.jpg`, { srgb: true, repeat: false }).catch(() => null)); outside.map.value = views.get(f); const day = n === 'dawn' ? [1, .72, .52, 5] : n === 'dusk' ? [.55, .66, 1, 2.4] : [.52, .74, 1, 1.1]; moon.light.color.setRGB(day[0], day[1], day[2]); moon.power = moon.light.intensity = day[3]; },
 		lantern(k) { world.oil = k; }, oil: 1 });
 	room.moving.push(t => { const f = world.oil * (.93 + .10 * noise2(t * 5.1, 2) + .04 * noise2(t * 17, 7)); wick.light.intensity = 1.55 * f; wick.light.visible = f > .01; flame.visible = f > .01; flame.scale.y = .7 + .35 * noise2(t * 5.1, 2) + .1 * world.oil; flame.material.color.setRGB(150 * world.oil, 78 * world.oil, 24 * world.oil); room.dim = .25 + .75 * world.oil; });
 	/** The bell shakes the receiver: call it from tick with the time since the ringing began. Two rings, then a pause. */
 	phone.ring = t => { const c = ((t % 2.4) + 2.4) % 2.4, on = t >= 0 && (c < .42 || (c > .62 && c < 1.04)); phone.hand.position.copy(rest); phone.hand.rotation.set(0, 0, 0); if (on) { phone.hand.position.y += .0022 * Math.abs(Math.sin(t * 95)); phone.hand.rotation.set(.012 * Math.sin(t * 120), .010 * Math.sin(t * 101), .016 * Math.sin(t * 133)); } return on; };
 	phone.rest = () => { if (phone.hand.parent !== phone.group) phone.group.add(phone.hand); phone.hand.visible = true; phone.ring(-1); };
-	const seat = chair.position.clone();
-	world.reset = () => { phone.rest(); world.lantern(1); book.visible = pen.visible = false; tea.visible = mist.visible = false; shawl.visible = true; chair.visible = true; chair.position.copy(seat); world.exposure = 2.0; room.dim = 1; world.view.set(.5, .40, .40); };
+	const seat = chair.position.clone(), shawlAt = shawl.position.clone();
+	/** Put the glass of tea somewhere on the desk, steaming (k = 1) or cold. */
+	world.serve = (x, z, k = 1) => { tea.visible = true; mist.visible = k > 0; tea.position.set(x, top + .048, z); mist.position.set(x, top + .085, z); };
+	world.reset = () => { phone.rest(); world.lantern(1); book.visible = pen.visible = false; tea.visible = mist.visible = false; shawl.visible = true; chair.visible = true; chair.position.copy(seat); shawl.position.copy(shawlAt); log.position.set(.98, top, .20); log.rotation.y = .12; tea.position.set(.80, top + .048, .12); mist.position.set(.80, top + .085, .12); world.exposure = 2.0; room.dim = 1; world.view.set(.5, .40, .40); time(23.2); };
 	await world.night(night); world.reset();
 	return world;
 }

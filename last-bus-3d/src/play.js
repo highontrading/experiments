@@ -73,7 +73,7 @@ function thin(root, cones, scale) {
 async function start() {
 	const canvas = document.getElementById('film'), renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 	renderer.setSize(width, height, false);
-	renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; renderer.toneMapping = THREE.NoToneMapping;
+	renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.shadowMap.autoUpdate = false; renderer.toneMapping = THREE.NoToneMapping;
 	const scenes = { lake: new THREE.Scene(), room: new THREE.Scene() }, films = {};
 	const film = kind => films[kind] ??= kind === 'lake' ? new LakeCamera(renderer, scenes.lake, width, height) : new StageCamera(renderer, scenes.room, width, height);
 	await fonts();
@@ -129,7 +129,10 @@ async function start() {
 				return { eye, target, focus };
 			};
 			const mid = (T + .5 / FPS), aim = camera(mid), f = films[world.kind];
-			for (const x of Object.values(actors)) x.update(T, a);
+			for (const x of Object.values(actors)) {
+				x.update(T, a); const d = x.at('head').distanceTo(aim.eye), big = .12 / d / Math.tan((o.fov ?? val(s.fov, mid, 40)) * Math.PI / 360);       // size of the head in the picture: 1 is half its height
+				x.far = big > .16 ? 1 : big > .08 ? 2 : big > .04 ? 4 : 10;
+			}
 			s.tick?.(T - a, world, prog(T), actors);
 			if (world.dome) { const d = aim.eye.distanceTo(aim.target), far = typeof s.shadow === 'number' ? s.shadow : clamp(d * 1.5, 5, 78); world.dome.focus(far > 60 ? new THREE.Vector3(0, 0, -55) : aim.target, far); }
 			world.rain?.set(aim.eye, T);

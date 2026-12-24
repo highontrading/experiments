@@ -45,13 +45,15 @@ const SCATTER = /* glsl */`
 			vec3 to = glowAt[ g ].xyz - from;
 			float mid = dot( to, ray ), gap = max( length( to - ray * mid ), .05 );
 			float a = atan( - mid / gap ), b = atan( ( far - mid ) / gap );
-			for ( int s = 0; s < 4; s ++ ) {
-				float along = gap * tan( mix( a, b, ( float( s ) + fract( jitter + float( g ) * .37 ) ) / 4. ) ), t = mid + along;
+			// A clear lamp in clear air changes so little along the ray that one jittered step is enough; beams and cloudy water need more.
+			int steps = glowAt[ g ].w > -.99 ? 4 : murk > 0. ? 3 : 1;
+			for ( int s = 0; s < steps; s ++ ) {
+				float along = gap * tan( mix( a, b, ( float( s ) + fract( jitter + float( g ) * .37 ) ) / float( steps ) ) ), t = mid + along;
 				vec3 p = from + ray * t, away = p - glowAt[ g ].xyz;
 				float r = length( away ), c = dot( away / r, glowDir[ g ] );
 				float cone = glowAt[ g ].w < -.99 ? 1. : smoothstep( glowAt[ g ].w - .03, min( glowAt[ g ].w + .10, 1. ), c );
-				float cloud = mix( 1., .35 + 1.3 * cn( p * .9 + vec3( .05, .02, .04 ) * time ), murk );
-				sum += glowColor[ g ] * cone * cloud * exp( - sigma * ( r + t ) ) * ( b - a ) / gap * .25;
+				float cloud = murk > 0. ? mix( 1., .35 + 1.3 * cn( p * .9 + vec3( .05, .02, .04 ) * time ), murk ) : 1.;
+				sum += glowColor[ g ] * cone * cloud * exp( - sigma * ( r + t ) ) * ( b - a ) / gap / float( steps );
 			}
 		}
 		return sum * sigma * .0796 * .8;
@@ -103,7 +105,7 @@ export class LakeCamera extends FilmCamera {
 				vec3 sky = ambient * ( sigma.x > .05 ? exp( - sigma * .8 * down ) : vec3( 1. ) );
 				gl_FragColor = vec4( ( open && sigma.x < .05 ? base : base * pass_ + sky * ( 1. - pass_ ) ) + scatter( from, ray, far, jitter ), 1. );
 			}`);
-		this.surface = { mirror: { value: this.mirrorLit.texture }, deep: { value: this.deepLit.texture }, mirrorMatrix: this.reflection.matrix,
+		this.surface = { mirror: { value: this.mirrorLit.texture }, deep: { value: this.deepLit.texture }, mirrorMatrix: { value: new THREE.Matrix4() },
 			view: { value: new THREE.Matrix4() }, time: { value: 0 }, seed: { value: 0 } };
 		this.black = new THREE.Vector3();
 	}
@@ -150,19 +152,22 @@ export class LakeCamera extends FilmCamera {
 				draw(camera, this.main);
 				this.fill(this.main, camera, this.lit, world.glows.air, { sigma: air, ambient: world.airLight, murk: world.dust ?? 0, seed, time: t });
 			} else if (camera.position.y > 0) {
-				world.under.visible = world.ceiling.visible = false; world.air.visible = true; world.water.visible = false;
-				renderer.clippingPlanes = this.clip;
-				draw(this.mirrorCamera, this.mirror);
-				renderer.clippingPlanes = [];
-				this.fill(this.mirror, this.mirrorCamera, this.mirrorLit, world.glows.air, { sigma: air, ambient: world.airLight, seed, time: t });
-				world.under.visible = true; world.air.visible = !!world.single;
-				world.under.scale.y = .75; world.under.updateMatrixWorld(true);        // depth looks shallower from above
-				renderer.shadowMap.needsUpdate = true;
-				draw(camera, this.deep);
-				this.fill(this.deep, camera, this.deepLit, world.glows.water, { sigma: water, ambient: world.waterLight, murk: 1, entry: true, squash: .75, seed, time: t });
+				if (s % 2 === 0) {                                      // the ripples blur these two, so every second exposure can share them
+					world.under.visible = world.ceiling.visible = false; world.air.visible = true; world.water.visible = false;
+					renderer.clippingPlanes = this.clip;
+					draw(this.mirrorCamera, this.mirror);
+					renderer.clippingPlanes = [];
+					this.fill(this.mirror, this.mirrorCamera, this.mirrorLit, world.glows.air, { sigma: air, ambient: world.airLight, seed, time: t });
+					world.under.visible = true; world.air.visible = !!world.single;
+					world.under.scale.y = .75; world.under.updateMatrixWorld(true);        // depth looks shallower from above
+					renderer.shadowMap.needsUpdate = true;
+					draw(camera, this.deep);
+					this.fill(this.deep, camera, this.deepLit, world.glows.water, { sigma: water, ambient: world.waterLight, murk: 1, entry: true, squash: .75, seed, time: t });
+					this.surface.mirrorMatrix.value.copy(this.reflection.matrix.value);
+					this.surface.view.value.copy(camera.projectionMatrix).multiply(camera.matrixWorldInverse);
+				}
 				world.under.visible = false; world.air.visible = world.water.visible = true; world.under.scale.y = 1;
-				renderer.shadowMap.needsUpdate = false;
-				this.surface.view.value.copy(camera.projectionMatrix).multiply(camera.matrixWorldInverse);
+				renderer.shadowMap.needsUpdate = s % 2 === 1;
 				draw(camera, this.main);
 				this.fill(this.main, camera, this.lit, world.glows.air, { sigma: air, ambient: world.airLight, seed: seed + .5, time: t });
 			} else {
