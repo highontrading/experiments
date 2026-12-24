@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { WRITING, notebook, pencil, torch, torchLight } from '../props.js';
 import { footprints } from '../inside.js';
+import { Room } from '../room.js';
 import { holdTorch, own, sit, squat, stroll, torchHand } from '../moves.js';
 import { mix, smooth } from '../util.js';
 import { barefoot, between, clock, drop, filament, hanging, lay, tie } from './06-things.js';
@@ -28,16 +29,20 @@ const deep = (w, k) => { w.deepLight ??= [w.street.fill.intensity, w.street.moon
 /** The door of the house, seen from the shore. */
 const DOOR = -.92;
 let L, T, A, B, R, H, go, book, dial, wetPrints;
+/** Nothing that he wears throws a shadow either. */
+const light = () => { A.traverse(o => { o.castShadow = false; }); R.castShadow = false; };
 /** The ribbon: his left wrist (a bow) to her right wrist (a knot). */
-const tied = (w, a, o = {}) => { A = a.chotu.hold('L', tie({ bow: true, x: -.052, ry: .0225, rz: .0175 })); B = a.meera.hold('R', tie({ bow: false, x: -.034, ry: .026, rz: .0150 })); R = between(w, { sag: .10, ...o }); };
+const tied = (w, a, o = {}) => { A = a.chotu.hold('L', tie({ bow: true, x: -.052, ry: .0225, rz: .0175 })); B = a.meera.hold('R', tie({ bow: false, x: -.034, ry: .026, rz: .0150 })); R = between(w, { sag: .10, ...o }); light(); };
 /** A night without sleep: the whites of her eyes go red. */
 const tired = (who, k) => who?.group.traverse(o => { if (o.name === 'eyes') o.material.color.setRGB(1, 1 - .50 * k, 1 - .54 * k); });
 /** Every shot in the house: the bulb where it hangs, no shadow from the boy, the clock on the wall. */
 const house = (w, a, k = 1, tiredness = 0) => {
 	filament(w, false); barefoot(w.prints); tired(a.meera, tiredness);
-	const bulb = w.lamps.find(l => l.power === 7); bulb.home.copy(w.bulbAt); w.bulb(k); w.clock.visible = false; a.chotu?.shadow(false);
+	const bulb = w.lamps.find(l => l.power === 7); bulb.home.copy(w.bulbAt); w.bulb(k); if (!k) w.room.dim = .04;
+	// the light that comes back from the walls is worked out again for every shot, always from the same bulb, so that every part of a shot looks the same whoever renders it
+	w.baked = null; w.room.bake = n => { w.bulb(k); if (!k) w.room.dim = .04; Room.prototype.bake.call(w.room, n); }; w.clock.visible = false; a.chotu?.shadow(false);
 	if (!w.oldClock) { let wood; w.bag.parent.traverse(o => { if (!wood && o.isMesh && o.material.userData?.metres === 1.1) wood = o.material; }); w.oldClock = clock(wood); w.oldClock.position.set(-2.195, 1.55, -.55); w.oldClock.rotation.y = Math.PI / 2; w.root.add(w.oldClock); }
-	w.oldClock.set(11); w.marbles.forEach((b, i) => { b.position.x = -.18 + i * .06; }); return bulb;
+	w.oldClock.set(11); w.marbles.forEach((b, i) => { b.position.x = -.144 + i * .048; }); return bulb;
 };
 
 export default [
@@ -47,12 +52,12 @@ export default [
 	{ set: 'watch', eye: [[-.016, 1.06, -.20], [-.010, .975, -.115]], target: [[-.018, .788, .014], [-.012, .788, .004]], fov: 38, aperture: .0022, near: .05, ease: 'out',
 		enter: async w => { await w.night(5); if (!book) { book = notebook(WRITING.zeros, WRITING.rubbed); book.right.paint(1); } book.position.set(.05, w.desk, .02); book.rotation.y = Math.PI; w.root.add(book); w.props.push(book); w.log.visible = true; }, tick: (t, w) => w.lantern(.9 + .1 * Math.sin(t * 3.1)) },
 	// 3 Not him. I would not let the lake take him.
-	lake({ opt: { sky: 'dusk' }, eye: (p, t) => { const s = go(t), f = own(s.at, s.turn); return f(-.75, 1.42, 2.15 - .25 * p).toArray(); }, target: (p, t) => { const s = go(t); return own(s.at, s.turn)(-.05, 1.20, 0).toArray(); }, fov: 36, shake: 1.1, exposure: 1.8,
+	lake({ opt: { sky: 'dusk' }, eye: (p, t) => { const s = go(t), f = own(s.at, s.turn); return f(-.75, 1.42, 2.15 - .25 * p).toArray(); }, target: (p, t) => { const s = go(t); return own(s.at, s.turn)(-.05, 1.20, 0).toArray(); }, fov: 36, shake: 1.1, exposure: 2.2,
 		enter: (w, a) => { w.night(5, 5); go = stroll([w.front(5, -2.5, 5.2), w.front(5, 3.2, 5.0), w.front(6, -.5, 4.4), w.front(6, .8, 3.2)].map(p => [p.x, p.z]), { speed: 1.9, ground: w.stand, from: -2 }); T = holdTorch(a.meera, torch()); L = torchLight(w, { power: 14, cone: .28, beam: 1.2 }); },
 		tick: (t, w) => { const s = go(t); L.follow(T, own(s.at, s.turn)(.3 * Math.sin(t * 5), .1, 4.5)); },
 		cast: { meera: t => { const s = go(t), f = own(s.at, s.turn); return { ...s, ...torchHand(s.at, s.turn, f(.3 * Math.sin(t * 5), .1, 4.5)), look: f(-.1, 1.30, 6).toArray(), face: { fear: .35, sad: .2 } }; } } }),
 	// 4 I went to his house before dark.
-	dusk({ eye: [[-.86, 1.30, -.55], [-2.05, 1.55, 1.66]], target: [[-.68, 1.20, -1.67], [.34, .98, -1.15]], fov: [44, 69], exposure: 1.35, enter: (w, a) => { house(w, a); shutters(w, 1); w.door(.35); },
+	dusk({ eye: [[-.86, 1.30, -.55], [-2.05, 1.55, 1.66]], target: [[-.74, 1.20, -1.67], [.34, .98, -1.15]], fov: [44, 69], exposure: 1.35, enter: (w, a) => { house(w, a); shutters(w, 1); w.door(.35); },
 		cast: { chotu: t => chotu(t, { look: [-1.0, 1.4, 1.5], face: { smile: .5 }, handL: { at: c(.17, .56, .10).toArray(), palm: [0, -1, 0], dir: way(.1, -.1, 1), curl: .25 }, handR: { at: c(-.17, .56, .10).toArray(), palm: [0, -1, 0], dir: way(-.1, -.1, 1), curl: .25 } }) } }),
 	// 5 I bolted the door. I closed the window.
 	dusk({ eye: (p, t) => t < 1.5 ? [-.70, 1.42, 1.12 + .03 * t] : mid([-.05, 1.52, .42], [.02, 1.52, .50], (t - 1.5) / 1.5), target: (p, t) => t < 1.5 ? [-1.15, 1.18, 1.75] : [.98, 1.40, 1.50], fov: (p, t) => t < 1.5 ? 38 : 48, exposure: (p, t) => t < 1.5 ? 3.4 : 1.2, enter: (w, a) => { house(w, a); w.out?.scale.set(2.6, 1.3, 1); },
@@ -65,15 +70,15 @@ export default [
 		cast: { chotu: t => chotu(t, { look: [1.3, .65, -.6], face: { smile: .4 }, handL: { at: c(.10, .665, .27).toArray(), palm: [0, -1, 0], dir: way(.25, -.05, 1), curl: .22 } }),
 			meera: t => meera(t, { lean: [.22, 0, 0], look: [1.3, .65, -.65], handR: { at: m(-.10, .675, .27).toArray(), palm: [0, -1, 0], dir: way(.15, -.05, 1), curl: .22 }, handL: { at: mid(m(-.03, .70, .22).toArray(), m(.04, .76, .22).toArray(), smooth(2.8, 4.2, t)), palm: way(-1, -.4, 0), dir: way(-.75, -.45, .5), curl: .7 } }) } }),
 	// 7 He thought it was a game. He put his marbles in a line on the floor, and asked me for a story.
-	home({ eye: [[.30, .10, 1.46], [.14, .15, 1.22]], target: [[.02, .32, .10], [.04, .42, .05]], focus: (p, t) => mix(1.05, 1.42, smooth(2.6, 3.6, t)), fov: 44, aperture: .006, exposure: 1.2, enter: (w, a) => { const b = house(w, a); b.home.set(1.05, 1.45, .75); A = a.chotu.hold('L', tie({ bow: true, x: -.052, ry: .0225, rz: .0175 })); R = between(w, { sag: .10 }); },
-		tick: (t, w) => { w.marbles.forEach((b, i) => { const k = smooth(.2, 2.6, t); b.position.x = -.18 + i * .06 + (i === 6 ? .12 * (1 - k) : 0); b.rotation.z = i === 6 ? 8 * k : 0; }); R.follow(A, new THREE.Vector3(1.2, .55, -.1), t, 0); },
-		cast: { chotu: t => { const k = smooth(.2, 2.6, t); return { ...squat([.02, 0, -.10], 0, 1, 1.2), look: mid([.15, 0, .42], [.75, .95, .6], smooth(3.0, 3.8, t)), face: { smile: mix(.25, .9, smooth(3.0, 3.9, t)), open: talk(t, 4.4, 5.1) }, handL: { at: mid([.19 + .12 * (1 - k), .055, .36], [.25, .24, .22], smooth(2.7, 3.6, t)), palm: [0, -1, .1], dir: [.05, -.35, 1], curl: .5 }, handR: { at: [-.20, .22, .20], palm: [0, -1, 0], dir: [.2, -.4, 1], curl: .4 } }; } } }),
+	home({ eye: [[.16, .10, 1.46], [.07, .15, 1.26]], target: [[-.04, .32, .10], [-.03, .35, .05]], focus: (p, t) => mix(1.05, 1.42, smooth(2.6, 3.6, t)), fov: 44, aperture: .006, exposure: 1.2, enter: (w, a) => { const b = house(w, a); b.home.set(1.25, 1.15, .30); A = a.chotu.hold('L', tie({ bow: true, x: -.052, ry: .0225, rz: .0175 })); R = between(w, { sag: .10 }); light(); },
+		tick: (t, w) => { w.marbles.forEach((b, i) => { const k = smooth(.2, 2.6, t); b.position.x = -.144 + i * .048 + (i === 6 ? .12 * (1 - k) : 0); b.rotation.z = i === 6 ? 8 * k : 0; }); R.follow(A, new THREE.Vector3(1.2, .55, -.1), t, 0); },
+		cast: { chotu: t => { const k = smooth(.2, 2.6, t); return { ...squat([.02, 0, -.10], 0, 1, 1.2), look: mid([.15, 0, .42], [.75, .95, .6], smooth(3.0, 3.8, t)), face: { smile: mix(.25, .9, smooth(3.0, 3.9, t)), open: talk(t, 4.4, 5.1) }, handL: { at: mid([.155 + .12 * (1 - k), .055, .36], [.25, .24, .22], smooth(2.7, 3.6, t)), palm: [0, -1, .1], dir: [.05, -.35, 1], curl: .5 }, handR: { at: [-.20, .22, .20], palm: [0, -1, 0], dir: [.2, -.4, 1], curl: .4 } }; } } }),
 	// 8 I told him about a girl who was afraid of water. He laughed.
 	home({ eye: [[.12, .78, 1.72], [.09, .76, 1.60]], target: [.02, .50, -.50], fov: 53, exposure: 1.2, enter: (w, a) => { const b = house(w, a); b.home.set(-1.25, .74, 1.0); tied(w, a, { sag: .16 }); }, tick: (t, w) => R.follow(A, B, t, 0),
 		cast: { meera: t => { const at = [-.42, 0, -.50], f = own(at, .75), q = Math.sin(t * 2.6), s = smooth(.1, .8, t); return { at, turn: .75, hips: f(0, .11, 0).toArray(), feet: [f(.12, 0, .46).toArray(), f(-.10, 0, .42).toArray()], knees: [.2, 1, .5], look: [.4, .62, -.30], face: { smile: .35 }, handL: { at: f(.24 + .06 * q, .52 + .10 * s + .05 * Math.cos(t * 2.6), .30).toArray(), palm: [0, -1, 0], dir: [.8, .15, .6], curl: .15 }, handR: { at: f(-.16 + .07 * q, .50 + .07 * s + .06 * Math.sin(t * 2.6 + 1), .34).toArray(), palm: [0, -1, 0], dir: [.8, .1, .6], curl: .2 } }; },
 			chotu: t => { const at = [.46, 0, -.42], f = own(at, -.85), l = smooth(3.0, 3.5, t); return { at, turn: -.85, hips: f(0, .09, 0).toArray(), feet: [f(.10, 0, .34).toArray(), f(-.09, 0, .31).toArray()], knees: [-.2, 1, .4], lean: [.12 - .30 * l, 0, 0], head: [-.14 * l + .04 * l * Math.sin(t * 15), 0, 0], look: [-.35, .78, -.45], face: { smile: mix(.35, 1, l), open: .45 * l * (.6 + .4 * Math.abs(Math.sin(t * 11))) }, handL: { at: f(.12, .36, .26).toArray(), palm: [0, -1, 0], dir: [-.5, -.3, .7], curl: .35 }, handR: { at: f(-.12, .33, .25).toArray(), palm: [0, -1, 0], dir: [-.6, -.3, .5], curl: .35 } }; } } }),
 	// 9 Then he put his head on my arm, and slept.
-	home({ eye: [[.62, 1.16, -.62], [.72, 1.13, -.60]], target: (p, t) => mid([1.58, 1.02, -.64], [1.58, 1.00, -.55], smooth(.2, 2.0, t)), fov: 42, exposure: 1.2, enter: (w, a) => { house(w, a); tied(w, a, { sag: .05 }); }, tick: (t, w) => R.follow(A, B, t),
+	home({ eye: [[.62, 1.16, -.62], [.72, 1.13, -.60]], target: (p, t) => mid([1.58, 1.02, -.58], [1.58, 1.00, -.55], smooth(.2, 2.0, t)), fov: 42, exposure: 1.2, enter: (w, a) => { house(w, a); tied(w, a, { sag: .05 }); }, tick: (t, w) => R.follow(A, B, t),
 		cast: { chotu: t => chotu(t, { ...asleep(smooth(.3, 2.0, t)), handL: { at: c(.10, .60, .22).toArray(), palm: [0, -1, 0], dir: way(.2, -.1, 1), curl: .4 }, handR: { at: c(-.10, .60, .20).toArray(), palm: [0, -1, 0], dir: way(.2, -.1, 1), curl: .4 } }),
 			meera: t => meera(t, { look: mid([.3, .9, -.2], [1.35, .85, -.80], smooth(.6, 1.8, t)), face: { smile: .15, sad: .25 }, handR: { at: m(-.08, .60, .26).toArray(), palm: [0, -1, 0], dir: way(.1, -.1, 1), curl: .3 }, handL: { at: m(.12, .60, .24).toArray(), palm: [0, -1, 0], dir: way(-.2, -.1, 1), curl: .3 } }) } }),
 	// 10 His hand was cold. I covered it with mine.
@@ -91,25 +96,25 @@ export default [
 		cast: { chotu: t => { const k = 1 - smooth(.35, 1.0, t); return chotu(t, { lean: [.10 * k, 0, -.62 * k], head: [.12 * k, 0, -.42 * k], look: mid([.6, .4, -.4], [-.95, .55, 1.8], smooth(.5, 1.2, t)), face: { blink: 1 - smooth(.5, .7, t), smile: 1 * smooth(1.2, 2.3, t) } }); },
 			meera: t => meera(t, { look: mid([.4, 1, 1], [1.45, 1.05, -.85], smooth(.6, 1.2, t)), face: { fear: .5 * smooth(1, 2, t) } }) } }),
 	// 15 Didi, let me go. Aai is calling. Dinner is getting cold.
-	home({ eye: (p, t) => t < 1.75 || t > 3.0 ? mid([.86, 1.02, -.34], [.94, 1.03, -.38], p) : [mix(-.40, -.46, (t - 1.75) / 1.25), .20, .55], target: (p, t) => t < 1.75 || t > 3.0 ? [1.56, 1.06, -.80] : [-.95, .22, 1.8], fov: (p, t) => t < 1.75 || t > 3.0 ? 30 : 40, exposure: 3.0, enter: (w, a) => house(w, a, .42, .8),
+	home({ eye: (p, t) => t < 1.75 || t > 3.0 ? mid([.86, 1.02, -.34], [.94, 1.03, -.38], p) : [mix(-.40, -.46, (t - 1.75) / 1.25), .20, .55], target: (p, t) => t < 1.75 || t > 3.0 ? [1.56, 1.06, -.80] : [-.95, .22, 1.8], fov: (p, t) => t < 1.75 || t > 3.0 ? 30 : 40, exposure: (p, t) => t < 1.75 || t > 3.0 ? 3.6 : 3.0, enter: (w, a) => house(w, a, .42, .8),
 		tick: (t, w) => { w.bulb(.42); w.underDoor(smooth(0, .6, t) * (.9 + .1 * Math.sin(t * 5))); },
 		cast: { chotu: t => chotu(t, { look: [-.95, .75, 1.8], face: { smile: .7, open: Math.max(talk(t, .15, 1.65), talk(t, 1.9, 2.95), talk(t, 3.07, 4.3)) } }), meera: t => meera(t, { look: C, face: { fear: .5 } }) } }),
 	// 16 No, I said. I held him with both arms.
-	home({ eye: [[.56, 1.14, -.66], [.70, 1.13, -.64]], target: [1.56, 1.02, -.62], fov: 44, exposure: 3.0, enter: (w, a) => { house(w, a, .42, .8); w.underDoor(1); }, tick: (t, w) => w.bulb(.42 * (1 - .35 * smooth(2.4, 3.9, t))),
+	home({ eye: [[.56, 1.14, -.66], [.70, 1.13, -.64]], target: [1.56, 1.02, -.62], fov: 44, exposure: 3.5, enter: (w, a) => { house(w, a, .42, .8); w.underDoor(1); }, tick: (t, w) => w.bulb(.42 * (1 - .35 * smooth(2.4, 3.9, t))),
 		cast: { chotu: t => { const k = smooth(.8, 1.9, t); return chotu(t, { lean: [0, 0, -.22 * k], look: [-.95, .75, 1.8], face: { smile: .6 } }); }, meera: t => { const k = smooth(.8, 1.9, t); return meera(t, { lean: [.10 * k, -.35 * k, .22 * k], look: mid([1.4, 1.05, -.85], [-.95, .8, 1.8], smooth(1.8, 2.6, t)), face: { fear: .8, sad: .3, open: talk(t, .1, .5) }, handL: { at: mid(m(.05, .75, .30).toArray(), c(-.02, .80, .20).toArray(), k), palm: way(0, 0, -1), dir: way(-1, .05, .1), curl: .35 }, handR: { at: mid(m(-.25, .75, .25).toArray(), c(.02, .72, .22).toArray(), k), palm: way(0, 0, -1), dir: way(-.6, .1, .5), curl: .35 } }); } } }),
 	// 17 The bulb went out.
 	{ set: 'house', opt: { kind: 'six', time: 'night' }, black: true },
 	// 18 And I was holding nothing. Only the ribbon, wet, with the knot still tied.
-	home({ eye: (p, t) => mid([.52, 1.06, -.36], [.66, .72, -.50], smooth(1.6, 5.6, t)), target: (p, t) => mid([1.50, 1.00, -.50], [1.17, .60, -.60], smooth(1.6, 5.6, t)), fov: [42, 36], exposure: 1.5, enter: (w, a) => { house(w, a, 0, .8); B = a.meera.hold('R', tie({ bow: false, x: -.034, ry: .026, rz: .0150, wet: true })); H = hanging(w, { long: .17 }); T = torch(); T.position.set(.35, .022, .30); T.rotation.y = .55; w.root.add(T); w.props.push(T); L = torchLight(w, { power: 8, cone: .5, beam: 1 }); },
+	home({ eye: (p, t) => mid([.36, 1.08, -.36], [.66, .72, -.50], smooth(1.6, 5.6, t)), target: (p, t) => mid([1.50, 1.07, -.52], [1.17, .60, -.60], smooth(1.6, 5.6, t)), fov: [42, 36], exposure: 1.5, enter: (w, a) => { house(w, a, 0, .8); B = a.meera.hold('R', tie({ bow: false, x: -.034, ry: .026, rz: .0150, wet: true })); H = hanging(w, { long: .17 }); T = torch(); T.position.set(.35, .022, .30); T.rotation.y = .55; w.root.add(T); w.props.push(T); L = torchLight(w, { power: 8, cone: .5, beam: 1 }); },
 		tick: (t, w) => { H.follow(B, t); L.follow(T, [1.45, mix(.95, .66, smooth(1.6, 5.6, t)), -.5]); }, cast: { meera: t => meera(t, { lean: [.12, -.2, .12], look: mid([1.25, .85, -.75], [1.30, .60, -.60], smooth(1.8, 3.2, t)), face: { fear: .7, sad: .5, open: .12 }, handL: { at: m(-.20, .84, .33).toArray(), palm: way(-.2, 0, -1), dir: way(-1, .05, .1), curl: .4 }, handR: { at: m(-.12, .80, .44).toArray(), palm: way(.3, -.2, -1), dir: way(.8, .1, .3), curl: .4 } }) } }),
 	// 19 I screamed his name. I lit my torch.
 	home({ eye: (p, t) => [.15, 1.36, .10], target: (p, t) => look19(t).toArray(), focus: 1.9, fov: 46, shake: 1.6, exposure: 1.5, enter: (w, a) => { house(w, a, 0); L = torchLight(w, { power: 14, cone: .34, beam: 1.5 }); }, tick: (t, w) => { L.set(new THREE.Vector3(.35, 1.12, .12), look19(t - .05), 1); } }),
 	// 20 And on the dry floor I saw small wet footprints.
-	home({ eye: [[1.05, .30, -.62], [.98, .22, -.55]], target: [[.30, .02, .15], [.10, .05, .30]], fov: 46, aperture: .005, exposure: .85, enter: (w, a) => { house(w, a, 0); w.prints.visible = true; L = torchLight(w, { power: 3.4, cone: .42, beam: .6 }); }, tick: (t, w) => L.set(new THREE.Vector3(-.52 + .1 * Math.sin(t), mix(.30, .46, smooth(.3, 3.4, t)), 1.26), new THREE.Vector3(mix(.9, .45, smooth(0, 2, t)), 0, mix(-.4, 0, smooth(0, 2, t)))) }),
+	home({ eye: [[.94, .36, -.48], [.82, .27, -.36]], target: [[.26, .0, .20], [.18, .02, .27]], fov: 46, aperture: .005, exposure: .85, enter: (w, a) => { house(w, a, 0); w.prints.visible = true; L = torchLight(w, { power: 3.4, cone: .42, beam: .6 }); }, tick: (t, w) => L.set(new THREE.Vector3(-.52 + .1 * Math.sin(t), mix(.24, .72, smooth(.3, 3.7, t)), 1.26), new THREE.Vector3(mix(.9, .45, smooth(0, 2, t)), 0, mix(-.4, 0, smooth(0, 2, t)))) }),
 	// 21 I followed them with my light. And my heart stopped.
 	home({ eye: (p, t) => mid([1.10, 1.15, -.85], [-.25, .95, .30], smooth(.2, 3.6, t)), target: (p, t) => mid([.85, 0, -.25], [-.98, mix(.45, .66, smooth(3.0, 4.2, t)), 1.72], smooth(.2, 3.3, t)), fov: 50, shake: .8, exposure: 1.5, enter: (w, a) => { house(w, a, 0); w.prints.visible = true; L = torchLight(w, { power: 14, cone: .30, beam: 1.5 }); }, tick: (t, w) => { const k = smooth(0, 3.2, t); L.set(new THREE.Vector3(...mid([1.30, 1.05, -.80], [-.05, .85, .30], k)), new THREE.Vector3(...mid([.85, 0, -.25], [-1.0, mix(.16, 1.12, smooth(3.25, 3.95, t)), 1.72], k))); } }),
 	// 22 They did not go from his bed to the lake.
-	home({ eye: [[.13, .30, .22], [.10, .26, .26]], target: [[-.23, .0, .64], [-.24, .0, .66]], fov: 34, aperture: .004, near: .05, exposure: 1.0, enter: (w, a) => { house(w, a, 0); w.prints.visible = true; L = torchLight(w, { power: 2.6, cone: .5, beam: 0 }); }, tick: (t, w) => L.set(new THREE.Vector3(-.75, .42, 1.25), new THREE.Vector3(-.2, 0, .6)) }),
+	home({ eye: [[.13, .30, .22], [.10, .26, .26]], target: [[-.27, .0, .60], [-.28, .0, .62]], fov: 34, aperture: .004, near: .05, exposure: 1.0, enter: (w, a) => { house(w, a, 0); w.prints.visible = true; L = torchLight(w, { power: 2.6, cone: .5, beam: 0 }); }, tick: (t, w) => L.set(new THREE.Vector3(-.75, .42, 1.25), new THREE.Vector3(-.2, 0, .6)) }),
 	// 23 They came from the lake, to his bed.
 	lake({ eye: (p, t, w) => w.front(6, mix(.75, 1.15, p), mix(10.2, 13.0, p), 0).setY(mix(3.0, 4.7, p)).toArray(), target: (p, t, w) => w.front(6, mix(-.55, -.45, p), mix(5.0, 5.6, p), .2).toArray(), fov: 50, exposure: 2.8,
 		enter: (w, a) => {

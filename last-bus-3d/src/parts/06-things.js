@@ -86,7 +86,7 @@ export function clock(wood, R = .15) {
 	add(new THREE.CylinderGeometry(R * 1.10, R * 1.14, .03, 64).rotateX(Math.PI / 2), wood, 0, 0, .015); add(new THREE.CircleGeometry(R * .95, 64), plain(0xffffff, .55, 0, { map: face }), 0, 0, .031); add(new THREE.TorusGeometry(R * 1.02, R * .115, 20, 90), wood, 0, 0, .032);
 	const ink = plain(0x0e0b09, .4), pair = [[.50, .060], [.80, .042]].map(([l, w], i) => { const h = new THREE.Group(); h.position.z = .040 + i * .005; g.add(h); const s = new THREE.Shape(); s.moveTo(-w * R / 2, -R * .14); s.lineTo(w * R / 2, -R * .14); s.lineTo(w * R * .62, R * l * .62); s.lineTo(0, R * l); s.lineTo(-w * R * .62, R * l * .62); add(new THREE.ExtrudeGeometry(s, { depth: .0016, bevelEnabled: false }), ink, 0, 0, 0, h); return h; });
 	add(new THREE.CylinderGeometry(R * .05, R * .05, .012, 24).rotateX(Math.PI / 2), plain(0x8a6a34, .35, .9), 0, 0, .046);
-	const glass = add(new THREE.CircleGeometry(R * .94, 64), new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .07, roughness: .05, color: 0xffffff, depthWrite: false }), 0, 0, .056); glass.castShadow = glass.receiveShadow = false;
+	const glass = add(new THREE.CircleGeometry(R * .94, 64), new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .06, roughness: .40, color: 0xffffff, depthWrite: false }), 0, 0, .056); glass.castShadow = glass.receiveShadow = false;
 	g.set = h => { pair[0].rotation.z = -h % 12 / 12 * 2 * Math.PI; pair[1].rotation.z = -(h % 1) * 2 * Math.PI; };
 	g.dissolve = (a, b, k) => g.set((PASS.n * .618034 + .31) % 1 < k ? b : a); g.set(11); return g;
 }
@@ -114,13 +114,12 @@ export function filament(world, on) {
 	if (!world.fine) {
 		const at = world.bulbAt, near = []; world.root.traverse(o => { if (o.isMesh && o.position.distanceTo(at) < 1e-4) near.push(o); });
 		const prof = new THREE.SplineCurve([[.0125, .055], [.0135, .044], [.019, .028], [.0275, .008], [.0302, -.008], [.026, -.024], [.014, -.0345], [.0001, -.037]].map(p => new THREE.Vector2(...p))).getPoints(60);
-		const glass = new THREE.Mesh(new THREE.LatheGeometry(prof, 72), new THREE.MeshPhysicalMaterial({ color: 0x000000, transparent: true, opacity: .10, roughness: .08, depthWrite: false, side: THREE.DoubleSide })); glass.position.copy(at); world.root.add(glass);
 		const mist = new THREE.Mesh(new THREE.LatheGeometry(prof.map(p => p.clone().multiplyScalar(.985)), 72), new THREE.ShaderMaterial({ uniforms: { k: { value: V() } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec3 n, e; void main() { vec4 p = modelViewMatrix * vec4( position, 1. ); n = normalMatrix * normal; e = - p.xyz; gl_Position = projectionMatrix * p; }', fragmentShader: 'varying vec3 n, e; uniform vec3 k; void main() { float f = abs( dot( normalize( n ), normalize( e ) ) ); gl_FragColor = vec4( k * ( .06 + .9 * pow( 1. - f, 2.2 ) ), 1. ); }' })); mist.position.copy(at); world.root.add(mist);
 		world.root.traverse(o => { if (o.isMesh && o.material.isMeshBasicMaterial && o.geometry.type === 'TubeGeometry') near.push(o); });
 		const line = Array.from({ length: 301 }, (_, i) => { const u = i / 300, a = u * 2 * Math.PI * 34; return V(-.012 + .024 * u + .0011 * Math.cos(a), .004 + .010 * Math.sin(u * Math.PI) + .0011 * Math.sin(a), .0006 * Math.sin(a * .5)); });
 		const wire = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line), 1500, .00033, 6), new THREE.MeshBasicMaterial()); wire.position.copy(at); world.root.add(wire);
-		world.fine = { near, glass, mist, wire, set(k) { wire.material.color.setRGB(1, .20 + .55 * k, .02 + .40 * k * k).multiplyScalar(170 * k ** 1.9 + 1); mist.material.uniforms.k.value.set(1, .22 + .42 * k, .03 + .28 * k).multiplyScalar(1.0 * k ** 1.7 + .003); } };
+		world.fine = { near, mist, wire, set(k) { wire.material.color.setRGB(1, .20 + .55 * k, .02 + .40 * k * k).multiplyScalar(170 * k ** 1.9 + 1); mist.material.uniforms.k.value.set(1, .22 + .42 * k, .03 + .28 * k).multiplyScalar(1.0 * k ** 1.7 + .003); } };
 	}
-	const { near, glass, mist, wire } = world.fine; wire.visible = on; near.forEach(o => { o.visible = !on; }); glass.visible = mist.visible = on;
+	const { near, mist, wire } = world.fine; wire.visible = on; near.forEach(o => { o.visible = !on; }); mist.visible = on;
 }
 export const flutter = (t, s = 1) => (noise2(t * 7, s) - .5);

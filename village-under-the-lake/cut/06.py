@@ -6,7 +6,7 @@ import numpy as np
 import mix
 from mix import bed, hit, hush, music
 
-LIGHTS = [(63.32, 6)]
+LIGHTS = [(62.85, 6)]
 
 
 def humming():
@@ -35,7 +35,7 @@ def sound(S, E, W):
     for m in (mix, sys.modules["__main__"]):                       # both when mix.py runs by itself
         if hasattr(m, "_files"):
             m._files["humming"] = humming()
-    out = W("bulb", 2) + .30                                       # the click, in the black
+    out = S(17)                                                    # the click, on the cut to black
     hum = lambda a, b, g: bed("bulb_hum", a, b, g, fade=.05)
     return [
         # five below, five above
