@@ -39,7 +39,7 @@ export default [
 	watch({ eye: [[.02, 1.10, .74], [.07, 1.05, .64]], target: [[.33, .80, .20], [.32, .785, .21]], fov: 38, aperture: .005, enter: async w => { await w.night(2); w.chair.visible = w.shawl.visible = false; G = wetRing(w, V(.36, w.desk + .0005, .17)); const l = new THREE.PointLight(new THREE.Color(1, .70, .40), .85, 0, 2); l.position.set(-.10, 1.45, .75); w.root.add(l); w.props.push(l); },
 		tick: (t, w) => { w.phone.ring(t < 1.12 ? t - .06 : -1); G.set(t, 3.6, w.phone.hand.localToWorld(V(-.094, -.036, .012))); } }),
 	// 3 Night three. Three houses dark. Three lights in the water.
-	lake({ eye: [[24, 21, -4], [20, 17, -10]], target: [[-1, 0, -40], [-1, -1, -40]], fov: 46, exposure: 1.6, enter: w => night(w, 3), tick: (t, w) => { w.houses[2].level = off(t, .35); w.street.houses[2].level = on(t, 1.0); w.refresh(); w.street.refresh(); } }),
+	lake({ eye: [[44, 24.5, -31], [39.5, 22, -31]], target: [[-3, -1.5, -32.5], [-3, -1.5, -32.5]], fov: 56, exposure: 1.8, enter: w => night(w, 3), tick: (t, w) => { w.houses[2].level = off(t, .35); w.street.houses[2].level = on(t, 1.0); w.refresh(); w.street.refresh(); } }),
 	// 4 I had to see what was down there.
 	watch({ eye: [[.17, 1.36, -1.98], [.20, 1.37, -1.90]], target: [[.385, 1.415, -.95], [.385, 1.42, -.95]], fov: 24, exposure: 1.7, aperture: .006, ease: 'line', enter: async w => { await w.night(3); w.lamps[1].light.intensity = .35; w.chair.visible = w.shawl.visible = false;
 			for (const [x, y, z, k] of [[.02, 1.16, -2.3, .085], [.28, 1.08, -2.35, .12], [.56, 1.18, -2.3, .085]]) { const l = new THREE.PointLight(new THREE.Color(1, .72, .30), k, 0, 2); l.position.set(x, y, z); w.root.add(l); w.props.push(l); } },
