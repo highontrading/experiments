@@ -22,7 +22,9 @@ const on = (w, n, x, y, z) => w.houses[n - 1].local(V(x, y, z)).toArray(), faces
 
 /** Meera stands behind the desk with the receiver. */
 const DESK = [.10, 0, -.40], TURN = 1.0, REST = [.363, .935, .134];
-const clear = w => { w.chair.visible = w.shawl.visible = false; };
+const clear = w => { w.chair.visible = w.shawl.visible = false; sharp(w, 1024); };
+/** How fine the shadows of the lamps are: the camera of shot 2 is so near to the wire that the usual ones show steps. */
+const sharp = (w, n) => { for (const { light: l } of w.lamps) if (l.castShadow && l.shadow.mapSize.x !== n) { l.shadow.mapSize.set(n, n); l.shadow.map?.dispose(); l.shadow.map = null; } };
 let drops, ring, balls, glass, ground, go, wet;
 
 export default [
@@ -31,7 +33,10 @@ export default [
 		tick: (t, w) => { const h = w.street.houses[0]; h.level = .30 + .04 * Math.sin(t * 2.3) + (t < 6.10 ? 0 : t < 6.17 ? .5 : t < 6.27 ? 0 : .95 * smooth(6.27, 7.2, t)); w.street.refresh(); } }),
 	// 2 And a telephone with a cut wire began to ring.
 	watch({ eye: (p, t) => between([.655, .835, .385], [.70, 1.10, .98], smooth(.5, 2.5, t)), target: (p, t) => between([.585, .774, .286], [.34, 1.10, -.05], smooth(.5, 2.4, t)), focus: (p, t) => between([.594, .785, .262], [.36, .94, .18], smooth(.5, 2.4, t)), fov: (p, t) => mix(27, 41, smooth(.5, 2.5, t)), aperture: (p, t) => mix(.0025, .006, smooth(.5, 2.5, t)), near: .03, shake: .15,
-		enter: async w => { await w.night(1); clear(w); }, tick: (t, w) => w.phone.ring(t - .1),
+		enter: async w => {
+			await w.night(1); clear(w); sharp(w, 4096);
+			const end = new THREE.Mesh(new THREE.CircleGeometry(.00318, 24), new THREE.MeshStandardMaterial({ color: 0x0b0a0a, roughness: .5, side: THREE.DoubleSide })); end.position.set(.235, .010, .0799); end.rotation.y = -.24; w.phone.group.add(end); w.props.push(end);
+		}, tick: (t, w) => w.phone.ring(t - .1),
 		cast: { meera: t => ({ at: [.24, 0, -.42], turn: .1, lean: [.12, 0, 0], look: [.36, .95, .16], face: { fear: .6 }, handR: { at: between([.10, .98, -.10], [.30, 1.04, .08], smooth(2.2, 3.5, t)), palm: [0, -1, .1], dir: [.35, -.12, .9], curl: .28 } }) } }),
 	// 3 I picked it up.
 	watch({ eye: [[.16, 1.36, .74], [.12, 1.40, .62]], target: (p, t) => between([.24, 1.12, -.20], [.17, 1.32, -.36], smooth(.1, 1.0, t)), fov: 38, enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); },
