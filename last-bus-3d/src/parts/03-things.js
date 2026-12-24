@@ -117,6 +117,10 @@ export async function atHome(w, { paper = true, lamp = V(.78, 1.60, 1.22) } = {}
 		back.map = o.material.map.clone(); back.map.wrapS = THREE.RepeatWrapping; back.map.repeat.x = -1; back.map.offset.x = 1; back.map.needsUpdate = true;
 		o.material = front; const b = new THREE.Mesh(o.geometry, back); b.receiveShadow = true; b.frustumCulled = false; o.add(b);
 	}
+	// The wall is made of boxes with rounded edges, and the grooves between them catch the light as thin bright lines. Fill them flush with the same plaster.
+	const plaster = h.group.children[3].material;
+	for (const [x, y0, y1] of [[.55, 0, .98], [.55, 1.98, 2.45], [1.60, 0, .98], [1.60, 1.98, 2.45], [-.48, 2.02, 2.45], [-1.42, 2.02, 2.45]])
+		w.props.push(s.room.box(.034, y1 - y0, .20, plaster, x, FLOOR + (y0 + y1) / 2, 1.8985, { r: .0004, solid: false, parent: h.group }));
 	return { chair, lantern, sheet, flame: f, turn };
 }
 const wet = new Map(), drowned = m => { if (!wet.has(m)) wet.set(m, drown(m)); return wet.get(m); };
