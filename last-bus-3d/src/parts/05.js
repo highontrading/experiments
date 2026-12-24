@@ -96,19 +96,19 @@ export default [
 	lake({ eye: [6.4, 14.6, 31], target: [-3.4, 1.8, -42], fov: 48, enter: w => w.night(4),
 		tick: (t, w) => { const h = w.houses[4], s = w.street.houses[4]; h.level = t < 1.30 ? 1 : t < 1.36 ? .2 : t < 1.44 ? .8 : 0; s.level = t < 1.75 ? 0 : t < 1.83 ? .5 : t < 1.91 ? .1 : smooth(1.91, 2.6, t); w.refresh(); w.street.refresh(); } }),
 	// 20 The phone rang, and I was ready.
-	watch({ eye: (p, t) => between([.84, 1.10, .74], [.80, 1.24, .42], smooth(2.3, 4.4, t)), target: (p, t) => between([.36, .99, .0], [.27, 1.17, -.46], smooth(2.3, 4.2, t)), focus: (p, t) => mix(.86, 1.05, smooth(2.6, 4.0, t)), fov: 38, aperture: .006, enter: (w, a) => { w.night(5); receiver(w, a); },
+	watch({ eye: (p, t) => between([.84, 1.10, .74], [.80, 1.24, .42], smooth(2.3, 4.4, t)), target: (p, t) => between([.36, .99, .0], [.27, 1.17, -.46], smooth(2.3, 4.2, t)), focus: (p, t) => mix(.86, 1.05, smooth(2.6, 4.0, t)), fov: 38, aperture: .006, enter: (w, a) => { w.night(5); receiver(w, a); darkBrows(a.meera); },
 		tick: (t, w) => { if (t < 2.5) { w.phone.rest(); w.phone.ring(t - .55); } else lifted(w); },
 		cast: { meera: t => ({ ...SEAT, lean: [mix(.50, 0, smooth(2.5, 3.8, t)), 0, 0], look: between([.36, .95, .16], [.7, 1.05, 1.6], smooth(3.0, 4.4, t)), still: t > 4.6, face: { fear: .20, open: SHUT }, handR: reachFor(ON, EAR, smooth(2.5, 3.9, t)), handL: { at: [.52, .80, -.14], palm: [0, -1, 0], dir: [-.2, -.1, 1], curl: .15 } }) } }),
 	// 21 Hello? Is that the dam?
-	watch({ eye: [[-.24, 1.12, .16], [-.20, 1.12, .11]], target: [.265, 1.095, -.40], fov: 23, aperture: .004, enter: (w, a) => { w.night(5); receiver(w, a); }, tick: (t, w) => lifted(w),
+	watch({ eye: [[-.24, 1.12, .16], [-.20, 1.12, .11]], target: [.265, 1.095, -.40], fov: 23, aperture: .004, enter: (w, a) => { w.night(5); receiver(w, a); darkBrows(a.meera); }, tick: (t, w) => lifted(w),
 		cast: { meera: t => ({ ...SEAT, handR: EAR, still: true, look: [.4, 1.1, 1.6], face: { open: SHUT, sad: .2 + .3 * smooth(2, 4.5, t) } }) } }),
 	// 22 I stayed silent.
-	watch({ eye: [[.40, 1.17, .16], [.395, 1.17, .13]], target: [.310, 1.166, -.42], fov: 12.5, aperture: .003, enter: (w, a) => { w.night(5); receiver(w, a); Y = tears(a.meera); }, tick: (t, w) => { lifted(w); Y(smooth(0, .8, t), smooth(.7, 2.1, t)); },
+	watch({ eye: [[.40, 1.17, .16], [.395, 1.17, .13]], target: [.310, 1.166, -.42], fov: 12.5, aperture: .003, enter: (w, a) => { w.night(5); receiver(w, a); darkBrows(a.meera); Y = tears(a.meera); }, tick: (t, w) => { lifted(w); Y(smooth(0, .8, t), smooth(.7, 2.1, t)); },
 		cast: { meera: t => ({ ...SEAT, handR: EAR, look: [.75, 1.12, 1.0], face: { sad: .30 + .25 * smooth(0, 1.6, t), open: SHUT } }) } }),
 	// 23 She began to cry.
 	{ set: 'street', exposure: 1.7, eye: [[-1.7, -10.6, -7.0], [-.7, -10.6, -13.2]], target: (p, t, w) => { const h = w.street.houses[9].window; return [h.x - .9 * (1 - p), h.y - .1, h.z]; }, fov: 46, ease: 'line', enter: w => w.street.setLit(5) },
 	// 24 Oh. I can hear her breathing.
-	watch({ eye: [.02, 1.18, .10], target: [.31, 1.16, -.50], fov: 30, aperture: .005, enter: (w, a) => { w.night(5); receiver(w, a); M = breath(w); },
+	watch({ eye: [.02, 1.18, .10], target: [.31, 1.16, -.50], fov: 30, aperture: .005, enter: (w, a) => { w.night(5); receiver(w, a); darkBrows(a.meera); M = breath(w); },
 		tick: (t, w, p, a) => { lifted(w); const h = a.meera.at('head'), lips = h.clone().add(V(-.02, -.01, .115)); M.set(t - .15, lips, V(-.35, .05, .9).normalize()); w.lantern(t < 2.6 ? 1 : t < 3.6 ? .25 + .6 * Math.abs(Math.sin(t * 12) * Math.sin(t * 4.7)) * (1 - smooth(2.6, 3.6, t)) : .25 * (1 - smooth(3.6, 3.95, t))); },
 		cast: { meera: t => ({ ...SEAT, handR: EAR, look: between([.1, 1.1, 1.6], [-.05, 1.2, 1.4], smooth(1.6, 2.4, t)), face: { sad: .5, fear: .12 + .16 * smooth(1.6, 2.4, t), open: mix(SHUT, .04, smooth(0, .3, t)) } }) } }),
 ];
