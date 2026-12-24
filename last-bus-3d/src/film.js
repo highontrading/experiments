@@ -191,6 +191,11 @@ export class FilmCamera {
 			this.add.material.uniforms.weight.value = 1 / samples;
 			this.pass(this.add, this.sum);
 		}
+		this.finish(shot, time, frame, world.fade(time));
+	}
+
+	/** Bloom, grade and grain. */
+	finish(shot, time, frame, fade) {
 		let from = this.sum.texture;
 		for (const [a, b] of this.bloom) {
 			this.blur.material.uniforms.colour.value = from;
@@ -205,7 +210,7 @@ export class FilmCamera {
 		d.colour.value = this.sum.texture;
 		d.exposure.value = shot.exposure(time);
 		d.frame.value = frame;
-		d.fade.value = world.fade(time);
+		d.fade.value = fade;
 		this.pass(this.develop, null);
 	}
 }

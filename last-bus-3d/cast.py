@@ -1,0 +1,327 @@
+"""Who the characters are: body shape, face, clothes and hair. Read by people.py.
+
+Shape names are MakeHuman targets. '*' in a face target stands for the left and right side.
+"""
+import numpy as np
+from scipy.spatial import cKDTree
+
+from bake_figure import quad_normals
+
+# ---------------------------------------------------------------- hair made of strands
+
+
+def bump(x, centre, width):
+    return np.exp(-((x - centre) / width) ** 2)
+
+
+def upper_lip(mid, normal, c):
+    """Moustache: between the nose and the lip, a little wider than the mouth."""
+    lip = c["oris05"]
+    x, y, z = mid[:, 0], mid[:, 1] - lip[1], mid[:, 2] - lip[2]
+    arch = 0.0125 - 5.0 * x ** 2
+    return (np.abs(x) < 0.034) * bump(y, arch, 0.0052) * (z > -0.03) * (normal[:, 2] > 0.2)
+
+
+def beard(mid, normal, c):
+    lip, jaw = c["oris05"], c["jaw"]
+    x, y = np.abs(mid[:, 0]), mid[:, 1] - lip[1]
+    cheek = -0.012 + 0.9 * np.clip(x - 0.022, 0, 1)            # the line rises towards the ears
+    area = (y < cheek) & (y > -0.075) & (mid[:, 2] > jaw[2] - 0.01)
+    lips = np.hypot(mid[:, 0] / 0.027, (y + 0.004) / 0.011) < 1
+    return (area | (upper_lip(mid, normal, c) > .25)) & ~lips & (normal[:, 1] > -0.95)
+
+
+def down(root, normal, c):
+    side = np.sign(root[:, :1])
+    return np.concatenate([side * 0.75 * np.clip(np.abs(root[:, :1]) / 0.02, 0.1, 1), np.full((len(root), 1), -0.8), np.full((len(root), 1), 0.12)], 1)
+
+
+def fall(root, normal, c):
+    return np.tile([0, -1, 0.05], (len(root), 1))
+
+
+MOUSTACHE = dict(where=upper_lip, flow=down, count=2600, length=0.0125, lift=0.7, mess=0.22, width=0.00010)
+STUBBLE = dict(where=beard, flow=fall, count=9000, length=0.0016, lift=1.4, mess=0.5, width=0.000055)
+
+
+# Combed hair works in face-centred metres: x to the person's left, y up from the eyes, z forward from the eyes.
+
+
+def scalp(recede=0.0, low=-0.075):
+    def where(p, n):
+        x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]
+        front = 0.060 + recede - 0.10 * recede * 10 * np.clip(0.03 - np.abs(x - 0.02), 0, 1)
+        line = np.interp(z, [-0.135, -0.112, -0.100, -0.084, -0.062, -0.035, 0.0], [low, low + .02, 0.030, -0.018, -0.005, 0.045 + recede * .6, front.mean()])
+        ear = (x > 0.066) & (z > -0.128) & (z < -0.083) & (y < 0.024)
+        soft = np.clip((y - line) / 0.007, 0, 1)
+        return soft * ~ear * (n[:, 1] > -0.8) * (y > low)
+    return where
+
+
+def side_parting(p, n):
+    """Oiled and combed over from a parting on the person's left."""
+    over = np.where(p[:, 0] > 0.030, 1.0, -1.0)[:, None]
+    top = np.clip((p[:, 1] - 0.045) / 0.03, 0, 1)[:, None]
+    return top * (over * [1.0, 0, 0] + [0, 0, -0.55]) + (1 - top) * np.array([0, -0.75, -0.65])
+
+
+def to_plaits(p, n):
+    """From a centre parting back and down to behind each ear."""
+    goal = np.stack([np.where(p[:, 0] >= 0, 0.058, -0.058), np.full(len(p), -0.052), np.full(len(p), -0.135)], 1)
+    d = goal - p
+    return d / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+
+
+def brow(mid, normal, c):
+    x, y = np.abs(mid[:, 0]), mid[:, 1] - c["eye.L"][1]
+    line = 0.0195 + 0.16 * np.minimum(x - 0.012, 0.024) - 0.30 * np.maximum(x - 0.040, 0)
+    thick = np.interp(x, [0.010, 0.018, 0.045, 0.060], [0.0030, 0.0044, 0.0036, 0.0012])
+    return bump(y, line, thick) * (x > 0.011) * (x < 0.060) * (mid[:, 2] > 0)
+
+
+def scarred_brow(mid, normal, c):
+    """The family scar: a gap through the left eyebrow (Kishan and his father)."""
+    x, y = mid[:, 0], mid[:, 1] - c["eye.L"][1]
+    return brow(mid, normal, c) * (np.abs(x - 0.0415 + 0.35 * (y - 0.023)) > 0.0019)
+
+
+def brow_flow(root, normal, c):
+    side = np.sign(root[:, :1])
+    return np.concatenate([side, np.clip(0.8 - np.abs(root[:, :1]) * 22, -.5, .8), np.full((len(root), 1), -.1)], 1)
+
+
+BROWS = dict(where=brow, flow=brow_flow, count=1500, length=0.0085, lift=.35, mess=.18, width=.00008)
+
+
+# ---------------------------------------------------------------- made to measure
+
+
+def gandhi_cap(person, parts):
+    """A folded white cotton cap: two tall flat sides meeting in a crease, worn low on the forehead."""
+    p = person.rest[:13380]
+    head = person.head[person.index["head"]]
+    crown = p[p[:, 1].argmax()]
+    level = crown[1] - 0.072
+    ring = p[(np.abs(p[:, 1] - level) < 0.006) & (np.abs(p[:, 0]) < 0.12)]
+    cz = (ring[:, 2].max() + ring[:, 2].min()) / 2
+    a = np.linspace(0, 2 * np.pi, 96, endpoint=False)
+    angle = np.arctan2(ring[:, 0], ring[:, 2] - cz)
+    radius = np.hypot(ring[:, 0], ring[:, 2] - cz)
+    r = np.array([radius[np.argsort(np.abs((angle - t + np.pi) % (2 * np.pi) - np.pi))[:4]].max() for t in a]) + 0.006
+    r = np.convolve(np.r_[r[-5:], r, r[:5]], np.ones(11) / 11, "valid")
+    rows = 22
+    pts, uv = [], []
+    for k in range(rows):
+        v = k / (rows - 1)
+        pinch = 1 - 0.76 * np.clip((v - .30) / .70, 0, 1) ** 1.35          # sides lean in to the crease
+        for j, t in enumerate(a):
+            x, z = r[j] * np.sin(t) * pinch, r[j] * np.cos(t) * (1 - 0.06 * v)
+            tilt = 0.24 * z                                                 # lower at the back, higher in front
+            wave = 0.0012 * np.sin(t * 7 + v * 5) + 0.0018 * np.sin(t * 3 + 2) * v
+            height = 0.080 + 0.008 * np.cos(t * 2)
+            pts.append([x + wave, level - 0.004 + tilt + height * v - 0.016 * v * (z / r[j]) ** 2, cz + z])
+            uv.append([j / 96, v])
+    n = 96
+    quads = [(k * n + j, k * n + (j + 1) % n, (k + 1) * n + (j + 1) % n, (k + 1) * n + j) for k in range(rows - 1) for j in range(n)]
+    top = (rows - 1) * n                                                    # close the crease side to side
+    quads += [(top + j, top + j + 1, top + (n - j - 1) % n, top + (n - j) % n) for j in range(1, n // 2 - 1)]
+    w = np.zeros((len(pts), len(person.bones)))
+    w[:, person.index["head"]] = 1
+    q = np.array(quads)
+    return dict(rest=np.array(pts), weights=w, quads=q, quad_uv=q, uv=np.array(uv), hides=np.zeros(0, int))
+
+
+def ribbon_on(person, cloth, path, half, lift, body="spine03"):
+    """A strap laid over a garment: `path` is a list of (x, y, side of the body) through which it runs."""
+    p = cloth["rest"]
+    knots = np.array([[x, y] for x, y, _ in path], float)
+    faces = np.array([f for _, _, f in path], float)
+    t, fine = np.linspace(0, 1, len(path)), np.linspace(0, 1, 90)
+    line = np.stack([np.interp(fine, t, knots[:, k]) for k in (0, 1)], 1)
+    face = np.interp(fine, t, faces)
+    centre = []
+    for (x, y), f in zip(line, face):
+        near = np.hypot(p[:, 0] - x, p[:, 1] - y)
+        z = p[:, 2]
+        pool = np.argsort(near + .35 * np.maximum(0, .02 - f * (z - np.median(z))))[:10]
+        pool = pool[np.argsort(-f * z[pool])[:4]]
+        centre.append([x, y, z[pool].mean() + f * lift])
+    centre = np.array(centre)
+    for _ in range(12):
+        centre[1:-1] = .5 * centre[1:-1] + .25 * (centre[2:] + centre[:-2])
+    along = np.gradient(centre, axis=0)
+    out = np.stack([np.zeros(90), np.zeros(90), np.sign(face)], 1)
+    side = np.cross(along, out)
+    side /= np.linalg.norm(side, axis=1, keepdims=True)
+    rows = [centre - side * half + out * -.0015, centre - side * half * .9, centre + side * half * .9, centre + side * half + out * -.0015]
+    pts = np.stack(rows, 1).reshape(-1, 3)
+    q = np.array([(i * 4 + j, i * 4 + j + 1, i * 4 + j + 5, i * 4 + j + 4) for i in range(89) for j in range(3)])
+    w = cloth["weights"][[int(np.argmin(np.linalg.norm(p - c, axis=1))) for c in centre]]
+    uv = np.array([(i / 89, j / 3) for i in range(90) for j in range(4)])
+    return dict(rest=pts, weights=np.repeat(w, 4, 0), quads=q, quad_uv=q, uv=uv, hides=np.zeros(0, int))
+
+
+def tube(path, radius, around, uv0=0.0):
+    """A tube along a path; radius may vary along it."""
+    path, radius = np.asarray(path), np.broadcast_to(radius, len(path))
+    along = np.gradient(path, axis=0)
+    along /= np.linalg.norm(along, axis=1, keepdims=True)
+    u = np.cross(along, [0, 0, 1.0]) + 1e-6
+    u /= np.linalg.norm(u, axis=1, keepdims=True)
+    v = np.cross(along, u)
+    a = np.linspace(0, 2 * np.pi, around, endpoint=False)
+    ring = np.cos(a)[None, :, None] * u[:, None] + np.sin(a)[None, :, None] * v[:, None]
+    pts = path[:, None] + ring * radius[:, None, None]
+    m = len(path)
+    q = np.array([(i * around + j, i * around + (j + 1) % around, (i + 1) * around + (j + 1) % around, (i + 1) * around + j) for i in range(m - 1) for j in range(around)])
+    uv = np.array([(uv0 + j / around, i / m) for i in range(m) for j in range(around)])
+    return pts.reshape(-1, 3), q, uv
+
+
+def plait_line(person, side, t, cloth=None):
+    """Centre of one plait: from behind the ear, forward over the shoulder and down the chest."""
+    eyes = (person.head[person.index["eye.L"]] + person.head[person.index["eye.R"]]) / 2
+    k = person.spec.get("scale", 1)
+    knots = np.array([[.060, -.055, -.128], [.078, -.105, -.110], [.088, -.160, -.070], [.083, -.215, -.018], [.074, -.275, .012], [.070, -.335, .020]])
+    fine = np.stack([np.interp(t * 5, range(6), knots[:, i]) for i in range(3)], 1)
+    for _ in range(int(len(t) / 9)):
+        fine[1:-1] = .5 * fine[1:-1] + .25 * (fine[2:] + fine[:-2])
+    line = eyes + fine * [side * k, k, k]
+    if cloth is not None:                                     # lie on the shoulder, not in it
+        n, tree = quad_normals(cloth["rest"], cloth["quads"]), cKDTree(cloth["rest"])
+        for _ in range(6):
+            i = tree.query(line)[1]
+            gap = ((line - cloth["rest"][i]) * n[i]).sum(1)
+            line = line + n[i] * np.clip(.014 - gap, 0, .05)[:, None] * (np.linalg.norm(line - cloth["rest"][i], axis=1) < .05)[:, None]
+            for _ in range(14):
+                line[1:-1] = .5 * line[1:-1] + .25 * (line[2:] + line[:-2])
+    return line
+
+
+def merge(parts, weights_of, person):
+    pts, quads, uvs, base = [], [], [], 0
+    for p, q, uv in parts:
+        pts.append(p); quads.append(q + base); uvs.append(uv); base += len(p)
+    pts = np.concatenate(pts)
+    w = np.zeros((len(pts), len(person.bones)))
+    fall = weights_of(pts)
+    w[:, person.index["head"]] = fall
+    w[:, person.index["spine01"]] = 1 - fall
+    q = np.concatenate(quads)
+    return dict(rest=pts, weights=w, quads=q, quad_uv=q, uv=np.concatenate(uvs), hides=np.zeros(0, int))
+
+
+def hangs_from_head(person):
+    y = person.head[person.index["head"]][1]
+    return lambda p: np.clip((p[:, 1] - (y - .10)) / .10, 0, 1)
+
+
+def plaits(person, parts):
+    """Three locks per plait, each a bundle of finer locks, crossing over one another."""
+    out, t = [], np.linspace(0, 1, 170)
+    for side in (1, -1):
+        line = plait_line(person, side, t, parts['uniform'])
+        size = np.interp(t, [0, .1, .8, 1], [.0085, .0100, .0072, .0030])
+        for lock in range(3):
+            phase = t * 2 * np.pi * 6.0 + lock * 2 * np.pi / 3
+            weave = line + np.stack([np.sin(phase) * size * .95, np.zeros(170), np.sin(2 * phase) * size * .52 + size * .2], 1)
+            for f in range(9):
+                a = f / 9 * 2 * np.pi
+                r = size * .52
+                fine = weave + np.stack([np.cos(a + phase * .3) * r * .72, np.zeros(170), np.sin(a + phase * .3) * r * .72], 1)
+                out.append(tube(fine, size * .23, 7, f / 9))
+        tail = line[-1] + np.stack([np.zeros(12), -np.linspace(0, .045, 12), np.zeros(12)], 1)
+        for f in range(16):
+            a = f * 2.4
+            out.append(tube(tail + np.array([np.cos(a), 0, np.sin(a)]) * np.linspace(.002, .007, 12)[:, None] * (.4 + .6 * (f % 4) / 3), np.linspace(.0016, .0003, 12), 6, f / 16))
+    return merge(out, hangs_from_head(person), person)
+
+
+def hair_ribbons(person, parts):
+    """Red school ribbons: a bow at the end of each plait."""
+    out = []
+    for side in (1, -1):
+        end = plait_line(person, side, np.linspace(0, 1, 170), parts['uniform'])[-6]
+        t = np.linspace(0, 2 * np.pi, 40)
+        for s in (1, -1):
+            loop = np.stack([s * (.021 * (1 - np.cos(t)) / 2 + .002), .010 * np.sin(t) + .004 * (1 - np.cos(t)) / 2, .009 + .004 * np.sin(t / 2)], 1)
+            out.append(strip(end + loop, [0, 0, 1.0], .0052))
+            drop = np.linspace(0, 1, 16)
+            out.append(strip(end + np.stack([s * (.004 + .013 * drop), -.040 * drop, .009 - .002 * drop + .002 * np.sin(drop * 7)], 1), [1.0, .3 * s, 0], .0048))
+        a = np.linspace(0, 2 * np.pi, 24)
+        out.append(strip(end + np.stack([np.cos(a) * .0085, np.zeros(24), np.sin(a) * .0085], 1), [0, 1.0, 0], .0050))
+    return merge(out, hangs_from_head(person), person)
+
+
+def strip(line, across, half):
+    across = np.array(across) / np.linalg.norm(across)
+    pts = np.stack([line - across * half, line, line + across * half], 1).reshape(-1, 3)
+    m = len(line)
+    q = np.array([(i * 3 + j, i * 3 + j + 1, i * 3 + j + 4, i * 3 + j + 3) for i in range(m - 1) for j in range(2)])
+    return pts, q, np.array([(i / m, j / 2) for i in range(m) for j in range(3)])
+
+
+def bag_strap(person, parts):
+    k = person.spec.get("scale", 1)
+    return ribbon_on(person, parts["uniform"], [(.105 * k, 1.462 * k, 1), (.07 * k, 1.38 * k, 1), (0, 1.25 * k, 1), (-.08 * k, 1.12 * k, 1), (-.155 * k, .985 * k, 1)], .013, .004)
+
+
+# ---------------------------------------------------------------- the cast
+
+INDIAN_MAN = {"macrodetails/caucasian-male-young": .52, "macrodetails/african-male-young": .22, "macrodetails/asian-male-young": .26}
+FACE = {"eyes": "eyes_high-poly", "lashes": "eyelashes_eyelashes02"}
+UNIFORM = {"uniform": "outfit_male_casualsuit01", "shoes": "shoes_shoes06"}
+
+CAST = {
+    "kishan": dict(
+        shape={**{k: v * .8 for k, v in INDIAN_MAN.items()}, "macrodetails/caucasian-male-old": .12, "macrodetails/african-male-old": .08,
+               "macrodetails/universal-male-young-averagemuscle-minweight": .55, "macrodetails/universal-male-young-averagemuscle-averageweight": .45},
+        face={"head/head-fat-decr": .35, "head/head-oval": .3, "cheek/*-cheek-bones-incr": .35, "cheek/*-cheek-volume-decr": .35,
+              "eyes/*-eye-bag-incr": .55, "nose/nose-hump-incr": .30, "nose/nose-scale-vert-incr": .15, "chin/chin-width-decr": .2,
+              "eyebrows/eyebrows-trans-down": .2, "ears/*-ear-wing-incr": .25},
+        expression={"eyebrows-*-inner-up": .35, "eye-*-slit": .12, "mouth-depression": .12},
+        wear={**FACE, **UNIFORM},
+        cloth=("uniform", "shoes"),
+        strands={"moustache": {**MOUSTACHE, "count": 5200, "length": .0082, "width": .00012}, "stubble": STUBBLE, "brows": {**BROWS, "where": scarred_brow, "count": 2600},
+                 "hair": dict(where=scalp(.004), flow=side_parting, count=44000, length=lambda p: np.interp(p[:, 1], [-.05, .02, .07], [.012, .022, .068]),
+                              lift=.016, mess=.10, clump=.16, width=.00010)},
+        extra={"strap": bag_strap},
+        pose="stand", scale=.965),
+    "tukaram": dict(
+        shape={"macrodetails/caucasian-male-old": .42, "macrodetails/african-male-old": .16, "macrodetails/asian-male-old": .10,
+               **{k: v * .32 for k, v in INDIAN_MAN.items()},
+               "macrodetails/universal-male-young-averagemuscle-averageweight": 1},
+        face={"head/head-square": .25, "head/head-fat-incr": .1, "eyes/*-eye-bag-incr": .8, "nose/nose-scale-horiz-incr": .3,
+              "nose/nose-hump-incr": .35, "ears/*-ear-scale-incr": .3, "neck/neck-double-incr": .25, "eyebrows/eyebrows-trans-down": .3},
+        expression={"eyebrows-*-down": .25, "eye-*-slit": .22, "mouth-depression": .25},
+        wear={**FACE, **UNIFORM},
+        cloth=("uniform", "shoes"),
+        strands={"moustache": {**MOUSTACHE, "count": 4200, "length": .0155}, "stubble": {**STUBBLE, "count": 11000, "length": .0021},
+                 "brows": {**BROWS, "count": 1900, "length": .012, "mess": .3},
+                 "hair": dict(where=scalp(.012), flow=lambda p, n: np.tile([0, -.8, -.6], (len(p), 1)), count=17000, length=lambda p: np.full(len(p), .017),
+                              lift=.007, mess=.2, width=.00009)},
+        extra={"cap": gandhi_cap},
+        pose="stand", scale=.95),
+    "pinu": dict(
+        shape={"macrodetails/caucasian-female-child": .5, "macrodetails/african-female-child": .2, "macrodetails/asian-female-child": .3,
+               "macrodetails/universal-female-child-averagemuscle-averageweight": .6, "macrodetails/universal-female-child-averagemuscle-minweight": .4},
+        face={ "head/head-oval": .3},
+        expression={"mouth-corner-puller": .1, "eye-*-slit": .16},
+        wear={**FACE, "uniform": "outfit_female_elegantsuit01", "shoes": "shoes_shoes03"},
+        cloth=("uniform", "shoes"),
+        strands={"brows": {**BROWS, "count": 1900, "length": .006, "width": .00006},
+                 "hair": dict(where=scalp(.0), flow=to_plaits, count=30000, length=lambda p: np.linalg.norm(p - np.stack([np.where(p[:, 0] >= 0, .058, -.058), np.full(len(p), -.052), np.full(len(p), -.135)], 1), axis=1) * 1.25,
+                              lift=.008, mess=.03, clump=.05, width=.00010, segments=12, press=.02)},
+        extra={"plaits": plaits, "ribbons": hair_ribbons},
+        pose="stand", scale=1.05),
+}
+
+POSES = {
+    "rest": {
+        "upperarm01.L": [.20, -.97, .02], "upperarm02.L": [.20, -.97, .02], "lowerarm01.L": [.08, -.97, .20], "lowerarm02.L": [.08, -.97, .20], "wrist.L": [.02, -.97, .20],
+        "upperarm01.R": [-.20, -.97, .02], "upperarm02.R": [-.20, -.97, .02], "lowerarm01.R": [-.08, -.97, .20], "lowerarm02.R": [-.08, -.97, .20], "wrist.R": [-.02, -.97, .20],
+        "upperleg01.L": [.05, -1, .01], "upperleg02.L": [.05, -1, .01], "lowerleg01.L": [.01, -1, -.03], "lowerleg02.L": [.01, -1, -.03],
+        "upperleg01.R": [-.05, -1, .01], "upperleg02.R": [-.05, -1, .01], "lowerleg01.R": [-.01, -1, -.03], "lowerleg02.R": [-.01, -1, -.03],
+    },
+    "stand": {},
+}

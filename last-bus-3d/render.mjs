@@ -5,6 +5,7 @@
  *   node render.mjs --out frames                       every frame
  *   node render.mjs --out look --frames 40,120,200     chosen frames
  *   node render.mjs --out frames --range 0:119         a range, inclusive
+ *   node render.mjs --page studio.html --query who=pinu --out look --frames 0   a character on their own
  *   options: --width 1080  --samples 16  --view '{"eye":[..],"target":[..],"fov":40}'
  *
  * Frames that already exist are skipped, so an interrupted render can be resumed.
@@ -38,7 +39,7 @@ const page = await browser.newPage();
 page.setDefaultTimeout(0);
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log(m.text().slice(0, 3000)); });
 page.on('pageerror', e => console.log('page error', e.message));
-await page.goto(`http://127.0.0.1:${server.address().port}/index.html?w=${args.width ?? 1080}`);
+await page.goto(`http://127.0.0.1:${server.address().port}/${args.page ?? 'index.html'}?w=${args.width ?? 1080}${args.query ? '&' + args.query : ''}`);
 await page.waitForFunction(() => window.READY || window.FAILED);
 const total = await page.evaluate(() => { if (window.FAILED) throw new Error(window.FAILED); return window.FILM.frames; });
 
