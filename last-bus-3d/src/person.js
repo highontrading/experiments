@@ -55,11 +55,11 @@ function patch(material, { colour = '', rough = '', normal = '', direct = '', sc
 }
 
 /** Skin: pores, oil on the forehead and nose, and red light bleeding past the edge of the shadow. */
-function skinMaterial(map, { oil = 1, age = 0, scalp = [.05, .035, .028], part = 9, parting = 1, scar = false, blouse = -9 }, { eyes, scale }) {
+function skinMaterial(map, { oil = 1, age = 0, scalp = [.05, .035, .028], part = 9, parting = 1, scar = false, blouse = -9, bindi = false }, { eyes, scale }) {
 	const f = v => v.toFixed(4);
 	const m = new THREE.MeshPhysicalMaterial({ map, roughness: .52, specularIntensity: .75, sheen: .12, sheenRoughness: .5, sheenColor: new THREE.Color(.5, .28, .18) });
 	return patch(m, {
-		key: `skin${[oil, age, part, scar, blouse, scalp]}`, scalp: true,
+		key: `skin${[oil, age, part, scar, blouse, scalp, bindi, eyes]}`, scalp: true,
 		colour: `float blotch = n3( vRest * 34. ) * .6 + n3( vRest * 90. ) * .4;
 			diffuseColor.rgb *= mix( vec3( .90, .84, .80 ), vec3( 1.08, 1.05, 1.03 ), blotch );
 			vec3 face = ( vRest - vec3( ${eyes.map(f)} ) ) / ${f(scale)};
@@ -69,6 +69,7 @@ function skinMaterial(map, { oil = 1, age = 0, scalp = [.05, .035, .028], part =
 			${scar ? `float cut = abs( face.x - .0415 + .35 * ( face.y - .023 ) ) + .0006 * n3( vRest * 500. );
 			float scar = smoothstep( .0016, .0007, cut ) * smoothstep( .008, .012, face.y ) * smoothstep( .038, .032, face.y ) * step( 0., face.z + .06 );
 			diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .42, .24, .17 ), scar * .75 );` : ''}
+			${bindi ? 'diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .30, .012, .014 ), smoothstep( .0042, .0036, length( face.xy - vec2( 0., .0215 ) ) ) * step( 0., face.z ) );' : ''}
 			float shirtHere = step( vRest.y, ${f(blouse)} ) * step( .75, vRest.y ) * step( abs( vRest.x ), .11 );
 			diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .60, .58, .53 ), shirtHere );`,
 		rough: `roughnessFactor += .16 * ( n3( vRest * 420. ) - .5 ) + .10 * ( n3( vRest * 60. ) - .5 ) - ${(.10 * oil).toFixed(3)} * n3( vRest * 22. + 7. );`,
@@ -82,16 +83,17 @@ function skinMaterial(map, { oil = 1, age = 0, scalp = [.05, .035, .028], part =
 }
 
 /** Woven cotton. `paint` is GLSL that may recolour by vRest. */
-function clothMaterial(map, { colour = '', key, tint = 0xffffff, normalMap = null, roughness = .92 }) {
+function clothMaterial(map, { colour = '', key, tint = 0xffffff, normalMap = null, roughness = .92, pieces = false, rough = '', uv = false, weave = 1 }) {
 	const m = new THREE.MeshStandardMaterial({ map, color: tint, roughness, normalMap, side: THREE.DoubleSide });
 	if (normalMap) m.normalScale.set(1.1, 1.1);
+	if (uv) m.defines = { USE_UV: '' };
 	return patch(m, {
-		key: 'cloth' + key,
+		key: 'cloth' + key, scalp: pieces, rough,
 		colour: `${colour}
 			float wear = n3( vRest * 9. ) * .5 + n3( vRest * 31. ) * .3 + n3( vRest * 120. ) * .2;
 			diffuseColor.rgb *= .74 + .52 * wear;`,
 		normal: `vec2 thread = vec2( vRest.x + vRest.z, vRest.y ) * 5200.;
-			normal = tilt( - vViewPosition, normal, ( sin( thread.x ) * sin( thread.y ) ) * .000035 + n3( vRest * 48. ) * .0016 + n3( vRest * 130. ) * .0005 );`,
+			normal = tilt( - vViewPosition, normal, ( sin( thread.x ) * sin( thread.y ) ) * ${(.000035 * weave).toFixed(7)} + n3( vRest * 48. ) * .0016 + n3( vRest * 130. ) * .0005 );`,
 		direct: `reflectedLight.directDiffuse += .10 * saturate( ( ndl + .35 ) / 1.35 ) * directLight.color * BRDF_Lambert( material.diffuseColor );`,
 	});
 }
@@ -109,7 +111,7 @@ const strandMaterial = (root, tip) => {
 };
 
 /** How each character is dressed and coloured. */
-const LOOKS = {
+export const LOOKS = {
 	kishan: {
 		skin: { mix: ['young_african_male', 'middleage_caucasian_male', .5], tone: '#dcc0a2' }, oil: 1, age: .25, hair: [[.006, .005, .0045], [.014, .011, .009]], brows: [[.008, .006, .005], [.018, .014, .011]], part: .030, scar: true,
 		moustache: [[.010, .008, .007], [.022, .017, .013]], stubble: [[.018, .015, .013], [.03, .025, .02]], uniform: 'khaki',
@@ -128,9 +130,73 @@ LOOKS.meera = {
 	part: 0, parting: .55, iris: .6, shares: { hair: 6, braid: 5 }, uniform: 'watchcoat',
 };
 
-const HAIRS = new Set(['stubble', 'lashes', 'hair', 'loose', 'braid', 'brows', 'moustache']);
+// The Village Under the Lake
+const VILLAGERS = {
+	baba: { skin: { mix: ['old_asian_male', 'old_african_male', .42], tone: '#cfae90' }, oil: .4, age: .9, grey: .78, uniform: 'kurta' },
+	rane: { skin: { mix: ['middleage_caucasian_male', 'middleage_african_male', .42], tone: '#d8bb9c' }, oil: .8, age: .45, hair: [[.030, .028, .026], [.16, .155, .15]], scalp: [.07, .055, .045], brows: [[.02, .018, .016], [.09, .085, .08]], moustache: [[.03, .028, .026], [.20, .19, .18]], stubble: [[.05, .045, .04], [.12, .11, .10]], part: .030, uniform: 'raincoat' },
+	joshi: { skin: { mix: ['old_african_male', 'old_asian_male', .5], tone: '#d0b092' }, oil: .5, age: 1, grey: .9, uniform: 'postman', capColour: [.20, .145, .075] },
+	aaji: { skin: { mix: ['old_asian_female', 'old_african_female', .45], tone: '#d3b294' }, oil: .35, age: 1, hair: [[.50, .49, .47], [.80, .78, .75]], scalp: [.40, .33, .28], brows: [[.30, .28, .26], [.5, .48, .46]], part: 0, parting: 1.2, shares: { hair: 4, braid: 3 }, uniform: 'blouse', blouseColour: [.16, .035, .045], saree: { cloth: [.46, .43, .37], border: [.23, .035, .045], fold: 0 } },
+	aai: { skin: { mix: ['young_asian_female', 'young_african_female', .40], tone: '#dcc1a6' }, oil: .4, age: .15, hair: [[.005, .004, .0035], [.013, .009, .007]], brows: [[.008, .006, .005], [.016, .011, .009]], part: 0, parting: .55, iris: .6, shares: { hair: 6, braid: 3 }, uniform: 'blouse', blouseColour: [.24, .13, .03], saree: { cloth: [.018, .115, .060], border: [.40, .22, .045], fold: 1 }, bindi: true },
+	chotu: { skin: { mix: ['young_african_male', 'young_asian_male', .5], tone: '#dfc0a2' }, oil: .5, age: 0, hair: [[.005, .004, .0035], [.016, .012, .009]], brows: [[.008, .006, .005], [.016, .011, .009]], part: .022, parting: .25, scalp: [.02, .014, .012], shares: { hair: 3 }, uniform: 'halfshirt' },
+	meeru: { skin: { mix: ['young_asian_female', 'young_african_female', .45], tone: '#dcc1a6' }, oil: .4, age: 0, hair: [[.005, .004, .0035], [.013, .009, .007]], brows: [[.008, .006, .005], [.016, .011, .009]], part: 0, parting: .55, iris: .6, shares: { hair: 4, braid: 3 }, uniform: 'frock' },
+	constable: { skin: { mix: ['middleage_african_male', 'middleage_caucasian_male', .45], tone: '#d2b192' }, oil: .9, age: .35, hair: [[.006, .005, .0045], [.014, .011, .009]], brows: [[.008, .006, .005], [.018, .014, .011]], moustache: [[.008, .006, .005], [.018, .014, .011]], stubble: [[.018, .015, .013], [.03, .025, .02]], uniform: 'khaki', capColour: [.27, .19, .098] },
+};
+for (const [name, look] of Object.entries(VILLAGERS)) {
+	if (look.grey) { const g = look.grey; Object.assign(look, { hair: [[.20 * g, .195 * g, .185 * g], [.66 * g, .64 * g, .60 * g]], scalp: [.19, .15, .12], brows: [[.07, .065, .06], [.28, .27, .255]], moustache: [[.24 * g, .23 * g, .215 * g], [.70 * g, .675 * g, .64 * g]], stubble: [[.25, .24, .225], [.45, .435, .41]] }); }
+	LOOKS[name] = look;
+}
+const DARK = { hair: LOOKS.kishan.hair, brows: LOOKS.kishan.brows, moustache: LOOKS.kishan.moustache, stubble: LOOKS.kishan.stubble, scalp: undefined, age: .1 };
+LOOKS.youngbaba = { ...LOOKS.baba, ...DARK }; LOOKS.youngrane = { ...LOOKS.rane, ...DARK, uniform: 'suit' };
+// Neighbours: the same bodies in other clothes, for doorways and for the row of lamps
+LOOKS.aaji2 = { ...LOOKS.aaji, hair: [[.10, .095, .09], [.45, .44, .42]], blouseColour: [.03, .05, .10], saree: { cloth: [.10, .13, .24], border: [.42, .36, .24], fold: 0 } };
+LOOKS.aai2 = { ...LOOKS.aai, blouseColour: [.05, .05, .05], saree: { cloth: [.30, .075, .035], border: [.05, .06, .05], fold: 1 } };
+LOOKS.aai3 = { ...LOOKS.aai, blouseColour: [.10, .03, .08], saree: { cloth: [.20, .12, .22], border: [.36, .28, .10], fold: 1 } };
+LOOKS.baba2 = { ...LOOKS.baba, uniform: 'kurtaBlue' }; LOOKS.baba3 = { ...LOOKS.youngbaba, uniform: 'kurtaBrown' };
 
+export const HAIRS = new Set(['stubble', 'lashes', 'hair', 'loose', 'braid', 'brows', 'moustache']);
+
+const scan = (n, normal = true) => Promise.all([loadTexture(TEX + n + '.jpg', { srgb: true, repeat: false }), normal ? loadTexture(TEX + n.replace(/_(dye|solid)$/, '') + '_normal.jpg', { repeat: false }) : null]);
+const kurta = (key, cloth, legs) => async () => {
+	const [map, normalMap] = await scan('outfit_male_casualsuit03_solid');
+	return clothMaterial(map, { key, normalMap, pieces: true, colour: `float l = clamp( dot( diffuseColor.rgb, vec3( .3, .6, .1 ) ) * 3., .55, 1.15 );
+		diffuseColor.rgb = mix( vec3( ${cloth.join()} ), vec3( ${legs.join()} ), step( .5, vScalp ) ) * l;` });
+};
 const UNIFORMS = {
+	kurta: kurta('kurta', [.33, .295, .235], [.27, .25, .215]), kurtaBlue: kurta('kurtaBlue', [.13, .17, .22], [.36, .34, .30]), kurtaBrown: kurta('kurtaBrown', [.20, .13, .075], [.30, .28, .24]),
+	// A long rubberised raincoat over a shirt and tie, wet
+	raincoat: async () => {
+		const [map, normalMap] = await scan('outfit_toigo_male_double-breasted_suit');
+		const m = clothMaterial(map, { key: 'raincoat', normalMap, pieces: true, weave: .2, colour: `vec3 c = diffuseColor.rgb; float l = clamp( pow( dot( c, vec3( .3, .6, .1 ) ) * 11., 1.6 ), .25, 1.7 ), p = floor( vScalp + .5 );
+			float coat = step( .5, p ) * step( p, 11.5 );
+			vec3 shirt = p > 13.5 && p < 14.5 ? vec3( .42, .43, .42 ) : ( p > 14.5 ? vec3( .40 ) : vec3( .10, .022, .020 ) );
+			diffuseColor.rgb = mix( p < .5 ? vec3( .030, .031, .034 ) * l : shirt, vec3( .046, .050, .040 ) * l, coat );`,
+			rough: 'if ( vScalp > .5 && vScalp < 11.5 ) roughnessFactor = .50 + .16 * n3( vRest * 26. );' });
+		return m;
+	},
+	suit: async () => {
+		const [map, normalMap] = await scan('outfit_toigo_male_double-breasted_suit');
+		return clothMaterial(map, { key: 'suit', normalMap, pieces: true, colour: `float l = clamp( dot( diffuseColor.rgb, vec3( .3, .6, .1 ) ) * 9., .5, 1.3 ), p = floor( vScalp + .5 ); diffuseColor.rgb = p > 11.5 ? vec3( .40 ) : vec3( .05, .045, .04 ) * l;` });
+	},
+	postman: async () => {
+		const [map, normalMap] = await scan('outfit_male_casualsuit05_solid');
+		return clothMaterial(map, { key: 'postman', normalMap, pieces: true, colour: `float l = clamp( dot( diffuseColor.rgb, vec3( .3, .6, .1 ) ) * 6., .55, 1.3 ), p = floor( vScalp + .5 );
+			diffuseColor.rgb = ( p == 1. ? vec3( .225, .160, .082 ) : p == 3. ? vec3( .19, .135, .072 ) : vec3( .36, .33, .28 ) ) * l;` });
+	},
+	blouse: async look => {
+		const [map, normalMap] = await scan('outfit_female_casualsuit01_solid');
+		return clothMaterial(map, { key: 'blouse' + look.blouseColour, normalMap, pieces: true, colour: `diffuseColor.rgb = mix( vec3( ${look.blouseColour.join()} ), vec3( ${look.saree.cloth.map(v => (v * .7).toFixed(4)).join()} ), step( .5, vScalp ) );` });
+	},
+	halfshirt: async () => {
+		const [map, normalMap] = await scan('outfit_female_casualsuit01_solid');
+		return clothMaterial(map, { key: 'halfshirt', normalMap, pieces: true, colour: `float check = max( smoothstep( .86, .95, sin( vRest.y * 330. ) ), smoothstep( .86, .95, sin( vRest.x * 330. ) ) );
+			diffuseColor.rgb = vScalp < .5 ? mix( vec3( .50, .44, .33 ), vec3( .20, .07, .05 ), check * .8 ) : vec3( .045, .052, .085 );` });
+	},
+	frock: async () => {
+		const [map] = await scan('outfit_wdg_mycenaean_tunic_solid', false);
+		return clothMaterial(map, { key: 'frock', colour: `vec3 cell = vRest * 62.; cell.x = abs( vRest.x ) > .135 ? vRest.z * 62. : atan( vRest.x, vRest.z ) * 7.; vec2 q = fract( cell.xy ) - .5; float id = h31( vec3( floor( cell.xy ), 1. ) );
+			float petal = .20 + .08 * sin( atan( q.y, q.x ) * 5. ); float bloom = smoothstep( petal, petal - .06, length( q ) ) * step( .45, id );
+			diffuseColor.rgb = mix( vec3( .58, .42, .16 ), vec3( .52, .06, .05 ), bloom );` });
+	},
 	// Baba's old field jacket over a maroon kurta. The scan's own colours say which part is which.
 	watchcoat: async () => {
 		const [map, normalMap] = await Promise.all([loadTexture(TEX + 'outfit_male_casualsuit05.jpg', { srgb: true, repeat: false }), loadTexture(TEX + 'outfit_male_casualsuit05_normal.jpg', { repeat: false })]);
@@ -172,18 +238,17 @@ const UNIFORMS = {
 	},
 };
 
-/** Load a character built by people.py. */
-export async function loadPerson(name, file = name) {
-	const look = LOOKS[name];
-	const [info, data] = await Promise.all([fetch(`baked/people/${file}.json`).then(r => r.json()), fetch(`baked/people/${file}.bin`).then(r => r.arrayBuffer())]);
+/** Everything a character is dressed in and made of. */
+export async function dress(look, info) {
 	const png = (f, o = {}) => loadTexture(TEX + f, { srgb: true, repeat: false, anisotropy: 8, ...o });
 	const cards = (map, color, roughness = .55) => new THREE.MeshStandardMaterial({ map, color, roughness, alphaTest: .32, side: THREE.DoubleSide });
-	const [skin, eye, lash, uniform, shoe] = await Promise.all([
-		skinTexture(look.skin), png('eyes_blackbrown.png'), png('eyelashes_eyelashes02.png'), UNIFORMS[look.uniform](), png('outfit_shoes06.jpg')]);
+	const [skin, eye, lash, uniform, shoe, teeth, tongue] = await Promise.all([
+		skinTexture(look.skin), png('eyes_blackbrown.png'), png('eyelashes_eyelashes02.png'), UNIFORMS[look.uniform](look), png('outfit_shoes06.jpg'), png('teeth_teeth_base.png'), png('tongue_tongue01.jpg')]);
 	const materials = {
 		skin: skinMaterial(skin, look, info),
 		eyes: new THREE.MeshPhysicalMaterial({ map: eye, roughness: .22, clearcoat: 1, clearcoatRoughness: .03, color: look.iris ? 0xd8cec4 : 0xb8aca4, alphaTest: .2 }),
 		lashes: Object.assign(cards(lash, 0x0c0908), look.moustache ? { alphaTest: .75 } : {}),
+		teeth: new THREE.MeshPhysicalMaterial({ map: teeth, color: 0xd8c8b0, roughness: .35 }), tongue: new THREE.MeshStandardMaterial({ map: tongue, color: 0x7a4a44, roughness: .45 }),
 		strap: new THREE.MeshStandardMaterial({ color: 0x2a1509, roughness: .45, side: THREE.DoubleSide }),
 		plaits: new THREE.MeshStandardMaterial({ color: 0x15100d, roughness: .38 }),
 		ribbons: new THREE.MeshStandardMaterial({ color: 0x7a0f12, roughness: .5, side: THREE.DoubleSide }),
@@ -191,16 +256,34 @@ export async function loadPerson(name, file = name) {
 		gold: new THREE.MeshStandardMaterial({ color: 0xe0a848, roughness: .25, metalness: .6 }),
 		shawl: clothMaterial(null, { key: 'shawl', roughness: 1, colour: `float yarn = n3( vRest * vec3( 900., 260., 900. ) );
 			diffuseColor.rgb = vec3( .150, .022, .026 ) * ( .55 + .9 * yarn );` }),
-		cap: clothMaterial(null, { key: 'cap', colour: 'diffuseColor.rgb = vec3( .66, .62, .54 );' }),
+		cap: clothMaterial(null, { key: 'cap' + look.capColour, uv: !!look.capColour, colour: `diffuseColor.rgb = vec3( ${(look.capColour ?? [.66, .62, .54]).join()} ); ${look.uniform === 'khaki' && look.capColour ? 'if ( vUv.y > 1.5 || vUv.y < .30 ) diffuseColor.rgb = vec3( .02, .014, .010 );' : ''}` }),
+		glasses: new THREE.MeshStandardMaterial({ color: 0x6d6a62, roughness: .28, metalness: .9 }),
+		lens: new THREE.MeshPhysicalMaterial({ color: 0x0a0c0c, roughness: .04, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .16, depthWrite: false }),
 	};
+	if (look.saree) {                                             // cotton with a woven border; the free end has the widest one
+		const f = c => c.map(v => v.toFixed(4)).join(), { cloth, border, fold } = look.saree, make = free => clothMaterial(null, { key: 'saree' + free + cloth + border, uv: true, roughness: .8, weave: 1.4, colour: `
+			float e = ${free ? 'min( vUv.x, 1. - vUv.x ) * .26' : 'vUv.y * .95'}, edge = smoothstep( .036, .033, e ) * ( 1. - .7 * smoothstep( .0025, .0015, abs( e - .026 ) ) );
+			${free ? 'float tail = smoothstep( .885, .89, vUv.y ); edge = max( edge, tail * ( .55 + .45 * step( .3, fract( vUv.y * 90. ) ) ) );' : ''}
+			float buti = ${fold ? 'smoothstep( .012, .006, length( ( fract( vec2( vRest.x + vRest.z * .7, vRest.y ) * 11. + vec2( .5 * mod( floor( vRest.y * 11. ), 2. ), 0. ) ) - .5 ) / vec2( 11., 11. ) ) - .003 )' : '0.'};
+			diffuseColor.rgb = mix( vec3( ${f(cloth)} ), vec3( ${f(border)} ), max( edge, buti * .7 ) );` });
+		materials.saree = make(0); materials.pallu = make(1);
+	}
 	if (look.hair) materials.braid = materials.loose = strandMaterial(...look.hair);
 	if (look.iris) materials.eyes.onBeforeCompile = s => {      // darker irises than the scan has
 		s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
 			diffuseColor.rgb *= mix( ${look.iris.toFixed(2)}, 1., smoothstep( .05, .15, dot( diffuseColor.rgb, vec3( .3, .6, .1 ) ) ) );`);
 	};
 	for (const k of ['moustache', 'stubble', 'hair', 'brows']) if (look[k]) materials[k] = strandMaterial(...look[k]);
+	if (look.hair) materials.plaits.color.setRGB(...look.hair[0].map(v => v * .8 + .003));
 	if (materials.brows) materials.brows.specularIntensity = .12;
-	const group = new THREE.Group();
+	return materials;
+}
+
+/** Load a character built and posed by people.py. */
+export async function loadPerson(name, file = name) {
+	const look = LOOKS[name];
+	const [info, data] = await Promise.all([fetch(`baked/people/${file}.json`).then(r => r.json()), fetch(`baked/people/${file}.bin`).then(r => r.arrayBuffer())]);
+	const materials = await dress(look, info), group = new THREE.Group();
 	for (const [key, m] of Object.entries(info.meshes)) {
 		const g = new THREE.BufferGeometry();
 		const at = (offset, n) => new THREE.BufferAttribute(new Float32Array(data, offset, m.count * n), n);

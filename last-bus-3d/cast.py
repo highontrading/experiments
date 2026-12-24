@@ -498,3 +498,7 @@ POSES = {
         "spine04": (.10, 0, 0), "spine03": (.10, 0, 0), "spine02": (.08, 0, 0), "neck01": (.20, 0, 0), "head": (.22, .04, .04),
     },
 }
+
+from village_cast import VILLAGE  # noqa: E402  (it uses the helpers above)
+
+CAST.update(VILLAGE)
