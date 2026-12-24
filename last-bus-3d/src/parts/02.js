@@ -36,7 +36,7 @@ export default [
 		enter: async w => {
 			await w.night(1); clear(w); sharp(w, 4096);
 			const end = new THREE.Mesh(new THREE.CircleGeometry(.00318, 24), new THREE.MeshStandardMaterial({ color: 0x0b0a0a, roughness: .5, side: THREE.DoubleSide })); end.position.set(.235, .010, .0799); end.rotation.y = -.24; w.phone.group.add(end); w.props.push(end);
-		}, tick: (t, w) => w.phone.ring(t - .1),
+		}, tick: (t, w) => { sharp(w, t < 1.4 ? 4096 : 1024); w.phone.ring(t - .1); },
 		cast: { meera: t => ({ at: [.24, 0, -.42], turn: .1, lean: [.12, 0, 0], look: [.36, .95, .16], face: { fear: .42, open: -.24 }, handR: { at: between([.10, .98, -.10], [.30, 1.04, .08], smooth(2.2, 3.5, t)), palm: [0, -1, .1], dir: [.35, -.12, .9], curl: .28 } }) } }),
 	// 3 I picked it up.
 	watch({ eye: [[.16, 1.36, .74], [.12, 1.40, .62]], target: (p, t) => between([.24, 1.12, -.20], [.17, 1.32, -.36], smooth(.1, 1.0, t)), fov: 38, enter: async (w, a) => { await w.night(1); clear(w); holdReceiver(a.meera, w); },
