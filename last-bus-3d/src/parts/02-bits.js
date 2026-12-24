@@ -16,8 +16,10 @@ SKIES.early = { ...SKIES.dawn, to: [.80, .50, -.42], light: [1, .70, .48], power
 
 export const water = (more = {}) => new THREE.MeshPhysicalMaterial({ color: 0xdfeef2, roughness: .03, transparent: true, opacity: .42, clearcoat: 1, clearcoatRoughness: .02, specularIntensity: 1, depthWrite: false, ...more });
 
+/** listen() with the ear piece on the ear itself: measured on the posed head, that is lower, further back and further out. */
+export function low(at, turn, h = 1.54) { const l = listen(at, turn, h); l.handR.at = V(...l.handR.at).add(V(-.034, -.056, -.018).applyAxisAngle(V(0, 1, 0), turn)).toArray(); return l; }
 /** The receiver at the ear, with the elbow out to the side, so that the arm does not hide the face. */
-export function atEar(at, turn, h = 1.54) { const l = listen(at, turn, h); l.handR.elbow = V(-1, -.35, -.12).applyAxisAngle(V(0, 1, 0), turn).toArray(); return l; }
+export function atEar(at, turn, h = 1.54) { const l = low(at, turn, h); l.handR.elbow = V(-1, -.35, -.12).applyAxisAngle(V(0, 1, 0), turn).toArray(); return l; }
 
 /** The hand with the receiver, from the cradle (k = 0) to the ear (k = 1). `rest` is where the receiver lies. */
 export function lift(at, turn, rest, k, h = 1.54) {
