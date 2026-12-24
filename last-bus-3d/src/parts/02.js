@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { marble, padlock, schoolBag } from '../props.js';
 import { plain } from '../room.js';
 import { SKIES } from '../shore.js';
-import { squat, stroll } from '../moves.js';
+import { combed, squat, stroll } from '../moves.js';
 import { mix, smooth } from '../util.js';
 import { atEar, ceilings, floorOf, holdReceiver, lift, low, grains, runningWater, soft, steelGlass, talk, washed, wetRing } from './02-bits.js';
 
@@ -63,7 +63,7 @@ export default [
 	shore({ eye: move(1, [-5.4, 10.6, 3.4], [-4.6, 10.6, 3.8]), target: move(1, [5, 2.6, .8], [6, 2.6, .7]), fov: 50, exposure: 1.15, shadow: 34, enter: (w, a) => { go = stroll([w.front(1, -1.2, 5.6), w.front(1, 3, 5.2), w.front(2, -2, 5.2)].map(p => [p.x, p.z]), { ground: w.stand, from: -2, speed: 1.0 }); },
 		cast: { meera: t => go(t) } }),
 	// 9 An old woman, Savitri Aaji, gave me tea.
-	shore({ sky: 'early', eye: move(2, [-.62, 5.95, 1.76], [-.48, 5.80, 1.72]), target: move(2, [.62, 3.9, .97], [.62, 3.85, .99]), fov: 47, exposure: 1.35, shadow: 7, enter: (w, a) => { glass = a.aaji.hold('R', steelGlass(), { at: [0, 0, .036] }); bare(glass); soft(w, F(w, 2, -.6, 5.2, 1.7), 1.4); },
+	shore({ sky: 'early', eye: move(2, [-.62, 5.95, 1.76], [-.48, 5.80, 1.72]), target: move(2, [.62, 3.9, .97], [.62, 3.85, .99]), fov: 47, exposure: 1.35, shadow: 7, enter: (w, a) => { combed(a.meera); glass = a.aaji.hold('R', steelGlass(), { at: [0, 0, .036] }); bare(glass); soft(w, F(w, 2, -.6, 5.2, 1.7), 1.4); },
 		cast: {
 			meera: (t, w) => { const p = F(w, 2, .34, 4.82); return { at: p, turn: faces(w, 2, .38, -1), look: F(w, 2, .80, 3.62, 1.30), handR: { at: between(F(w, 2, .60, 4.55, .85), F(w, 2, .62, 4.33, 1.00), smooth(.5, 2.2, t)), palm: way(w, 2, -1, 0), dir: way(w, 2, .1, -1), curl: .4 } }; },
 			aaji: (t, w) => { const k = smooth(.0, 1.3, t); return { at: F(w, 2, .80, 3.62), turn: faces(w, 2, -.30, 1), look: F(w, 2, .34, 4.82, 1.42), face: { smile: .55 }, lean: [.12 * k, 0, 0], handR: { at: between(F(w, 2, .58, 3.90, .92), F(w, 2, .52, 4.10, 1.04), k), dir: way(w, 2, -.15, 1), palm: way(w, 2, 1, .15), curl: .62 } }; } } }),
@@ -100,7 +100,7 @@ export default [
 	shore({ sky: 'grey', fov: (p, t) => (t < 1.375 ? 40 : t < 3.375 ? 46 : 44), shake: .8, shadow: 9, aperture: .005, exposure: (p, t) => (cut18(t).k === 'door' ? 2.3 : 1.8),
 		eye: (p, t, w) => { const c = cut18(t); if (c.k === 'side') return go(t).at.map((v, i) => v + F(w, 2, .55, 7.1, 1.36)[i] - F(w, 2, 0, 5.0)[i]); if (c.k === 'door') return F(w, c.n, -1.05 + .42 * c.p, 4.7, 1.55); const m = go(t).at; return m.map((v, i) => v + F(w, 9, -1.9, 5.75, 1.62)[i] - F(w, 9, 0, 5.0)[i]); },
 		target: (p, t, w) => { const c = cut18(t); if (c.k === 'side') return go(t).at.map((v, i) => v + (i === 1 ? 1.18 : 0)); if (c.k === 'door') return F(w, c.n, -.72 + .42 * c.p, 2.0, 1.62); return F(w, 10, -.8, 3.2, 1.25); },
-		enter: w => { const a = [w.front(2, -1, 5), w.front(3, -1, 5)], b = [w.front(9, -1.2, 5), w.front(10, -.6, 5)], A = stroll(a.map(p => [p.x, p.z]), { ground: w.stand, from: -2, speed: 1.75 }), B = stroll(b.map(p => [p.x, p.z]), { ground: w.stand, from: 1.2, speed: 1.75 }); go = t => (t < 1.375 ? A(t) : B(t)); },
+		enter: (w, who) => { combed(who.meera); const a = [w.front(2, -1, 5), w.front(3, -1, 5)], b = [w.front(9, -1.2, 5), w.front(10, -.6, 5)], A = stroll(a.map(p => [p.x, p.z]), { ground: w.stand, from: -2, speed: 1.75 }), B = stroll(b.map(p => [p.x, p.z]), { ground: w.stand, from: 1.2, speed: 1.75 }); go = t => (t < 1.375 ? A(t) : B(t)); },
 		cast: { meera: (t, w) => { const c = cut18(t), g = go(t); return { ...g, hidden: c.k === 'door', lean: [.10, 0, 0], look: F(w, t < 1.375 ? 4 : 10, -.8, 3, 1.35), face: { fear: .45, open: -.20 } }; } } }),
 	// 19 Number ten. Locked. But its bulb was burning, and somebody had washed the step.
 	shore({ sky: 'grey', eye: move(10, [.40, 6.3, 1.45], [-.55, 4.25, 1.40]), fov: 42, shadow: 7, aperture: .005, exposure: 1.1,
