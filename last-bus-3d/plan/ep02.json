@@ -1,0 +1,198 @@
+{
+ "number": 2,
+ "title": "The 1979 Coin",
+ "length": 88.6,
+ "next": "What happened on the 14th of July?",
+ "question": "Would you ask the driver?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "bus",
+   "camera": "Macro, coin on the seat",
+   "picture": "The 1979 coin in a drop of water, last night's seat behind it",
+   "light": "Bulb amber. Bell twice, punch",
+   "end": 4.41,
+   "says": "Last night, I broke the rule."
+  },
+  {
+   "start": 4.41,
+   "set": "road",
+   "camera": "Long lens, headlight view",
+   "picture": "The waving woman, brighter for one frame of lightning, then an empty road",
+   "light": "Lightning. Rain",
+   "end": 9.21,
+   "says": "I stopped at milestone thirteen, for a woman who was not there."
+  },
+  {
+   "start": 9.21,
+   "set": "depot",
+   "camera": "Wide, morning",
+   "picture": "Kishan small in front of the big desk. Shinde Saheb behind it, gold glasses",
+   "light": "Morning through the barred window. Depot yard",
+   "end": 13.53,
+   "says": "In the morning, I showed her coin to Shinde Saheb, the depot manager."
+  },
+  {
+   "start": 13.53,
+   "set": "depot",
+   "camera": "Close on Shinde's glasses",
+   "picture": "The coin reflected in both lenses",
+   "light": "Window light",
+   "end": 15.13,
+   "says": "He went pale."
+  },
+  {
+   "start": 15.13,
+   "set": "depot",
+   "camera": "Close on the drawer",
+   "picture": "Red logbook in, drawer shut, key turned",
+   "light": "Window light. Key",
+   "end": 20.65,
+   "says": "He locked a red logbook in his drawer, and said: do your job, and forget the coin."
+  },
+  {
+   "start": 20.65,
+   "set": "ghat",
+   "camera": "High wide",
+   "picture": "The small lit bus on the second bend",
+   "light": "Moon and cloud. Engine climbing",
+   "end": 25.37,
+   "says": "I needed the job. So that night, I sat behind Tukaram again, and"
+  },
+  {
+   "start": 25.37,
+   "set": "road",
+   "camera": "Side tracking from the bus window",
+   "picture": "Milestones 10, 11 and 12 pass through the light, one by one",
+   "light": "Headlights. Wind",
+   "end": 30.57,
+   "says": "watched the stones go by. Ten. Eleven. Twelve."
+  },
+  {
+   "start": 30.57,
+   "set": "bus",
+   "camera": "Close on Kishan's hand",
+   "picture": "His hand hangs beside the bell cord and does not touch it",
+   "light": "Bulb amber",
+   "end": 32.97,
+   "says": "This time, I did not pull the bell."
+  },
+  {
+   "start": 32.97,
+   "set": "cab",
+   "camera": "Low by the pedals",
+   "picture": "Tukaram's foot is on the accelerator. The bus stops anyway",
+   "light": "Dials. Air brake, silence",
+   "end": 36.01,
+   "says": "The bus stopped by itself."
+  },
+  {
+   "start": 36.01,
+   "set": "bus",
+   "camera": "From the aisle, facing the door",
+   "picture": "A thin shape in a long grey coat against the headlit fog, cane, tin lunch box",
+   "light": "Strong backlight, face in shadow. Door",
+   "end": 43.61,
+   "says": "The door folded open. A thin man in a grey coat climbed in, with a schoolteacher's cane and a tin lunch box."
+  },
+  {
+   "start": 43.61,
+   "set": "bus",
+   "camera": "Macro on the cane tip",
+   "picture": "Water runs down the cane onto the floor",
+   "light": "Bulb amber. Drips",
+   "end": 46.97,
+   "says": "Rain dripped from him. He held out a coin."
+  },
+  {
+   "start": 46.97,
+   "set": "bus",
+   "camera": "Close on an old palm",
+   "picture": "A second 1979 coin",
+   "light": "Bulb amber. Coin",
+   "end": 49.43,
+   "says": "Nineteen seventy-nine."
+  },
+  {
+   "start": 49.43,
+   "set": "bus",
+   "camera": "Over Kishan's shoulder",
+   "picture": "Masterji looks up. Rimless eyes, polite, tired",
+   "light": "One bulb above, deep eye shadows",
+   "end": 55.03,
+   "says": "Where to, Masterji, I asked. Ghatmali, he said. Same as last time."
+  },
+  {
+   "start": 55.03,
+   "set": "bus",
+   "camera": "Macro on the punch",
+   "picture": "Two holes, side by side",
+   "light": "Bulb amber. Punch, punch",
+   "end": 58.35,
+   "says": "I punched his ticket, twice, like I always do."
+  },
+  {
+   "start": 58.35,
+   "set": "bus",
+   "camera": "Close on Masterji, slow push",
+   "picture": "He smiles at the hands, not at the face",
+   "light": "Failing bulb",
+   "end": 63.31,
+   "says": "He stared at my hands. Dattu punched them twice too, he said."
+  },
+  {
+   "start": 63.31,
+   "set": "bus",
+   "camera": "Close on Kishan",
+   "picture": "The scar, the eyes, no blink",
+   "light": "Amber from one side. Low drone",
+   "end": 65.63,
+   "says": "Dattu was my father's name."
+  },
+  {
+   "start": 65.63,
+   "set": "home",
+   "camera": "Memory: photograph on the wall",
+   "picture": "A young conductor holding a small boy, both faces lost in glare",
+   "light": "Sepia lamp light",
+   "end": 69.19,
+   "says": "My father went missing when I was three years old."
+  },
+  {
+   "start": 69.19,
+   "set": "bus",
+   "camera": "Two shot in profile, dark between them",
+   "picture": "Kishan and Masterji, black window behind them with only one reflection",
+   "light": "Bulb amber",
+   "end": 72.55,
+   "says": "How do you know him, I asked. He smiled."
+  },
+  {
+   "start": 72.55,
+   "set": "cab",
+   "camera": "From the last row, long lens",
+   "picture": "Tukaram far away, a small lit figure at the end of the bus",
+   "light": "Tunnel of bulbs",
+   "end": 77.79,
+   "says": "Ask your driver, he said, where he was on the fourteenth of July."
+  },
+  {
+   "start": 77.79,
+   "set": "cab",
+   "camera": "Slow push on the mirror",
+   "picture": "Kishan's own eyes in the mirror strip",
+   "light": "Amber. Music stops",
+   "end": 79.35,
+   "says": "I looked into the mirror."
+  },
+  {
+   "start": 79.35,
+   "set": "cab",
+   "camera": "Same shot, rack focus",
+   "picture": "In the same mirror, Tukaram's eyes, fixed on us",
+   "light": "Dials from below. One low hit",
+   "end": 84.62,
+   "says": "Tukaram was already looking back at me."
+  }
+ ]
+}

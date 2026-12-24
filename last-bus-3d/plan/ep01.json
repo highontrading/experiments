@@ -1,0 +1,216 @@
+{
+ "number": 1,
+ "title": "The Rule",
+ "length": 98.2,
+ "next": "Who was she?",
+ "question": "Would you have stopped?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "road",
+   "camera": "Low, slow push in, 35 mm",
+   "picture": "Milestone 13 in heavy rain, red top shining. Headlights sweep across it and move on.",
+   "light": "Cold blue, one warm sweep. Bell twice, ticket punch, rain",
+   "end": 4.81,
+   "says": "I was told one thing on my first night."
+  },
+  {
+   "start": 4.81,
+   "set": "cab",
+   "camera": "Slow tilt down from the painted rule to the back of Tukaram's cap",
+   "picture": "NEVER STOP AT MILESTONE 13 above the windscreen, wipers beating behind it",
+   "light": "Bulb amber inside, blue road outside. Engine",
+   "end": 7.77,
+   "says": "Never stop at milestone thirteen."
+  },
+  {
+   "start": 7.77,
+   "set": "home",
+   "camera": "Wide from the door, very slow push",
+   "picture": "One lamp. Pinu asleep on her schoolbooks at the table. Kishan's back as he buttons a uniform one size too big",
+   "light": "Oil lamp only. Rain on the roof, a clock",
+   "end": 14.57,
+   "says": "Sonwadi, nineteen ninety-six. My wife was gone, and my daughter Pinu was ten."
+  },
+  {
+   "start": 14.57,
+   "set": "home",
+   "camera": "Close on the table",
+   "picture": "Fee notice with a date circled in red, crayons, Pinu's sleeping hand",
+   "light": "Oil lamp. Clock",
+   "end": 19.93,
+   "says": "Her school fees were due in nine days. So I took the only job left."
+  },
+  {
+   "start": 19.93,
+   "set": "home",
+   "camera": "Medium close, mirror shot",
+   "picture": "Kishan in a small wall mirror, lifting the leather bag over his head. We see the scar in his eyebrow",
+   "light": "Oil lamp from one side",
+   "end": 22.81,
+   "says": "Conductor, on the last night bus."
+  },
+  {
+   "start": 22.81,
+   "set": "yard",
+   "camera": "Low wide, bus towers over camera",
+   "picture": "Bus 4417 in the wet depot yard, headlights come on, GHATMALI board lights up",
+   "light": "Tungsten and blue rain. Engine starts",
+   "end": 26.37,
+   "says": "Bus forty-four seventeen. Eleven-forty."
+  },
+  {
+   "start": 26.37,
+   "set": "ghat",
+   "camera": "High wide, slow drift",
+   "picture": "The hill road from above: one small lit bus climbing hairpins into cloud",
+   "light": "Moon through cloud. Engine climbing",
+   "end": 29.53,
+   "says": "Sonwadi to Ghatmali, over the Kumbhar Ghat."
+  },
+  {
+   "start": 29.53,
+   "set": "cab",
+   "camera": "Medium, from the aisle over his shoulder",
+   "picture": "Tukaram at the wheel. He lifts one hand and taps the painted words twice",
+   "light": "Bulb amber. Two knocks on metal",
+   "end": 36.81,
+   "says": "The driver, Tukaram Kaka, tapped the words painted above his seat. Never stop at milestone thirteen."
+  },
+  {
+   "start": 36.81,
+   "set": "cab",
+   "camera": "Close on Tukaram, side on",
+   "picture": "His eyes stay on the road. The moustache hides his mouth",
+   "light": "Dials light him from below. Wind",
+   "end": 39.29,
+   "says": "Not even if someone waves."
+  },
+  {
+   "start": 39.29,
+   "set": "bus",
+   "camera": "Medium of Kishan at the rail",
+   "picture": "Kishan's smile fades",
+   "light": "Bulb amber. Everything goes quiet",
+   "end": 42.29,
+   "says": "I laughed. He did not."
+  },
+  {
+   "start": 42.29,
+   "set": "bus",
+   "camera": "Down the aisle from the front, locked",
+   "picture": "Three dark passengers far apart, then two, then none, by dissolve",
+   "light": "A failing bulb. Rain on tin",
+   "end": 48.53,
+   "says": "The ghat road was all fog and rain. Three passengers. Then two. Then none."
+  },
+  {
+   "start": 48.53,
+   "set": "road",
+   "camera": "Tracking along the barrier at walking pace",
+   "picture": "White posts pass, then a gap, bent metal, black air",
+   "light": "Headlights raking from behind. Low drone",
+   "end": 51.33,
+   "says": "The barrier at the edge was broken in one place."
+  },
+  {
+   "start": 51.33,
+   "set": "road",
+   "camera": "Low, stone fills a third of frame",
+   "picture": "GHATMALI 13 in the headlights, dead tamarind behind",
+   "light": "Warm headlight, cold fog",
+   "end": 55.25,
+   "says": "Right beside a stone that said, Ghatmali, thirteen."
+  },
+  {
+   "start": 55.25,
+   "set": "road",
+   "camera": "Long lens through the wet windscreen",
+   "picture": "A woman in a soaked saree, one arm waving, a bundle in the other",
+   "light": "Headlights, silhouette edge. Baby crying, far",
+   "end": 62.07,
+   "says": "And there, in the rain, a woman was waving. A baby in her arms. Crying."
+  },
+  {
+   "start": 62.07,
+   "set": "cab",
+   "camera": "Tight on his hand on the gear stick",
+   "picture": "The knuckles close",
+   "light": "Bulb amber",
+   "end": 65.59,
+   "says": "Don't, said Tukaram. I am a father."
+  },
+  {
+   "start": 65.59,
+   "set": "bus",
+   "camera": "Close on the brass bell and cord",
+   "picture": "Kishan's hand pulls the cord. The bell swings twice",
+   "light": "Bulb amber. Bell, then brakes",
+   "end": 67.27,
+   "says": "I pulled the bell."
+  },
+  {
+   "start": 67.27,
+   "set": "bus",
+   "camera": "From inside, low at the door step",
+   "picture": "Bare wet feet and the saree hem climb in. Water runs along the floor ribs",
+   "light": "Cold from the door, warm inside. Wet steps",
+   "end": 71.03,
+   "says": "She climbed in, soaking wet, and paid with one coin."
+  },
+  {
+   "start": 71.03,
+   "set": "bus",
+   "camera": "Macro of hands",
+   "picture": "Tin punch bites a ticket. A coin drops into Kishan's palm",
+   "light": "Bulb amber. Punch, coin",
+   "end": 72.47,
+   "says": "I punched her ticket."
+  },
+  {
+   "start": 72.47,
+   "set": "bus",
+   "camera": "Macro, slow turn",
+   "picture": "The coin tilts to the light: 1979",
+   "light": "Bulb amber. Heartbeat",
+   "end": 77.25,
+   "says": "Then I looked at the coin. Nineteen seventy-nine."
+  },
+  {
+   "start": 77.25,
+   "set": "cab",
+   "camera": "Close on the inside mirror, rack focus",
+   "picture": "The mirror shows the aisle and row after row of seats",
+   "light": "Amber. Music stops",
+   "end": 79.37,
+   "says": "I looked up, into the mirror."
+  },
+  {
+   "start": 79.37,
+   "set": "bus",
+   "camera": "Slow push down the aisle to one seat",
+   "picture": "Green seat, a puddle, nobody",
+   "light": "Bulb fails and returns. Silence",
+   "end": 81.97,
+   "says": "Her seat was empty."
+  },
+  {
+   "start": 81.97,
+   "set": "cab",
+   "camera": "From behind Tukaram, his cap against the windscreen",
+   "picture": "He does not move. Only his voice",
+   "light": "Blue road light",
+   "end": 87.81,
+   "says": "Tukaram did not turn around. Now they know you will stop, he said."
+  },
+  {
+   "start": 87.81,
+   "set": "bus",
+   "camera": "Creep to the empty seat until it fills the frame",
+   "picture": "The puddle trembles to the sound of the baby",
+   "light": "One bulb. Baby crying, close",
+   "end": 94.24,
+   "says": "And from the empty seat... the baby was still crying."
+  }
+ ]
+}

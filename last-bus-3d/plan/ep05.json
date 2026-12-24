@@ -1,0 +1,171 @@
+{
+ "number": 5,
+ "title": "The Newlyweds",
+ "length": 85.7,
+ "next": "What happens when the clock runs out?",
+ "question": "Would you stop again?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "depot",
+   "camera": "Macro",
+   "picture": "Red fingertip, wet name",
+   "light": "Dim office. Bell twice, punch",
+   "end": 6.89,
+   "says": "My daughter's name was in a dead bus's logbook. Passenger thirteen."
+  },
+  {
+   "start": 6.89,
+   "set": "home",
+   "camera": "Medium",
+   "picture": "Kishan counts coins beside the fee notice. Five days left",
+   "light": "Oil lamp. Coins",
+   "end": 11.13,
+   "says": "I wanted to quit. But her fees were due in five days."
+  },
+  {
+   "start": 11.13,
+   "set": "bus",
+   "camera": "Close",
+   "picture": "Kishan ties the bell cord up out of reach with a rag",
+   "light": "Bulb amber",
+   "end": 17.69,
+   "says": "So I made a plan. If I never pulled the bell, nobody could get on. Night five."
+  },
+  {
+   "start": 17.69,
+   "set": "cab",
+   "camera": "Shaking, over the wheel",
+   "picture": "Road rushing at us, wipers, his hands sliding over the wheel",
+   "light": "Headlights and rain. Engine roar",
+   "end": 20.33,
+   "says": "Tukaram drove faster than ever."
+  },
+  {
+   "start": 20.33,
+   "set": "cab",
+   "camera": "Slow push on the clock",
+   "picture": "The brass clock beside the painted rule",
+   "light": "Bulb amber. Clock",
+   "end": 23.21,
+   "says": "And I noticed the clock. On my first night,"
+  },
+  {
+   "start": 23.21,
+   "set": "cab",
+   "camera": "Close on the clock, hands turn",
+   "picture": "11:47, then the hands slide to 11:52",
+   "light": "Bulb amber",
+   "end": 33.95,
+   "says": "we passed milestone thirteen at eleven forty-seven. Every night since, a little later. Tonight it was eleven fifty-two. At milestone thirteen,"
+  },
+  {
+   "start": 33.95,
+   "set": "road",
+   "camera": "Wide, headlight view, dead centre",
+   "picture": "Bride and groom side by side, perfectly still, garlands, rain",
+   "light": "Headlights, red saree the only colour",
+   "end": 38.43,
+   "says": "a bride and groom were waiting in the rain. Wedding garlands round their necks."
+  },
+  {
+   "start": 38.43,
+   "set": "road",
+   "camera": "Close on hands",
+   "picture": "Henna hands joined, water running red",
+   "light": "Headlights",
+   "end": 40.55,
+   "says": "Her hands red with henna."
+  },
+  {
+   "start": 40.55,
+   "set": "bus",
+   "camera": "Close on the tied cord",
+   "picture": "The cord is still tied. The brake sighs",
+   "light": "Bulb amber. Air brake",
+   "end": 44.31,
+   "says": "The bus stopped. I had not touched the bell."
+  },
+  {
+   "start": 44.31,
+   "set": "bus",
+   "camera": "Macro",
+   "picture": "Two hennaed fingers place two coins",
+   "light": "Bulb amber. Coins",
+   "end": 48.23,
+   "says": "They paid with two coins. Nineteen seventy-nine."
+  },
+  {
+   "start": 48.23,
+   "set": "bus",
+   "camera": "Close, slow tilt down the garland",
+   "picture": "Dry brown stems. One crumbles",
+   "light": "Bulb amber. Dry rustle",
+   "end": 55.45,
+   "says": "Their garlands were not flowers anymore. Just dry brown stems, as if they had hung there for years."
+  },
+  {
+   "start": 55.45,
+   "set": "bus",
+   "camera": "Close, veil in front",
+   "picture": "The veil edge fills the frame, a mouth behind the cloth",
+   "light": "Backlit veil. Whisper",
+   "end": 61.97,
+   "says": "The bride leaned close. Thank you for stopping, she whispered. We were late for our own wedding."
+  },
+  {
+   "start": 61.97,
+   "set": "bus",
+   "camera": "Close on Kishan",
+   "picture": "He cannot step back",
+   "light": "Failing bulb",
+   "end": 64.57,
+   "says": "Stop again tomorrow. For the others."
+  },
+  {
+   "start": 64.57,
+   "set": "bus",
+   "camera": "From outside the window",
+   "picture": "Kishan's face behind wet glass. A henna finger points at us",
+   "light": "Amber inside, blue out here",
+   "end": 66.53,
+   "says": "What others, I asked."
+  },
+  {
+   "start": 66.53,
+   "set": "bus",
+   "camera": "Over his shoulder through the glass",
+   "picture": "Only fog",
+   "light": "Blue fog",
+   "end": 70.21,
+   "says": "She pointed out of the window, into the fog."
+  },
+  {
+   "start": 70.21,
+   "set": "road",
+   "camera": "Long shot down the road, slow push",
+   "picture": "Tail lights reach into the fog and find one person, then five, then dozens",
+   "light": "Red tail lights on fog. Low whispers",
+   "end": 74.89,
+   "says": "Behind the bus, all along the road, people stood in the rain."
+  },
+  {
+   "start": 74.89,
+   "set": "road",
+   "camera": "Closer, long lens",
+   "picture": "Dozens of raised arms move together",
+   "light": "Red and blue. Whispers rise",
+   "end": 76.09,
+   "says": "Waiting. Waving."
+  },
+  {
+   "start": 76.09,
+   "set": "cab",
+   "camera": "Macro on the minute hand",
+   "picture": "11:52 clicks to 11:53",
+   "light": "Amber. One loud tick",
+   "end": 81.72,
+   "says": "And the clock moved. Eleven fifty-three."
+  }
+ ]
+}

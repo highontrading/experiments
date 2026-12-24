@@ -1,0 +1,180 @@
+{
+ "number": 9,
+ "title": "The Newspaper",
+ "length": 82.4,
+ "next": "Where is Kishan's father now?",
+ "question": "Would you forgive Tukaram?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "cab",
+   "camera": "Close",
+   "picture": "Tukaram's shut eyes",
+   "light": "Dials. Bell twice, punch",
+   "end": 6.65,
+   "says": "Tukaram said sorry to all of them. He would not tell me why."
+  },
+  {
+   "start": 6.65,
+   "set": "cab",
+   "camera": "Close on the clock",
+   "picture": "12:07",
+   "light": "Bulb amber. Clock",
+   "end": 11.09,
+   "says": "Night nine. Twelve-oh-seven. At milestone thirteen,"
+  },
+  {
+   "start": 11.09,
+   "set": "road",
+   "camera": "Headlight view",
+   "picture": "A white figure, folded paper under his arm",
+   "light": "Headlights, very bright cloth",
+   "end": 15.65,
+   "says": "an old man in a white kurta climbed in, holding a folded newspaper."
+  },
+  {
+   "start": 15.65,
+   "set": "bus",
+   "camera": "Close on the shoulder at the door",
+   "picture": "Rain behind him, dry cotton in front",
+   "light": "Backlit rain",
+   "end": 19.81,
+   "says": "He was dry. Not one drop of rain on him."
+  },
+  {
+   "start": 19.81,
+   "set": "bus",
+   "camera": "Macro",
+   "picture": "Coin on newspaper",
+   "light": "Bulb amber. Coin",
+   "end": 22.61,
+   "says": "He paid. Nineteen seventy-nine."
+  },
+  {
+   "start": 22.61,
+   "set": "bus",
+   "camera": "Over his shoulder",
+   "picture": "The paper opens and covers the frame",
+   "light": "Bulb through paper. Paper",
+   "end": 28.93,
+   "says": "Then he opened his newspaper, so that I could read it. Fifteenth of July, nineteen seventy-nine."
+  },
+  {
+   "start": 28.93,
+   "set": "bus",
+   "camera": "Slide along the headline",
+   "picture": "15 July 1979. BUS FALLS AT KUMBHAR GHAT",
+   "light": "Bulb amber",
+   "end": 33.61,
+   "says": "Bus falls at Kumbhar Ghat. Twelve passengers and conductor missing."
+  },
+  {
+   "start": 33.61,
+   "set": "bus",
+   "camera": "Macro",
+   "picture": "The line DRIVER FOUND ALIVE",
+   "light": "Bulb amber. Low drone",
+   "end": 35.33,
+   "says": "Driver found alive."
+  },
+  {
+   "start": 35.33,
+   "set": "bus",
+   "camera": "Slow push into printed dots",
+   "picture": "A young man running up a road towards camera",
+   "light": "Black and white print",
+   "end": 39.65,
+   "says": "Under the headline, a photograph. A young driver in a torn shirt,"
+  },
+  {
+   "start": 39.65,
+   "set": "road",
+   "camera": "The photograph becomes real, black and white, slow motion",
+   "picture": "Rain, a torn shirt, the broken barrier behind him",
+   "light": "One camera flash, 1979. Rain, slowed",
+   "end": 42.77,
+   "says": "running up the road, away from the broken barrier."
+  },
+  {
+   "start": 42.77,
+   "set": "bus",
+   "camera": "Macro on the face in print",
+   "picture": "Thin face, no moustache",
+   "light": "Bulb amber",
+   "end": 47.49,
+   "says": "The face was young. Thin. No moustache. But I knew it."
+  },
+  {
+   "start": 47.49,
+   "set": "cab",
+   "camera": "Rack from the page to the driver",
+   "picture": "The same profile, seventeen years older",
+   "light": "Bulb and dials. One low hit",
+   "end": 49.91,
+   "says": "It was Tukaram."
+  },
+  {
+   "start": 49.91,
+   "set": "bus",
+   "camera": "Close on the old man",
+   "picture": "Bulb shines on his spectacles, eyes hidden",
+   "light": "One bulb",
+   "end": 52.55,
+   "says": "Who are you, I asked the old man."
+  },
+  {
+   "start": 52.55,
+   "set": "bus",
+   "camera": "His hands",
+   "picture": "An old box camera in his lap",
+   "light": "Bulb amber. Shutter click",
+   "end": 57.63,
+   "says": "I took this photograph, he said. I was on the road that night, with my camera."
+  },
+  {
+   "start": 57.63,
+   "set": "road",
+   "camera": "1979, wide, black and white",
+   "picture": "The bus hangs sideways over the gap, lights on",
+   "light": "Lightning. Metal",
+   "end": 60.03,
+   "says": "I saw the bus slide toward the edge."
+  },
+  {
+   "start": 60.03,
+   "set": "road",
+   "camera": "1979, long lens",
+   "picture": "The driver's door swings open, a shape falls clear",
+   "light": "Lightning",
+   "end": 62.31,
+   "says": "And I saw the driver open his door."
+  },
+  {
+   "start": 62.31,
+   "set": "bus",
+   "camera": "Medium",
+   "picture": "He folds it small and neat",
+   "light": "Bulb amber. Paper",
+   "end": 65.71,
+   "says": "He folded the newspaper. He jumped, he said."
+  },
+  {
+   "start": 65.71,
+   "set": "road",
+   "camera": "1979, low",
+   "picture": "Hands on the inside of wet windows",
+   "light": "Amber windows. Silence",
+   "end": 71.99,
+   "says": "And he left them all inside. Then he looked at me. All except one."
+  },
+  {
+   "start": 71.99,
+   "set": "road",
+   "camera": "1979, rear of the bus",
+   "picture": "A thin conductor braces the back door open, one arm reaching out to us",
+   "light": "Amber behind him. Bell, once",
+   "end": 78.42,
+   "says": "Your father stayed. Holding the back door open for the others."
+  }
+ ]
+}

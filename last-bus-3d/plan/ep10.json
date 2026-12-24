@@ -1,0 +1,189 @@
+{
+ "number": 10,
+ "title": "Dattu",
+ "length": 84.1,
+ "next": "Can Kishan save Pinu?",
+ "question": "Would you take the ticket?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "road",
+   "camera": "1979, rear of the bus",
+   "picture": "Dattu's arm holding the door",
+   "light": "Black and white. Bell twice, punch",
+   "end": 8.73,
+   "says": "In nineteen seventy-nine, Tukaram jumped. My father stayed, holding the door for the others."
+  },
+  {
+   "start": 8.73,
+   "set": "home",
+   "camera": "Wide, still",
+   "picture": "Bolted door, lamp, Kishan on the floor beside the cot",
+   "light": "Oil lamp. Room at night",
+   "end": 15.29,
+   "says": "The next night I stayed home. I locked the door, lit the lamp, and sat by Pinu's bed till morning,"
+  },
+  {
+   "start": 15.29,
+   "set": "home",
+   "camera": "Close",
+   "picture": "A big hand around a small one",
+   "light": "Oil lamp",
+   "end": 16.73,
+   "says": "holding her hand."
+  },
+  {
+   "start": 16.73,
+   "set": "home",
+   "camera": "Slow push on the bolt",
+   "picture": "The door bolt. Nothing happens",
+   "light": "Oil lamp to dawn",
+   "end": 20.81,
+   "says": "Nothing came. No footprints. No knock."
+  },
+  {
+   "start": 20.81,
+   "set": "yard",
+   "camera": "Medium from behind",
+   "picture": "Kishan walks back towards the lit bus",
+   "light": "Tungsten and rain",
+   "end": 25.41,
+   "says": "But her fees were due. So the night after, I went back."
+  },
+  {
+   "start": 25.41,
+   "set": "cab",
+   "camera": "Close",
+   "picture": "12:10",
+   "light": "Bulb amber. Clock",
+   "end": 28.53,
+   "says": "Twelve-ten. Milestone thirteen."
+  },
+  {
+   "start": 28.53,
+   "set": "road",
+   "camera": "Wide headlight view",
+   "picture": "The stone and an empty road",
+   "light": "Headlights. Rain",
+   "end": 30.89,
+   "says": "Nobody was waiting."
+  },
+  {
+   "start": 30.89,
+   "set": "bus",
+   "camera": "Follow the cord from the front to the back",
+   "picture": "The cord tightens along the whole bus",
+   "light": "Bulbs. Bell twice",
+   "end": 38.49,
+   "says": "Then the bell rope moved. Ting. Ting. Twice. The way only a conductor rings it."
+  },
+  {
+   "start": 38.49,
+   "set": "bus",
+   "camera": "Long lens down the aisle",
+   "picture": "A thin figure rises from the last seat, dark against the back window",
+   "light": "Backlight only",
+   "end": 43.09,
+   "says": "At the back of the bus, a thin man in an old khaki uniform stood up."
+  },
+  {
+   "start": 43.09,
+   "set": "bus",
+   "camera": "Three details, one each beat",
+   "picture": "Bag, tin punch, scarred eyebrow",
+   "light": "One bulb passing over him",
+   "end": 49.49,
+   "says": "A leather bag. A tin ticket punch. A scar through his left eyebrow. Like mine."
+  },
+  {
+   "start": 49.49,
+   "set": "bus",
+   "camera": "Close on Kishan",
+   "picture": "He is a boy for one second",
+   "light": "Amber",
+   "end": 51.43,
+   "says": "Papa."
+  },
+  {
+   "start": 51.43,
+   "set": "bus",
+   "camera": "Slow retreat in front of Dattu",
+   "picture": "He passes under each bulb: light, dark, light",
+   "light": "Bulbs pass overhead. Steps",
+   "end": 53.51,
+   "says": "He walked down the aisle toward me."
+  },
+  {
+   "start": 53.51,
+   "set": "bus",
+   "camera": "Close, slow push",
+   "picture": "Kishan's own face, ten years younger, wet",
+   "light": "One warm bulb",
+   "end": 57.59,
+   "says": "His face was kind, and tired, and so young."
+  },
+  {
+   "start": 57.59,
+   "set": "bus",
+   "camera": "Two shot in profile",
+   "picture": "Father and son, the son older than the father",
+   "light": "Bulb between them",
+   "end": 61.35,
+   "says": "Seventeen years I have been punching tickets, beta, he said."
+  },
+  {
+   "start": 61.35,
+   "set": "bus",
+   "camera": "Mirror strip",
+   "picture": "The full bus listens",
+   "light": "Amber",
+   "end": 64.31,
+   "says": "Nobody can get off this bus until it is full."
+  },
+  {
+   "start": 64.31,
+   "set": "bus",
+   "camera": "Macro",
+   "picture": "Two bites",
+   "light": "Bulb amber. Punch, punch",
+   "end": 68.31,
+   "says": "He punched one more ticket. Twice. The way he always did."
+  },
+  {
+   "start": 68.31,
+   "set": "bus",
+   "camera": "Ticket comes to camera",
+   "picture": "The ticket stops at the lens, out of focus",
+   "light": "Bulb amber",
+   "end": 69.95,
+   "says": "And he held it out to me."
+  },
+  {
+   "start": 69.95,
+   "set": "bus",
+   "camera": "Rack focus",
+   "picture": "POOJA MORE",
+   "light": "Heartbeat",
+   "end": 73.27,
+   "says": "I read the name. Pooja More."
+  },
+  {
+   "start": 73.27,
+   "set": "bus",
+   "camera": "Slide down the ticket",
+   "picture": "AGE 10. SONWADI TO GHATMALI",
+   "light": "Bulb amber",
+   "end": 76.55,
+   "says": "Age ten. Sonwadi to Ghatmali."
+  },
+  {
+   "start": 76.55,
+   "set": "bus",
+   "camera": "Macro",
+   "picture": "SINGLE",
+   "light": "Bulb goes out. Silence",
+   "end": 80.1,
+   "says": "Single journey."
+  }
+ ]
+}

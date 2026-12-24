@@ -1,0 +1,180 @@
+{
+ "number": 12,
+ "title": "Tukaram's Confession",
+ "length": 77.7,
+ "next": "Will Tukaram keep his word?",
+ "question": "Would you forgive him?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "road",
+   "camera": "Close",
+   "picture": "The shoe held against khaki",
+   "light": "Headlights. Bell twice, punch",
+   "end": 8.01,
+   "says": "Twelve-twelve. Pinu's shoe in my hand. Her voice somewhere in the fog."
+  },
+  {
+   "start": 8.01,
+   "set": "cab",
+   "camera": "Macro",
+   "picture": "12:12, second hand moving",
+   "light": "Bulb amber. Clock",
+   "end": 9.53,
+   "says": "One minute left."
+  },
+  {
+   "start": 9.53,
+   "set": "cab",
+   "camera": "Low by the driver's step",
+   "picture": "Old shoes touch the wet floor",
+   "light": "Bulb amber",
+   "end": 14.73,
+   "says": "Tukaram climbed down from his seat. And for the first time in seventeen years,"
+  },
+  {
+   "start": 14.73,
+   "set": "cab",
+   "camera": "Close on the black mirror",
+   "picture": "His thumb scrapes the paint. An eye appears",
+   "light": "Bulb amber. Scrape",
+   "end": 18.93,
+   "says": "he looked into the mirror. He did not look away."
+  },
+  {
+   "start": 18.93,
+   "set": "cab",
+   "camera": "Close, one long take",
+   "picture": "Tukaram speaks straight at the mirror",
+   "light": "Dials and one bulb. Rain only",
+   "end": 22.69,
+   "says": "It was me, he said. Fourteenth of July."
+  },
+  {
+   "start": 22.69,
+   "set": "road",
+   "camera": "1979, inside the cabin",
+   "picture": "Young Tukaram at the same wheel, checking his watch",
+   "light": "Black and white with amber",
+   "end": 25.89,
+   "says": "I was twenty-four. Late, and in a hurry."
+  },
+  {
+   "start": 25.89,
+   "set": "road",
+   "camera": "1979, low outside the bend",
+   "picture": "The bus slides towards us, broadside",
+   "light": "Lightning. Tyres on water",
+   "end": 29.01,
+   "says": "I took this curve too fast, and the bus slid."
+  },
+  {
+   "start": 29.01,
+   "set": "road",
+   "camera": "1979, under the edge",
+   "picture": "One front wheel turns over empty air",
+   "light": "Headlights into nothing. Silence",
+   "end": 31.33,
+   "says": "I felt the wheels go over the edge."
+  },
+  {
+   "start": 31.33,
+   "set": "road",
+   "camera": "1979, long lens",
+   "picture": "A body rolls on the road. The bus tilts behind",
+   "light": "Lightning",
+   "end": 35.11,
+   "says": "And I opened my door. And I jumped."
+  },
+  {
+   "start": 35.11,
+   "set": "road",
+   "camera": "1979, rear of the bus",
+   "picture": "Dattu pushes a hand towards us, then another",
+   "light": "Amber doorway. Bell",
+   "end": 38.55,
+   "says": "Your father held the back door. He was pushing people out."
+  },
+  {
+   "start": 38.55,
+   "set": "road",
+   "camera": "1979, close",
+   "picture": "Dattu looks back into the bus and steps in",
+   "light": "Amber",
+   "end": 42.03,
+   "says": "He could have jumped first. He didn't."
+  },
+  {
+   "start": 42.03,
+   "set": "road",
+   "camera": "1979, from the front",
+   "picture": "Young Tukaram runs. A flash goes off",
+   "light": "One white flash",
+   "end": 44.91,
+   "says": "I ran up the road. I never looked back."
+  },
+  {
+   "start": 44.91,
+   "set": "cab",
+   "camera": "Dissolve through nights",
+   "picture": "The same hands on the same wheel, ageing",
+   "light": "Lamps passing",
+   "end": 51.39,
+   "says": "Seventeen years I drove this road, so no one else would stop here. So no one else would see them."
+  },
+  {
+   "start": 51.39,
+   "set": "cab",
+   "camera": "Close on two pairs of hands",
+   "picture": "The white cap goes into Kishan's hands",
+   "light": "Bulb amber",
+   "end": 56.93,
+   "says": "He took off his Gandhi cap, and put it in my hands. His eyes were wet."
+  },
+  {
+   "start": 56.93,
+   "set": "cab",
+   "camera": "Close on Tukaram, bareheaded",
+   "picture": "Eyes wet, voice steady",
+   "light": "One bulb. Low theme",
+   "end": 60.29,
+   "says": "They don't want your girl, Kishan. They never did."
+  },
+  {
+   "start": 60.29,
+   "set": "bus",
+   "camera": "Slow turn to the seats",
+   "picture": "For the first time the full bus is there without a mirror, facing him",
+   "light": "Bulbs come up row by row",
+   "end": 63.39,
+   "says": "They want the one who left them."
+  },
+  {
+   "start": 63.39,
+   "set": "cab",
+   "camera": "From behind him",
+   "picture": "Hands on the wheel, at rest",
+   "light": "Blue road light. Engine starts",
+   "end": 66.99,
+   "says": "He climbed back into the driver's seat, and started the engine."
+  },
+  {
+   "start": 66.99,
+   "set": "road",
+   "camera": "Kishan in the door, fog behind",
+   "picture": "He goes, we stay",
+   "light": "Headlights",
+   "end": 69.07,
+   "says": "Go get your daughter, he said."
+  },
+  {
+   "start": 69.07,
+   "set": "cab",
+   "camera": "Close, slow push",
+   "picture": "Tukaram looks into the clean mirror",
+   "light": "Dials from below. Theme",
+   "end": 73.66,
+   "says": "Tonight, I don't jump."
+  }
+ ]
+}

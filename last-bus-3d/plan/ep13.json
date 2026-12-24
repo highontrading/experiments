@@ -1,0 +1,171 @@
+{
+ "number": 13,
+ "title": "Twelve Thirteen",
+ "length": 88.2,
+ "next": "The last bus leaves tonight.",
+ "question": "Would you take the last bus?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "cab",
+   "camera": "Close",
+   "picture": "The clean mirror and Tukaram's eyes",
+   "light": "Dials. Bell twice, punch",
+   "end": 9.77,
+   "says": "Seventeen years ago, Tukaram jumped and left them all. Tonight, he said, he would not jump."
+  },
+  {
+   "start": 9.77,
+   "set": "cab",
+   "camera": "Macro",
+   "picture": "12:13. The clock stops",
+   "light": "Bulb amber. The tick ends",
+   "end": 12.01,
+   "says": "Twelve-thirteen."
+  },
+  {
+   "start": 12.01,
+   "set": "road",
+   "camera": "Behind Kishan, handheld run",
+   "picture": "Torch beam swings in white",
+   "light": "Torch in fog. Breath, steps",
+   "end": 15.13,
+   "says": "I ran into the fog, toward Pinu's voice."
+  },
+  {
+   "start": 15.13,
+   "set": "road",
+   "camera": "Torch view",
+   "picture": "Pinu on the broken barrier, barefoot, back to the drop",
+   "light": "Torch on her face, black behind",
+   "end": 21.29,
+   "says": "My torch found her at the very edge, on the broken barrier. Barefoot. Smiling."
+  },
+  {
+   "start": 21.29,
+   "set": "road",
+   "camera": "Tilt up the joined hands",
+   "picture": "Dattu, khaki, calm",
+   "light": "Edge of the torch beam",
+   "end": 26.41,
+   "says": "Holding the hand of a thin man in khaki. My father."
+  },
+  {
+   "start": 26.41,
+   "set": "road",
+   "camera": "Close on Pinu",
+   "picture": "She smiles as if at a bus stop",
+   "light": "Torch",
+   "end": 30.73,
+   "says": "Papa, she said. Dadaji says the bus is full now."
+  },
+  {
+   "start": 30.73,
+   "set": "road",
+   "camera": "Kishan turns, light floods the fog",
+   "picture": "Two headlights open in the white",
+   "light": "White to gold. Engine roar",
+   "end": 36.01,
+   "says": "Behind me, the engine roared. Bus forty-four seventeen came out of the rain."
+  },
+  {
+   "start": 36.01,
+   "set": "road",
+   "camera": "Slow tracking along the bus side",
+   "picture": "Woman, teacher, soldier, bride and groom, drummer, face after face in warm windows",
+   "light": "Gold windows, blue rain. Theme",
+   "end": 43.93,
+   "says": "Every window lit. Every seat full. The woman. The teacher. The soldier. The bride and groom. The drummer."
+  },
+  {
+   "start": 43.93,
+   "set": "road",
+   "camera": "Through the windscreen",
+   "picture": "He looks straight into his mirror",
+   "light": "Bulb and dials",
+   "end": 48.09,
+   "says": "And at the wheel, Tukaram, looking straight into his mirror."
+  },
+  {
+   "start": 48.09,
+   "set": "road",
+   "camera": "Close on hands",
+   "picture": "The two hands part",
+   "light": "Headlights",
+   "end": 50.21,
+   "says": "My father let go of Pinu's hand,"
+  },
+  {
+   "start": 50.21,
+   "set": "road",
+   "camera": "Medium, slow motion",
+   "picture": "Pinu flies the last step into Kishan. They fall on the road",
+   "light": "Headlights. Sound drops out",
+   "end": 54.73,
+   "says": "and pushed her into my arms. The way he pushed the others out, that night."
+  },
+  {
+   "start": 54.73,
+   "set": "road",
+   "camera": "Rear of the bus, long lens",
+   "picture": "Dattu on the step, hand on the cord",
+   "light": "Tail light red, amber door. Bell twice",
+   "end": 59.89,
+   "says": "Then he stepped onto the back of the bus, and rang the bell. Twice."
+  },
+  {
+   "start": 59.89,
+   "set": "road",
+   "camera": "Wide, locked, side on",
+   "picture": "The lit bus crosses the frame, leaves the road and does not fall. Fog takes it",
+   "light": "Gold light fading in blue. No sound",
+   "end": 64.05,
+   "says": "The bus went through the gap. No crash. No sound."
+  },
+  {
+   "start": 64.05,
+   "set": "road",
+   "camera": "Same frame, held",
+   "picture": "An unbroken barrier of fog. The stone",
+   "light": "Blue. Wind",
+   "end": 67.35,
+   "says": "Just the fog, closing."
+  },
+  {
+   "start": 67.35,
+   "set": "yard",
+   "camera": "Wide, first sun",
+   "picture": "The bus in its bay, dry, leaves on its roof",
+   "light": "Gold dawn. Birds, depot yard",
+   "end": 73.99,
+   "says": "At dawn, bus forty-four seventeen stood at the depot. Dry. Cold. Engine off."
+  },
+  {
+   "start": 73.99,
+   "set": "bus",
+   "camera": "Close, slow push",
+   "picture": "Tukaram's cap on the driver's seat, then the open ticket box, a neat stack",
+   "light": "Dawn through dusty windows",
+   "end": 77.11,
+   "says": "In the ticket box, fourteen punched tickets."
+  },
+  {
+   "start": 77.11,
+   "set": "bus",
+   "camera": "Macro",
+   "picture": "A clean ticket slides off the stack",
+   "light": "Dawn light. Music stops",
+   "end": 80.05,
+   "says": "And one more. Not punched."
+  },
+  {
+   "start": 80.05,
+   "set": "bus",
+   "camera": "Macro, rack focus",
+   "picture": "KISHAN MORE",
+   "light": "Dawn light goes behind a cloud. Bell, once",
+   "end": 84.16,
+   "says": "With my name on it."
+  }
+ ]
+}

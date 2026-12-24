@@ -1,0 +1,171 @@
+{
+ "number": 7,
+ "title": "The Drummer",
+ "length": 81.1,
+ "next": "What did Tukaram do?",
+ "question": "Would you look in the mirror?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "home",
+   "camera": "Close",
+   "picture": "The drawing pinned to the wall, one empty window",
+   "light": "Oil lamp. Bell twice, punch",
+   "end": 9.13,
+   "says": "Pinu said the bus was almost full. One empty window. I told myself it was just a drawing."
+  },
+  {
+   "start": 9.13,
+   "set": "cab",
+   "camera": "Two shot from the windscreen",
+   "picture": "Kishan bends to Tukaram's ear",
+   "light": "Bulb and dials",
+   "end": 15.45,
+   "says": "That night, I begged Tukaram. Drive past it. Do not slow down. Whatever happens."
+  },
+  {
+   "start": 15.45,
+   "set": "cab",
+   "camera": "Close on hands",
+   "picture": "Old hands lock on the wheel",
+   "light": "Dials",
+   "end": 17.77,
+   "says": "He gripped the wheel and nodded."
+  },
+  {
+   "start": 17.77,
+   "set": "cab",
+   "camera": "Close",
+   "picture": "11:58",
+   "light": "Bulb amber. Clock",
+   "end": 21.77,
+   "says": "The clock said eleven fifty-eight. At milestone thirteen,"
+  },
+  {
+   "start": 21.77,
+   "set": "road",
+   "camera": "Wide, headlight view",
+   "picture": "A broad man, drum on his chest, head down in rain",
+   "light": "Headlights",
+   "end": 26.49,
+   "says": "a man was waiting with a wedding drum hanging from his neck. The bus stopped."
+  },
+  {
+   "start": 26.49,
+   "set": "cab",
+   "camera": "Low by the pedals",
+   "picture": "Foot flat to the floor, the bus standing still",
+   "light": "Dials. Engine screams",
+   "end": 29.13,
+   "says": "Tukaram's foot was still on the gas."
+  },
+  {
+   "start": 29.13,
+   "set": "bus",
+   "camera": "Macro",
+   "picture": "A coin on drum skin, trembling",
+   "light": "Bulb amber. Coin",
+   "end": 34.17,
+   "says": "The drummer paid. Nineteen seventy-nine. He sat down in the middle of the bus and"
+  },
+  {
+   "start": 34.17,
+   "set": "bus",
+   "camera": "Medium, side on",
+   "picture": "Two sticks, one slow stroke",
+   "light": "Bulb amber. Drum",
+   "end": 36.65,
+   "says": "began to play. Slow."
+  },
+  {
+   "start": 36.65,
+   "set": "bus",
+   "camera": "Straight down on the drum",
+   "picture": "Water jumps from the skin with each beat",
+   "light": "Every beat dims the bulbs. Drum",
+   "end": 40.27,
+   "says": "Dum. Dum. Dum."
+  },
+  {
+   "start": 40.27,
+   "set": "road",
+   "camera": "Low, rear wheel",
+   "picture": "The wheel sinks and spins on wet road",
+   "light": "Tail light red. Engine groans",
+   "end": 45.55,
+   "says": "With every beat, the bus grew heavier. The engine groaned on the climb."
+  },
+  {
+   "start": 45.55,
+   "set": "cab",
+   "camera": "Slow push on the mirror",
+   "picture": "Mirror black, then bulbs come up in it",
+   "light": "Amber",
+   "end": 46.99,
+   "says": "I looked in the mirror."
+  },
+  {
+   "start": 46.99,
+   "set": "cab",
+   "camera": "Inside the mirror, held",
+   "picture": "Every seat taken, wet heads sway together",
+   "light": "Amber, green shadow. Drum",
+   "end": 54.27,
+   "says": "Every seat was full. The woman and her baby. The teacher. The soldier. The bride and groom."
+  },
+  {
+   "start": 54.27,
+   "set": "bus",
+   "camera": "Mirror view, slide across faces",
+   "picture": "Half faces, wet hair, closed eyes, never fully lit",
+   "light": "One bulb swinging",
+   "end": 60.19,
+   "says": "Faces I had never seen. Wet. Silent. Swaying to the drum."
+  },
+  {
+   "start": 60.19,
+   "set": "bus",
+   "camera": "Fast half turn with Kishan",
+   "picture": "We whip from the mirror to the aisle",
+   "light": "Amber",
+   "end": 61.55,
+   "says": "I turned around."
+  },
+  {
+   "start": 61.55,
+   "set": "bus",
+   "camera": "Locked wide aisle",
+   "picture": "Forty empty seats. The drum alone on one, still beating",
+   "light": "Failing bulbs. Drum only",
+   "end": 66.59,
+   "says": "Every seat was empty. Only the drum, still playing."
+  },
+  {
+   "start": 66.59,
+   "set": "cab",
+   "camera": "Push on the mirror",
+   "picture": "All the heads have stopped",
+   "light": "Amber. Drum stops",
+   "end": 68.39,
+   "says": "I looked back into the mirror."
+  },
+  {
+   "start": 68.39,
+   "set": "cab",
+   "camera": "Mirror, closer",
+   "picture": "Every face points forward",
+   "light": "Bulbs die row by row towards us",
+   "end": 73.33,
+   "says": "Every one of them had turned to look at the front of the bus. Not at me."
+  },
+  {
+   "start": 73.33,
+   "set": "cab",
+   "camera": "Mirror to Tukaram, rack focus",
+   "picture": "Tukaram, sweating, does not look",
+   "light": "Dials from below. One low hit",
+   "end": 77.12,
+   "says": "At the driver."
+  }
+ ]
+}

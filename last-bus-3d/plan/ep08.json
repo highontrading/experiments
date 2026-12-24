@@ -1,0 +1,180 @@
+{
+ "number": 8,
+ "title": "Tukaram's Hands",
+ "length": 86.3,
+ "next": "What is Tukaram hiding?",
+ "question": "Would you trust Tukaram?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "cab",
+   "camera": "Mirror shot",
+   "picture": "The rows of forward faces, then black",
+   "light": "Amber to black. Bell twice, punch",
+   "end": 7.45,
+   "says": "Last night, every passenger turned to look at the driver. At Tukaram Kaka."
+  },
+  {
+   "start": 7.45,
+   "set": "yard",
+   "camera": "Long lens across the yard",
+   "picture": "Tukaram on a bench beside the bus",
+   "light": "Grey day. Depot yard",
+   "end": 10.41,
+   "says": "The next day at the depot, I watched him."
+  },
+  {
+   "start": 10.41,
+   "set": "yard",
+   "camera": "Macro on the steel tumbler",
+   "picture": "Rings shiver on the tea",
+   "light": "Grey day. Metal rattle",
+   "end": 16.21,
+   "says": "He held his tea with both hands, because they shook. Seventeen years on this route, and"
+  },
+  {
+   "start": 16.21,
+   "set": "cab",
+   "camera": "Close on the driver's mirror, day",
+   "picture": "The glass is painted black with a brush",
+   "light": "Grey light",
+   "end": 23.87,
+   "says": "he had never once looked into his mirror. He had painted it over, black. Why, I asked him."
+  },
+  {
+   "start": 23.87,
+   "set": "yard",
+   "camera": "Two shot, both facing forward",
+   "picture": "Neither looks at the other",
+   "light": "Grey day",
+   "end": 25.71,
+   "says": "Why do you never look back?"
+  },
+  {
+   "start": 25.71,
+   "set": "yard",
+   "camera": "Rack from Tukaram to the bus windows",
+   "picture": "Dark bus windows behind him",
+   "light": "Grey day. Low drone",
+   "end": 29.15,
+   "says": "Because I know who is sitting there, he said."
+  },
+  {
+   "start": 29.15,
+   "set": "cab",
+   "camera": "Close",
+   "picture": "12:04",
+   "light": "Bulb amber. Clock",
+   "end": 33.87,
+   "says": "Night eight. Twelve-oh-four. I stood beside him in the cabin."
+  },
+  {
+   "start": 33.87,
+   "set": "cab",
+   "camera": "Through the windscreen",
+   "picture": "A white wall. Wipers clear nothing",
+   "light": "White glare",
+   "end": 37.79,
+   "says": "The fog was so thick, the headlights hit a white wall."
+  },
+  {
+   "start": 37.79,
+   "set": "road",
+   "camera": "Low, fog opens",
+   "picture": "The stone appears two metres away",
+   "light": "White fog, red top",
+   "end": 40.51,
+   "says": "Milestone thirteen came out of the fog."
+  },
+  {
+   "start": 40.51,
+   "set": "cab",
+   "camera": "Close on hands",
+   "picture": "Wheel and hands shake together",
+   "light": "Dials. Metal rattle",
+   "end": 48.59,
+   "says": "And Tukaram's hands began to shake. Then his arms. The bus slowed, and slowed, and stopped."
+  },
+  {
+   "start": 48.59,
+   "set": "cab",
+   "camera": "Close on his face, side on",
+   "picture": "Tears held in the wrinkles",
+   "light": "White fog light",
+   "end": 53.91,
+   "says": "Not because of them. Because of him. He could not drive past it."
+  },
+  {
+   "start": 53.91,
+   "set": "road",
+   "camera": "Wide with the bus side on",
+   "picture": "Lit bus, empty road, open door",
+   "light": "Amber windows in white fog",
+   "end": 57.65,
+   "says": "Nobody was waiting outside. Nobody got on."
+  },
+  {
+   "start": 57.65,
+   "set": "bus",
+   "camera": "Close on the bell",
+   "picture": "The bell swings. No hand on the cord",
+   "light": "Bulb amber. Bell twice",
+   "end": 61.49,
+   "says": "But the bell rang. Twice. The conductor's bell."
+  },
+  {
+   "start": 61.49,
+   "set": "cab",
+   "camera": "Two shot from behind",
+   "picture": "Both men still, bell between them",
+   "light": "Fog light",
+   "end": 64.05,
+   "says": "And I was standing right beside him."
+  },
+  {
+   "start": 64.05,
+   "set": "bus",
+   "camera": "Kishan's pocket mirror in his palm",
+   "picture": "In the small mirror a whole bus stands",
+   "light": "Amber",
+   "end": 66.69,
+   "says": "In my mirror, every passenger stood up,"
+  },
+  {
+   "start": 66.69,
+   "set": "bus",
+   "camera": "Push into the small mirror",
+   "picture": "Rows lean in, one movement",
+   "light": "Bulbs dim. Seats creak",
+   "end": 69.89,
+   "says": "and leaned forward. Together."
+  },
+  {
+   "start": 69.89,
+   "set": "cab",
+   "camera": "Very close on moustache and lips",
+   "picture": "Sorry, again and again",
+   "light": "Dials. Whisper",
+   "end": 75.09,
+   "says": "Tukaram was whispering. Sorry. Sorry. Sorry."
+  },
+  {
+   "start": 75.09,
+   "set": "cab",
+   "camera": "Close on Kishan",
+   "picture": "He already knows",
+   "light": "Fog light",
+   "end": 77.81,
+   "says": "Who are you saying sorry to, I asked."
+  },
+  {
+   "start": 77.81,
+   "set": "cab",
+   "camera": "From the windscreen, deep focus",
+   "picture": "Tukaram in front, Kishan behind him, and behind them every seat full in the dark",
+   "light": "Bulbs out, white fog light. Silence",
+   "end": 82.32,
+   "says": "All of them, he said."
+  }
+ ]
+}

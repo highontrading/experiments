@@ -1,0 +1,189 @@
+{
+ "number": 11,
+ "title": "Pinu on the Road",
+ "length": 85.7,
+ "next": "Can he reach her in one minute?",
+ "question": "Would you go into the fog?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "bus",
+   "camera": "Macro",
+   "picture": "The ticket, SINGLE",
+   "light": "Bulb amber. Bell twice, punch",
+   "end": 5.69,
+   "says": "My father wrote my daughter a ticket. Single journey."
+  },
+  {
+   "start": 5.69,
+   "set": "bus",
+   "camera": "From outside the window",
+   "picture": "Pieces leave his hand and fly past us in rain",
+   "light": "Amber window, blue rain",
+   "end": 12.01,
+   "says": "I tore it to pieces and threw it into the rain. I told myself paper can't take a child."
+  },
+  {
+   "start": 12.01,
+   "set": "depot",
+   "camera": "From behind Shinde",
+   "picture": "Kishan with folded hands. Shinde turns a page",
+   "light": "Evening window. Fan",
+   "end": 18.09,
+   "says": "The next night, I begged Shinde Saheb for leave. He refused. Tukaram said nothing."
+  },
+  {
+   "start": 18.09,
+   "set": "yard",
+   "camera": "Close on two hands",
+   "picture": "The steel tumbler passes over",
+   "light": "Tungsten",
+   "end": 21.33,
+   "says": "He only gave me his tea. And for the first time,"
+  },
+  {
+   "start": 21.33,
+   "set": "yard",
+   "camera": "Macro on the tea",
+   "picture": "The surface is flat as glass",
+   "light": "Tungsten. Silence",
+   "end": 23.21,
+   "says": "his hands were steady."
+  },
+  {
+   "start": 23.21,
+   "set": "cab",
+   "camera": "Close",
+   "picture": "12:11",
+   "light": "Bulb amber. Clock",
+   "end": 25.53,
+   "says": "Twelve-eleven. On the ghat,"
+  },
+  {
+   "start": 25.53,
+   "set": "road",
+   "camera": "Through the windscreen",
+   "picture": "Two headlights swing round the bend, straight at us",
+   "light": "White glare. Horn",
+   "end": 28.65,
+   "says": "a jeep came down toward us, horn blaring."
+  },
+  {
+   "start": 28.65,
+   "set": "road",
+   "camera": "Window to window",
+   "picture": "A man half out of a jeep, shouting, rain in his face",
+   "light": "Crossing headlights",
+   "end": 32.17,
+   "says": "Our neighbour, Bhosle. Kishan, he shouted."
+  },
+  {
+   "start": 32.17,
+   "set": "cab",
+   "camera": "Close on Kishan, push",
+   "picture": "The words land",
+   "light": "Jeep lights slide off his face. Sound drops away",
+   "end": 33.45,
+   "says": "Pinu is not at home."
+  },
+  {
+   "start": 33.45,
+   "set": "home",
+   "camera": "Wide, no one there",
+   "picture": "Door open, lamp blown out, chair turned over, one crayon rolling",
+   "light": "Blue night. Wind",
+   "end": 36.57,
+   "says": "Your door is open. Tukaram did not stop."
+  },
+  {
+   "start": 36.57,
+   "set": "cab",
+   "camera": "Low by the pedals and wheel",
+   "picture": "Foot down, wheel fighting",
+   "light": "Dials. Engine roar",
+   "end": 38.97,
+   "says": "He drove faster. Up."
+  },
+  {
+   "start": 38.97,
+   "set": "ghat",
+   "camera": "High wide, faster drift",
+   "picture": "The lit bus races the last bends",
+   "light": "Lightning. Engine",
+   "end": 41.07,
+   "says": "Toward thirteen."
+  },
+  {
+   "start": 41.07,
+   "set": "road",
+   "camera": "Four still frames of the place",
+   "picture": "Stone, barrier, gap, tamarind",
+   "light": "Headlights",
+   "end": 46.91,
+   "says": "Milestone thirteen. The rain. The broken barrier. The dead tamarind."
+  },
+  {
+   "start": 46.91,
+   "set": "road",
+   "camera": "Wide, very still",
+   "picture": "The stone alone",
+   "light": "Headlights. Rain fades",
+   "end": 53.51,
+   "says": "Nobody was waving. Nobody was waiting. For the first time, the stone stood alone."
+  },
+  {
+   "start": 53.51,
+   "set": "road",
+   "camera": "Low, slow push along the road",
+   "picture": "One small black school shoe",
+   "light": "Long headlight shadow. Heartbeat",
+   "end": 60.15,
+   "says": "But on the road, in the headlights, lay one small black school shoe. Pinu's."
+  },
+  {
+   "start": 60.15,
+   "set": "road",
+   "camera": "Close on hands",
+   "picture": "Water runs out of the shoe",
+   "light": "Headlights",
+   "end": 63.11,
+   "says": "I jumped down and picked it up. It was wet."
+  },
+  {
+   "start": 63.11,
+   "set": "road",
+   "camera": "Close on Kishan",
+   "picture": "Breath on cold air",
+   "light": "Headlights from behind",
+   "end": 65.07,
+   "says": "And warm."
+  },
+  {
+   "start": 65.07,
+   "set": "road",
+   "camera": "Over his shoulder at the gap",
+   "picture": "The headlights end in white",
+   "light": "Fog glow. Wind",
+   "end": 70.35,
+   "says": "Beyond the barrier there was only fog. And from the fog, I heard her."
+  },
+  {
+   "start": 70.35,
+   "set": "road",
+   "camera": "Slow push into fog",
+   "picture": "Nothing at all",
+   "light": "White to blue. Pinu's words in the narrator's voice",
+   "end": 74.23,
+   "says": "Papa? Is that you? I can't find the bus."
+  },
+  {
+   "start": 74.23,
+   "set": "cab",
+   "camera": "Macro",
+   "picture": "12:11 clicks to 12:12",
+   "light": "Bulb amber. One loud tick",
+   "end": 81.7,
+   "says": "Behind me, the bus clock ticked. Twelve-twelve. One minute left."
+  }
+ ]
+}

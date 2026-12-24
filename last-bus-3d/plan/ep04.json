@@ -1,0 +1,171 @@
+{
+ "number": 4,
+ "title": "The Logbook",
+ "length": 95.5,
+ "next": "Why is Pinu on the list?",
+ "question": "Would you quit the job?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "home",
+   "camera": "Straight down, time passing",
+   "picture": "The boot prints dry and vanish as daylight crosses the floor",
+   "light": "Dawn through the shutter. Bell twice, punch",
+   "end": 8.77,
+   "says": "Last night, wet footprints led from my doorstep to my daughter's bed. They dried by morning."
+  },
+  {
+   "start": 8.77,
+   "set": "home",
+   "camera": "Medium, morning",
+   "picture": "Pinu ties her own ribbon in the small mirror. Kishan watches from the door",
+   "light": "Soft morning",
+   "end": 14.77,
+   "says": "Pinu was safe. She remembered nothing. But now they knew where I lived."
+  },
+  {
+   "start": 14.77,
+   "set": "yard",
+   "camera": "Wide, day",
+   "picture": "Kishan crosses the yard towards the office. Bus 4417 watches from behind",
+   "light": "Flat grey morning. Depot yard",
+   "end": 18.09,
+   "says": "I had to know what happened at milestone thirteen."
+  },
+  {
+   "start": 18.09,
+   "set": "depot",
+   "camera": "Low, desk edge in front",
+   "picture": "The locked drawer",
+   "light": "Window light",
+   "end": 25.29,
+   "says": "Shinde Saheb kept a red logbook locked in his drawer. The coin had frightened him. He knew something."
+  },
+  {
+   "start": 25.29,
+   "set": "depot",
+   "camera": "Wide, still",
+   "picture": "Shinde asleep in his chair, glasses on his chest, fan turning",
+   "light": "Noon through bars. Fan",
+   "end": 27.69,
+   "says": "At lunch, while he slept in his chair,"
+  },
+  {
+   "start": 27.69,
+   "set": "depot",
+   "camera": "Macro",
+   "picture": "Two fingers lift a key out of a shirt pocket",
+   "light": "Window light. No music",
+   "end": 29.29,
+   "says": "I took the key from his pocket,"
+  },
+  {
+   "start": 29.29,
+   "set": "depot",
+   "camera": "From inside the drawer looking up",
+   "picture": "Light opens over us, Kishan's face above",
+   "light": "Window light. Drawer, key",
+   "end": 31.13,
+   "says": "and opened the drawer."
+  },
+  {
+   "start": 31.13,
+   "set": "depot",
+   "camera": "Close on the page",
+   "picture": "The date in old ink. A finger runs under it",
+   "light": "Window light, dust. Paper",
+   "end": 37.69,
+   "says": "Fourteenth of July, nineteen seventy-nine. The last bus. Bus forty-four seventeen."
+  },
+  {
+   "start": 37.69,
+   "set": "depot",
+   "camera": "Rack focus, page to window",
+   "picture": "Page: 4417. Window: 4417",
+   "light": "Window light",
+   "end": 39.77,
+   "says": "The same bus I work on."
+  },
+  {
+   "start": 39.77,
+   "set": "depot",
+   "camera": "Slow slide down the names",
+   "picture": "Woman and baby, schoolteacher, soldier, bride and groom, drummer",
+   "light": "Window light. Low drone",
+   "end": 49.69,
+   "says": "Under it, a list. A woman and her baby. A schoolteacher. A soldier. A bride and groom. A drummer. Twelve passengers."
+  },
+  {
+   "start": 49.69,
+   "set": "depot",
+   "camera": "Macro",
+   "picture": "The name, written with a flourish",
+   "light": "Window light",
+   "end": 53.65,
+   "says": "Conductor: Dattu More. My father."
+  },
+  {
+   "start": 53.65,
+   "set": "depot",
+   "camera": "Macro, raking light",
+   "picture": "Paper scraped thin by a blade. The desk shows through",
+   "light": "Hard side light. A scratch",
+   "end": 59.81,
+   "says": "Driver: the name was scratched out, with a blade. Someone did not want it found."
+  },
+  {
+   "start": 59.81,
+   "set": "depot",
+   "camera": "Slow push",
+   "picture": "BUS FELL AT MILESTONE 13. NO SURVIVORS FOUND",
+   "light": "Cloud covers the sun, the room dims",
+   "end": 69.93,
+   "says": "At the bottom, in red ink: Bus fell at milestone thirteen. No survivors found. And under the twelve names, one more line."
+  },
+  {
+   "start": 69.93,
+   "set": "depot",
+   "camera": "Push continues",
+   "picture": "One more line below the twelve",
+   "light": "Dim blue window",
+   "end": 71.57,
+   "says": "Passenger thirteen."
+  },
+  {
+   "start": 71.57,
+   "set": "depot",
+   "camera": "Macro on the name",
+   "picture": "POOJA MORE, 10",
+   "light": "Heartbeat",
+   "end": 75.63,
+   "says": "Pooja More. Age ten."
+  },
+  {
+   "start": 75.63,
+   "set": "home",
+   "camera": "Memory, two seconds",
+   "picture": "Pinu laughs over her crayons",
+   "light": "Warm lamp",
+   "end": 79.87,
+   "says": "Pooja is my daughter's real name. Pinu is ten."
+  },
+  {
+   "start": 79.87,
+   "set": "depot",
+   "camera": "Macro",
+   "picture": "Kishan's fingertip lifts away red",
+   "light": "Dim. Music stops",
+   "end": 82.63,
+   "says": "The ink was still wet."
+  },
+  {
+   "start": 82.63,
+   "set": "depot",
+   "camera": "Kishan in front, dark shape behind out of focus",
+   "picture": "The chair is empty. Shinde stands right behind him",
+   "light": "Window behind, both in silhouette",
+   "end": 91.46,
+   "says": "Behind me, Shinde Saheb said, very quietly: That name was not there yesterday."
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "number": 3,
+ "title": "Wet Footprints",
+ "length": 85.8,
+ "next": "What do they want with Pinu?",
+ "question": "Would you wake her up?",
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "bus",
+   "camera": "Low, floor level",
+   "picture": "Two wet coins side by side on the ribbed floor",
+   "light": "Bulb amber. Bell twice, punch",
+   "end": 9.37,
+   "says": "Two nights. Two passengers who should not exist. Both paid with coins from nineteen seventy-nine."
+  },
+  {
+   "start": 9.37,
+   "set": "cab",
+   "camera": "Medium from the aisle",
+   "picture": "Kishan leans in. Tukaram's hand turns up an old radio",
+   "light": "Radio dial glow. Old radio hiss",
+   "end": 15.37,
+   "says": "I asked Tukaram about the fourteenth of July. He turned up the radio and said nothing."
+  },
+  {
+   "start": 15.37,
+   "set": "home",
+   "camera": "Wide, lamp in front",
+   "picture": "Pinu at the table with homework, Kishan in the doorway",
+   "light": "Oil lamp. Room at night",
+   "end": 20.81,
+   "says": "Night three. Pinu waited up for me with her homework. Papa, she said,"
+  },
+  {
+   "start": 20.81,
+   "set": "home",
+   "camera": "Close on Pinu looking up",
+   "picture": "She holds his sleeve to her nose",
+   "light": "Oil lamp",
+   "end": 22.65,
+   "says": "why do you smell of rain?"
+  },
+  {
+   "start": 22.65,
+   "set": "yard",
+   "camera": "Low on dry ground",
+   "picture": "Dust and a dry leaf blow past the bus wheel",
+   "light": "Moonlight. Dry wind",
+   "end": 25.95,
+   "says": "It had not rained in Sonwadi for a week."
+  },
+  {
+   "start": 25.95,
+   "set": "ghat",
+   "camera": "High wide with stars",
+   "picture": "Clear night, sharp stars, bus lights on the bends",
+   "light": "Starlight, no fog. Insects",
+   "end": 30.75,
+   "says": "On the ghat, the sky was clear. Dry road. Stars."
+  },
+  {
+   "start": 30.75,
+   "set": "road",
+   "camera": "Wide, headlight view",
+   "picture": "A soldier under the dead tamarind, tin trunk on his shoulder, water running off him on a dry road",
+   "light": "Headlights, hard and dry",
+   "end": 37.23,
+   "says": "Milestone thirteen. A soldier stood under the dead tamarind tree. A tin trunk on his shoulder."
+  },
+  {
+   "start": 37.23,
+   "set": "road",
+   "camera": "Close on the hand",
+   "picture": "An envelope, soaked, ink still sharp",
+   "light": "Headlights",
+   "end": 41.19,
+   "says": "A letter in his hand. And he was dripping wet."
+  },
+  {
+   "start": 41.19,
+   "set": "cab",
+   "camera": "Quick close pair: cord, then brake pedal",
+   "picture": "Neither is touched",
+   "light": "Bulb amber",
+   "end": 44.55,
+   "says": "I did not pull the bell. Tukaram did not brake."
+  },
+  {
+   "start": 44.55,
+   "set": "road",
+   "camera": "Low side on, front wheel",
+   "picture": "The wheel rolls to a stop beside the stone",
+   "light": "Headlights. Air brake",
+   "end": 49.43,
+   "says": "The bus stopped anyway. He paid. Nineteen seventy-nine."
+  },
+  {
+   "start": 49.43,
+   "set": "bus",
+   "camera": "Low behind his boots, following",
+   "picture": "Army boots walk away from us, each step fills with water",
+   "light": "Bulbs pass overhead. Wet boots",
+   "end": 51.83,
+   "says": "Every step he took left a puddle."
+  },
+  {
+   "start": 51.83,
+   "set": "bus",
+   "camera": "Slow glide just above the floor",
+   "picture": "Only the prints now, shining, leading back",
+   "light": "Bulb amber",
+   "end": 55.19,
+   "says": "The footprints went down the aisle to the last seat..."
+  },
+  {
+   "start": 55.19,
+   "set": "bus",
+   "camera": "The glide stops",
+   "picture": "The last print, half filled, in front of the last seat",
+   "light": "Silence",
+   "end": 57.11,
+   "says": "and stopped."
+  },
+  {
+   "start": 57.11,
+   "set": "bus",
+   "camera": "Close on the seat",
+   "picture": "The letter on green rexine, addressed in a careful hand",
+   "light": "Failing bulb. Paper",
+   "end": 64.57,
+   "says": "The seat was empty. Only his letter lay there, addressed to his mother in Ghatmali. Never posted."
+  },
+  {
+   "start": 64.57,
+   "set": "bus",
+   "camera": "Wide, bus parked",
+   "picture": "Kishan mops an empty bus at three in the morning",
+   "light": "One bulb, blue windows. Mop, water",
+   "end": 68.89,
+   "says": "At the depot, I mopped the floor. The water smelled of river mud."
+  },
+  {
+   "start": 68.89,
+   "set": "home",
+   "camera": "Outside the door, from behind Kishan",
+   "picture": "Kishan's hand on the latch, then he looks down",
+   "light": "Moonlight",
+   "end": 70.97,
+   "says": "I got home at four in the morning."
+  },
+  {
+   "start": 70.97,
+   "set": "home",
+   "camera": "Straight down",
+   "picture": "Boot prints shine on dry stone, pointing in",
+   "light": "Moonlight. Low drone",
+   "end": 74.65,
+   "says": "On my doorstep there were wet footprints. Army boots."
+  },
+  {
+   "start": 74.65,
+   "set": "home",
+   "camera": "Low glide over the floor, into the dark",
+   "picture": "The prints cross the room past the table",
+   "light": "Dying lamp",
+   "end": 76.71,
+   "says": "Leading inside."
+  },
+  {
+   "start": 76.71,
+   "set": "home",
+   "camera": "The glide ends, tilt up",
+   "picture": "The last two prints face the cot. Pinu asleep, safe, her hand hanging above them",
+   "light": "Dying lamp. Silence, one drip",
+   "end": 81.78,
+   "says": "Up to the bed where Pinu was sleeping."
+  }
+ ]
+}
