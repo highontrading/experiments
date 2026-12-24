@@ -65,32 +65,29 @@ dd { margin: 0; font-weight: 600; text-align: right }
 	const breathe = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
 	const span = s => s < 90 ? `${Math.max(1, Math.round(s))} seconds` : s < 5400 ? `${Math.round(s / 60)} minutes` : `${(s / 3600).toFixed(1)} hours`;
 
-	/** Fetch the packed scene with real progress, then serve each asset from memory. */
+	/** Fetch the geometry in one go with real progress, and point each picture at its file. */
 	async function unpack() {
-		const { sizes, files } = await (await fetch('scene.json')).json();
-		const total = sizes[0] + sizes[1];
-		let got = 0;
-		$('bar').max = total;
-		const parts = await Promise.all(sizes.map(async (size, k) => {
-			const all = new Uint8Array(size), reader = (await fetch(`scene${k}.bin`)).body.getReader();
-			for (let at = 0; ;) {
-				const { done, value } = await reader.read();
-				if (done) return all;
-				all.set(value, at);
-				at += value.length; got += value.length;
-				$('bar').value = got;
-				say(`Downloading ${(got / 1e6).toFixed(0)} of ${(total / 1e6).toFixed(0)} MB…`);
-			}
-		}));
-		const bytes = path => { const f = files[path]; return f && parts[f[0]].subarray(f[1], f[1] + f[2]); };
-		const type = path => path.endsWith('.png') ? 'image/png' : path.endsWith('.jpg') ? 'image/jpeg' : 'application/octet-stream';
-		const key = url => { const m = /(assets|baked)\/.*$/.exec(url); return m && m[0]; };
+		const { size, files } = await (await fetch('scene.json')).json();
+		const all = new Uint8Array(size), reader = (await fetch('geometry.bin')).body.getReader();
+		$('bar').max = size;
+		for (let at = 0; ;) {
+			const { done, value } = await reader.read();
+			if (done) break;
+			all.set(value, at);
+			at += value.length;
+			$('bar').value = at;
+			say(`Downloading ${(at / 1e6).toFixed(0)} of ${(size / 1e6).toFixed(0)} MB…`);
+		}
+		// Pictures go through fetch and memory too, so the graphics card may read them inside a sandboxed page.
+		const pictures = {};
+		await Promise.all(Object.values(files).filter(f => typeof f === 'string').map(async f => { pictures[f] = await (await fetch(f)).blob(); }));
+		const entry = url => files[/(assets|baked)\/.*$/.exec(url)?.[0]];
 		const real = window.fetch.bind(window);
 		window.fetch = (input, init) => {
-			const path = key(input.url ?? String(input)), data = path && bytes(path);
-			return data ? Promise.resolve(new Response(new Blob([data], { type: type(path) }))) : real(input, init);
+			const f = entry(input.url ?? String(input));
+			return f ? Promise.resolve(new Response(pictures[f] ?? all.subarray(f[0], f[0] + f[1]))) : real(input, init);
 		};
-		window.PACKED = url => { const data = bytes(key(url)); return data && URL.createObjectURL(new Blob([data], { type: type(url) })); };
+		window.PACKED = url => { const f = pictures[entry(url)]; return f && URL.createObjectURL(f); };
 	}
 
 	async function test() {

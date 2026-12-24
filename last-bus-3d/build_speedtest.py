@@ -94,20 +94,25 @@ def pack_figure():
 
 
 def pack_files():
-    """Join every asset into two downloads, with an index of what sits where."""
-    index, blobs = {}, [bytearray(), bytearray()]
-    for top in ("assets", "baked"):
+    """Join the geometry into one download and number the pictures, with an index of what is where."""
+    index, blob = {}, bytearray()
+    os.makedirs(os.path.join(OUT, "t"))
+    for top in ("baked", "assets"):
         for base, _, files in sorted(os.walk(os.path.join(OUT, top))):
             for f in sorted(files):
                 path = os.path.join(base, f)
-                k = int(len(blobs[0]) > len(blobs[1]))
-                data = open(path, "rb").read()
-                index[os.path.relpath(path, OUT)] = [k, len(blobs[k]), len(data)]
-                blobs[k] += data
+                key, ext = os.path.relpath(path, OUT), os.path.splitext(f)[1]
+                if ext in (".jpg", ".png"):
+                    if "leaves" in f and "island" in f:
+                        continue
+                    index[key] = f"t/{sum(isinstance(v, str) for v in index.values())}{ext}"
+                    shutil.copy(path, os.path.join(OUT, index[key]))
+                else:
+                    index[key] = [len(blob), os.path.getsize(path)]
+                    blob += open(path, "rb").read()
         shutil.rmtree(os.path.join(OUT, top))
-    for k, b in enumerate(blobs):
-        open(os.path.join(OUT, f"scene{k}.bin"), "wb").write(b)
-    json.dump({"sizes": [len(b) for b in blobs], "files": index}, open(os.path.join(OUT, "scene.json"), "w"))
+    open(os.path.join(OUT, "geometry.bin"), "wb").write(blob)
+    json.dump({"size": len(blob), "files": index}, open(os.path.join(OUT, "scene.json"), "w"))
 
 
 def pack_three():
