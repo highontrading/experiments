@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { plain } from '../room.js';
 import { marble, padlock, pencil, torch, torchLight } from '../props.js';
-import { between, own, row, squat, stroll } from '../moves.js';
+import { between, combed, own, row, squat, stroll } from '../moves.js';
 import { SKIES, lightning } from '../shore.js';
 import { loadTexture, mix, smooth } from '../util.js';
 import { STROKES, chain, chainRing, chalk, key, list, rowY, stormCloud, tip } from './04-paper.js';
@@ -56,7 +56,7 @@ export default [
 		tick: (t, w) => { w.boat.oars[0].visible = false; L.follow(T, w.boat.spot(.2, .8, 0)); X.rotation.set(0, 0, 0); B.position.set(8.6 + .10 * t, .04 + .015 * Math.sin(t * 1.4), -27.5 + .06 * t); B.rotation.set(.02 * Math.sin(t), 2.2 + .12 * t, 0); },
 		cast: { meera: (t, w) => { w.boat.place(6.3, -28.6, .4 + 1.05 * t, t); const r = row(w, .9, .15); return { ...r, lean: [.42 + .05 * Math.sin(t * 5), 0, 0], look: arr(w.boat.spot(-1.6, -.4, -.9)), face: { fear: .8 }, handR: { at: arr(w.boat.spot(.12, .40, .50)), palm: [0, -1, 0], curl: .8 } }; } } }),
 	// 3 In the morning, I told Rane Saheb everything.
-	pale({ eye: [[9.80, 13.1, 46.15], [9.70, 13.45, 45.95]], target: (p, t) => between([8.27, 12.42, 43.6], [8.27, 13.0, 43.2], smooth(.4, 3.4, t)), fov: 49, enter: (w, a) => { w.night(3); rane(a); bounce(w, [9.6, 13.2, 45.6], 3.2); },
+	pale({ eye: [[9.80, 13.1, 46.15], [9.70, 13.45, 45.95]], target: (p, t) => between([8.27, 12.42, 43.6], [8.27, 13.0, 43.2], smooth(.4, 3.4, t)), fov: 49, enter: (w, a) => { combed(a.meera); dark(a.meera); w.night(3); rane(a); bounce(w, [9.6, 13.2, 45.6], 3.2); },
 		cast: { meera: t => { const k = smooth(3.2, 4.2, t) * (1 - smooth(6.3, 7.4, t)); return { ...M, look: between(arr(rAt(0, 1.5, 0)), [5.5, 12.4, 38], k * .5), face: { fear: .35, sad: .3 }, handR: { at: between(arr(mAt(-.22, .80, .10)), arr(mAt(-.20, 1.10, .42)), k), dir: between([0, -1, .1], arr(mWay(-.15, .25, 1)), k), palm: between(arr(mWay(1, 0, 0)), arr(mWay(.5, 1, 0)), k), curl: mix(.4, .22, k) } }; },
 			rane: t => ({ ...R, look: between(arr(mAt(0, 1.42, 0)), [5.5, 12.6, 38], smooth(4.3, 5.2, t) * .4), face: { smile: .15 * (1 - smooth(1, 4, t)) } }) } }),
 	// 4 He did not laugh. His face turned grey. Which people, he asked.
