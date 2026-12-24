@@ -34,7 +34,7 @@ export default [
 		tick: (t, w, p, a) => { const h = a.rane.at('wrist.R'); L.set(h.clone().add({ x: .05, y: .10, z: .10 }), h.clone().add({ x: .02, y: 1.0, z: -.02 }).lerp(a.rane.at('head'), .8)); },
 		cast: { rane: t => ({ at: [6.0, 12, 43.5], turn: .72, look: [7.4, 13.35, 45.6], handR: { at: [6.16, 12.98, 43.92], dir: [.25, .8, .25], palm: [.6, 0, -.6], curl: 1 }, face: { smile: .25 * smooth(2.4, 4.2, t), open: talk(t, .2, 5.4) }, head: [0, 0, .04] }) } }),
 	// 9 Read the water. Nothing else.
-	lake({ eye: [[-18.8, 5.4, 34.6], [-18.9, 3.6, 34.4]], target: [[-20.5, 4.2, 38.9], [-20.5, 1.5, 38.9]], fov: 38, exposure: 1.7, enter: w => w.night(0, 1) }),
+	lake({ eye: [[-18.8, 5.4, 34.6], [-18.9, 3.6, 34.4]], target: [[-20.5, 4.2, 38.9], [-20.5, 1.5, 38.9]], fov: 38, exposure: 2.6, enter: w => w.night(0, 1) }),
 	// 10 So I sat in my father's chair.
 	watch({ eye: [[-.95, 1.52, 1.95], [-.72, 1.44, 1.55]], target: [.12, 1.18, -.9], fov: 48, enter: w => w.night(1),
 		cast: { meera: t => { const k = smooth(.15, 1.75, t); return { ...SEAT, hips: between([.30, .80, -.42], SEAT.hips, k), lean: [.50 * Math.sin(k * Math.PI), 0, 0], look: between([.3, .8, .2], [-.1, 1.25, 1.6], smooth(1.3, 2.2, t)), handL: { at: [.50, .80, -.14], palm: [0, -1, 0], dir: [-.2, -.1, 1], curl: .15 }, handR: { at: [.10, .80, -.14], palm: [0, -1, 0], dir: [.2, -.1, 1], curl: .15 } }; } } }),
