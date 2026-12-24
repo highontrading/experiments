@@ -118,6 +118,7 @@ export function stormCloud() {
 				float rim = smoothstep( .45, .0, top - q.y + ( a - .5 ) * 1.5 ), lit = clamp( ( a - b ) * 3.2 + .10 + .30 * rim, 0., 1. ) * smoothstep( - .9, .5, q.y );
 				vec3 c = mix( vec3( .012, .015, .020 ), vec3( .17, .185, .205 ), lit );
 				c += vec3( .75, .85, 1. ) * flash * ( .05 + 1.6 * a * a ) * exp( - 2.2 * length( q - vec2( - .22, - .10 ) ) );
+				c = mix( vec3( .050, .058, .064 ), c, .12 + .88 * smoothstep( - .42, .22, q.y + .25 * ( a - .5 ) ) );      // the same mist as before the hills, so that the ridge melts into the storm
 				gl_FragColor = vec4( c, cover * .98 );
 			}` }));
 	m.position.set(-40, 200, -700); m.frustumCulled = false; m.set = (t, f) => { u.time.value = t; u.flash.value = f; }; return m;

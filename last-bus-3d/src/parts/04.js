@@ -10,7 +10,7 @@ import { STROKES, chain, chainRing, chalk, key, list, rowY, stormCloud, tip } fr
 
 // Two skies of this part. A weak sun behind thin cloud, low over the lake, so that Meera and Rane throw shadows towards the camera; and the storm that waits behind the hills.
 SKIES.pale = { ...SKIES.grey, to: [.30, .52, -.80], light: [.95, .97, 1], power: 3.9, disc: .5, fill: [0xb4c2cc, 0x6a6458, 1.12], mist: 1.1, exposure: 1.6 };
-SKIES.wall = { ...SKIES.gathering, horizon: [.34, .37, .38], zenith: [.040, .046, .055], cloud: [.12, .55], fill: [0x8393a0, 0x3e3a33, 1.35], air: [.075, .085, .094], mist: 1.3, exposure: 1.9 };
+SKIES.wall = { ...SKIES.gathering, horizon: [.34, .37, .38], zenith: [.040, .046, .055], cloud: [.12, .55], fill: [0x8393a0, 0x3e3a33, 1.35], air: [.050, .058, .064], mist: .95, exposure: 2.0 };
 
 const night = o => ({ set: 'lake', opt: { sky: 'night' }, ...o }), pale = o => ({ set: 'lake', opt: { sky: 'pale' }, ...o });
 const watch = ({ enter, ...o }) => ({ set: 'watch', fov: 40, ...o, enter: async (w, a) => { const m = w.lamps[1]; m.home.set(.475, 1.75, -.96); m.size = [.5, .3, .02]; await w.night(4); await enter?.(w, a); } });
