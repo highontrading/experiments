@@ -166,12 +166,12 @@ const UNIFORMS = {
 	// A long rubberised raincoat over a shirt and tie, wet
 	raincoat: async () => {
 		const [map, normalMap] = await scan('outfit_toigo_male_double-breasted_suit');
-		const m = clothMaterial(map, { key: 'raincoat', normalMap, pieces: true, weave: .2, colour: `vec3 c = diffuseColor.rgb; float l = clamp( pow( dot( c, vec3( .3, .6, .1 ) ) * 11., 1.6 ), .25, 1.7 ), p = floor( vScalp + .5 );
+		const m = clothMaterial(map, { key: 'raincoat', normalMap, pieces: true, weave: 0., colour: `vec3 c = diffuseColor.rgb; float l = .82 + .36 * n3( vRest * vec3( 9., 5., 9. ) ), p = floor( vScalp + .5 );
 			float coat = step( .5, p ) * step( p, 11.5 );
 			vec3 shirt = p > 13.5 && p < 14.5 ? vec3( .42, .43, .42 ) : ( p > 14.5 ? vec3( .40 ) : vec3( .10, .022, .020 ) );
-			diffuseColor.rgb = mix( p < .5 ? vec3( .030, .031, .034 ) * l : shirt, vec3( .046, .050, .040 ) * l, coat );`,
-			rough: 'if ( vScalp > .5 && vScalp < 11.5 ) roughnessFactor = .50 + .16 * n3( vRest * 26. );' });
-		return m;
+			diffuseColor.rgb = mix( p < .5 ? vec3( .030, .031, .034 ) * l : shirt, vec3( .082, .080, .050 ) * l, coat );`,
+			rough: 'if ( vScalp > .5 && vScalp < 11.5 ) roughnessFactor = .34 + .16 * n3( vRest * 26. );' });
+		m.normalScale.set(.22, .22); return m;
 	},
 	suit: async () => {
 		const [map, normalMap] = await scan('outfit_toigo_male_double-breasted_suit');
