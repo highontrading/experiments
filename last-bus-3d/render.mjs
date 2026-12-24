@@ -26,8 +26,8 @@ try { playwright = require('playwright'); } catch { playwright = require(join(ex
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.gltf': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const server = createServer((req, res) => {
-	const path = normalize(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
-	if (!path.startsWith(root) || !existsSync(path) || !statSync(path).isFile()) { res.writeHead(404).end(); return; }
+	const url = decodeURIComponent(new URL(req.url, 'http://x').pathname), path = url.startsWith('/story/') ? normalize(join(root, '../village-under-the-lake', url.slice(7))) : normalize(join(root, url));
+	if (!path.startsWith(normalize(join(root, '..'))) || !existsSync(path) || !statSync(path).isFile()) { res.writeHead(404).end(); return; }
 	res.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream' }).end(readFileSync(path));
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -38,9 +38,11 @@ const browser = await playwright.chromium.launch({
 const page = await browser.newPage();
 page.setDefaultTimeout(0);
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log(m.text().slice(0, 3000)); });
-page.on('pageerror', e => console.log('page error', e.message));
+page.on('pageerror', e => { console.log('page error', e.message, e.stack?.slice(0, 600)); process.exitCode = 1; if (!started) process.exit(1); });
+let started = false;
 await page.goto(`http://127.0.0.1:${server.address().port}/${args.page ?? 'index.html'}?w=${args.width ?? 1080}${args.query ? '&' + args.query : ''}`);
 await page.waitForFunction(() => window.READY || window.FAILED);
+started = true;
 const total = await page.evaluate(() => { if (window.FAILED) throw new Error(window.FAILED); return window.FILM.frames; });
 
 let list = Array.from({ length: total }, (_, i) => i);
@@ -48,6 +50,7 @@ if (args.frames) list = args.frames.split(',').map(Number);
 if (args.range) { const [a, b] = args.range.split(':').map(Number); list = list.slice(a, b + 1); }
 mkdirSync(out, { recursive: true });
 const view = args.view ? JSON.parse(args.view) : null;
+if (args.prof) { const code = readFileSync(args.prof, "utf8"); console.log(await page.evaluate(code)); list = []; }
 for (const n of list) {
 	const file = join(out, `${String(n).padStart(4, '0')}.jpg`);
 	if (existsSync(file) && !args.force) continue;

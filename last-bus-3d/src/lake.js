@@ -128,6 +128,7 @@ export class LakeCamera extends FilmCamera {
 		const { renderer, scene, camera } = this;
 		renderer.autoClear = false;
 		renderer.setRenderTarget(this.sum); renderer.setClearColor(0x000000, 0); renderer.clear();
+		const air = AIR.clone().multiplyScalar(world.mist ?? 1), water = WATER.clone().multiplyScalar(world.thick ?? 1);     // mist and cloudy water
 		for (let s = 0; s < samples; s++) {
 			const n = s + 1 + (frame % 32) * 7, t = time + (s + halton(n, 7)) * SHUTTER / fps / samples;
 			const r = shot.aperture * Math.sqrt(halton(n, 2)), a = 2 * Math.PI * halton(n, 3);
@@ -135,7 +136,8 @@ export class LakeCamera extends FilmCamera {
 			world.setTime(t, shot, s, samples);
 			world.lamps.forEach(({ light, home, size }, i) => {
 				const k = n + i * 17, y = 1 - 2 * halton(k, 5), turn = 2 * Math.PI * halton(k, 11), q = Math.sqrt(1 - y * y) * size;
-				light.position.set(home.x + q * Math.cos(turn), home.y + y * size, home.z + q * Math.sin(turn));
+				if (size.length) light.position.set(home.x + size[0] * (2 * halton(k, 2) - 1), home.y + size[1] * y, home.z + size[2] * (2 * halton(k, 11) - 1));
+				else light.position.set(home.x + q * Math.cos(turn), home.y + y * size, home.z + q * Math.sin(turn));
 			});
 			this.aim(shot.camera(t), shot.fov, r * Math.cos(a), r * Math.sin(a), halton(n, 5) - .5, halton(n, 7) - .5);
 			for (const c of [camera, this.mirrorCamera]) { c.near = shot.near ?? .15; c.far = 1200; }
@@ -143,26 +145,30 @@ export class LakeCamera extends FilmCamera {
 			this.surface.time.value = t; this.surface.seed.value = seed;
 			renderer.shadowMap.needsUpdate = true;
 			const draw = (from, to) => { renderer.setRenderTarget(to); renderer.clear(); renderer.render(scene, from); };
-			if (camera.position.y > 0) {
+			if (world.nowater) {                                       // a room or a road: only the air between the lens and the walls
+				world.under.visible = world.ceiling.visible = world.water.visible = false; world.air.visible = true;
+				draw(camera, this.main);
+				this.fill(this.main, camera, this.lit, world.glows.air, { sigma: air, ambient: world.airLight, murk: world.dust ?? 0, seed, time: t });
+			} else if (camera.position.y > 0) {
 				world.under.visible = world.ceiling.visible = false; world.air.visible = true; world.water.visible = false;
 				renderer.clippingPlanes = this.clip;
 				draw(this.mirrorCamera, this.mirror);
 				renderer.clippingPlanes = [];
-				this.fill(this.mirror, this.mirrorCamera, this.mirrorLit, world.glows.air, { sigma: AIR, ambient: world.airLight, seed, time: t });
-				world.under.visible = true; world.air.visible = false;
+				this.fill(this.mirror, this.mirrorCamera, this.mirrorLit, world.glows.air, { sigma: air, ambient: world.airLight, seed, time: t });
+				world.under.visible = true; world.air.visible = !!world.single;
 				world.under.scale.y = .75; world.under.updateMatrixWorld(true);        // depth looks shallower from above
 				renderer.shadowMap.needsUpdate = true;
 				draw(camera, this.deep);
-				this.fill(this.deep, camera, this.deepLit, world.glows.water, { sigma: WATER, ambient: world.waterLight, murk: 1, entry: true, squash: .75, seed, time: t });
+				this.fill(this.deep, camera, this.deepLit, world.glows.water, { sigma: water, ambient: world.waterLight, murk: 1, entry: true, squash: .75, seed, time: t });
 				world.under.visible = false; world.air.visible = world.water.visible = true; world.under.scale.y = 1;
 				renderer.shadowMap.needsUpdate = false;
 				this.surface.view.value.copy(camera.projectionMatrix).multiply(camera.matrixWorldInverse);
 				draw(camera, this.main);
-				this.fill(this.main, camera, this.lit, world.glows.air, { sigma: AIR, ambient: world.airLight, seed: seed + .5, time: t });
+				this.fill(this.main, camera, this.lit, world.glows.air, { sigma: air, ambient: world.airLight, seed: seed + .5, time: t });
 			} else {
-				world.under.visible = world.ceiling.visible = true; world.air.visible = world.water.visible = false;
+				world.under.visible = world.ceiling.visible = true; world.air.visible = !!world.single; world.water.visible = false;
 				draw(camera, this.main);
-				this.fill(this.main, camera, this.lit, world.glows.water, { sigma: WATER, ambient: world.waterLight, murk: 1, seed, time: t });
+				this.fill(this.main, camera, this.lit, world.glows.water, { sigma: water, ambient: world.waterLight, murk: world.murk ?? 1, seed, time: t });
 			}
 			this.add.material.uniforms.colour.value = this.lit.texture;
 			this.add.material.uniforms.weight.value = 1 / samples;

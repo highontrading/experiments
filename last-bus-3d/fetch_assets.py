@@ -53,10 +53,11 @@ MODELS = {
        Lantern_01 vintage_telephone_wall_clock wooden_bucket_01 wooden_bucket_02 tree_small_02 dead_tree_trunk_02 planter_pot_clay
        vintage_radio_transceiver wooden_lantern_01 brass_diya_lantern old_bed_frame painted_wooden_chair_01""".split()},
 }
+FONTS = {"caveat-latin-700-normal.woff2": "caveat", "kalam-latin-400-normal.woff2": "kalam"}      # OFL handwriting, from npm
 BODY_FILES = ("LICENSE.txt", "base.pack", "targets.pack", "catalog.json")
-BODY_PREFIXES = ("proxies/hair_long01", "proxies/hair_braid01", "textures/hair_long01",
-                 "textures/hair_braid01", "textures/skin_young_asian_female",
-                 "textures/skin_middleage_african_female", "textures/skin_young_african_female")
+BODY_PREFIXES = ("proxies/hair_long01", "proxies/hair_braid01", "textures/hair_long01", "textures/hair_braid01", "textures/skin_", "proxies/eyes_high", "textures/eyes_blackbrown",
+                 "proxies/eyelashes_eyelashes02", "textures/eyelashes_eyelashes02", "proxies/teeth_teeth_base", "textures/teeth_teeth_base", "proxies/tongue", "textures/tongue",
+                 "proxies/shoes_", "textures/outfit_shoes", "proxies/outfit_", "textures/outfit_")
 
 
 def get(url):
@@ -104,6 +105,15 @@ def fetch_body():
                     f.write(tar.extractfile(m).read())
 
 
+def fetch_font(name, family):
+    path = os.path.join(ROOT, "fonts", name)
+    if not os.path.exists(path):
+        meta = json.loads(get(f"https://registry.npmjs.org/@fontsource/{family}/latest"))
+        with tarfile.open(fileobj=io.BytesIO(get(meta["dist"]["tarball"]))) as tar:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path, "wb").write(tar.extractfile("package/files/" + name).read())
+
+
 def main():
     with cf.ThreadPoolExecutor(12) as pool:
         lists = [pool.submit(lambda a: list(jobs_for_texture(*a)), kv) for kv in TEXTURES.items()]
@@ -113,6 +123,8 @@ def main():
         for s in saves:
             s.result()
         body.result()
+    for f in FONTS.items():
+        fetch_font(*f)
     print(f"{len(saves)} files in {ROOT}")
 
 

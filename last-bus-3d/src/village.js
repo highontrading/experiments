@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Room, glow, painting, plain, surface } from './room.js';
+import { SKIES, dam, dressShore, rainfall, skyDome } from './shore.js';
 import { canvas, fbm2, finishTexture, loadModel, meshesOf, mix, noise2, rng, smooth } from './util.js';
 
 /** Depth of the drowned street: forty feet. */
@@ -34,23 +34,23 @@ const DEVANAGARI = '०१२३४५६७८९';
 const numeral = n => [...String(n)].map(d => DEVANAGARI[d]).join('');
 
 /** Everything the ten houses are made of, dry or drowned. */
-async function materials(drowned) {
+async function materials(drowned, ruined = false) {
 	const dress = m => drowned ? drown(m) : m;
 	const [plaster, stone, tiles, blue, wood, floor] = await Promise.all([
-		surface('painted_plaster_wall', { metres: 2.4, color: 0xd8d2bd, bump: 1.4 }), surface('old_stone_wall', { metres: 1.6, color: 0xa89a86 }),
-		surface('clay_roof_tiles_02', { metres: 1.9, color: 0xc0a08c, bump: 1.6 }), surface('blue_painted_planks', { metres: 1.3, color: 0x8fb0b8 }),
+		ruined ? surface('worn_mossy_plasterwall', { metres: 2.6, color: 0xa7a294, bump: 1.6 }) : surface('painted_plaster_wall', { metres: 2.4, color: 0xd8d2bd, bump: 1.4 }), surface('old_stone_wall', { metres: 1.6, color: 0xa89a86 }),
+		surface('clay_roof_tiles_02', { metres: 1.9, color: ruined ? 0x8a7a6c : 0xc0a08c, bump: 1.6 }), ruined ? surface('weathered_planks', { metres: 1.3, color: 0x8a8d88 }) : surface('blue_painted_planks', { metres: 1.3, color: 0x8fb0b8 }),
 		surface('wood_table_worn', { metres: 1.2, color: 0x7d624a }), surface('clay_floor_001', { metres: 2, color: 0xb09a80 })]);
 	return { plaster: dress(plaster), stone: dress(stone), tiles: dress(tiles), blue: dress(blue), wood: dress(wood), floor: dress(floor),
-		iron: dress(plain(0x2a2521, .6, .5)), enamel: plain(0x24443a, .35, .2), cloth: dress(plain(0x6a2f28, .95)), dark: plain(0x050505, 1) };
+		iron: dress(plain(ruined ? 0x4a2614 : 0x2a2521, ruined ? .9 : .6, ruined ? .2 : .5)), enamel: plain(0x24443a, .35, .2), cloth: dress(plain(0x6a2f28, .95)), dark: plain(0x050505, 1) };
 }
 
 /** One of the ten: a single room, a tiled roof, a blue door and a barred window. The front faces +z. */
-function house(room, M, n, { open = false, x = 0, y = 0, z = 0, turn = 0, seed = n } = {}) {
+function house(room, M, n, { open = false, x = 0, y = 0, z = 0, turn = 0, seed = n, ruin = false } = {}) {
 	const g = new THREE.Group(), r = rng(seed * 77 + 3), o = { parent: g, solid: false };
 	const W = 4.8, D = 4.0, H = 2.45, T = .24, base = .38;
 	const box = (w, h, d, m, a, b, c, extra = {}) => room.box(w, h, d, m, a, b, c, { r: .012, ...o, ...extra });
 	box(W + .24, base + .8, D + .24, M.stone, 0, base - (base + .8) / 2, 0, { r: .03 });
-	box(1.5, .19, .85, M.stone, -.95, .095, D / 2 + .5, { r: .03 }); box(1.9, .10, 1.3, M.stone, -.95, -.02, D / 2 + .75, { r: .03 });
+	box(1.5, 1.0, .85, M.stone, -.95, -.31, D / 2 + .5, { r: .03 }); box(1.9, .9, 1.3, M.stone, -.95, -.42, D / 2 + .75, { r: .03 });
 	// front wall around a door and a window
 	const f = D / 2 - T / 2, door = [-1.42, -.48, 2.02], win = [.55, 1.60, .98, 1.98];
 	const wall = (x0, x1, y0, y1) => box(x1 - x0, y1 - y0, T, M.plaster, (x0 + x1) / 2, base + (y0 + y1) / 2, f);
@@ -67,8 +67,16 @@ function house(room, M, n, { open = false, x = 0, y = 0, z = 0, turn = 0, seed =
 			const u = p.getX(i), v = p.getY(i) + long / 2, course = v / .29 % 1, sag = -.05 * Math.sin(v / long * Math.PI) * (1 + .5 * noise2(u * .7 + seed, s + 3));
 			p.setZ(i, .028 * Math.abs(Math.sin(u * Math.PI / .19)) + .030 * (1 - course) + sag + .02 * noise2(u * 3.1 + seed * 9, v * 3.3));
 		}
+		if (ruin) for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - .30 * smooth(.50, .72, noise2(p.getX(i) * .9 + seed * 5, p.getY(i) * .9 + s * 7)));
 		roof.computeVertexNormals();
-		const mesh = room.add(roof.toNonIndexed(), M.tiles, 0, 0, 0, o);
+		let tiles = roof.toNonIndexed();
+		if (ruin) {                                              // tiles have fallen in where the noise says so
+			const a = tiles.attributes.position, keep = [];
+			for (let i = 0; i < a.count; i += 3) if (noise2(a.getX(i) * 1.1 + seed * 9, a.getY(i) * 1.1 + s * 3) + .25 * noise2(a.getX(i) * 6, a.getY(i) * 6 + seed) < .82) keep.push(i, i + 1, i + 2);
+			const g2 = new THREE.BufferGeometry(); for (const [k, at] of Object.entries(tiles.attributes)) { const arr = new Float32Array(keep.length * at.itemSize); keep.forEach((v, j) => { for (let c = 0; c < at.itemSize; c++) arr[j * at.itemSize + c] = at.array[v * at.itemSize + c]; }); g2.setAttribute(k, new THREE.BufferAttribute(arr, at.itemSize)); }
+			tiles = g2;
+		}
+		const mesh = room.add(tiles, ruin ? Object.assign(M.tiles, { side: THREE.DoubleSide }) : M.tiles, 0, 0, 0, o);
 		mesh.rotation.set(-(Math.PI / 2 - slope), 0, 0);
 		const pivot = new THREE.Group(); pivot.rotation.y = s > 0 ? 0 : Math.PI;
 		mesh.position.set(0, base + H + rise - Math.sin(slope) * long / 2 + .06, Math.cos(slope) * long / 2);
@@ -91,6 +99,10 @@ function house(room, M, n, { open = false, x = 0, y = 0, z = 0, turn = 0, seed =
 		const sh = new THREE.Group(); sh.position.set(wx + s * (ww / 2 + .03), wy, front + .02); sh.rotation.y = s * (.25 + .5 * r()); g.add(sh);
 		room.box(ww / 2, wh, .035, M.blue, s * ww / 4, 0, 0, { ...o, parent: sh, r: .005 }); for (const h of [-.32, .32]) room.box(ww / 2 - .04, .07, .025, M.blue, s * ww / 4, h, .028, { ...o, parent: sh, r: .004 });
 	}
+	if (ruin) {                                                 // a rusted lock on the door
+		room.add(new THREE.TorusGeometry(.028, .006, 8, 20), M.iron, dx + .30, base + 1.03, front + .02, o); box(.06, .055, .022, M.iron, dx + .30, base + .985, front + .025, { r: .006 });
+		room.rod([dx + .18, base + 1.05, front + .01], [dx + .42, base + 1.05, front + .01], .010, M.iron, o);
+	}
 	// the number, painted by hand
 	const sign = painting(256, 256, (c, w) => { c.clearRect(0, 0, w, w); c.fillStyle = '#e9e2cc'; c.beginPath(); c.arc(128, 128, 112, 0, 7); c.fill(); c.fillStyle = '#8e2419'; c.font = `700 ${n > 9 ? 128 : 160}px FreeSans`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(numeral(n), 128, 138); });
 	room.add(new THREE.CircleGeometry(.17, 32), plain(0xffffff, .8, 0, { map: sign }), -.18, base + 1.75, front + .004, o);
@@ -104,7 +116,7 @@ function house(room, M, n, { open = false, x = 0, y = 0, z = 0, turn = 0, seed =
 	g.position.set(x, y, z); g.rotation.y = turn;
 	room.root.add(g); g.updateMatrixWorld(true);
 	const world = p => p.clone().applyMatrix4(g.matrixWorld), out = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), turn);
-	return { group: g, n, bulb: world(bulb), window: world(new THREE.Vector3(wx, wy, front)), door: world(new THREE.Vector3(dx, base + 1.1, front)), inside: world(new THREE.Vector3(.75, base + 1.35, -.2)), out };
+	return { group: g, n, leaf, turn, local: world, bulb: world(bulb), window: world(new THREE.Vector3(wx, wy, front)), door: world(new THREE.Vector3(dx, base + 1.1, front)), inside: world(new THREE.Vector3(.75, base + 1.35, -.2)), out };
 }
 
 /** A glass bulb you can look at. */
@@ -112,18 +124,28 @@ function bulbMesh(room, at, on) {
 	return room.add(new THREE.SphereGeometry(.045, 16, 12), on ? glow(60, 34, 13) : plain(0x8a8f8a, .1), at.x, at.y, at.z, { solid: false });
 }
 
-/** A tree painted once from the scanned model, so that a hundred of them cost almost nothing. */
-async function treeCards(renderer, name = 'tree_small_02') {
+/** A tree painted from four sides from the scanned model, on one card that turns to the camera, so that hundreds of them cost almost nothing. */
+export async function treeCards(renderer, name = 'tree_small_02') {
 	const model = await loadModel(name), box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
-	const stage = new THREE.Scene(); stage.add(model);
+	const stage = new THREE.Scene(), turned = new THREE.Group(); model.position.sub(new THREE.Vector3(mid.x, 0, mid.z)); turned.add(model); stage.add(turned);
 	model.traverse(m => { if (m.isMesh) m.material = new THREE.MeshBasicMaterial({ map: m.material.map, alphaTest: .4, side: THREE.DoubleSide }); });
-	const w = Math.max(size.x, size.z), rt = new THREE.WebGLRenderTarget(1024, 1024, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.NoColorSpace });
-	const cam = new THREE.OrthographicCamera(-w / 2, w / 2, size.y / 2, -size.y / 2, .1, 100); cam.position.set(mid.x, mid.y, box.max.z + 5); cam.updateMatrixWorld();
-	renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(stage, cam); renderer.setRenderTarget(null);
-	const g = mergeGeometries([0, 1, 2].map(k => new THREE.PlaneGeometry(w / size.y, 1).translate(0, .5, 0).rotateY(k * Math.PI / 3)));
-	const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0);
+	const w = Math.hypot(size.x, size.z), rt = new THREE.WebGLRenderTarget(2048, 2048, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.NoColorSpace });
+	const cam = new THREE.OrthographicCamera(-w / 2 * 1.03, w / 2 * 1.03, size.y / 2 * 1.03, -size.y / 2, .1, 100); cam.position.set(0, mid.y, w + 5); cam.updateMatrixWorld();
+	renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear();
+	for (let k = 0; k < 4; k++) { turned.rotation.y = k * 1.9; turned.updateMatrixWorld(true); rt.viewport.set(k % 2 * 1024, (k >> 1) * 1024, 1024, 1024); renderer.setRenderTarget(rt); renderer.render(stage, cam); }
+	rt.viewport.set(0, 0, 2048, 2048); renderer.setRenderTarget(null);
+	const g = new THREE.PlaneGeometry(w / size.y, 1).translate(0, .5, 0), n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0);
 	const material = new THREE.MeshStandardMaterial({ map: rt.texture, color: 0x4d564b, alphaTest: .35, side: THREE.DoubleSide, roughness: 1 });
-	material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb *= mix( .10, 1., smoothstep( .15, .75, vMapUv.y ) );'); };
+	material.onBeforeCompile = s => {
+		s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vRise;').replace('#include <begin_vertex>', `vec3 transformed = position; vRise = position.y;
+			#ifdef USE_INSTANCING
+				vec3 root_ = ( modelMatrix * instanceMatrix * vec4( 0., 0., 0., 1. ) ).xyz; float pick = fract( sin( dot( instanceMatrix[ 3 ].xz, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ), side_ = fract( pick * 7.7 ) < .5 ? -1. : 1.;
+				vec2 to_ = normalize( cameraPosition.xz - root_.xz ); float big = length( instanceMatrix[ 1 ].xyz );
+				transformed = inverse( mat3( instanceMatrix ) ) * ( vec3( to_.y, 0., - to_.x ) * position.x * side_ * big + vec3( 0., position.y * big, 0. ) );
+				vMapUv = ( uv + vec2( mod( floor( pick * 4. ), 2. ), floor( pick * 2. ) ) ) * .5;
+			#endif`);
+		s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vRise;').replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb *= mix( .10, 1., smoothstep( .15, .75, vRise ) );');
+	};
 	return { geometry: g, material, height: size.y };
 }
 
@@ -135,17 +157,23 @@ function land(x, z) {
 	const d = (bank(z) - x) * .92, up = Math.max(0, d);
 	const rough = .5 * (fbm2(x * .35, z * .35, 4) - .5) * smooth(-1, 3, d);
 	const hill = 27 * smooth(24, 150, d) * (.35 + 1.15 * fbm2(x * .011 + 4, z * .011, 5)) + 5 * smooth(18, 40, d) * fbm2(x * .06, z * .06, 3);
-	return d < 0 ? d * .28 : .9 * smooth(0, 5, up) + .035 * up + rough + hill;
+	const abut = 11.7 * smooth(-24, -33, x) * smooth(24, 38, z);                // the hillside that the dam leans on
+	return abut + (d < 0 ? d * .28 : .9 * smooth(0, 5, up) + .035 * up + rough + hill) * (1 - smooth(-24, -33, x) * smooth(24, 38, z) * .8);
 }
 
-/** The lake at night: ten new houses along the bank, hills behind them, one drowned street below. */
-export async function lakeside(film, renderer, { off = 1, lit = 1 } = {}) {
-	const air = new Room(), under = new Room(), M = await materials(false), glowsAir = [], lamps = [];
+/**
+ * The lake: ten new houses along the bank, hills behind them, the dam, and one drowned street below.
+ * Everything that changes from night to night can be changed on the finished world:
+ *   night(n)          n lights under the water, 10 - n bulbs on the shore (or night(off, lit) with lists of house numbers)
+ *   sky(name)         a name from SKIES in shore.js
+ */
+export async function lakeside(film, renderer, { off = 1, lit = 1, ruined = false, sky: first = 'night', street: deep = true, level = 0 } = {}) {
+	const air = new Room(), under = new Room(), M = await materials(false, ruined), glowsAir = [], lamps = [];
 	const shore = await surface('river_small_rocks', { color: 0x8f8a7c }), soil = await surface('mud_cracked_dry_riverbed_002', { color: 0x7c705c });
 	// ground
 	const xs = [], zs = [];
-	for (let i = 0; i <= 260; i++) { const t = i / 260 * 2 - 1; xs.push(-14 + 190 * Math.sign(t) * Math.abs(t) ** 2.1); }
-	for (let i = 0; i <= 420; i++) zs.push(mix(60, -330, (i / 420) ** 1.25));
+	for (let i = 0; i <= 420; i++) { const t = i / 420 * 2 - 1; xs.push(-14 + 190 * Math.sign(t) * Math.abs(t) ** 2.1); }
+	for (let i = 0; i <= 640; i++) zs.push(mix(60, -330, (i / 640) ** 1.25));
 	const pos = [], uv = [], index = [], nx = xs.length;
 	for (const z of zs) for (const x of xs) { pos.push(x, land(x, z), z); uv.push(x / 2.6, z / 2.6); }
 	for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i; index.push(a, a + 1, a + nx, a + 1, a + nx + 1, a + nx); }
@@ -159,7 +187,7 @@ export async function lakeside(film, renderer, { off = 1, lit = 1 } = {}) {
 			.replace('#include <map_fragment>', `#include <map_fragment>
 				vec3 dry = texture2D( soilMap, vMapUv * .8 ).rgb * vec3( .42, .37, .30 );
 				diffuseColor.rgb = mix( diffuseColor.rgb, dry, smoothstep( .5, 1.1, vAt.y ) * .8 );
-				diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .010, .013, .008 ), smoothstep( 1.6, 5., vAt.y ) );
+				diffuseColor.rgb = mix( diffuseColor.rgb, ${ruined || SKIES[first].day ? 'vec3( .060, .070, .030 ) * ( .6 + 1.4 * dry.g / .2 * .5 )' : 'vec3( .010, .013, .008 )'}, smoothstep( 1.9, 6., vAt.y ) );
 				float damp = 1. - smoothstep( .02, .30, vAt.y ); diffuseColor.rgb *= 1. - .6 * damp;`)
 			.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix( roughnessFactor, .62, 1. - smoothstep( .02, .22, vAt.y ) );');
 	};
@@ -168,80 +196,95 @@ export async function lakeside(film, renderer, { off = 1, lit = 1 } = {}) {
 	const houses = [];
 	for (let i = 0; i < 10; i++) {
 		const z = -19 - i * 9.6, slopeX = (bank(z + 3) - bank(z - 3)) / 6, turn = Math.PI / 2 + Math.atan(slopeX) * .9 - .42, x = bank(z) - 6.6 - .8 * noise2(i * 3.3, 1);
-		const h = house(air, M, i + 1, { x, y: land(x + 1, z) + .10, z, turn });
+		const h = house(air, M, i + 1, { x, y: land(x + 1, z) + .10, z, turn, ruin: ruined && i < 9, open: ruined && i === 9 });
+		h.on = bulbMesh(air, h.bulb, true); h.dead = bulbMesh(air, h.bulb, false);
+		h.light = new THREE.PointLight(new THREE.Color(1, .66, .32), 13, 26, 2); h.light.position.copy(h.bulb); air.root.add(h.light);
+		h.level = 1;
 		houses.push(h);
-		const on = i + 1 > off;
-		bulbMesh(air, h.bulb, on);
-		if (!on) continue;
-		const light = new THREE.PointLight(new THREE.Color(1, .66, .32), 13, 26, 2); light.position.copy(h.bulb); air.root.add(light);
-		glowsAir.push({ at: h.bulb, color: new THREE.Vector3(1, .66, .32).multiplyScalar(58) });
 	}
 	// trees
 	const card = await treeCards(renderer), r = rng(21), many = [];
-	for (let i = 0; i < 520; i++) {
+	if (SKIES[first].day) card.material.color.setHex(0x7d8a68);
+	for (let i = 0; i < 1150; i++) {
 		const z = 20 - 300 * r() ** 1.1, d = 13 + 130 * r() ** 1.7, x = bank(z) - d, s = (4.5 + 5 * r()) * (d < 20 ? .8 : 1.1);
 		if (x < -190) continue;
 		many.push(new THREE.Matrix4().compose(new THREE.Vector3(x, land(x, z) - .3, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), r() * 6), new THREE.Vector3(s, s, s)));
 	}
 	const wood = new THREE.InstancedMesh(card.geometry, card.material, many.length); many.forEach((m, i) => wood.setMatrixAt(i, m)); wood.castShadow = true; wood.frustumCulled = false; air.root.add(wood);
-	// sky: a moon behind thin cloud
-	const moonDir = new THREE.Vector3(.012, .235, -.96).normalize();
-	const sky = new THREE.Mesh(new THREE.SphereGeometry(1000, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { moon: { value: moonDir }, time: { value: 0 } },
-		vertexShader: 'varying vec3 d; void main() { d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1. ); }',
-		fragmentShader: `varying vec3 d; uniform vec3 moon; uniform float time;
-			float h( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * .1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
-			float n( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3. - 2. * f ); return mix( mix( h( i ), h( i + vec2( 1, 0 ) ), f.x ), mix( h( i + vec2( 0, 1 ) ), h( i + 1. ), f.x ), f.y ); }
-			float fbm( vec2 p ) { float s = 0., a = .5; for ( int i = 0; i < 6; i ++ ) { s += a * n( p ); p = p * 2.03 + 11.; a *= .5; } return s; }
-			void main() {
-				vec3 v = normalize( d ); float y = max( v.y, 0. );
-				vec3 c = mix( vec3( .034, .050, .066 ), vec3( .009, .015, .026 ), smoothstep( 0., .55, y ) );
-				vec2 p = v.xz / ( y + .16 ) * 1.3; float cloud = smoothstep( .42, .78, fbm( p + vec2( time * .004, 0. ) + fbm( p * 1.7 ) * .7 ) );
-				float m = max( dot( v, moon ), 0. );
-				float star = 0.; vec3 g = v * 190., id = floor( g ); vec3 o = fract( g ) - .5; float k = h( id.xy + id.z * 7.7 );
-				if ( k > .985 ) star = smoothstep( .16, .0, length( o ) ) * ( k - .985 ) * 66.;
-				c += vec3( .8, .9, 1. ) * star * .30 * ( 1. - cloud ) * smoothstep( .05, .3, y );
-				vec3 silver = vec3( .62, .78, 1. );
-				c += silver * ( .035 * pow( m, 8. ) + .16 * pow( m, 60. ) + .5 * pow( m, 600. ) ) * ( .35 + 1.1 * cloud );
-				c += silver * smoothstep( .99988, .99994, m ) * 5. * ( 1. - .55 * cloud );
-				c = mix( c, c * .8 + vec3( .010, .014, .019 ), cloud * .7 );
-				gl_FragColor = vec4( c, 1. );
-			}` }));
-	air.root.add(sky);
-	const moon = new THREE.DirectionalLight(new THREE.Color(.55, .74, 1), .34); moon.position.copy(moonDir).multiplyScalar(150).add(new THREE.Vector3(0, 0, -55)); moon.target.position.set(0, 0, -55);
-	moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -70, right: 70, top: 80, bottom: -80, near: 1, far: 330 }); moon.shadow.bias = -.0006; moon.shadow.normalBias = .05;
-	air.root.add(moon, moon.target, new THREE.HemisphereLight(0x3c5468, 0x0c0d0c, .42));
-	// under water
-	const street = await drowned(under, { lit, x: 4.4, z: -19, haze: 28 });
-	return { air: air.root, under: under.root, water: film.waterMesh(), ceiling: film.ceilingMesh(), houses, street, lamps: [...lamps, ...street.lamps],
-		glows: { air: glowsAir, water: street.glows }, airLight: new THREE.Vector3(.016, .024, .032), waterLight: new THREE.Vector3(.0035, .0105, .0095),
-		setTime(t) { sky.material.uniforms.time.value = t; street.setTime(t); } };
+	const dome = skyDome(); air.root.add(dome.mesh, dome.sun, dome.sun.target, dome.fill);
+	const stand = (x, z) => new THREE.Vector3(x, land(x, z), z);
+	const street = deep ? await drowned(under, { lit: 0, x: 5.5, z: -40, far: true }) : { lamps: [], glows: [], setLit() {}, setTime() {} };
+	const world = { kind: 'lake', air: air.root, under: under.root, room: air, water: film.waterMesh(), ceiling: film.ceilingMesh(), houses, street, lamps: [...lamps, ...street.lamps], dome,
+		glows: { air: glowsAir, water: street.glows }, airLight: new THREE.Vector3(.016, .024, .032), waterLight: new THREE.Vector3(.0035, .0105, .0095), stand, land, bank,
+		/** A point in front of house n: x along the wall (to the right when you face the house from outside is -x), z out from the wall, on the ground. */
+		front(n, x, z, up = 0) { const p = houses[n - 1].local(new THREE.Vector3(x, 0, z)); p.y = land(p.x, p.z) + up; return p; },
+		night(offs, lits = offs) {
+			const has = (v, n) => Array.isArray(v) ? v.includes(n) : n <= v;
+			for (const h of houses) h.level = has(offs, h.n) ? 0 : 1;
+			street.setLit(lits); world.refresh();
+		},
+		/** Call after changing houses[i].level (0..1), the strength of a bulb. */
+		refresh() {
+			glowsAir.length = 0;
+			for (const h of houses) {
+				const v = h.level * world.bulbs; h.on.visible = h.level > .02; h.dead.visible = !h.on.visible; h.light.visible = v > .01; h.light.intensity = 13 * v;
+				h.on.material.color.setRGB(60 * h.level, 34 * h.level ** 1.3, 13 * h.level ** 1.8);
+				if (h.light.visible && glowsAir.length < 12 - (world.extraGlows?.length ?? 0)) glowsAir.push({ at: h.bulb, color: new THREE.Vector3(1, .66, .32).multiplyScalar(58 * v) });
+			}
+			glowsAir.push(...world.extraGlows ?? []);
+			world.glows.water = street.glows;
+		},
+		bulbs: 1,
+		sky(name) { dome.set(name, world); world.refresh(); },
+		setTime(t) { dome.setTime(t); street.setTime(t); for (const f of world.moving) f(t); }, moving: [] };
+	await dressShore(world, M, { ruined }); await dam(world, { level });
+	world.rain = rainfall(); air.root.add(world.rain.mesh);
+	world.sky(first); world.night(off, lit);
+	return world;
 }
 
-/** The drowned street: the same ten houses, five on each side, with a well and a bicycle. */
-export async function drowned(room, { lit = 3, x: X = 0, z: Z = 0, boat = false, haze = 1 } = {}) {
-	const M = await materials(true), glows = [], lamps = [], houses = [], r = rng(8), moving = [];
-	const mud = drown(await surface('mud_cracked_dry_riverbed_002', { color: 0x5e5a4a, bump: 1.6 })), stone = drown(await surface('river_small_rocks', { metres: 2.2 }));
-	const bed = (x, z) => BED + .16 * (fbm2(x * .5 + 9, z * .5, 4) - .5) + 1.6 * smooth(9, 26, Math.abs(x)) * fbm2(x * .12, z * .12 + 5, 3);
+/**
+ * The village street: the same ten houses, five on each side, with a well and a bicycle.
+ * Drowned in green water, or `dry` as it stood in 1998 (or as Meera sees it at the end). `level`: height of the water over a dry street.
+ * setLit(n | [house numbers]) lights the houses; doors stand open where `doors` says so (the lit ones by default).
+ */
+export async function drowned(room, { lit = 3, x: X = 0, z: Z = 0, boat = false, haze = 1, dry = false, lift = 0, warmth = 1, far = false } = {}) {
+	const M = await materials(!dry), glows = [], lamps = [], houses = [], r = rng(8), moving = [], drown_ = m => dry ? m : drown(m);
+	const mud = drown_(await surface('mud_cracked_dry_riverbed_002', { color: dry ? 0x8a7a62 : 0x5e5a4a, bump: 1.6 })), stone = drown_(await surface('river_small_rocks', { metres: 2.2 }));
+	const bed = (x, z) => BED + .16 * (fbm2(x * .5 + 9, z * .5, 4) - .5) * (dry ? .5 : 1) + 1.6 * smooth(9, 26, Math.abs(x)) * fbm2(x * .12, z * .12 + 5, 3);
 	const g = new THREE.PlaneGeometry(90, 110, 220, 260).rotateX(-Math.PI / 2), p = g.attributes.position;
 	for (let i = 0; i < p.count; i++) p.setY(i, bed(p.getX(i), p.getZ(i)));
 	g.computeVertexNormals(); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 3, p.getZ(i) / 3);
-	const holder = new THREE.Group(); holder.position.set(X, 0, Z); room.root.add(holder);
-	const inner = new Room(); holder.add(inner.root); holder.updateMatrixWorld(true);
+	const holder = new THREE.Group(); holder.position.set(X, lift, Z); room.root.add(holder);
+	const inner = new Room();
 	const floor = new THREE.Mesh(g, mud); floor.receiveShadow = true; inner.root.add(floor);
+	const at = v => v.clone().add(holder.position);
 	// Odd numbers on the left, even on the right; the first two are nearest.
 	for (let i = 0; i < 10; i++) {
-		const side = i % 2 ? 1 : -1, z = 11 - Math.floor(i / 2) * 7.6 + side * .8, x = side * (4.9 + .5 * r()), h = house(inner, M, i + 1, { x, y: BED - .02, z, turn: -side * Math.PI / 2 + (r() - .5) * .10, open: i < lit });
-		houses.push(h);
-		if (i >= lit) continue;
+		const side = i % 2 ? 1 : -1, z = 11 - Math.floor(i / 2) * 7.6 + side * .8, x = side * (4.9 + .5 * r()), h = house(inner, M, i + 1, { x, y: BED - .02, z, turn: -side * Math.PI / 2 + (r() - .5) * .10 });
+		houses.push(h); h.level = 0; h.door_ = 0;
 		const warm = new THREE.Color(1, .50, .13);
-		const inside = new THREE.PointLight(warm, 34, 12, 2); inside.position.copy(h.inside); inner.root.add(inside);
+		const inside = h.lamp = new THREE.PointLight(warm, 34, 12, 2); inside.position.copy(h.inside); inner.root.add(inside);
 		inside.castShadow = i > 1 && i < 5; inside.shadow.mapSize.set(1024, 1024); inside.shadow.camera.near = .08; inside.shadow.camera.far = 14; inside.shadow.bias = -.002; inside.shadow.normalBias = .02;
 		lamps.push({ light: inside, home: h.inside.clone(), size: .07 });
-		const flame = inner.add(new THREE.SphereGeometry(.055, 16, 12).scale(1, 1.6, 1), glow(90, 40, 9), h.inside.x, h.inside.y, h.inside.z, { solid: false }); flame.castShadow = false;
-		const at = v => v.clone().add(holder.position);
-		glows.push({ at: at(h.window).addScaledVector(h.out, -.55), color: new THREE.Vector3(1, .52, .14).multiplyScalar(2.4 * haze), dir: h.out.clone().add(new THREE.Vector3(0, .10, 0)).normalize(), cone: .30 });
-		glows.push({ at: at(h.door).addScaledVector(h.out, -.55), color: new THREE.Vector3(1, .52, .14).multiplyScalar(2.0 * haze), dir: h.out.clone(), cone: .35 });
+		h.flame = inner.add(new THREE.SphereGeometry(.055, 16, 12).scale(1, 1.6, 1), glow(90, 40, 9), h.inside.x, h.inside.y, h.inside.z, { solid: false }); h.flame.castShadow = false;
 	}
+	holder.add(inner.root); holder.updateMatrixWorld(true);
+	/** Houses that are lit; `level` 0..1 and `door` 0..1 can also be set on each house, then call refresh(). */
+	const refresh = () => {
+		glows.length = 0; for (const h of houses) if (h.sun) h.sun.visible = false;
+		const on = houses.filter(h => h.level > .01), few = on.length <= 5;
+		for (const h of houses) { h.lamp.visible = h.flame.visible = h.level > .01; h.lamp.intensity = 34 * h.level * warmth; h.flame.material.color.setRGB(90 * h.level, 40 * h.level, 9 * h.level); h.leaf.rotation.y = 1.9 * h.door_; }
+		// From high above the lake each house is one light; close by, the light comes out of the window and the door.
+		for (const h of on) {
+			if (far) { h.sun ??= inner.add(new THREE.SphereGeometry(.16, 16, 12), glow(90, 40, 9), h.bulb.x, h.bulb.y + .15, h.bulb.z, { solid: false }); h.sun.visible = true; h.sun.material.color.setRGB(420 * h.level, 200 * h.level, 50 * h.level); glows.push({ at: at(h.bulb).add(new THREE.Vector3(0, .4, 0)), color: new THREE.Vector3(1, .54, .15).multiplyScalar(46 * h.level) }); continue; }
+			glows.push({ at: at(h.window).addScaledVector(h.out, -.55), color: new THREE.Vector3(1, .52, .14).multiplyScalar(2.4 * haze * h.level), dir: h.out.clone().add(new THREE.Vector3(0, .10, 0)).normalize(), cone: .30 });
+			if (few && h.door_ > .1) glows.push({ at: at(h.door).addScaledVector(h.out, -.55), color: new THREE.Vector3(1, .52, .14).multiplyScalar(2.0 * haze * h.level * h.door_), dir: h.out.clone(), cone: .35 });
+		}
+		if (torch) glows.push(torch.glow);
+	};
+	const setLit = (v, doors = v) => { const has = (q, n) => Array.isArray(q) ? q.includes(n) : n <= q; for (const h of houses) { h.level = has(v, h.n) ? 1 : 0; h.door_ = has(doors, h.n) ? 1 : 0; } refresh(); };
+	let torch = null;
 	// the well
 	const wz = 1.9, wx = .75;
 	inner.add(new THREE.LatheGeometry([[.62, 0], [.95, 0], [.95, .72], [.90, .80], [.66, .80], [.62, .72], [.62, 0]].map(q => new THREE.Vector2(...q)), 40), Object.assign(stone.clone(), { side: THREE.DoubleSide, onBeforeCompile: stone.onBeforeCompile, customProgramCacheKey: stone.customProgramCacheKey, userData: stone.userData }), wx, BED, wz);
@@ -249,37 +292,37 @@ export async function drowned(room, { lit = 3, x: X = 0, z: Z = 0, boat = false,
 	for (const s of [-1, 1]) inner.box(.12, 2.1, .12, M.wood, wx + s * .85, BED + 1.05, wz);
 	inner.rod([wx - 1.0, BED + 2.0, wz], [wx + 1.0, BED + 2.0, wz], .05, M.wood); inner.rod([wx, BED + 2.0, wz], [wx + .02, BED + 1.0, wz], .010, M.cloth);
 	inner.add(new THREE.CylinderGeometry(.15, .15, .10, 24).rotateZ(Math.PI / 2), M.wood, wx, BED + 2.0, wz);
-	(await inner.prop('wooden_bucket_01', wx + .02, BED + .80, wz, { size: .30 })).traverse(o => { if (o.isMesh) o.material = drown(o.material); });
+	(await inner.prop('wooden_bucket_01', wx + .02, BED + .80, wz, { size: .30 })).traverse(o => { if (o.isMesh) o.material = drown_(o.material); });
 	const wall = houses[2]; bicycle(inner, M, wall.window.x + .42, BED + .03, wall.window.z - .1, Math.PI / 2 + .05, -.22);
 	// clay pots by the doors, stones, and weed that has grown in twenty-six years
-	for (const h of houses) for (let k = 0; k < 2; k++) if (r() > .35) (await inner.prop('planter_pot_clay', h.door.x + h.out.x * (.7 + .3 * r()) + h.out.z * (1.1 + k * .5), BED + .02, h.door.z + h.out.z * .7 - h.out.x * (1.1 + k * .5), { size: .28 + .2 * r(), turn: r() * 6 })).traverse(o => { if (o.isMesh) o.material = drown(o.material); });
+	for (const h of houses) for (let k = 0; k < 2; k++) if (r() > .35) (await inner.prop('planter_pot_clay', h.door.x + h.out.x * (.7 + .3 * r()) + h.out.z * (1.1 + k * .5), BED + .02, h.door.z + h.out.z * .7 - h.out.x * (1.1 + k * .5), { size: .28 + .2 * r(), turn: r() * 6 })).traverse(o => { if (o.isMesh) o.material = drown_(o.material); });
 	const weed = meshesOf(await loadModel('weed_plant_02')), blades = weed.map(m => {
 		const mat = m.material.clone(); mat.color.setRGB(.30, .42, .22); mat.alphaTest = .45; mat.transparent = false; mat.side = THREE.DoubleSide;
 		const i = new THREE.InstancedMesh(m.geometry, mat, 60); i.count = 0; i.frustumCulled = false; i.receiveShadow = true; inner.root.add(i); return i;
 	});
-	for (let i = 0; i < 190; i++) {
+	if (!dry) for (let i = 0; i < 190; i++) {
 		const near = r() < .7, z = -30 + 50 * r(), side = r() < .5 ? -1 : 1, x = near ? side * (2.55 + .5 * r()) : side * (7 + 9 * r()), b = blades[i % blades.length], s = 1.0 + 1.8 * r();
 		if (Math.abs(x) < 3.3 && houses.some(h => Math.abs(h.door.z - z) < 1.0)) continue;
 		if (b.count < 60) b.setMatrixAt(b.count++, new THREE.Matrix4().compose(new THREE.Vector3(x, bed(x, z) - .02, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), r() * 6), new THREE.Vector3(s, s * (1 + r()), s)));
 	}
 	// specks drifting in the water
-	const count = 5200, specks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0x9aa68c, roughness: 1 }), count), home = [];
+	const count = dry ? 1 : 5200, specks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0x9aa68c, roughness: 1 }), count), home = [];
 	for (let i = 0; i < count; i++) home.push([(r() - .5) * 11, BED + .1 + 11.5 * r() ** 1.3, 20 - 34 * r(), .0025 + .006 * r() ** 4, r() * 6.3]);
-	specks.frustumCulled = false; inner.root.add(specks);
+	specks.frustumCulled = false; specks.instanceMatrix.setUsage(THREE.DynamicDrawUsage); inner.root.add(specks);
 	const m4 = new THREE.Matrix4();
 	moving.push(t => { home.forEach(([x, y, z, s, a], i) => { m4.makeScale(s, s, s); m4.setPosition(x + .10 * Math.sin(t * .31 + a), y + .06 * Math.sin(t * .23 + a * 2), z + .10 * Math.cos(t * .27 + a)); specks.setMatrixAt(i, m4); }); specks.instanceMatrix.needsUpdate = true; });
-	inner.root.add(new THREE.HemisphereLight(0x2a7478, 0x081211, .75));
-	const moon = new THREE.DirectionalLight(new THREE.Color(.25, .80, .85), .30); moon.position.set(4, 20, 3); inner.root.add(moon);
-	let torch = null;
+	const fill = new THREE.HemisphereLight(dry ? 0x3c5468 : 0x2a7478, dry ? 0x14110d : 0x081211, dry ? .5 : .75); inner.root.add(fill);
+	const moon = new THREE.DirectionalLight(dry ? new THREE.Color(.55, .74, 1) : new THREE.Color(.25, .80, .85), .30); moon.position.set(4, 20, 3); inner.root.add(moon, moon.target);
 	if (boat) {
 		const wood = await surface('weathered_planks', { metres: 1.4, color: 0x8a7a66 });
 		inner.root.add(rowingBoat(wood, boat.x, boat.z, boat.turn ?? .5));
-		const at = new THREE.Vector3(boat.x + .55, -.10, boat.z + .15), to = new THREE.Vector3(...boat.at);
-		torch = new THREE.SpotLight(new THREE.Color(1, .96, .84), 900, 40, .20, .5, 2); torch.position.copy(at); torch.target.position.copy(to); inner.root.add(torch, torch.target);
+		const from = new THREE.Vector3(boat.x + .55, -.10, boat.z + .15), to = new THREE.Vector3(...boat.at);
+		torch = new THREE.SpotLight(new THREE.Color(1, .96, .84), 900, 40, .20, .5, 2); torch.position.copy(from); torch.target.position.copy(to); inner.root.add(torch, torch.target);
 		torch.castShadow = true; torch.shadow.mapSize.set(1024, 1024); torch.shadow.camera.near = .3; torch.shadow.camera.far = 25; torch.shadow.bias = -.002;
-		glows.push({ at: at.clone().add(holder.position), color: new THREE.Vector3(1, .96, .84).multiplyScalar(60 * haze), dir: to.clone().sub(at).normalize(), cone: Math.cos(.17) });
+		torch.glow = { at: at(from), color: new THREE.Vector3(1, .96, .84).multiplyScalar(60 * haze), dir: to.clone().sub(from).normalize(), cone: Math.cos(.17) };
 	}
-	return { houses, lamps, glows, torch, holder, setTime(t) { for (const f of moving) f(t); } };
+	setLit(lit);
+	return { houses, lamps, glows, torch, holder, room: inner, fill, moon, bed, setLit, refresh, setTime(t) { for (const f of moving) f(t); } };
 }
 
 /** An old black roadster, leaning on a wall. */

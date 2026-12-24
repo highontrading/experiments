@@ -86,6 +86,12 @@ export class Actor {
 		this.held.push([g, side]); return object;
 	}
 
+	/** Fix an object to any bone (an anklet to 'foot.L', a cap to 'head'). `at` and `rot` are in the unposed body: x to their left, y up, z forward, from the start of the bone. */
+	attach(bone, object, { at = [0, 0, 0], rot = [0, 0, 0] } = {}) {
+		const g = new THREE.Group(); object.position.copy(this.head[this.index[bone]]).add(V(...at)); object.rotation.set(...rot); g.add(object); g.matrixAutoUpdate = false; this.group.add(g);
+		this.held.push([g, null, this.index[bone]]); return object;
+	}
+
 	at(bone) { return this.group.localToWorld(this.local(bone)); }
 	local(bone) { const i = this.index[bone]; return this.head[i].clone().applyQuaternion(this.R[i]).add(this.T[i]); }
 
@@ -195,8 +201,12 @@ export class Actor {
 	/** In cast.py tuples turn a bone and lists aim it. JSON keeps only the numbers, so the bone's name decides. */
 	isTurn(pose, name) { return /^(spine|neck|head|eye|root)/.test(name); }
 
-	update(t) {
-		const s = this.act(t) ?? {}; this.now = s;
+	/** Let go of everything. */
+	drop() { for (const [g] of this.held) g.removeFromParent(); this.held = []; }
+
+	/** t is the time in the film; `from` is when the shot began, and act() counts from there. */
+	update(t, from = 0) {
+		const s = this.act(t - from) ?? {}; this.now = s;
 		this.group.visible = s.hidden !== true;
 		if (s.hidden) return;
 		this.group.position.set(...(s.at ? vec(s.at).toArray() : [0, 0, 0])); this.group.rotation.y = s.turn ?? 0; this.group.updateMatrixWorld(true);
@@ -205,7 +215,8 @@ export class Actor {
 		for (let i = 0; i < this.R.length; i++) m.compose(this.T[i], this.R[i], one).toArray(out, i * 16);
 		this.skeleton.boneTexture.needsUpdate = true;
 		for (const [mesh, i] of this.rigid) { mesh.matrix.compose(this.T[i], this.R[i], one); mesh.matrixWorldNeedsUpdate = true; }
-		for (const [g, side] of this.held) {
+		for (const [g, side, bone] of this.held) {
+			if (side === null) { g.matrix.compose(this.T[bone], this.R[bone], one); g.matrixWorldNeedsUpdate = true; continue; }
 			const i = this.index['wrist.' + side], h = this.hand[side], q = this.R[i], basis = new THREE.Matrix4().makeBasis(h.x.clone().applyQuaternion(q), h.y.clone().applyQuaternion(q), h.z.clone().applyQuaternion(q));
 			g.matrix.copy(basis).setPosition(this.local('wrist.' + side).addScaledVector(h.x.clone().applyQuaternion(q), h.long * .85)); g.matrixWorldNeedsUpdate = true;
 		}

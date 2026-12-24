@@ -141,7 +141,7 @@ export class Room {
 			light.visible = !!h;
 			if (!h) return;
 			light.position.copy(h.at); light.target.position.copy(h.to);
-			light.color.copy(h.color); light.intensity = h.power;
+			light.color.copy(h.color); light.intensity = h.power * (this.dim ?? 1);
 		});
 	}
 }

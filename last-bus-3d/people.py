@@ -246,13 +246,19 @@ def mix_density(d):
 def tuck(person, posed, garments):
     """Pull skin that lies under cloth a little inwards so that it never pokes through."""
     normals = quad_normals(posed, person.quads)
+    push = np.zeros(len(posed))
     for g in garments:
         gn = quad_normals(g["posed"], g["quads"])
         d, i = cKDTree(g["posed"]).query(posed, distance_upper_bound=0.03)
         near = d < 0.03
         out = ((posed[near] - g["posed"][i[near]]) * gn[i[near]]).sum(1)
-        push = np.clip(out + 0.004, 0, 0.02)
-        posed[near] -= normals[near] * push[:, None]
+        push[near] = np.maximum(push[near], np.clip(out + 0.004, 0, 0.02))
+    q = person.quads                                         # fade out along the arm or neck, so no step shows at the hem
+    a, b = np.concatenate([q[:, k] for k in range(4)]), np.concatenate([q[:, (k + 1) % 4] for k in range(4)])
+    near = np.maximum(np.bincount(a, minlength=len(posed)), 1)
+    for _ in range(7):
+        push = np.maximum(push, .93 * np.bincount(a, push[b], len(posed)) / near)
+    posed -= normals * push[:, None]
 
 
 def build(name, pose_name=None):

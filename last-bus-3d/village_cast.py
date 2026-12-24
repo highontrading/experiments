@@ -188,6 +188,26 @@ def bun_core(size=1.0):
     return make
 
 
+def bow(person, parts):
+    """A red satin bow on the left side of a little girl's head."""
+    from cast import strip
+    eyes = (person.head[person.index["eye.L"]] + person.head[person.index["eye.R"]]) / 2
+    k = person.spec.get("scale", 1)
+    skin, normal = person.rest[:BODY], quad_normals(person.rest[:BODY], person.quads)
+    i = np.linalg.norm(skin - (eyes + np.array([.052, .070, -.055]) * k), axis=1).argmin()
+    c, n = skin[i] + normal[i] * .016, normal[i]
+    u = np.cross(n, [0, 0, 1.0]); u /= np.linalg.norm(u)
+    v = np.cross(n, u)
+    out, t = [], np.linspace(0, 2 * np.pi, 40)
+    for s in (1, -1):
+        out.append(strip(c + v * (s * (.030 * (1 - np.cos(t)) / 2 + .002))[:, None] + n * (.013 * np.sin(t) + .004)[:, None], u, .011))
+        drop = np.linspace(0, 1, 16)
+        out.append(strip(c + v * (s * (.004 + .024 * drop))[:, None] - u * (.030 * drop * -1)[:, None] + n * (.004 * np.sin(drop * 5))[:, None], u + v * .4, .008))
+    a = np.linspace(0, 2 * np.pi, 24)
+    out.append(strip(c + v * (np.cos(a) * .006)[:, None] + n * (np.sin(a) * .008 + .004)[:, None], u, .010))
+    return merge(out, lambda p: np.ones(len(p)), person)
+
+
 def glasses(person, parts):
     """Metal frames on the nose, and the two lenses."""
     k = person.spec.get("scale", 1)
@@ -323,7 +343,7 @@ VILLAGE = {
         expression={"eye-*-slit": .02},
         wear={**FACE, "uniform": "outfit_wdg_mycenaean_tunic"}, cloth=("uniform",),
         strands={"brows": {**BROWS, "count": 1500, "length": .005, "width": .00005}, "hair": {**WOMAN_HAIR, "count": 40000, "lift": .012}},
-        extra={"plaits": bun_core(.8), "braid": bun(.8)}, pose="stand", scale=.80),
+        extra={"plaits": bun_core(.8), "braid": bun(.8), "ribbons": bow}, pose="stand", scale=.80),
     # The constable, mostly seen from behind
     "constable": dict(
         shape={"macrodetails/caucasian-male-young": .42, "macrodetails/african-male-young": .20, "macrodetails/asian-male-young": .18, "macrodetails/caucasian-male-old": .12, "macrodetails/african-male-old": .08, **LEAN("male", "young", 0)},
