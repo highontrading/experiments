@@ -16,7 +16,7 @@ def sound(S, E, W):
         hit("iron_door", S(3) - .02, .70), bed("tunnel", S(3), S(9), .34, fade=.3), hit("drip", S(3) + 2.4, .34, pan=.4), music("dread", S(3), S(5) + .4, .30, at=20),
         bed("storm", S(4), E(4), .34, fade=.15, low=2600), hit("thunder_near", S(4) + .42, .42, cut=3.0), hit("thunder_far", S(4) + 3.1, .40), hit("thunder_near", S(4) + 5.55, .52, cut=1.9), hit("drip", S(4) + 2.1, .26, pan=-.4), hit("low_note", W("accident") - .05, .48),
         # the wheel, and the water
-        hit("wheel", S(5) + .10, .80, cut=3.4), hit("gate", S(5) + .55, .62), bed("tunnel_water", S(5) + .75, S(6) + .3, .20, fade=.5, low=1800), music("chase", S(5), S(9) + .15, .46, at=14, fade=.4),
+        hit("wheel", S(5) + .10, .80, cut=3.4), hit("gate", S(5) + .55, .62), bed("tunnel_water", S(5) + .50, S(6) + .3, .36, fade=.12, low=5200), music("chase", S(5), S(9) + .15, .46, at=14, fade=.4),
         bed("tunnel_water", S(6) - .4, S(8) + .3, .74, fade=.4), hit("boom", S(6) + .02, .55), hit("boom", E(6) - .10, .80), hit("splash_deep", E(6) - .16, .55, cut=1.8),
         hit("breath", S(7) + .1, .38), hit("heart", S(7), .40, cut=2.9), bed("tunnel_water", S(8), S(9), .42, fade=.4, low=2600), hit("breath", S(8) + .6, .44), hit("cloth", S(8) + .5, .26), hit("low_note", W("before") - .1, .42),
         # the torch
