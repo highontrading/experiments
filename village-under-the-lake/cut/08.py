@@ -16,7 +16,7 @@ def sound(S, E, W):
         bed("night_lake", S(4), E(4), .34), bed("under_water", S(4), E(4), .20), hit("light_under", S(4) + .45, .75), hit("low_note", W("nine") - .05, .40), music("dread", S(4), S(7), .26, at=4, fade=1.0),
         # the bell, once
         bed("room_lantern", S(5), E(6), .16), hit("boom", ring, .45), hit("ring", ring, .92, cut=1.30), hit("phone_pick", S(5) + 1.58, .60), hit("cloth", S(5) + 1.7, .20), hush(S(5) + 1.75, S(5) + 3.0, .30),
-        bed("phone_water", S(5) + 1.9, E(6), .26, fade=.3), hit("heart", S(6) + .6, .45, cut=3.6), hit("breath", W("wall") + .35, .42, cut=1.4), hit("rise", E(6) - 2.4, .24, cut=2.4),
+        bed("phone_water", S(5) + 1.9, E(6), .18, fade=.3), hit("heart", S(6) + .6, .45, cut=3.6), hit("breath", W("wall") + .35, .42, cut=1.4), hit("rise", E(6) - 2.4, .24, cut=2.4),
         # the wall
         hit("boom", S(7), .42), bed("engine_dam", S(7), E(7), .34), bed("wind_dam", S(7), E(7), .24), bed("insects", S(7) + .5, E(7), .10), hit("steps_mud", S(7) + .5, .26, cut=5.6), hit("night_bird", S(7) + 3.0, .16, pan=-.6), music("dread", S(7), S(9), .24, at=30),
         # the lock
