@@ -108,7 +108,7 @@ export default [
 	// 23 She began to cry.
 	{ set: 'street', exposure: 1.7, eye: [[-1.7, -10.6, -7.0], [-.7, -10.6, -13.2]], target: (p, t, w) => { const h = w.street.houses[9].window; return [h.x - .9 * (1 - p), h.y - .1, h.z]; }, fov: 46, ease: 'line', enter: w => w.street.setLit(5) },
 	// 24 Oh. I can hear her breathing.
-	watch({ eye: [.02, 1.18, .10], target: [.31, 1.16, -.50], fov: 30, aperture: .005, enter: (w, a) => { w.night(5); receiver(w, a); darkBrows(a.meera); M = breath(w); a.meera.group.traverse(m => { if (/teeth|tongue/.test(m.name)) m.visible = false; }); },
+	watch({ eye: [.02, 1.18, .10], target: [.31, 1.16, -.50], fov: 30, aperture: .005, enter: (w, a) => { w.night(5); receiver(w, a); darkBrows(a.meera); M = breath(w); combed(a.meera); a.meera.group.traverse(m => { if (/teeth|tongue/.test(m.name)) m.visible = false; }); },
 		tick: (t, w, p, a) => { lifted(w); const h = a.meera.at('head'), lips = h.clone().add(V(-.02, -.01, .115)); M.set(t - .15, lips, V(-.35, .05, .9).normalize()); w.lantern(t < 2.6 ? 1 : t < 3.6 ? .25 + .6 * Math.abs(Math.sin(t * 12) * Math.sin(t * 4.7)) * (1 - smooth(2.6, 3.6, t)) : .25 * (1 - smooth(3.6, 3.95, t))); },
 		cast: { meera: t => ({ ...SEAT, handR: EAR, look: between([.1, 1.1, 1.6], [-.05, 1.2, 1.4], smooth(1.6, 2.4, t)), face: { sad: .5, fear: .12 + .16 * smooth(1.6, 2.4, t), open: mix(SHUT, .04, smooth(0, .3, t)) } }) } }),
 ];
