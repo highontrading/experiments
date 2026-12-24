@@ -36,7 +36,8 @@ export default [
 	lake({ eye: [0, 32, 27], target: [-3.4, 0, -32], fov: 53, exposure: 1.7, enter: w => { night(w, 0); },
 		tick: (t, w) => { const S = w.houses, D = w.street.houses; S[0].level = off(t, .75); D[0].level = on(t, 1.35); S[1].level = off(t, 3.35); D[1].level = on(t, 4.75); w.refresh(); w.street.refresh(); } }),
 	// 2 Every night, a woman calls, and asks if her little girl has come home.
-	watch({ eye: [[.02, 1.10, .74], [.07, 1.05, .64]], target: [[.33, .80, .20], [.32, .785, .21]], fov: 38, aperture: .005, enter: async w => { await w.night(2); w.chair.visible = w.shawl.visible = false; G = wetRing(w, V(.36, w.desk + .0005, .17)); const l = new THREE.PointLight(new THREE.Color(1, .70, .40), .85, 0, 2); l.position.set(-.10, 1.45, .75); w.root.add(l); w.props.push(l); },
+	watch({ eye: [[.02, 1.10, .74], [.07, 1.05, .64]], target: [[.33, .80, .20], [.32, .785, .21]], fov: 38, aperture: .005, enter: async w => { await w.night(2); w.chair.visible = w.shawl.visible = false; G = wetRing(w, V(.36, w.desk + .0005, .17)); const l = new THREE.PointLight(new THREE.Color(1, .70, .40), .85, 0, 2); l.position.set(-.10, 1.45, .75); w.root.add(l); w.props.push(l);
+		const S = w.lamps[1].light.shadow; S.mapSize.set(3072, 3072); S.normalBias = .02; S.radius = 2; S.map?.dispose(); S.map = null; },      // the moon draws a saw edge on the telephone's rim without this
 		tick: (t, w) => { w.phone.ring(t < 1.12 ? t - .06 : -1); G.set(t, 3.6, w.phone.hand.localToWorld(V(-.094, -.036, .012))); } }),
 	// 3 Night three. Three houses dark. Three lights in the water.
 	lake({ eye: [[44, 24.5, -31], [39.5, 22, -31]], target: [[-3, -1.5, -32.5], [-3, -1.5, -32.5]], fov: 56, exposure: 1.8, enter: w => night(w, 3), tick: (t, w) => { w.houses[2].level = off(t, .35); w.street.houses[2].level = on(t, 1.0); w.refresh(); w.street.refresh(); } }),
