@@ -315,7 +315,7 @@ def build(name, pose_name=None):
                 own = np.linalg.norm(g["posed"] - ball, axis=1) < .03 * spec.get("scale", 1)
                 normals[own] = unit(g["posed"][own] - g["posed"][own].mean(0))
         vmap, uv, q = split_uv(g["quads"], g["quad_uv"], g["uv"])
-        index = tris(q)
+        index = tris(q).reshape(2, -1, 3).transpose(1, 0, 2)        # both halves of a face together, so that a run of the index is whole strands
         info["meshes"][key] = dict(count=len(vmap), indices=index.size, position=put(g["posed"][vmap].astype("<f4")),
                                    normal=put(normals[vmap].astype("<f4")), uv=put(uv.astype("<f4")),
                                    rest=put(g["rest"][vmap].astype("<f4")), index=put(index.astype("<u4")))

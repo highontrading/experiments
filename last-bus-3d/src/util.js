@@ -110,3 +110,6 @@ export function shadowed(object) {
 	object.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
 	return object;
 }
+
+/** Which pass of a frame is being drawn. Hair shows a different share of its strands in every pass. */
+export const PASS = { n: 0 };

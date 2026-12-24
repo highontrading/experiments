@@ -1,0 +1,215 @@
+{
+ "number": 7,
+ "title": "Ten Locked Doors",
+ "question": "Go back to Part 2. What did we show you?",
+ "length": 98.8,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "house",
+   "camera": "Close, slow slide",
+   "picture": "The wet ribbon, still tied, in grey light",
+   "light": "Dawn. Drips",
+   "end": 5.61,
+   "says": "I tied a little boy's hand to mine, and he still vanished at midnight."
+  },
+  {
+   "start": 5.61,
+   "set": "shore",
+   "camera": "Low, along the prints",
+   "picture": "They dry and vanish in the first sun",
+   "light": "Dawn",
+   "end": 9.61,
+   "says": "His wet footprints came from the lake to his bed."
+  },
+  {
+   "start": 9.61,
+   "set": "road",
+   "camera": "Long lens",
+   "picture": "Meera runs up to the hill road, waves both arms",
+   "light": "Low sun. Breath",
+   "end": 12.17,
+   "says": "At sunrise I ran up to the main road, and"
+  },
+  {
+   "start": 12.17,
+   "set": "road",
+   "camera": "Low, bumper",
+   "picture": "An old jeep brakes in the dust",
+   "light": "Low sun. Brakes",
+   "end": 16.89,
+   "says": "stopped a police jeep. A constable got down. I was shaking."
+  },
+  {
+   "start": 16.89,
+   "set": "road",
+   "camera": "Medium two-shot",
+   "picture": "Meera talks, the constable listens, cap low",
+   "light": "Morning",
+   "end": 21.29,
+   "says": "I told him six families were missing from the ten houses by the lake."
+  },
+  {
+   "start": 21.29,
+   "set": "road",
+   "camera": "Close, over her shoulder",
+   "picture": "His eyes under the cap",
+   "light": "Morning. Insects",
+   "end": 25.69,
+   "says": "He looked at me strangely. Then he came with me."
+  },
+  {
+   "start": 25.69,
+   "set": "shore",
+   "camera": "Follow her from behind, then past her",
+   "picture": "She stops. The row of houses opens in front of us",
+   "light": "Hard daylight. Everything goes quiet",
+   "end": 28.65,
+   "says": "And in the daylight, I saw it."
+  },
+  {
+   "start": 28.65,
+   "set": "shore",
+   "camera": "Slow slide along the row",
+   "picture": "Same houses, now ruined: grey walls, broken tiles, rust",
+   "light": "Hard daylight. Wind",
+   "end": 34.09,
+   "says": "Ten houses. Ten rusted locks. Grass growing through the steps."
+  },
+  {
+   "start": 34.09,
+   "set": "shore",
+   "camera": "Low tilt up",
+   "picture": "A grown tree through the tiles of house four",
+   "light": "Hard daylight. Crow",
+   "end": 36.57,
+   "says": "A tree growing through a roof."
+  },
+  {
+   "start": 36.57,
+   "set": "shore",
+   "camera": "Medium on the constable, from behind",
+   "picture": "He looks along the empty row",
+   "light": "Hard daylight",
+   "end": 43.53,
+   "says": "Madam, he said, nobody lives here. These were built for the village people, twenty-six years ago."
+  },
+  {
+   "start": 43.53,
+   "set": "shore",
+   "camera": "High wide",
+   "picture": "Two small people with two shadows and ten dead houses",
+   "light": "Hard daylight",
+   "end": 46.57,
+   "says": "But not one family ever came."
+  },
+  {
+   "start": 46.57,
+   "set": "shore",
+   "camera": "Handheld behind her",
+   "picture": "She runs along the wall, drops to her knees",
+   "light": "Hard daylight. Steps",
+   "end": 51.85,
+   "says": "No. I ran to Aaji's stove, where I drank tea every morning."
+  },
+  {
+   "start": 51.85,
+   "set": "shore",
+   "camera": "Close",
+   "picture": "A cracked clay stove, a bird's nest in it",
+   "light": "Shade",
+   "end": 55.21,
+   "says": "It was cold. There was a bird's nest in it."
+  },
+  {
+   "start": 55.21,
+   "set": "house",
+   "camera": "From inside, dark",
+   "picture": "Shutters break open, a bar of light with dust in it",
+   "light": "One hard shaft. Wood cracks",
+   "end": 60.49,
+   "says": "I broke the window of number six. Dust, thick as cloth."
+  },
+  {
+   "start": 60.49,
+   "set": "house",
+   "camera": "Low push",
+   "picture": "Thick grey dust. Seven clean marbles in a line",
+   "light": "Shaft. Silence",
+   "end": 66.01,
+   "says": "And in the dust, in a straight line, seven clean marbles."
+  },
+  {
+   "start": 66.01,
+   "set": "shore",
+   "camera": "Close on Meera",
+   "picture": "She looks at her own hands",
+   "light": "Hard daylight",
+   "end": 68.41,
+   "says": "Then who had I been talking to?"
+  },
+  {
+   "start": 68.41,
+   "set": "shore",
+   "camera": "Long lens down the row",
+   "picture": "He stands at the last house. The door is open",
+   "light": "Hard daylight",
+   "end": 71.69,
+   "says": "Madam, called the constable. This one is open."
+  },
+  {
+   "start": 71.69,
+   "set": "shore",
+   "camera": "Low push to the door",
+   "picture": "The clean wet step, the bulb still burning",
+   "light": "Bulb and daylight",
+   "end": 73.53,
+   "says": "House number ten."
+  },
+  {
+   "start": 73.53,
+   "set": "house",
+   "camera": "Slow push",
+   "picture": "Swept floor, made bed, brass lamp burning",
+   "light": "Lamp and window",
+   "end": 80.65,
+   "says": "Inside, there was no dust. The floor was swept. A bed was made. A lamp was burning."
+  },
+  {
+   "start": 80.65,
+   "set": "house",
+   "camera": "Push to the frame",
+   "picture": "A faded photo in a wooden frame",
+   "light": "Lamp",
+   "end": 83.37,
+   "says": "And on the wall hung a photograph."
+  },
+  {
+   "start": 83.37,
+   "set": "house",
+   "camera": "Macro on the photo",
+   "picture": "A woman in a green saree, a small girl, two anklets, red ribbon in her hair",
+   "light": "Lamp. Chan",
+   "end": 88.17,
+   "says": "A young woman, holding a little girl with two silver anklets."
+  },
+  {
+   "start": 88.17,
+   "set": "house",
+   "camera": "Close on hands",
+   "picture": "Her hands turn the frame",
+   "light": "Lamp",
+   "end": 92.73,
+   "says": "I turned it over. Three words, in blue ink."
+  },
+  {
+   "start": 92.73,
+   "set": "house",
+   "camera": "Macro, locked",
+   "picture": "Blue ink: MEERA, FOUR YEARS",
+   "light": "Lamp goes out. Cut to black",
+   "end": 96.24,
+   "says": "Meera, four years."
+  }
+ ]
+}

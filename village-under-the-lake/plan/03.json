@@ -1,0 +1,197 @@
+{
+ "number": 3,
+ "title": "Forty Feet Down",
+ "question": "Would you have looked into the second window?",
+ "length": 99.8,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "lake",
+   "camera": "High wide, locked",
+   "picture": "A bulb goes out on the shore, a light comes on below. Then another",
+   "light": "Moon. Two clicks",
+   "end": 6.81,
+   "says": "Every night, one bulb goes out on the shore, and one comes on under the lake."
+  },
+  {
+   "start": 6.81,
+   "set": "watch",
+   "camera": "Close on the phone",
+   "picture": "The telephone, a wet ring under it",
+   "light": "Lantern. Water in the line",
+   "end": 12.81,
+   "says": "Every night, a woman calls, and asks if her little girl has come home."
+  },
+  {
+   "start": 12.81,
+   "set": "lake",
+   "camera": "High, slow push",
+   "picture": "Seven bulbs above, three lights below",
+   "light": "Moon. Drone",
+   "end": 18.49,
+   "says": "Night three. Three houses dark. Three lights in the water."
+  },
+  {
+   "start": 18.49,
+   "set": "watch",
+   "camera": "Close on Meera at the window",
+   "picture": "Three small lights reflected in her eyes",
+   "light": "Glow from below",
+   "end": 20.93,
+   "says": "I had to see what was down there."
+  },
+  {
+   "start": 20.93,
+   "set": "crest",
+   "camera": "Medium, from the lake side",
+   "picture": "Meera at the steps to the water, holding the rail",
+   "light": "Moon. Water slaps stone",
+   "end": 27.61,
+   "says": "I must tell you one thing. I cannot swim. All my life, my father never let me near water."
+  },
+  {
+   "start": 27.61,
+   "set": "crest",
+   "camera": "Close on her shoes",
+   "picture": "Her toes stop at the edge of the last wet step",
+   "light": "Moon",
+   "end": 32.33,
+   "says": "Not a river. Not even a pond. He never told me why."
+  },
+  {
+   "start": 32.33,
+   "set": "lake",
+   "camera": "Low, from the bow",
+   "picture": "The old wooden boat pulls at its rope, torch on the seat",
+   "light": "Moon. Rope creaks",
+   "end": 36.97,
+   "says": "But his boat was there. So I took his torch, and I rowed."
+  },
+  {
+   "start": 36.97,
+   "set": "lake",
+   "camera": "Wide from above",
+   "picture": "The boat, tiny, on a perfect mirror of stars",
+   "light": "Stars above and below. Only oars",
+   "end": 46.17,
+   "says": "No wind. No sound. Only the oars. The lake was so still that I was rowing over the stars."
+  },
+  {
+   "start": 46.17,
+   "set": "lake",
+   "camera": "Straight down over the side",
+   "picture": "The reflection breaks and a tiled roof slides by underneath",
+   "light": "Torch beam through green water",
+   "end": 50.01,
+   "says": "Then the stars ended, and I saw a roof."
+  },
+  {
+   "start": 50.01,
+   "set": "street",
+   "camera": "Low in the street, looking up",
+   "picture": "Ten houses, a well, the boat far above with its beam",
+   "light": "Green water, torch beam. Muffled oars",
+   "end": 54.73,
+   "says": "A whole street, under my boat. Doors. A well."
+  },
+  {
+   "start": 54.73,
+   "set": "street",
+   "camera": "Slow slide",
+   "picture": "The bicycle under a lit window, silt on the saddle",
+   "light": "Yellow window",
+   "end": 59.69,
+   "says": "A bicycle against a wall. All green, all silent."
+  },
+  {
+   "start": 59.69,
+   "set": "street",
+   "camera": "Glide down the street",
+   "picture": "Three yellow windows, one after the other",
+   "light": "Warm windows in green dark",
+   "end": 65.93,
+   "says": "And three windows, glowing yellow, as if somebody had just lit the evening lamp."
+  },
+  {
+   "start": 65.93,
+   "set": "boat",
+   "camera": "Low, close",
+   "picture": "Meera leans over the side, torch in hand, plait almost in the water",
+   "light": "Glow on her face from below",
+   "end": 68.09,
+   "says": "I leaned over the first one."
+  },
+  {
+   "start": 68.09,
+   "set": "street",
+   "camera": "Push to the window",
+   "picture": "Through the bars: table, chair, the back of a man in a postman's coat",
+   "light": "Yellow lamp",
+   "end": 75.05,
+   "says": "There was a table inside. A chair. And in the chair sat an old man in a postman's coat,"
+  },
+  {
+   "start": 75.05,
+   "set": "street",
+   "camera": "Close through the bars",
+   "picture": "The newspaper moves slowly in the water. Old, thin hands",
+   "light": "Yellow lamp. Deep pressure",
+   "end": 79.37,
+   "says": "forty feet under water, reading his newspaper."
+  },
+  {
+   "start": 79.37,
+   "set": "street",
+   "camera": "Close, side on",
+   "picture": "Joshi's calm old face, glasses, hair drifting",
+   "light": "Yellow lamp",
+   "end": 80.73,
+   "says": "Joshi."
+  },
+  {
+   "start": 80.73,
+   "set": "street",
+   "camera": "Macro",
+   "picture": "The page turns, slow as cloth",
+   "light": "Yellow lamp. No sound at all",
+   "end": 82.41,
+   "says": "He turned the page."
+  },
+  {
+   "start": 82.41,
+   "set": "street",
+   "camera": "Close through the bars",
+   "picture": "His head comes up, a little at a time",
+   "light": "Yellow lamp. Low note rises",
+   "end": 89.05,
+   "says": "Then he stopped. Slowly, he looked up. Past the window. Past the water."
+  },
+  {
+   "start": 89.05,
+   "set": "street",
+   "camera": "From above, straight down",
+   "picture": "Far below, a face in the window, looking up",
+   "light": "Beam. Heartbeat",
+   "end": 90.73,
+   "says": "Straight at me."
+  },
+  {
+   "start": 90.73,
+   "set": "street",
+   "camera": "From behind him, to the door",
+   "picture": "He folds it, stands, his coat floats",
+   "light": "Yellow lamp",
+   "end": 94.01,
+   "says": "He folded his newspaper. He stood up."
+  },
+  {
+   "start": 94.01,
+   "set": "street",
+   "camera": "From the street, low",
+   "picture": "The blue door opens. Warm light falls out on the silt, and his shape in it",
+   "light": "Light spreads. Door groans, cut to black",
+   "end": 97.2,
+   "says": "And he opened the front door."
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "number": 10,
+ "title": "The Tenth Lamp",
+ "question": "Would you have opened the door for him?",
+ "length": 108.2,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "lake",
+   "camera": "Under water, sinking with her",
+   "picture": "Meera sinks, jacket and shawl floating, hand slips out of Rane's",
+   "light": "Lightning above, gold below. Deep water",
+   "end": 5.85,
+   "says": "Rane Saheb pulled me off the dam, into the lake. I cannot swim."
+  },
+  {
+   "start": 5.85,
+   "set": "street",
+   "camera": "From the street, looking up",
+   "picture": "She comes down slowly towards ten lights",
+   "light": "Gold from below",
+   "end": 9.85,
+   "says": "I went down, and down, towards the lights."
+  },
+  {
+   "start": 9.85,
+   "set": "street",
+   "camera": "Close on her face",
+   "picture": "Her eyes open. The water is gone from her breath",
+   "light": "Warm. All sound stops",
+   "end": 12.97,
+   "says": "And then, it was not cold any more."
+  },
+  {
+   "start": 12.97,
+   "set": "street",
+   "camera": "Slow push behind her",
+   "picture": "The street, whole and clean, nine open doors, warm light",
+   "light": "Golden lamps in soft green dark",
+   "end": 18.25,
+   "says": "I was standing in a street. Nine doors were open. Nine lamps."
+  },
+  {
+   "start": 18.25,
+   "set": "street",
+   "camera": "Slow pass",
+   "picture": "Aaji nods. Joshi lifts his cap. Chotu waves",
+   "light": "Lamps",
+   "end": 22.17,
+   "says": "Aaji. Joshi. Chotu, waving."
+  },
+  {
+   "start": 22.17,
+   "set": "street",
+   "camera": "Long push",
+   "picture": "A young woman in a green saree with a brass lamp",
+   "light": "Her lamp",
+   "end": 29.03,
+   "says": "And at the last house, a woman with a lamp in her hand. She was twenty-four. Younger than me."
+  },
+  {
+   "start": 29.03,
+   "set": "street",
+   "camera": "Close on the mother",
+   "picture": "A young face, very tired, hoping",
+   "light": "Her lamp",
+   "end": 32.0,
+   "says": "Has my little girl come home?"
+  },
+  {
+   "start": 32.0,
+   "set": "street",
+   "camera": "Close on Meera",
+   "picture": "Meera cries and smiles",
+   "light": "Her mother's lamp",
+   "end": 35.76,
+   "says": "Yes, Aai, I said. I am home."
+  },
+  {
+   "start": 35.76,
+   "set": "house",
+   "camera": "Slow slide over the table",
+   "picture": "Rice, dal, one steel plate, steam. The other anklet beside it",
+   "light": "Lamp. Chan",
+   "end": 40.72,
+   "says": "Inside, dinner was ready. The other anklet lay by my plate."
+  },
+  {
+   "start": 40.72,
+   "set": "house",
+   "camera": "Medium",
+   "picture": "Meera at the table, almost asleep",
+   "light": "Lamp",
+   "end": 44.48,
+   "says": "I was so tired. I wanted to stay."
+  },
+  {
+   "start": 44.48,
+   "set": "house",
+   "camera": "Close two-shot",
+   "picture": "The younger mother, the older daughter. One white hair",
+   "light": "Lamp",
+   "end": 50.74,
+   "says": "She touched my face. She found one white hair, and she laughed, and she cried."
+  },
+  {
+   "start": 50.74,
+   "set": "house",
+   "camera": "Close on the mother",
+   "picture": "She laughs and cries",
+   "light": "Lamp",
+   "end": 54.31,
+   "says": "Look at you. You grew up."
+  },
+  {
+   "start": 54.31,
+   "set": "house",
+   "camera": "Macro on the lamp",
+   "picture": "The little flame",
+   "light": "Lamp. Humming",
+   "end": 60.95,
+   "says": "For twenty-six years, she had kept that lamp burning, so that I would find my way home."
+  },
+  {
+   "start": 60.95,
+   "set": "house",
+   "camera": "Tight, side on",
+   "picture": "Her lips, the flame. Smoke",
+   "light": "Lamp out",
+   "end": 65.03,
+   "says": "Now she blew it out. So that I would not stay."
+  },
+  {
+   "start": 65.03,
+   "set": "street",
+   "camera": "Looking up, very wide",
+   "picture": "Black water. One torch, tiny, far above",
+   "light": "One white beam. Baba's voice, muffled",
+   "end": 70.39,
+   "says": "In the dark, far above, I saw one torch. Baba."
+  },
+  {
+   "start": 70.39,
+   "set": "street",
+   "camera": "From below",
+   "picture": "Two hands lift Meera into the beam",
+   "light": "Beam. Chan, chan",
+   "end": 74.87,
+   "says": "And my mother lifted me up, once more, with both hands."
+  },
+  {
+   "start": 74.87,
+   "set": "crest",
+   "camera": "Slow slide",
+   "picture": "Ten names cut into the wet stone of the dam, flowers",
+   "light": "Clear morning. Birds",
+   "end": 78.71,
+   "says": "Their names are carved on the dam now. Everyone knows."
+  },
+  {
+   "start": 78.71,
+   "set": "watch",
+   "camera": "Wide",
+   "picture": "Meera in the chair, her own notebook, Baba asleep in the corner",
+   "light": "Lantern",
+   "end": 81.51,
+   "says": "I am the night watchman."
+  },
+  {
+   "start": 81.51,
+   "set": "watch",
+   "camera": "Close",
+   "picture": "She holds the receiver with both hands and smiles",
+   "light": "Lantern",
+   "end": 86.55,
+   "says": "The phone rang one last time, and I said, she is safe, Aai."
+  },
+  {
+   "start": 86.55,
+   "set": "watch",
+   "camera": "Close, locked",
+   "picture": "The telephone, dry",
+   "light": "Lantern. Clock",
+   "end": 88.71,
+   "says": "It never rang again."
+  },
+  {
+   "start": 88.71,
+   "set": "lake",
+   "camera": "High, slow push",
+   "picture": "A dark shore. Nine lights below, calm",
+   "light": "Moon and glow",
+   "end": 90.79,
+   "says": "Nine lights in the water."
+  },
+  {
+   "start": 90.79,
+   "set": "watch",
+   "camera": "Low, close",
+   "picture": "Her feet under the desk, two anklets",
+   "light": "Lantern. Chan",
+   "end": 93.03,
+   "says": "Every night, I count them."
+  },
+  {
+   "start": 93.03,
+   "set": "lake",
+   "camera": "Straight down, slow push",
+   "picture": "Nine warm lights that stand still, and one white one that moves",
+   "light": "Glow. Low note",
+   "end": 98.07,
+   "says": "But last night, there were ten. The tenth was not in a house."
+  },
+  {
+   "start": 98.07,
+   "set": "street",
+   "camera": "Behind Rane, following",
+   "picture": "A man in a raincoat goes from door to door with a dead white torch",
+   "light": "White beam, warm windows",
+   "end": 101.51,
+   "says": "It was a torch, moving from door to door."
+  },
+  {
+   "start": 101.51,
+   "set": "street",
+   "camera": "Close on the door",
+   "picture": "His pale hand knocks. Slow water dust falls",
+   "light": "White beam. Three knocks",
+   "end": 102.71,
+   "says": "Knocking."
+  },
+  {
+   "start": 102.71,
+   "set": "street",
+   "camera": "High, slow pull back",
+   "picture": "Every window goes dark. Only the torch is left, small, at the last door",
+   "light": "Lamps go out one by one. Knock. Cut to black",
+   "end": 105.58,
+   "says": "And nobody opened."
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "number": 1,
+ "title": "The First Light",
+ "question": "Would you pick it up?",
+ "length": 94.2,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "lake",
+   "camera": "High, slow push over black water",
+   "picture": "The lake at night, hills, ten small bulbs far off. Nothing else",
+   "light": "Moon behind thin cloud. Water, one night bird",
+   "end": 7.29,
+   "says": "There is a village at the bottom of this lake. Nobody has lived there for twenty-six years."
+  },
+  {
+   "start": 7.29,
+   "set": "lake",
+   "camera": "Straight down at the water, locked",
+   "picture": "A yellow glow wakes up deep below the surface",
+   "light": "Only the glow. A soft electric click, low drone",
+   "end": 10.57,
+   "says": "Tonight, somebody switched on a light."
+  },
+  {
+   "start": 10.57,
+   "set": "watch",
+   "camera": "Medium close, slow push",
+   "picture": "Meera in her father's jacket and red shawl, lantern below her face",
+   "light": "Lantern and moonlight. Clock",
+   "end": 12.17,
+   "says": "My name is Meera."
+  },
+  {
+   "start": 12.17,
+   "set": "crest",
+   "camera": "Low wide along the top of the dam",
+   "picture": "The long wet road over the dam, watch room lit at the far end, the lake on one side",
+   "light": "Moon. Wind",
+   "end": 18.13,
+   "says": "This is Neelkund dam. When they built it, the water swallowed a whole village."
+  },
+  {
+   "start": 18.13,
+   "set": "shore",
+   "camera": "Close, slow slide",
+   "picture": "A rusted government board: Neelkund, 10 houses, all families moved, June 1998",
+   "light": "Moon from one side. Insects",
+   "end": 23.85,
+   "says": "Ten houses. The board at the gate says everyone was moved out in time."
+  },
+  {
+   "start": 23.85,
+   "set": "watch",
+   "camera": "Over the shoulder, close on hands",
+   "picture": "Baba's old hands write a number in the register by lamplight",
+   "light": "Lantern. Pencil on paper",
+   "end": 32.17,
+   "says": "My father, Baba, is the night watchman here. Every hour, all night, he reads the water level and writes it down."
+  },
+  {
+   "start": 32.17,
+   "set": "watch",
+   "camera": "Close, locked",
+   "picture": "Empty chair, his shawl on the back, a glass of tea still steaming",
+   "light": "Lantern. Clock stops",
+   "end": 36.73,
+   "says": "Yesterday, he vanished. His tea was still warm."
+  },
+  {
+   "start": 36.73,
+   "set": "crest",
+   "camera": "Low angle, medium",
+   "picture": "Rane in raincoat and glasses, torch in hand, face half dark",
+   "light": "Hard torchlight from below. Wind",
+   "end": 43.29,
+   "says": "The dam engineer, Rane Saheb, said old men wander. Sit in his chair until he comes back."
+  },
+  {
+   "start": 43.29,
+   "set": "watch",
+   "camera": "Close on the window",
+   "picture": "The water gauge outside, white numbers going down into black water",
+   "light": "Moon. Drips",
+   "end": 45.77,
+   "says": "Read the water. Nothing else."
+  },
+  {
+   "start": 45.77,
+   "set": "watch",
+   "camera": "Wide, slow push",
+   "picture": "Meera sits down in the big chair, small under the calendar of June 1998",
+   "light": "Lantern. Chair creaks",
+   "end": 48.09,
+   "says": "So I sat in my father's chair."
+  },
+  {
+   "start": 48.09,
+   "set": "watch",
+   "camera": "Macro, slow slide down the page",
+   "picture": "The notebook: dates, and a column of zeros, page after page",
+   "light": "Lantern. Paper",
+   "end": 59.93,
+   "says": "In his drawer, I found a notebook. One line for every night, for twenty-six years. Lights in the water: zero. Zero. Zero."
+  },
+  {
+   "start": 59.93,
+   "set": "watch",
+   "camera": "Macro, rack focus",
+   "picture": "Red ink: IF IT IS EVER NOT ZERO, KEEP MEERA AWAY FROM THE LAKE",
+   "light": "Lantern flickers. Drone",
+   "end": 67.45,
+   "says": "And on the last page, in red: If it is ever not zero, keep Meera away from the lake."
+  },
+  {
+   "start": 67.45,
+   "set": "watch",
+   "camera": "From behind Meera, push to the window",
+   "picture": "Her reflection in the glass over ten bulbs on the shore",
+   "light": "Moon outside, lantern inside. Clock strikes",
+   "end": 76.57,
+   "says": "At midnight, I looked out. On the shore stood the ten new houses, built for the people of the village. Ten bulbs, burning."
+  },
+  {
+   "start": 76.57,
+   "set": "shore",
+   "camera": "Medium wide, locked",
+   "picture": "House one, its bulb burning over the door. It goes dark",
+   "light": "One bulb. Click, silence",
+   "end": 78.89,
+   "says": "Then one bulb went out."
+  },
+  {
+   "start": 78.89,
+   "set": "lake",
+   "camera": "High, slow tilt down from the shore",
+   "picture": "The first light comes on under the lake and spreads",
+   "light": "Glow from below. Low note",
+   "end": 82.81,
+   "says": "And deep under the black water, one came on."
+  },
+  {
+   "start": 82.81,
+   "set": "watch",
+   "camera": "Close on the phone, Meera soft behind",
+   "picture": "The black telephone rings, the receiver trembles. She turns",
+   "light": "Lantern. Old bell, very loud",
+   "end": 85.85,
+   "says": "Behind me, the old telephone began to ring."
+  },
+  {
+   "start": 85.85,
+   "set": "watch",
+   "camera": "Follow her hand, then down the wire",
+   "picture": "Her hand stops over the receiver. The camera follows the wire along the desk",
+   "light": "Lantern. Bell",
+   "end": 89.33,
+   "says": "I reached for it. Then I saw the wire."
+  },
+  {
+   "start": 89.33,
+   "set": "watch",
+   "camera": "Macro, locked",
+   "picture": "Bare copper ends in the air, not touching anything. The bell still rings",
+   "light": "Lantern. Bell, then cut to black",
+   "end": 91.6,
+   "says": "It was cut."
+  }
+ ]
+}

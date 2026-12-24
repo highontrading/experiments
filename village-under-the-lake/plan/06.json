@@ -1,0 +1,215 @@
+{
+ "number": 6,
+ "title": "Number Six",
+ "question": "When did you guess?",
+ "length": 92.4,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "lake",
+   "camera": "High, slow push",
+   "picture": "Five above, five below",
+   "light": "Moon rises. Drone",
+   "end": 5.77,
+   "says": "Five lights are burning under the lake. Tonight is the sixth."
+  },
+  {
+   "start": 5.77,
+   "set": "watch",
+   "camera": "Macro",
+   "picture": "6 CHOTU",
+   "light": "Lantern",
+   "end": 10.41,
+   "says": "And number six on the list is Chotu. He is eight years old."
+  },
+  {
+   "start": 10.41,
+   "set": "shore",
+   "camera": "Medium, tracking with her",
+   "picture": "Meera walks fast to the houses with a torch",
+   "light": "Dusk. Steps",
+   "end": 13.69,
+   "says": "Not him. I would not let the lake take him."
+  },
+  {
+   "start": 13.69,
+   "set": "house",
+   "camera": "Wide from the corner",
+   "picture": "House six: one bulb, one bed, school bag on a nail: 1998",
+   "light": "Bulb, blue window",
+   "end": 15.85,
+   "says": "I went to his house before dark."
+  },
+  {
+   "start": 15.85,
+   "set": "house",
+   "camera": "Close",
+   "picture": "Bolt, then the shutters",
+   "light": "Bulb. Iron, wood",
+   "end": 18.81,
+   "says": "I bolted the door. I closed the window."
+  },
+  {
+   "start": 18.81,
+   "set": "house",
+   "camera": "Close on hands",
+   "picture": "A red ribbon, a bow on a small wrist, a knot on hers",
+   "light": "Bulb. Cloth",
+   "end": 23.69,
+   "says": "I tied one end of a red ribbon to his wrist, and the other end to mine."
+  },
+  {
+   "start": 23.69,
+   "set": "house",
+   "camera": "Low, at the marbles",
+   "picture": "Seven marbles in a straight line on the floor. He grins behind them",
+   "light": "Bulb",
+   "end": 29.85,
+   "says": "He thought it was a game. He put his marbles in a line on the floor, and asked me for a story."
+  },
+  {
+   "start": 29.85,
+   "set": "house",
+   "camera": "Wide two-shot on the floor",
+   "picture": "She tells the story with her hands. One shadow on the wall",
+   "light": "Bulb",
+   "end": 34.41,
+   "says": "I told him about a girl who was afraid of water. He laughed."
+  },
+  {
+   "start": 34.41,
+   "set": "house",
+   "camera": "Close",
+   "picture": "He sleeps on her arm",
+   "light": "Bulb hum. Water, far",
+   "end": 38.09,
+   "says": "Then he put his head on my arm, and slept."
+  },
+  {
+   "start": 38.09,
+   "set": "house",
+   "camera": "Macro",
+   "picture": "Her hand over his. A bead of water on his skin",
+   "light": "Bulb",
+   "end": 42.09,
+   "says": "His hand was cold. I covered it with mine."
+  },
+  {
+   "start": 42.09,
+   "set": "house",
+   "camera": "Close on an old clock, dissolve",
+   "picture": "11:00, then 11:30",
+   "light": "Bulb. Clock",
+   "end": 45.21,
+   "says": "Eleven. Half past eleven."
+  },
+  {
+   "start": 45.21,
+   "set": "house",
+   "camera": "Close on Meera",
+   "picture": "Eyes red, open",
+   "light": "Bulb",
+   "end": 47.37,
+   "says": "I did not close my eyes."
+  },
+  {
+   "start": 47.37,
+   "set": "house",
+   "camera": "Tight on the bulb",
+   "picture": "The wire inside sinks to orange",
+   "light": "Bulb fails slowly. Hum drops",
+   "end": 50.09,
+   "says": "At midnight, the bulb went dim."
+  },
+  {
+   "start": 50.09,
+   "set": "house",
+   "camera": "Medium, over her shoulder",
+   "picture": "He sits straight up and smiles at the door",
+   "light": "Orange",
+   "end": 53.77,
+   "says": "And Chotu sat up. He was smiling at the door."
+  },
+  {
+   "start": 53.77,
+   "set": "house",
+   "camera": "Close on Chotu",
+   "picture": "Calm, happy eyes. Yellow light under the door",
+   "light": "Light from under the door. A woman humming",
+   "end": 58.57,
+   "says": "Didi, let me go. Aai is calling. Dinner is getting cold."
+  },
+  {
+   "start": 58.57,
+   "set": "house",
+   "camera": "Close, side on",
+   "picture": "She holds him with both arms",
+   "light": "Orange",
+   "end": 62.49,
+   "says": "No, I said. I held him with both arms."
+  },
+  {
+   "start": 62.49,
+   "set": "house",
+   "camera": "Black",
+   "picture": "Black",
+   "light": "Click",
+   "end": 64.09,
+   "says": "The bulb went out."
+  },
+  {
+   "start": 64.09,
+   "set": "house",
+   "camera": "Slow push, one torch",
+   "picture": "Her empty arms. The ribbon hangs from her wrist, wet, still tied",
+   "light": "Torch on the floor. Drips",
+   "end": 71.13,
+   "says": "And I was holding nothing. Only the ribbon, wet, with the knot still tied."
+  },
+  {
+   "start": 71.13,
+   "set": "house",
+   "camera": "Handheld",
+   "picture": "The torch swings over walls, bed, door",
+   "light": "Torch. Her voice, off",
+   "end": 74.33,
+   "says": "I screamed his name. I lit my torch."
+  },
+  {
+   "start": 74.33,
+   "set": "house",
+   "camera": "Low, along the beam",
+   "picture": "Small wet footprints shine",
+   "light": "Torch raking low",
+   "end": 78.37,
+   "says": "And on the dry floor I saw small wet footprints."
+  },
+  {
+   "start": 78.37,
+   "set": "house",
+   "camera": "Follow the beam",
+   "picture": "From the bed, step by step, to the bolted door",
+   "light": "Torch. Heartbeat",
+   "end": 82.89,
+   "says": "I followed them with my light. And my heart stopped."
+  },
+  {
+   "start": 82.89,
+   "set": "house",
+   "camera": "Macro on one print",
+   "picture": "The toes point into the room",
+   "light": "Torch. Heartbeat stops",
+   "end": 85.85,
+   "says": "They did not go from his bed to the lake."
+  },
+  {
+   "start": 85.85,
+   "set": "shore",
+   "camera": "High from the door to the water, slow pull back",
+   "picture": "A line of small prints from the black lake up to the door",
+   "light": "Moon. Silence, cut to black",
+   "end": 89.84,
+   "says": "They came from the lake, to his bed."
+  }
+ ]
+}

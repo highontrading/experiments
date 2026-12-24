@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { FilmCamera } from './film.js';
-import { halton } from './util.js';
+import { PASS, halton } from './util.js';
 
 const SHUTTER = .5, GLOWS = 12;
 
@@ -131,6 +131,7 @@ export class LakeCamera extends FilmCamera {
 		for (let s = 0; s < samples; s++) {
 			const n = s + 1 + (frame % 32) * 7, t = time + (s + halton(n, 7)) * SHUTTER / fps / samples;
 			const r = shot.aperture * Math.sqrt(halton(n, 2)), a = 2 * Math.PI * halton(n, 3);
+			PASS.n = s;
 			world.setTime(t, shot, s, samples);
 			world.lamps.forEach(({ light, home, size }, i) => {
 				const k = n + i * 17, y = 1 - 2 * halton(k, 5), turn = 2 * Math.PI * halton(k, 11), q = Math.sqrt(1 - y * y) * size;

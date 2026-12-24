@@ -1,0 +1,197 @@
+{
+ "number": 4,
+ "title": "The List",
+ "question": "Would you stay, or run?",
+ "length": 101.7,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "street",
+   "camera": "Low, looking up",
+   "picture": "The boat above, the open door below with Joshi's shape in it",
+   "light": "Yellow and green. Muffled oars",
+   "end": 10.17,
+   "says": "Last night I rowed over the drowned village. Under forty feet of water, a missing man looked up at me, and opened his front door."
+  },
+  {
+   "start": 10.17,
+   "set": "lake",
+   "camera": "High wide",
+   "picture": "The boat turns and turns, an oar lost",
+   "light": "Moon. Breath",
+   "end": 12.73,
+   "says": "I do not remember rowing back."
+  },
+  {
+   "start": 12.73,
+   "set": "crest",
+   "camera": "Medium two-shot",
+   "picture": "Meera and Rane on the dam road. Both have shadows",
+   "light": "Grey morning. Wind",
+   "end": 20.89,
+   "says": "In the morning, I told Rane Saheb everything. The lights. The phone. The people going missing from the ten houses."
+  },
+  {
+   "start": 20.89,
+   "set": "crest",
+   "camera": "Close on Rane",
+   "picture": "His face loses its colour. He takes off his glasses",
+   "light": "Grey morning",
+   "end": 26.97,
+   "says": "He did not laugh. His face turned grey. Which people, he asked."
+  },
+  {
+   "start": 26.97,
+   "set": "crest",
+   "camera": "Wide over his shoulder",
+   "picture": "The ten houses far below, small and still",
+   "light": "Grey morning",
+   "end": 29.37,
+   "says": "Nobody by that name lives here."
+  },
+  {
+   "start": 29.37,
+   "set": "crest",
+   "camera": "Tight on his mouth and collar",
+   "picture": "He leans closer",
+   "light": "Grey morning. Wind drops",
+   "end": 34.65,
+   "says": "Then he asked, very softly, did your father leave a notebook?"
+  },
+  {
+   "start": 34.65,
+   "set": "crest",
+   "camera": "Close on her hand",
+   "picture": "Her hand presses the jacket shut over the notebook",
+   "light": "Grey morning. Heartbeat",
+   "end": 38.41,
+   "says": "No, I said. It was inside my shirt."
+  },
+  {
+   "start": 38.41,
+   "set": "lake",
+   "camera": "Low at the post",
+   "picture": "Chain, lock, his wet glove, key into the coat pocket",
+   "light": "Grey morning. Chain",
+   "end": 42.65,
+   "says": "He locked the boat to its post, and put the key in his pocket."
+  },
+  {
+   "start": 42.65,
+   "set": "crest",
+   "camera": "Slow tilt down the dam wall",
+   "picture": "A white band of old water marks, the lake lower than yesterday",
+   "light": "Grey morning",
+   "end": 48.33,
+   "says": "The lake is falling, he said, one metre every day. No rain."
+  },
+  {
+   "start": 48.33,
+   "set": "lake",
+   "camera": "Wide to the hills",
+   "picture": "Black cloud stands behind the hills",
+   "light": "Dark sky. Far thunder",
+   "end": 55.13,
+   "says": "But a storm is coming on the tenth night. After that, nobody will see anything down there again."
+  },
+  {
+   "start": 55.13,
+   "set": "crest",
+   "camera": "Medium from behind him",
+   "picture": "Rane walks away and stops, not turning",
+   "light": "Grey morning. Steps",
+   "end": 57.13,
+   "says": "Go home, Meera."
+  },
+  {
+   "start": 57.13,
+   "set": "watch",
+   "camera": "Close on Meera at the window",
+   "picture": "She watches him go down the road",
+   "light": "Dusk through glass",
+   "end": 60.09,
+   "says": "Why was he waiting for the storm?"
+  },
+  {
+   "start": 60.09,
+   "set": "lake",
+   "camera": "High, locked",
+   "picture": "Six bulbs above, four lights below",
+   "light": "Moon. Click",
+   "end": 62.97,
+   "says": "That night, a fourth bulb went out."
+  },
+  {
+   "start": 62.97,
+   "set": "watch",
+   "camera": "Close on the binding",
+   "picture": "A torn edge in the middle of the notebook",
+   "light": "Lantern. Paper",
+   "end": 67.13,
+   "says": "I opened Baba's notebook again. A page was torn out."
+  },
+  {
+   "start": 67.13,
+   "set": "watch",
+   "camera": "Macro, raking light",
+   "picture": "Pen marks pressed into the empty page",
+   "light": "Lantern held low",
+   "end": 71.13,
+   "says": "But the page under it still held the marks of his pen."
+  },
+  {
+   "start": 71.13,
+   "set": "watch",
+   "camera": "Macro, slow",
+   "picture": "Grey spreads over the page, white letters come up",
+   "light": "Lantern. Pencil",
+   "end": 78.09,
+   "says": "I took a pencil, and I rubbed. Slowly, words came up, white on black."
+  },
+  {
+   "start": 78.09,
+   "set": "watch",
+   "camera": "Close, from above",
+   "picture": "1 JOSHI, and names under it",
+   "light": "Lantern",
+   "end": 85.93,
+   "says": "Ten houses. Ten names. One, Joshi. Two. Three. Four."
+  },
+  {
+   "start": 85.93,
+   "set": "lake",
+   "camera": "High, long lens along the shore",
+   "picture": "Four dark houses at one end of the row",
+   "light": "Moon",
+   "end": 90.25,
+   "says": "In the same order the lights were going out. It was a list."
+  },
+  {
+   "start": 90.25,
+   "set": "watch",
+   "camera": "Macro, following her finger",
+   "picture": "Her finger passes one, two, three, four, five",
+   "light": "Lantern. Clock",
+   "end": 93.05,
+   "says": "And I went down it with my finger."
+  },
+  {
+   "start": 93.05,
+   "set": "watch",
+   "camera": "Macro, stops",
+   "picture": "6 CHOTU. A marble rolls against the page",
+   "light": "Lantern flickers",
+   "end": 95.77,
+   "says": "Number six was little Chotu."
+  },
+  {
+   "start": 95.77,
+   "set": "watch",
+   "camera": "Macro to her eyes",
+   "picture": "10 MEERA, then her face above the page",
+   "light": "Lantern goes low. Phone rings once, cut to black",
+   "end": 99.12,
+   "says": "Number ten was me."
+  }
+ ]
+}

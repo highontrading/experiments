@@ -277,7 +277,7 @@ def braid(person, parts, strands=520, points=150):
         steps.append(line + np.stack([np.sin(phase) * size * .95, np.zeros(points), np.sin(2 * phase) * size * .52 + size * .2], 1) + out * r[:, None])
         normal.append([np.cos(a[0]), 0, np.sin(a[0])])
     steps = np.stack(steps)
-    g = ribbons(steps, np.zeros((len(steps), len(person.bones))), np.array(normal), .00016, rng)
+    g = ribbons(steps, np.zeros((len(steps), len(person.bones))), np.array(normal), .00030, rng)
     fall = hangs_from_head(person)(g["rest"])
     g["weights"][:, person.index["head"]], g["weights"][:, person.index["spine01"]] = fall, 1 - fall
     return g
@@ -435,7 +435,7 @@ CAST = {
         cloth=("uniform", "shoes"),
         strands={"brows": {**BROWS, "where": shaped_brow, "exact": True, "count": 2300, "length": .0062, "mess": .07, "lift": .18, "width": .00006},
                  "hair": dict(where=lambda p, n: soft_scalp(p, n) * (1 + 7 * (np.abs(p[:, 0]) < .004) * (p[:, 1] > .05)), exact=True, flat=lambda p: .12 + .88 * np.clip(np.abs(p[:, 0]) / .03, 0, 1) ** .7, flow=to_nape, count=62000, length=lambda p: np.linalg.norm(p - NAPE, axis=1) * 1.25,
-                              lift=.019, mess=.11, clump=.16, width=.00010, segments=14, press=.02),
+                              lift=.019, mess=.11, clump=.16, width=.00020, segments=10, press=.02),
                  # Short hair that has worked loose around the face
                  "loose": dict(where=lambda p, n: soft_scalp(p, n) * (p[:, 2] > -.09) * (np.abs(p[:, 0]) > .02), flow=lambda p, n: to_nape(p, n) + np.array([0, -.75, .35]) * (np.abs(p[:, :1]) > .035), count=900, cling=.75,
                                length=lambda p: np.interp(np.abs(p[:, 0]), [.03, .06], [.03, .085]), lift=.010, mess=.36, clump=.35, width=.00006, segments=14)},

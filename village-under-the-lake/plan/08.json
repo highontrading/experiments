@@ -1,0 +1,197 @@
+{
+ "number": 8,
+ "title": "Inside the Wall",
+ "question": "Was Baba right to stay silent?",
+ "length": 100.9,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "house",
+   "camera": "Slow pull back",
+   "picture": "House ten, the frame in Meera's hands",
+   "light": "Lamp",
+   "end": 3.69,
+   "says": "The ten houses were empty all along."
+  },
+  {
+   "start": 3.69,
+   "set": "house",
+   "camera": "Macro",
+   "picture": "The young woman's face in the photo",
+   "light": "Lamp",
+   "end": 10.17,
+   "says": "And in the last one hung a photograph of me, in the arms of a woman I had never seen."
+  },
+  {
+   "start": 10.17,
+   "set": "road",
+   "camera": "Wide",
+   "picture": "The jeep goes away along the hill road",
+   "light": "Evening. Engine fades",
+   "end": 13.69,
+   "says": "The constable went for help. I stayed."
+  },
+  {
+   "start": 13.69,
+   "set": "lake",
+   "camera": "High, slow push",
+   "picture": "One bulb above, nine lights below: the whole street is awake",
+   "light": "Moon and glow. Low choir of water",
+   "end": 17.05,
+   "says": "By the ninth night, nine lights were burning."
+  },
+  {
+   "start": 17.05,
+   "set": "watch",
+   "camera": "Close",
+   "picture": "She lifts it before the second ring",
+   "light": "Lantern. Bell",
+   "end": 21.11,
+   "says": "The phone rang. But she did not ask her question."
+  },
+  {
+   "start": 21.11,
+   "set": "watch",
+   "camera": "Tight on her eyes",
+   "picture": "They open wide",
+   "light": "Lantern. Voice in water",
+   "end": 25.57,
+   "says": "Your Baba is inside the wall. Take a light."
+  },
+  {
+   "start": 25.57,
+   "set": "crest",
+   "camera": "Low, looking up the dam wall",
+   "picture": "The huge wet concrete wall, one small iron door at its foot",
+   "light": "Moon. Deep hum",
+   "end": 32.93,
+   "says": "Inside the wall. A dam is not solid. There is a tunnel in it, from one end to the other."
+  },
+  {
+   "start": 32.93,
+   "set": "tunnel",
+   "camera": "From inside, dark",
+   "picture": "The lock breaks, the door opens, Meera with a torch",
+   "light": "Torch into the lens. Iron",
+   "end": 36.21,
+   "says": "I found the iron door, and broke the lock."
+  },
+  {
+   "start": 36.21,
+   "set": "tunnel",
+   "camera": "Follow the beam",
+   "picture": "Wet steps, a biscuit packet, bare feet, Baba against the wall",
+   "light": "Torch. Drips",
+   "end": 45.81,
+   "says": "And there he was. Thin, and cold, and alive. Nine days, on dripping water and one packet of biscuits."
+  },
+  {
+   "start": 45.81,
+   "set": "tunnel",
+   "camera": "Close two-shot",
+   "picture": "His two old hands around her face",
+   "light": "Torch between them",
+   "end": 50.21,
+   "says": "Baba held my face, and he told me everything."
+  },
+  {
+   "start": 50.21,
+   "set": "crest",
+   "camera": "Medium, low",
+   "picture": "1998: a younger Rane at the big gate wheel at night, a banner for the minister",
+   "light": "Bulbs and rain. Iron wheel",
+   "end": 57.49,
+   "says": "Twenty-six years ago, a minister was coming to see the lake full. So Rane closed the gates one night early."
+  },
+  {
+   "start": 57.49,
+   "set": "street",
+   "camera": "High, before the flood",
+   "picture": "The same street, dry, 1998. Ten warm windows",
+   "light": "Moon, warm lamps. Dogs, frogs",
+   "end": 59.85,
+   "says": "The village was still asleep."
+  },
+  {
+   "start": 59.85,
+   "set": "street",
+   "camera": "High, slow",
+   "picture": "Black water comes up the street. Windows go dark one by one",
+   "light": "Lamps go out. Water",
+   "end": 64.61,
+   "says": "I saw their lamps go out, one by one. I ran down."
+  },
+  {
+   "start": 64.61,
+   "set": "street",
+   "camera": "Handheld, young Baba's view",
+   "picture": "A lantern beam jumps through rain and knee-deep water",
+   "light": "Lantern. Rain, breath",
+   "end": 67.21,
+   "says": "I could only reach the last house."
+  },
+  {
+   "start": 67.21,
+   "set": "street",
+   "camera": "Medium, locked",
+   "picture": "A young woman, water to her neck, a child held high in both hands",
+   "light": "One lantern. Rain. She is calm",
+   "end": 71.89,
+   "says": "A woman stood in water up to her neck, holding a child above her head."
+  },
+  {
+   "start": 71.89,
+   "set": "street",
+   "camera": "Close on hands",
+   "picture": "Small hands go from hers to his. One anklet slips off",
+   "light": "Lantern. Chan",
+   "end": 76.77,
+   "says": "She gave her to me. She said, bring her home when it is dry."
+  },
+  {
+   "start": 76.77,
+   "set": "tunnel",
+   "camera": "Close on Meera",
+   "picture": "She understands",
+   "light": "Torch",
+   "end": 79.33,
+   "says": "That child was you, Meera."
+  },
+  {
+   "start": 79.33,
+   "set": "watch",
+   "camera": "Slow push, empty room",
+   "picture": "The telephone alone in the dark room",
+   "light": "Moon only",
+   "end": 85.57,
+   "says": "The woman on the phone is your mother. Every night, for twenty-six years."
+  },
+  {
+   "start": 85.57,
+   "set": "tunnel",
+   "camera": "Close on Baba",
+   "picture": "He cannot look at her",
+   "light": "Torch",
+   "end": 88.53,
+   "says": "And I never had the courage to answer."
+  },
+  {
+   "start": 88.53,
+   "set": "tunnel",
+   "camera": "Down the tunnel",
+   "picture": "The bright doorway narrows to a line, then nothing",
+   "light": "Light dies. Iron",
+   "end": 91.49,
+   "says": "Behind us, the iron door closed."
+  },
+  {
+   "start": 91.49,
+   "set": "tunnel",
+   "camera": "Close on the small grille",
+   "picture": "Rane's glasses in the grille, a torn page in his coat pocket",
+   "light": "One line of torchlight. Cut to black",
+   "end": 98.28,
+   "says": "And in the dark, Rane Saheb said, you should have kept counting, old man."
+  }
+ ]
+}

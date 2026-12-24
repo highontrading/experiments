@@ -1,0 +1,206 @@
+{
+ "number": 2,
+ "title": "Wrong Number",
+ "question": "Who do you think “her” is?",
+ "length": 100.7,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "lake",
+   "camera": "High, slow drift",
+   "picture": "Nine bulbs on the shore, one light under the water",
+   "light": "Moon. Bell far away",
+   "end": 8.49,
+   "says": "My father vanished from Neelkund dam. On my first night in his chair, a light came on in the drowned village."
+  },
+  {
+   "start": 8.49,
+   "set": "watch",
+   "camera": "Macro to close",
+   "picture": "From the cut copper up to the ringing telephone",
+   "light": "Lantern. Bell",
+   "end": 12.01,
+   "says": "And a telephone with a cut wire began to ring."
+  },
+  {
+   "start": 12.01,
+   "set": "watch",
+   "camera": "Close, side on",
+   "picture": "Meera lifts the receiver to her ear, eyes wide",
+   "light": "Lantern. Bell stops",
+   "end": 13.53,
+   "says": "I picked it up."
+  },
+  {
+   "start": 13.53,
+   "set": "watch",
+   "camera": "Very slow push on her ear and the receiver",
+   "picture": "A drop of water runs out of the earpiece, down her wrist",
+   "light": "Lantern. Deep water",
+   "end": 23.75,
+   "says": "First, only water. Slow, and far away. Then a woman's voice. Very polite. Very tired."
+  },
+  {
+   "start": 23.75,
+   "set": "street",
+   "camera": "Slow glide down the drowned street",
+   "picture": "Dark houses, one yellow window at the end",
+   "light": "Green water, one warm window. Her voice through water",
+   "end": 28.85,
+   "says": "Hello? Is that the dam? Has my little girl come home?"
+  },
+  {
+   "start": 28.85,
+   "set": "watch",
+   "camera": "Tight on her mouth and the receiver",
+   "picture": "Meera whispers",
+   "light": "Lantern",
+   "end": 31.55,
+   "says": "Wrong number, I whispered."
+  },
+  {
+   "start": 31.55,
+   "set": "watch",
+   "camera": "Close, locked",
+   "picture": "She lowers the receiver. It leaves a wet ring on the desk",
+   "light": "Lantern. Click",
+   "end": 35.45,
+   "says": "Sorry. I will try again tomorrow."
+  },
+  {
+   "start": 35.45,
+   "set": "shore",
+   "camera": "Wide, low sun",
+   "picture": "Ten new houses in a row, mist on the lake, Meera walking with one long shadow",
+   "light": "Pink dawn. Birds, footsteps",
+   "end": 39.85,
+   "says": "At sunrise, I walked down to the ten new houses on the shore."
+  },
+  {
+   "start": 39.85,
+   "set": "shore",
+   "camera": "Medium, over Meera's shoulder",
+   "picture": "Aaji holds out a steel glass of tea. No shadow behind her",
+   "light": "Low sun. Stove, spoon",
+   "end": 43.45,
+   "says": "An old woman, Savitri Aaji, gave me tea."
+  },
+  {
+   "start": 43.45,
+   "set": "shore",
+   "camera": "Low, at the marbles",
+   "picture": "Marbles roll in the dust. A boy's hand, his smile. Only Meera's shadow on the ground",
+   "light": "Low sun. Glass marbles",
+   "end": 48.41,
+   "says": "A small boy, Chotu, showed me his marbles. They were kind."
+  },
+  {
+   "start": 48.41,
+   "set": "shore",
+   "camera": "Slow pan along the doors",
+   "picture": "Still figures in the doorways, all heads turned to her",
+   "light": "Low sun goes behind cloud. Birds stop",
+   "end": 52.09,
+   "says": "But they all looked at me a little too long."
+  },
+  {
+   "start": 52.09,
+   "set": "shore",
+   "camera": "Close on Aaji",
+   "picture": "Aaji's kind old eyes, wet",
+   "light": "Soft light",
+   "end": 55.29,
+   "says": "How tall you have become, said Aaji."
+  },
+  {
+   "start": 55.29,
+   "set": "shore",
+   "camera": "Close on Meera",
+   "picture": "Her smile fades",
+   "light": "Soft light. Wind",
+   "end": 57.85,
+   "says": "I had never met her before."
+  },
+  {
+   "start": 57.85,
+   "set": "house",
+   "camera": "Slow push through the open door",
+   "picture": "Water shining on the floor, a chair pulled back",
+   "light": "Grey daylight. Drips",
+   "end": 63.69,
+   "says": "House number one was dark. The door was open. The floor was wet."
+  },
+  {
+   "start": 63.69,
+   "set": "house",
+   "camera": "Close, locked",
+   "picture": "Rice and dal on a steel plate. Steam",
+   "light": "Grey daylight",
+   "end": 66.97,
+   "says": "Dinner was on the plate, still warm."
+  },
+  {
+   "start": 66.97,
+   "set": "house",
+   "camera": "Low, from inside",
+   "picture": "Chotu in the bright doorway, a black shape with a school bag",
+   "light": "Backlight",
+   "end": 74.65,
+   "says": "That is Joshi, the postmaster, said Chotu. He went home last night. Home where, I asked."
+  },
+  {
+   "start": 74.65,
+   "set": "shore",
+   "camera": "Behind his arm, long lens",
+   "picture": "His small finger, and the flat grey water",
+   "light": "Mist. Silence",
+   "end": 77.29,
+   "says": "The boy pointed at the lake."
+  },
+  {
+   "start": 77.29,
+   "set": "shore",
+   "camera": "Fast side tracking",
+   "picture": "Doors and numbers pass, two to nine",
+   "light": "Grey light. Her steps, her breath",
+   "end": 81.45,
+   "says": "I walked fast, past every door, to the last house."
+  },
+  {
+   "start": 81.45,
+   "set": "shore",
+   "camera": "Low push to the door",
+   "picture": "House ten. Locked. The bulb burns in daylight, the step is wet and clean",
+   "light": "Warm bulb, grey day",
+   "end": 88.49,
+   "says": "Number ten. It was locked. But its bulb was burning, and somebody had washed the step."
+  },
+  {
+   "start": 88.49,
+   "set": "shore",
+   "camera": "Two-shot from the step",
+   "picture": "Meera, and Aaji behind her with a broom",
+   "light": "Grey light",
+   "end": 90.89,
+   "says": "Who lives here, I asked."
+  },
+  {
+   "start": 90.89,
+   "set": "shore",
+   "camera": "Close on Aaji",
+   "picture": "The smile stays a little too long",
+   "light": "Grey light. Low note",
+   "end": 94.81,
+   "says": "Nobody yet, said Aaji, and she smiled at me."
+  },
+  {
+   "start": 94.81,
+   "set": "shore",
+   "camera": "Very slow pull back",
+   "picture": "Meera and her one shadow in front of ten. The others behind her have none",
+   "light": "Bulb hum, cut to black",
+   "end": 98.08,
+   "says": "We are keeping it ready for her."
+  }
+ ]
+}

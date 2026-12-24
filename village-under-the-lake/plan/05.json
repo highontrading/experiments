@@ -1,0 +1,224 @@
+{
+ "number": 5,
+ "title": "One Anklet",
+ "question": "Who is Meeru?",
+ "length": 96.4,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "lake",
+   "camera": "High, slow push",
+   "picture": "Six bulbs, four lights in order. One bulb trembles",
+   "light": "Moon. Drone",
+   "end": 6.49,
+   "says": "The lights are going out in order. I have the list. Number six is a little boy."
+  },
+  {
+   "start": 6.49,
+   "set": "watch",
+   "camera": "Macro",
+   "picture": "10 MEERA in white on grey",
+   "light": "Lantern",
+   "end": 8.85,
+   "says": "And number ten is my name."
+  },
+  {
+   "start": 8.85,
+   "set": "bedroom",
+   "camera": "Wide from the door",
+   "picture": "A narrow bed, a folded blanket, a coat on a nail",
+   "light": "Grey window. One small anklet, chan, chan",
+   "end": 11.69,
+   "says": "I went to Baba's room to find out why."
+  },
+  {
+   "start": 11.69,
+   "set": "bedroom",
+   "camera": "Low, under the bed",
+   "picture": "Dust, then the trunk. Meera's hand pulls it to the light",
+   "light": "Window light. Tin on stone",
+   "end": 16.65,
+   "says": "Under his bed was a tin trunk. I had asked about it all my life."
+  },
+  {
+   "start": 16.65,
+   "set": "bedroom",
+   "camera": "Close on Meera",
+   "picture": "She looks at the lock, and at the door",
+   "light": "Window light",
+   "end": 19.33,
+   "says": "He always said, old papers."
+  },
+  {
+   "start": 19.33,
+   "set": "bedroom",
+   "camera": "Macro",
+   "picture": "A stone, the lock jumps open",
+   "light": "Window light. One hard blow",
+   "end": 21.09,
+   "says": "I broke the lock."
+  },
+  {
+   "start": 21.09,
+   "set": "bedroom",
+   "camera": "From inside the trunk, looking up",
+   "picture": "The lid opens, her face over it",
+   "light": "Light falls in",
+   "end": 23.53,
+   "says": "Inside, there were no papers."
+  },
+  {
+   "start": 23.53,
+   "set": "bedroom",
+   "camera": "Close, from above",
+   "picture": "A child's blanket, stiff with dry mud",
+   "light": "Window light",
+   "end": 29.93,
+   "says": "There was one small blanket. It was stiff with old mud. And folded in the blanket,"
+  },
+  {
+   "start": 29.93,
+   "set": "bedroom",
+   "camera": "Macro, slow turn",
+   "picture": "A tiny silver anklet in the fold. Its bells move",
+   "light": "Warm glint. Chan",
+   "end": 33.21,
+   "says": "one silver anklet. So small."
+  },
+  {
+   "start": 33.21,
+   "set": "bedroom",
+   "camera": "Close on her hand",
+   "picture": "The anklet lies across two of her fingers",
+   "light": "Window light",
+   "end": 35.57,
+   "says": "It would fit a child of four."
+  },
+  {
+   "start": 35.57,
+   "set": "bedroom",
+   "camera": "Macro, locked",
+   "picture": "The empty fold beside it",
+   "light": "Silence",
+   "end": 36.97,
+   "says": "Only one."
+  },
+  {
+   "start": 36.97,
+   "set": "shore",
+   "camera": "Low, at the marbles",
+   "picture": "Chotu squats by his line of marbles. Only the marbles have shadows",
+   "light": "Evening sun",
+   "end": 44.17,
+   "says": "On the shore, Chotu was waiting for me with his marbles. He saw the anklet, and his whole face lit up."
+  },
+  {
+   "start": 44.17,
+   "set": "shore",
+   "camera": "Medium close on Chotu",
+   "picture": "He jumps up, delighted",
+   "light": "Evening sun",
+   "end": 46.89,
+   "says": "You found it! That is Meeru's!"
+  },
+  {
+   "start": 46.89,
+   "set": "shore",
+   "camera": "Over the anklet to Meera",
+   "picture": "The anklet hangs from her hand, her face behind it out of focus",
+   "light": "Evening sun",
+   "end": 51.81,
+   "says": "Who is Meeru, I asked. The baby from house ten. She had two."
+  },
+  {
+   "start": 51.81,
+   "set": "shore",
+   "camera": "Low running camera along the ten doors",
+   "picture": "Nobody there. Only the sound of small bells going by",
+   "light": "Evening sun. Chan, chan, chan",
+   "end": 56.85,
+   "says": "She ran everywhere, chan, chan, chan. We always knew where she was."
+  },
+  {
+   "start": 56.85,
+   "set": "shore",
+   "camera": "Close on Chotu, side on",
+   "picture": "His smile goes still",
+   "light": "Sun off the water",
+   "end": 60.97,
+   "says": "He looked at the lake. She is the only one who is late."
+  },
+  {
+   "start": 60.97,
+   "set": "shore",
+   "camera": "Close on Meera",
+   "picture": "She looks down at him",
+   "light": "Evening",
+   "end": 62.33,
+   "says": "Late for what?"
+  },
+  {
+   "start": 62.33,
+   "set": "shore",
+   "camera": "Wide, backlit",
+   "picture": "The boy and the woman in front of the lake. One shadow",
+   "light": "Last sun",
+   "end": 68.09,
+   "says": "For home, Didi. Nobody can really go home until everybody is home."
+  },
+  {
+   "start": 68.09,
+   "set": "lake",
+   "camera": "High, locked",
+   "picture": "Five above, five below",
+   "light": "Moon. Click",
+   "end": 70.97,
+   "says": "That night the fifth bulb went out."
+  },
+  {
+   "start": 70.97,
+   "set": "watch",
+   "camera": "Close on her hand",
+   "picture": "Her hand lies on the receiver before it rings",
+   "light": "Lantern. Bell",
+   "end": 77.77,
+   "says": "The phone rang, and I was ready. I held my breath. I did not say one word."
+  },
+  {
+   "start": 77.77,
+   "set": "watch",
+   "camera": "Tight on her closed mouth and the receiver",
+   "picture": "Meera holds her breath",
+   "light": "Lantern. Voice in water",
+   "end": 82.61,
+   "says": "Hello? Is that the dam? Has my little girl come home?"
+  },
+  {
+   "start": 82.61,
+   "set": "watch",
+   "camera": "Extreme close on her eyes",
+   "picture": "They fill",
+   "light": "Lantern",
+   "end": 84.57,
+   "says": "I stayed silent."
+  },
+  {
+   "start": 84.57,
+   "set": "street",
+   "camera": "Very slow push to the last dark house",
+   "picture": "A dark window at the end of the drowned street",
+   "light": "Almost black. Crying, far",
+   "end": 89.55,
+   "says": "Then the woman stopped. And very quietly, she began to cry."
+  },
+  {
+   "start": 89.55,
+   "set": "watch",
+   "camera": "Close, locked",
+   "picture": "Meera's lips open. Her breath shows in the cold air",
+   "light": "Lantern dies. Cut to black",
+   "end": 93.78,
+   "says": "Oh. I can hear her breathing."
+  }
+ ]
+}

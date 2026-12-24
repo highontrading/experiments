@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { canvas, fbm2, finishTexture, loadImage, loadTexture, noise2, rng } from './util.js';
+import { canvas, fbm2, finishTexture, loadImage, loadTexture, noise2, rng, PASS } from './util.js';
 
 const TEX = 'assets/body/textures/';
 
@@ -125,8 +125,10 @@ const LOOKS = {
 
 LOOKS.meera = {
 	skin: { mix: ['young_asian_female', 'young_african_female', .45], tone: '#d6bda4' }, oil: .35, age: .12, hair: [[.005, .004, .0035], [.013, .009, .007]], brows: [[.008, .006, .005], [.016, .011, .009]],
-	part: 0, parting: .55, iris: .6, uniform: 'watchcoat',
+	part: 0, parting: .55, iris: .6, shares: { hair: 6, braid: 5 }, uniform: 'watchcoat',
 };
+
+const HAIRS = new Set(['stubble', 'lashes', 'hair', 'loose', 'braid', 'brows', 'moustache']);
 
 const UNIFORMS = {
 	// Baba's old field jacket over a maroon kurta. The scan's own colours say which part is which.
@@ -208,8 +210,10 @@ export async function loadPerson(name, file = name) {
 		if (m.scalp !== undefined) g.setAttribute('scalp', at(m.scalp, 1));
 		const mesh = new THREE.Mesh(g, materials[key]);
 		mesh.name = key;
-		mesh.castShadow = key !== 'stubble' && key !== 'lashes';
+		mesh.castShadow = !HAIRS.has(key);         // the scalp and the core of a plait throw the shadow; two million hairs do not have to
 		mesh.receiveShadow = true;
+		const share = look.shares?.[key];                       // strands are stored in random order, so any run of them is a fair sample
+		if (share) mesh.onBeforeRender = () => { const run = Math.floor(m.indices / 6 / share) * 6; g.setDrawRange((PASS.n % share) * run, run); };
 		group.add(mesh);
 	}
 	return { group, joints: info.joints, materials };

@@ -1,0 +1,233 @@
+{
+ "number": 9,
+ "title": "Nine Lamps",
+ "question": "Did the nine people push him?",
+ "length": 102.4,
+ "shots": [
+  {
+   "start": 0.0,
+   "set": "street",
+   "camera": "High",
+   "picture": "The dark drowned street of 1998",
+   "light": "Black water. Drone",
+   "end": 5.13,
+   "says": "Twenty-six years ago, Rane Saheb drowned a sleeping village,"
+  },
+  {
+   "start": 5.13,
+   "set": "watch",
+   "camera": "Macro",
+   "picture": "Rane's signature under NIL PERSONS",
+   "light": "Desk lamp. Pen",
+   "end": 7.61,
+   "says": "and wrote that it was empty."
+  },
+  {
+   "start": 7.61,
+   "set": "tunnel",
+   "camera": "Medium",
+   "picture": "Meera and Baba, one torch, the iron door behind them",
+   "light": "Torch",
+   "end": 12.09,
+   "says": "Now he has locked my father and me inside the wall of the dam."
+  },
+  {
+   "start": 12.09,
+   "set": "tunnel",
+   "camera": "Close on the grille",
+   "picture": "His glasses, lightning behind him",
+   "light": "Lightning. Rain",
+   "end": 19.05,
+   "says": "The storm has come early, he said through the door. They will say the tunnel flooded. An accident."
+  },
+  {
+   "start": 19.05,
+   "set": "tunnel",
+   "camera": "Close on the pipe",
+   "picture": "A big wheel turns behind the wall, a pipe shakes",
+   "light": "Torch. Iron",
+   "end": 21.37,
+   "says": "Then we heard him turn the wheel."
+  },
+  {
+   "start": 21.37,
+   "set": "tunnel",
+   "camera": "Low, down the tunnel",
+   "picture": "White water comes round the bend at the lens",
+   "light": "Torch. Roar",
+   "end": 22.97,
+   "says": "And the water came."
+  },
+  {
+   "start": 22.97,
+   "set": "tunnel",
+   "camera": "At the water line",
+   "picture": "Water climbs the wall marks",
+   "light": "Torch",
+   "end": 25.93,
+   "says": "To our knees. To our chest."
+  },
+  {
+   "start": 25.93,
+   "set": "tunnel",
+   "camera": "Close, from the water",
+   "picture": "His arms lift her to the last of the air",
+   "light": "Torch from below",
+   "end": 30.33,
+   "says": "Baba lifted me up, the way someone lifted me once before."
+  },
+  {
+   "start": 30.33,
+   "set": "tunnel",
+   "camera": "Under water",
+   "picture": "The torch sinks, turning, and dies",
+   "light": "Green, then black",
+   "end": 33.21,
+   "says": "My torch went under, and died."
+  },
+  {
+   "start": 33.21,
+   "set": "tunnel",
+   "camera": "Black",
+   "picture": "Black, a little shine on the water",
+   "light": "Breath",
+   "end": 37.93,
+   "says": "Black. Only the water, and my father's breath."
+  },
+  {
+   "start": 37.93,
+   "set": "tunnel",
+   "camera": "Long lens",
+   "picture": "One small warm point of light",
+   "light": "One lamp. Silence",
+   "end": 40.97,
+   "says": "Then, far down the tunnel, a light."
+  },
+  {
+   "start": 40.97,
+   "set": "tunnel",
+   "camera": "Slow push",
+   "picture": "Savitri Aaji holding the lamp, wet white hair",
+   "light": "Lamp under her face",
+   "end": 47.93,
+   "says": "A small brass lamp. And above it, the face of Savitri Aaji. She did not speak."
+  },
+  {
+   "start": 47.93,
+   "set": "tunnel",
+   "camera": "Medium",
+   "picture": "She points into a side passage",
+   "light": "Lamp",
+   "end": 50.09,
+   "says": "She only pointed left."
+  },
+  {
+   "start": 50.09,
+   "set": "tunnel",
+   "camera": "Follow behind",
+   "picture": "Meera pulls Baba through chest-high water to the next lamp",
+   "light": "Lamps on wet walls",
+   "end": 52.81,
+   "says": "We went left. Another lamp."
+  },
+  {
+   "start": 52.81,
+   "set": "tunnel",
+   "camera": "Medium",
+   "picture": "Joshi in his postman's coat, pointing up",
+   "light": "Lamp",
+   "end": 56.41,
+   "says": "Joshi, the postmaster. He pointed up."
+  },
+  {
+   "start": 56.41,
+   "set": "tunnel",
+   "camera": "Fast tracking",
+   "picture": "Seven, eight, nine lamps pass, faces behind them",
+   "light": "Lamps",
+   "end": 61.29,
+   "says": "A lamp at every turn. Seven. Eight. Nine."
+  },
+  {
+   "start": 61.29,
+   "set": "tunnel",
+   "camera": "Low, looking up",
+   "picture": "Chotu by an iron ladder, lamp in hand, pocket full of marbles",
+   "light": "Lamp and lightning from above",
+   "end": 68.57,
+   "says": "And at the last ladder, a small boy, with marbles in his pocket. Climb, Didi, said Chotu."
+  },
+  {
+   "start": 68.57,
+   "set": "crest",
+   "camera": "Low, at the hatch",
+   "picture": "Two hands, then Meera, climb out into the storm",
+   "light": "Lightning. Storm",
+   "end": 72.09,
+   "says": "We came out on top of the dam, into the storm."
+  },
+  {
+   "start": 72.09,
+   "set": "crest",
+   "camera": "Medium long",
+   "picture": "Rane in the rain, torch in hand",
+   "light": "Lightning, torch",
+   "end": 74.49,
+   "says": "And Rane was standing there."
+  },
+  {
+   "start": 74.49,
+   "set": "crest",
+   "camera": "Close on Rane",
+   "picture": "His eyes go past us. The torch shakes",
+   "light": "Torch on his glasses",
+   "end": 78.73,
+   "says": "He was not looking at us. He was looking behind us."
+  },
+  {
+   "start": 78.73,
+   "set": "crest",
+   "camera": "Slow, from behind Rane",
+   "picture": "Nine people with nine lamps across the road, dripping, still",
+   "light": "Nine lamps in rain. Storm goes quiet",
+   "end": 86.01,
+   "says": "On the road over the dam stood nine people, dripping wet, each with a lamp. They did nothing."
+  },
+  {
+   "start": 86.01,
+   "set": "crest",
+   "camera": "Slow pass along the faces",
+   "picture": "Aaji. Joshi. Chotu",
+   "light": "Lamps",
+   "end": 88.25,
+   "says": "They only looked at him."
+  },
+  {
+   "start": 88.25,
+   "set": "crest",
+   "camera": "Low at his heels",
+   "picture": "Shoes on the wet edge, a gap in the railing, a tenth lamp on the water far below",
+   "light": "Lightning",
+   "end": 92.65,
+   "says": "He stepped back. And back. There was no railing there."
+  },
+  {
+   "start": 92.65,
+   "set": "crest",
+   "camera": "Close, fast",
+   "picture": "His hand closes on her wrist. The red ribbon",
+   "light": "Lightning. Thunder",
+   "end": 97.21,
+   "says": "He fell. And as he fell, he caught my hand."
+  },
+  {
+   "start": 97.21,
+   "set": "lake",
+   "camera": "From under the water, looking up",
+   "picture": "Two shapes break the surface",
+   "light": "White flash, bubbles. Cut to black",
+   "end": 99.84,
+   "says": "I cannot swim."
+  }
+ ]
+}

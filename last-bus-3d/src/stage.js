@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { FilmCamera } from './film.js';
-import { halton } from './util.js';
+import { PASS, halton } from './util.js';
 
 const SHUTTER = 0.5;
 
@@ -20,7 +20,12 @@ export class StageCamera extends FilmCamera {
 			const n = s + 1 + (frame % 32) * 7, t = time + (s + halton(n, 7)) * SHUTTER / fps / samples;
 			const r = shot.aperture * Math.sqrt(halton(n, 2)), a = 2 * Math.PI * halton(n, 3);
 			world.setTime(t, shot, s, samples);
+			PASS.n = s;
 			world.lamps.forEach(({ light, home, size }, i) => {
+				// Lamps take turns to move and redraw their shadows, which halves the shadow work.
+				light.shadow.autoUpdate = false;
+				if (s && (s + i) % 2) return;
+				light.shadow.needsUpdate = true;
 				const k = n + i * 17, y = 1 - 2 * halton(k, 5), turn = 2 * Math.PI * halton(k, 11), q = Math.sqrt(1 - y * y) * size;
 				if (size.length) light.position.set(home.x + size[0] * (2 * halton(k, 2) - 1), home.y + size[1] * y, home.z + size[2] * (2 * halton(k, 11) - 1));
 				else light.position.set(home.x + q * Math.cos(turn), home.y + y * size, home.z + q * Math.sin(turn));
