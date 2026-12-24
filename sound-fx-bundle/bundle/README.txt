@@ -1,5 +1,5 @@
 SOUND FX
-250 premium sound effects for your videos · 11 packs · WAV (48 kHz / 24-bit) + MP3 (320 kbps)
+283 premium sound effects for your videos · 12 packs · WAV (48 kHz / 24-bit) + MP3 (320 kbps)
 
 Thank you for buying SOUND FX. Every sound was designed from scratch, so you can use them in all of your
 videos, including paid client work, with no royalties and no copyright claims. Read LICENSE.txt for the
@@ -22,6 +22,10 @@ WHAT'S INSIDE
   11 SaaS & UI Motion         38   premium product-edit sounds tuned to one key: glass taps, haptic
                                    ticks, trackpad clicks, toggles, picker, slider, modals, morphs,
                                    marimba notifications, loading shimmer, logo bloom
+  12 Pro Motion & Brand Tags  33   After Effects / Premiere-grade layered whooshes, glides, air puffs,
+                                   liquid morphs, snap zoom, HUD scan + lock-on, data cascade, tape
+                                   rewind, focus pull + 7 sonic-logo tags (bright, warm, tech,
+                                   cinematic, minimal, playful, follow) and an end-card bloom
 
   Every pack folder has a WAV folder (best quality, use these in your editor) and an MP3 folder (small
   files for phones and quick previews).
@@ -55,6 +59,8 @@ EDITING CHEAT SHEET
   Captions / stickers  Pop, Text Pop, Like
   Screen recordings    Mouse/Soft Click, Tap, Typing Short, Notification, Success
   SaaS / app promos    Glass Tap, Trackpad Click, Glass Toggle, Slider Drag, Modal Open, Logo Bloom
+  Motion design        Silk Whoosh Pro, Glide, Snap Zoom, Liquid Morph, Shape Pop, HUD Scan
+  Intros / end cards   Brand Tag Bright / Warm / Tech / Cinematic, End Card Bloom, Follow Tag
   Numbers & money      Counter Ticks, Coin, Cash Register, Payment Received
   Comedy beats         Boing, Record Scratch, Bonk, Crickets, Sad Trombone, Rimshot
   Mood under a scene   Rain, Fireplace, City Ambience, Room Tone, Vinyl Crackle

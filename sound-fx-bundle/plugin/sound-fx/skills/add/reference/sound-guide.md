@@ -1,13 +1,18 @@
 # Choosing sounds: the editor's guide
 
 Look ids up with `list --find "<words>"` or `list --pack <key>`. Packs: `whoosh`, `impact`, `riser`, `glitch`, `ui`,
-`typing`, `reward`, `magic`, `meme`, `foley`, `saas`.
+`typing`, `reward`, `magic`, `meme`, `foley`, `saas`, `pro`.
 
 **SaaS / app / product edits:** prefer the `saas` pack. It is tuned to C major pentatonic, so its tones layer cleanly:
 `saas-glass-tap-01..03` (taps), `saas-trackpad-click` (cursor clicks), `saas-button-press`, `saas-glass-toggle-01/02`,
 `saas-picker-scroll`, `saas-slider-drag`, `saas-micro-swish-01/02` (cards), `saas-panel-slide`, `saas-magnet-snap`,
 `saas-modal-open` / `-close`, `saas-morph-01/02`, `saas-notification-01/02`, `saas-success`, `saas-error`,
 `saas-number-roll` (metrics), `saas-loading-shimmer`, `saas-logo-bloom` (end card).
+
+**Motion-design and branded edits:** the `pro` pack: `pro-silk-whoosh-pro-01..03` (premium cuts), `pro-glide-01/02`,
+`pro-snap-zoom`, `pro-liquid-morph-01/02`, `pro-shape-pop-01..03`, `pro-hud-scan`, `pro-hud-lock-on`,
+`pro-data-cascade`, `pro-tape-rewind`, `pro-focus-pull`, `pro-grain-swell` (into a reveal), and the sonic logos
+`pro-brand-tag-bright` / `-warm` / `-tech` / `-cinematic` / `-minimal` / `-playful`, `pro-follow-tag`, `pro-end-card-bloom`.
 
 ## By moment
 

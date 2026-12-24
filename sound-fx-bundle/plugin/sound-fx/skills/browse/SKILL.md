@@ -1,6 +1,6 @@
 ---
 name: browse
-description: Browse the SOUND FX library (250 premium sound effects in 11 packs - SaaS and UI motion, whooshes and transitions, impacts, risers, glitch, UI, typing, money and rewards, magic, meme and reaction, foley and ambience loops), find a sound by name or idea, suggest sounds for a video, moment or topic, or open the library page to listen. Use when the user asks what sounds there are, wants ideas, names a sound they heard, or asks "what sound should I use for…".
+description: Browse the SOUND FX library (283 premium sound effects in 12 packs - pro motion and brand tags, SaaS and UI motion, whooshes and transitions, impacts, risers, glitch, UI, typing, money and rewards, magic, meme and reaction, foley and ambience loops), find a sound by name or idea, suggest sounds for a video, moment or topic, or open the library page to listen. Use when the user asks what sounds there are, wants ideas, names a sound they heard, or asks "what sound should I use for…".
 ---
 
 # SOUND FX: the library
@@ -13,7 +13,7 @@ Listen: `${CLAUDE_SKILL_DIR}/../add/library/Sound Library.html` opens in any bro
 
 Never paste raw terminal output. Give a friendly overview:
 
-**SOUND FX: 250 sounds, 11 packs** (WAV 48 kHz/24-bit and MP3 in the download, MP3 inside this plugin)
+**SOUND FX: 283 sounds, 12 packs** (WAV 48 kHz/24-bit and MP3 in the download, MP3 inside this plugin)
 - **Whooshes & Transitions** (21): air, swish, fly-by, swipe, spin, zoom, whoosh-into-hit
 - **Impacts & Hits** (22): cinematic boom, punch, sub drop, metal, trailer braam, slam, text slam
 - **Risers & Builds** (20): noise and synth risers, endless riser, reverse cymbal, tape stop, suction
@@ -25,6 +25,7 @@ Never paste raw terminal output. Give a friendly overview:
 - **Meme & Reaction** (20): boing, record scratch, sad trombone, crickets, buzzer, rimshot, ta-da
 - **Foley & Ambience** (25): camera, paper, footsteps, knock, applause + seamless loops (rain, fireplace, ocean, city, room tone, vinyl…)
 - **SaaS & UI Motion** (38): premium product-edit sounds tuned to one key: glass taps, haptics, trackpad click, toggles, picker, slider, modals, morph, marimba notifications, loading shimmer, logo bloom
+- **Pro Motion & Brand Tags** (33): After Effects / Premiere-grade layered whooshes, glides, morphs, snap zoom, HUD scan and lock-on, data cascade, tape rewind, focus pull + sonic-logo tags (bright, warm, tech, cinematic, minimal, playful, follow) and an end-card bloom
 
 Offer to open the **Sound Library** page to listen.
 

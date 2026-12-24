@@ -1,8 +1,8 @@
 {
   "name": "sound-fx",
   "displayName": "SOUND FX",
-  "version": "1.1.0",
-  "description": "250 premium, code-designed sound effects for your videos, and an editor that places them for you. Drop a video, say what you want (\"whoosh on every cut, coin at 0:12, riser into the reveal\") or let Claude pick, and get the video back with the sounds mixed in at Instagram loudness. 11 packs: SaaS and UI motion, whooshes, impacts, risers, glitch, UI, typing, rewards, magic, meme, foley and ambience loops.",
+  "version": "1.2.0",
+  "description": "283 premium, code-designed sound effects for your videos, and an editor that places them for you. Drop a video, say what you want (\"whoosh on every cut, coin at 0:12, riser into the reveal\") or let Claude pick, and get the video back with the sounds mixed in at Instagram loudness. 12 packs: pro motion and brand tags, SaaS and UI motion, whooshes, impacts, risers, glitch, UI, typing, rewards, magic, meme, foley and ambience loops.",
   "author": {"name": "SOUND FX"},
   "license": "Proprietary"
 }

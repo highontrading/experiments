@@ -1,6 +1,6 @@
 # SOUND FX
 
-250 premium, code-designed sound effects for **your** videos, inside Claude. Give Claude a video, say what you want
+283 premium, code-designed sound effects for **your** videos, inside Claude. Give Claude a video, say what you want
 (or let it pick), and get it back with the sounds placed on your cuts and moments, mixed to Instagram loudness.
 
 ## Install (2 minutes)
@@ -26,7 +26,7 @@ re-encoded.
 | type | what it does |
 |---|---|
 | `/sound-fx:add` | put sounds on a video (also batch: "do every video in this folder") |
-| `/sound-fx:browse` | browse the 250 sounds, find one by name or idea, get suggestions for a video |
+| `/sound-fx:browse` | browse the 283 sounds, find one by name or idea, get suggestions for a video |
 | `/sound-fx:doctor` | fix any problem |
 
 Listen to every sound in **Sound Library.html** (in the plugin's `skills/add/library` folder, or the download pack).
