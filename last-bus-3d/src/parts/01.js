@@ -1,4 +1,5 @@
 import { WRITING, notebook, pencil, torch, torchLight } from '../props.js';
+import { combed } from '../moves.js';
 import { mix, smooth } from '../util.js';
 
 // Part 1, The First Light. One shot for every line of plan/01.json.
@@ -26,7 +27,7 @@ export default [
 	// 6 Baba writes the water level
 	watch({ eye: [[1.40, 1.13, .52], [1.34, 1.08, .46]], target: [[.90, .95, -.14], [.88, .93, -.10]], focus: [.90, .82, .0], fov: 47, aperture: .006,
 		enter: async (w, a) => { await w.night(0); w.chair.position.x = .95; w.shawl.visible = false; w.log.position.set(.95, w.desk, .0); w.log.rotation.y = Math.PI; a.baba.hold('R', pencil(), { at: [.055, .036, .052], along: [-.35, .25, -.9] }); },
-		cast: { baba: t => { const row = Math.floor(t / 2.6), q = t / 2.6 % 1, x = .90 - .085 * smooth(.05, .8, q) + .004 * Math.sin(t * 15), z = .035 - .018 * row + .003 * Math.sin(t * 19); return { at: [.95, 0, -.62], hips: [.95, .50, -.60], feet: [[1.05, 0, -.2], [.85, 0, -.2]], lean: [.38, 0, 0], look: [.88, .8, .02], handR: { at: [x - .055, w_(.062), z - .040], palm: [.62, -.75, .1], dir: [.45, -.25, .85], curl: .62, elbow: [-1, -.6, -.4] }, handL: { at: [1.10, w_(.035), -.03], palm: [0, -1, 0], dir: [-.5, -.1, .85], curl: .15 } }; } } }),
+		cast: { baba: t => { const row = Math.floor(t / 2.6), q = t / 2.6 % 1, back = smooth(.82, .99, q), pen = Math.min(1 - smooth(.8, .85, q), row ? smooth(0, .05, q) : 1), x = .90 - .085 * (smooth(.05, .8, q) - back) + .004 * pen * Math.sin(t * 15), z = .035 - .018 * (row + back) + .003 * pen * Math.sin(t * 19), up = .014 * Math.sin(Math.PI * back); return { at: [.95, 0, -.62], hips: [.95, .50, -.60], feet: [[1.05, 0, -.2], [.85, 0, -.2]], lean: [.38, 0, 0], look: [.88, .8, .02], handR: { at: [x - .055, w_(.062) + up, z - .040], palm: [.62, -.75, .1], dir: [.45, -.25, .85], curl: .62, elbow: [-1, -.6, -.4] }, handL: { at: [1.10, w_(.035), -.03], palm: [0, -1, 0], dir: [-.5, -.1, .85], curl: .15 } }; } } }),
 	// 7 Yesterday, he vanished. His tea was still warm.
 	watch({ eye: [[-.42, 1.22, 1.20], [-.36, 1.17, 1.02]], target: [.20, .86, -.30], focus: (p, t) => mix(1.30, 1.95, smooth(1.2, 2.4, t)), fov: 38, enter: async w => { await w.night(1); w.serve(.02, -.02); } }),
 	// 8 The dam engineer, Rane Saheb
@@ -47,14 +48,14 @@ export default [
 		enter: w => { w.night(1); last ??= notebook(WRITING.zeros, WRITING.warning); last.position.set(.05, w.desk, .02); last.rotation.y = Math.PI; w.root.add(last); w.props.push(last); },
 		tick: (t, w) => w.lantern(t > 5.2 ? .55 + .45 * Math.abs(Math.sin(t * 11) * Math.sin(t * 4.3)) : 1) }),
 	// 13 At midnight, I looked out. Ten bulbs, burning.
-	watch({ eye: [[.05, 1.56, 1.25], [.38, 1.62, -.72]], target: [[.66, 1.48, -1.3], [.38, 1.60, -1.9]], focus: (p, t) => mix(2.0, 9, smooth(1.5, 4.5, t)), fov: 42, enter: async w => { await w.night(0); w.time(0); w.view.set(.52, .44, .32); w.chair.visible = w.shawl.visible = false; },
+	watch({ eye: [[.05, 1.56, 1.25], [.38, 1.62, -.72]], target: [[.66, 1.48, -1.3], [.38, 1.60, -1.9]], focus: (p, t) => mix(2.0, 9, smooth(1.5, 4.5, t)), fov: 42, enter: async (w, a) => { await w.night(0); w.time(0); w.view.set(.52, .44, .32); w.chair.visible = w.shawl.visible = false; combed(a.meera); },
 		cast: { meera: t => ({ at: [.88, 0, -.86], turn: 2.9, look: [-2, 1.2, -9], handL: { at: [.62, 1.08, -1.12], palm: [0, -1, 0], dir: [-.2, 0, -1], curl: .3 } }) } }),
 	// 14 Then one bulb went out.
 	lake({ eye: front(1, 2.6, 7.6, 1.35), target: front(1, -.6, 2, 1.75), fov: 42, exposure: (p, t) => mix(1, 2.2, smooth(1.1, 1.8, t)), enter: w => w.night(0, 0), tick: (t, w) => { w.houses[0].level = t < 1.0 ? 1 : t < 1.06 ? .2 : t < 1.14 ? .8 : 0; w.refresh(); } }),
 	// 15 And deep under the black water, one came on.
 	lake({ eye: [[4, 15, -4], [4, 14.5, -8]], target: (p, t) => between([-12, 2, -30], [1.2, -3, -30], smooth(.0, 2.4, t)), fov: 46, enter: w => w.night(1, 0), tick: (t, w) => { const h = w.street.houses[0]; h.level = t < 1.7 ? 0 : t < 1.78 ? .5 : t < 1.86 ? .1 : smooth(1.86, 2.8, t); w.street.refresh(); } }),
 	// 16 Behind me, the old telephone began to ring.
-	watch({ eye: [[.66, .93, 1.02], [.63, .93, .93]], target: [.335, 1.065, 0], focus: (p, t) => mix(.88, 1.9, smooth(1.6, 2.2, t)), fov: 37, shake: .25, enter: async w => { await w.night(1); w.chair.visible = w.shawl.visible = false; }, tick: (t, w) => w.phone.ring(t - .15),
+	watch({ eye: [[.66, .93, 1.02], [.63, .93, .93]], target: [.335, 1.065, 0], focus: (p, t) => mix(.88, 1.9, smooth(1.6, 2.2, t)), fov: 37, shake: .25, enter: async (w, a) => { await w.night(1); w.chair.visible = w.shawl.visible = false; combed(a.meera); }, tick: (t, w) => w.phone.ring(t - .15),
 		cast: { meera: t => { const k = smooth(1.0, 2.2, t); return { at: [.20, 0, -.88], turn: mix(3.0, .15, k), look: between([-2, 1.2, -9], [.36, .95, .16], smooth(.7, 1.5, t)), face: { fear: .55 * smooth(1, 1.8, t), open: .15 * k } }; } } }),
 	// 17 I reached for it. Then I saw the wire.
 	watch({ eye: (p, t) => between([.72, 1.00, .92], [.74, .93, .60], smooth(1.5, 3.2, t)), target: (p, t) => between([.33, 1.06, .06], [.585, .785, .262], smooth(1.4, 2.9, t)), fov: 40, aperture: .006, enter: async w => { await w.night(1); w.chair.visible = w.shawl.visible = false; }, tick: (t, w) => w.phone.ring(t + 3.45 - .15 - .4),
