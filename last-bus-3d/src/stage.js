@@ -26,8 +26,9 @@ export class StageCamera extends FilmCamera {
 				light.shadow.autoUpdate = false;
 				if (s && (s + i) % 2) return;
 				light.shadow.needsUpdate = true;
-				const k = n + i * 17, y = 1 - 2 * halton(k, 5), turn = 2 * Math.PI * halton(k, 11), q = Math.sqrt(1 - y * y) * size;
-				if (size.length) light.position.set(home.x + size[0] * (2 * halton(k, 2) - 1), home.y + size[1] * y, home.z + size[2] * (2 * halton(k, 11) - 1));
+				// The same places on the lamp in every frame: places that change with the frame made the walls flicker.
+				const k = (s >> 1) + 1 + i * 17, y = 1 - 2 * halton(k, 5), turn = 2 * Math.PI * halton(k, 2), q = Math.sqrt(1 - y * y) * size;
+				if (size.length) light.position.set(home.x + size[0] * (2 * halton(k, 2) - 1), home.y + size[1] * y, home.z + size[2] * (2 * halton(k, 3) - 1));
 				else light.position.set(home.x + q * Math.cos(turn), home.y + y * size, home.z + q * Math.sin(turn));
 			});
 			this.aim(shot.camera(t), shot.fov, r * Math.cos(a), r * Math.sin(a), halton(n, 5) - .5, halton(n, 7) - .5);
