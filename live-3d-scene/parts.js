@@ -7,6 +7,7 @@ import garden from './parts/garden.js';
 import cottage from './parts/cottage.js';
 import jetty from './parts/jetty.js';
 import boat from './parts/boat.js';
+import { walker, sitter } from './parts/people.js';
 import { gulls, weather } from './parts/sky-life.js';
 
 export default [
@@ -17,6 +18,8 @@ export default [
   { id: 'cottage', rev: 2, make: cottage },
   { id: 'jetty', rev: 2, make: jetty },
   { id: 'boat', rev: 2, make: boat },
+  { id: 'walker', rev: 1, make: walker },
+  { id: 'sitter', rev: 1, make: sitter },
   { id: 'gulls', rev: 2, make: gulls },
   { id: 'weather', rev: 1, make: weather },
 ];

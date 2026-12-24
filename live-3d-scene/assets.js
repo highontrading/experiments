@@ -12,9 +12,12 @@ export async function loadAssets(progress) {
   for (const g of GEO) step(fetch(`assets/${g}.json`).then(r => r.json()).then(j => {
     const o = new THREE.BufferGeometry(), p = raw(j.p, Int16Array), q = new Float32Array(p.length); for (let i = 0; i < p.length; i++) q[i] = p[i] / 32767 * j.scale;
     o.setAttribute('position', new THREE.BufferAttribute(q, 3)); o.setAttribute('normal', new THREE.BufferAttribute(raw(j.n, Int8Array), 3, true)); o.setAttribute('uv', new THREE.BufferAttribute(raw(j.uv, Float32Array), 2)); o.setIndex(new THREE.BufferAttribute(raw(j.i, Uint16Array), 1)); geo[g] = o; }));
+  // the islanders
+  const folk = {}; T('skinBump', 'people/skin-bump.jpg'); T('eyes', 'people/eyes.jpg', 1); T('lock', 'people/lock.webp', 1); T('lockN', 'people/lock-n.jpg');
+  for (const n of ['walker', 'sitter']) { T(n + '-skin', `people/${n}-skin.jpg`, 1); T(n + '-hair', `people/${n}-hair.webp`, 1); T(n + '-brows', `people/${n}-brows.webp`, 1); step(fetch(`assets/people/${n}.json`).then(r => r.json()).then(j => { folk[n] = j; })); }
   await Promise.all(jobs);
   for (const k of ['boulder-a', 'boulder-aN', 'boulder-b', 'boulder-bN', 'crate', 'crateN', 'barrel', 'barrelN', 'fern']) tex[k].flipY = false;
-  return { tex, geo };
+  return { tex, geo, folk };
 }
 // A scanned surface as a material. `tile` is how many scene units one copy of the texture covers.
 export function surface(tex, name, o = {}) {

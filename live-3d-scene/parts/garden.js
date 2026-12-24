@@ -28,7 +28,7 @@ export default function ({ THREE, env, tex, geo }) {
   const slope = (x, z, y) => Math.max(Math.abs(ground(x + .3, z) - y), Math.abs(ground(x, z + .3) - y)) / .3;
   const spot = (gap, low, reach = 8.4, steep = .8) => { for (let i = 0; i < 300; i++) { const a = R() * 6.283, r = Math.sqrt(R()) * reach, x = Math.cos(a) * r, z = Math.sin(a) * r, y = ground(x, z); if (y > low && slope(x, z, y) < steep && clear(x, z, gap)) return [x, y, z]; } };
   const wind = { value: 0 };
-  const scatter = (g, m, list, shadow = true) => { const o = new THREE.InstancedMesh(g, m, list.length); list.forEach((f, i) => { M.position.set(f.x, f.y, f.z); M.rotation.set(f.rx || 0, f.ry || 0, f.rz || 0); M.scale.set(f.sx ?? f.s, f.sy ?? f.s, f.sz ?? f.s); M.updateMatrix(); o.setMatrixAt(i, M.matrix); }); o.castShadow = shadow; o.receiveShadow = true; o.raycast = () => {}; root.add(o); return o; };
+  const scatter = (g, m, list, shadow = true) => { const o = new THREE.InstancedMesh(g, m, list.length); list.forEach((f, i) => { M.position.set(f.x, f.y, f.z); if (f.n) M.quaternion.setFromUnitVectors(M.up, f.n).multiply(new THREE.Quaternion().setFromAxisAngle(M.up, f.ry)); else M.rotation.set(f.rx || 0, f.ry || 0, f.rz || 0); M.scale.set(f.sx ?? f.s, f.sy ?? f.s, f.sz ?? f.s); M.updateMatrix(); o.setMatrixAt(i, M.matrix); }); o.castShadow = shadow; o.receiveShadow = true; o.raycast = () => {}; root.add(o); return o; };
 
   // firs
   const leaf = new THREE.MeshStandardMaterial({ map: tex.fir, normalMap: tex.firN, normalScale: new THREE.Vector2(.5, .5), alphaTest: .32, side: THREE.DoubleSide, roughness: .82, vertexColors: true, color: new THREE.Color(1.42, 1.5, 1.08) });
@@ -50,8 +50,9 @@ export default function ({ THREE, env, tex, geo }) {
   const stA = wetStone(surface(tex, 'boulder-a')), stB = wetStone(surface(tex, 'boulder-b')), A = [], B = [], tiny = [];
   for (let i = 0; i < 46; i++) { const inland = i < 14, a = R() * 6.283, r = inland ? 4 + R() * 3.6 : 8.4 + R() * 2.6, x = Math.cos(a) * r, z = Math.sin(a) * r; if (nearPath(x, z) < (inland ? .9 : 1.7) || !clear(x, z, .5)) continue; const s = (.24 + R() ** 2 * (inland ? .5 : 1.15)), y = Math.max(ground(x, z), -.5); (i % 2 ? A : B).push({ x, y: y + s * .16, z, s: i % 2 ? s : s * .55, sy: (i % 2 ? s : s * .55) * (.7 + R() * .4), rx: (R() - .5) * .7, ry: R() * 6, rz: (R() - .5) * .7 }); }
   for (let i = 0; i < 420; i++) { const a = R() * 6.283, r = i < 300 ? 7.4 + R() * 3.4 : R() * 8, x = Math.cos(a) * r, z = Math.sin(a) * r, y = ground(x, z); if (y < -1.2 || y > 1.6 && i < 300 || !clear(x, z, .3)) continue; const s = .025 + R() ** 3 * .13; tiny.push({ x, y: y + s * .1, z, s, sy: s * .7, ry: R() * 6, rx: R() * .5 }); }
+  const pier = o => { const k = Math.max(0, Math.min(7, (o.x - 6.1) * .932 + (o.z - 5.3) * .362)); return Math.hypot(o.x - 6.1 - k * .932, o.z - 5.3 - k * .362) > .8 + o.s * .5; }; for (const l of [A, B]) l.splice(0, l.length, ...l.filter(pier)); // none under the jetty
   scatter(geo['boulder-a'], stA, A); scatter(geo['boulder-b'], stB, B); scatter(geo['boulder-lo'], stA, tiny, false);
-  const steps = []; for (let i = 1; i < PATH.length; i++) { const [ax, az] = PATH[i - 1], [bx, bz] = PATH[i], n = Math.round(Math.hypot(bx - ax, bz - az) / .43); for (let k = 0; k < n; k++) { const x = ax + (bx - ax) * k / n + (R() - .5) * .14, z = az + (bz - az) * k / n + (R() - .5) * .14, s = .27 + R() * .08; steps.push({ x, y: ground(x, z) + .005, z, sx: s, sy: .085, sz: s * 1.55, ry: R() * 6, rx: (ground(x, z + .15) - ground(x, z - .15)) / .3 * -.0 }); } }
+  const steps = []; for (let i = 1; i < PATH.length; i++) { const [ax, az] = PATH[i - 1], [bx, bz] = PATH[i], n = Math.round(Math.hypot(bx - ax, bz - az) / .43); for (let k = 0; k < n; k++) { const x = ax + (bx - ax) * k / n + (R() - .5) * .14, z = az + (bz - az) * k / n + (R() - .5) * .14, s = .27 + R() * .08; steps.push({ x, y: ground(x, z) - .004, z, sx: s, sy: .085, sz: s * 1.55, ry: R() * 6, n: new THREE.Vector3(ground(x - .2, z) - ground(x + .2, z), .4, ground(x, z - .2) - ground(x, z + .2)).normalize() }); /* lies with the slope */ } }
   scatter(geo['boulder-a'], surface(tex, 'boulder-a', { tint: '#d8d4cc' }), steps);
 
   // grass: one blade shape, tens of thousands of copies bent by the wind
@@ -86,7 +87,7 @@ export default function ({ THREE, env, tex, geo }) {
   beds.forEach((b, i) => b.length && scatter(petal, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .7, color: ['#ffffff', '#f3c93a', '#d98ac0'][i] }), b, false));
 
   return {
-    root, name: 'Trees and grass', hint: 'click a tree to shake it',
+    root, rocks: [...A, ...B].map(o => ({ x: o.x, z: o.z, r: o.s * .8 })), name: 'Trees and grass', hint: 'click a tree to shake it',
     arrive: k => { root.visible = k > 0; root.position.y = (Math.min(k, 1) - 1) * 1.2; for (const p of pines) p.g.scale.setScalar(p.size * Math.max(.001, Math.min(1.15, k))); },
     click: hit => { if (!hit) return; const p = pines.find(p => { let o = hit.object; while (o && o !== p.g) o = o.parent; return o; }); if (p) p.hit = 1; },
     tick: (dt, t) => { wind.value = t; for (const p of pines) { p.hit *= Math.exp(-dt * 1.6); p.g.rotation.z = Math.sin(t * 1.1 + p.ph) * .014 + Math.sin(t * 17) * .12 * p.hit; p.g.rotation.x = Math.cos(t * .9 + p.ph) * .011; } },

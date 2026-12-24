@@ -9,6 +9,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createSky } from './sky.js';
 import { loadAssets } from './assets.js';
+import { ground } from './parts/land.js';
 import parts from './parts.js';
 
 const $ = id => document.getElementById(id);
@@ -35,7 +36,7 @@ async function start(saved = {}) {
   camera.position.fromArray(saved.pos ?? HOME.pos);
   const controls = new OrbitControls(camera, canvas);
   controls.target.fromArray(saved.look ?? HOME.look);
-  Object.assign(controls, { enableDamping: true, dampingFactor: 0.06, minDistance: 6, maxDistance: 60, maxPolarAngle: 1.53, enablePan: false });
+  Object.assign(controls, { enableDamping: true, dampingFactor: 0.06, minDistance: .9, maxDistance: 60, maxPolarAngle: 1.53, enablePan: false });
 
   // shared state every part can read
   const env = { hour: saved.hour ?? 18.7, night: 0, time: 0, rain: 0, exposure: 1, light: new THREE.Color(), amb: new THREE.Color(), sun: new THREE.Vector3(0, 1, 0), calm, noMirror: [], low: !!window.LOW || matchMedia('(pointer: coarse)').matches };
@@ -77,7 +78,7 @@ async function start(saved = {}) {
     if (p.button) { const b = document.createElement('button'); b.id = 'do-' + id; b.textContent = p.button; b.onclick = () => p.click(); $('list').append(b); }
     if (p.name && p.focus) {
       const b = document.createElement('button');
-      b.id = 'go-' + id; b.textContent = p.name; b.onclick = () => { if (near === p) p.click?.(); else { fly(p.focus); near = p; } };
+      b.id = 'go-' + id; b.textContent = p.name; b.onclick = () => { if (near === p) p.click?.(); else { fly(p.focus); near = p; p.was = null; } };
       $('list').append(b);
     }
   }
@@ -89,13 +90,13 @@ async function start(saved = {}) {
 
   // ---------- camera moves ----------
   let trip = null, near = null;
-  function fly({ look, dist = 13 }) {
+  function fly({ look, dist = 13, low }) {
     const to = new THREE.Vector3(...look), dir = camera.position.clone().sub(controls.target).normalize();
-    dir.y = Math.max(dir.y, .22);
+    dir.y = low ? .13 : Math.max(dir.y, .22); // people are met at eye level
     moved = true;
     trip = { k: 0, a: camera.position.clone(), b: to.clone().addScaledVector(dir.normalize(), dist), c: controls.target.clone(), d: to };
   }
-  controls.addEventListener('start', () => { trip = null; near = null; moved = true; });
+  controls.addEventListener('start', () => { trip = null; if (!near?.follow) near = null; moved = true; });
   canvas.addEventListener('dblclick', () => { moved = false; near = null; trip = { k: 0, a: camera.position.clone(), b: new THREE.Vector3(...HOME.pos), c: controls.target.clone(), d: new THREE.Vector3(...HOME.look) }; });
 
   // ---------- picking ----------
@@ -176,7 +177,10 @@ async function start(saved = {}) {
       camera.position.lerpVectors(trip.a, trip.b, e); controls.target.lerpVectors(trip.c, trip.d, e);
       if (trip.k === 1) trip = null;
     }
+    if (near?.follow && trip === null) { const d = near.follow.position.clone().sub(near.was ?? near.follow.position); camera.position.add(d); controls.target.add(d); } // walk along with someone you are watching
+    if (near?.follow) near.was = near.follow.position.clone();
     controls.update(); hover();
+    const floor = Math.max(ground(camera.position.x, camera.position.z), 0) + .16; if (camera.position.y < floor) camera.position.y = floor;
     if (plain) renderer.render(scene, camera); else composer.render();
     if (!plain && ++frames % 120 === 3 && blank()) { plain = true; console.warn('Effects gave an empty frame, drawing without them'); }
     slow = begun < 8 ? 0 : raw > .03 && raw < .5 ? slow + 1 : Math.max(0, slow - 1);  // step resolution down on slow machines

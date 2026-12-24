@@ -9,6 +9,7 @@ A realistic three.js island that is built one part at a time while its page is o
 - `parts.js`: the list of parts, in build order.
 - `parts/sea.js`: the water. It mirrors the scene once per frame, so it is the most costly part to draw.
 - `parts/kit.js`: helpers for built things: softened boards, weathering, and `weld()`, which joins still pieces.
+- `parts/people.js`, `people/`: the two islanders. `build.py` shapes them from MakeHuman data, `body.js` dresses them, `rig.js` moves them.
 - `parts/*.js`: one file per part. `parts/land.js` has the shape of the island and `ground(x, z)`.
 
 ## Add a part
@@ -33,3 +34,9 @@ wood_planks_grey, pine_bark, namaqualand_boulder_04 and 05, fern_02, fir_sapling
 
 `video/` renders the scene to video frame by frame (needs Playwright, ffmpeg, Python with NumPy and Pillow):
 `film.js` draws the shots listed in `tour.json`, `sound.py` makes the soundtrack, `titles.py` the titles, and `edit.sh` joins them.
+
+The islanders' bodies, skin and base hair come from [MakeHuman](http://www.makehumancommunity.org) (CC0), read from the
+`ara3d-data` npm package. They are invented people, not likenesses of anyone. To rebuild them:
+
+    npm pack ara3d-data && tar xzf ara3d-data-*.tgz
+    MH_DATA=package/assets python people/build.py assets/people    # needs NumPy, SciPy and Pillow
