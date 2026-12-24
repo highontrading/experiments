@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { anklet, brassLamp, lampLight, torch, torchLight } from '../props.js';
-import { holdTorch, sit, stroll, torchHand } from '../moves.js';
+import { combed, holdTorch, sit, stroll, torchHand } from '../moves.js';
 import { mix, noise2, smooth } from '../util.js';
 import { lampsOf1998, leak, packet, rake, plop, soft, stormLantern, tornPage, welcome } from './08-things.js';
 
@@ -36,14 +36,14 @@ export default [
 		enter: w => { w.flame(0); w.lamp.visible = false; photoAt(w, [.50, 1.12, -.40], [.50, 1.45, -.05]); L = soft(w, { power: .42, color: [1, .74, .48] }); }, tick: (t, w) => L.set([.92 + .01 * Math.sin(t * 2.3), 1.44, -.16], .92 + .16 * noise2(t * 6.3, 4)),
 		cast: { meera: (t, w) => ({ at: [.50, 0, -.02], turn: PI, look: w.photo.position.toArray(), ...grips(w.photo) }) } }),
 	// 3 The constable went for help. I stayed.
-	{ set: 'road', opt: { sky: 'evening' }, eye: (p, t, w) => [mix(-3.3, -2.9, p), w.stand(-3.3, w.road(-3.3)).y + 1.50, w.road(-3.3) + 1.7], target: (p, t, w) => [6, w.stand(6, w.road(6)).y + 1.0, w.road(6) + .55], fov: 46, exposure: 1.9, enter: w => { const h = new THREE.HemisphereLight(0xffc896, 0x7a5a40, 1.5); w.root.add(h); w.props.push(h); },
+	{ set: 'road', opt: { sky: 'evening' }, eye: (p, t, w) => [mix(-3.3, -2.9, p), w.stand(-3.3, w.road(-3.3)).y + 1.50, w.road(-3.3) + 1.7], target: (p, t, w) => [6, w.stand(6, w.road(6)).y + 1.0, w.road(6) + .55], fov: 46, exposure: 1.9, enter: (w, a) => { combed(a.meera); const h = new THREE.HemisphereLight(0xffc896, 0x7a5a40, 1.5); w.root.add(h); w.props.push(h); },
 		cast: { meera: (t, w) => ({ at: w.stand(.4, w.road(.4) + 1.45).toArray(), turn: PI / 2 + .1, look: [w.jeep.position.x, 1.3, w.jeep.position.z] }),
 			constable: (t, w) => { const x = 3.6 + 2.6 * t + 1.1 * t * t, j = w.jeep; j.place(x); j.position.y += .012 * noise2(t * 9, 2); j.rotation.z = .02 * (noise2(t * 5, 7) - .5); j.spin(x / .36); j.updateMatrixWorld(true); const q = (a, b, c) => j.localToWorld(V(a, b, c)).toArray(); return { at: q(-.28, .7, .34), turn: j.rotation.y + PI / 2, hips: q(-.30, .98, .34), feet: [q(.16, .70, .24), q(.16, .70, .44)], look: q(9, 1.4, .34), handL: { at: q(.16, 1.26, .20), palm: [0, -1, 0], curl: 1 }, handR: { at: q(.16, 1.26, .48), palm: [0, -1, 0], curl: 1 } }; } } },
 	// 4 By the ninth night, nine lights were burning.
 	lake({ eye: [[3.4, 25, 0], [3.5, 23.6, -2.6]], target: [[4.6, -2, -52], [4.7, -2.6, -51.4]], fov: 50, ease: 'line', exposure: 1.5, enter: w => { w.sky('night'); w.night(9); } }),
 	// 5 The phone rang. But she did not ask her question.
 	watch({ eye: [[-.50, 1.24, .74], [-.40, 1.26, .56]], target: (p, t) => between([.32, .98, -.16], [.25, 1.08, -.36], smooth(1.6, 3.2, t)), focus: (p, t, w, a) => a.meera.at('head'), fov: 47, aperture: .005,
-		enter: async (w, a) => { await w.night(9); w.view.set(.28, .20, .40); w.log.visible = false; w.tea.visible = false; R = w.phone.hand.clone(true); a.meera.hold('R', R, { at: [.012, 0, .056] }); R.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, -1), V(-1, 0, 0))); },
+		enter: async (w, a) => { combed(a.meera); await w.night(9); w.view.set(.28, .20, .40); w.log.visible = false; w.tea.visible = false; R = w.phone.hand.clone(true); a.meera.hold('R', R, { at: [.012, 0, .056] }); R.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, -1), V(-1, 0, 0))); },
 		tick: (t, w) => { w.phone.ring(t < 1.55 ? t - .28 : -1); w.phone.hand.visible = t < 1.62; R.visible = t >= 1.62; },
 		cast: { meera: t => ({ ...sit([.30, 0, -.62], 0), lean: [mix(.30, .06, smooth(1.6, 2.5, t)), 0, 0], look: between([.36, .93, .13], [-.55, 1.02, 1.5], smooth(1.9, 2.6, t)), face: { fear: .25 + .15 * smooth(2.4, 3.4, t) },
 			handR: lift(t), handL: { at: [.52, .80, -.14], palm: [0, -1, 0], dir: [-.3, -.1, 1], curl: .2 } }) } }),
@@ -63,7 +63,7 @@ export default [
 		enter: (w, a) => { shirt(a.baba); biscuits(w); L = torchLight(w, { power: 40, cone: .36, beam: 2.4 }); D = leak(w, -.50, -9.52, { every: 1 }); }, tick: (t, w) => { D.set(t + .60); const to = V(...LOOK9(t - .10)), e = EYE9(t); to.x += .05 * Math.sin(t * 2.1); to.y += .03 * Math.sin(t * 2.9); L.set(V(e[0] - .20, e[1] - .10, e[2] + .12), to, mix(1, .30, smooth(.25, 1.3, t)) * mix(1, .55, smooth(6, 7, t))); },
 		cast: { baba: t => { const k = smooth(.85, 1.9, t); return { ...BABA, lean: [mix(.34, .12, k), 0, 0], head: [mix(.45, .0, k), 0, 0], look: between([.6, .1, Z], [.32, 1.0, -9.0], k), face: { sad: .35, blink: .45 * (1 - smooth(1.9, 2.9, t)), open: .10 * k }, ...lap() }; } } }),
 	// 10 Baba held my face, and he told me everything.
-	tunnel({ eye: [[-.24, .98, -8.86], [-.22, .95, -9.02]], target: [[-.17, .74, Z], [-.16, .76, Z]], focus: (p, t, w, a) => a.meera.at('eye.L'), fov: 36, aperture: .005, enter: (w, a) => { pair(w, [-.12, .62, Z + .62], .62); shirt(a.baba, true); },
+	tunnel({ eye: [[-.24, .98, -8.86], [-.22, .95, -9.02]], target: [[-.17, .74, Z], [-.16, .76, Z]], focus: (p, t, w, a) => a.meera.at('eye.L'), fov: 36, aperture: .005, enter: (w, a) => { combed(a.meera); pair(w, [-.12, .62, Z + .62], .62); shirt(a.baba, true); },
 		cast: { baba: (t, w, a) => ({ ...BABA, hips: [-.42, .13, Z], lean: [.20, 0, 0], look: [.05, .92, Z], face: { sad: .5, open: .7 * talk(t, 2.2, 4.3) }, ...cheeks(t, a) }), meera: t => ({ ...MEERA, lean: [.24, 0, 0], look: [-.36, .76, Z], face: { sad: .55 } }) } }),
 	// 11 So Rane closed the gates one night early.
 	lake({ eye: [[13.75, 12.62, 42.25], [13.55, 12.66, 42.22]], target: [[11.6, 13.62, 43.05], [11.6, 13.58, 43.02]], focus: (p, t, w, a) => a.rane.at('head'), fov: 50, aperture: .005, exposure: 1.15, enter: w => { w.sky('storm'); w.night(10, 0); w.rain.amount = .6; w.rain.light = 1.3; B = welcome(w, 7.0, 45.1, PI / 2); L = soft(w, { power: 5, haze: 0, shadow: false }); L.set([13.0, 14.0, 41.75]); K = soft(w, { power: 10, shadow: false, haze: 5, color: [1, .55, .25] }); K.set([7.8, 16.9, 44.6]); },
@@ -89,7 +89,7 @@ export default [
 		tick: (t, w, p, a) => { L.set(last(w, 1.15, 4.9, 2.15), .92 + .16 * noise2(t * 6, 3)); slip(t, w, a); },
 		cast: { aai: (t, w) => ({ ...mother(t, w, 1), hidden: t >= CUT }), meeru: (t, w) => child(t, w, 1), baba: { rig: 'baba', as: 'youngbaba', do: (t, w) => ({ ...father(t, w), hidden: t >= CUT }) } } }),
 	// 17 That child was you, Meera.
-	tunnel({ eye: [[-.58, .96, -9.98], [-.53, .95, -10.06]], target: [.04, .87, Z + .04], focus: (p, t, w, a) => a.meera.at('eye.L'), fov: 32, aperture: .005, enter: w => pair(w, [-.42, .74, Z + .52], .55),
+	tunnel({ eye: [[-.58, .96, -9.98], [-.53, .95, -10.06]], target: [.04, .87, Z + .04], focus: (p, t, w, a) => a.meera.at('eye.L'), fov: 32, aperture: .005, enter: (w, a) => { combed(a.meera); pair(w, [-.42, .74, Z + .52], .55); },
 		cast: { meera: t => ({ ...MEERA, lean: [.14, 0, 0], look: between([-.46, .78, Z], [-.62, .52, Z + .5], smooth(1.3, 2.2, t)), head: [.03 * smooth(1.2, 2.2, t), 0, .03], face: { fear: .5 * smooth(.35, .9, t) * (1 - .6 * smooth(1.4, 2.2, t)), sad: mix(.35, .95, smooth(.8, 2.0, t)), open: .16 * smooth(.6, 1.2, t) } }) } }),
 	// 18 The woman on the phone is your mother.
 	watch({ eye: [[.86, 1.34, 1.55], [.62, 1.12, .86]], target: [[.44, .92, -.1], [.36, .85, .1]], focus: (p, t) => mix(1.5, .82, p), fov: 42, exposure: 2.0, enter: async w => { await w.night(9); w.lantern(0); w.shawl.visible = true; w.log.visible = false; w.view.set(.97, .23, .30); L = soft(w, { color: [.52, .72, 1], power: 1.5 }); L.set([-.55, 1.9, -.9]); } }),
