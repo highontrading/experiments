@@ -96,7 +96,7 @@ export default [
 	lake({ eye: [6.4, 14.6, 31], target: [-3.4, 1.8, -42], fov: 48, enter: w => w.night(4),
 		tick: (t, w) => { const h = w.houses[4], s = w.street.houses[4]; h.level = t < 1.30 ? 1 : t < 1.36 ? .2 : t < 1.44 ? .8 : 0; s.level = t < 1.75 ? 0 : t < 1.83 ? .5 : t < 1.91 ? .1 : smooth(1.91, 2.6, t); w.refresh(); w.street.refresh(); } }),
 	// 20 The phone rang, and I was ready.
-	watch({ eye: (p, t) => between([.84, 1.10, .74], [.80, 1.24, .42], smooth(2.3, 4.4, t)), target: (p, t) => between([.36, .99, .0], [.27, 1.17, -.46], smooth(2.3, 4.2, t)), focus: (p, t) => mix(.86, 1.05, smooth(2.6, 4.0, t)), fov: 38, aperture: .006, enter: (w, a) => { w.night(5); receiver(w, a); darkBrows(a.meera); },
+	watch({ eye: (p, t) => between([.84, 1.10, .74], [.80, 1.24, .42], smooth(2.3, 4.4, t)), target: (p, t) => between([.36, .99, .0], [.27, 1.17, -.46], smooth(2.3, 4.2, t)), focus: (p, t) => mix(.86, 1.05, smooth(2.6, 4.0, t)), fov: 38, aperture: .006, enter: (w, a) => { w.night(5); receiver(w, a); },
 		tick: (t, w) => { if (t < 2.5) { w.phone.rest(); w.phone.ring(t - .55); } else lifted(w); },
 		cast: { meera: t => ({ ...SEAT, lean: [mix(.50, 0, smooth(2.5, 3.8, t)), 0, 0], look: between([.36, .95, .16], [.7, 1.05, 1.6], smooth(3.0, 4.4, t)), still: t > 4.6, face: { fear: .20, open: SHUT }, handR: reachFor(ON, EAR, smooth(2.5, 3.9, t)), handL: { at: [.52, .80, -.14], palm: [0, -1, 0], dir: [-.2, -.1, 1], curl: .15 } }) } }),
 	// 21 Hello? Is that the dam?
