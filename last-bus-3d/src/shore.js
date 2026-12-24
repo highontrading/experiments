@@ -183,7 +183,7 @@ export async function dam(world) {
 	room.box(L, .3, z1 - z0, road, cx, Y - .15, (z0 + z1) / 2, { ...o, r: .02 });
 	for (const z of [z0 + .18, z1 - .18]) room.box(L, .26, .36, wall, cx, Y + .11, z, { ...o, r: .03 });
 	// faces: steep towards the lake, long towards the valley
-	const face = (za, ya, zb, yb) => { const g = new THREE.PlaneGeometry(L, Math.hypot(zb - za, yb - ya), 40, 10); const m = room.add(g.toNonIndexed(), wall, 0, 0, 0, o); m.position.set(cx, (ya + yb) / 2, (za + zb) / 2); m.rotation.x = za > zb ? -Math.atan2(za - zb, ya - yb) : Math.PI + Math.atan2(zb - za, ya - yb); if (za < zb) m.rotation.z = Math.PI; m.material = wall.clone(); m.material.side = THREE.DoubleSide; return m; };
+	const face = (za, ya, zb, yb) => { const g = new THREE.PlaneGeometry(L, Math.hypot(zb - za, yb - ya), 40, 10); const m = room.add(g.toNonIndexed(), wall, 0, 0, 0, o); m.position.set(cx, (ya + yb) / 2, (za + zb) / 2); m.rotation.x = za > zb ? Math.atan2(za - zb, ya - yb) : Math.PI - Math.atan2(zb - za, ya - yb); if (za < zb) m.rotation.z = Math.PI; m.material = wall.clone(); m.material.side = THREE.DoubleSide; return m; };
 	const up = face(z0, Y - .1, 38.3, -6); face(z1, Y - .1, 62, -24);
 	// years of falling water left a pale band on the lake side
 	up.material.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFace;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFace = ( modelMatrix * vec4( position, 1. ) ).xyz;');
