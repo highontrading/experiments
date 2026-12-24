@@ -29,7 +29,9 @@ const pointing = x => Object.fromEntries([1, 2, 3].map((b, i) => [`finger2-${b}.
 /** Daylight thrown back by the wet road, for faces that have the sun behind them. */
 const bounce = (w, at, power = .5) => { const l = new THREE.PointLight(new THREE.Color(.86, .93, 1), power, 5, 2); l.position.set(...at); return add(w, l); };
 /** A point over the notebook: x to the reader's left, y up from the desk, z away from them, from the middle of the right page. */
-const BOOK = [.24, -.115], over = (x, y, z) => [BOOK[0] - .0865 + x, .77 + y, BOOK[1] + z], open = (w, n = 0, depth = .5) => { const b = list(w, n, ...BOOK); b.under.material.normalScale.setScalar(depth); return b; };
+/** A finer shadow map for a lamp that lights torn paper from close by. */
+const fine = (light, size) => { const s = light.shadow; if (s.mapSize.x !== size) { s.mapSize.set(size, size); s.map?.dispose(); s.map = null; } };
+const BOOK = [.24, -.115], over = (x, y, z) => [BOOK[0] - .0865 + x, .77 + y, BOOK[1] + z], open = (w, n = 0, depth = .5) => { const b = list(w, n, ...BOOK); fine(w.lamps[0].light, 2048); b.under.material.normalScale.setScalar(depth); return b; };
 /** Shot 21 cuts from her name to her face. */
 const CUT = 1.42;
 let L, T, B, X, go;
