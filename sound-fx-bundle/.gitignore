@@ -10,3 +10,5 @@ reel-text/build/
 reel-transitions/build/
 reel-grain/*/build/
 reel-grain/*/out/*.mp4
+reel-mono/*/build/
+reel-mono/*/out/*.mp4
