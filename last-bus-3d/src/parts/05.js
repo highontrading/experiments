@@ -34,7 +34,7 @@ const lifted = w => { const h = w.phone.hand; K.add(h); h.position.set(0, 0, 0);
 
 export default [
 	// 1 The lights are going out in order. Number six is a little boy.
-	lake({ eye: [[7.5, 15.5, 35], [3.6, 11.8, 20]], target: [[-3.4, 6.9, -40], [-3.8, 3.6, -44]], fov: 50, ease: 'line', enter: w => w.night(4),
+	lake({ eye: [[7.5, 15.5, 35], [3.6, 11.8, 20]], target: [[-3.0, 1.6, -40], [-3.2, -2.2, -44]], fov: 54, ease: 'line', enter: w => w.night(4),
 		tick: (t, w) => { const h = w.houses[5]; h.level = t < 3.5 ? 1 : 1 - .85 * Math.abs(Math.sin(t * 13) * Math.sin(t * 5.3 + .6)) * smooth(3.5, 3.8, t); w.refresh(); } }),
 	// 2 And number ten is my name.
 	watch({ eye: [[-.030, .975, -.235], [-.022, .945, -.215]], target: [[-.026, .788, -.058], [-.020, .788, -.078]], fov: 33, aperture: .004, near: .03,
@@ -43,7 +43,7 @@ export default [
 	room({ eye: [[.98, 1.52, 1.50], [.80, 1.40, 1.16]], target: [[-.14, .66, -.8], [-.14, .70, -1.0]], fov: 58, ease: 'line', enter: w => { roomThings(w).stool.visible = true; w.dust = .25; },
 		tick: (t, w) => { const c = roomThings(w).coat, a = .10 * smooth(.7, 1.0, t) * Math.exp(-Math.max(0, t - 1) * .5) * Math.sin((t - .7) * 4.2); c.rotation.z = a; c.position.set(-.35 + .48 * Math.sin(a), 1.80 - .48 * Math.cos(a), -1.6); } }),
 	// 4 Under his bed was a tin trunk.
-	room({ eye: [[.90, .085, -1.36], [.86, .08, -1.30]], target: [[-.22, .15, .0], [-.28, .18, .04]], fov: 50, exposure: 1.8, aperture: .004, enter: w => { roomThings(w).stool.visible = false; w.dust = .5; dust(w); const l = new THREE.PointLight(0xaebccc, .30, 0, 2); l.position.set(.62, .17, -.78); w.root.add(l); w.props.push(l); },
+	room({ eye: [[.90, .085, -1.36], [.86, .08, -1.30]], target: [[-.22, .15, .0], [-.28, .18, .04]], fov: 50, exposure: 1.3, aperture: .004, enter: w => { roomThings(w).stool.visible = false; w.dust = .5; dust(w); const l = new THREE.PointLight(0xaebccc, .30, 0, 2); l.position.set(.62, .17, -.78); w.root.add(l); w.props.push(l); },
 		tick: (t, w) => w.trunk.slide(pull(t)),
 		cast: { meera: (t, w) => { w.trunk.slide(pull(t)); const k = pull(t), g = [-.84 - .30 * k, 0, -.12 + .34 * k], take = smooth(.4, 1.3, t), hand = z => ({ at: between([-.42, .34, z], T(w, -.318, .262, z), take), dir: [1, -.25, .05], palm: [.1, -1, 0], curl: .8 }); return { ...squat(g, 1.45, 1, 1.54), lean: [1.5, 0, 0], look: T(w, .1, .16, -.1), face: { open: SHUT }, handR: hand(.12), handL: hand(-.12) }; } } }),
 	// 5 He always said, old papers.
@@ -67,18 +67,18 @@ export default [
 	room({ eye: moveT([.03, .84, -.06], [.02, .81, -.04]), target: moveT([-.021, .450, .212], [-.023, .450, .212]), fov: 31, aperture: .007, enter: (w, a) => { glint(w, 1.6); pulled(w, 1); w.trunk.lock.visible = false; blanket(w, false); H = anklet(.030); a.meera.hold('R', H, { at: [.050, .008, .0265], rot: [Math.PI / 2, 0, 0] }); }, tick: t => H.shake(t, .25),
 		cast: { meera: (t, w) => ({ ...kneel(w, .72, .40), look: T(w, .02, .44, .2), handR: { at: T(w, .035, .43 + .004 * Math.sin(t * 1.7), .18), dir: D(w, -.80, .02, -.70), palm: [0, 1, 0], curl: .02, elbow: D(w, 1, -.6, .4) } }) } }),
 	// 11 Only one.
-	room({ eye: inT(.200, .370, .235), target: inT(.014, .107, .034), fov: 37, aperture: .002, enter: w => { pulled(w, 1); w.trunk.lock.visible = false; blanket(w); glint(w); F = fold(w); F.set(1); } }),
+	room({ eye: inT(.200, .370, .235), target: inT(.006, .100, .046), fov: 40, aperture: .002, enter: w => { pulled(w, 1); w.trunk.lock.visible = false; blanket(w); glint(w); F = fold(w); F.set(1); } }),
 	// 12 On the shore, Chotu was waiting for me with his marbles.
-	shore({ eye: (p, t, w) => near(w, ...between([-.80, .12, -.50], [-1.22, .55, -.62], smooth(1.9, 4.2, t))), target: (p, t, w) => near(w, ...between([-.05, .12, -.30], [-.02, .62, -.14], smooth(1.9, 4.2, t))), focus: (p, t, w) => mix(.62, 1.24, smooth(2.2, 3.8, t)), fov: 42, aperture: .005, exposure: [1.4, 1.6], enter: (w, a) => { alone(a); marbles(w); },
+	shore({ eye: (p, t, w) => near(w, ...between([-.80, .12, -.50], [-1.22, .55, -.62], smooth(1.9, 4.2, t))), target: (p, t, w) => near(w, ...between([-.05, .03, -.30], [-.02, .62, -.14], smooth(1.9, 4.2, t))), focus: (p, t, w) => mix(.62, 1.24, smooth(2.2, 3.8, t)), fov: 42, aperture: .005, exposure: [1.4, 1.6], enter: (w, a) => { alone(a); marbles(w); },
 		tick: (t, w) => { const k = smooth(1.2, 1.9, t), m = line[3]; m.position.x = m.home[0] + .10 * (1 - k) * .45; m.position.z = m.home[1] + .10 * (1 - k) * .89; m.rotation.x = 9 * k; },
 		cast: { chotu: (t, w) => { const c = C(w), o = own(c, BOY), up = smooth(3.4, 4.4, t), rise = smooth(2.2, 3.6, t); return { ...squat(c, BOY, 1, 1.2), lean: [mix(.95, .50, rise), 0, 0], look: between(near(w, -.2, .02, -.40), near(w, -1.15, 1.10, -1.1), up), face: { smile: .15 + .80 * smooth(5.0, 6.4, t), open: .10 * smooth(5.6, 6.6, t) }, handR: { at: between(o(-.05, .10, .42).toArray(), o(-.12, .41, .33).toArray(), rise), dir: o(-.05, -.5, 1).sub(V(...c)).toArray(), palm: [0, -1, 0], curl: .45 }, handL: { at: o(.12, .41, .33).toArray(), dir: o(0, -.35, 1).sub(V(...c)).toArray(), palm: [0, -1, 0], curl: .3 } }; } } }),
 	// 13 You found it! That is Meeru's!
 	shore({ eye: go([-1.15, .98, -.95], [-1.08, 1.02, -.92]), target: go([0, .78, 0], [0, 1.00, 0], k => smooth(0, .3, k)), fov: 40, aperture: .006, shake: .4, exposure: 1.6, enter: (w, a) => { alone(a); marbles(w); },
 		cast: { chotu: (t, w) => { const c = C(w), k = 1 - smooth(.0, .42, t), hop = t > .38 && t < .72 ? .55 * (t - .38) * (.72 - t) * 4 : 0, y = c[1] + hop, o = own([c[0], y, c[2]], BOY - .25), d = (x, up, z) => own([0, 0, 0], BOY - .25)(x, up, z).toArray(); return { ...squat([c[0], y, c[2]], BOY - .25, k, 1.2), look: near(w, -1.3, 1.10, -1.4), face: { smile: .95, open: talk(t, .1, 2.3) }, handR: { at: between(o(-.12, .41, .33).toArray(), o(-.022, .84, .19).toArray(), smooth(.1, .75, t)), dir: d(.30, mix(-.35, .75, smooth(.1, .75, t)), .55), palm: d(mix(0, 1, smooth(.1, .6, t)), mix(-1, .1, smooth(.1, .6, t)), 0), curl: mix(.3, .55, smooth(.1, .7, t)) }, handL: { at: between(o(.12, .41, .33).toArray(), o(.026, .83, .19).toArray(), smooth(.1, .75, t)), dir: d(-.30, mix(-.35, .75, smooth(.1, .75, t)), .55), palm: d(mix(0, -1, smooth(.1, .6, t)), mix(-1, .1, smooth(.1, .6, t)), 0), curl: mix(.3, .55, smooth(.1, .7, t)) } }; } } }),
 	// 14 Who is Meeru, I asked. She had two.
-	shore({ eye: go([.62, 1.20, -1.30], [.56, 1.20, -1.29]), target: go([-.95, 1.24, -1.04], [-.95, 1.24, -1.04]), focus: (p, t) => mix(mix(.56, 1.06, smooth(.1, .6, t)), .53, smooth(3.3, 4.0, t)), fov: 36, aperture: .009, enter: w => { S = hanging(w); },
+	shore({ eye: go([.62, 1.20, -1.30], [.56, 1.20, -1.29]), target: go([-.95, 1.205, -1.03], [-.95, 1.205, -1.03]), focus: (p, t) => mix(mix(.56, 1.06, smooth(.1, .6, t)), .53, smooth(3.3, 4.0, t)), fov: 36, aperture: .009, enter: w => { S = hanging(w); },
 		tick: (t, w, p, a) => { S.at(a.meera.at('finger2-3.R').add(V(.012, -.012, 0)), t, 1.75); if (window.TELL) console.warn('anklet', S.group.position.distanceTo(V(...near(w, .59, 1.20, -1.295)))); },
-		cast: { meera: (t, w) => ({ at: near(w, -.55, 0, -1.00), turn: 1.72, look: near(w, .8, 1.02, -1.15), face: { sad: .15, open: SHUT }, handR: { at: near(w, -.02, 1.23, -1.15), dir: [.95, -.1, -.1], palm: [0, -1, 0], curl: .75, elbow: [-.3, -1, .4] } }) } }),
+		cast: { meera: (t, w) => ({ at: near(w, -.55, 0, -1.00), turn: 1.72, look: near(w, .8, 1.02, -1.15), face: { sad: .15, open: SHUT }, handR: { at: near(w, -.02, 1.275, -1.16), dir: [.95, -.1, -.1], palm: [0, -1, 0], curl: .75, elbow: [-.3, -1, .4] } }) } }),
 	// 15 She ran everywhere, chan, chan, chan.
 	shore({ eye: (p, t, w) => run(w, t, 0), target: (p, t, w) => run(w, t, 5), fov: 62, aperture: .004, shake: 1.4 }),
 	// 16 He looked at the lake. She is the only one who is late.
@@ -88,10 +88,10 @@ export default [
 	shore({ eye: go([.42, 1.20, -1.45], [.38, 1.20, -1.42]), target: go([-.55, 1.36, -1.02], [-.55, 1.36, -1.02]), fov: 31, aperture: .006,
 		cast: { meera: (t, w) => ({ at: near(w, -.55, 0, -1.02), turn: 1.55, look: near(w, .45, 1.08, -.98), face: { fear: .15, sad: .25, open: SHUT + .08 * smooth(.2, .5, t) } }) } }),
 	// 18 Nobody can really go home until everybody is home.
-	shore({ eye: go([-3.4, 1.95, 5.2], [-3.1, 1.85, 4.7]), target: go([.35, .95, -.6], [.35, .95, -.6]), fov: 42, aperture: .004, ease: 'line', enter: (w, a) => { alone(a); marbles(w); },
+	shore({ eye: go([-3.4, 1.95, 5.2], [-3.1, 1.85, 4.7]), target: go([.52, .85, -.6], [.50, .85, -.6]), fov: 42, aperture: .004, ease: 'line', enter: (w, a) => { alone(a); marbles(w); },
 		cast: { chotu: (t, w) => ({ at: near(w, .55, 0, .10), turn: mix(2.0, -2.0, smooth(.0, .9, t)), look: near(w, -.45, 1.45, -.45), face: { open: talk(t, .1, 5.0) } }), meera: (t, w) => ({ at: near(w, -.45, 0, -.45), turn: 1.15, look: near(w, .55, 1.0, .10) }) } }),
 	// 19 That night the fifth bulb went out.
-	lake({ eye: [6.4, 14.6, 31], target: [-3.9, 6.4, -42], fov: 44, enter: w => w.night(4),
+	lake({ eye: [6.4, 14.6, 31], target: [-3.4, 1.8, -42], fov: 48, enter: w => w.night(4),
 		tick: (t, w) => { const h = w.houses[4], s = w.street.houses[4]; h.level = t < 1.30 ? 1 : t < 1.36 ? .2 : t < 1.44 ? .8 : 0; s.level = t < 1.75 ? 0 : t < 1.83 ? .5 : t < 1.91 ? .1 : smooth(1.91, 2.6, t); w.refresh(); w.street.refresh(); } }),
 	// 20 The phone rang, and I was ready.
 	watch({ eye: (p, t) => between([.84, 1.10, .74], [.80, 1.24, .42], smooth(2.3, 4.4, t)), target: (p, t) => between([.36, .99, .0], [.27, 1.17, -.46], smooth(2.3, 4.2, t)), focus: (p, t) => mix(.86, 1.05, smooth(2.6, 4.0, t)), fov: 38, aperture: .006, enter: (w, a) => { w.night(5); receiver(w, a); },
