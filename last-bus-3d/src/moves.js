@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { clamp, mix } from './util.js';
+import { clamp, mix, smooth } from './util.js';
 
 /**
  * Things that people do in many parts, tried and looking right. Each gives (part of) what a `cast` function returns; add to it with { ...sit(..), look, face }.
@@ -56,4 +56,32 @@ export function row(world, phase, k = 1) {
 	const b = world.boat, turn = b.rotation.y - Math.PI / 2, d = way(turn); b.row(phase, k); b.updateMatrixWorld(true);
 	const hand = s => ({ at: b.grip(s).add(V(0, -.008, 0)).add(V(...d(0, 0, -.012))).toArray(), dir: d(0, -.15, 1), palm: [0, -1, 0], curl: 1.1, elbow: d(s * .6, -1, -.4) });
 	return { at: b.spot(.15, -.05, 0).toArray(), turn, hips: b.spot(.17, .26, 0).toArray(), feet: [b.spot(-.36, -.05, .13).toArray(), b.spot(-.36, -.05, -.13).toArray()], lean: [.24 + .24 * k * Math.cos(phase), 0, 0], handL: hand(1), handR: hand(-1) };
+}
+
+/**
+ * Combed hair that catches the light like hair. The strands come with the smooth normal of the scalp, which makes them shine together like a polished ball.
+ * Here each strand is turned about its own length, as a round hair would be, and neighbours that run to the nape together turn together, as locks do. The back of the head gets a little more hair (body, metres).
+ * Call it once in a shot's enter: combed(a.meera).
+ */
+export function combed(person, { each = .45, lock = .5, body = .011, shine = .22, points = 22 } = {}) {
+	const mesh = person.group.getObjectByName('hair'), g = mesh.geometry; if (g.userData.combed) return; g.userData.combed = true;
+	Object.assign(mesh.material, { defines: { ...mesh.material.defines, STANDARD: '', PHYSICAL: '' }, specularIntensity: shine, needsUpdate: true });
+	const p = g.attributes.position.array, n = g.attributes.normal.array, strands = p.length / 3 / points, V3 = () => new THREE.Vector3();
+	const middle = V3(), nape = V3(), v = V3();
+	for (let s = 0; s < strands; s += 7) { middle.add(v.fromArray(p, s * points * 3)); nape.add(v.fromArray(p, (s * points + points - 1) * 3)); }
+	const count = Math.ceil(strands / 7); middle.divideScalar(count); nape.divideScalar(count);
+	const axis = nape.sub(middle).normalize(), x = V3().set(1, 0, 0).addScaledVector(axis, -axis.x).normalize(), y = V3().crossVectors(axis, x), along = V3(), side = V3(), m = V3(), rest = p.slice();
+	const waves = [[23, .4, .9], [41, 2.1, .7], [67, 4.4, .5], [103, 1.3, .35]];
+	for (let s = 0; s < strands; s++) {
+		const own = Math.sin(s * 12.9898) * 43758.5453, turn = (own - Math.floor(own)) * 2 - 1;
+		for (let k = 0; k < points; k++) {
+			const i = (s * points + k) * 3, a = Math.min(points - 2, (k & ~1) + 2), b = Math.max(0, (k & ~1) - 2);
+			along.fromArray(rest, (s * points + a) * 3).sub(v.fromArray(rest, (s * points + b) * 3)).normalize();
+			v.fromArray(rest, i).sub(middle); const back = smooth(.02, -.07, v.z), rise = Math.sin(Math.PI * Math.min(1, (k >> 1) / 10 * 1.6) / 2), phi = Math.atan2(v.dot(y), v.dot(x)); let w = 0; for (const [f, o, h] of waves) w += h * Math.sin(phi * f + o);
+			m.fromArray(n, i); side.crossVectors(along, m).normalize();
+			const angle = each * turn + lock * w; m.multiplyScalar(Math.cos(angle)).addScaledVector(side, Math.sin(angle)).normalize().toArray(n, i);
+			const out = rise * (body * back + .0012 * w * (.3 + back)); v.normalize(); for (let q = 0; q < 3; q++) p[i + q] = rest[i + q] + v.getComponent(q) * out;
+		}
+	}
+	g.attributes.normal.needsUpdate = g.attributes.position.needsUpdate = true;
 }
