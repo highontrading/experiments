@@ -28,6 +28,8 @@ const asleep = k => ({ lean: [.10 * k, 0, -.62 * k], head: [.12 * k, 0, -.42 * k
 const deep = (w, k) => { w.deepLight ??= [w.street.fill.intensity, w.street.moon.intensity]; w.waterLight.set(.0035, .0105, .0095).multiplyScalar(k); w.street.fill.intensity = w.deepLight[0] * k; w.street.moon.intensity = w.deepLight[1] * k; };
 /** Shot 5 cuts from the bolt to the shutters here, between two frames. */
 const CUT = 1.475;
+/** Shot 15 looks at the door between these two times, also between two frames. */
+const IN = 1.725, OUT = 2.975;
 /** The door of the house, seen from the shore. */
 const DOOR = -.92;
 let L, T, A, B, R, H, go, book, dial, wetPrints;
@@ -103,7 +105,7 @@ export default [
 		cast: { chotu: t => { const k = 1 - smooth(.35, 1.0, t); return chotu(t, { lean: [.10 * k, 0, -.62 * k], head: [.12 * k, 0, -.42 * k], look: mid([.6, .4, -.4], [-.95, .55, 1.8], smooth(.5, 1.2, t)), face: { blink: 1 - smooth(.5, .7, t), smile: 1 * smooth(1.2, 2.3, t) } }); },
 			meera: t => meera(t, { look: mid([.4, 1, 1], [1.45, 1.05, -.85], smooth(.6, 1.2, t)), face: { fear: .5 * smooth(1, 2, t) } }) } }),
 	// 15 Didi, let me go. Aai is calling. Dinner is getting cold.
-	home({ eye: (p, t) => t < 1.75 || t > 3.0 ? mid([.86, 1.02, -.34], [.94, 1.03, -.38], p) : [mix(-.40, -.46, (t - 1.75) / 1.25), .20, .55], target: (p, t) => t < 1.75 || t > 3.0 ? [1.56, 1.06, -.80] : [-.95, .22, 1.8], fov: (p, t) => t < 1.75 || t > 3.0 ? 30 : 40, exposure: (p, t) => t < 1.75 || t > 3.0 ? 3.6 : 3.0, enter: (w, a) => house(w, a, .42, .8),
+	home({ eye: (p, t) => t < IN || t > OUT ? mid([.86, 1.02, -.34], [.94, 1.03, -.38], p) : [mix(-.40, -.46, (t - IN) / 1.25), .20, .55], target: (p, t) => t < IN || t > OUT ? [1.56, 1.06, -.80] : [-.95, .22, 1.8], fov: (p, t) => t < IN || t > OUT ? 30 : 40, exposure: (p, t) => t < IN || t > OUT ? 3.6 : 3.0, enter: (w, a) => house(w, a, .42, .8),
 		tick: (t, w) => { w.bulb(.42); w.underDoor(smooth(0, .6, t) * (.9 + .1 * Math.sin(t * 5))); },
 		cast: { chotu: t => chotu(t, { look: [-.95, .75, 1.8], face: { smile: .7, open: Math.max(talk(t, .15, 1.65), talk(t, 1.9, 2.95), talk(t, 3.07, 4.3)) } }), meera: t => meera(t, { look: C, face: { fear: .5 } }) } }),
 	// 16 No, I said. I held him with both arms.
@@ -113,7 +115,7 @@ export default [
 	{ set: 'house', opt: { kind: 'six', time: 'night' }, black: true },
 	// 18 And I was holding nothing. Only the ribbon, wet, with the knot still tied.
 	home({ eye: (p, t) => mid([.36, 1.08, -.36], [.66, .72, -.50], smooth(1.6, 5.6, t)), target: (p, t) => mid([1.50, 1.07, -.52], [1.17, .60, -.60], smooth(1.6, 5.6, t)), fov: [42, 36], exposure: 1.5, enter: (w, a) => { house(w, a, 0, .8); B = a.meera.hold('R', tie({ bow: false, x: -.034, ry: .026, rz: .0150, wet: true })); H = hanging(w, { long: .17 }); T = torch(); T.position.set(.35, .022, .30); T.rotation.y = .55; w.root.add(T); w.props.push(T); L = torchLight(w, { power: 8, cone: .5, beam: 1 }); },
-		tick: (t, w) => { H.follow(B, t); L.follow(T, [1.45, mix(.95, .66, smooth(1.6, 5.6, t)), -.5]); }, cast: { meera: t => meera(t, { lean: [.12, -.2, .12], look: mid([1.25, .85, -.75], [1.30, .60, -.60], smooth(1.8, 3.2, t)), face: { fear: .7, sad: .5, open: .12 }, handL: { at: m(-.20, .84, .33).toArray(), palm: way(-.2, 0, -1), dir: way(-1, .05, .1), curl: .4 }, handR: { at: m(-.12, .80, .44).toArray(), palm: way(.3, -.2, -1), dir: way(.8, .1, .3), curl: .4 } }) } }),
+		tick: (t, w) => { H.follow(B, t); L.follow(T, [1.45, mix(.95, .66, smooth(1.6, 5.6, t)), -.5]); }, cast: { meera: t => meera(t, { lean: [.12, -.2, .12], look: mid([1.25, .85, -.75], [1.30, .60, -.60], smooth(1.8, 3.2, t)), face: { fear: .7, sad: .5, open: .12 }, handL: { at: m(.10, .70, .40).toArray(), palm: way(-.3, 1, -.2), dir: way(-.55, .1, .8), curl: .35, elbow: way(1, -.6, -.2) }, handR: { at: m(-.12, .80, .44).toArray(), palm: way(.3, -.2, -1), dir: way(.8, .1, .3), curl: .4 } }) } }),
 	// 19 I screamed his name. I lit my torch.
 	home({ eye: (p, t) => [.15, 1.36, .10], target: (p, t) => look19(t).toArray(), focus: 1.9, fov: 46, shake: 1.6, exposure: 1.5, enter: (w, a) => { house(w, a, 0); w.daylight(.001, .001); L = torchLight(w, { power: 14, cone: .34, beam: 1.5 }); }, tick: (t, w) => { L.set(new THREE.Vector3(.35, 1.12, .12), look19(t - .05), 1); } }),
 	// 20 And on the dry floor I saw small wet footprints.
