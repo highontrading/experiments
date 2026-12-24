@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { WRITING, notebook, pencil, torch, torchLight } from '../props.js';
 import { footprints } from '../inside.js';
 import { Room } from '../room.js';
-import { holdTorch, own, sit, squat, stroll, torchHand } from '../moves.js';
+import { combed, holdTorch, own, sit, squat, stroll, torchHand } from '../moves.js';
 import { mix, smooth } from '../util.js';
 import { barefoot, between, clock, drop, filament, hanging, lay, tie } from './06-things.js';
 
@@ -69,7 +69,7 @@ export default [
 	dusk({ eye: (p, t) => mid([-.79, 1.24, -.70 + .03 * t], [-2.05, 1.55, 1.66], smooth(.95, 2.05, t)), target: (p, t) => mid([-.71, 1.18, -1.67], [.34, .98, -1.15], smooth(.95, 2.05, t)), fov: (p, t) => mix(42, 69, smooth(.95, 2.05, t)), exposure: 1.15, enter: (w, a) => { house(w, a); pocket(w); shutters(w, 1); w.door(.35); w.mist = 1; }, tick: (t, w, p, a) => { a.chotu.far = 1; },
 		cast: { chotu: t => chotu(t, { look: [-1.0, 1.4, 1.5], face: { smile: .5 }, handL: { at: c(.17, .56, .10).toArray(), palm: [0, -1, 0], dir: way(.1, -.1, 1), curl: .25 }, handR: { at: c(-.17, .56, .10).toArray(), palm: [0, -1, 0], dir: way(-.1, -.1, 1), curl: .25 } }) } }),
 	// 5 I bolted the door. I closed the window.
-	dusk({ eye: (p, t) => t < CUT ? [-.70, 1.42, 1.12 + .03 * t] : mid([-.05, 1.52, .42], [.02, 1.52, .50], (t - CUT) / 1.5), target: (p, t) => t < CUT ? [-1.15, 1.18, 1.75] : [.98, 1.40, 1.50], fov: (p, t) => t < CUT ? 38 : 48, exposure: (p, t) => t < CUT ? 3.4 : 1.2, enter: (w, a) => { sharp(house(w, a), 2048); w.out?.scale.set(2.6, 1.3, 1); },
+	dusk({ eye: (p, t) => t < CUT ? [-.70, 1.42, 1.12 + .03 * t] : mid([-.05, 1.52, .42], [.02, 1.52, .50], (t - CUT) / 1.5), target: (p, t) => t < CUT ? [-1.15, 1.18, 1.75] : [.98, 1.40, 1.50], fov: (p, t) => t < CUT ? 38 : 48, exposure: (p, t) => t < CUT ? 3.4 : 1.2, enter: (w, a) => { sharp(house(w, a), 2048); combed(a.meera); w.out?.scale.set(2.6, 1.3, 1); },
 		tick: (t, w) => { w.bolt(smooth(.30, .62, t)); const k = 1 - smooth(1.62, 2.75, t); shutters(w, k); w.daylight(.001, .001 + .999 * smooth(0, .8, k)); },
 		cast: { meera: t => { if (t < CUT) { const x = -1.09 - .09 * smooth(.30, .62, t); return { at: [-.98, 0, 1.18], turn: .05, look: [-1.15, 1.2, 1.75], handR: { at: [x - .005, 1.185, 1.672], palm: [-.35, .1, .9], dir: [-.55, .55, .45], curl: .75, elbow: [-.4, -1, -.3] } }; }
 			const k = 1 - smooth(1.62, 2.75, t); return { at: [1.07, 0, mix(1.02, 1.22, 1 - k)], turn: 0, look: [1.07, 1.45, 3], lean: [.10, 0, 0], face: { fear: .3 }, handL: { at: push(1, k, 1.42), palm: [0, 0, 1], dir: [0, 1, .15], curl: .15 }, handR: { at: push(0, k, 1.42), palm: [0, 0, 1], dir: [0, 1, .15], curl: .15 } }; } } }),
