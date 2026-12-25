@@ -65,3 +65,11 @@ export function kneel(at, turn, k, rise, { back = 0, lean = .25 } = {}) {
 
 /** Bones of the standing body: height of the hips. */
 export const hipsOf = a => a.head[a.index['upperleg01.L']].y;
+
+/** The hanging end of the scarf a little further from the body, so that the coat does not come through it when she leans forward. Once for each person. */
+export function loosen(person, by = .016) {
+	const g = person.group.getObjectByName('shawl').geometry; if (g.userData.loose) return; g.userData.loose = true;
+	const p = g.attributes.position; g.computeBoundingBox(); const { min, max } = g.boundingBox, top = max.y - .16;
+	for (let i = 0; i < p.count; i++) { const k = smooth(top, top - .08, p.getY(i)); if (p.getZ(i) > (min.z + max.z) / 2) p.setZ(i, p.getZ(i) + by * k); }
+	p.needsUpdate = true;
+}

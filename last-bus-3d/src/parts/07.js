@@ -5,7 +5,7 @@ import { between, combed, own, sit, stroll } from '../moves.js';
 import { painting, plain, surface } from '../room.js';
 import { scatter } from '../shore.js';
 import { fbm2, loadTexture, mix, noise2, rng, smooth } from '../util.js';
-import { band, brakeDust, dust, emptyLoop, hipsOf, kneel } from './07-things.js';
+import { band, brakeDust, dust, emptyLoop, hipsOf, kneel, loosen } from './07-things.js';
 
 // Part 7, Ten Locked Doors. One shot for every line of plan/07.json.
 const V = (...a) => new THREE.Vector3(...a);
@@ -52,9 +52,9 @@ const dull = g => { g.traverse(m => { if (m.material?.isMeshPhysicalMaterial && 
 export default [
 	// 1 I tied a little boy's hand to mine, and he still vanished at midnight.
 	inside('six', 'grey', { eye: [[.60, .97, .88], [.67, .96, .94]], target: [[1.03, 1.01, .22], [1.055, 1.01, .25]], focus: (p, t) => mix(.50, .86, smooth(3.0, 4.2, t)), fov: 42, aperture: .0042,
-		enter: (w, a) => { w.bulb(0); a.meera.hold('R', band(), { at: [-.098, 0, -.004] }); L = emptyLoop(.092); w.root.add(L); w.props.push(L); },
+		enter: (w, a) => { w.bulb(0); loosen(a.meera); a.meera.hold('R', band(), { at: [-.098, 0, -.004] }); L = emptyLoop(.092); w.root.add(L); w.props.push(L); },
 		tick: (t, w, p, a) => { const h = a.meera.at('wrist.R'); L.position.copy(h).add(V(0, -.026, .0)); L.rotation.y = .05; L.set(t); },
-		cast: { meera: t => { const at = [1.36, 0, .02], turn = -.62, q = own(at, turn); return { ...sit(at, turn, .50), lean: [.16, 0, 0], look: between(q(-.10, .94, .42).toArray(), q(-.06, .98, .5).toArray(), p01(t, 5.6)), face: { sad: .55, fear: .15 }, handR: { at: q(-.20, 1.07, .53).toArray(), dir: q(.22, -.45, .8).sub(V(...at)).toArray(), palm: [0, -1, 0], curl: .45, elbow: q(-.7, -1, .1).sub(V(...at)).toArray() } }; } } }),
+		cast: { meera: t => { const at = [1.36, 0, .02], turn = -.62, q = own(at, turn); return { ...sit(at, turn, .50), lean: [.16, 0, 0], look: between(q(-.10, .94, .42).toArray(), q(-.06, .98, .5).toArray(), p01(t, 5.6)), face: { sad: .50, fear: .15, open: -.19 }, handR: { at: q(-.20, 1.07, .53).toArray(), dir: q(.22, -.45, .8).sub(V(...at)).toArray(), palm: [0, -1, 0], curl: .45, elbow: q(-.7, -1, .1).sub(V(...at)).toArray() } }; } } }),
 	// 2 His wet footprints came from the lake to his bed.
 	dawn({ eye: FF(6, [-1.40, 4.0, .78], [-1.28, 4.2, .82]), target: FF(6, [-.92, 6.0, .0], [-.92, 6.4, .10]), focus: 1.9, fov: 50, shadow: 14, exposure: 1.45,
 		enter: w => { w.night(6, 6); const pts = Array.from({ length: 15 }, (_, i) => { const k = i / 14, q = w.front(6, -1.15 + .20 * k + .10 * Math.sin(k * 5), mix(7.6, 4.3, k)); return [q.x, q.z]; }); T = footprints(w.room, pts, { up: w.land, y: .012, size: .225 }); w.props.push(T);
@@ -102,7 +102,7 @@ export default [
 	inside('dust', 'day', { eye: [[-.86, .40, .80], [-.585, .125, .545]], target: [[-.06, .0, .42], [-.10, .008, .425]], focus: (p, t) => mix(.86, .42, smooth(.5, 4.6, t)), fov: 34, aperture: .003, near: .04, exposure: .50, enter: w => { w.shaft.at.set(1.45, 2.75, 3.0); w.break(1); w.marbles.forEach(m => { m.position.y = .0140; }); fluff(w); } }),
 	// 16 Then who had I been talking to?
 	ruin({ eye: FF(6, [2.05, 5.10, 1.54], [2.0, 5.0, 1.52]), target: F(6, 1.24, 4.16, 1.27), fov: 40, exposure: .8, shadow: 5, enter: async (w, a) => { combed(a.meera); await dead(w); },
-		cast: { meera: (t, w) => { const at = w.front(6, 1.25, 4.1), turn = out(w, 6) + .15, q = own(at, turn), d = v => q(...v).sub(at).toArray(), k = smooth(1.0, 1.7, t); return { at, turn, look: between(q(0, 1.12, .34).toArray(), q(.9, 1.42, 2).toArray(), k), face: { fear: .55, sad: .3, open: .10 * k }, handR: { at: q(-.12, 1.13, .29).toArray(), dir: d([.35, .55, .5]), palm: d([.1, .5, -.8]), curl: .35 }, handL: { at: q(.12, 1.13, .29).toArray(), dir: d([-.35, .55, .5]), palm: d([-.1, .5, -.8]), curl: .35 } }; } } }),
+		cast: { meera: (t, w) => { const at = w.front(6, 1.25, 4.1), turn = out(w, 6) + .15, q = own(at, turn), d = v => q(...v).sub(at).toArray(), k = smooth(1.0, 1.7, t); return { at, turn, look: between(q(0, 1.12, .34).toArray(), q(.9, 1.42, 2).toArray(), k), face: { fear: .55, sad: .3, open: -.42 }, handR: { at: q(-.12, 1.13, .29).toArray(), dir: d([.35, .55, .5]), palm: d([.1, .5, -.8]), curl: .35 }, handL: { at: q(.12, 1.13, .29).toArray(), dir: d([-.35, .55, .5]), palm: d([-.1, .5, -.8]), curl: .35 } }; } } }),
 	// 17 Madam, called the constable. This one is open.
 	ruin({ eye: FF(7, [2.0, 6.6, 1.75], [2.6, 6.5, 1.75]), target: F(10, -.45, 3.1, 1.6), fov: 12, shake: .12, shadow: 12, enter: dead,
 		cast: { constable: (t, w) => { const at = w.front(10, .10, 3.75), turn = out(w, 10) + .55, q = own(at, turn), d = v => q(...v).sub(at).toArray(), k = smooth(.1, .5, t) * (1 - smooth(1.7, 2.2, t)), s = Math.sin(t * 9), me = w.front(7, 2.0, 6.6, 1.5), door = w.houses[9].door, n = smooth(1.9, 2.4, t); return { at, turn, look: me.lerp(door, n).toArray(), face: { open: talk(t, .1, .9) + talk(t, 2.2, 3.1) }, handR: { at: between(between(q(-.24, .80, .06).toArray(), q(-.42 - .12 * s, 1.86, .12).toArray(), k), at.clone().add(V(0, 1.38, 0)).add(door.clone().sub(at).setY(0).normalize().multiplyScalar(.58)).toArray(), n), dir: between(between([0, -1, 0], [0, 1, 0], k), door.clone().sub(at).setY(.2).normalize().toArray(), n), palm: between(d([0, 0, 1]), [0, -1, 0], n), curl: .2 } }; } } }),
