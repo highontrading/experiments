@@ -73,6 +73,15 @@ def make(part, plan, cut, to):
     k = int(.05 * SR)
     r = np.sqrt(np.mean(vo[:len(vo) // k * k].reshape(-1, k) ** 2, axis=1))
     voice *= .125 / np.sqrt(np.mean(r[r > r.max() * .1] ** 2))
+    # the woman on the telephone whispers: bring her to 4.5 dB under Meera, so that a phone speaker carries her too
+    of = {w: np.concatenate([voice[int((q["s"] + LEAD) * SR):int((q["e"] + LEAD) * SR)] for q in words if (q["who"] == "mother") == w] or [np.zeros(1)]) for w in (True, False)}
+    if of[True].any():
+        lift = np.clip(np.sqrt(np.mean(of[False] ** 2) / np.mean(of[True] ** 2)) * .6, 1, 2.1)
+        on = np.zeros(n, np.float32)
+        for q in words:
+            if q["who"] == "mother":
+                on[int((q["s"] + LEAD - .10) * SR):int((q["e"] + LEAD + .16) * SR)] = 1
+        voice *= 1 + (lift - 1) * uniform_filter1d(on, int(.08 * SR))
     talk = np.clip(uniform_filter1d(maximum_filter1d(np.abs(voice[::64]), int(.35 * SR / 64)), int(.25 * SR / 64)) / .08, 0, 1)
     talk = np.interp(np.arange(n), np.arange(len(talk)) * 64, talk).astype(np.float32)
     under, hits, still = np.zeros((n, 2), np.float32), np.zeros((n, 2), np.float32), np.ones(n, np.float32)
