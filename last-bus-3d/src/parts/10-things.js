@@ -108,6 +108,20 @@ export function tear(actor, side = 1, shapes = {}) {
 	group.set = k => { group.visible = k > 0; drop.position.copy(c.getPoint(Math.min(1, Math.max(0, k)))); tube.setDrawRange(0, Math.floor(60 * Math.min(1, k)) * 48); }; group.set(0); return group;
 }
 
+/** The inside of a mouth. The teeth go back a little, so that they no longer come through the lips, and stand in the dark, and the lining of the cheeks is dark, so that no light shows in the corners. */
+export function mouth(actor, { back = .003, narrow = .93, teeth = .5 } = {}) {
+	const find = n => actor.group.children.find(m => m.name === n), mesh = find('teeth'), skin = find('skin'), g = mesh.geometry, p = g.attributes.position; if (skin.userData.mouth) return;
+	g.computeBoundingBox(); const c = g.boundingBox.getCenter(V());
+	for (let i = 0; i < p.count; i++) p.setXYZ(i, c.x + (p.getX(i) - c.x) * narrow, p.getY(i), p.getZ(i) - back);
+	p.needsUpdate = true; mesh.material.color.multiplyScalar(teeth); mesh.material.roughness = .6; find('tongue').material.color.multiplyScalar(teeth);
+	// everything on the skin that looks towards the middle of the mouth is its lining: that goes dark, softly from the lips inwards
+	const q = skin.geometry.attributes.position, n = skin.geometry.attributes.normal, d = V(), shade = new Float32Array(q.count * 3).fill(1);
+	for (let i = 0; i < q.count; i++) { d.set(c.x - q.getX(i), c.y - q.getY(i), c.z - q.getZ(i)); const l = d.length(); if (l > .075) continue; const k = THREE.MathUtils.clamp((d.dot(V(n.getX(i), n.getY(i), n.getZ(i))) / l + .15) / .4, 0, 1); shade.set([1 - .97 * k, 1 - .985 * k, 1 - .985 * k], i * 3); }
+	skin.geometry.setAttribute('color', new THREE.BufferAttribute(shade, 3)); skin.userData.mouth = true;
+	const m = skin.material, own = m.onBeforeCompile, key = m.customProgramCacheKey?.bind(m); m.vertexColors = true; m.needsUpdate = true;
+	m.onBeforeCompile = (s, r) => { own?.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight *= vColor.g;\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'mouth' + (key?.() ?? '');
+}
+
 /** Letters cut into stone: picture and slopes from one drawing. */
 export async function namesInStone(names, { w = 1.0, h = 1.55 } = {}) {
 	const W = 1024, H = Math.round(W * h / w), stone = await surface('concrete_moss', { metres: 1.3, color: 0xb9b8b0, bump: 1 });
