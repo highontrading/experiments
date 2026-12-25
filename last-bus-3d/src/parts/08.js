@@ -3,6 +3,7 @@ import { anklet, brassLamp, lampLight, torch, torchLight } from '../props.js';
 import { combed, holdTorch, sit, stroll, torchHand } from '../moves.js';
 import { mix, noise2, smooth } from '../util.js';
 import { lampsOf1998, leak, packet, rake, plop, soft, stormLantern, tornPage, welcome } from './08-things.js';
+import { RAISED, carried, hold, longSkirt } from './08-held.js';
 
 // Part 8, Inside the Wall. One shot for every line of plan/08.json.
 const V = (...a) => new THREE.Vector3(...a), PI = Math.PI, between = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
@@ -11,7 +12,7 @@ const ten = o => ({ set: 'house', opt: { kind: 'ten', time: 'night' }, ...o }), 
 const talk = (t, a, b) => t < a || t > b ? 0 : .10 + .28 * Math.abs(Math.sin(t * 9.1) * Math.sin(t * 5.3 + 1));
 /** Go through a list of [second, [x, y, z]] softly. */
 const path = keys => t => { let i = 0; while (i < keys.length - 2 && t > keys[i + 1][0]) i++; return between(keys[i][1], keys[i + 1][1], smooth(keys[i][0], keys[i + 1][0], t)); };
-let L, K, T, B, F, D, R, go;
+let L, K, T, B, F, D, R, S, go;
 const CUT = 2.35;                                             // shot 16 goes from the hands to the foot at this second
 
 /** House ten: the photograph in two hands. Its picture looks at whoever holds it. */
@@ -80,14 +81,14 @@ export default [
 		tick: (t, w) => { const [x, y, z] = HELD(t, w); K.position.set(x, y, z); K.rotation.set(.12 * Math.sin(t * 6.5 + .5), 0, .07 * Math.sin(t * 6.5)); L.follow(K, t); },
 		cast: { baba: { rig: 'baba', as: 'youngbaba', do: (t, w) => { const g = RUN(t), h = HELD(t, w); return { at: dry(w, g[0] - .02, 0, g[1] + .24), turn: PI - .18, walk: t * 3, stride: 1, run: true, look: dry(w, 2.5, 1.2, g[1] - 6), handR: { at: h, dir: [.1, .25, -1], palm: [-1, 0, 0], curl: 1.1 } }; } } } }),
 	// 15 A woman stood in water up to her neck, holding a child above her head.
-	old({ eye: (p, t, w) => last(w, .35, 5.85, 1.82).toArray(), target: (p, t, w) => last(w, .10, 3.2, 1.56).toArray(), focus: (p, t, w, a) => a.aai.at('head'), fov: 40, exposure: 1.7, shake: .25, enter: (w, a) => { storm(w, 1.27, .7); w.street.setLit([10]); w.street.houses[9].level = .5; w.level(1.27); lampsOf1998(w); jewels(a.meeru); L = soft(w, { power: 5.5, haze: 0 }); },
-		tick: (t, w) => { L.set(last(w, .85, 5.3, 2.2).add(V(.03 * Math.sin(t * 2.2), .02 * Math.sin(t * 3.1), 0)), .92 + .16 * noise2(t * 6, 3)); },
-		cast: { aai: (t, w) => mother(t, w), meeru: (t, w) => child(t, w) } }),
+	old({ eye: (p, t, w) => last(w, -.30, 5.85, 1.82).toArray(), target: (p, t, w) => last(w, .03, 3.2, 1.58).toArray(), focus: (p, t, w, a) => a.aai.at('head'), fov: 40, exposure: 1.7, shake: .25, enter: (w, a) => { storm(w, 1.27, .7); w.street.setLit([10]); w.street.houses[9].level = .5; w.level(1.27); lampsOf1998(w); jewels(a.meeru); S = longSkirt(a.meeru); w.stage.add(S.group); w.props.push(S.group); L = soft(w, { power: 5.0, haze: 0 }); K = soft(w, { power: .8, shadow: false, color: [1, .70, .42] }); },
+		tick: (t, w) => { S.set(); K.set(last(w, -.4, 5.4, 1.5)); L.set(last(w, -.75, 5.3, 1.95).add(V(.03 * Math.sin(t * 2.2), .02 * Math.sin(t * 3.1), 0)), .92 + .16 * noise2(t * 6, 3)); },
+		cast: { aai: (t, w) => lifting(t, w), meeru: (t, w) => lifted(t, w) } }),
 	// 16 She gave her to me. Bring her home when it is dry.
-	old({ eye: (p, t, w, a) => (t < CUT ? last(w, mix(2.35, 2.05, t / CUT), mix(3.95, 4.05, t / CUT), 1.92) : loose(a, w).add(last(w, .30, .95, 0)).sub(last(w, 0, 0, 0)).setY(.38)).toArray(), target: (p, t, w, a) => (t < CUT ? last(w, 0, mix(3.62, 3.80, smooth(.2, 1.9, t)), 1.78) : loose(a, w).setY(loose(a, w).y - .02 - .20 * smooth(3.05, 3.6, t))).toArray(), focus: (p, t, w, a) => t < CUT ? last(w, .05, 3.80, 1.8) : loose(a, w), fov: (p, t) => t < CUT ? mix(38, 32, smooth(.2, 2.2, t)) : 17, aperture: .004, exposure: 1.7, shake: .2,
-		enter: (w, a) => { storm(w, 1.27, .5); w.street.setLit([]); w.level(1.27); lampsOf1998(w); jewels(a.meeru, true); F = anklet(.028, false); w.stage.add(F); w.props.push(F); L = soft(w, { power: 3.2 }); D = plop(w, 0, 0); },
-		tick: (t, w, p, a) => { L.set(last(w, 1.15, 4.9, 2.15), .92 + .16 * noise2(t * 6, 3)); slip(t, w, a); },
-		cast: { aai: (t, w) => ({ ...mother(t, w, 1), hidden: t >= CUT }), meeru: (t, w) => child(t, w, 1), baba: { rig: 'baba', as: 'youngbaba', do: (t, w) => ({ ...father(t, w), hidden: t >= CUT }) } } }),
+	old({ eye: (p, t, w, a) => (t < CUT ? last(w, mix(2.60, 2.48, t / CUT), mix(3.70, 3.72, t / CUT), 1.74) : loose(a, w).add(last(w, .30, .95, 0)).sub(last(w, 0, 0, 0)).setY(.38)).toArray(), target: (p, t, w, a) => (t < CUT ? last(w, 0, mix(3.79, 3.81, smooth(.2, 1.9, t)), 1.62) : loose(a, w).setY(loose(a, w).y - .02 - .20 * smooth(3.05, 3.6, t))).toArray(), focus: (p, t, w, a) => t < CUT ? last(w, .08, 3.80, 1.8) : loose(a, w), fov: (p, t) => t < CUT ? mix(35.5, 34, smooth(.2, 2.2, t)) : 17, aperture: .004, exposure: 1.7, shake: .2,
+		enter: (w, a) => { storm(w, 1.27, .5); w.street.setLit([]); w.level(1.27); lampsOf1998(w); jewels(a.meeru, true); S = longSkirt(a.meeru); w.stage.add(S.group); w.props.push(S.group); F = anklet(.028, false); w.stage.add(F); w.props.push(F); L = soft(w, { power: 3.2 }); K = soft(w, { power: 1.5, shadow: false, color: [1, .70, .42] }); D = plop(w, 0, 0); },
+		tick: (t, w, p, a) => { S.set(t < CUT); K.set(last(w, 1.7, 2.7, 1.75), t < CUT ? 1 : 0); L.set(last(w, 1.15, 4.9, 2.15), .92 + .16 * noise2(t * 6, 3)); slip(t, w, a); },
+		cast: { aai: (t, w) => ({ ...giving(t, w), hidden: t >= CUT }), meeru: (t, w) => t < CUT ? given(t, w) : child(t, w), baba: { rig: 'baba', as: 'youngbaba', do: (t, w) => ({ ...taking(t, w), hidden: t >= CUT }) } } }),
 	// 17 That child was you, Meera.
 	tunnel({ eye: [[-.58, .96, -9.98], [-.53, .95, -10.06]], target: [.04, .87, Z + .04], focus: (p, t, w, a) => a.meera.at('eye.L'), fov: 32, aperture: .005, enter: (w, a) => { combed(a.meera); pair(w, [-.42, .74, Z + .52], .55); },
 		cast: { meera: t => ({ ...MEERA, lean: [.14, 0, 0], look: between([-.46, .78, Z], [-.62, .52, Z + .5], smooth(1.3, 2.2, t)), head: [.03 * smooth(1.2, 2.2, t), 0, .03], face: { fear: .5 * smooth(.35, .9, t) * (1 - .6 * smooth(1.4, 2.2, t)), sad: mix(.35, .95, smooth(.8, 2.0, t)), open: .16 * smooth(.6, 1.2, t) } }) } }),
@@ -149,23 +150,40 @@ function RUN(t) { const s = 3.0 * t; return [mix(.2, 1.4, smooth(0, 2.6, t)) + .
 function HELD(t, w) { const g = RUN(t); return dry(w, g[0] + .26 + .05 * Math.sin(t * 6.5), 1.41 + .05 * Math.sin(t * 13 + .25), g[1] - .52); }
 /** A child's two anklets, and her hair without the knot behind it: that knot hangs in the air when she is seen from the side. slipped: the left one is the loose one that slip() moves. */
 function jewels(a, slipped) { a.group.traverse(o => { if (o.name === 'plaits' || o.name === 'braid') o.visible = false; }); for (const s of slipped ? ['R'] : ['L', 'R']) a.attach('foot.' + s, anklet(.030, false), { at: [0, .03, -.01] }); }
-/** The mother: water to her neck, both hands above her head. give: she hands the child over in shot 16. */
-function mother(t, w, give = 0) {
-	const turn = w.street.houses[9].turn, d = (x, y, z) => V(x, y, z).applyAxisAngle(V(0, 1, 0), turn).toArray(), k = give ? smooth(.2, 1.3, t) : 0, b = 1 - give, z = SEATED(t, give), hand = s => ({ at: last(w, s > 0 ? .10 : -.065, z - .02, HIGH - .075).toArray(), dir: d(s * .55, .25, .8), palm: d(-s * .2, 1, 0), curl: .25, elbow: d(s, -.2, .25) });
-	return { at: last(w, 0, 3.2).toArray(), turn, look: last(w, .35, 5.85, 1.75).toArray(), handL: hand(1), handR: hand(-1), face: { smile: .12, sad: .25 }, lean: [.04 + .22 * k, 0, 0] };
+/** Shot 15: the child's waist is in her mother's hands, right above her mother's head. She faces a little to one side, so that her legs hang beside her mother's face. */
+function above(t, w) { return hold(last(w, .02, 3.24, 1.705 + .006 * Math.sin(t * 1.9)), w.street.houses[9].turn + .92); }
+/** A hand on her side, palm to her body, fingers up along the ribs. s: 1 her left, -1 her right. */
+const onWaist = (h, s, elbow) => ({ at: h.on(s * .106, .018).toArray(), dir: h.way(-s * .10, .90, .40), palm: h.way(-s, 0, 0), curl: .42, elbow });
+/** Her own small hand on top of the hand that holds her. */
+const onHand = (h, s) => ({ at: h.on(s * .142, .055, -.012).toArray(), dir: h.way(-s * .15, -.62, .75), palm: h.way(-s, -.1, 0), curl: .40, elbow: h.way(s * .3, -.5, -1) });
+function lifting(t, w) {
+	const turn = w.street.houses[9].turn, h = above(t, w), out = s => V(s, -.1, .25).applyAxisAngle(V(0, 1, 0), turn).toArray();
+	return { at: last(w, 0, 3.2).toArray(), turn, pose: RAISED, look: last(w, -.30, 5.85, 1.75).toArray(), handL: onWaist(h, 1, out(1)), handR: onWaist(h, -1, out(-1)), face: { smile: .12, sad: .25 } };
 }
-/** How high above the ground the child sits on her hands, and how far out from the house. */
-const HIGH = 1.80, SEATED = (t, give) => 3.27 + (give ? .50 * smooth(.2, 1.7, t) : 0);
-/** The child sits on her hands, high over the water, legs to one side, and looks at whoever came. */
-function child(t, w, give = 0) {
-	const base = w.street.houses[9].turn, turn = base + .95, P_ = (x, y, z) => last(w, x, z, y).toArray(), z = SEATED(t, give), y = HIGH - .06 + .008 * Math.sin(t * 1.9), k = give ? smooth(.7, 1.9, t) : 0;
-	const left = between([.25, y + .045, z + .18], [.10, y + .27, z + .30], k), right = between([.14, y + .045, z + .24], [-.10, y + .27, z + .28], k);
-	return { at: P_(0, y - .517, z), turn, hips: P_(0, y, z), feet: [P_(.40, y - .32, z + .20), P_(.33, y - .33, z + .28)], look: give ? P_(0, y + .30, z + 1) : last(w, .35, 5.85, 1.9).toArray(), face: { smile: .1 }, lean: [.08, 0, 0], handL: { at: P_(...left), palm: [0, -1, 0], curl: .35 }, handR: { at: P_(...right), palm: [0, -1, 0], curl: .35 } };
+function lifted(t, w) { const h = above(t, w); return carried(h, { look: last(w, -.30, 5.85, 1.9).toArray(), hands: [onHand(h, 1), onHand(h, -1)], face: { smile: .1 } }); }
+
+/** Shot 16: she goes from one pair of hands to the other and faces us. Her mother (on her left) keeps her by the waist, Baba (on her right) takes her under the arms; for the whole of the shot at least two hands are on her, and soon all four. */
+function between2(t, w) { return hold(last(w, 0, mix(3.76, 3.86, smooth(.7, 2.2, t)), 1.665 + .012 * smooth(.6, 1.6, t)), w.street.houses[9].turn + PI / 2); }
+function giving(t, w) {
+	const turn = w.street.houses[9].turn, h = between2(t, w), down = [0, -1, 0];
+	return { at: last(w, .03, 3.42).toArray(), turn, pose: RAISED, look: h.on(0, .10, .30).toArray(), face: { smile: .10, sad: .35 }, lean: [.05, 0, 0],
+		handL: { at: h.on(.078, .092, .005).toArray(), dir: h.way(-.85, .40, .12), palm: h.way(-.35, 0, -1), curl: .45, elbow: down }, handR: { at: h.on(.060, -.066, .02).toArray(), dir: h.way(-.9, .35, 0), palm: h.way(0, 0, 1), curl: .35, elbow: down } };
 }
-/** Young Baba takes her. */
-function father(t, w) {
-	const turn = w.street.houses[9].turn + PI, d = (x, y, z) => V(x, y, z).applyAxisAngle(V(0, 1, 0), turn).toArray(), k = smooth(.2, 1.4, t), z = SEATED(t, 1), hand = s => ({ at: last(w, -s * .125, mix(4.05, z + .10, k), mix(1.52, HIGH - .07, k)).toArray(), dir: d(-s * .15, .10, 1), palm: d(-s * .2, 1, 0), curl: .3 });
-	return { at: last(w, 0, 4.26).toArray(), turn, look: last(w, 0, z, 2.05).toArray(), handL: hand(1), handR: hand(-1), lean: [.18, 0, 0] };
+function taking(t, w) {
+	const turn = w.street.houses[9].turn + PI, h = between2(t, w), k = smooth(.05, .75, t), down = [0, -1, 0], come = (x, z, y) => last(w, x, 4.02, y).lerp(z, k).toArray();
+	return { at: last(w, .03, 4.24).toArray(), turn, pose: RAISED, look: h.on(0, .10, .30).toArray(), lean: [.05, 0, 0],
+		handR: { at: come(.20, h.on(-.045, .125, -.198), 1.44), dir: h.way(.95, .10, .1), palm: [0, 1, 0], curl: .30, elbow: down }, handL: { at: come(-.10, h.on(-.050, -.070, .07), 1.60), dir: h.way(.9, .35, 0), palm: h.way(0, 0, 1), curl: .35, elbow: down } };
+}
+function given(t, w) {
+	const h = between2(t, w), hand = (s, x, z, y) => ({ at: h.on(s * x, z, y).toArray(), dir: h.way(-s * .35, -.45, .8), palm: h.way(-s * .3, -.8, -.4), curl: .45, elbow: h.way(s * .5, -.6, -.8) });
+	return carried(h, { look: last(w, .35, mix(3.45, 3.75, smooth(1.0, 2.0, t)), 1.62).toArray(), hands: [hand(1, .10, .118, .012), hand(-1, .070, .170, .030)], face: { smile: .12 } });
+}
+
+/** The end of shot 16, near her foot: she sits high over the water, legs to one side. */
+const HIGH = 1.80, SEATED = 3.77;
+function child(t, w) {
+	const turn = w.street.houses[9].turn + .95, P_ = (x, y, z) => last(w, x, z, y).toArray(), z = SEATED, y = HIGH - .06 + .008 * Math.sin(t * 1.9), hand = (x, dz) => ({ at: P_(x, y + .27, z + dz), palm: [0, -1, 0], curl: .35 });
+	return { at: P_(0, y - .517, z), turn, hips: P_(0, y, z), feet: [P_(.40, y - .32, z + .20), P_(.33, y - .33, z + .28)], look: P_(0, y + .30, z + 1), face: { smile: .1 }, lean: [.08, 0, 0], handL: hand(.10, .30), handR: hand(-.10, .28) };
 }
 /** Where the loose anklet sits on her left foot. */
 function loose(a) { return a.meeru.at('foot.L').add(V(0, .032, 0)); }
