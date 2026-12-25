@@ -17,8 +17,8 @@ export default [
 	lake({ eye: [[2.4, 13, -27.5], [1.8, 10.5, -28.3]], target: [1.0, -4, -30.6], fov: 48, ease: 'line', shadow: 40, exposure: 1.5, enter: w => w.night(0, 0),
 		tick: (t, w) => { const h = w.street.houses[0]; h.level = t < 1.35 ? 0 : t < 1.43 ? .5 : t < 1.52 ? .08 : smooth(1.52, 2.3, t); w.street.refresh(); } }),
 	// 3 My name is Meera.
-	watch({ eye: [[.60, 1.25, 1.02], [.62, 1.27, .86]], target: [.70, 1.33, -.5], fov: 36, enter: w => w.night(1),
-		cast: { meera: t => ({ at: [.78, 0, -.52], turn: -.10, look: [.55, 1.36, 3], face: { sad: .15 }, handR: { at: [.62, .80, -.24], palm: [0, -1, 0], dir: [.2, -.1, 1], curl: .3 } }) } }),
+	watch({ eye: [[.60, 1.25, 1.02], [.62, 1.27, .86]], target: [.70, 1.33, -.5], fov: 36, enter: (w, a) => { combed(a.meera); return w.night(1); },
+		cast: { meera: t => ({ at: [.78, 0, -.52], turn: -.10, look: [.55, 1.36, 3], face: { sad: .08, open: -.085 }, handR: { at: [.62, .80, -.24], palm: [0, -1, 0], dir: [.2, -.1, 1], curl: .3 } }) } }),
 	// 4 This is Neelkund dam.
 	lake({ eye: [[16, 12.62, 45.0], [12.5, 12.75, 44.7]], target: [-24, 13.6, 43.4], fov: 46, exposure: 1.7, enter: w => w.night(0, 1) }),
 	// 5 Ten houses. The board at the gate
@@ -58,7 +58,7 @@ export default [
 	watch({ eye: [[.66, .93, 1.02], [.63, .93, .93]], target: [.335, 1.065, 0], focus: (p, t) => mix(.88, 1.9, smooth(1.6, 2.2, t)), fov: 37, shake: .25, enter: async (w, a) => { await w.night(1); w.chair.visible = w.shawl.visible = false; combed(a.meera); }, tick: (t, w) => w.phone.ring(t - .15),
 		cast: { meera: t => { const k = smooth(1.0, 2.2, t); return { at: [.20, 0, -.88], turn: mix(3.0, .15, k), look: between([-2, 1.2, -9], [.36, .95, .16], smooth(.7, 1.5, t)), face: { fear: .55 * smooth(1, 1.8, t), open: .15 * k } }; } } }),
 	// 17 I reached for it. Then I saw the wire.
-	watch({ eye: (p, t) => between([.72, 1.00, .92], [.74, .93, .60], smooth(1.5, 3.2, t)), target: (p, t) => between([.33, 1.06, .06], [.585, .785, .262], smooth(1.4, 2.9, t)), fov: 40, aperture: .006, enter: async w => { await w.night(1); w.chair.visible = w.shawl.visible = false; }, tick: (t, w) => w.phone.ring(t + 3.45 - .15 - .4),
+	watch({ eye: (p, t) => between([.72, 1.00, .92], [.74, .93, .60], smooth(1.5, 3.2, t)), target: (p, t) => between([.33, 1.06, .06], [.585, .785, .262], smooth(1.4, 2.9, t)), fov: 40, aperture: .006, enter: async (w, a) => { await w.night(1); w.chair.visible = w.shawl.visible = false; combed(a.meera); }, tick: (t, w) => w.phone.ring(t + 3.45 - .15 - .4),
 		cast: { meera: t => ({ at: [.24, 0, -.40], turn: .1, lean: [.22, 0, 0], look: t < 1.7 ? [.36, .95, .16] : [.58, .78, .26], face: { fear: .6 }, handR: { at: between([.18, .90, -.12], [.345, w_(.265), .125], smooth(.0, 1.2, t)), palm: [0, -1, .1], dir: [.35, -.12, .9], curl: .28 } }) } }),
 	// 18 It was cut.
 	watch({ eye: [[.690, .835, .405], [.668, .825, .372]], target: [.572, .790, .268], fov: 25, aperture: .0025, near: .03, enter: w => w.night(1), tick: (t, w) => w.phone.ring(t + 6.93 - .15 - .4) }),

@@ -318,9 +318,26 @@ def finish(part, draft):
     print(to)
 
 
+def sound(part):
+    """Mix the sound again and put it into the finished film. The pictures are copied as they are."""
+    p, out, film = plan(part), os.path.join(STAGE, "build", "finish", part), share(part, f"the-village-under-the-lake-part-{part}.mp4")
+    os.makedirs(out, exist_ok=True)
+    spec = importlib.util.spec_from_file_location("cut", os.path.join(HERE, "cut", part + ".py"))
+    sys.path.insert(0, HERE)
+    cut = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cut)
+    import mix
+    wav, new = os.path.join(out, "sound.wav"), os.path.join(out, "sound.mp4")
+    mix.make(part, p, cut, wav)
+    ff("-i", film, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", 48000, "-movflags", "+faststart", "-shortest", new)
+    shutil.copyfile(new, film + ".tmp")
+    os.replace(film + ".tmp", film)
+    print(film)
+
+
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
-    a.add_argument("do", choices=["preview", "render", "mend", "finish"])
+    a.add_argument("do", choices=["preview", "render", "mend", "finish", "sound"])
     a.add_argument("part")
     a.add_argument("--redo", default="")
     a.add_argument("--only", default="")
@@ -329,6 +346,9 @@ if __name__ == "__main__":
     ints = lambda s: [int(x) for x in s.split(",") if x]
     if o.do == "render":
         sys.exit(0 if render(o.part, ints(o.redo), set(ints(o.only) or ints(o.redo))) else 1)
+    if o.do == "sound":
+        sound(o.part)
+        sys.exit()
     if o.do == "mend":
         done = os.path.join(STAGE, "build", "frames", o.part, "mended")
         if os.path.exists(done):
