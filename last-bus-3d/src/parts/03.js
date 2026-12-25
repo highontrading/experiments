@@ -44,7 +44,7 @@ export default [
 	// 4 I had to see what was down there.
 	watch({ eye: [[.17, 1.36, -1.98], [.20, 1.37, -1.90]], target: [[.385, 1.415, -.95], [.385, 1.42, -.95]], fov: 24, exposure: 1.7, aperture: .006, ease: 'line', enter: async (w, a) => { combed(a.meera); await w.night(3); w.lamps[1].light.intensity = .35; w.chair.visible = w.shawl.visible = false;
 			for (const [x, y, z, k] of [[.02, 1.16, -2.3, .085], [.28, 1.08, -2.35, .12], [.56, 1.18, -2.3, .085]]) { const l = new THREE.PointLight(new THREE.Color(1, .72, .30), k, 0, 2); l.position.set(x, y, z); w.root.add(l); w.props.push(l); } },
-		cast: { meera: t => ({ at: [.40, 0, -.90], turn: Math.PI, still: true, look: [mix(.02, .42, smooth(.2, 1.7, t)) + .012 * Math.sin(t * 7), 1.20 + .01 * Math.sin(t * 5), -2.6], lean: [.02 + .05 * smooth(0, 2.4, t), 0, 0], face: { fear: .22 + .14 * smooth(.8, 2, t) } }) } }),
+		cast: { meera: t => ({ at: [.40, 0, -.90], turn: Math.PI, still: true, look: [mix(.02, .42, smooth(.2, 1.7, t)) + .012 * Math.sin(t * 7), 1.20 + .01 * Math.sin(t * 5), -2.6], lean: [.02 + .05 * smooth(0, 2.4, t), 0, 0], face: { fear: .22 + .14 * smooth(.8, 2, t), open: -.85 * (.22 + .14 * smooth(.8, 2, t)) } }) } }),
 	// 5 I must tell you one thing. I cannot swim.
 	lake({ eye: [[21.4, 2.55, 36.0], [21.1, 2.65, 36.4]], target: [[18.95, 2.82, 38.7], [18.92, 2.95, 38.7]], fov: 40, exposure: 4.0, shadow: 8, enter: w => { night(w, 3); const l = new THREE.PointLight(new THREE.Color(1, .70, .38), 5, 16, 2); l.position.set(17.6, 5.2, 36.0); w.stage.add(l); w.props.push(l); },
 		cast: { meera: t => STEP(t) } }),
