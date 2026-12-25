@@ -62,7 +62,7 @@ export default [
 	// 3 And then, it was not cold any more.
 	home({ fov: 31, aperture: .006, eye: [[.42, 1.50, 11.02], [.36, 1.47, 10.90]], target: [[-.02, 1.435, 10.05], [-.01, 1.435, 10.05]], focus: (p, t, w, a) => a.sink.at('eye.L').toArray(), exposure: .9,
 		enter: (w, a) => { mouth(a.sink, { teeth: .25 }); whole(w); combed(a.sink); lamps = doorLamps(w, { power: 8, haze: 5, ball: .06, bright: 2, light: [1, 2, 3, 4] }); adrift(a.sink); K = key(w, [-.75, 1.35, 10.75], 1.5); D = key(w, [.8, 1.9, 9.4], 1.3, [.45, .95, .85]); }, tick: (t, w, p, a) => a.sink.drift.set(t + 14, mix(.75, .35, smooth(0, 3, t))),
-		cast: { sink: sink(t => { const k = smooth(1.15, 1.95, t); return { at: [0, 0, 10], turn: .06, head: [mix(.16, 0, smooth(.8, 2.3, t)), 0, .05 * (1 - k)], look: [mix(-.1, -.35, k), mix(1.15, 1.42, k), 12], face: { blink: 1 - k, open: .10 * smooth(1.9, 2.6, t), sad: .10 } }; }) } }),
+		cast: { sink: sink(t => { const k = smooth(1.15, 1.95, t); return { at: [0, 0, 10], turn: .06, head: [mix(.16, 0, smooth(.8, 2.3, t)), 0, .05 * (1 - k)], look: [mix(-.1, -.35, k), mix(1.15, 1.42, k), 12], face: { blink: 1 - k, open: -.12, sad: .10 } }; }) } }),
 	// 4 I was standing in a street. Nine doors were open. Nine lamps.
 	home({ fov: 58, eye: [[-1.0, 1.95, 13.9], [-1.0, 2.0, 12.6]], target: [[-.35, 1.75, 0], [-.35, 1.75, -1]], focus: (p, t) => mix(4.2, 13, smooth(1.4, 2.8, t)), aperture: .010, ease: 'inout',
 		enter: (w, a) => { whole(w); lamps = doorLamps(w, { power: 8, haze: 5, ball: .06, bright: 2 }); adrift(a.sink); K = key(w, [-1.4, 2.2, 9.2], 3); D = key(w, [1.5, 2.4, 10.6], 1.6, [.45, .95, .85]); }, tick: (t, w, p, a) => a.sink.drift.set(t + 17, .30),
