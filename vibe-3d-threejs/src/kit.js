@@ -143,20 +143,21 @@ export function rain({ count = 2500, box = [14, 9, 14], fall = 11, wind = [.8, 0
 		uniforms: { uTime: U.time, box: { value: V(...box) }, vel: { value: V(wind[0], -fall, wind[1]) }, len: { value: length }, wid: { value: width }, col: { value: new THREE.Color(color) }, alpha: { value: alpha }, eye: { value: V() }, uSweep: U.sweep, kitScreen: SCREEN },
 		vertexShader: `attribute vec4 seed; uniform float uTime, len, wid; uniform vec3 box, vel, eye; varying float a; varying vec2 q;
 			void main(){ vec3 p = mod(seed.xyz * box + vel * uTime * (.85 + .3 * seed.w) - eye, box) - box * .5 + eye; vec3 d = normalize(vel), side = normalize(cross(d, cameraPosition - p));
-				q = position.xy; float z = distance(p, cameraPosition); a = smoothstep(.3, 1.2, z) * (1. - smoothstep(box.z * .35, box.z * .5, z)); p += side * position.x * wid + d * position.y * len; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`,
+				q = position.xy; float z = distance(p, cameraPosition); a = smoothstep(.8, 2.6, z) * (1. - smoothstep(box.z * .35, box.z * .5, z)); p += side * position.x * wid + d * position.y * len; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`,
 		fragmentShader: CUT + 'uniform vec3 col; uniform float alpha; varying float a; varying vec2 q; void main(){ ' + HIDE + ' gl_FragColor = vec4(col, alpha * a * (1. - abs(q.x)) * smoothstep(0., .3, q.y) * smoothstep(1., .5, q.y)); }' });
 	const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.onBeforeRender = (_, __, cam) => m.uniforms.eye.value.setFromMatrixPosition(cam.matrixWorld); return o;
 }
 /**
  * Soft puffs: smoke, spray, dust, steam, mist. place(i, t) returns { at: Vector3, size, alpha, color? } or null, and must depend on t alone.
+ * near: puffs closer to the lens than about this many metres fade out, so none fills the picture.
  * light: sprays and mist look best with a colour close to the light behind them.
  */
-export function puffs(count, place, { color = 0xffffff, add = false, softness = 1, detail = 2.2 } = {}) {
+export function puffs(count, place, { color = 0xffffff, add = false, softness = 1, detail = 2.2, near = .6 } = {}) {
 	const g = new THREE.InstancedBufferGeometry(); g.index = new THREE.BufferAttribute(new Uint16Array([0, 1, 2, 2, 1, 3]), 1);
 	g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), 3));
 	const p = new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4), c = new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4); g.setAttribute('pos', p); g.setAttribute('tint', c); g.instanceCount = count;
-	const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: { soft: { value: softness }, det: { value: detail }, uSweep: U.sweep, kitScreen: SCREEN },
-		vertexShader: `attribute vec4 pos, tint; varying vec4 c; varying vec3 q; void main(){ c = tint; q = vec3(position.xy, float(gl_InstanceID) * 3.7); vec4 v = viewMatrix * vec4(pos.xyz, 1.); v.xy += position.xy * pos.w; gl_Position = projectionMatrix * v; }`,
+	const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms: { soft: { value: softness }, det: { value: detail }, near: { value: near }, uSweep: U.sweep, kitScreen: SCREEN },
+		vertexShader: `attribute vec4 pos, tint; uniform float near; varying vec4 c; varying vec3 q; void main(){ c = tint; q = vec3(position.xy, float(gl_InstanceID) * 3.7); vec4 v = viewMatrix * vec4(pos.xyz, 1.); v.xy += position.xy * pos.w; c.a *= smoothstep(near * .4, near * 1.6, -v.z); gl_Position = projectionMatrix * v; }`,
 		fragmentShader: CUT + NOISE + `uniform float soft, det; varying vec4 c; varying vec3 q; void main(){ ${HIDE} float r = length(q.xy), n = kf(vec3(q.xy * det, q.z)); float a = smoothstep(1., .1, r + (n - .5) * 1.1 * soft); gl_FragColor = vec4(c.rgb * (.75 + .5 * n), a * a * c.a); }` });
 	const o = new THREE.Mesh(g, m), base = new THREE.Color(color), k = new THREE.Color(); o.frustumCulled = false; o.renderOrder = 5;
 	o.set = t => { for (let i = 0; i < count; i++) { const s = place(i, t); if (!s || s.alpha <= 0) { p.setXYZW(i, 0, -999, 0, 0); continue; } p.setXYZW(i, s.at.x, s.at.y, s.at.z, s.size); k.copy(s.color === undefined ? base : k.set(s.color)); c.setXYZW(i, k.r, k.g, k.b, s.alpha); } p.needsUpdate = c.needsUpdate = true; };

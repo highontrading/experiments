@@ -55,7 +55,7 @@ export class Film {
 
 	async load(make) {
 		const s = this.show = await make(this);
-		this.fps = s.fps ?? 24;
+		this.fps = s.fps ?? 24; this.shutter = s.shutter ?? .5;
 		this.frames = Math.round(s.duration * this.fps);
 		if (s.sky) this.addSky(s);
 	}

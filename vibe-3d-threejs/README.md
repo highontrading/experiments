@@ -23,6 +23,7 @@ Short vertical films for the website. Every one is a Three.js scene written in c
 | `sky` | `{ color, intensity, radius, center }`: soft light from the whole sky with true contact shadows. Nearly every scene wants it |
 | `lamps` | `[{ light, home, size }]`: lamps with a real size, so shadows soften. `sunLight()` returns one |
 | `grade(t)` | exposure, bloom, streak, vignette, saturation, contrast, warmth, lift, gain, grain, fade |
+| `shutter` | how long each frame is exposed, 0.5 by default. Use about 0.35 when things rush past, or fast objects show as rows of copies |
 | `overlay(ctx, t, w, h)` | lettering, in units of 1080 across |
 
 `src/kit.js` holds the materials (`mat`), sky, rain, `puffs` (spray, smoke, dust, mist), `beam`, `wetFloor`, `studio` reflections, `keys` and `spring` for movement, `rng`. `U.sweep` wipes any scene between a flat plastic look and the finished one: give each material a `flat` colour.
