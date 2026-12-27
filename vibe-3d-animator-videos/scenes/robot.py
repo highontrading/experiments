@@ -93,7 +93,7 @@ def aim(o, fa, fb, r=1.0):
     def p(t):
         a, b = Vector(fa(t)), Vector(fb(t)); d = b - a; L = max(d.length, 0.01); q = d.to_track_quat('Z', 'Y').to_euler(); return dict(loc=a, rot=q, scale=(1, 1, L))
     bake(o, N, p, ST)
-def RB(t): return Matrix.Translation(root_p(t)) @ Matrix.Rotation(yaw(t), 4, 'Z')
+def RB(t): return Matrix.Translation(root_p(t)) @ Matrix.Rotation(yaw(t), 4, 'Z') @ Matrix.Rotation(0.10 * (t < LAND), 4, 'Y')
 def bw(t, v):   # point in body space -> world
     b = bodpose(t); s = b['scale']; return RB(t) @ (Vector(b['loc']) + Vector((v[0] * s[0], v[1] * s[1], v[2] * s[2])))
 def foot(t, x):
