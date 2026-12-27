@@ -1,0 +1,6 @@
+build/
+out/
+*.blend
+*.blend1
+__pycache__/
+sound/layers/
