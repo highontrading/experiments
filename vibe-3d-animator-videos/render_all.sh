@@ -6,7 +6,7 @@ B=/opt/blender/blender-4.2.3-linux-x64/blender
 [ -x $B ] || { mkdir -p /opt/blender; curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz | tar xJ -C /opt/blender; }
 S=$1; K=${2:-tall}
 declare -A END=([opener]=132 [logo]=132 [burger]=132 [perfume]=144 [cafe]=144 [robot]=168)
-declare -A SQ=([opener]="1 62" [perfume]="37 106" [burger]="21 104" [robot]="61 141"); STEP=1; [ $S = robot ] && STEP=2
+declare -A SQ=([opener]="1 62" [perfume]="37 108" [burger]="21 104" [robot]="61 141"); STEP=1; [ $S = robot ] && STEP=2
 if [ $K = square ]; then R=(${SQ[$S]}); W=810; H=810; else R=(1 ${END[$S]}); W=810; H=1440; fi
 A=${3:-${R[0]}}; Z=${4:-${R[1]}}; mkdir -p build
 [ -f textures/tomato.png ] || python3 lib/decals.py
