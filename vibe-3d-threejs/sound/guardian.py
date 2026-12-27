@@ -1,5 +1,6 @@
 from fx import make
-from mixer import Mix
+from mixer import Mix, snd, SR
+import numpy as np
 import os
 make({
  'gd_jungle': (9.5, 'deep jungle ambience by an old ruin, soft insects, a few distant exotic birds, light wind in leaves, calm, no music'),
@@ -12,9 +13,10 @@ make({
  'gd_bird': (1.6, 'small bird flutters its wings, lands, then two bright cheerful chirps, close, clean'),
 })
 m = Mix(9.0)
-m.bed('gd_jungle', .30, 0, .05, .4); m.bed('gd_rumble', .75, .55, .5, .8, 3.0); m.bed('gd_rumble', .4, 4.95, .3, .6, 1.5)
+for k, w in (('gd_seat', 1), ('gd_voice', .8), ('gd_jungle', .5)): a = snd(k); a[:] = a * (1 - w) + a.mean(1, keepdims=True) * w; a /= np.abs(a).max()      # some came out on one side only
+m.bed('gd_jungle', 1.1, 0, .02, .5); m.bed('gd_rumble', .75, .35, .3, .8, 3.2); m.bed('gd_rumble', .4, 4.95, .3, .6, 1.5)
 # every big stone as it locks: pelvis, legs, belly, chest, shoulders, arms, neck
 for i, (t, g, r) in enumerate([(1.5, .45, .8), (1.62, .3, 1.1), (1.78, .35, 1.0), (1.95, .55, .85), (2.2, .7, .75), (2.42, .5, .95), (2.54, .5, 1.0), (2.62, .3, 1.2), (2.72, .45, 1.1), (2.86, .4, 1.15), (2.98, .25, 1.4)]): m.hit('gd_lock', t, g, r, pan=(-.35, .35)[i % 2] if i > 4 else 0, maxlen=.7)
-m.hit('gd_lock', 3.2, .35, 1.3); m.hit('gd_roots', 3.42, .7); m.hit('gd_seat', 4.18, 1.0); m.hit('gd_wake', 4.55, .5)
-m.hit('gd_voice', 6.2, .62); m.hit('gd_lock', 5.85, .3, .7, maxlen=.6); m.hit('gd_bird', 7.35, .5, pan=.1)
+m.hit('gd_lock', 3.2, .35, 1.3); m.hit('gd_roots', 3.42, .7); m.hit('gd_seat', 4.18, 1.3); m.hit('gd_wake', 4.55, .5)
+m.hit('gd_voice', 6.2, .62); m.hit('gd_lock', 5.85, .3, .7, maxlen=.6); b = snd('gd_bird'); m.add(b, 6.65, .5, .1); m.add(b[int(.55 * SR):], 8.3, .5, .1)
 os.makedirs('build/audio', exist_ok=True); m.write('build/audio/guardian.wav', -16)
