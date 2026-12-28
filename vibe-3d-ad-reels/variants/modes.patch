@@ -1,0 +1,59 @@
+--- src/film.js
++++ src/film.js
+@@ -77,7 +77,8 @@
+ 		for (let s = 0; s < samples; s++) {
+ 			const k = s + 1, t = time + (samples > 1 ? (s + .5) / samples : 0) * this.shutter / this.fps;
+ 			U.time.value = t; U.pass.value = s; U.rand.value.set(halton(k, 2), halton(k, 3), halton(k, 5), halton(k, 7));
+-			show.update?.(t, s);
++			show.update?.(t, s); if (window.MODE) { U.sweep.value = /flat|clay/.test(window.MODE) ? -.02 : -9; }
++			if (window.MODE === 'warm') { this.warmth ??= show.scene.children.concat().flatMap(o => { const l = []; o.traverse(q => q.isLight && l.push(q)); return l; }).filter(l => l !== this.sky && !l.isAmbientLight).map(l => (l.color.lerp(new THREE.Color(0xff6a1e), .8), l)); }
+ 			const c = show.camera(t), a = 2 * Math.PI * halton(k, 3), rad = (c.aperture ?? 0) * Math.sqrt(halton(k, 2));
+ 			lens.fov = c.fov ?? 35; lens.up.set(0, 1, 0); lens.position.copy(c.eye); lens.lookAt(c.target); lens.rotateZ(c.roll ?? 0); lens.updateMatrixWorld();
+ 			const dist = c.focus ?? lens.position.distanceTo(c.target), dx = rad * Math.cos(a), dy = rad * Math.sin(a);
+@@ -94,8 +95,10 @@
+ 			}
+ 			r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = true;      // once a pass, also when a mirror draws the scene first
+ 			show.before?.(r, lens, t, s);                 // mirrors and other extra renders
+-			r.setRenderTarget(this.main); r.setClearColor(show.clear ?? 0, 1); r.clear(); r.render(show.scene, lens);
+-			this.add.uniforms.a.value = this.main.texture; this.add.uniforms.k.value = 1 / samples; this.draw(this.add, this.sum);
++			const wx = window.MODE === 'dry' || window.MODE === 'rain', hid = [];
++			if (wx) show.scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isSprite) || !o.visible) return; const u = o.material.uniforms ?? {}, w = !!(u.vel && u.len) || !!(u.soft && u.det); if (w === (window.MODE === 'dry')) { o.visible = false; hid.push(o); } });
++			r.setRenderTarget(this.main); r.setClearColor(window.MODE === 'rain' ? 0 : show.clear ?? 0, 1); r.clear(); r.render(show.scene, lens);
++			hid.forEach(o => { o.visible = true; }); this.add.uniforms.a.value = this.main.texture; this.add.uniforms.k.value = 1 / samples; this.draw(this.add, this.sum);
+ 		}
+ 		let from = this.sum.texture;
+ 		this.mips.forEach(([x, y], i) => {
+@@ -104,11 +107,11 @@
+ 			u.a.value = y.texture; u.d.value.set(0, 1 / h); u.cut.value = 0; this.draw(this.blur, x); from = x.texture;
+ 			this.post.uniforms['b' + i].value = from;
+ 		});
+-		const p = this.post.uniforms, g = { exposure: 1, bloom: .5, vignette: .35, grain: .03, saturation: 1.05, contrast: 1.05, warmth: 0, fade: 1, streak: 0, lift: [0, 0, 0], gain: [1, 1, 1], ...show.grade?.(time) };
++		const p = this.post.uniforms, g = { exposure: 1, bloom: .5, vignette: .35, grain: .03, saturation: 1.05, contrast: 1.05, warmth: 0, fade: 1, streak: 0, lift: [0, 0, 0], gain: [1, 1, 1], ...show.grade?.(time) }; if (window.MODE === 'warm') { g.warmth = (g.warmth ?? 0) + .2; g.gain = [1.12, .95, .76]; } if (window.MODE === 'clay') g.exposure *= .5; if (window.MODE === 'rain') g.lift = [0, 0, 0];
+ 		for (const k in g) if (Array.isArray(g[k])) p[k].value.fromArray(g[k]); else p[k].value = g[k];
+ 		p.a.value = this.sum.texture; p.seed.value = n % 97; p.fade.value = clamp(g.fade);
+ 		this.draw(this.post, null);
+-		if (!show.overlay) return r.domElement.toDataURL('image/jpeg', .96);
++		if (!show.overlay || window.MODE) return r.domElement.toDataURL('image/jpeg', .96);
+ 		const c = this.page ??= Object.assign(document.createElement('canvas'), { width, height }), x = c.getContext('2d');
+ 		x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(r.domElement, 0, 0); x.scale(width / 1080, width / 1080);
+ 		show.overlay(x, time, 1080, 1080 * height / width);       // lettering in 1080-wide units
+--- render.mjs
++++ render.mjs
+@@ -33,14 +33,15 @@
+ });
+ await page.goto(`http://127.0.0.1:${server.address().port}/page.html?scene=${scene}&w=${width}&h=${height}`);
+ await page.waitForFunction(() => window.READY || window.FAILED);
++if (args.mode) await page.evaluate(m => { window.MODE = m; }, args.mode);
+ const total = await page.evaluate(() => window.FAILED ? 0 : window.FILM.frames);
+ if (!total) { console.log('The scene did not load.'); await browser.close(); process.exit(1); }
+ let list = args.frames ? args.frames.split(',').map(Number) : Array.from({ length: total }, (_, i) => i);
+-if (args.shard) { const [a, b] = args.shard.split('/').map(Number); list = list.filter((_, i) => i % b === a); }
++const all = list.slice(); if (args.shard) { const [a, b] = args.shard.split('/').map(Number); list = list.filter((_, i) => i % b === a); }
+ mkdirSync(out, { recursive: true });
+ let warm = false;
+ for (const n of list) {
+-	const file = join(out, `${String(n).padStart(4, '0')}.jpg`);
++	const file = join(out, args.index ? `${String(all.indexOf(n) + 1).padStart(5, '0')}.jpg` : `${String(n).padStart(4, '0')}.jpg`);
+ 	if (existsSync(file) && !args.force) continue;
+ 	if (!warm) { await page.evaluate(n => window.FILM.render(n, 1).then(() => 0), n); warm = true; }
+ 	const t = performance.now(), url = await page.evaluate(([n, s]) => window.FILM.render(n, s), [n, samples]);
