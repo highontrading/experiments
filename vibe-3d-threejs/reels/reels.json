@@ -1,0 +1,12 @@
+{
+ "duck":    { "lead": 0.35, "tail": 2.2, "gaps": [["The", 1, 0.25], ["Comment", 1, 0.2]] },
+ "bust":    { "lead": 0.35, "tail": 2.2, "gaps": [["So", 1, 0.1], ["And", 1, 0.5], ["No", 1, 0.5], ["Comment", 1, 0.2]] },
+ "tvs":     { "lead": 0.45, "tail": 2.2, "gaps": [["Comment", 1, 0.2]] },
+ "camera":  { "lead": 0.35, "tail": 2.2, "gaps": [["Comment", 1, 0.1]] },
+ "ship":    { "lead": 0.35, "tail": 2.2, "gaps": [["Comment", 1, 0.1]] },
+ "clocks":  { "lead": 0.35, "tail": 2.2, "gaps": [["Or,", 1, 0.3], ["Comment", 1, 0.2]] },
+ "lamps":   { "lead": 0.35, "tail": 2.2, "gaps": [["Imagine", 1, 0.9], ["Comment", 1, 0.2]] },
+ "boombox": { "lead": 0.35, "tail": 2.2, "gaps": [["Every", 1, 0.25], ["Comment", 1, 0.2]] },
+ "chess":   { "lead": 0.35, "tail": 2.2, "gaps": [["So,", 1, 0.2], ["Any", 1, 0.5], ["Comment", 1, 0.2]] },
+ "laptop":  { "lead": 0.35, "tail": 2.2, "gaps": [["And", 1, 0.2], ["The", 1, 0.6], ["Comment", 1, 0.2]] }
+}

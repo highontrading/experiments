@@ -19,7 +19,7 @@ export class Film {
 		Object.assign(this, { width, height, fps: 24, shutter: .5 }); SCREEN.value.set(width, height);
 		const r = this.renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 		r.setPixelRatio(1); r.setSize(width, height); r.toneMapping = THREE.NoToneMapping; r.autoClear = false;
-		r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+		r.shadowMap.enabled = true; r.localClippingEnabled = true; r.shadowMap.type = THREE.PCFShadowMap;
 		document.body.append(r.domElement);
 		const target = (w, h, type = THREE.HalfFloatType, depthBuffer = false) => new THREE.WebGLRenderTarget(Math.max(1, w | 0), Math.max(1, h | 0), { type, depthBuffer });
 		this.main = target(width, height, THREE.HalfFloatType, true);

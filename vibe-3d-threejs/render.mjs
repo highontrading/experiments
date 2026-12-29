@@ -31,7 +31,7 @@ page.on('console', m => {
 	const short = /Shader Error/.test(text) ? 'SHADER ' + (text.match(/ERROR: .*/g) ?? [text]).slice(0, 2).join(' | ') + '\n' + (text.match(/^> .*/m)?.[0].slice(0, 400) ?? '') : text.slice(0, 900);
 	if (!said.has(short) && said.size < 6) { said.add(short); console.log(short); }
 });
-await page.goto(`http://127.0.0.1:${server.address().port}/page.html?scene=${scene}&w=${width}&h=${height}`);
+await page.goto(`http://127.0.0.1:${server.address().port}/page.html?scene=${scene}&w=${width}&h=${height}${args.query ? '&' + args.query : ''}`);
 await page.waitForFunction(() => window.READY || window.FAILED);
 const total = await page.evaluate(() => window.FAILED ? 0 : window.FILM.frames);
 if (!total) { console.log('The scene did not load.'); await browser.close(); process.exit(1); }
