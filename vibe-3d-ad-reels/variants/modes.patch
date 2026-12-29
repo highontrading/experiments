@@ -1,16 +1,41 @@
 --- src/film.js
 +++ src/film.js
-@@ -77,7 +77,8 @@
+@@ -68,6 +68,22 @@
+ 		scene.add(l, l.target);
+ 	}
+ 
++	/** Other ways to look at a scene: 'close' moves in, 'wire' draws the bare frame, 'over' steps outside and shows the film camera on its path. */
++	view(c, t) {
++		const m = window.MODE, scene = this.show.scene, line = o => o.isMesh && !o.userData.rig;
++		if (m === 'close') return { ...c, fov: c.fov * .6, focus: c.focus };
++		if (m === 'wire' && !this.wired) { this.wired = true; scene.traverse(o => { if (!line(o)) return; if (o.isInstancedMesh || !o.material.isMeshPhysicalMaterial) { if (!o.material.isMeshPhysicalMaterial) o.visible = false; } }); scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: 0xffd9b0, wireframe: true, transparent: true, opacity: .34, fog: false }); scene.background = null; }
++		if (m === 'over') {
++			if (!this.rig) {
++				const [a, b] = window.PATH, pts = Array.from({ length: 90 }, (_, i) => this.show.camera(a + (b - a) * i / 89).eye.clone()).map((_, i, l) => { const n = l.slice(Math.max(0, i - 9), i + 10); return n.reduce((m, q) => m.add(q), new THREE.Vector3()).divideScalar(n.length); }), g = this.rig = new THREE.Group(), hot = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff5a1f).multiplyScalar(2.4), fog: false }), ink = new THREE.MeshBasicMaterial({ color: new THREE.Color(0x2b2622), fog: false });
++				const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, .075, 8), hot), box = new THREE.Mesh(new THREE.BoxGeometry(.7, .62, 1.1), ink), lens = new THREE.Mesh(new THREE.CylinderGeometry(.2, .3, .5, 24).rotateX(Math.PI / 2), hot), r1 = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .16, 28).rotateZ(Math.PI / 2), ink), r2 = r1.clone(); lens.position.z = .75; r1.position.set(0, .62, .28); r2.position.set(0, .62, -.36);
++				g.cam = new THREE.Group(); g.cam.scale.setScalar(1.35); g.cam.add(box, lens, r1, r2); const e = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: new THREE.Color(0xff5a1f).multiplyScalar(2), fog: false })), q = [], z = 5.5, h = Math.tan(c.fov * Math.PI / 360) * z, w = h * 9 / 16, k = [[-w, -h], [w, -h], [w, h], [-w, h]]; k.forEach(([x, y], i) => { q.push(0, 0, 1, x, y, z); const n = k[(i + 1) % 4]; q.push(x, y, z, n[0], n[1], z); }); e.geometry.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); g.cam.add(e); g.add(tube, g.cam); g.traverse(o => { o.userData.rig = true; o.castShadow = false; }); scene.add(g);
++			}
++			this.rig.cam.position.copy(c.eye); this.rig.cam.lookAt(c.target); const o = window.OVER; return { eye: new THREE.Vector3(...o.eye).lerp(new THREE.Vector3(...(o.eye2 ?? o.eye)), (t - window.PATH[0]) / (window.PATH[1] - window.PATH[0])), target: new THREE.Vector3(...o.target), fov: o.fov, aperture: 0 };
++		}
++		return c;
++	}
++
+ 	draw(material, to) { quad.material = material; this.renderer.setRenderTarget(to); this.renderer.render(quad, flatCam); }
+ 
+ 	/** Average `samples` passes of frame n and return it as a JPEG. */
+@@ -77,8 +93,9 @@
  		for (let s = 0; s < samples; s++) {
  			const k = s + 1, t = time + (samples > 1 ? (s + .5) / samples : 0) * this.shutter / this.fps;
  			U.time.value = t; U.pass.value = s; U.rand.value.set(halton(k, 2), halton(k, 3), halton(k, 5), halton(k, 7));
 -			show.update?.(t, s);
-+			show.update?.(t, s); if (window.MODE) { U.sweep.value = /flat|clay/.test(window.MODE) ? -.02 : -9; }
+-			const c = show.camera(t), a = 2 * Math.PI * halton(k, 3), rad = (c.aperture ?? 0) * Math.sqrt(halton(k, 2));
++			show.update?.(t, s); if (window.MODE) { U.sweep.value = /flat|clay|over/.test(window.MODE) ? -.02 : -9; }
 +			if (window.MODE === 'warm') { this.warmth ??= show.scene.children.concat().flatMap(o => { const l = []; o.traverse(q => q.isLight && l.push(q)); return l; }).filter(l => l !== this.sky && !l.isAmbientLight).map(l => (l.color.lerp(new THREE.Color(0xff6a1e), .8), l)); }
- 			const c = show.camera(t), a = 2 * Math.PI * halton(k, 3), rad = (c.aperture ?? 0) * Math.sqrt(halton(k, 2));
++			const c = this.view(show.camera(t), t), a = 2 * Math.PI * halton(k, 3), rad = (c.aperture ?? 0) * Math.sqrt(halton(k, 2));
  			lens.fov = c.fov ?? 35; lens.up.set(0, 1, 0); lens.position.copy(c.eye); lens.lookAt(c.target); lens.rotateZ(c.roll ?? 0); lens.updateMatrixWorld();
  			const dist = c.focus ?? lens.position.distanceTo(c.target), dx = rad * Math.cos(a), dy = rad * Math.sin(a);
-@@ -94,8 +95,10 @@
+ 			lens.translateX(dx); lens.translateY(dy); lens.updateMatrixWorld(); lens.updateProjectionMatrix();
+@@ -94,8 +111,10 @@
  			}
  			r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = true;      // once a pass, also when a mirror draws the scene first
  			show.before?.(r, lens, t, s);                 // mirrors and other extra renders
@@ -18,17 +43,17 @@
 -			this.add.uniforms.a.value = this.main.texture; this.add.uniforms.k.value = 1 / samples; this.draw(this.add, this.sum);
 +			const wx = window.MODE === 'dry' || window.MODE === 'rain', hid = [];
 +			if (wx) show.scene.traverse(o => { if (!(o.isMesh || o.isPoints || o.isSprite) || !o.visible) return; const u = o.material.uniforms ?? {}, w = !!(u.vel && u.len) || !!(u.soft && u.det); if (w === (window.MODE === 'dry')) { o.visible = false; hid.push(o); } });
-+			r.setRenderTarget(this.main); r.setClearColor(window.MODE === 'rain' ? 0 : show.clear ?? 0, 1); r.clear(); r.render(show.scene, lens);
++			r.setRenderTarget(this.main); r.setClearColor(/rain|wire/.test(window.MODE) ? 0 : show.clear ?? 0, 1); r.clear(); r.render(show.scene, lens);
 +			hid.forEach(o => { o.visible = true; }); this.add.uniforms.a.value = this.main.texture; this.add.uniforms.k.value = 1 / samples; this.draw(this.add, this.sum);
  		}
  		let from = this.sum.texture;
  		this.mips.forEach(([x, y], i) => {
-@@ -104,11 +107,11 @@
+@@ -104,11 +123,11 @@
  			u.a.value = y.texture; u.d.value.set(0, 1 / h); u.cut.value = 0; this.draw(this.blur, x); from = x.texture;
  			this.post.uniforms['b' + i].value = from;
  		});
 -		const p = this.post.uniforms, g = { exposure: 1, bloom: .5, vignette: .35, grain: .03, saturation: 1.05, contrast: 1.05, warmth: 0, fade: 1, streak: 0, lift: [0, 0, 0], gain: [1, 1, 1], ...show.grade?.(time) };
-+		const p = this.post.uniforms, g = { exposure: 1, bloom: .5, vignette: .35, grain: .03, saturation: 1.05, contrast: 1.05, warmth: 0, fade: 1, streak: 0, lift: [0, 0, 0], gain: [1, 1, 1], ...show.grade?.(time) }; if (window.MODE === 'warm') { g.warmth = (g.warmth ?? 0) + .2; g.gain = [1.12, .95, .76]; } if (window.MODE === 'clay') g.exposure *= .5; if (window.MODE === 'rain') g.lift = [0, 0, 0];
++		const p = this.post.uniforms, g = { exposure: 1, bloom: .5, vignette: .35, grain: .03, saturation: 1.05, contrast: 1.05, warmth: 0, fade: 1, streak: 0, lift: [0, 0, 0], gain: [1, 1, 1], ...show.grade?.(time) }; if (window.MODE === 'warm') { g.warmth = (g.warmth ?? 0) + .2; g.gain = [1.12, .95, .76]; } if (window.MODE === 'wire') Object.assign(g, { exposure: 1, bloom: .5, vignette: 0, lift: [0, 0, 0], gain: [1, 1, 1], streak: 0, saturation: 1, contrast: 1 }); if (window.MODE === 'clay') g.exposure *= .5; if (window.MODE === 'rain') g.lift = [0, 0, 0];
  		for (const k in g) if (Array.isArray(g[k])) p[k].value.fromArray(g[k]); else p[k].value = g[k];
  		p.a.value = this.sum.texture; p.seed.value = n % 97; p.fade.value = clamp(g.fade);
  		this.draw(this.post, null);
@@ -39,10 +64,11 @@
  		show.overlay(x, time, 1080, 1080 * height / width);       // lettering in 1080-wide units
 --- render.mjs
 +++ render.mjs
-@@ -33,14 +33,15 @@
+@@ -33,14 +33,16 @@
  });
  await page.goto(`http://127.0.0.1:${server.address().port}/page.html?scene=${scene}&w=${width}&h=${height}`);
  await page.waitForFunction(() => window.READY || window.FAILED);
++if (args.over) await page.evaluate(o => { Object.assign(window, JSON.parse(o)); }, args.over);
 +if (args.mode) await page.evaluate(m => { window.MODE = m; }, args.mode);
  const total = await page.evaluate(() => window.FAILED ? 0 : window.FILM.frames);
  if (!total) { console.log('The scene did not load.'); await browser.close(); process.exit(1); }

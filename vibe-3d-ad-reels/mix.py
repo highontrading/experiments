@@ -3,8 +3,8 @@ usage: python3 mix.py 1 silent.mp4 out.mp4"""
 import json, os, re, subprocess, sys, tempfile
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D); sys.path.insert(0, D); from timing import R, total
-SR, BPM = 48000, {"bed": 120, "bed_30": 110}
-MU = {1: ("bed_30", 0, 1.04, 2), 2: ("bed", 4, .98, -3), 3: ("bed", 0, 1.0, 0)}      # bed, first bar, tempo, semitones
+SR, BPM = 48000, {"bed": 120, "bed_30": 110, "bed_classy": 100}
+MU = {4: ("bed", 0, 1.0, 2), 5: ("bed_classy", 0, 1.08, -2), 6: ("bed_30", 0, 1.06, -1), 7: ("bed_classy", 0, 1.04, 1), 1: ("bed_30", 0, 1.04, 2), 2: ("bed", 4, .98, -3), 3: ("bed", 0, 1.0, 0)}      # bed, first bar, tempo, semitones
 
 
 def rd(f, af=None, pre=()):
@@ -23,7 +23,7 @@ def lufs(f):
 def bed(n, T):
     name, b0, tempo, semi = MU[n]; b = rd(f"music/{name}.mp3"); bar = 240 / BPM[name]; nb = int(len(b) / SR / bar - .35) if name == "bed_30" else int(round(len(b) / SR / bar)); lap = nb - nb % 2; need = int(np.ceil(T * tempo / bar)) + 1; xf = int(.012 * SR); o = np.zeros((int((need + 1) * bar * SR), 2), np.float32)
     for j in range(need):
-        a = int(round(((b0 + j) % lap) * bar * SR)); L = int(round(bar * SR)); s = b[a:a + L + xf].copy(); f = np.linspace(0, 1, xf)[:, None]
+        a = int(round(([0, 1, 2, 3, 4, 5, 6, 3][j % 8] if name == "bed_classy" else (b0 + j) % lap) * bar * SR)); L = int(round(bar * SR)); s = b[a:a + L + xf].copy(); f = np.linspace(0, 1, xf)[:, None]
         if j: s[:xf] *= f
         if len(s) > L: s[L:] *= f[::-1][:len(s) - L]
         p = int(round(j * bar * SR)); o[p:p + len(s)] += s
