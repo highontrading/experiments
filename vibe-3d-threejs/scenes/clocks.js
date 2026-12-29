@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MeshoptSimplifier as SIM } from '../node_modules/meshoptimizer/meshopt_simplifier.js';
 import { V, keys, drift, shake, smooth, clamp, mix, rng, U } from '../src/kit.js';
 import { place, model } from '../src/place.js';
-import { voice, sign, orange, phys } from '../src/reel.js';
+import { voice, sign, orange, phys, early } from '../src/reel.js';
 
 /* Three in the morning. One alarm clock, then hundreds. Time stops, and the whole pile flies away again. The fall is real physics (tools/flood.mjs). */
 export default async film => {
@@ -17,14 +17,14 @@ export default async film => {
 	src.updateMatrixWorld(true); const parts = []; src.traverse(o => { if (o.isMesh && !/Glass/i.test(o.material.name)) { const g = o.geometry.clone().applyMatrix4(o.matrixWorld); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); parts.push(g); } });
 	const geo = mergeGeometries(parts); await SIM.ready; const [ix] = SIM.simplify(new Uint32Array(geo.index.array), new Float32Array(geo.attributes.position.array), 3, Math.floor(geo.index.count * .36 / 3) * 3, .004); console.warn('clock triangles ' + geo.index.count / 3 + ' -> ' + ix.length / 3); geo.setIndex(new THREE.BufferAttribute(ix, 1));
 	const crowd = new THREE.InstancedMesh(geo, paint()(src.getObjectByProperty('isMesh', true).material), N), glass = new THREE.InstancedMesh(new THREE.CircleGeometry(.057, 24).translate(0, .065, .043), glassM, N), r = rng(3), tones = [0xff5a1e, 0xf4c02a, 0xf3e7d0, 0x3fa58c, 0xe8432e, 0x3a6fb4, 0xf39ab0, 0xf4efe4].map(c => new THREE.Color(c)); for (let i = 0; i < N; i++) crowd.setColorAt(i, tones[Math.floor(r() * tones.length)]);
-	crowd.castShadow = crowd.receiveShadow = true; crowd.frustumCulled = glass.frustumCulled = false; glass.renderOrder = 4; scene.add(crowd, glass);
+	crowd.castShadow = crowd.receiveShadow = true; crowd.frustumCulled = glass.frustumCulled = false; glass.renderOrder = 4; scene.add(crowd, glass); early(crowd);
 	const mold = new THREE.SpotLight(0xffc27a, 1, 0, .75, .8, 2), home = V(-1.5, 3.9, 1.5); mold.position.copy(home); mold.target.position.set(.05, .5, -1.4); mold.castShadow = true; mold.shadow.mapSize.setScalar(1024); mold.shadow.bias = -.0005; scene.add(mold, mold.target);
 	const moon = new THREE.SpotLight(0x86b4ff, 34, 0, .8, .9, 2); moon.position.set(1.4, 3.6, -3.1); moon.target.position.set(0, .4, -.8); scene.add(moon, moon.target);
 	const letters = await sign(scene, orange(), { size: .3, at: [0, 0, -.42], t0: CTA + .02, step: .1, fall: 3, keep: .3, depth: .34 });
 	const T1 = R.at('tweak'), FL = R.at('one', 3), sim = t => t < OR ? t : t < UP ? OR + (t - OR) * .012 : OR - Math.pow(Math.max(0, t - UP), 1.7) * 3.4;
 	const q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), p0 = V(), p1 = V(), m4 = new THREE.Matrix4(), one = V(S, S, S);
 	const eye = keys([[0, [.32, .62, .25]], [R.at('moving'), [.1, .75, .75]], [T1 + .3, [-.2, 1.05, 1.7]], [FL, [.0, 1.55, 2.35]], [OR, [.15, 1.75, 2.45]], [R.at('claude'), [.7, 1.55, 2.15]], [UP, [.35, 1.35, 1.9]], [UP + 1.6, [.0, .95, 2.0]], [CTA - .2, [-.1, .8, 1.35]], [CTA + .5, [.1, 1.2, 2.0]], [R.duration, [-.08, 1.12, 1.8]]]), aim = keys([[0, [0, .36, -1.35]], [R.at('moving'), [0, .42, -1.35]], [T1 + .3, [0, .62, -1.35]], [FL, [0, 1.05, -1.35]], [OR, [0, 1.25, -1.3]], [R.at('claude'), [-.05, 1.25, -1.1]], [UP, [0, 1.25, -1.2]], [UP + 1.6, [0, .75, -1.3]], [CTA - .2, [0, .45, -1.3]], [CTA + .5, [0, .5, -1.1]], [R.duration, [0, .48, -1.1]]]);
-	return { duration: R.duration, scene, lamps: [{ light: mold, home, size: .12 }],
+	return { duration: R.duration, scene, busy: [[T1 - .5, T1 + .3], [R.at('render') - .5, R.at('render') + .5], [FL, OR], [UP, UP + 1.5], [CTA - .6, CTA + .9]], lamps: [{ light: mold, home, size: .12 }],
 		update(t, s) {
 			P.update(t, s); const st = sim(t), f = clamp((st - START) * HZ, 0, F - 1.001), a = Math.floor(f), k = f - a, on = st >= START;
 			const ring = t < T1 - .5 ? smooth(.0, .1, t) * (1 - smooth(R.end('keyframes') - .1, R.end('keyframes') + .1, t)) : 0, pulse = .5 + .5 * Math.sign(Math.sin(t * 9)), jx = Math.sin(t * 150) * ring;

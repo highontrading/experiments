@@ -21,7 +21,7 @@ export default async film => {
 		foam: `(1. - smoothstep(.15, .9, abs(length(w.xz - vec2(0., ${Z.toFixed(2)})) - 1.0 - max(uTime - ${HIT.toFixed(3)}, 0.) * 1.5))) * smoothstep(0., .1, uTime - ${HIT.toFixed(3)}) * exp(-max(uTime - ${HIT.toFixed(3)}, 0.) * 1.1) * smoothstep(.42, .7, kf(vec3(w.xz * 3.2, uTime * .5))) * 1.3` });
 	const bob = (t, t0, a) => { const u = t - t0; return u < 0 ? 0 : -a * Math.exp(-u * 1.5) * Math.cos(u * 6.2) * (1 - Math.exp(-u * 9)) - .0; };
 	const eye = keys([[0, [.25, .62, .6]], [HIT, [.2, .62, .5]], [R.at("there's"), [-.9, .95, .1]], [W0, [-1.0, 1.25, .1]], [W1, [.6, 1.15, .2]], [D2, [.5, 1.3, .9]], [CTA, [.12, .95, 1.5]], [R.duration, [-.12, .8, 1.25]]]), aim = keys([[0, [0, 1.9, Z]], [HIT, [0, 1.35, Z]], [W0, [0, 1.3, Z]], [D2, [0, .95, Z]], [CTA, [0, .85, -5]], [R.duration, [0, .85, -5]]]);
-	return { duration: R.duration, scene, glow: 1.4,
+	return { duration: R.duration, scene, busy: [[HIT - .9, HIT + 1.1], [D2 - .8, D2 + 1.1], [CTA - .7, CTA + .9]], glow: 1.4,
 		update(t, s) {
 			P.update(t, s); const u = t - HIT, y = u < 0 ? 3.2 * u * u - u : 0;
 			big.position.set(0, (u < 0 ? y : 0) - .32 * smooth(-.02, .12, u) - .9 * (u > 0 ? Math.exp(-u * 3.4) * Math.sin(u * 8.5) : 0) + .05 * Math.sin(t * 2.1) * smooth(.8, 2, u), Z);

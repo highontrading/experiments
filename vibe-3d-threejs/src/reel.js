@@ -98,3 +98,9 @@ export function slabs(geo, heights) {
 }
 /** A scanned material with the extras of a physical one. */
 export const phys = (src, o = {}) => { const m = new THREE.MeshPhysicalMaterial(); (src.isMeshPhysicalMaterial ? m.copy(src) : THREE.MeshStandardMaterial.prototype.copy.call(m, src)); m.defines = { STANDARD: '', PHYSICAL: '' }; Object.assign(m, { shadowSide: THREE.DoubleSide, ...o }); return m; };
+
+/** Draws a crowded instanced mesh's depth first, so that hidden surfaces are never shaded. */
+export function early(m) {
+	const s = m.material, d = new THREE.MeshBasicMaterial({ colorWrite: false, side: s.side, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, ...(s.alphaTest ? { map: s.map, alphaTest: s.alphaTest } : {}) });
+	const o = new THREE.InstancedMesh(m.geometry, d, m.count); o.instanceMatrix = m.instanceMatrix; o.frustumCulled = false; o.renderOrder = m.renderOrder - 9; m.parent.add(o); return o;
+}

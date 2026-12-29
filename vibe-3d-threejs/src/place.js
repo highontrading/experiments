@@ -34,12 +34,12 @@ export async function place(film, scene, name, { height = 1.6, radius = 40, gain
 		/* where the line of sight meets the photographed ground, or else the far shell */
 		vec3 seen(vec3 E, vec3 d){ vec3 c = vec3(0., H, 0.); if (d.y < 0. && E.y > 0.) { vec3 P = E - d * (E.y / d.y); if (length(P.xz) < R) return look(normalize(P - c)); }
 			vec3 o = E - c; float r = sqrt(R * R + H * H), b = dot(o, d), s = b * b - dot(o, o) + r * r; return look(normalize(o + d * (-b + sqrt(max(s, 0.))))); }`;
-	const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { ...uniforms, soft: U.soft, uRand: U.rand },
-		vertexShader: 'varying vec3 w; void main(){ vec4 p = vec4(position + cameraPosition, 1.); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }', fragmentShader: PICTURE + `varying vec3 w; uniform float soft; uniform vec4 uRand; float hs(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+	const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { ...uniforms, soft: U.soft, uRand: U.rand },
+		vertexShader: 'varying vec3 w; void main(){ vec4 p = vec4(position + cameraPosition, 1.); w = p.xyz; gl_Position = (projectionMatrix * viewMatrix * p).xyww; }', fragmentShader: PICTURE + `varying vec3 w; uniform float soft; uniform vec4 uRand; float hs(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 			void main(){ vec3 d = normalize(w - cameraPosition); if (soft <= 0.) { gl_FragColor = vec4(seen(cameraPosition, d), 1.); return; }
 			vec3 x = normalize(vec3(-d.z, 0., d.x)), y = cross(x, d), c = vec3(0.); float h0 = hs(gl_FragCoord.xy), h1 = hs(gl_FragCoord.yx + 71.);      // fills the gaps between the lens positions, so blur is smooth
 			for (int i = 0; i < 4; i++) { float a = 6.2832 * fract(h0 + uRand.x + float(i) * .25), r = soft * sqrt((float(i) + fract(h1 + uRand.y)) * .25); c += min(seen(cameraPosition, normalize(d + (x * cos(a) + y * sin(a)) * r)), 4.); } gl_FragColor = vec4(c * .25, 1.); }` }));
-	dome.renderOrder = -20; dome.frustumCulled = false; group.add(dome);
+	dome.renderOrder = 1;      /* after the solid things, so only what you can see of it is worked out */ dome.frustumCulled = false; group.add(dome);
 	scene.environment = new THREE.PMREMGenerator(film.renderer).fromEquirectangular(env).texture; scene.environmentIntensity = k * skyGain;
 
 	const cam = (l, bias = 1) => { const s = l.shadow; l.castShadow = true; s.mapSize.setScalar(map); Object.assign(s.camera, { left: -shadow, right: shadow, top: shadow, bottom: -shadow, near: .1, far }); s.bias = -shadow / 900 / far * bias; s.normalBias = shadow / 700 * bias; s.radius = 3 * soft; group.add(l, l.target); return l; };

@@ -45,7 +45,7 @@ export default async film => {
 	const glow = new THREE.PointLight(0xffffff, 0, 0, 2); glow.position.set(0, 1.25, 1.3); scene.add(glow); const beamy = [0, 1].map(i => { const l = new THREE.SpotLight(0xfff0cf, 0, 0, .3, .8, 2); l.position.set(i ? .35 : -.35, .9, front); l.target.position.set(i ? 1.2 : -1.2, 0, 4.5); scene.add(l, l.target); return l; });
 	const tone = [[.5, .85, 1], [1, .65, .4], [1, .45, .35], [1, .55, .3], [1, .5, .25]];
 	const eye = keys([[0, [.55, .55, 2.9]], [1.1, [.35, .75, 3.9]], [2.7, [-.4, 1.1, 5.7]], [cuts[1], [-.75, 1.0, 5.3]], [cuts[2], [.55, 1.05, 5.1]], [cuts[4], [.95, .95, 5.4]], [CTA - 1.2, [-.35, 1.25, 5.2]], [CTA, [-.2, 1.3, 5.75]], [R.duration, [.12, 1.35, 5.45]]]), aim = keys([[0, [-.1, .75, 0]], [1.1, [0, .95, 0]], [2.7, [0, 1.6, 0]], [cuts[4], [0, 1.55, 0]], [CTA, [0, 1.56, 0]], [R.duration, [0, 1.56, 0]]]);
-	return { duration: R.duration, scene,
+	return { duration: R.duration, scene, busy: [[0, 3], [cuts[0] + .2, cuts[0] + 1.6], [BOOM - .1, BOOM + 1]],
 		update(t, s) {
 			P.update(t, s); let k = -1; cuts.slice(0, 4).forEach((c, i) => { if (t >= c) k = i; }); const mixAll = t > cuts[4] && t < CTA; if (mixAll) k = 0; if (t >= CTA) k = 4;
 			const last = [...cuts, CTA].filter(c => t >= c).at(-1) ?? -9, tear = t < cuts[0] ? 0 : Math.max(0, 1 - (t - last) / .16) + (mixAll ? .12 : 0); shared.which.value.set(k, tear, 0, mixAll ? 1 : 0);

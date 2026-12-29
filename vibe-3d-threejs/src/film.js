@@ -73,6 +73,7 @@ export class Film {
 	/** Average `samples` passes of frame n and return it as a JPEG. */
 	async render(n, samples = 12) {
 		const { renderer: r, lens, show, width, height } = this, time = n / this.fps;
+		if (samples > 9 && show.busy?.some(([a, b]) => time >= a && time <= b)) samples = Math.round(samples * 1.6);      // more passes where things move fast
 		r.setRenderTarget(this.sum); r.setClearColor(0, 0); r.clear();
 		for (let s = 0; s < samples; s++) {
 			const k = s + 1, t = time + (samples > 1 ? (s + .5) / samples : 0) * this.shutter / this.fps;

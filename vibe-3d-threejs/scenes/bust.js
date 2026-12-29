@@ -17,7 +17,7 @@ export default async film => {
 	const letters = await sign(scene, goldL, { size: .27, at: [0, 0, -1.85], t0: CTA + .02, step: .1, fall: 3, keep: .3, depth: .32 });
 	const wave = (t, i, t0, gap, len) => { const u = clamp((t - t0 - i * gap) / len); return u * u * u * (u * (6 * u - 15) + 10); };
 	const eye = keys([[0, [.05, 1.52, -1.25]], [R.at('here'), [-.1, 1.5, -1.0]], [A + .3, [-.5, 1.5, -.1]], [B, [-.75, 1.4, .5]], [B + 1.2, [-.3, 1.25, 1.75]], [C, [.65, 1.3, 1.7]], [CTA, [.25, 1.15, 1.35]], [R.duration, [-.12, 1.0, 1.05]]]), aim = keys([[0, [-.05, 1.46, -3]], [R.at('here'), [-.04, 1.44, -3]], [A + .3, [0, 1.3, -3]], [B, [0, 1.3, -3]], [B + 1.2, [0, 1.62, -3]], [C, [0, 1.6, -3]], [CTA, [0, .9, -2.8]], [R.duration, [0, .84, -2.8]]]);
-	return { duration: R.duration, scene, lamps: [{ light: key, home: key.position.clone(), size: .18 }],
+	return { duration: R.duration, scene, busy: [[A, A + 1.7], [B, B + 1.4], [C, C + 1], [CTA - .6, CTA + .9]], lamps: [{ light: key, home: key.position.clone(), size: .18 }],
 		update(t, s) {
 			P.update(t, s); const back = smooth(C, C + .75, t);
 			list.forEach((q, i) => { const j = N - i, twist = wave(t, i, A, .035, 1.15) * Math.PI * 2, open = wave(t, j, B, .028, .8) * (1 - wave(t, i, C, .028, .55)), air = Math.sin(t * 1.5 + i * .55);

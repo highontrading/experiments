@@ -19,7 +19,7 @@ export default async film => {
 	const front = new THREE.SpotLight(0xfff1df, 26, 0, .5, .9, 2), home = V(1.7, 3.2, .2); front.position.copy(home); front.target.position.set(0, .4, -3); front.castShadow = true; front.shadow.mapSize.setScalar(1024); front.shadow.bias = -.0005; scene.add(front, front.target);
 	const eye = keys([[0, [.95, .62, -1.75]], [M0 - .1, [.75, .55, -1.55]], [M0 + .6, [.5, 1.0, .9]], [R.at('lands'), [-.35, 1.15, 1.5]], [BARS - .3, [-.6, .8, .7]], [BARS + .7, [.0, 1.25, 1.6]], [R.at('tell'), [.55, 1.15, 1.3]], [MOOD + .5, [-.35, .8, 1.25]], [R.at('scene'), [.3, 1.05, 1.6]], [CTA + .5, [.1, 1.0, 1.75]], [R.duration, [-.12, .92, 1.5]]]), aim = keys([[0, [.32, .4, BZ]], [M0 - .1, [.2, .42, BZ]], [M0 + .6, [0, .7, BZ]], [R.at('lands'), [0, .8, BZ]], [BARS - .3, [0, .75, BZ]], [BARS + .7, [0, 1.0, BZ]], [MOOD + .5, [0, .95, BZ]], [R.at('scene'), [0, .95, BZ]], [CTA + .5, [0, .7, -3]], [R.duration, [0, .66, -3]]]);
 	const hop = (k, per, ph) => { const q = (((k - ph) % per) + per) % per / per, T = per * BEAT; return { y: 9.8 * T * T / 2 * q * (1 - q), q, T }; };
-	return { duration: R.duration, scene, lamps: [{ light: front, home, size: .2 }],
+	return { duration: R.duration, scene, busy: [[M0 - .1, M0 + 1.2], [CTA - .4, CTA + 2]], lamps: [{ light: front, home, size: .2 }],
 		update(t, s) {
 			const k = kOf(t), on = k >= 0, m = smooth(MOOD - .08, MOOD + .25, t), fr = Math.exp(-((k % 1) + (on ? 0 : 9)) * 4.2), bar = Math.exp(-((k % 4) + (on ? 0 : 9)) * 2.6);
 			P.uniforms.tint.value.setRGB(mix(1, .20, m), mix(1, .13, m), mix(1, .42, m)); P.strength = mix(1, .10, m); P.update(t, s); scene.environmentIntensity = ENV * mix(1, .2, m); front.intensity = mix(26, 15, m);
