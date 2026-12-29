@@ -12,3 +12,5 @@ reel-grain/*/build/
 reel-grain/*/out/*.mp4
 reel-mono/*/build/
 reel-mono/*/out/*.mp4
+reel-white/*/build/
+reel-white/*/out/*.mp4
