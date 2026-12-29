@@ -1,0 +1,4 @@
+/* The voice's words on the film clock, for node (src/reel.js does the same in the page). */
+import { readFileSync } from 'node:fs'; const D = import.meta.dirname, bare = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
+export function clock(name) { const w = JSON.parse(readFileSync(`${D}/vo/${name}.json`)), r = JSON.parse(readFileSync(`${D}/reels.json`))[name]; let off = r.lead; const seen = {}, words = w.map(([s, a, b]) => { seen[s] = (seen[s] ?? 0) + 1; for (const [g, n, d] of r.gaps) if (g === s && n === seen[s]) off += d; return [bare(s), a + off, b + off]; });
+	const f = (s, n) => { const l = words.filter(x => x[0] === bare(s)); if (!l[n - 1]) throw Error(`${name}: no "${s}" ${n}`); return l[n - 1]; }; return { words, at: (s, n = 1) => f(s, n)[1], end: (s, n = 1) => f(s, n)[2], duration: Math.round((words.at(-1)[2] + r.tail) * 24) / 24 }; }
