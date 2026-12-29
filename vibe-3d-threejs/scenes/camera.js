@@ -1,0 +1,35 @@
+import * as THREE from 'three';
+import { V, mat, mesh, keys, drift, smooth, clamp, mix, rng, puffs } from '../src/kit.js';
+import { place, model } from '../src/place.js';
+import { voice, sign, orange, phys } from '../src/reel.js';
+
+/* One product, four places. With every spin the whole world behind it changes, and so does the light on it. */
+export default async film => {
+	const scene = new THREE.Scene(), R = await voice('camera'), CTA = R.at('comment'), Z = -2.5, TOP = .92, S = 4.3;
+	const o = { shadow: 1.9, center: V(0, .7, Z), catcher: true }, sets = [];
+	for (const [n, more] of [['brown_photostudio_02', { height: 1.5, radius: 9, gain: 1.05 }], ['secluded_beach', { height: 1.55, radius: 30, gain: 2.9, bgGain: .62 }], ['ferndale_studio_12', { height: 1.5, radius: 8, gain: 1.6 }], ['snowy_forest_path_01', { height: 1.6, radius: 40, gain: .46 }]]) { const p = await place(film, scene, n, { ...o, ...more }); sets.push({ p, env: scene.environment, k: scene.environmentIntensity }); }
+	// when each world is on: the quick look at all four, one by one, then again when "the light changes"
+	const f = R.at('four'), cuts = [[0, 0], [f + .02, 1], [f + .24, 2], [f + .46, 3], [f + .7, 0], [R.at('beach') - .1, 1], [R.at('neon') - .1, 2], [R.at('snowy') - .1, 3], [R.at('in') - .02, 0], [R.at('new') - .02, 1], [R.at('light') - .05, 2], [R.at("that's") - .05, 3]];
+	const spins = cuts.slice(4).map(c => c[0]), turn = t => spins.reduce((a, c) => { const u = clamp((t - c + .34) / .68); return a + Math.PI * 2 * u * u * u * (u * (6 * u - 15) + 10); }, 0);
+	const top = new THREE.Group(); top.position.set(0, 0, Z); scene.add(top);
+	const col = new THREE.LatheGeometry([[0, 0], [.47, 0], [.485, .012], [.485, TOP - .02], [.48, TOP - .008], [.468, TOP], [0, TOP]].map(p => new THREE.Vector2(...p)), 96); col.computeVertexNormals(); const flat = col.toNonIndexed(); flat.computeVertexNormals();
+	const plinths = [mat({ color: 0xd9d4cc, rough: .85, vary: .1, bump: .6, scale: 7 }), mat({ color: 0xb99b74, rough: .95, vary: .3, bump: 1.6, scale: 6, stretch: [1, 5, 1] }), mat({ color: 0x07070a, rough: .12, roughVary: .08, vary: 0, bump: .05, clearcoat: 1, clearcoatRoughness: .05 }), mat({ color: 0x6f6a66, rough: .9, vary: .35, bump: 1.4, scale: 5, paint: `float sn = smoothstep(.55, .75, kn(kitP * 9.) * .5 + smoothstep(${(TOP - .22).toFixed(3)}, ${TOP.toFixed(3)}, kitP.y) * .8); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .9, .96), sn);` })];
+	const plinth = mesh(flat, plinths[0], { parent: top });
+	const tubes = new THREE.Group(); for (const [x, y, c, tilt] of [[-.62, 1.25, [9, .35, 5.2], .06], [.66, 1.5, [.3, 3.4, 9], -.05]]) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(.022, 1.5, 8, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(...c) })); m.position.set(x, y, Z - 1.5); m.rotation.z = tilt; tubes.add(m); } scene.add(tubes);
+	const cam = (await model('Camera_01')).clone(); cam.scale.setScalar(S); const g = new THREE.Group(); cam.position.set(0, 0, -.012 * S); g.add(cam); g.position.y = TOP; top.add(g);
+	cam.traverse(x => { if (x.name.includes('strap')) x.visible = false; if (!x.isMesh) return; if (x.material.name === 'Camera_01_lens') { x.material = new THREE.MeshPhysicalMaterial({ color: 0x0a0812, roughness: .02, metalness: 0, transparent: true, opacity: .32, clearcoat: 1, clearcoatRoughness: .01, iridescence: 1, iridescenceIOR: 1.9, iridescenceThicknessMinimum: 180, iridescenceThicknessMaximum: 420, envMapIntensity: 3.2 }); x.castShadow = false; } else if (x.material.name === 'Camera_01_body') { x.material = phys(x.material); x.material.clearcoat = .55; x.material.clearcoatRoughness = .16; } });
+	cam.traverse(x => { if (x.isMesh && x.material.name === 'Camera_01_strap') x.visible = false; });
+	const key = new THREE.SpotLight(0xffffff, 1, 0, .5, .9, 2), home = V(-1.7, 2.7, .3); key.position.copy(home); key.target.position.set(0, .75, -2.1); key.castShadow = true; key.shadow.mapSize.setScalar(1024); key.shadow.bias = -.0004; key.shadow.radius = 4; scene.add(key, key.target); const KEY = [[0xfff2e0, 26], [0xfff0d8, 34], [0xff5ad0, 30], [0xfff0dc, 46]];
+	const letters = await sign(scene, orange(), { size: .29, at: [0, 0, -1.35], t0: CTA + .02, step: .1, fall: 3, keep: .12, depth: .34 });
+	const r = rng(4), N = 620, fl = Array.from({ length: N }, () => [r(), r(), r(), r(), r()]), flakes = puffs(N, (i, t) => { const q = fl[i], v = .55 + q[3] * .5, y = 3.2 - ((q[1] * 3.2 + t * v) % 3.2); return { at: V((q[0] - .5) * 4.4 + .22 * Math.sin(t * .9 + q[4] * 6.3), y, -4.6 + q[2] * 6.2 + .15 * Math.sin(t * 1.3 + q[0] * 9)), size: .006 + .012 * q[4], alpha: .85 }; }, { color: 0xffffff, softness: .25, detail: .8, near: .45 }); scene.add(flakes);
+	const kick = puffs(108, (i, t) => { const j = i % 6, u = t - letters.hits[j]; if (u < 0 || u > 1.3) return null; const a = i * 2.4, h = (i * .618) % 1, k = 1 - Math.exp(-3.4 * u), m = letters.children[j].userData.home; return { at: V(m.x + Math.cos(a) * (.05 + .22 * k * h), Math.max(.01, .3 * h * k - .5 * u * u * h), -1.35 + Math.sin(a) * (.06 + .24 * k)), size: .03 + .09 * k * h, alpha: .5 * (1 - u / 1.3) }; }, { color: 0xeaf1fb, softness: 1.4, near: .4 }); scene.add(kick);
+	const eye = keys([[0, [-.12, 1.2, -1.32]], [f - .1, [.1, 1.24, -.9]], [f + .8, [.1, 1.36, .12]], [R.at('beach') + .3, [-.18, 1.44, .18]], [R.at('neon'), [-.2, 1.32, .2]], [R.at('snowy') + .3, [.2, 1.42, .22]], [R.at('in'), [-.1, 1.3, .0]], [R.at('new'), [.12, 1.42, .1]], [R.at('light') + .2, [.2, 1.28, .12]], [CTA - .3, [.0, 1.3, .7]], [CTA + .5, [.12, .84, 2.2]], [R.duration, [-.1, .78, 2.0]]]), aim = keys([[0, [.07, 1.06, Z]], [f - .1, [.05, 1.07, Z]], [f + .8, [0, 1.06, Z]], [CTA - .3, [0, 1.03, Z]], [CTA + .5, [0, .62, -2]], [R.duration, [0, .6, -2]]]);
+	const at = t => { let k = 0; for (const [c, i] of cuts) if (t >= c) k = i; return k; };
+	return { duration: R.duration, scene, lamps: [{ light: key, home, size: .22 }],
+		update(t, s) {
+			const k = at(t), q = sets[k]; sets.forEach(x => x.p.group.visible = x === q); scene.environment = q.env; scene.environmentIntensity = q.k; q.p.update(t, s); plinth.material = plinths[k]; key.color.set(KEY[k][0]); key.intensity = KEY[k][1];
+			g.rotation.y = -.42 + turn(t) + .1 * Math.sin(t * .8) + .28 * smooth(CTA - .2, CTA + .6, t); g.position.y = TOP + .0; tubes.visible = k === 2; flakes.visible = kick.visible = k === 3; if (k === 3) { flakes.set(t); kick.set(t); } letters.set(t);
+		},
+		camera: t => { const e = eye(t).add(drift(t, .008)), a = aim(t); return { eye: e, target: a, fov: 32, aperture: mix(.016, .03, smooth(.5, 1.6, t)), focus: t > CTA ? mix(e.distanceTo(V(0, 1.05, Z + .2)), e.distanceTo(V(0, .5, -1.6)), smooth(CTA, CTA + .5, t)) : e.distanceTo(V(0, 1.06, Z + .22)) }; },
+		grade: t => { const k = at(t), last = cuts.filter(c => t >= c[0]).at(-1)[0], fl = last ? Math.exp(-(t - last) * 16) : 0; return { exposure: [1, .95, 1.05, 1.0][k] * (1 + fl * .8), vignette: [.28, .3, .3, .3][k], grain: .02, saturation: [1.05, 1.12, 1.15, 1.08][k], contrast: 1.1, bloom: [.3, .35, .55, .3][k], warmth: [.02, .04, 0, -.01][k] }; } };
+};

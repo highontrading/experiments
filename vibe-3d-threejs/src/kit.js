@@ -36,7 +36,7 @@ export const shake = (t, t0, size = .1, hz = 11, damp = 6) => t < t0 ? V() : V(M
 /* ---------- surfaces ---------- */
 const CUT = 'uniform float uSweep; uniform vec2 kitScreen;\n', HIDE = 'if (uSweep > -1. && gl_FragCoord.x / kitScreen.x > uSweep) discard;';
 export const SCREEN = { value: new THREE.Vector2(1080, 1920) };
-export const U = { time: { value: 0 }, pass: { value: 0 }, rand: { value: new THREE.Vector4() }, sweep: { value: -9 }, sweepSoft: { value: .0015 } };
+export const U = { time: { value: 0 }, pass: { value: 0 }, rand: { value: new THREE.Vector4() }, sweep: { value: -9 }, sweepSoft: { value: .0015 }, soft: { value: 0 } };
 export const NOISE = `
 float kh(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float kn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);

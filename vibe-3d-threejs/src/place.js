@@ -34,8 +34,11 @@ export async function place(film, scene, name, { height = 1.6, radius = 40, gain
 		/* where the line of sight meets the photographed ground, or else the far shell */
 		vec3 seen(vec3 E, vec3 d){ vec3 c = vec3(0., H, 0.); if (d.y < 0. && E.y > 0.) { vec3 P = E - d * (E.y / d.y); if (length(P.xz) < R) return look(normalize(P - c)); }
 			vec3 o = E - c; float r = sqrt(R * R + H * H), b = dot(o, d), s = b * b - dot(o, o) + r * r; return look(normalize(o + d * (-b + sqrt(max(s, 0.))))); }`;
-	const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms,
-		vertexShader: 'varying vec3 w; void main(){ vec4 p = vec4(position + cameraPosition, 1.); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }', fragmentShader: PICTURE + 'varying vec3 w; void main(){ gl_FragColor = vec4(seen(cameraPosition, normalize(w - cameraPosition)), 1.); }' }));
+	const dome = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { ...uniforms, soft: U.soft, uRand: U.rand },
+		vertexShader: 'varying vec3 w; void main(){ vec4 p = vec4(position + cameraPosition, 1.); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }', fragmentShader: PICTURE + `varying vec3 w; uniform float soft; uniform vec4 uRand; float hs(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+			void main(){ vec3 d = normalize(w - cameraPosition); if (soft <= 0.) { gl_FragColor = vec4(seen(cameraPosition, d), 1.); return; }
+			vec3 x = normalize(vec3(-d.z, 0., d.x)), y = cross(x, d), c = vec3(0.); float h0 = hs(gl_FragCoord.xy), h1 = hs(gl_FragCoord.yx + 71.);      // fills the gaps between the lens positions, so blur is smooth
+			for (int i = 0; i < 4; i++) { float a = 6.2832 * fract(h0 + uRand.x + float(i) * .25), r = soft * sqrt((float(i) + fract(h1 + uRand.y)) * .25); c += min(seen(cameraPosition, normalize(d + (x * cos(a) + y * sin(a)) * r)), 4.); } gl_FragColor = vec4(c * .25, 1.); }` }));
 	dome.renderOrder = -20; dome.frustumCulled = false; group.add(dome);
 	scene.environment = new THREE.PMREMGenerator(film.renderer).fromEquirectangular(env).texture; scene.environmentIntensity = k * skyGain;
 
@@ -44,14 +47,18 @@ export async function place(film, scene, name, { height = 1.6, radius = 40, gain
 	const S = sun === null ? null : sun ?? (j.sun.E[0] + j.sun.E[1] > .01 ? { dir: j.sun.dir, E: j.sun.E } : null); let sunLamp;
 	if (S) { sunLamp = cam(new THREE.DirectionalLight(new THREE.Color(...S.E), sun ? 1 : k)); sunLamp.shadow.mapSize.setScalar(2048); sunLamp.shadow.radius = 1.5; }
 	const ground = new THREE.Color(...j.ground).multiplyScalar(k * skyGain); if (S) ground.add(new THREE.Color(...S.E).multiplyScalar((sun ? 1 : k) * Math.max(0, V(...S.dir).normalize().y)));
-	const out = { group, dome, uniforms, PICTURE, light: j, gain: k, sun: sunLamp, lamps, center: center.clone(), strength: 1,
+	const out = { group, dome, uniforms, PICTURE, light: j, gain: k, sun: sunLamp, lamps, center: center.clone(), strength: 1, far,
+		/** How much of the ground around center gets shadows (metres each way). */
+		reach(r) { if (this.now === r) return; this.now = r; this.far = r * 8; for (const l of [...lamps, sunLamp].filter(Boolean)) { Object.assign(l.shadow.camera, { left: -r, right: r, top: r, bottom: -r, far: r * 8 }).updateProjectionMatrix(); l.shadow.bias = -1 / 7200 * (l === sunLamp ? 1 : 1.5); l.shadow.normalBias = r / 700 * (l === sunLamp ? 1 : 1.5); } },
 		update(t, s = 0) {
-			lamps.forEach((l, i) => { const e = j.sky[(s * PER + i) % j.sky.length]; l.color.setRGB(e[3], e[4], e[5]); l.intensity = k * skyGain * out.strength / PER; l.target.position.copy(out.center); l.position.set(e[0], e[1], e[2]).multiplyScalar(far * .5).add(out.center); });
-			if (sunLamp) { const d = V(...S.dir).normalize(), w = S.size ?? .02; d.x += (halton(s + 1, 2) - .5) * w * 2; d.y += (halton(s + 1, 3) - .5) * w * 2; d.z += (halton(s + 1, 5) - .5) * w * 2; sunLamp.target.position.copy(out.center); sunLamp.position.copy(d.normalize().multiplyScalar(far * .5)).add(out.center); }
+			total.value.setRGB(...j.ground).multiplyScalar(k * skyGain * out.strength); if (S) total.value.add(new THREE.Color(...S.E).multiplyScalar((sun ? 1 : k) * Math.max(0, V(...S.dir).normalize().y)));
+			lamps.forEach((l, i) => { const e = j.sky[(s * PER + i) % j.sky.length]; l.color.setRGB(e[3], e[4], e[5]); l.intensity = k * skyGain * out.strength / PER; l.target.position.copy(out.center); l.position.set(e[0], e[1], e[2]).multiplyScalar(out.far * .5).add(out.center); });
+			if (sunLamp) { const d = V(...S.dir).normalize(), w = S.size ?? .02; d.x += (halton(s + 1, 2) - .5) * w * 2; d.y += (halton(s + 1, 3) - .5) * w * 2; d.z += (halton(s + 1, 5) - .5) * w * 2; sunLamp.target.position.copy(out.center); sunLamp.position.copy(d.normalize().multiplyScalar(out.far * .5)).add(out.center); }
 		} };
+	const total = { value: ground.clone() };
 	if (catcher) {      // the photographed ground, darkened exactly by the light the objects take away
 		const m = new THREE.ShadowMaterial({ transparent: true, depthWrite: false }); Object.assign(m, { blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, blendEquation: THREE.AddEquation });
-		m.onBeforeCompile = s => { s.uniforms.total = { value: ground }; s.fragmentShader = 'uniform vec3 total;\n' + s.fragmentShader.replace('gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );', `
+		m.onBeforeCompile = s => { s.uniforms.total = total; s.fragmentShader = 'uniform vec3 total;\n' + s.fragmentShader.replace('gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );', `
 			vec3 lost = vec3(0.), up = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz);
 			#if NUM_DIR_LIGHT_SHADOWS > 0
 			#pragma unroll_loop_start
@@ -69,7 +76,7 @@ export async function place(film, scene, name, { height = 1.6, radius = 40, gain
 /** The scene seen in a level mirror at height y. tex.value is the picture, view.value turns a world point into its place on it. Call draw(renderer, lens) from before(). */
 export function mirror(scene, { y = 0, size = [540, 960], hide = [], clear = 0 } = {}) {
 	const rt = new THREE.WebGLRenderTarget(...size, { type: THREE.HalfFloatType }), cam = new THREE.PerspectiveCamera(), view = { value: new THREE.Matrix4() }, flip = new THREE.Matrix4().makeScale(1, -1, 1), up = new THREE.Matrix4().makeTranslation(0, 2 * y, 0).multiply(flip), plane = new THREE.Plane(V(0, 1, 0), -y + .002);
-	return { tex: { value: rt.texture }, view, hide, draw(r, lens) {
+	return { tex: { value: rt.texture }, view, hide, level: { value: y }, rise(v) { this.level.value = v; up.makeTranslation(0, 2 * v, 0).multiply(flip); plane.constant = -v + .002; }, draw(r, lens) {
 		cam.projectionMatrix.copy(lens.projectionMatrix); cam.projectionMatrixInverse.copy(lens.projectionMatrixInverse); lens.updateMatrixWorld(); cam.matrixAutoUpdate = cam.matrixWorldAutoUpdate = false;
 		cam.matrixWorld.copy(up).multiply(lens.matrixWorld).multiply(flip); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); view.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
 		const was = hide.map(o => o.visible); hide.forEach(o => o.visible = false); r.clippingPlanes = [plane]; r.setRenderTarget(rt); r.setClearColor(0, clear); r.clear(); r.render(scene, cam); r.clippingPlanes = []; hide.forEach((o, i) => o.visible = was[i]);

@@ -80,7 +80,7 @@ export class Film {
 			show.update?.(t, s);
 			const c = show.camera(t), a = 2 * Math.PI * halton(k, 3), rad = (c.aperture ?? 0) * Math.sqrt(halton(k, 2));
 			lens.fov = c.fov ?? 35; lens.up.set(0, 1, 0); lens.position.copy(c.eye); lens.lookAt(c.target); lens.rotateZ(c.roll ?? 0); lens.updateMatrixWorld();
-			const dist = c.focus ?? lens.position.distanceTo(c.target), dx = rad * Math.cos(a), dy = rad * Math.sin(a);
+			const dist = c.focus ?? lens.position.distanceTo(c.target); U.soft.value = samples > 1 ? (c.aperture ?? 0) / dist * 1.15 / Math.sqrt(samples) : 0; const dx = rad * Math.cos(a), dy = rad * Math.sin(a);
 			lens.translateX(dx); lens.translateY(dy); lens.updateMatrixWorld(); lens.updateProjectionMatrix();
 			const h = 2 * dist * Math.tan(lens.fov * Math.PI / 360), w = h * lens.aspect, e = lens.projectionMatrix.elements;
 			e[8] += -2 * dx / w + (halton(k, 5) - .5) * 2 / width; e[9] += -2 * dy / h + (halton(k, 7) - .5) * 2 / height;

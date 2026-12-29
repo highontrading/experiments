@@ -4,3 +4,5 @@ out/
 __pycache__/
 assets/places/
 assets/models/
+assets/film/
+assets/sim/
