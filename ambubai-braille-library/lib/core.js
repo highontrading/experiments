@@ -106,6 +106,7 @@ const DOTWAYS = {
   navy:  { base: "#0D2A4E", light: "#2A4D7C", dark: "#061730", shadow: "0,5,20", sh: 0.6 },
   ink:   { base: "#046BD2", light: "#6DB3F5", dark: "#023F7D", shadow: "4,40,100", sh: 0.35 },
   mari:  { base: "#FFB23F", light: "#FFE2A8", dark: "#D9861A", shadow: "120,60,0", sh: 0.35 },
+  gold:  { base: "#E3B35E", light: "#FFF3CF", dark: "#9C6B22", shadow: "0,0,0", sh: 0.6 },
 };
 const SPR = {};
 const R0 = 64;
@@ -247,8 +248,8 @@ function textBlock(c, t, o) {
   // o: {lines, x, y, size, lh, align, color, accent, font:'serif'|'sans', weight, times:[...] | start, stagger,
   //     dur, out:[a,b], rise, blur, tracking, alpha}
   const size = o.size, lh = o.lh || size * 1.08, align = o.align || "center";
-  const fontN = o.font === "sans" ? F.sans(size, o.weight || 600) : F.serif(size);
-  const fontI = o.font === "sans" ? F.sans(size, o.weight || 600) : F.serifI(size);
+  const fontN = o.fontN ? o.fontN(size) : o.font === "sans" ? F.sans(size, o.weight || 600) : F.serif(size);
+  const fontI = o.fontI ? o.fontI(size) : o.font === "sans" ? F.sans(size, o.weight || 600) : F.serifI(size);
   const dur = o.dur || 0.6, rise = o.rise ?? size * 0.32, blurMax = o.blur ?? 12;
   const outQ = o.out ? ss(o.out[0], o.out[1], t) : 0;
   if (outQ >= 1) return;

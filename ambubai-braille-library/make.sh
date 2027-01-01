@@ -2,6 +2,7 @@
 # Build everything:  ./make.sh            film + carousel
 #                    ./make.sh film       the 60 s film      -> out/film/six_dots_ambubai_60s.mp4
 #                    ./make.sh carousel   the 5 slides       -> out/carousel/slide_0N.mp4
+#                    ./make.sh newyear    New Year 2027 carousel -> out/newyear/slide_0N.mp4
 #                    ./make.sh stills     film contact sheet  -> build/film/contact_sheet.jpg
 #                    ./make.sh encode     re-encode the film from existing frames
 # Needs: node + playwright (Chromium), python3 + numpy scipy pillow, ffmpeg, imagemagick (montage).
@@ -61,7 +62,23 @@ carousel() {
   echo "-> out/carousel/"
 }
 
+newyear() {   # the New Year 2027 carousel -> out/newyear/
+  mkdir -p out/newyear
+  for s in 1 2 3 4 5; do
+    rm -rf "build/newyear/s0$s"
+    node render.js --page "newyear/stage.html?s=$s" --out "build/newyear/s0$s" --jobs 4
+    ffmpeg -loglevel error -y -framerate 30 -i "build/newyear/s0$s/f%04d.png" \
+      -c:v libx264 -profile:v high -preset slow -crf 21 -pix_fmt yuv420p -r 30 -movflags +faststart "out/newyear/slide_0$s.mp4"
+    ffmpeg -loglevel error -y -i "build/newyear/s0$s/f0190.png" -q:v 2 "out/newyear/still_0$s.jpg"
+  done
+  list=$(mktemp)
+  for s in 1 2 3 4 5; do echo "file '$PWD/out/newyear/slide_0$s.mp4'" >> "$list"; done
+  ffmpeg -loglevel error -y -f concat -safe 0 -i "$list" -vf scale=720:-2 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart out/newyear/preview_all_slides.mp4
+  rm -f "$list"; echo "-> out/newyear/"
+}
+
 case "$WHAT" in
+  newyear) newyear ;;
   film|encode) film ;;
   carousel) carousel ;;
   all) film; carousel ;;

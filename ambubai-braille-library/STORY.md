@@ -91,3 +91,37 @@ Slides are silent (add music in Instagram when posting).
 - Donate: in-kind gifts (Braille slates, talking watches, white canes…), 80G.
 - The school's video "braille library opening program" (title card dated 19-12-2024): all footage.
 - Photographs from the website are kept in `assets/img` (used by v1).
+
+---
+
+# HAPPY 2027, IN SIX DOTS: New Year carousel (`out/newyear/slide_01.mp4 … slide_05.mp4`)
+
+A 5-slide video carousel for 1 January 2027. The hook is a puzzle: "2027" in gold raised Braille
+that the viewer can't read, and the girls can. Serif only: Instrument Serif (headlines, gold
+italics) and Fraunces (text). Navy night, gold, champagne and the school's sky blue; the
+confetti and fireworks are made of dots. Footage from the library-opening video in arched frames.
+
+| Slide | Copy | What moves |
+| --- | --- | --- |
+| 1 · Hook | [2027 in Braille] Can you *read* this? / *Our girls can.* / swipe to read it → | Gold dots rise cell by cell; fireworks; the youngest girls in an arch. |
+| 2 · Reveal | # 2 0 2 7 / It says *Happy 2027.* / The # is the number sign. Every letter, number and wish has its own pattern of dots. | Fingertips reading Braille; each cell is decoded under it; *happy new year* in Braille. |
+| 3 · New chapter | A NEW YEAR, A NEW CHAPTER / They begin 2027 with a *library of their own.* / opened 19 December 2024 | The LIBRARY door and the shelves rise in gold-framed arches. |
+| 4 · Wish list | Our wishes for *2027*, from all of us at Ambubai School: i. More Braille books *on every shelf.* ii. Every girl reading *on her own.* iii. More voices *on stage.* | Each wish slides in with its own footage (shelves, fingertips, singing). |
+| 5 · CTA | *Happy New Year* / Start 2027 with a gift *they can read.* / [Gift a Braille book] / ambubaischoolforblindgirls.org · 80G | Fireworks over the whole school in an arch; "2027" in outline behind. |
+
+Braille is correct Grade 1: "2027" = number sign (3-4-5-6), b, j, b, g.
+
+### Post caption (ready to paste)
+
+> Can you read the first slide? Our girls can. It says Happy 2027. ✨
+>
+> We begin this year with a Braille library of our own, and a wish: more Braille books on every
+> shelf, every girl reading on her own, and more voices on stage.
+>
+> Start 2027 with a gift they can read: gift a Braille book at ambubaischoolforblindgirls.org
+> (donations eligible under 80G).
+>
+> Happy New Year from all of us at Mathoshree Ambubai Residential School for Blind Girls, Kalaburagi.
+>
+> #HappyNewYear2027 #Braille #BrailleLibrary #InclusiveEducation #VisuallyImpaired #GirlsEducation
+> #Kalaburagi #NGOIndia #NewYearWishes
