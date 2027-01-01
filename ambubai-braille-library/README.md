@@ -10,7 +10,7 @@ Girls, about its new Braille library. The story, script and sources are in [STOR
 | `out/carousel/slide_01.mp4 … slide_05.mp4` | the carousel: five 1080x1350 (4:5) video slides, 6.5 s each, silent |
 | `out/carousel/still_0N.jpg` | the finished frame of each slide |
 | `out/carousel/preview_all_slides.mp4` | all five back to back, to check the swipe-through |
-| `out/newyear/slide_01.mp4 … slide_05.mp4` | the New Year 2027 carousel: five 1080x1350 video slides, 6.5 s each, serif type (`./make.sh newyear`) |
+| `out/newyear/slide_01.mp4 … slide_05.mp4` | the New Year 2027 carousel: five 1080x1350 video slides with music, 6.5 s each, serif type (`./make.sh newyear`; `./make.sh newyear audio` re-mixes without re-rendering) |
 
 ## How it is made
 
@@ -29,6 +29,7 @@ Type: Anton (display), Inter (labels), Caveat (hand-written notes), all OFL.
 | `tools_music.py` | generates the score with ElevenLabs Music from a section plan |
 | `carousel/slides.js` | the five carousel slides |
 | `newyear/slides.js` | the New Year 2027 carousel (Instrument Serif + Fraunces, gold Braille, dot fireworks) |
+| `newyear/sound.py` | its sound: the ElevenLabs score (`build/newyear/audio/score.mp3`) plus chimes and fireworks |
 | `render.js` | renders any stage page to PNG frames on 4 parallel pages |
 | `prep_images.py` | grades and upscales the school's photos (`assets/img`) into `build/img` |
 | `tools_clips.sh` | cuts and grades the 18 shots from the opening video into `assets/clips` (needs the video: `yt-dlp https://www.youtube.com/watch?v=6fGFMNTlHRU`) |

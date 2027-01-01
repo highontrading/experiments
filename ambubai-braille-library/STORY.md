@@ -111,6 +111,12 @@ confetti and fireworks are made of dots. Footage from the library-opening video 
 
 Braille is correct Grade 1: "2027" = number sign (3-4-5-6), b, j, b, g.
 
+**Music.** One 32.5 s New Year score from ElevenLabs Music (music box and celesta, then piano,
+strings and bells, lifting on the wish list and resolving on the last slide), cut into one 6.5 s
+segment per slide so it carries on as people swipe. Designed sound on top: a glassy chime as each
+gold Braille cell rises, whoosh and crackle for every firework, a shimmer for "happy new year" in
+Braille. Mastered to −14 LUFS across the set (`preview_all_slides.mp4` plays it continuously).
+
 ### Post caption (ready to paste)
 
 > Can you read the first slide? Our girls can. It says Happy 2027. ✨

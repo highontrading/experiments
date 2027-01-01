@@ -2,6 +2,10 @@ build/*
 !build/vo/
 !build/sfx/
 !build/music/
+!build/newyear/
+build/newyear/*
+!build/newyear/audio/
+build/newyear/audio/*.wav
 build/vo/l??.wav
 build/vo/l??_t.wav
 node_modules

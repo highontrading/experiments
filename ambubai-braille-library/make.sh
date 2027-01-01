@@ -62,23 +62,38 @@ carousel() {
   echo "-> out/carousel/"
 }
 
-newyear() {   # the New Year 2027 carousel -> out/newyear/
-  mkdir -p out/newyear
+newyear() {   # the New Year 2027 carousel with its score -> out/newyear/
+  mkdir -p out/newyear build/newyear/audio
+  [[ -f build/newyear/audio/score.wav ]] || ffmpeg -loglevel error -y -i build/newyear/audio/score.mp3 -ar 48000 -ac 2 build/newyear/audio/score.wav
+  python3 newyear/sound.py
+  # one master across all five slides (-14 LUFS), then one segment per slide so the music carries on across the swipe
+  m=$(ffmpeg -hide_banner -i build/newyear/audio/mix.wav -af loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+  g() { echo "$m" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
+  ffmpeg -loglevel error -y -i build/newyear/audio/mix.wav -af "loudnorm=I=-14:TP=-2.0:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true,alimiter=limit=0.71:attack=2:release=60:level=disabled" -ar 48000 build/newyear/audio/master.wav
   for s in 1 2 3 4 5; do
-    rm -rf "build/newyear/s0$s"
-    node render.js --page "newyear/stage.html?s=$s" --out "build/newyear/s0$s" --jobs 4
+    if [[ "${2:-}" != "audio" ]]; then
+      rm -rf "build/newyear/s0$s"
+      node render.js --page "newyear/stage.html?s=$s" --out "build/newyear/s0$s" --jobs 4
+    fi
     ffmpeg -loglevel error -y -framerate 30 -i "build/newyear/s0$s/f%04d.png" \
-      -c:v libx264 -profile:v high -preset slow -crf 21 -pix_fmt yuv420p -r 30 -movflags +faststart "out/newyear/slide_0$s.mp4"
+      -c:v libx264 -profile:v high -preset slow -crf 21 -pix_fmt yuv420p -r 30 "build/newyear/v0$s.mp4"
+    fi_=0.06; [[ $s == 1 ]] && fi_=0.01
+    fo=0.35; [[ $s == 5 ]] && fo=0.05
+    ffmpeg -loglevel error -y -ss "$(python3 -c "print(($s-1)*6.5)")" -t 6.5 -i build/newyear/audio/master.wav \
+      -af "afade=t=in:d=$fi_,afade=t=out:st=$(python3 -c "print(6.5-$fo)"):d=$fo" "build/newyear/audio/seg0$s.wav"
+    ffmpeg -loglevel error -y -i "build/newyear/v0$s.mp4" -i "build/newyear/audio/seg0$s.wav" -map 0:v -map 1:a \
+      -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "out/newyear/slide_0$s.mp4"
     ffmpeg -loglevel error -y -i "build/newyear/s0$s/f0190.png" -q:v 2 "out/newyear/still_0$s.jpg"
   done
   list=$(mktemp)
-  for s in 1 2 3 4 5; do echo "file '$PWD/out/newyear/slide_0$s.mp4'" >> "$list"; done
-  ffmpeg -loglevel error -y -f concat -safe 0 -i "$list" -vf scale=720:-2 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart out/newyear/preview_all_slides.mp4
+  for s in 1 2 3 4 5; do echo "file '$PWD/build/newyear/v0$s.mp4'" >> "$list"; done
+  ffmpeg -loglevel error -y -f concat -safe 0 -i "$list" -i build/newyear/audio/master.wav -map 0:v -map 1:a -vf scale=720:-2 \
+    -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart out/newyear/preview_all_slides.mp4
   rm -f "$list"; echo "-> out/newyear/"
 }
 
 case "$WHAT" in
-  newyear) newyear ;;
+  newyear) newyear "$@" ;;
   film|encode) film ;;
   carousel) carousel ;;
   all) film; carousel ;;
