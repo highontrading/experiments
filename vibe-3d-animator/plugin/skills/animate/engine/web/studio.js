@@ -16,8 +16,8 @@ export const E = {
 	/** already moving on the first frame and still gliding on the last: for cameras */
 	glide: x => x * .55 + (1 - Math.cos(Math.PI * x)) / 2 * .45,
 };
-/** A wobble that starts at t0 with full strength and dies away: for squash, tilt, antennas, liquids. */
-export const settle = (t, t0, size = 1, hz = 3, damp = 6) => t < t0 ? 0 : size * Math.exp(-damp * (t - t0)) * Math.cos(2 * Math.PI * hz * (t - t0));
+/** A wobble that starts at t0, is at full strength one frame later and dies away: for squash, tilt, antennas, liquids. */
+export const settle = (t, t0, size = 1, hz = 3, damp = 6) => t < t0 ? 0 : size * Math.min(1, (t - t0) / .035) * Math.exp(-damp * (t - t0)) * Math.cos(2 * Math.PI * hz * (t - t0));
 /** Height of a jump from t0 that lasts `time` seconds. */
 export const hop = (t, t0, height, time) => { const x = (t - t0) / time; return x <= 0 || x >= 1 ? 0 : 4 * height * x * (1 - x); };
 /** Height of something dropped from `height` which touches the ground at t0, then bounces. keep = speed kept by each bounce. */
@@ -56,7 +56,7 @@ export function shots(list) {
 	return t => {
 		const s = S.findLast(s => t >= s.t0 - 1e-5) ?? S[0], x = (E[s.ease ?? 'glide'])(seg(t, s.t0, s.t0 + s.time)), eye = pair(s.eye, x, true).clone(), target = pair(s.target, x, true).clone(), d = eye.distanceTo(target);
 		if (s.hand) { eye.add(drift(t, s.hand, 1, s.t0)); target.add(drift(t, s.hand * .6, .8, s.t0 + 4)); }
-		for (const [t0, size = .05] of s.shake ?? []) if (t >= t0) { const u = t - t0, k = size * Math.exp(-7 * u) * d * .1; eye.add(V(Math.sin(u * 71) * k * .6, Math.cos(u * 57) * k, 0)); target.add(V(Math.sin(u * 63 + 1) * k * .5, Math.cos(u * 49) * k, 0)); }
+		for (const [t0, size = .05] of s.shake ?? []) if (t >= t0) { const u = t - t0, k = size * Math.exp(-7 * u) * d * .1; eye.add(V(Math.sin(u * 71) * k * .6, -Math.sin(u * 57) * k, 0)); target.add(V(Math.sin(u * 63 + 1) * k * .5, -Math.sin(u * 49) * k, 0)); }
 		const f = s.focus; return { eye, target, lens: (pair(s.lens, x) ?? 30) * (s.room ?? 1), aperture: pair(s.aperture, x) ?? 0, roll: pair(s.roll, x) ?? 0, focus: f === undefined || typeof f === 'number' ? f : f.isVector3 || f.length === 3 && typeof f[0] === 'number' ? f : pair(f, x, Array.isArray(f[0])) };
 	};
 }
@@ -126,7 +126,7 @@ const MOODS = {
 	dark: { sky: [0x8fa4d8, .22], key: [[-.75, .7, .25], 0xffe9d0, 3.4, 2], rim: [[.8, .5, -.8], 0x9db8ff, 3.4], base: 0x040406, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xfff0dd, 1.8], [[-5, 3, 1], [1.2, 8], 0xfff0dd, 8], [[5, 3, -2], [1, 8], 0xa8c0ff, 8], [[0, 7, -3], [5, 2], 0xffffff, 2]] },
 	night: { sky: [0x5068b8, .35], key: [[.5, .9, -.3], 0x90a8ff, 1.2, 2], rim: [[-.7, .5, -.8], 0x7f95ff, 1.6], base: 0x05070f, boxes: [[[-1.5, 3.2, 8], [8, 4], 0x8fa4e8, 1.2], [[0, 7, -3], [8, 4], 0x6f86e0, 1.6], [[-5, 2, 3], [2, 4], 0xffb870, 1.5]] },
 	golden: { sky: [0x9fb4e8, .5], key: [[-.9, .42, .2], 0xffb060, 3.6, 1.2], rim: [[.5, .4, -.9], 0xffd090, 1.5], base: 0x30304a, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xffe0c0, 2.2], [[-6, 1.5, -1.5], [3, 3], 0xffb868, 10], [[0, 6, 2], [8, 6], 0x9fb8f0, 1.4]] },
-	bold: { sky: [0xffffff, .95], key: [[-.5, .9, .5], 0xffffff, 1.9, .8], rim: [[.8, .6, -.5], 0xffffff, .6], base: 0x888888, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xffffff, 3], [[-4, 5, 4], [6, 6], 0xffffff, 4], [[5, 3, 2], [3, 6], 0xffffff, 3]] },
+	bold: { sky: [0xffffff, .95], key: [[-.5, .9, .5], 0xffffff, 1.9, .8], rim: [[.8, .6, -.5], 0xffffff, .6], base: 0x888888, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xffffff, 1], [[-4, 5, 4], [6, 6], 0xffffff, 4], [[5, 3, 2], [3, 6], 0xffffff, 3]] },
 };
 /**
  * The lights of a scene in one call. Spread the result into what the scene returns:  ...lights(film, scene, 'soft')

@@ -407,9 +407,9 @@ def render(d, quality, jobs):
 
 
 def encode(frames, fps, T, sound, dest, draft):
-    run_ffmpeg(["-v", "error", "-framerate", fps, "-i", frames / "%05d.jpg", "-i", sound, "-map", "0:v", "-map", "1:a", "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
+    run_ffmpeg(["-v", "error", "-framerate", fps, "-i", "%05d.jpg", "-i", sound.resolve(), "-map", "0:v", "-map", "1:a", "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
                 "-c:v", "libx264", "-profile:v", "high", "-preset", "veryfast" if draft else "slow", "-crf", "24" if draft else "17", "-maxrate", "24M", "-bufsize", "36M",
-                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "256k", "-t", f"{T:.4f}", "-movflags", "+faststart", dest])
+                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "256k", "-t", f"{T:.4f}", "-movflags", "+faststart", dest.resolve()], cwd=frames)
 
 
 def sound(d):
