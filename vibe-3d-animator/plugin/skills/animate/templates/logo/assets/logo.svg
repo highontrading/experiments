@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440">
+<path fill="#e4572e" d="M20 20h90a100 100 0 0 1 100 100v90h-90a100 100 0 0 1-100-100z"/>
+<path fill="#1f5c4d" d="M420 20v90a100 100 0 0 1-100 100h-90v-90a100 100 0 0 1 100-100z"/>
+<path fill="#f0a92b" d="M20 420v-90a100 100 0 0 1 100-100h90v90a100 100 0 0 1-100 100z"/>
+<circle fill="#1d2b3a" cx="325" cy="325" r="95"/>
+</svg>

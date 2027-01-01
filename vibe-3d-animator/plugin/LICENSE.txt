@@ -1,0 +1,11 @@
+VIBE 3D ANIMATOR LICENCE
+
+1. You may install and use Vibe 3D Animator on computers you own or control, for yourself or your business.
+2. The videos you make are yours. You may use them commercially and for clients, with no credit to Vibe 3D Animator. This includes videos made from the built-in templates.
+3. You may change the plugin for your own use.
+4. You may not resell, share, publish or give away the plugin or its source files, or use them to make a competing product.
+5. Third-party parts keep their own licences (see THIRD-PARTY.md). Nothing here limits the rights those licences give you.
+6. You are responsible for the words, pictures, logos, 3D models, recordings and music you add, and for having the right to use them.
+7. The plugin is provided as is, without warranty, as far as the law allows. Your legal consumer rights are not affected.
+
+This is a plain-language starting text. The seller should have it reviewed for the countries they sell in.
