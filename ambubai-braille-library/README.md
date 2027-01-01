@@ -1,6 +1,6 @@
-# Six Dots: Ambubai School Braille library campaign
+# Six Dots: Matoshree Ambubai Residential School Braille library campaign
 
-A sample impact film and video carousel for Mathoshree Ambubai Residential School for Blind
+A sample impact film and video carousel for Matoshree Ambubai Residential School for Blind
 Girls, about its new Braille library. The story, script and sources are in [STORY.md](STORY.md).
 
 | Output | What it is |

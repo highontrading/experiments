@@ -30,7 +30,7 @@ function bgPale(c) {
 function chrome(c, t, dark) {
   const a = ss(0, 0.3, t), fg = dark ? "#fff" : P.navy;
   c.save(); c.globalAlpha = a; c.fillStyle = "#fff"; c.beginPath(); c.arc(92, 92, 34, 0, Math.PI * 2); c.fill(); c.drawImage(IMG.logo, 62, 62, 60, 60); c.restore();
-  FX.caps(c, "AMBUBAI SCHOOL FOR BLIND GIRLS", 142, 101, { size: 22, color: fg, align: "left", tracking: 2.5, alpha: a });
+  FX.caps(c, "MATOSHREE AMBUBAI RESIDENTIAL SCHOOL FOR BLIND GIRLS", 138, 100, { size: 17, color: fg, align: "left", tracking: 1.5, alpha: a });
   FX.caps(c, `${SN}/5`, 1000, 101, { size: 24, color: fg, align: "right", tracking: 1, alpha: a });
   for (let i = 0; i < 5; i++) {
     const x = 540 + (i - 2) * 34, y = 1300;

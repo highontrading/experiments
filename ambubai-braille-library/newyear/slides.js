@@ -97,7 +97,7 @@ function goldBraille(c, t, lay, t0, r, st = 0.12, labels = null) {
 function chrome(c, t) {
   const a = ss(0, 0.3, t);
   c.save(); c.globalAlpha = a; c.fillStyle = "#fff"; c.beginPath(); c.arc(92, 92, 32, 0, Math.PI * 2); c.fill(); c.drawImage(IMG.logo, 64, 64, 56, 56); c.restore();
-  K.label(c, "Ambubai School for Blind Girls", 140, 101, { font: FR(26, 600), color: G.champ, align: "left", alpha: a });
+  K.label(c, "Matoshree Ambubai Residential School for Blind Girls", 136, 101, { font: FR(23, 600), color: G.champ, align: "left", alpha: a });
   K.label(c, `${SN} / 5`, 1000, 101, { font: FRI(26), color: G.champ, align: "right", alpha: a });
   for (let i = 0; i < 5; i++) {
     const x = 540 + (i - 2) * 32, y = 1308;
@@ -171,7 +171,7 @@ const WISH = [
 function slide4(c, t) {
   night(c, t, 0.12); confetti(c, t, 0.3);
   serif(c, t, { lines: ["Our wishes", "for *2027*"], x: 80, y: 300, size: 124, lh: 118, align: "left", times: tl(0.2, 4, 0.13) });
-  K.label(c, "from all of us at Ambubai School", 80, 480, { font: FRI(30), color: G.sky, align: "left", alpha: ss(0.8, 1.2, t) });
+  K.label(c, "from all of us at Matoshree Ambubai Residential School", 80, 480, { font: FRI(30), color: G.sky, align: "left", alpha: ss(0.8, 1.2, t) });
   WISH.forEach((w, i) => {
     const y = 650 + i * 225, at = 1.0 + i * 0.45, p = spring(t, at, 0.7, 5, 7);
     if (p <= 0) return;

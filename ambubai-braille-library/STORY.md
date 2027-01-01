@@ -1,6 +1,6 @@
 # SIX DOTS: the story (v2)
 
-A sample impact campaign for **Mathoshree Ambubai Residential School for Blind Girls**
+A sample impact campaign for **Matoshree Ambubai Residential School for Blind Girls**
 (Kalaburagi, Karnataka; a unit of the Hyderabad Karnataka Disabled Welfare Society), built
 around the opening of the school's **Braille library on 19 December 2024**.
 
@@ -74,7 +74,7 @@ Slides are silent (add music in Instagram when posting).
 > Most of these girls will never see this post. But give them six dots, and they'll read the
 > whole world.
 >
-> On 19 December 2024, the girls of Mathoshree Ambubai Residential School for Blind Girls in
+> On 19 December 2024, the girls of Matoshree Ambubai Residential School for Blind Girls in
 > Kalaburagi opened a Braille library of their own. Help us fill the shelves: gift a Braille book,
 > a Braille slate or a talking watch at ambubaischoolforblindgirls.org (donations eligible under 80G).
 >
@@ -106,7 +106,7 @@ confetti and fireworks are made of dots. Footage from the library-opening video 
 | 1 · Hook | [2027 in Braille] Can you *read* this? / *Our girls can.* / swipe to read it → | Gold dots rise cell by cell; fireworks; the youngest girls in an arch. |
 | 2 · Reveal | # 2 0 2 7 / It says *Happy 2027.* / The # is the number sign. Every letter, number and wish has its own pattern of dots. | Fingertips reading Braille; each cell is decoded under it; *happy new year* in Braille. |
 | 3 · New chapter | A NEW YEAR, A NEW CHAPTER / They begin 2027 with a *library of their own.* / opened 19 December 2024 | The LIBRARY door and the shelves rise in gold-framed arches. |
-| 4 · Wish list | Our wishes for *2027*, from all of us at Ambubai School: i. More Braille books *on every shelf.* ii. Every girl reading *on her own.* iii. More voices *on stage.* | Each wish slides in with its own footage (shelves, fingertips, singing). |
+| 4 · Wish list | Our wishes for *2027*, from all of us at Matoshree Ambubai Residential School: i. More Braille books *on every shelf.* ii. Every girl reading *on her own.* iii. More voices *on stage.* | Each wish slides in with its own footage (shelves, fingertips, singing). |
 | 5 · CTA | *Happy New Year* / Start 2027 with a gift *they can read.* / [Gift a Braille book] / ambubaischoolforblindgirls.org · 80G | Fireworks over the whole school in an arch; "2027" in outline behind. |
 
 Braille is correct Grade 1: "2027" = number sign (3-4-5-6), b, j, b, g.
@@ -121,7 +121,7 @@ Braille is correct Grade 1: "2027" = number sign (3-4-5-6), b, j, b, g.
 > Start 2027 with a gift they can read: gift a Braille book at ambubaischoolforblindgirls.org
 > (donations eligible under 80G).
 >
-> Happy New Year from all of us at Mathoshree Ambubai Residential School for Blind Girls, Kalaburagi.
+> Happy New Year from all of us at Matoshree Ambubai Residential School for Blind Girls, Kalaburagi.
 >
 > #HappyNewYear2027 #Braille #BrailleLibrary #InclusiveEducation #VisuallyImpaired #GirlsEducation
 > #Kalaburagi #NGOIndia #NewYearWishes

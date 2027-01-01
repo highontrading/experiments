@@ -1,4 +1,4 @@
-// SIX DOTS (v2): a 60 s impact film for Mathoshree Ambubai Residential School for Blind Girls.
+// SIX DOTS (v2): a 60 s impact film for Matoshree Ambubai Residential School for Blind Girls.
 // 1080x1920. Real footage from the school's library-opening video (19 Dec 2024), bold condensed type,
 // cut to the beat of the score. Timings come from build/timeline.js (VO words + beats).
 (function () {
@@ -399,7 +399,7 @@ function Mn(c, t) {
   const e = spring(t, 55.5, 0.6, 6, 7), a2 = ss(55.8, 56.2, t), a3 = ss(56.0, 56.4, t);
   if (e > 0) { c.save(); c.globalAlpha = clamp(e * 2); c.translate(540, 1550); c.scale(clamp(e, 0, 1.1), clamp(e, 0, 1.1));
     c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, 68, 0, Math.PI * 2); c.fill(); c.drawImage(IMG.logo, -62, -62, 124, 124); c.restore(); }
-  FX.caps(c, "MATHOSHREE AMBUBAI RESIDENTIAL SCHOOL", 540, 1680, { size: 26, tracking: 2, alpha: a2 });
+  FX.caps(c, "MATOSHREE AMBUBAI RESIDENTIAL SCHOOL", 540, 1680, { size: 26, tracking: 2, alpha: a2 });
   FX.caps(c, "FOR BLIND GIRLS \u00b7 KALABURAGI", 540, 1716, { size: 26, tracking: 2, alpha: a2 });
   K.label(c, "ambubaischoolforblindgirls.org", 540, 1782, { font: S(38, 800), color: P.yellow, alpha: a3 });
   K.label(c, "Donations are eligible for tax exemption under 80G", 540, 1828, { font: S(24, 500), color: "#fff", alpha: a3 * 0.75 });
