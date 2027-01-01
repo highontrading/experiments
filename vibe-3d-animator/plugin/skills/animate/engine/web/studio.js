@@ -47,6 +47,7 @@ export function arrive(o, t, t1, { from = [0, 3, 0], turn = [0, 0, 0], time = .7
 /**
  * A list of shots, each with its own move:
  *   camera: shots([{ time: 3, eye: [[0, 1, 9], [0, 1.2, 7]], target: [0, 1, 0], lens: 28 }, { time: 2, ... }])
+ * room makes the view wider without touching the rest, for other picture shapes: room: film.shape === 'tall' ? 1 : 1.25.
  * eye, target, lens, focus, aperture, roll take one value or [from, to]. ease: a name from E. shake: [[time in the film, size], ...]. hand: size of the handheld drift.
  */
 export function shots(list) {
@@ -56,12 +57,14 @@ export function shots(list) {
 		const s = S.findLast(s => t >= s.t0 - 1e-5) ?? S[0], x = (E[s.ease ?? 'glide'])(seg(t, s.t0, s.t0 + s.time)), eye = pair(s.eye, x, true).clone(), target = pair(s.target, x, true).clone(), d = eye.distanceTo(target);
 		if (s.hand) { eye.add(drift(t, s.hand, 1, s.t0)); target.add(drift(t, s.hand * .6, .8, s.t0 + 4)); }
 		for (const [t0, size = .05] of s.shake ?? []) if (t >= t0) { const u = t - t0, k = size * Math.exp(-7 * u) * d * .1; eye.add(V(Math.sin(u * 71) * k * .6, Math.cos(u * 57) * k, 0)); target.add(V(Math.sin(u * 63 + 1) * k * .5, Math.cos(u * 49) * k, 0)); }
-		const f = s.focus; return { eye, target, lens: pair(s.lens, x) ?? 30, aperture: pair(s.aperture, x) ?? 0, roll: pair(s.roll, x) ?? 0, focus: f === undefined || typeof f === 'number' ? f : f.isVector3 || f.length === 3 && typeof f[0] === 'number' ? f : pair(f, x, Array.isArray(f[0])) };
+		const f = s.focus; return { eye, target, lens: (pair(s.lens, x) ?? 30) * (s.room ?? 1), aperture: pair(s.aperture, x) ?? 0, roll: pair(s.roll, x) ?? 0, focus: f === undefined || typeof f === 'number' ? f : f.isVector3 || f.length === 3 && typeof f[0] === 'number' ? f : pair(f, x, Array.isArray(f[0])) };
 	};
 }
 
 /* ---------- materials ---------- */
 const P = (base, o) => mat({ ...base, ...o });
+/** Metal shows only what it reflects, so it gets a stronger reflection than the rest of the set. */
+const shiny = c => new THREE.Color(c).multiplyScalar(1.6);
 /** Surfaces which already look right. Any option of mat() can be changed: look.clay(0xff7733, { rough: .5 }). */
 export const look = {
 	clay: (color = 0xe07a4b, o) => P({ color, rough: .72, vary: .06, roughVary: .1, bump: .5, scale: 2.4, sheen: .35, sheenRoughness: .6, sheenColor: new THREE.Color(color).lerp(new THREE.Color(0xffffff), .5) }, o),
@@ -70,14 +73,14 @@ export const look = {
 	gloss: (color = 0xd8232a, o) => P({ color, rough: .25, vary: .01, roughVary: .03, bump: 0, clearcoat: 1, clearcoatRoughness: .04 }, o),
 	rubber: (color = 0x222428, o) => P({ color, rough: .78, vary: .05, bump: .18, scale: 9 }, o),
 	ceramic: (color = 0xf1ece2, o) => P({ color, rough: .3, vary: .025, roughVary: .08, bump: .1, scale: 1.5, clearcoat: .8, clearcoatRoughness: .12 }, o),
-	metal: (color = 0xc9ccd1, o) => P({ color, metal: 1, rough: .32, vary: .03, roughVary: .12, bump: .04, scale: 4 }, o),
-	brushed: (color = 0xb9bdc4, o) => P({ color, metal: 1, rough: .36, vary: .06, roughVary: .2, bump: .1, scale: 5, stretch: [.25, 14, .25] }, o),
-	chrome: (o) => P({ color: 0xf2f4f7, metal: 1, rough: .05, vary: 0, roughVary: .02, bump: 0 }, o),
-	gold: (o) => P({ color: 0xffc15a, metal: 1, rough: .2, vary: .02, roughVary: .08, bump: .02 }, o),
-	copper: (o) => P({ color: 0xe08a5b, metal: 1, rough: .26, vary: .05, roughVary: .12, bump: .03 }, o),
-	glass: (color = 0xffffff, o) => P({ color, rough: .02, vary: 0, roughVary: 0, bump: 0, transmission: 1, thickness: .25, ior: 1.48, attenuationDistance: 1.2, attenuationColor: new THREE.Color(color), specularIntensity: 1, envMapIntensity: 1.2 }, o),
+	metal: (color = 0xc9ccd1, o) => P({ color: shiny(color), metal: 1, rough: .32, vary: .03, roughVary: .12, bump: .04, scale: 4 }, o),
+	brushed: (color = 0xb9bdc4, o) => P({ color: shiny(color), metal: 1, rough: .36, vary: .06, roughVary: .2, bump: .1, scale: 5, stretch: [.25, 14, .25] }, o),
+	chrome: (o) => P({ color: shiny(0xf2f4f7), metal: 1, rough: .05, vary: 0, roughVary: .02, bump: 0 }, o),
+	gold: (o) => P({ color: shiny(0xffc15a), metal: 1, rough: .2, vary: .02, roughVary: .08, bump: .02 }, o),
+	copper: (o) => P({ color: shiny(0xe08a5b), metal: 1, rough: .26, vary: .05, roughVary: .12, bump: .03 }, o),
+	glass: (color = 0xffffff, o) => P({ color, rough: .02, vary: 0, roughVary: 0, bump: 0, transmission: 1, thickness: .25, ior: 1.48, attenuationDistance: 1.2, attenuationColor: new THREE.Color(color), specularIntensity: 1 }, o),
 	/** What is inside a glass: perfume, juice, tea. Put it in a look.glass() shape; two glass surfaces cannot see each other, so this one is not glass itself. */
-	liquid: (color = 0xf0a040, o) => P({ color, rough: .08, vary: 0, roughVary: 0, bump: 0, envMapIntensity: .6, uniforms: { lc: { value: new THREE.Color(color) } }, head: 'uniform vec3 lc;', paint: 'float rim_ = pow(1. - abs(normalize(vNormal).z), 1.4); diffuseColor.rgb *= .45; glow = lc * lc * .16 + lc * rim_ * .5;' }, o),
+	liquid: (color = 0xf0a040, o) => P({ color, rough: .08, vary: 0, roughVary: 0, bump: 0, uniforms: { lc: { value: new THREE.Color(color) } }, head: 'uniform vec3 lc;', paint: 'float rim_ = pow(1. - abs(normalize(vNormal).z), 1.4); diffuseColor.rgb *= .45; glow = lc * lc * .16 + lc * rim_ * .5;' }, o),
 	frosted: (color = 0xffffff, o) => P({ color, rough: .38, vary: 0, roughVary: .03, bump: .02, transmission: 1, thickness: .4, ior: 1.45, attenuationDistance: 1, attenuationColor: new THREE.Color(color) }, o),
 	wood: (color = 0xa8703f, o) => P({ color, rough: .55, vary: .06, roughVary: .15, bump: .25, scale: 1.6, stretch: [1, 1, 1], head: '', paint: 'vec3 q = kitP * vec3(7., 7., .7); float ring = sin((length(q.xy + kn(q * .5) * 1.6) + kn(q * .3) * 2.) * 4.2); float fibre = kn(kitP * vec3(60., 60., 3.)); diffuseColor.rgb *= mix(.8, 1.08, smoothstep(-.9, .9, ring)) * mix(.88, 1.06, fibre); height = ring * .06 + fibre * .4; rough_ += (1. - fibre) * .12;' }, o),
 	fabric: (color = 0xc44b4f, o) => P({ color, rough: .95, vary: .08, bump: .35, scale: 3, sheen: 1, sheenRoughness: .5, sheenColor: new THREE.Color(color).lerp(new THREE.Color(0xffffff), .35), paint: 'vec3 w = kitP * 190.; float weave = sin(w.x) * sin(w.y + w.z) ; diffuseColor.rgb *= .92 + .12 * weave; height = weave * .25 + .5;' }, o),
@@ -116,14 +119,14 @@ export function backdrop(scene, { color = 0xe8ded0, radius = 9, height = 40, cur
 	m.position.y = y; m.receiveShadow = true; m.castShadow = false; scene.add(m); return m;
 }
 const MOODS = {
-	// key: direction, colour, power. The boxes are what shiny things reflect.
-	soft: { sky: [0xe9eeff, .75], key: [[-.75, .8, .5], 0xfff1df, 2.3, 2], rim: [[.7, .55, -.8], 0xffffff, .8], base: 0x55524e, boxes: [[[-5, 4, 4], [5, 6], 0xfff4e6, 5], [[6, 3, 1], [2, 7], 0xe8efff, 4], [[0, 7, -2], [7, 4], 0xffffff, 3], [[3, 2, -6], [3, 5], 0xffffff, 3]] },
-	warm: { sky: [0xffdcc0, .5], key: [[-.85, .62, .45], 0xffd0a0, 2.6, 1.6], rim: [[.8, .4, -.7], 0xffb070, 1.2], base: 0x3a2a20, boxes: [[[-5, 3, 4], [4, 6], 0xffd9a8, 6], [[6, 2, -1], [2, 6], 0xff9a5a, 4], [[0, 7, 0], [6, 4], 0xffead2, 2]] },
-	product: { sky: [0xffffff, .6], key: [[-.6, .9, .5], 0xffffff, 1.9, 3], rim: [[.9, .5, -.6], 0xffffff, 1.6], base: 0x141414, boxes: [[[-4.5, 2.5, 2.5], [1.6, 9], 0xffffff, 9], [[4.5, 2.5, 1.5], [1.1, 9], 0xffffff, 9], [[0, 7, 1], [6, 3], 0xffffff, 4], [[0, 2, -7], [9, 5], 0xffffff, 1.2]] },
-	dark: { sky: [0x8fa4d8, .22], key: [[-.75, .7, .25], 0xffe9d0, 3.4, 2], rim: [[.8, .5, -.8], 0x9db8ff, 3.4], base: 0x040406, boxes: [[[-5, 3, 1], [1.2, 8], 0xfff0dd, 8], [[5, 3, -2], [1, 8], 0xa8c0ff, 8], [[0, 7, -3], [5, 2], 0xffffff, 2]] },
-	night: { sky: [0x5068b8, .35], key: [[.5, .9, -.3], 0x90a8ff, 1.2, 2], rim: [[-.7, .5, -.8], 0x7f95ff, 1.6], base: 0x05070f, boxes: [[[0, 7, -3], [8, 4], 0x6f86e0, 1.6], [[-5, 2, 3], [2, 4], 0xffb870, 1.5]] },
-	golden: { sky: [0x9fb4e8, .5], key: [[-.9, .42, .2], 0xffb060, 3.6, 1.2], rim: [[.5, .4, -.9], 0xffd090, 1.5], base: 0x30304a, boxes: [[[-6, 1.5, -1.5], [3, 3], 0xffb868, 10], [[0, 6, 2], [8, 6], 0x9fb8f0, 1.4]] },
-	bold: { sky: [0xffffff, .95], key: [[-.5, .9, .5], 0xffffff, 1.9, .8], rim: [[.8, .6, -.5], 0xffffff, .6], base: 0x888888, boxes: [[[-4, 5, 4], [6, 6], 0xffffff, 4], [[5, 3, 2], [3, 6], 0xffffff, 3]] },
+	// key: direction, colour, power. The boxes are what shiny things reflect; the first one is behind the camera, so that flat metal facing us is not black.
+	soft: { sky: [0xe9eeff, .75], key: [[-.75, .8, .5], 0xfff1df, 2.3, 2], rim: [[.7, .55, -.8], 0xffffff, .8], base: 0x55524e, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xfffaf2, 3], [[-5, 4, 4], [5, 6], 0xfff4e6, 5], [[6, 3, 1], [2, 7], 0xe8efff, 4], [[0, 7, -2], [7, 4], 0xffffff, 3], [[3, 2, -6], [3, 5], 0xffffff, 3]] },
+	warm: { sky: [0xffdcc0, .5], key: [[-.85, .62, .45], 0xffd0a0, 2.6, 1.6], rim: [[.8, .4, -.7], 0xffb070, 1.2], base: 0x3a2a20, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xffe2c0, 2.4], [[-5, 3, 4], [4, 6], 0xffd9a8, 6], [[6, 2, -1], [2, 6], 0xff9a5a, 4], [[0, 7, 0], [6, 4], 0xffead2, 2]] },
+	product: { sky: [0xffffff, .6], key: [[-.6, .9, .5], 0xffffff, 1.9, 3], rim: [[.9, .5, -.6], 0xffffff, 1.6], base: 0x141414, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xffffff, 3], [[-4.5, 2.5, 2.5], [1.6, 9], 0xffffff, 9], [[4.5, 2.5, 1.5], [1.1, 9], 0xffffff, 9], [[0, 7, 1], [6, 3], 0xffffff, 4], [[0, 2, -7], [9, 5], 0xffffff, 1.2]] },
+	dark: { sky: [0x8fa4d8, .22], key: [[-.75, .7, .25], 0xffe9d0, 3.4, 2], rim: [[.8, .5, -.8], 0x9db8ff, 3.4], base: 0x040406, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xfff0dd, 1.8], [[-5, 3, 1], [1.2, 8], 0xfff0dd, 8], [[5, 3, -2], [1, 8], 0xa8c0ff, 8], [[0, 7, -3], [5, 2], 0xffffff, 2]] },
+	night: { sky: [0x5068b8, .35], key: [[.5, .9, -.3], 0x90a8ff, 1.2, 2], rim: [[-.7, .5, -.8], 0x7f95ff, 1.6], base: 0x05070f, boxes: [[[-1.5, 3.2, 8], [8, 4], 0x8fa4e8, 1.2], [[0, 7, -3], [8, 4], 0x6f86e0, 1.6], [[-5, 2, 3], [2, 4], 0xffb870, 1.5]] },
+	golden: { sky: [0x9fb4e8, .5], key: [[-.9, .42, .2], 0xffb060, 3.6, 1.2], rim: [[.5, .4, -.9], 0xffd090, 1.5], base: 0x30304a, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xffe0c0, 2.2], [[-6, 1.5, -1.5], [3, 3], 0xffb868, 10], [[0, 6, 2], [8, 6], 0x9fb8f0, 1.4]] },
+	bold: { sky: [0xffffff, .95], key: [[-.5, .9, .5], 0xffffff, 1.9, .8], rim: [[.8, .6, -.5], 0xffffff, .6], base: 0x888888, boxes: [[[-1.5, 3.2, 8], [8, 4], 0xffffff, 3], [[-4, 5, 4], [6, 6], 0xffffff, 4], [[5, 3, 2], [3, 6], 0xffffff, 3]] },
 };
 /**
  * The lights of a scene in one call. Spread the result into what the scene returns:  ...lights(film, scene, 'soft')

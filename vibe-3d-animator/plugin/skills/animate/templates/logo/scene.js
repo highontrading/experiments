@@ -19,7 +19,7 @@ export default async film => {
 
 	return {
 		duration: T, scene, ...light,
-		camera: shots([{ time: T, eye: [[-2.6, 2.3, 7.6], [.5, 1.9, 7.1]], target: [[0, low + high * .47, 0], [0, low + high * .4, 0]], lens: [28, 26], aperture: .04, focus: [0, 1.6, .3], shake: [[LOCK, .1]], hand: .006 }]),
+		camera: shots([{ time: T, room: film.shape === 'tall' ? 1 : 1.25, eye: [[-2.6, 2.3, 7.6], [.5, 1.9, 7.1]], target: [[0, low + high * .47, 0], [0, low + high * .4, 0]], lens: [28, 26], aperture: .04, focus: [0, 1.6, .3], shake: [[LOCK, .1]], hand: .006 }]),
 		update(t) {
 			pieces.forEach((p, i) => { const s = i % 2 ? 1 : -1; arrive(p, t, land[i], { from: [s * .5, 3.4, .25], turn: [.5, s * .9, s * .7], time: .55, over: .012 }); p.position.z += .16 * (1 - E.inOut(seg(t, LOCK - .16, LOCK))) * s; });      // not quite flush until they lock
 			all.scale.y = 1 - settle(t, LOCK, .012, 5, 12);

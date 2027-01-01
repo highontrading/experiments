@@ -35,13 +35,13 @@ export default async film => {
 
 	// leaves between the sun and the set, so their shadows move over the stone
 	const r = rng(7), leaf = new THREE.Shape(); leaf.moveTo(0, 0); leaf.quadraticCurveTo(.16, .35, 0, 1); leaf.quadraticCurveTo(-.16, .35, 0, 0);
-	const leaves = Array.from({ length: 3 }, (_, b) => { const g = new THREE.Group(), home = light.lamps[0].home.clone().sub(V(0, 1, 0)).normalize().multiplyScalar(4.6); g.position.set(home.x + (b - 1) * .9, home.y + 1.9 + b * .5, home.z - (b - 1) * .9); g.rotation.set(.3, r() * 6, 2.5 + b * .35);
+	const leaves = Array.from({ length: 3 }, (_, b) => { const g = new THREE.Group(), home = light.lamps[0].home.clone().sub(V(0, 1, 0)).normalize().multiplyScalar(4.6); g.position.set(home.x + (b - 1) * .9, home.y + (film.shape === 'tall' ? 1.9 : 2.5) + b * .5, home.z - (b - 1) * .9); g.rotation.set(.3, r() * 6, 2.5 + b * .35);
 		many(new THREE.ShapeGeometry(leaf), look.leaf(), Array.from({ length: 22 }, (_, i) => ({ at: [0, i * .12, 0], turn: [r() * .4, 0, (i % 2 ? 1 : -1) * (.9 + r() * .25)], size: .9 - i * .025 })), g); scene.add(g); return g; });
 	const air = motes({ amount: 60, area: [3, 2.5, 2], center: [0, 1.8, .6], size: .007, alpha: .5, loop: T }); scene.add(air);
 
 	return {
 		duration: T, scene, ...light, room: 'small',
-		camera: shots([{ time: T, eye: [[-1.7, 1.9, 6.2], [.7, 1.65, 4.9]], target: [[0, 1.55, 0], [0, 1.42, 0]], lens: [26, 25], aperture: .05, focus: [-.05, 1.4, .3], hand: .006 }]),
+		camera: shots([{ time: T, room: film.shape === 'tall' ? 1 : 1.28, eye: [[-1.7, 1.9, 6.2], [.7, 1.65, 4.9]], target: [[0, 1.55, 0], [0, 1.42, 0]], lens: [26, 25], aperture: .05, focus: [-.05, 1.4, .3], hand: .006 }]),
 		update(t) {
 			const down = E.inOut(seg(t, .15, CLICK - .2)), press = E.in2(seg(t, CLICK - .2, CLICK));
 			cap.position.y = H + .015 + mix(1.5, .12, down) * (1 - press); cap.rotation.y = mix(2.6, 0, E.out3(seg(t, .1, CLICK))); cap.rotation.z = .1 * (1 - down);
@@ -49,7 +49,7 @@ export default async film => {
 			leaves.forEach((g, i) => { g.rotation.z = 2.5 + i * .35 + .05 * Math.sin(t * 1.1 + i * 2); }); air.set(t);
 			scene.environmentRotation.y = mix(-.9, .9, E.soft(seg(t, CLICK - .5, T)));      // the reflections slide over the glass and the gold
 		},
-		grade: () => ({ exposure: .95, bloom: .45, vignette: .4, warmth: .02, contrast: 1.08 }),
+		grade: () => ({ exposure: .95, bloom: .26, vignette: .4, warmth: .02, contrast: 1.08 }),
 		sound: [{ t: .9, s: 'air', gain: .22, dur: 1.5 }, { t: CLICK, s: 'latch', gain: .7 }, { t: CLICK, s: 'clink', gain: .22, pitch: .7 }, { t: CLICK + .1, s: 'chime', gain: .42, pitch: .75 }, { t: 3.3, s: 'sparkle', gain: .16, pan: .2 }],
 		ambience: { s: 'birds', gain: .05 }, music: { style: 'elegant', gain: .45 },
 	};

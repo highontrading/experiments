@@ -31,7 +31,7 @@ export default async film => {
 
 	return {
 		duration: T, scene, ...light,
-		camera: shots([{ time: T, eye: [[-1.9, 1.35, 6.2], [1.1, 1.75, 5.5]], target: [[0, .95, 0], [0, high * .5 + .02, 0]], lens: [30, 27], aperture: .06, focus: [0, high * .5, .9], shake: [[LAST, .12]], hand: .006 }]),
+		camera: shots([{ time: T, room: film.shape === 'tall' ? 1 : 1.1, eye: [[-1.9, 1.35, 6.2], [1.1, 1.75, 5.5]], target: [[0, .95, 0], [0, high * .5 + .02, 0]], lens: [30, 27], aperture: .06, focus: [0, high * .5, .9], shake: [[LAST, .12]], hand: .006 }]),
 		update(t) {
 			const p = press(t);
 			stack.forEach((o, i) => { const fall = .42, k = 1 - E.in2(seg(t, o.t - fall, o.t)), here = t >= o.t ? p : 0; o.g.visible = t > o.t - fall || i === 0 && t >= 0; o.g.position.y = .17 + (o.y - .17) * (1 - p) + k * 3.2; o.g.rotation.x = k * .35 * (i % 2 ? 1 : -1); o.g.rotation.z = k * .25 + settle(t, o.t, .03, 4, 7); const s = 1 + here * .45; o.g.scale.set(s, 1 - here, s); });

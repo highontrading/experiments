@@ -17,7 +17,7 @@ export default async film => {
 
 	return {
 		duration: T, scene, ...light,
-		camera: shots([{ time: T, eye: [[-1.3, .7, 8.3], [.9, 1.5, 7.9]], target: [[0, y * .5, 0], [0, y * .47, 0]], lens: 29, aperture: .03, focus: [0, 1.4, .4], ease: 'glide', shake: SLAM.map((t, i) => [t, .2 + i * .15]) }]),
+		camera: shots([{ time: T, room: film.shape === 'tall' ? 1 : 1.25, eye: [[-1.3, .7, 8.3], [.9, 1.5, 7.9]], target: [[0, y * .5, 0], [0, y * .47, 0]], lens: 29, aperture: .03, focus: [0, 1.4, .4], ease: 'glide', shake: SLAM.map((t, i) => [t, .2 + i * .15]) }]),
 		update(t) {
 			fall.set(t); balls.forEach(b => { b.mesh.visible = t >= b.from; });
 			lines.forEach((w, n) => { const at = SLAM[n] ?? SLAM.at(-1) + (n - 1) * .3, k = 1 - E.in2(seg(t, at - .34, at)), base = lines.slice(0, n).reduce((s, q) => s + q.userData.height + .05, 0); w.position.y = base + k * 3.9; w.rotation.z = k * (n % 2 ? .12 : -.12);

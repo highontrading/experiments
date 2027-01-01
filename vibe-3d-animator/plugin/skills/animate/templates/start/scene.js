@@ -21,10 +21,10 @@ export default async film => {
 
 	return {
 		duration: T, scene, ...light,
-		camera: shots([{ time: T, eye: [[-1.1, 1.9, 7.2], [-.1, 1.45, 5.9]], target: [[.36, 1.22, 0], [.5, 1.08, 0]], lens: 25, aperture: .04, shake: [[LAND, .12]], hand: .008 }]),
+		camera: shots([{ time: T, room: film.shape === 'tall' ? 1 : 1.12, eye: [[-1.1, 1.9, 7.2], [-.1, 1.45, 5.9]], target: [[.36, 1.22, 0], [.5, 1.08, 0]], lens: 25, aperture: .04, shake: [[LAND, .12]], hand: .008 }]),
 		update(t) {
 			const go = E.inOut(seg(t, JUMP, PRESS)), on = E.out3(seg(t, PRESS, PRESS + .25));
-			hero.position.set(mix(-.55, .25, go), drop(t, LAND, 2.7, .3) + hop(t, JUMP, .8, PRESS - JUMP), 0);
+			hero.position.set(mix(-.42, .25, go), drop(t, LAND, 2.7, .3) + hop(t, JUMP, .8, PRESS - JUMP), 0);
 			hero.rotation.y = mix(.1, .65, smooth(1.3, 1.7, t)); hero.rotation.z = settle(t, PRESS, .07, 2.5, 5);
 			squash(hero, settle(t, LAND, .3, 2.6, 7) + .2 * smooth(JUMP - .25, JUMP - .03, t) * (1 - smooth(JUMP - .03, JUMP + .04, t)) + settle(t, PRESS, .2, 3, 8) + .01 * Math.sin(t * 4));
 			shade.emissiveIntensity = on * 2.2; glow.light.intensity = on * 9;

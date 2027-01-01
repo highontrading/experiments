@@ -35,4 +35,4 @@
 - Leave room where it looks or moves to.
 - Three depths: something near and soft, the hero, a quiet backdrop.
 - In 9:16 keep faces, logos and words between 12 and 78 percent of the height.
-- When changing format, keep the lens and change the distance and the height of the target.
+- When changing format, keep the move and open the view with `room: film.shape === 'tall' ? 1 : 1.25` in the shot, until the whole hero fits. Then shift `target` so that the hero sits well.

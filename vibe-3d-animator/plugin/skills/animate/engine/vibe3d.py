@@ -4,7 +4,7 @@
 Run `vibe3d.py help`. Only the Python standard library is used. Drawing happens in the Chrome or Edge
 that is already on the computer; FFmpeg is kept in a private folder, so nothing else is changed.
 """
-import glob, hashlib, http.server, json, math, os, platform, re, shutil, subprocess, sys, tempfile, threading, time, urllib.parse, webbrowser
+import glob, hashlib, http.server, json, math, os, platform, re, shutil, signal, subprocess, sys, tempfile, threading, time, urllib.parse, webbrowser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -361,6 +361,18 @@ def free_name(folder, name, ext):
     return f
 
 
+def stay_awake():
+    """A long render should not stop because the computer falls asleep. Ends by itself when this program ends."""
+    try:
+        if platform.system() == "Darwin":
+            subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        elif os.name == "nt":
+            import ctypes
+            ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
+    except Exception:
+        pass
+
+
 def render(d, quality, jobs):
     P, d = settings(d), Path(d)
     work, out, draft = d / "work", d / "out", quality == "draft"
@@ -374,6 +386,7 @@ def render(d, quality, jobs):
         if old.name != key:
             shutil.rmtree(old, ignore_errors=True)
     frames.mkdir(parents=True, exist_ok=True)
+    stay_awake()
     todo = [n for n in range(info["frames"]) if not (frames / f"{n:05d}.jpg").exists()]
     t0, k = time.time(), min(workers(jobs), max(1, len(todo)))
     if todo:
@@ -464,6 +477,9 @@ def main():
     for s in (sys.stdout, sys.stderr):
         if hasattr(s, "reconfigure"):
             s.reconfigure(encoding="utf-8", errors="replace")
+    for name in ("SIGTERM", "SIGHUP", "SIGBREAK"):      # when somebody stops a render, the hidden browser is closed too
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), lambda *_: sys.exit("Stopped. Run the same command again to go on."))
     a = sys.argv[1:]
     cmd = a.pop(0) if a else "help"
     quality = "draft" if "--draft" in a else "best" if "--best" in a else "good"
