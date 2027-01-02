@@ -12,11 +12,12 @@ const FR = (px, w = 500) => `${w} ${px}px FrauncesV`, FRI = (px, w = 400) => `it
 const tl = (start, n, st = 0.12) => Array.from({ length: n }, (_, i) => start + i * st);
 
 const USES = {
-  1: [{ name: "little", at: 0, speed: 0.6 }],
-  2: [{ name: "fingertips", at: 0, speed: 0.7 }],
-  3: [{ name: "library_sign", at: 0, speed: 0.6 }, { name: "shelves", at: 0, speed: 0.6 }],
-  4: [{ name: "shelves", at: 0, skip: 60, speed: 0.6 }, { name: "fingertips", at: 0, skip: 40, speed: 0.6 }, { name: "singing", at: 0, speed: 0.7 }],
-  5: [{ name: "wide_group", at: 0, speed: 0.6 }],
+  // footage from the school's own New Year's Eve celebration (31 Dec 2026), plus the library shots
+  1: [{ name: "ny_armsup", at: 0, speed: 0.8 }],
+  2: [{ name: "ny_cake", at: 0, speed: 0.6 }],
+  3: [{ name: "ny_dance", at: 0, speed: 0.9 }, { name: "ny_smile2", at: 0, speed: 0.8 }, { name: "ny_smile3", at: 0, speed: 0.8 }, { name: "ny_smile4", at: 0, speed: 0.8 }],
+  4: [{ name: "shelves", at: 0, skip: 60, speed: 0.6 }, { name: "fingertips", at: 0, skip: 40, speed: 0.6 }, { name: "ny_sing", at: 0, speed: 0.8 }],
+  5: [{ name: "ny_group", at: 0, speed: 0.8 }],
 }[SN];
 const v = (name, t) => K.vidAt(USES, name, t);
 
@@ -115,7 +116,7 @@ function slide1(c, t) {
   rule(c, 540, 470, 240, win(1.0, 1.5, t));
   serif(c, t, { lines: ["Can you *read* this?"], x: 540, y: 640, size: 150, times: tl(0.6, 4, 0.14) });
   K.label(c, "Our girls can.", 540, 730, { font: FRI(48, 400), color: G.sky, alpha: ss(1.9, 2.3, t) });
-  arch(c, v("little", t), 540, 1015, 560, 330, { p: spring(t, 1.5, 0.8, 5, 7), fy: 0.45, zoom: 1.15 });
+  arch(c, v("ny_armsup", t), 540, 1015, 560, 330, { p: spring(t, 1.5, 0.8, 5, 7), fy: 0.4, zoom: 1.1 });
   const sa = ss(2.6, 3.0, t), bob = Math.sin(t * 4) * 6;
   K.label(c, "swipe to read it", 500 + bob * 0, 1252, { font: FRI(32), color: G.champ, alpha: sa });
   K.arrow(c, 630, 1244, 700 + bob, 1244, win(2.7, 3.0, t), G.gold, 2.5, 0);
@@ -129,9 +130,9 @@ function slide2(c, t) {
   night(c, t, 0.12); confetti(c, t, 0.35);
   const p = spring(t, 0.2, 0.8, 5, 7);
   if (p > 0) { c.save(); c.globalAlpha = clamp(p * 2); c.translate(0, (1 - clamp(p)) * 40);
-    K.photo(c, v("fingertips", t), 540, 380, 940, 430, { border: 0, radius: 28, fx: 0.58, fy: 0.95, zoom: 1.25 + 0.06 * win(0, DUR, t), shadowColor: "rgba(0,0,0,0.5)" });
+    K.photo(c, v("ny_cake", t), 540, 380, 940, 430, { border: 0, radius: 28, fx: 0.5, fy: 0.5, zoom: 1.05 + 0.06 * win(0, DUR, t), shadowColor: "rgba(0,0,0,0.5)" });
     c.strokeStyle = G.gold; c.lineWidth = 2.5; K.rrect(c, 540 - 484, 380 - 229, 968, 458, 38); c.stroke(); c.restore(); }
-  K.label(c, "six raised dots, read by fingertip", 540, 652, { font: FRI(28), color: G.champ, alpha: ss(0.6, 1.0, t) });
+  K.label(c, "on our cake, 31 December 2026 \u00b7 and in six raised dots", 540, 652, { font: FRI(28), color: G.champ, alpha: ss(0.6, 1.0, t) });
   goldBraille(c, t, R2027, 0.9, 17, 0.14, 1.5);
   serif(c, t, { lines: ["It says *Happy 2027.*"], x: 540, y: 1000, size: 124, times: tl(2.4, 3, 0.15) });
   rule(c, 540, 1060, 200, win(2.9, 3.3, t));
@@ -148,25 +149,23 @@ function bigYear(c, a) {
   c.strokeText("2027", 540, 1160); c.restore();
 }
 function slide3(c, t) {
-  night(c, t, 0.14); bigYear(c, ss(0.1, 0.8, t));
-  K.label(c, "A NEW YEAR, A NEW CHAPTER", 80, 220, { font: FR(24, 650), color: G.gold, align: "left", tracking: 5, alpha: ss(0.1, 0.4, t) });
-  serif(c, t, { lines: ["They begin 2027", "with a *library*", "*of their own.*"], x: 80, y: 330, size: 104, lh: 100, align: "left", times: tl(0.3, 9, 0.1) });
-  arch(c, v("library_sign", t), 320, 900, 420, 500, { p: spring(t, 1.2, 0.8, 5, 7), fy: 0.3, zoom: 1.25 });
-  arch(c, v("shelves", t), 770, 960, 390, 470, { p: spring(t, 1.5, 0.8, 5, 7), fy: 0.45, zoom: 1.3 });
-  const tp = spring(t, 2.2, 0.6, 6, 8);
-  if (tp > 0) { c.save(); c.globalAlpha = clamp(tp * 2); c.translate(320, 1232); c.scale(clamp(tp, 0, 1.1), clamp(tp, 0, 1.1)); c.rotate(-0.04);
-    c.fillStyle = G.champ; K.rrect(c, -205, -34, 410, 68, 34); c.fill();
-    c.fillStyle = G.navy; c.font = FRI(30, 500); c.textAlign = "center"; c.fillText("opened 19 December 2024", 0, 10); c.restore(); }
-  K.label(c, "shelves of books", 770, 1240, { font: FRI(30), color: G.champ, alpha: ss(2.4, 2.8, t) });
-  K.label(c, "read by touch", 770, 1276, { font: FRI(30), color: G.champ, alpha: ss(2.5, 2.9, t) });
+  night(c, t, 0.16); confetti(c, t, 0.5); bigYear(c, ss(0.1, 0.8, t) * 0.6);
+  K.label(c, "31 DECEMBER 2026 \u00b7 KALABURAGI", 80, 220, { font: FR(24, 650), color: G.gold, align: "left", tracking: 5, alpha: ss(0.1, 0.4, t) });
+  serif(c, t, { lines: ["They welcomed 2027", "*dancing.*"], x: 80, y: 340, size: 110, lh: 112, align: "left", times: tl(0.3, 4, 0.13) });
+  const p0 = spring(t, 0.8, 0.8, 5, 7);
+  if (p0 > 0) { c.save(); c.globalAlpha = clamp(p0 * 2); c.translate(0, (1 - clamp(p0)) * 50);
+    K.photo(c, v("ny_dance", t), 540, 700, 940, 380, { border: 0, radius: 28, fy: 0.45, zoom: 1.05, shadowColor: "rgba(0,0,0,0.5)" });
+    c.strokeStyle = G.gold; c.lineWidth = 2.5; K.rrect(c, 540 - 484, 700 - 204, 968, 408, 38); c.stroke(); c.restore(); }
+  [["ny_smile2", 200, 0.4, 1.3], ["ny_smile3", 540, 0.4, 1.5], ["ny_smile4", 880, 0.4, 1.7]].forEach(([nm, x, fy, at]) =>
+    arch(c, v(nm, t), x, 1075, 290, 330, { p: spring(t, at, 0.8, 5, 7), fy, zoom: 1.35 }));
   chrome(c, t);
 }
 
 // ------------------------------------------------------- 4 wish list --
 const WISH = [
-  { clip: "shelves", fx: 0.5, fy: 0.4, n: "i.", l1: "More Braille books", l2: "on every shelf." },
+  { clip: "shelves", fx: 0.5, fy: 0.4, n: "i.", l1: "More Braille books", l2: "for our library." },
   { clip: "fingertips", fx: 0.58, fy: 0.95, n: "ii.", l1: "Every girl reading", l2: "on her own." },
-  { clip: "singing", fx: 0.45, fy: 0.3, n: "iii.", l1: "More voices", l2: "on stage." },
+  { clip: "ny_sing", fx: 0.5, fy: 0.35, n: "iii.", l1: "More voices", l2: "on stage." },
 ];
 function slide4(c, t) {
   night(c, t, 0.12); confetti(c, t, 0.3);
@@ -196,7 +195,7 @@ function slide5(c, t) {
     .forEach(([at, x, y, col]) => firework(c, t, at, x, y, col, 36, 190));
   confetti(c, t, 0.5);
   serif(c, t, { lines: ["*Happy New Year*"], x: 540, y: 250, size: 128, times: tl(0.2, 3, 0.15) });
-  arch(c, v("wide_group", t), 540, 640, 600, 500, { p: spring(t, 0.6, 0.8, 5, 7), fy: 0.55, zoom: 1.2 });
+  arch(c, v("ny_group", t), 540, 640, 600, 500, { p: spring(t, 0.6, 0.8, 5, 7), fy: 0.55, zoom: 1.15 });
   goldBraille(c, t, THX, 1.2, 5, 0.04);
   serif(c, t, { lines: ["Start 2027 with a gift", "*they can read.*"], x: 540, y: 1045, size: 80, lh: 82, times: tl(1.4, 7, 0.1) });
   const bp = spring(t, 2.3, 0.6, 6, 8);

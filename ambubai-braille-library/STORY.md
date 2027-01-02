@@ -101,13 +101,19 @@ that the viewer can't read, and the girls can. Serif only: Instrument Serif (hea
 italics) and Fraunces (text). Navy night, gold, champagne and the school's sky blue; the
 confetti and fireworks are made of dots. Footage from the library-opening video in arched frames.
 
+**Footage.** The school's own New Year's Eve celebration (31 December 2026): the cake reading
+"Happy New Year 2027", the whole hall dancing, close-ups of girls laughing, girls singing into
+microphones, and the whole school under the Happy New Year banner. Slide 4 also uses two library
+shots from the opening video. (8 of the 97 clips in the archive are damaged: C2089, C2105, C2107,
+C2111, C2121, C2136, C2174, C2179.)
+
 | Slide | Copy | What moves |
 | --- | --- | --- |
-| 1 · Hook | [2027 in Braille] Can you *read* this? / *Our girls can.* / swipe to read it → | Gold dots rise cell by cell; fireworks; the youngest girls in an arch. |
-| 2 · Reveal | # 2 0 2 7 / It says *Happy 2027.* / The # is the number sign. Every letter, number and wish has its own pattern of dots. | Fingertips reading Braille; each cell is decoded under it; *happy new year* in Braille. |
-| 3 · New chapter | A NEW YEAR, A NEW CHAPTER / They begin 2027 with a *library of their own.* / opened 19 December 2024 | The LIBRARY door and the shelves rise in gold-framed arches. |
-| 4 · Wish list | Our wishes for *2027*, from all of us at Matoshree Ambubai Residential School: i. More Braille books *on every shelf.* ii. Every girl reading *on her own.* iii. More voices *on stage.* | Each wish slides in with its own footage (shelves, fingertips, singing). |
-| 5 · CTA | *Happy New Year* / Start 2027 with a gift *they can read.* / [Gift a Braille book] / ambubaischoolforblindgirls.org · 80G | Fireworks over the whole school in an arch; "2027" in outline behind. |
+| 1 · Hook | [2027 in Braille] Can you *read* this? / *Our girls can.* / swipe to read it → | Gold dots rise cell by cell; fireworks; girls dancing with their arms up, in an arch. |
+| 2 · Reveal | on our cake, 31 December 2026 · and in six raised dots / # 2 0 2 7 / It says *Happy 2027.* | The real cake; each Braille cell is decoded under it; *happy new year* in Braille. |
+| 3 · Celebration | 31 DECEMBER 2026 · KALABURAGI / They welcomed 2027 *dancing.* | The whole hall dancing in a gold frame; three arches of girls laughing. |
+| 4 · Wish list | Our wishes for *2027*: i. More Braille books *for our library.* ii. Every girl reading *on her own.* iii. More voices *on stage.* | Each wish slides in with footage (shelves, fingertips, the girls singing at the celebration). |
+| 5 · CTA | *Happy New Year* / Start 2027 with a gift *they can read.* / [Gift a Braille book] / ambubaischoolforblindgirls.org · 80G | The whole school's New Year group photo in an arch, under dot fireworks. |
 
 Braille is correct Grade 1: "2027" = number sign (3-4-5-6), b, j, b, g.
 

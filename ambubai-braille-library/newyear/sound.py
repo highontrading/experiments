@@ -60,8 +60,9 @@ place(whoosh(0.5), 2, 0.15, 0.1)
 for ci in range(5): place(chime(hz(PENTA[ci + 1])), 2, 0.9 + ci * 0.14 + 0.1, 0.2, pan=-0.4 + ci * 0.2)
 for ci in range(5): place(pop(1400 + ci * 80), 2, 1.5 + ci * 0.18, 0.05)
 place(shimmer(1.0), 2, 3.6, 0.5)
-# slide 3: two arches rise, the date tag pops
-place(whoosh(0.6), 3, 1.1, 0.12, -0.3); place(whoosh(0.6), 3, 1.4, 0.12, 0.3); place(pop(800), 3, 2.2, 0.15)
+# slide 3: the dance frame, then three arches of smiling faces
+place(whoosh(0.6), 3, 0.7, 0.13)
+for i, pan in enumerate((-0.5, 0.0, 0.5)): place(chime(hz(PENTA[3 + i])), 3, 1.3 + i * 0.2 + 0.1, 0.18, pan)
 # slide 4: each wish lands with a chime
 for i in range(3): place(chime(hz(PENTA[2 + i * 2])), 4, 1.0 + i * 0.45 + 0.05, 0.2)
 # slide 5: fireworks over the school, the button, "happy new year" in Braille

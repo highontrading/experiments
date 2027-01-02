@@ -11,3 +11,7 @@ build/vo/l??_t.wav
 node_modules
 __pycache__/
 build/music/*.wav
+
+# private: footage of the school's New Year celebration (from a private Drive file) and renders made from it
+assets/clips/ny_*
+out/newyear/
